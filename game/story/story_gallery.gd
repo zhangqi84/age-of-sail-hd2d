@@ -236,10 +236,10 @@ func _picture() -> TextureRect:
 func _build_list() -> void:
 	var frame: PanelContainer = PanelContainer.new()
 	var surround: StyleBoxEmpty = StyleBoxEmpty.new()
-	surround.content_margin_top = 28 * _k
-	surround.content_margin_bottom = 28 * _k
+	surround.content_margin_top = 26 * _k
+	surround.content_margin_bottom = 26 * _k
 	frame.add_theme_stylebox_override(&"panel", surround)
-	_put(frame, Rect2(31, 68, 412, 592))
+	_put(frame, Rect2(31, 68, 412, 580))
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.follow_focus = true

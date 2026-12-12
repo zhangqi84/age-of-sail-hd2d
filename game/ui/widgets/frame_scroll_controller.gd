@@ -359,10 +359,39 @@ func _refresh_hints() -> void:
 		image_center = image_center.clamp(safe.position + half_image, safe.end - half_image)
 		point.x = clampf(point.x, safe.position.x, safe.end.x - hit_size.x)
 		point.y = clampf(point.y, safe.position.y, safe.end.y - hit_size.y)
+		# RCW-0263：高 DPI 下 44*device_factor 的透明翻页热区不得侵入页脚或列表外按钮（如回想页「返回」）。
+		var clipped: Rect2 = _avoid_external_buttons(Rect2(point, hit_size), is_down)
 		button.project(
-			art, Rect2(to_local(point), hit_size), visual_scale, enabled, to_local(image_center)
+			art,
+			Rect2(to_local(clipped.position), clipped.size),
+			visual_scale,
+			enabled,
+			to_local(image_center)
 		)
 		set_hit(button)
+
+
+func _avoid_external_buttons(area: Rect2, is_down: bool) -> Rect2:
+	var top_limit: float = area.position.y
+	var bottom_limit: float = area.end.y
+	var external: Array[Button] = []
+	if is_instance_valid(footer):
+		external.append(footer)
+	for extra: Button in extra_buttons:
+		if is_instance_valid(extra):
+			external.append(extra)
+	for other: Button in external:
+		if not other.is_visible_in_tree():
+			continue
+		var box: Rect2 = other.get_global_rect()
+		if box.end.x <= area.position.x or box.position.x >= area.end.x:
+			continue
+		if is_down and box.position.y >= top_limit:
+			bottom_limit = minf(bottom_limit, box.position.y)
+		elif not is_down and box.end.y <= bottom_limit:
+			top_limit = maxf(top_limit, box.end.y)
+	var height: float = maxf(0.0, bottom_limit - top_limit)
+	return Rect2(area.position.x, top_limit, area.size.x, height)
 
 
 func _anchors() -> Array[int]:

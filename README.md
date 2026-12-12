@@ -1,3 +1,12 @@
+<p align="center">
+  <img src="docs/assets/wechat_qrcode.jpg" alt="微信公众号扫码关注" width="220" />
+</p>
+<p align="center">
+  <strong>请关注公众号，获取更多信息</strong>
+</p>
+
+---
+
 # Age of Sail HD-2D (`age-of-sail-hd2d`)
 
 一个基于 **Godot 4.7.2 (GDScript)** 开发的经典大航海题材 **HD-2D 现代开源重制引擎与自制美术/音乐工程**。

@@ -32,7 +32,7 @@ jobs:
       - name: Install lint and test dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pytest jsonschema ruff "gdtoolkit==4.*"
+          pip install pytest jsonschema "ruff==0.13.3" "gdtoolkit==4.5.0"
 
       - name: Run OSS compliance audit (public mode)
         run: python tools/oss/audit.py --public-mode

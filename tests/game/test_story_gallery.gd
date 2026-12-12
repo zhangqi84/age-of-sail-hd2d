@@ -457,3 +457,36 @@ func test_keyboard_pad_and_touch_drive_gallery_and_replay() -> void:
 	await frames()
 	await tap(gallery.back_button)
 	assert_false(gallery.visible, "触屏点返回离开画廊")
+
+
+## RCW-0263：未解锁回想在高 DPI（device_factor=2.0）下，下方翻页铆扣透明热区不得压住「返回」，
+## 720p 与 1080p 左键单击「返回」中央均一次退出画廊，且向下铆扣仍可翻页。
+func test_locked_gallery_back_button_clickable_at_high_dpi() -> void:
+	var saved_dpi: float = UiScale.device_factor
+	UiScale.device_factor = 2.0
+	for window_size: Vector2i in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
+		get_window().size = window_size
+		coordinator._open_gallery()
+		await frames()
+		assert_true(gallery.visible, "%s 打开未解锁回想" % [window_size])
+		var back_rect: Rect2 = gallery.back_button.get_global_rect()
+		var down_rect: Rect2 = gallery._frame_scroll.down.get_global_rect()
+		assert_false(
+			down_rect.intersects(back_rect),
+			"%s 向下铆扣热区 %s 不得压住返回 %s" % [window_size, down_rect, back_rect]
+		)
+		var point: Vector2 = back_rect.get_center()
+		var down_event: InputEventMouseButton = InputEventMouseButton.new()
+		down_event.button_index = MOUSE_BUTTON_LEFT
+		down_event.pressed = true
+		down_event.position = point
+		Input.parse_input_event(down_event)
+		await frames()
+		var up_event: InputEventMouseButton = InputEventMouseButton.new()
+		up_event.button_index = MOUSE_BUTTON_LEFT
+		up_event.pressed = false
+		up_event.position = point
+		Input.parse_input_event(up_event)
+		await frames()
+		assert_false(gallery.visible, "%s 左键单击返回中央应一次退出回想" % [window_size])
+	UiScale.device_factor = saved_dpi
