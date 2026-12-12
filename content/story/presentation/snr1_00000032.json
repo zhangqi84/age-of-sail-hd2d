@@ -1,0 +1,115 @@
+{
+  "backdrop": "stage",
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "music": "story.joao_opening",
+      "note": "开场：府邸厅堂实景走位的占位；底图取公爵府门厅（#1102 交付，RC-049），沿用舞台压暗"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 3.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "note": "母亲送别：镜头轻推作特写",
+      "speaker": {
+        "face": 19,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00001294"
+    },
+    {
+      "camera": {
+        "kind": "pull_out",
+        "seconds": 1.0,
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "note": "转入书房：父子对话起点，镜头复位",
+      "speaker": {
+        "face": 0,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:0000162A"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 6.0,
+        "to_scale": 1.08
+      },
+      "cue": "text",
+      "note": "命令出海寻找普莱斯特·约翰国：从背影慢推到父亲正面；台词润色",
+      "speaker": {
+        "face": 18,
+        "window": 1
+      },
+      "text": {
+        "key": "story:modern.snr1_00000032.mission",
+        "of": "dos-zh:SNR1.MES:byte:00001962",
+        "source": "rewrite"
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00001962"
+    },
+    {
+      "camera": {
+        "kind": "pull_out",
+        "seconds": 2.0,
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "note": "洛克入画",
+      "speaker": {
+        "face": 31,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00001A4E"
+    },
+    {
+      "cue": "text",
+      "note": "任命教官：台词润色",
+      "speaker": {
+        "face": 18,
+        "window": 1
+      },
+      "text": {
+        "key": "story:modern.snr1_00000032.mentor",
+        "of": "dos-zh:SNR1.MES:byte:00001A68",
+        "source": "rewrite"
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00001A68"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 6.0,
+        "to_scale": 1.05
+      },
+      "cue": "text",
+      "illustration": "story:xa1_1",
+      "note": "若昂离开法雷尔府邸：已交付插画 xa1_1",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 18,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00001AB8",
+      "transition": "zoom"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回场景",
+      "seconds": 1.0
+    }
+  ],
+  "event": "SNR1:00000032",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

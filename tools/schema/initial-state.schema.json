@@ -1,0 +1,2859 @@
+{
+  "$defs": {
+    "Calendar": {
+      "additionalProperties": false,
+      "properties": {
+        "day": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "month": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tick": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "year_offset": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "year_offset",
+        "month",
+        "day",
+        "tick"
+      ],
+      "type": "object"
+    },
+    "DailyState": {
+      "additionalProperties": false,
+      "properties": {
+        "action_condition_1": {
+          "type": "boolean"
+        },
+        "action_condition_128": {
+          "type": "boolean"
+        },
+        "action_condition_2": {
+          "type": "boolean"
+        },
+        "action_condition_64": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "action_condition_1",
+        "action_condition_2",
+        "action_condition_64",
+        "action_condition_128"
+      ],
+      "type": "object"
+    },
+    "DiscoveryDef": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "difficulty": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "key": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "world_x": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "world_y": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "world_x",
+        "world_y",
+        "difficulty",
+        "category",
+        "key"
+      ],
+      "type": "object"
+    },
+    "DiscoveryState": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "discovered": {
+          "type": "boolean"
+        },
+        "excluded": {
+          "type": "boolean"
+        },
+        "id": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "reported": {
+          "type": "boolean"
+        },
+        "rumor": {
+          "type": "boolean"
+        },
+        "unresolved_condition_08": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "content",
+        "reported",
+        "discovered",
+        "rumor",
+        "excluded",
+        "unresolved_condition_08"
+      ],
+      "type": "object"
+    },
+    "Fleet": {
+      "additionalProperties": false,
+      "properties": {
+        "admiral_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "exact_target": {
+          "type": "boolean"
+        },
+        "fraction_x": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "fraction_y": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "goods_amount": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "goods_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "heading": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "home_port_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "item_ids": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "money_hundreds": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "objective": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "objective_argument": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "port_wait_days": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rebuild_route": {
+          "type": "boolean"
+        },
+        "reset_step": {
+          "type": "boolean"
+        },
+        "route_filled": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "route_nodes": {
+          "items": {
+            "maximum": 32767,
+            "minimum": -32768,
+            "type": "integer"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "type": "array"
+        },
+        "route_reaches_destination": {
+          "type": "boolean"
+        },
+        "route_reserved_a": {
+          "type": "boolean"
+        },
+        "route_reserved_b": {
+          "type": "boolean"
+        },
+        "route_reserved_c": {
+          "type": "boolean"
+        },
+        "route_slot": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "route_view_preserved": {
+          "type": "boolean"
+        },
+        "ships": {
+          "items": {
+            "$ref": "#/$defs/FleetShip"
+          },
+          "maxItems": 10,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "slot": {
+          "maximum": 69,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "status_condition_0": {
+          "type": "boolean"
+        },
+        "status_condition_1": {
+          "type": "boolean"
+        },
+        "status_condition_2": {
+          "type": "boolean"
+        },
+        "status_condition_3": {
+          "type": "boolean"
+        },
+        "status_condition_4": {
+          "type": "boolean"
+        },
+        "status_condition_5": {
+          "type": "boolean"
+        },
+        "status_condition_6": {
+          "type": "boolean"
+        },
+        "status_condition_7": {
+          "type": "boolean"
+        },
+        "step_error": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "strength": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "target_x": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "target_y": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "uid": {
+          "maximum": 4294967295,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "waypoint_active": {
+          "type": "boolean"
+        },
+        "waypoint_x": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "waypoint_y": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "world_x": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "world_y": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "slot",
+        "uid",
+        "world_x",
+        "world_y",
+        "target_x",
+        "target_y",
+        "waypoint_x",
+        "waypoint_y",
+        "step_error",
+        "route_slot",
+        "route_filled",
+        "route_reserved_a",
+        "route_view_preserved",
+        "reset_step",
+        "route_reserved_b",
+        "route_reaches_destination",
+        "route_reserved_c",
+        "exact_target",
+        "rebuild_route",
+        "waypoint_active",
+        "route_nodes",
+        "fraction_x",
+        "fraction_y",
+        "heading",
+        "objective",
+        "objective_argument",
+        "item_ids",
+        "goods_id",
+        "goods_amount",
+        "money_hundreds",
+        "home_port_id",
+        "port_wait_days",
+        "strength",
+        "admiral_id",
+        "status_condition_0",
+        "status_condition_1",
+        "status_condition_2",
+        "status_condition_3",
+        "status_condition_4",
+        "status_condition_5",
+        "status_condition_6",
+        "status_condition_7",
+        "ships"
+      ],
+      "type": "object"
+    },
+    "FleetShip": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "ship_uid": {
+                "minimum": 1
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "ship_link": {
+                "const": "dangling"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "raw_ship_index": {
+                "maximum": 254
+              },
+              "ship_uid": {
+                "const": -1
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "activity": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cannon_type": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cannons": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "crew": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "durability": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "equipment_condition_128": {
+          "type": "boolean"
+        },
+        "equipment_condition_64": {
+          "type": "boolean"
+        },
+        "equipment_condition_8": {
+          "type": "boolean"
+        },
+        "max_durability": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "raw_ship_index": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rudder": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sails": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ship_link": {
+          "enum": [
+            "ship",
+            "dangling"
+          ],
+          "type": "string"
+        },
+        "ship_uid": {
+          "maximum": 4294967295,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "slot": {
+          "maximum": 29,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "uid": {
+          "maximum": 4294967295,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "slot",
+        "uid",
+        "ship_link",
+        "crew",
+        "durability",
+        "max_durability",
+        "rudder",
+        "sails",
+        "cannons",
+        "raw_ship_index",
+        "ship_uid",
+        "cannon_type",
+        "activity",
+        "equipment_condition_8",
+        "equipment_condition_64",
+        "equipment_condition_128"
+      ],
+      "type": "object"
+    },
+    "HeroFame": {
+      "additionalProperties": false,
+      "properties": {
+        "adventure": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "maximum": 5,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "piracy": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rank": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "relations": {
+          "items": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 7,
+          "minItems": 7,
+          "type": "array"
+        },
+        "trade": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "trade",
+        "piracy",
+        "adventure",
+        "relations",
+        "rank"
+      ],
+      "type": "object"
+    },
+    "ItemDef": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "maximum": 15,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "image_selector": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "key": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "name_text_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "permit_nation_id": {
+          "maximum": 5,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "price_hundreds": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name_text_id",
+        "image_selector",
+        "price_hundreds",
+        "category",
+        "key",
+        "permit_nation_id"
+      ],
+      "type": "object"
+    },
+    "ItemState": {
+      "additionalProperties": false,
+      "properties": {
+        "equipped": {
+          "type": "boolean"
+        },
+        "id": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rating_or_discovery": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "unresolved_condition_20": {
+          "type": "boolean"
+        },
+        "unresolved_condition_40": {
+          "type": "boolean"
+        },
+        "unresolved_condition_80": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "rating_or_discovery",
+        "equipped",
+        "unresolved_condition_20",
+        "unresolved_condition_40",
+        "unresolved_condition_80"
+      ],
+      "type": "object"
+    },
+    "NationState": {
+      "additionalProperties": false,
+      "properties": {
+        "aggression": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "aid_accumulator": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "aid_ship_count": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "aid_ship_type_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "allied": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 7,
+          "minItems": 7,
+          "type": "array"
+        },
+        "blockaded": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 7,
+          "minItems": 7,
+          "type": "array"
+        },
+        "capital_port_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "event_port_ids": {
+          "items": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 7,
+          "minItems": 7,
+          "type": "array"
+        },
+        "gold_aid_thousands": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "guild_profit": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "maximum": 6,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "merchant_port_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "relation_condition_128": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 7,
+          "minItems": 7,
+          "type": "array"
+        },
+        "relation_condition_64": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 7,
+          "minItems": 7,
+          "type": "array"
+        },
+        "relation_modes": {
+          "items": {
+            "maximum": 15,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 7,
+          "minItems": 7,
+          "type": "array"
+        },
+        "relations": {
+          "items": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 7,
+          "minItems": 7,
+          "type": "array"
+        },
+        "strategy_mode": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "target_nation": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "guild_profit",
+        "target_nation",
+        "strategy_mode",
+        "merchant_port_id",
+        "gold_aid_thousands",
+        "aid_accumulator",
+        "aid_ship_type_id",
+        "aid_ship_count",
+        "aggression",
+        "capital_port_id",
+        "relations",
+        "event_port_ids",
+        "relation_modes",
+        "allied",
+        "blockaded",
+        "relation_condition_64",
+        "relation_condition_128"
+      ],
+      "type": "object"
+    },
+    "Notable": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "contract_condition_0": {
+          "type": "boolean"
+        },
+        "contract_condition_1": {
+          "type": "boolean"
+        },
+        "contract_condition_2": {
+          "type": "boolean"
+        },
+        "contract_condition_3": {
+          "type": "boolean"
+        },
+        "contract_condition_4": {
+          "type": "boolean"
+        },
+        "contract_condition_5": {
+          "type": "boolean"
+        },
+        "contract_condition_6": {
+          "type": "boolean"
+        },
+        "contract_condition_7": {
+          "type": "boolean"
+        },
+        "id": {
+          "maximum": 19,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name_text_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "port_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "portrait_id": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name_text_id",
+        "category",
+        "portrait_id",
+        "port_id",
+        "contract_condition_0",
+        "contract_condition_1",
+        "contract_condition_2",
+        "contract_condition_3",
+        "contract_condition_4",
+        "contract_condition_5",
+        "contract_condition_6",
+        "contract_condition_7"
+      ],
+      "type": "object"
+    },
+    "PartyState": {
+      "additionalProperties": false,
+      "properties": {
+        "days_at_sea": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "food_percent": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "item_ids": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 20,
+          "minItems": 20,
+          "type": "array"
+        },
+        "person_ids": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 30,
+          "minItems": 30,
+          "type": "array"
+        },
+        "wages_tens": {
+          "items": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 30,
+          "minItems": 30,
+          "type": "array"
+        },
+        "water_percent": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "days_at_sea",
+        "water_percent",
+        "food_percent",
+        "person_ids",
+        "wages_tens",
+        "item_ids"
+      ],
+      "type": "object"
+    },
+    "Person": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "fleet_uid": {
+                "const": -1
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "fleet_link": {
+                "const": "fleet"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "fleet_uid": {
+                "minimum": 1
+              }
+            }
+          }
+        }
+      ],
+      "properties": {
+        "affinity_group": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "age": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "alternate_speech": {
+          "type": "boolean"
+        },
+        "battle_exp": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "battle_level": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "charm": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "courage": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "custom_first_name": {
+          "maxLength": 6,
+          "minLength": 0,
+          "pattern": "^[^\\x00-\\x1f\\x7f-\\x9f]*(?![\\s\\S])",
+          "type": "string"
+        },
+        "custom_last_name": {
+          "maxLength": 6,
+          "minLength": 0,
+          "pattern": "^[^\\x00-\\x1f\\x7f-\\x9f]*(?![\\s\\S])",
+          "type": "string"
+        },
+        "custom_name": {
+          "minLength": 0,
+          "type": "string"
+        },
+        "first_name_text_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "fleet_interaction_eligible": {
+          "type": "boolean"
+        },
+        "fleet_link": {
+          "enum": [
+            "none",
+            "fleet",
+            "reserved_fe",
+            "dangling"
+          ],
+          "type": "string"
+        },
+        "fleet_uid": {
+          "maximum": 4294967295,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "guard_roll_variant": {
+          "type": "boolean"
+        },
+        "id": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "intuition": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "knowledge": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "last_name_text_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "leadership": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "loyalty": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "luck": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "nation_id": {
+          "maximum": 15,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "national_command_modifier": {
+          "type": "boolean"
+        },
+        "nav_exp": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "nav_level": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "port_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "portrait_selector": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "post": {
+          "enum": [
+            "unemployed",
+            "admiral",
+            "captain",
+            "first_mate",
+            "accountant",
+            "chief_navigator",
+            "unassigned"
+          ],
+          "type": "string"
+        },
+        "pub_visible": {
+          "type": "boolean"
+        },
+        "pursuit_roll_variant": {
+          "type": "boolean"
+        },
+        "raw_fleet_index": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rival_gift_eligible": {
+          "type": "boolean"
+        },
+        "seamanship": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "skills": {
+          "items": {
+            "enum": [
+              "negotiation",
+              "accounting",
+              "gunnery",
+              "cartography",
+              "survey"
+            ],
+            "type": "string"
+          },
+          "maxItems": 5,
+          "minItems": 0,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "stationary_unemployed": {
+          "type": "boolean"
+        },
+        "swordplay": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "treat_bonus": {
+          "type": "boolean"
+        },
+        "wage_arrears": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "first_name_text_id",
+        "last_name_text_id",
+        "custom_name",
+        "portrait_selector",
+        "leadership",
+        "seamanship",
+        "knowledge",
+        "intuition",
+        "courage",
+        "swordplay",
+        "charm",
+        "luck",
+        "nav_level",
+        "battle_level",
+        "nav_exp",
+        "battle_exp",
+        "age",
+        "loyalty",
+        "fleet_link",
+        "raw_fleet_index",
+        "fleet_uid",
+        "port_id",
+        "post",
+        "affinity_group",
+        "rival_gift_eligible",
+        "alternate_speech",
+        "pub_visible",
+        "pursuit_roll_variant",
+        "treat_bonus",
+        "guard_roll_variant",
+        "skills",
+        "nation_id",
+        "national_command_modifier",
+        "fleet_interaction_eligible",
+        "stationary_unemployed",
+        "wage_arrears"
+      ],
+      "type": "object"
+    },
+    "PersonDef": {
+      "additionalProperties": false,
+      "properties": {
+        "hero_choice_text_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "hero_gender": {
+          "enum": [
+            "male",
+            "female"
+          ],
+          "type": "string"
+        },
+        "id": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "key": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "key"
+      ],
+      "type": "object"
+    },
+    "PlayerState": {
+      "additionalProperties": false,
+      "properties": {
+        "bank_hundreds": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "bank_remainder": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "custom_name": {
+          "minLength": 0,
+          "type": "string"
+        },
+        "hero_id": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "money": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "money",
+        "bank_hundreds",
+        "bank_remainder",
+        "hero_id",
+        "custom_name"
+      ],
+      "type": "object"
+    },
+    "PortDef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "key": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "map_id": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "tileset_id": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "world_x": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "world_y": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "world_x",
+        "world_y",
+        "key",
+        "map_id",
+        "tileset_id"
+      ],
+      "type": "object"
+    },
+    "PortLocation": {
+      "additionalProperties": false,
+      "properties": {
+        "colonial_label": {
+          "type": "boolean"
+        },
+        "custom_name": {
+          "maxLength": 8,
+          "minLength": 0,
+          "pattern": "^[^\\x00-\\x1f\\x7f-\\x9f]*(?![\\s\\S])",
+          "type": "string"
+        },
+        "id": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "known": {
+          "type": "boolean"
+        },
+        "lookout_excluded": {
+          "type": "boolean"
+        },
+        "name_text_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "nation_id": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "selected": {
+          "type": "boolean"
+        },
+        "visited": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name_text_id",
+        "nation_id",
+        "selected",
+        "known",
+        "lookout_excluded",
+        "visited",
+        "colonial_label"
+      ],
+      "type": "object"
+    },
+    "PortState": {
+      "additionalProperties": false,
+      "properties": {
+        "commerce": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "commerce_investment": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "drink_selector": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "geography_id": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "industry": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "industry_investment": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "market_rates": {
+          "items": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "minItems": 10,
+          "type": "array"
+        },
+        "order_days": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "secret_item_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "ship_stock_selector": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "shop_item_ids": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "type": "array"
+        },
+        "specialty_goods_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "specialty_price": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "specialty_threshold_tens": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "support": {
+          "items": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 6,
+          "minItems": 6,
+          "type": "array"
+        },
+        "trade_region_id": {
+          "maximum": 12,
+          "minimum": -1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "commerce",
+        "commerce_investment",
+        "industry",
+        "industry_investment",
+        "support",
+        "market_rates",
+        "specialty_price",
+        "specialty_goods_id",
+        "specialty_threshold_tens",
+        "geography_id",
+        "shop_item_ids",
+        "secret_item_id",
+        "trade_region_id",
+        "ship_stock_selector",
+        "order_days",
+        "drink_selector"
+      ],
+      "type": "object"
+    },
+    "PubNpc": {
+      "additionalProperties": false,
+      "properties": {
+        "age": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "eligible": {
+          "type": "boolean"
+        },
+        "excluded": {
+          "type": "boolean"
+        },
+        "favor": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "maximum": 29,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "investigation_class": {
+          "maximum": 15,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "investigation_days": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "investigation_target": {
+          "maximum": 15,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "level": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name_text_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "port_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "role": {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "unresolved_condition_02": {
+          "type": "boolean"
+        },
+        "unresolved_condition_04": {
+          "type": "boolean"
+        },
+        "unresolved_condition_80": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name_text_id",
+        "age",
+        "port_id",
+        "favor",
+        "investigation_target",
+        "investigation_class",
+        "investigation_days",
+        "role",
+        "eligible",
+        "level",
+        "excluded",
+        "unresolved_condition_02",
+        "unresolved_condition_04",
+        "unresolved_condition_80"
+      ],
+      "type": "object"
+    },
+    "SessionSettings": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled_option_0": {
+          "type": "boolean"
+        },
+        "enabled_option_1": {
+          "type": "boolean"
+        },
+        "enabled_option_2": {
+          "type": "boolean"
+        },
+        "enabled_option_3": {
+          "type": "boolean"
+        },
+        "enabled_option_4": {
+          "type": "boolean"
+        },
+        "enabled_option_5": {
+          "type": "boolean"
+        },
+        "enabled_option_6": {
+          "type": "boolean"
+        },
+        "enabled_option_7": {
+          "type": "boolean"
+        },
+        "mouse_speed": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scroll_range": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sea_delay": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "text_delay": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "text_delay",
+        "sea_delay",
+        "mouse_speed",
+        "scroll_range",
+        "enabled_option_0",
+        "enabled_option_1",
+        "enabled_option_2",
+        "enabled_option_3",
+        "enabled_option_4",
+        "enabled_option_5",
+        "enabled_option_6",
+        "enabled_option_7"
+      ],
+      "type": "object"
+    },
+    "Ship": {
+      "additionalProperties": false,
+      "properties": {
+        "cannon_capacity": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cargo_capacity": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "crew_capacity": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "custom_name": {
+          "maxLength": 7,
+          "minLength": 0,
+          "pattern": "^[^\\x00-\\x1f\\x7f-\\x9f]*(?![\\s\\S])",
+          "type": "string"
+        },
+        "material": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name_text_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "navigation_condition_128": {
+          "type": "boolean"
+        },
+        "navigation_condition_32": {
+          "type": "boolean"
+        },
+        "navigation_condition_64": {
+          "type": "boolean"
+        },
+        "navigation_condition_8": {
+          "type": "boolean"
+        },
+        "slot": {
+          "maximum": 64,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "type_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "uid": {
+          "maximum": 4294967295,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "wind_floor_disabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "slot",
+        "uid",
+        "name_text_id",
+        "custom_name",
+        "type_id",
+        "material",
+        "wind_floor_disabled",
+        "cannon_capacity",
+        "crew_capacity",
+        "cargo_capacity",
+        "navigation_condition_8",
+        "navigation_condition_32",
+        "navigation_condition_64",
+        "navigation_condition_128"
+      ],
+      "type": "object"
+    },
+    "ShipInventory": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "properties": {
+              "delivery_port_id": {
+                "const": -1
+              }
+            }
+          },
+          "if": {
+            "properties": {
+              "captain_id": {
+                "const": -1
+              }
+            }
+          },
+          "then": {}
+        }
+      ],
+      "properties": {
+        "ammunition": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "captain_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "cargo_amounts": {
+          "items": {
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "minItems": 5,
+          "type": "array"
+        },
+        "cargo_goods_ids": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "minItems": 5,
+          "type": "array"
+        },
+        "crew_health": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "delivery_port_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "figurehead": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "food": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "load_cache": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "materials": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "sailing_crew_percent": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "secondary_crew_percent": {
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "ship_uid": {
+          "maximum": 4294967295,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "slot": {
+          "maximum": 39,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "uid": {
+          "maximum": 4294967295,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "water": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "slot",
+        "uid",
+        "ship_uid",
+        "water",
+        "food",
+        "materials",
+        "ammunition",
+        "load_cache",
+        "secondary_crew_percent",
+        "sailing_crew_percent",
+        "cargo_amounts",
+        "cargo_goods_ids",
+        "captain_id",
+        "delivery_port_id",
+        "crew_health",
+        "figurehead"
+      ],
+      "type": "object"
+    },
+    "ShipTypeDef": {
+      "additionalProperties": false,
+      "properties": {
+        "base_durability": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "base_price_units": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "base_rudder": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "base_sails": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "cannon_slots": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "capacity": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "description_text_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "id": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "industry_requirement_factor": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "key": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "max_crew_tens": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "min_crew": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "name_text_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "template_crew_capacity": {
+          "maximum": 32767,
+          "minimum": -32768,
+          "type": "integer"
+        },
+        "template_material": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "template_name_text_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "template_navigation_condition_128": {
+          "type": "boolean"
+        },
+        "template_navigation_condition_32": {
+          "type": "boolean"
+        },
+        "template_navigation_condition_64": {
+          "type": "boolean"
+        },
+        "template_navigation_condition_8": {
+          "type": "boolean"
+        },
+        "template_wind_floor_disabled": {
+          "type": "boolean"
+        },
+        "wind_matrix_column": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name_text_id",
+        "description_text_id",
+        "industry_requirement_factor",
+        "base_durability",
+        "base_rudder",
+        "base_sails",
+        "max_crew_tens",
+        "min_crew",
+        "capacity",
+        "cannon_slots",
+        "wind_matrix_column",
+        "base_price_units",
+        "key",
+        "template_name_text_id",
+        "template_material",
+        "template_crew_capacity",
+        "template_wind_floor_disabled",
+        "template_navigation_condition_8",
+        "template_navigation_condition_32",
+        "template_navigation_condition_64",
+        "template_navigation_condition_128"
+      ],
+      "type": "object"
+    },
+    "StoryState": {
+      "additionalProperties": false,
+      "properties": {
+        "personal_flags": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 64,
+          "minItems": 64,
+          "type": "array"
+        },
+        "personal_phase": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "personal_values": {
+          "items": {
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 64,
+          "minItems": 64,
+          "type": "array"
+        },
+        "public_flags": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 64,
+          "minItems": 64,
+          "type": "array"
+        },
+        "public_phase": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "public_values": {
+          "items": {
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 64,
+          "minItems": 64,
+          "type": "array"
+        },
+        "runtime_slots": {
+          "items": {
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "else": {
+                  "properties": {
+                    "reference": {
+                      "additionalProperties": false,
+                      "properties": {},
+                      "type": "object"
+                    }
+                  }
+                },
+                "if": {
+                  "properties": {
+                    "kind": {
+                      "const": "reference"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "reference": {
+                      "required": [
+                        "entity",
+                        "view"
+                      ]
+                    },
+                    "value": {
+                      "const": 0
+                    }
+                  }
+                }
+              }
+            ],
+            "properties": {
+              "bank": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "number",
+                  "reference"
+                ]
+              },
+              "name": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "reference": {
+                "additionalProperties": false,
+                "properties": {
+                  "capture_key": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "captured_index": {
+                    "maximum": 2147483647,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "entity": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "fleet_uid": {
+                        "maximum": 2147483647,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "id": {
+                        "maximum": 2147483647,
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "identity": {
+                        "enum": [
+                          "id",
+                          "uid",
+                          "ship_uid"
+                        ]
+                      },
+                      "kind": {
+                        "enum": [
+                          "nation",
+                          "hero",
+                          "player",
+                          "person",
+                          "notable",
+                          "pub_npc",
+                          "party",
+                          "fleet_ship",
+                          "fleet",
+                          "ship_inventory",
+                          "ship",
+                          "ship_type",
+                          "port",
+                          "trade_region",
+                          "used_ship_stock",
+                          "discovery",
+                          "item",
+                          "colony",
+                          "goods"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "id",
+                      "identity"
+                    ],
+                    "type": "object"
+                  },
+                  "selected_index": {
+                    "maximum": 2147483647,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "view": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "owner_policy": {
+                        "enum": [
+                          "shared_loaded_colony",
+                          "goods_name_reference_cell",
+                          "capture_fleet_or_reserve_slot",
+                          "singleton",
+                          "capture_entity",
+                          "retain_captured_owner"
+                        ]
+                      },
+                      "parts": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "bit_array_count": {
+                              "maximum": 2147483647,
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "codes": {
+                              "additionalProperties": {
+                                "maximum": 2147483647,
+                                "minimum": 0,
+                                "type": "integer"
+                              },
+                              "type": "object"
+                            },
+                            "diagnostic": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "field": {
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "mask": {
+                              "maximum": 2147483647,
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "semantics": {
+                              "const": "needs-research"
+                            },
+                            "shift": {
+                              "maximum": 2147483647,
+                              "minimum": 0,
+                              "type": "integer"
+                            },
+                            "signed": {
+                              "type": "boolean"
+                            },
+                            "value_kind": {
+                              "enum": [
+                                "integer",
+                                "boolean",
+                                "enum",
+                                "text",
+                                "text_reference",
+                                "array_end"
+                              ]
+                            },
+                            "width_bits": {
+                              "enum": [
+                                8,
+                                16,
+                                32
+                              ]
+                            }
+                          },
+                          "required": [
+                            "field"
+                          ],
+                          "type": "object"
+                        },
+                        "minItems": 1,
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "owner_policy",
+                      "parts"
+                    ],
+                    "type": "object"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "value": {
+                "maximum": 65535,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "bank",
+              "name",
+              "kind",
+              "value",
+              "reference"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "personal_phase",
+        "public_phase",
+        "personal_flags",
+        "public_flags",
+        "personal_values",
+        "public_values"
+      ],
+      "type": "object"
+    },
+    "TradeRegionDef": {
+      "additionalProperties": false,
+      "properties": {
+        "buy_prices": {
+          "items": {
+            "maximum": 32767,
+            "minimum": -32768,
+            "type": "integer"
+          },
+          "maxItems": 9,
+          "minItems": 9,
+          "type": "array"
+        },
+        "commerce_thresholds_tens": {
+          "items": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 9,
+          "minItems": 9,
+          "type": "array"
+        },
+        "goods_ids": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 9,
+          "minItems": 9,
+          "type": "array"
+        },
+        "id": {
+          "maximum": 12,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "sell_prices": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "goods_id": {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "price": {
+                "maximum": 65535,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "goods_id",
+              "price"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "sell_prices",
+        "buy_prices",
+        "goods_ids",
+        "commerce_thresholds_tens"
+      ],
+      "type": "object"
+    },
+    "UsedShipStock": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "maximum": 2,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "port_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "ship_type_ids": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": -1,
+            "type": "integer"
+          },
+          "maxItems": 5,
+          "minItems": 5,
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "ship_type_ids",
+        "port_id"
+      ],
+      "type": "object"
+    },
+    "VoyageControl": {
+      "additionalProperties": false,
+      "properties": {
+        "anchored": {
+          "type": "boolean"
+        },
+        "announced": {
+          "type": "boolean"
+        },
+        "announcement_pending": {
+          "type": "boolean"
+        },
+        "anomaly": {
+          "maximum": 15,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "auto_navigation": {
+          "type": "boolean"
+        },
+        "balm_days": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "current_direction": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "current_landing_site_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "current_landing_water": {
+          "maximum": 1,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "current_speed": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "current_weather_region": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "landing_kind": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rats": {
+          "type": "boolean"
+        },
+        "scurvy": {
+          "type": "boolean"
+        },
+        "wind_direction": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "wind_region": {
+          "maximum": 3,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "wind_speed": {
+          "maximum": 7,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "wind_speed",
+        "wind_direction",
+        "wind_region",
+        "current_speed",
+        "current_direction",
+        "current_weather_region",
+        "anomaly",
+        "rats",
+        "scurvy",
+        "announcement_pending",
+        "announced",
+        "landing_kind",
+        "anchored",
+        "auto_navigation",
+        "balm_days"
+      ],
+      "type": "object"
+    },
+    "VoyageLogEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "date_code": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "detail": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "price_low": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "quantity": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "subject": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "date_code",
+        "kind",
+        "subject",
+        "detail",
+        "price_low",
+        "quantity"
+      ],
+      "type": "object"
+    },
+    "WorldState": {
+      "additionalProperties": false,
+      "properties": {
+        "charted_cells": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 4320,
+          "minItems": 4320,
+          "type": "array"
+        },
+        "charted_nodes": {
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 622,
+          "minItems": 622,
+          "type": "array"
+        },
+        "current_port_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "event_cursor": {
+          "maximum": 255,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "event_types": {
+          "items": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "minItems": 10,
+          "type": "array"
+        },
+        "event_x": {
+          "items": {
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "minItems": 10,
+          "type": "array"
+        },
+        "event_y": {
+          "items": {
+            "maximum": 65535,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "maxItems": 10,
+          "minItems": 10,
+          "type": "array"
+        },
+        "loaded_port_id": {
+          "maximum": 2147483647,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "saved_sea_x": {
+          "maximum": 2159,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "saved_sea_y": {
+          "maximum": 1079,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "supply_price_port_id": {
+          "maximum": 32767,
+          "minimum": -1,
+          "type": "integer"
+        },
+        "total_charted": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "unreported_charted": {
+          "maximum": 65535,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "current_port_id",
+        "loaded_port_id",
+        "charted_cells",
+        "charted_nodes",
+        "total_charted",
+        "unreported_charted",
+        "event_x",
+        "event_y",
+        "event_types",
+        "event_cursor"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "calendar": {
+      "$ref": "#/$defs/Calendar"
+    },
+    "daily": {
+      "$ref": "#/$defs/DailyState"
+    },
+    "discoveries": {
+      "items": {
+        "$ref": "#/$defs/DiscoveryState"
+      },
+      "type": "array"
+    },
+    "fleets": {
+      "items": {
+        "$ref": "#/$defs/Fleet"
+      },
+      "maxItems": 70,
+      "minItems": 0,
+      "type": "array"
+    },
+    "hero_fame": {
+      "items": {
+        "$ref": "#/$defs/HeroFame"
+      },
+      "maxItems": 6,
+      "minItems": 6,
+      "type": "array"
+    },
+    "inventories": {
+      "items": {
+        "$ref": "#/$defs/ShipInventory"
+      },
+      "maxItems": 40,
+      "minItems": 0,
+      "type": "array"
+    },
+    "inventory_slot_health": {
+      "items": {
+        "maximum": 100,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "type": "array"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/ItemState"
+      },
+      "type": "array"
+    },
+    "meta": {
+      "additionalProperties": false,
+      "properties": {
+        "content_packs": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "pattern": "^[a-z][a-z0-9_]*$",
+                "type": "string"
+              },
+              "sha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "version": {
+                "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "sha256"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "data_version": {
+          "type": "string"
+        },
+        "hero": {
+          "maximum": 2147483647,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "next_uid": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "rules_version": {
+          "const": "1"
+        }
+      },
+      "required": [
+        "next_uid",
+        "hero",
+        "data_version",
+        "rules_version"
+      ],
+      "type": "object"
+    },
+    "nations": {
+      "items": {
+        "$ref": "#/$defs/NationState"
+      },
+      "maxItems": 7,
+      "minItems": 7,
+      "type": "array"
+    },
+    "notables": {
+      "items": {
+        "$ref": "#/$defs/Notable"
+      },
+      "maxItems": 20,
+      "minItems": 20,
+      "type": "array"
+    },
+    "party": {
+      "$ref": "#/$defs/PartyState"
+    },
+    "persons": {
+      "items": {
+        "$ref": "#/$defs/Person"
+      },
+      "type": "array"
+    },
+    "player": {
+      "$ref": "#/$defs/PlayerState"
+    },
+    "port_locations": {
+      "items": {
+        "$ref": "#/$defs/PortLocation"
+      },
+      "type": "array"
+    },
+    "ports": {
+      "items": {
+        "$ref": "#/$defs/PortState"
+      },
+      "type": "array"
+    },
+    "pub_npcs": {
+      "items": {
+        "$ref": "#/$defs/PubNpc"
+      },
+      "maxItems": 30,
+      "minItems": 30,
+      "type": "array"
+    },
+    "reserve_ships": {
+      "items": {
+        "$ref": "#/$defs/FleetShip"
+      },
+      "maxItems": 30,
+      "minItems": 0,
+      "type": "array"
+    },
+    "rng": {
+      "additionalProperties": false,
+      "properties": {
+        "ext": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "main": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "story": {
+          "maximum": 4294967295,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "main",
+        "story"
+      ],
+      "type": "object"
+    },
+    "schema": {
+      "const": "initial_state"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "settings": {
+      "$ref": "#/$defs/SessionSettings"
+    },
+    "ships": {
+      "items": {
+        "$ref": "#/$defs/Ship"
+      },
+      "maxItems": 65,
+      "minItems": 0,
+      "type": "array"
+    },
+    "story": {
+      "$ref": "#/$defs/StoryState"
+    },
+    "used_ship_stock": {
+      "items": {
+        "$ref": "#/$defs/UsedShipStock"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "voyage": {
+      "$ref": "#/$defs/VoyageControl"
+    },
+    "voyage_log": {
+      "items": {
+        "$ref": "#/$defs/VoyageLogEntry"
+      },
+      "maxItems": 48,
+      "type": "array"
+    },
+    "world": {
+      "$ref": "#/$defs/WorldState"
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "player",
+    "party",
+    "calendar",
+    "daily",
+    "voyage",
+    "settings",
+    "world",
+    "story",
+    "persons",
+    "nations",
+    "hero_fame",
+    "notables",
+    "pub_npcs",
+    "fleets",
+    "ships",
+    "inventories",
+    "reserve_ships",
+    "ports",
+    "port_locations",
+    "discoveries",
+    "items",
+    "used_ship_stock",
+    "rng",
+    "meta"
+  ],
+  "type": "object"
+}

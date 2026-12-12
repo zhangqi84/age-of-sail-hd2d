@@ -1,0 +1,55 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "长安：走到记忆中的建筑前",
+      "speaker": {
+        "face": 30,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR4.MES:byte:00002680"
+    },
+    {
+      "cue": "text",
+      "note": "劳拉认出了这里",
+      "speaker": {
+        "face": 30,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR4.MES:byte:000026B9"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:ev4_3",
+      "note": "与亲人重逢，淡出接结局",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 3,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR4.MES:byte:000026DC"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR4:00000E4F",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

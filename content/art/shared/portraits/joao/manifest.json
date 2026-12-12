@@ -1,0 +1,163 @@
+{
+  "entity_key": "original:person:0",
+  "slug": "joao",
+  "name": "若昂",
+  "source": {
+    "file": "art_source/characters/20261016_revision/source_archive/portrait_approved_originals/joao.png",
+    "sha256": "468ca827cfa0e256e5dba7cbd04e53617f08a97a536f16c6729e4535aa626106",
+    "size": [
+      1024,
+      1024
+    ],
+    "path_basis": "repository_root"
+  },
+  "intake_sha256": "468ca827cfa0e256e5dba7cbd04e53617f08a97a536f16c6729e4535aa626106",
+  "gaze": "image-right",
+  "horizontal_flip_allowed": false,
+  "asymmetric_accessories": true,
+  "source_modified": false,
+  "path_basis": "manifest_directory",
+  "clear_padding_output_pixels": 4,
+  "clear_padding_art_pixels": 2,
+  "output_pixel_scale_from_art": 2,
+  "crop_reason": "保留腰带与胯部，止于裤装胯线附近，不延展腿部；完整金发",
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "sha256": "908b65873a5a09de35a6ee1cb0c5eabd54a1b57dea190d06074b64fabf0848be",
+      "canvas": [
+        512,
+        512
+      ],
+      "format": "RGBA PNG",
+      "transform": {
+        "requested_crop": [
+          0,
+          0,
+          1024,
+          900
+        ],
+        "trimmed_source_box": [
+          163,
+          30,
+          862,
+          900
+        ],
+        "uniform_scale_nominal": 0.5793103448275863,
+        "resized_size": [
+          405,
+          504
+        ],
+        "destination_offset": [
+          53,
+          4
+        ],
+        "rounding": "round uniform-scaled extents to integer pixels; aspect ratio discrepancy below one output pixel",
+        "resampling": "Pillow LANCZOS",
+        "alpha_bbox": [
+          53,
+          4,
+          458,
+          508
+        ],
+        "clear_padding_ltrb": [
+          53,
+          4,
+          54,
+          4
+        ]
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "content_bottom_y": 508,
+      "eyes_px": [
+        260.79399141630904,
+        64.61724137931034
+      ],
+      "eyes_source_basis": "人工目视双眼中心近似点，不是检测器输出",
+      "face_center_px": [
+        253.8412017167382,
+        94.74137931034483
+      ],
+      "face_in_upper_third": true
+    },
+    "face": {
+      "file": "face_156.png",
+      "sha256": "604ba767a801e58cf93b8ead9b3fd413bab28b69f15029b84cbe632c8a8cdb14",
+      "canvas": [
+        156,
+        156
+      ],
+      "format": "RGBA PNG",
+      "transform": {
+        "requested_crop": [
+          350,
+          18,
+          620,
+          305
+        ],
+        "trimmed_source_box": [
+          366,
+          30,
+          620,
+          305
+        ],
+        "uniform_scale_nominal": 0.5381818181818182,
+        "resized_size": [
+          137,
+          148
+        ],
+        "destination_offset": [
+          9,
+          4
+        ],
+        "rounding": "round uniform-scaled extents to integer pixels; aspect ratio discrepancy below one output pixel",
+        "resampling": "Pillow LANCZOS",
+        "alpha_bbox": [
+          9,
+          4,
+          146,
+          152
+        ],
+        "clear_padding_ltrb": [
+          9,
+          4,
+          10,
+          4
+        ]
+      },
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "content_bottom_y": 152,
+      "eyes_px": [
+        92.91141732283465,
+        60.27818181818182
+      ],
+      "eyes_source_basis": "人工目视双眼中心近似点，不是检测器输出",
+      "face_center_px": [
+        86.43897637795276,
+        88.26363636363637
+      ],
+      "face_in_upper_third": null
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "cffcbd2d20c40741af6d85815fa04bb805588e227f01d8741956ee4a2b10c9c0",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "status": "export_candidate_pending_user_visual_review",
+  "generation_calls": 0,
+  "root_review_status": "root viewed candidate contact sheets and approved export candidate",
+  "user_visual_acceptance": "pending"
+}

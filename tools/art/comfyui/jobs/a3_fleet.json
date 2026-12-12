@@ -1,0 +1,64 @@
+{
+ "_comment": "A3 舰队人事切图，种子 31940–31943。由 art_source/ui/hd2d/a3_fleet/make_jobs.py 生成。",
+ "defaults": {
+  "steps": 40
+ },
+ "jobs": [
+  {
+   "id": "a3_fleet_coin_a",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 31940,
+    "denoise": 1.0,
+    "width": 1024,
+    "height": 1024,
+    "refs": [
+     "art_source/ui/hd2d/a3_fleet/raw/ref_coin.png"
+    ],
+    "prompt": "Use only the material, colours and lighting of image 1 (a polished antique gold coin button with a raised rim). Make one single round game UI button: a thick polished antique gold coin, a slightly domed smooth face with soft warm highlight at the upper left, a raised bevelled rim with a fine engraved line, the face completely blank and smooth (no symbol, no engraving, no number). Perfect circle filling 80% of the image. Place it alone, centered, on a completely plain flat solid chroma-key green background (#00B000) with no shadow, no glow, no floor, no other objects. No text, no letters, no numbers. Seen exactly from the front, no perspective."
+   }
+  },
+  {
+   "id": "a3_fleet_coin_b",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 31941,
+    "denoise": 1.0,
+    "width": 1024,
+    "height": 1024,
+    "refs": [
+     "art_source/ui/hd2d/a3_fleet/raw/ref_coin.png"
+    ],
+    "prompt": "Use only the material, colours and lighting of image 1 (a polished antique gold coin button with a raised rim). Make one single round game UI button: a thick polished antique gold coin, a slightly domed smooth face with soft warm highlight at the upper left, a raised bevelled rim with a fine engraved line, the face completely blank and smooth (no symbol, no engraving, no number). Perfect circle filling 80% of the image. Place it alone, centered, on a completely plain flat solid chroma-key green background (#00B000) with no shadow, no glow, no floor, no other objects. No text, no letters, no numbers. Seen exactly from the front, no perspective."
+   }
+  },
+  {
+   "id": "a3_fleet_arrow_a",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 31942,
+    "denoise": 1.0,
+    "width": 1024,
+    "height": 1024,
+    "refs": [
+     "art_source/ui/hd2d/a3_fleet/raw/ref_arrow_coin.png"
+    ],
+    "prompt": "Use only the ink colour of the arrow engraved in image 1. Make one single simple arrow glyph pointing straight to the LEFT, drawn as a dark brown ink engraved line icon (colour #3B2416): a short horizontal shaft and an open chevron arrowhead, uniform stroke width about one tenth of the arrow length, rounded ends, perfectly symmetric top and bottom, flat, no gold, no coin, no background shape. Filling 70% of the width. Place it alone, centered, on a completely plain flat solid chroma-key green background (#00B000) with no shadow, no glow, no floor, no other objects. No text, no letters, no numbers. Seen exactly from the front, no perspective."
+   }
+  },
+  {
+   "id": "a3_fleet_arrow_b",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 31943,
+    "denoise": 1.0,
+    "width": 1024,
+    "height": 1024,
+    "refs": [
+     "art_source/ui/hd2d/a3_fleet/raw/ref_arrow_coin.png"
+    ],
+    "prompt": "Use only the ink colour of the arrow engraved in image 1. Make one single simple arrow glyph pointing straight to the LEFT, drawn as a dark brown ink engraved line icon (colour #3B2416): a short horizontal shaft and an open chevron arrowhead, uniform stroke width about one tenth of the arrow length, rounded ends, perfectly symmetric top and bottom, flat, no gold, no coin, no background shape. Filling 70% of the width. Place it alone, centered, on a completely plain flat solid chroma-key green background (#00B000) with no shadow, no glow, no floor, no other objects. No text, no letters, no numbers. Seen exactly from the front, no perspective."
+   }
+  }
+ ]
+}

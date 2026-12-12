@@ -1,0 +1,199 @@
+{
+  "spec": "local/ui-spec/A3-设施界面分镜.md 船-13；local/ui-spec/a3 帧 25",
+  "path_basis": "manifest_directory",
+  "decision": "用户 2026-11-21 定：船首像用写实木雕画法（不用墨线淡彩），十件按原版顺序 0–9",
+  "generator": "art_source/ui/hd2d/figurehead/register.py",
+  "build": "art_source/ui/hd2d/figurehead/build.py",
+  "assets": {
+    "0": {
+      "file": "0.png",
+      "id": "modern:figurehead:0",
+      "name": "海兽",
+      "slug": "sea_beast",
+      "size": [
+        460,
+        280
+      ],
+      "mode": "RGBA",
+      "sha256": "e1d04e04359ff5c547bb3c3f81c839bb72c4a4e35524a31c544baa238892575c",
+      "purpose": "造船厂船首像详情卡（船-13）：海兽，写实木雕，460×280 透明底，整件在图内、水平居中、底边对齐",
+      "source": {
+        "file": "art_source/ui/hd2d/figurehead/raw/figurehead_sea_beast2_b_s32017.png",
+        "sha256": "56a993f267b7444fcb694daf150639b85f8aa791c00c6b7bf6b6c3d5ec1f9018",
+        "seed": 32017,
+        "model": "Qwen-image 2.1 i2i（本地 ComfyUI，绿底）"
+      }
+    },
+    "1": {
+      "file": "1.png",
+      "id": "modern:figurehead:1",
+      "name": "船长",
+      "slug": "captain",
+      "size": [
+        460,
+        280
+      ],
+      "mode": "RGBA",
+      "sha256": "1f829b6fcdfa6257f859d39d398d5a5c1d695041d2ed27d917e38b3e118532f1",
+      "purpose": "造船厂船首像详情卡（船-13）：船长，写实木雕，460×280 透明底，整件在图内、水平居中、底边对齐",
+      "source": {
+        "file": "art_source/ui/hd2d/figurehead/raw/figurehead_captain_b_s32024.png",
+        "sha256": "f3c2c798ff60f20f403207ba54ae244701dfa9fc6dec55d3517705eac4437fb9",
+        "seed": 32024,
+        "model": "Qwen-image 2.1 i2i（本地 ComfyUI，绿底）"
+      }
+    },
+    "2": {
+      "file": "2.png",
+      "id": "modern:figurehead:2",
+      "name": "独角兽",
+      "slug": "unicorn",
+      "size": [
+        460,
+        280
+      ],
+      "mode": "RGBA",
+      "sha256": "e4172db9e9a30cc3f9d703cb5913fa901f8658eebc4053016eaec9725a27ef9c",
+      "purpose": "造船厂船首像详情卡（船-13）：独角兽，写实木雕，460×280 透明底，整件在图内、水平居中、底边对齐",
+      "source": {
+        "file": "art_source/ui/hd2d/figurehead/raw/figurehead_unicorn_b_s32027.png",
+        "sha256": "9f43cd275975f9e245a2da7628cbbbde862fd8de0d0dfea899c3cd09c5296eb4",
+        "seed": 32027,
+        "model": "Qwen-image 2.1 i2i（本地 ComfyUI，绿底）"
+      }
+    },
+    "3": {
+      "file": "3.png",
+      "id": "modern:figurehead:3",
+      "name": "狮子",
+      "slug": "lion",
+      "size": [
+        460,
+        280
+      ],
+      "mode": "RGBA",
+      "sha256": "e0245e9e34aa3f4bd9476a4284c31c61aa3457dbdc347e63014150a35415ba2c",
+      "purpose": "造船厂船首像详情卡（船-13）：狮子，写实木雕，460×280 透明底，整件在图内、水平居中、底边对齐",
+      "source": {
+        "file": "art_source/ui/hd2d/figurehead/raw/figurehead_lion_b_s32004.png",
+        "sha256": "d4bf0a2e1334b915c69e851a4e5ec9b26a467f4b426f19d2a4454edb89e16cb1",
+        "seed": 32004,
+        "model": "Qwen-image 2.1 i2i（本地 ComfyUI，绿底）"
+      }
+    },
+    "4": {
+      "file": "4.png",
+      "id": "modern:figurehead:4",
+      "name": "鹰",
+      "slug": "eagle",
+      "size": [
+        460,
+        280
+      ],
+      "mode": "RGBA",
+      "sha256": "377f974e050b8cfafd72d98c73765b38ecd6f43eb26affa5ff72dc1e100c5461",
+      "purpose": "造船厂船首像详情卡（船-13）：鹰，写实木雕，460×280 透明底，整件在图内、水平居中、底边对齐",
+      "source": {
+        "file": "art_source/ui/hd2d/figurehead/raw/figurehead_eagle_b_s32030.png",
+        "sha256": "371eb9f94060812730a1d5129ff6a2832d6b6f7c8c7c8b652776f45b69397e6f",
+        "seed": 32030,
+        "model": "Qwen-image 2.1 i2i（本地 ComfyUI，绿底）"
+      }
+    },
+    "5": {
+      "file": "5.png",
+      "id": "modern:figurehead:5",
+      "name": "伟人",
+      "slug": "great_man",
+      "size": [
+        460,
+        280
+      ],
+      "mode": "RGBA",
+      "sha256": "ecef7878f56cd6830a119dfe7858fd2c5d02ab6820d490da8f2f079b69fae28e",
+      "purpose": "造船厂船首像详情卡（船-13）：伟人，写实木雕，460×280 透明底，整件在图内、水平居中、底边对齐",
+      "source": {
+        "file": "art_source/ui/hd2d/figurehead/raw/figurehead_great_man_a_s32032.png",
+        "sha256": "860adf71529c88c6543932d7a3506d9f2d3535f137a7efaf80db02256ea8cba1",
+        "seed": 32032,
+        "model": "Qwen-image 2.1 i2i（本地 ComfyUI，绿底）"
+      }
+    },
+    "6": {
+      "file": "6.png",
+      "id": "modern:figurehead:6",
+      "name": "海神",
+      "slug": "sea_god",
+      "size": [
+        460,
+        280
+      ],
+      "mode": "RGBA",
+      "sha256": "11991b5f44f68c8fc09fcbe15cb8ec303101ac5ee62682e8b619b73da9573748",
+      "purpose": "造船厂船首像详情卡（船-13）：海神，写实木雕，460×280 透明底，整件在图内、水平居中、底边对齐",
+      "source": {
+        "file": "art_source/ui/hd2d/figurehead/raw/figurehead_sea_god_a_s32035.png",
+        "sha256": "37ce3e1054c3bf3895d0b072c101c7e6420ad48fa5e6598af087b5897b0691bb",
+        "seed": 32035,
+        "model": "Qwen-image 2.1 i2i（本地 ComfyUI，绿底）"
+      }
+    },
+    "7": {
+      "file": "7.png",
+      "id": "modern:figurehead:7",
+      "name": "海龙",
+      "slug": "sea_dragon",
+      "size": [
+        460,
+        280
+      ],
+      "mode": "RGBA",
+      "sha256": "2565a831bbffc26e4887a000df18d4a9ae4777912fdbeb4f89836719b749132e",
+      "purpose": "造船厂船首像详情卡（船-13）：海龙，写实木雕，460×280 透明底，整件在图内、水平居中、底边对齐",
+      "source": {
+        "file": "art_source/ui/hd2d/figurehead/raw/figurehead_sea_dragon_a_s32038.png",
+        "sha256": "1c5ff14b87ea1b4a7b4bb3752ca777544e4e6771762f53b719595cd535408cd3",
+        "seed": 32038,
+        "model": "Qwen-image 2.1 i2i（本地 ComfyUI，绿底）"
+      }
+    },
+    "8": {
+      "file": "8.png",
+      "id": "modern:figurehead:8",
+      "name": "天使",
+      "slug": "angel",
+      "size": [
+        460,
+        280
+      ],
+      "mode": "RGBA",
+      "sha256": "0188653a78683d3a2d244df7696b1b4faa95f1fa83448af20c1a13b7f734b889",
+      "purpose": "造船厂船首像详情卡（船-13）：天使，写实木雕，460×280 透明底，整件在图内、水平居中、底边对齐",
+      "source": {
+        "file": "art_source/ui/hd2d/figurehead/raw/figurehead_angel_c_s32043.png",
+        "sha256": "a85428292649af18fd5c3973d802e50b37f3858272aa91694a317e22131b7079",
+        "seed": 32043,
+        "model": "Qwen-image 2.1 i2i（本地 ComfyUI，绿底）"
+      }
+    },
+    "9": {
+      "file": "9.png",
+      "id": "modern:figurehead:9",
+      "name": "女神",
+      "slug": "goddess",
+      "size": [
+        460,
+        280
+      ],
+      "mode": "RGBA",
+      "sha256": "d5cf116b00de3b542d862521827934df02ee679d97e4c97a065580282d1d0783",
+      "purpose": "造船厂船首像详情卡（船-13）：女神，写实木雕，460×280 透明底，整件在图内、水平居中、底边对齐",
+      "source": {
+        "file": "art_source/ui/hd2d/figurehead/raw/figurehead_goddess_b_s32007.png",
+        "sha256": "4fa042c4c1f664bb96dd86530220900fc153c57518f34ca53eaeab2d32019bfa",
+        "seed": 32007,
+        "model": "Qwen-image 2.1 i2i（本地 ComfyUI，绿底）"
+      }
+    }
+  }
+}

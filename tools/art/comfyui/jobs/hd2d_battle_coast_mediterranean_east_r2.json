@@ -1,0 +1,33 @@
+{
+  "_comment": "HD-2D 海战海岸绘制图 mediterranean/east（docs/art/hd2d-battle-coast-paintings.md），以版式引导图为图 1 编辑重绘，种子 20936 起（#246）。由 art_source/hd2d/battle_coast/make_jobs.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "coast_mediterranean_east_a_r2",
+      "params": {
+        "seed": 20936,
+        "width": 2048,
+        "height": 2048,
+        "refs": [
+          "art_source/hd2d/battle_coast/guides/mediterranean_east.png"
+        ],
+        "prompt": "Edit image 1. Image 1 is a colour layout map seen from directly above at a 34 degree tilt. Repaint it as a sunny Mediterranean coast in the 16th century: on the left clear turquoise shallow sea over pale sand and rocks, white foam along a rocky limestone shore with small coves and pebble beaches; on the pale limestone cliff top and terraces a scattered small town of white-walled houses with red terracotta tile roofs, olive groves and garden walls; to the right dense green hillside forest of Mediterranean pines and holm oaks, and at the far right a hazier distant slope of woods and small meadows, painted with the same detail. Keep EXACTLY the positions, widths and shapes of every colour band of image 1 (sea, foam line, sand, rocky shore, town terraces, forest, far slope) and keep each house where its red-and-white block is, each house about the same size as its block. Top-down tilted view only: no horizon, no sky, no clouds, no ships, no boats, no people, no grid lines, no text, no frame. A hand-PAINTED illustration, not a photograph: highly detailed painted aerial view in the style of a premium HD-2D strategy game map, rich saturated natural colours, crisp painterly detail, sunlight from the upper left with soft shadows falling to the lower right."
+      }
+    },
+    {
+      "id": "coast_mediterranean_east_b_r2",
+      "params": {
+        "seed": 20937,
+        "width": 2048,
+        "height": 2048,
+        "refs": [
+          "art_source/hd2d/battle_coast/guides/mediterranean_east.png"
+        ],
+        "prompt": "Edit image 1. Image 1 is a colour layout map seen from directly above at a 34 degree tilt. Repaint it as a sunny Mediterranean coast in the 16th century: on the left clear turquoise shallow sea over pale sand and rocks, white foam along a rocky limestone shore with small coves and pebble beaches; on the pale limestone cliff top and terraces a scattered small town of white-walled houses with red terracotta tile roofs, olive groves and garden walls; to the right dense green hillside forest of Mediterranean pines and holm oaks, and at the far right a hazier distant slope of woods and small meadows, painted with the same detail. Keep EXACTLY the positions, widths and shapes of every colour band of image 1 (sea, foam line, sand, rocky shore, town terraces, forest, far slope) and keep each house where its red-and-white block is, each house about the same size as its block. Top-down tilted view only: no horizon, no sky, no clouds, no ships, no boats, no people, no grid lines, no text, no frame. A hand-PAINTED illustration, not a photograph: highly detailed painted aerial view in the style of a premium HD-2D strategy game map, rich saturated natural colours, crisp painterly detail, sunlight from the upper left with soft shadows falling to the lower right."
+      }
+    }
+  ]
+}

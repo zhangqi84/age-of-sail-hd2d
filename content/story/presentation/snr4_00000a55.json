@@ -1,0 +1,57 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "船驶入港湾",
+      "text_id": "dos-zh:SNR4.MES:byte:00001E64"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:ev4_4",
+      "note": "抵达日本",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 3,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR4.MES:byte:00001E9E"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "感觉不到这是黄金之国，登岸走走",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 39,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR4.MES:byte:00001EB3"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR4:00000A55",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

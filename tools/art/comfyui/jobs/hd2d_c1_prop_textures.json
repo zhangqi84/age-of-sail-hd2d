@@ -1,0 +1,178 @@
+{
+  "_comment": "HD-2D C1 道具 3D 化（用户 2026-10-18：地图环境除人物精灵外都要建模加贴图）：道具、招牌、旗帜、树的像素贴图，种子 8826–8842（tex2_* 为第 1 次失败后的重出：木箱画出人脸、桶身带背景、水面带岸、篷布花纹过多）。只用文字提示。",
+  "defaults": {
+    "steps": 40
+  },
+  "jobs": [
+    {
+      "id": "tex_planks",
+      "params": {
+        "seed": 8826,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic view straight onto the surface, filling the whole image edge to edge, even lighting, no perspective, no objects, no text.",
+        "prompt": "weathered dark oak wooden planks running horizontally, visible grain, knots and small iron nails"
+      }
+    },
+    {
+      "id": "tex_crate",
+      "params": {
+        "seed": 8827,
+        "width": 1024,
+        "height": 1024,
+        "style": "Pixel-art texture for one face of a 3D prop in an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic front view, the surface fills the whole image edge to edge, even lighting, no perspective, no background, no text, no letters.",
+        "prompt": "the side of a wooden shipping crate: a thick plank frame around the edge, horizontal boards inside and one diagonal brace board, small iron nails at the corners"
+      }
+    },
+    {
+      "id": "tex_barrel",
+      "params": {
+        "seed": 8828,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic view straight onto the surface, filling the whole image edge to edge, even lighting, no perspective, no objects, no text.",
+        "prompt": "the unrolled side of an oak barrel: vertical curved wooden staves side by side, crossed by two dark iron hoops as horizontal bands near the top and near the bottom"
+      }
+    },
+    {
+      "id": "tex_stone",
+      "params": {
+        "seed": 8829,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic view straight onto the surface, filling the whole image edge to edge, even lighting, no perspective, no objects, no text.",
+        "prompt": "rough grey limestone blocks in staggered courses with dark mortar joints, chipped edges, a little moss"
+      }
+    },
+    {
+      "id": "tex_iron",
+      "params": {
+        "seed": 8830,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic view straight onto the surface, filling the whole image edge to edge, even lighting, no perspective, no objects, no text.",
+        "prompt": "dark wrought iron with hammer marks and patches of orange rust"
+      }
+    },
+    {
+      "id": "tex_awning",
+      "params": {
+        "seed": 8831,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic view straight onto the surface, filling the whole image edge to edge, even lighting, no perspective, no objects, no text.",
+        "prompt": "faded red and cream vertical striped canvas cloth with subtle weave and wrinkles"
+      }
+    },
+    {
+      "id": "tex_cloth_sack",
+      "params": {
+        "seed": 8832,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic view straight onto the surface, filling the whole image edge to edge, even lighting, no perspective, no objects, no text.",
+        "prompt": "coarse beige burlap sackcloth with visible weave and a few stains"
+      }
+    },
+    {
+      "id": "tex_leaves",
+      "params": {
+        "seed": 8833,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic view straight onto the surface, filling the whole image edge to edge, even lighting, no perspective, no objects, no text.",
+        "prompt": "dense clump of tree foliage seen from outside, many small leaves in three shades of green with darker gaps and a few yellow highlights"
+      }
+    },
+    {
+      "id": "tex_bark",
+      "params": {
+        "seed": 8834,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic view straight onto the surface, filling the whole image edge to edge, even lighting, no perspective, no objects, no text.",
+        "prompt": "vertical brown tree bark with deep vertical grooves and lighter ridges"
+      }
+    },
+    {
+      "id": "tex_water",
+      "params": {
+        "seed": 8835,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic view straight onto the surface, filling the whole image edge to edge, even lighting, no perspective, no objects, no text.",
+        "prompt": "calm harbour water surface seen from above, deep teal-blue with small light ripple highlights"
+      }
+    },
+    {
+      "id": "tex_sign_pub",
+      "params": {
+        "seed": 8836,
+        "width": 1024,
+        "height": 1024,
+        "style": "Pixel-art texture for one face of a 3D prop in an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic front view, the surface fills the whole image edge to edge, even lighting, no perspective, no background, no text, no letters.",
+        "prompt": "a painted wooden tavern sign board: dark oak frame, cream painted panel with a foaming wooden beer tankard picture in the middle, no lettering"
+      }
+    },
+    {
+      "id": "tex_sign_market",
+      "params": {
+        "seed": 8837,
+        "width": 1024,
+        "height": 1024,
+        "style": "Pixel-art texture for one face of a 3D prop in an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic front view, the surface fills the whole image edge to edge, even lighting, no perspective, no background, no text, no letters.",
+        "prompt": "a painted wooden shop sign board: dark oak frame, cream painted panel with a golden balance scale picture in the middle, no lettering"
+      }
+    },
+    {
+      "id": "tex_banner",
+      "params": {
+        "seed": 8838,
+        "width": 512,
+        "height": 1024,
+        "style": "Pixel-art texture for one face of a 3D prop in an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic front view, the surface fills the whole image edge to edge, even lighting, no perspective, no background, no text, no letters.",
+        "prompt": "a long vertical hanging cloth banner of deep red fabric with a golden heraldic ship emblem in the middle and a gold fringe at the bottom, no lettering"
+      }
+    },
+    {
+      "id": "tex2_crate",
+      "params": {
+        "seed": 8839,
+        "width": 1024,
+        "height": 1024,
+        "style": "Pixel-art texture for one face of a 3D prop in an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic front view, the surface fills the whole image edge to edge, even lighting, no perspective, no background, no text, no letters.",
+        "prompt": "plain wooden boards only: a square frame of four thick oak planks around the edges, five horizontal oak boards inside and one diagonal oak brace board from corner to corner, iron nail heads at the four corners. Only wood, nothing painted on it."
+      }
+    },
+    {
+      "id": "tex2_barrel",
+      "params": {
+        "seed": 8840,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic view straight onto the surface, filling the whole image edge to edge, even lighting, no perspective, no objects, no text.",
+        "prompt": "close-up of curved vertical oak barrel staves side by side filling the whole frame, two dark iron bands running straight horizontally across the full width, one near the top edge and one near the bottom edge. Only the wood surface, no barrel outline, no background."
+      }
+    },
+    {
+      "id": "tex2_water",
+      "params": {
+        "seed": 8841,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic view straight onto the surface, filling the whole image edge to edge, even lighting, no perspective, no objects, no text.",
+        "prompt": "open deep teal-blue sea water surface only, small white-blue ripple highlights scattered evenly, no shore, no rocks, no land"
+      }
+    },
+    {
+      "id": "tex2_awning",
+      "params": {
+        "seed": 8842,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic view straight onto the surface, filling the whole image edge to edge, even lighting, no perspective, no objects, no text.",
+        "prompt": "plain canvas cloth with simple wide vertical stripes alternating faded red and cream, no patterns or ornaments, subtle weave"
+      }
+    }
+  ]
+}

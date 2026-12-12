@@ -1,0 +1,52 @@
+{
+  "_comment": "结局插画第二批第三轮：e3_epilogue、h4 以 1507 年瓦尔德泽米勒地图（公有领域）为参考重画（20444 起，#246）。由 make_jobs.py r3 生成。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "style": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "e3_epilogue_e",
+      "params": {
+        "seed": 20444,
+        "refs": [
+          "art_source/endings/20261024_batch2/refs/waldseemuller_1507.png"
+        ],
+        "prompt": "Inside a ship's cabin, a large wooden chart table under a hanging lantern: spread out on it is an unfinished hand-drawn map showing the world geography EXACTLY as in image 1, a 1507 map: copy its distorted continent outlines and its thin half-drawn New World strip on the far left, NO Australia, NO Antarctica, no modern accurate coastlines; repaint it as one seamless hand-coloured parchment map without the sheet seams, without any lettering, labels, portraits or cartouches, some areas still blank; dividers, a compass, an ink pot, a slender writing brush and a small notebook beside it. Warm light through a stern window showing the sea. No people. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "e3_epilogue_f",
+      "params": {
+        "seed": 20445,
+        "refs": [
+          "art_source/endings/20261024_batch2/refs/waldseemuller_1507.png"
+        ],
+        "prompt": "Inside a ship's cabin, a large wooden chart table under a hanging lantern: spread out on it is an unfinished hand-drawn map showing the world geography EXACTLY as in image 1, a 1507 map: copy its distorted continent outlines and its thin half-drawn New World strip on the far left, NO Australia, NO Antarctica, no modern accurate coastlines; repaint it as one seamless hand-coloured parchment map without the sheet seams, without any lettering, labels, portraits or cartouches, some areas still blank; dividers, a compass, an ink pot, a slender writing brush and a small notebook beside it. Warm light through a stern window showing the sea. No people. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "h4_e",
+      "params": {
+        "seed": 20446,
+        "refs": [
+          "art_source/endings/20261024_batch2/refs/waldseemuller_1507.png"
+        ],
+        "prompt": "A panoramic old world map filling the whole frame, painted as a grand illustration showing the world geography EXACTLY as in image 1, a 1507 map: copy its distorted continent outlines and its thin half-drawn New World strip on the far left, NO Australia, NO Antarctica, no modern accurate coastlines; repaint it as one seamless hand-coloured parchment map without the sheet seams, without any lettering, labels, portraits or cartouches; mountains, forests and tiny cities drawn in miniature, a few tiny ships on golden sea routes, compass roses and small sea monsters in the oceans, aged parchment tones."
+      }
+    },
+    {
+      "id": "h4_f",
+      "params": {
+        "seed": 20447,
+        "refs": [
+          "art_source/endings/20261024_batch2/refs/waldseemuller_1507.png"
+        ],
+        "prompt": "A panoramic old world map filling the whole frame, painted as a grand illustration showing the world geography EXACTLY as in image 1, a 1507 map: copy its distorted continent outlines and its thin half-drawn New World strip on the far left, NO Australia, NO Antarctica, no modern accurate coastlines; repaint it as one seamless hand-coloured parchment map without the sheet seams, without any lettering, labels, portraits or cartouches; mountains, forests and tiny cities drawn in miniature, a few tiny ships on golden sea routes, compass roses and small sea monsters in the oceans, aged parchment tones."
+      }
+    }
+  ]
+}

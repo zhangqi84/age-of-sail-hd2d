@@ -1,0 +1,97 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "伊斯坦布尔酒馆",
+      "speaker": {
+        "face": 99,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:000027D8"
+    },
+    {
+      "cue": "text",
+      "note": "能还一万枚金币了吗",
+      "speaker": {
+        "face": 99,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:000029CD"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:ev6_1",
+      "note": "还清欠款",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 5,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00002A38"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "蒂迪亚亲吻的喜剧节奏",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 99,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00002A5B"
+    },
+    {
+      "cue": "text",
+      "note": "她喜欢有才能的男人",
+      "speaker": {
+        "face": 99,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00002B00"
+    },
+    {
+      "cue": "text",
+      "note": "转入打听萨莎时的安静镜头",
+      "speaker": {
+        "face": 5,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00002C6F"
+    },
+    {
+      "cue": "text",
+      "note": "蒂迪亚答应帮忙打听",
+      "speaker": {
+        "face": 99,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00002CA2"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR6:00000664",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

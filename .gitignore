@@ -1,0 +1,71 @@
+.godot/
+.DS_Store
+/export/
+.claude/settings.local.json
+
+# 由原版文件生成的内容（不入库）
+/build/
+/data/
+/game/assets/generated/
+
+# 本地测试缓存及隔离环境
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# 独立技术验证的派生素材、导出与设备结果
+/prototypes/hd2d_spike/generated/
+/prototypes/hd2d_spike/export/
+/prototypes/hd2d_spike/local_results/
+# 航行 demo 启动时建的符号链接，指向 game/views/hd2d/sea/runtime（link_runtime.sh）
+/prototypes/hd2d_spike/sea_runtime
+
+# 各会话本机的预览配置，不入库。
+/.claude/launch.json
+art_source/hd2d/alexandria/sketch/
+
+# Godot 导入缓存：美术素材的 .import 由引擎生成，不入库（#364 误入）
+content/art/**/*.import
+
+# art_source 生成素材按目录打成 zip（art_source/source_packs.py），解包出来的散文件不入库。
+# 2026-11-15 起 zip 本身也不入库（LFS 限额，用户定）：放外接盘 nk2-art-packs（NK2_ART_PACKS），仓库只提交 index.json 与 *.files.json。
+/art_source/_packs/**/*.zip
+# docs/validation 验收截图、对比图、效果图不入库（LFS 限额，2026-11-15）：放外接盘 $NK2_DOCS_VALIDATION
+# 目录结构与 docs/validation 一致；仓库只留 md、json 等文字记录。见 docs/validation/README.md。
+/docs/validation/**/*.png
+/docs/validation/**/*.jpg
+/docs/validation/**/*.jpeg
+/docs/validation/**/*.gif
+/docs/validation/**/*.webp
+/art_source/**/*.png
+/art_source/**/*.jpg
+/art_source/**/*.jpeg
+/art_source/**/*.webp
+/art_source/**/*.gif
+/art_source/**/*.mp4
+/art_source/**/*.mov
+/art_source/**/*.wav
+/art_source/**/*.ogg
+/art_source/**/*.glb
+/art_source/**/*.exr
+/art_source/**/*.psd
+/art_source/**/raw/**/*.json
+/art_source/**/*_records/**/*.json
+/art_source/**/.unpacked*
+tests/support/text_overflow.cfg
+# 开源公开仓零 LFS：以下大体积新制资产由 tools/fetch_assets.py 从 GitHub Releases 拉取解压，不纳入 Git 跟踪
+content/art/hd2d/**/*.png
+content/art/hd2d/**/*.webp
+content/art/hd2d/**/*.nkp
+content/art/hd2d/**/*.glb
+content/art/hd2d/**/*.bin
+content/art/hd2d/sea/chunks/**
+content/art/shared/**/*.png
+content/art/shared/**/*.webp
+content/art/shared/**/*.ogv
+content/art/shared/**/*.nkp
+content/fonts/**/*.otf
+content/fonts/**/*.ttf
+content/fonts/**/*.woff2
+content/music/remaster/*.ogg

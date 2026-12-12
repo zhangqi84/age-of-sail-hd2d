@@ -1,0 +1,110 @@
+{
+  "spec": "docs/art/hd2d-battle-fx-particles.md",
+  "format": "海战粒子序列帧：hframes×vframes 网格，逐行从左到右播放；RGBA 直通透明。 播放参数（引擎 BattleFxParticles 按清单读，换序列帧只改图与清单）：quad_cells 公告板宽高（格）；anim_speed 一个粒子寿命内放几遍序列；lifetime 粒子寿命（秒）；blend 为 add 时叠加混合，mix 为普通透明。特效参数（§4.1）在代码取值表里，可在此写同名特效项覆盖。",
+  "license": "CC0 1.0（Unity Labs 原文：\"we release some of these sequences under CC0 license\"）；ember、glow 为本项目程序生成",
+  "source": "https://unity.com/blog/engine-platform/free-vfx-image-sequences-flipbooks",
+  "path_basis": "manifest_directory",
+  "assets": {
+    "flame": {
+      "id": "hd2d:fx:particle_flame",
+      "file": "flame.png",
+      "size": [
+        1024,
+        512
+      ],
+      "hframes": 16,
+      "vframes": 4,
+      "use": "着火（持续，叠加混合）",
+      "source": "Unity Labs 免费 VFX 序列帧 Flame02（Flame02-flipbooks.zip 里的 Flame02_16x4.tga，按原帧格缩小）",
+      "sha256": "b4a34683d5699ac07523050e8439fccafd8190873d7d67c0e786c0a2baaf9bc1",
+      "quad_cells": [
+        0.425,
+        0.85
+      ],
+      "lift": 0.4,
+      "anim_speed": 1.0,
+      "lifetime": 1.0,
+      "blend": "add"
+    },
+    "smoke_roll": {
+      "id": "hd2d:fx:particle_smoke_roll",
+      "file": "smoke_roll.png",
+      "size": [
+        768,
+        768
+      ],
+      "hframes": 8,
+      "vframes": 8,
+      "use": "第二轮：受损冒烟、火上黑烟、炮烟共用（普通透明；平均亮度 0.5，引擎用调制色定深浅，调制色 = 目标亮度 × 2）",
+      "quad_cells": [
+        0.82,
+        0.82
+      ],
+      "anim_speed": 0.8,
+      "lifetime": 3.2,
+      "blend": "mix",
+      "source": "Unity Labs 免费 VFX 序列帧 Cloud02（Cloud02_8x8.tga，每帧缩到 96 像素，明暗细节拉开 1.6 倍；art_source/hd2d/battle/fx_v2/bake_particles.py）",
+      "sha256": "ef19ce5d7aaba1f46d64812e1a0fb6bcdc7997b313324da974c75df3c78064bb"
+    },
+    "flash_burst": {
+      "id": "hd2d:fx:particle_flash_burst",
+      "file": "flash_burst.png",
+      "size": [
+        384,
+        256
+      ],
+      "hframes": 3,
+      "vframes": 2,
+      "use": "第二轮：炮口火光（叠加混合，只含火球段 6 帧）",
+      "quad_cells": [
+        1.1,
+        0.55
+      ],
+      "anim_speed": 1.0,
+      "lifetime": 0.32,
+      "blend": "add",
+      "source": "Unity Labs 免费 VFX 序列帧 Explosion01-light（Explosion01-light_5x5.tga 的前 6 帧，每帧 128 像素；art_source/hd2d/battle/fx_v2/bake_particles.py）",
+      "sha256": "b3c198a5e7f7b0fc02c1d748b0ce3a4a2fdbd92e67b9b3a7ee1e7061ac879a19"
+    },
+    "ember": {
+      "id": "hd2d:fx:particle_ember",
+      "file": "ember.png",
+      "size": [
+        32,
+        32
+      ],
+      "hframes": 1,
+      "vframes": 1,
+      "use": "第二轮：火星（叠加混合，白色，颜色由引擎给）",
+      "quad_cells": [
+        0.06,
+        0.06
+      ],
+      "anim_speed": 1.0,
+      "lifetime": 1.3,
+      "blend": "add",
+      "source": "程序生成（art_source/hd2d/battle/fx_v2/bake_particles.py）",
+      "sha256": "fc6f87d5f76604783d958629c134d10892c7938d884ef60d49e74c6136423fff"
+    },
+    "glow": {
+      "id": "hd2d:fx:particle_glow",
+      "file": "glow.png",
+      "size": [
+        64,
+        64
+      ],
+      "hframes": 1,
+      "vframes": 1,
+      "use": "第二轮：柔光（叠加混合，白色）：焰心、甲板与船身火光、炮口光晕",
+      "quad_cells": [
+        0.64,
+        0.64
+      ],
+      "anim_speed": 1.0,
+      "lifetime": 1.0,
+      "blend": "add",
+      "source": "程序生成（art_source/hd2d/battle/fx_v2/bake_particles.py）",
+      "sha256": "92eae38f17b31ad5257771148033dd41333e2001b61ebb22506558bf45c6d9d9"
+    }
+  }
+}

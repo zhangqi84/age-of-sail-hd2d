@@ -1,0 +1,70 @@
+{
+ "_comment": "HD-2D 海上 3D 木质玩具帆船船身贴图（用户 2026-10-20：让千问生成船的多视角高清图，当纹理按视角投影贴回模型）；参考图为 Blender 船身正交侧视、俯视渲染，种子 9194 起。",
+ "defaults": {
+  "steps": 40,
+  "width": 2048,
+  "height": 1024
+ },
+ "jobs": [
+  {
+   "id": "ship_side_0",
+   "params": {
+    "seed": 9194,
+    "refs": [
+     "art_source/hd2d/sea/s1/sea/models/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, untextured orthographic side elevation of a small wooden carrack hull (bow on the right, high stern castle on the left, small forecastle on the right). Repaint it keeping exactly the same silhouette, proportions and position in the frame, same straight side-on orthographic camera, as a refined high-detail texture of a hand-crafted wooden toy ship: warm honey-brown varnished wooden planks running horizontally with fine grain and dark seams, a darker tarred lower hull, two thin gold-painted wale stripes following the sheer line, a row of small square gun ports with red-painted lids, red-painted bulwarks with carved gold trim on the stern castle and forecastle, small carved windows on the stern castle. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_side_1",
+   "params": {
+    "seed": 9195,
+    "refs": [
+     "art_source/hd2d/sea/s1/sea/models/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, untextured orthographic side elevation of a small wooden carrack hull (bow on the right, high stern castle on the left, small forecastle on the right). Repaint it keeping exactly the same silhouette, proportions and position in the frame, same straight side-on orthographic camera, as a refined high-detail texture of a hand-crafted wooden toy ship: warm honey-brown varnished wooden planks running horizontally with fine grain and dark seams, a darker tarred lower hull, two thin gold-painted wale stripes following the sheer line, a row of small square gun ports with red-painted lids, red-painted bulwarks with carved gold trim on the stern castle and forecastle, small carved windows on the stern castle. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_side_2",
+   "params": {
+    "seed": 9196,
+    "refs": [
+     "art_source/hd2d/sea/s1/sea/models/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, untextured orthographic side elevation of a small wooden carrack hull (bow on the right, high stern castle on the left, small forecastle on the right). Repaint it keeping exactly the same silhouette, proportions and position in the frame, same straight side-on orthographic camera, as a refined high-detail texture of a hand-crafted wooden toy ship: warm honey-brown varnished wooden planks running horizontally with fine grain and dark seams, a darker tarred lower hull, two thin gold-painted wale stripes following the sheer line, a row of small square gun ports with red-painted lids, red-painted bulwarks with carved gold trim on the stern castle and forecastle, small carved windows on the stern castle. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_top_0",
+   "params": {
+    "seed": 9197,
+    "refs": [
+     "art_source/hd2d/sea/s1/sea/models/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, untextured orthographic top-down plan view of a small wooden carrack hull (bow pointing right, stern castle on the left, forecastle on the right). Repaint it keeping exactly the same outline, proportions and position in the frame, same straight top-down orthographic camera, as a refined high-detail texture of a hand-crafted wooden toy ship deck: light honey wooden deck planks running lengthwise with fine grain and dark seams, a gold-painted rail along the edge, a small cargo hatch with a grating amidships, coiled ropes, the raised stern castle and forecastle decks with red-painted railings. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_top_1",
+   "params": {
+    "seed": 9198,
+    "refs": [
+     "art_source/hd2d/sea/s1/sea/models/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, untextured orthographic top-down plan view of a small wooden carrack hull (bow pointing right, stern castle on the left, forecastle on the right). Repaint it keeping exactly the same outline, proportions and position in the frame, same straight top-down orthographic camera, as a refined high-detail texture of a hand-crafted wooden toy ship deck: light honey wooden deck planks running lengthwise with fine grain and dark seams, a gold-painted rail along the edge, a small cargo hatch with a grating amidships, coiled ropes, the raised stern castle and forecastle decks with red-painted railings. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_top_2",
+   "params": {
+    "seed": 9199,
+    "refs": [
+     "art_source/hd2d/sea/s1/sea/models/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, untextured orthographic top-down plan view of a small wooden carrack hull (bow pointing right, stern castle on the left, forecastle on the right). Repaint it keeping exactly the same outline, proportions and position in the frame, same straight top-down orthographic camera, as a refined high-detail texture of a hand-crafted wooden toy ship deck: light honey wooden deck planks running lengthwise with fine grain and dark seams, a gold-painted rail along the edge, a small cargo hatch with a grating amidships, coiled ropes, the raised stern castle and forecastle decks with red-painted railings. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no water, plain flat dark brown background, no text."
+   }
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+  "_comment": "RC-457 王宫城堡贴图，方向 B（45760–45771）。由 art_source/hd2d/city_castle/make_jobs.py 生成。",
+  "defaults": {
+    "steps": 40
+  },
+  "jobs": [
+    {
+      "id": "north_europe_mat_castle_wall_a",
+      "params": {
+        "seed": 45760,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of the wall of a Norman royal castle like the White Tower of the Tower of London: pale grey-white limestone ashlar, large squared blocks about 60 centimeters long and 30 centimeters tall laid in regular horizontal courses with staggered joints, thin darker grey mortar joints, slight weathering streaks and a few slightly warmer or cooler blocks, clearly textured, cool off-white, no windows. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_castle_wall_b",
+      "params": {
+        "seed": 45761,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of the wall of a Norman royal castle like the White Tower of the Tower of London: pale grey-white limestone ashlar, large squared blocks about 60 centimeters long and 30 centimeters tall laid in regular horizontal courses with staggered joints, thin darker grey mortar joints, slight weathering streaks and a few slightly warmer or cooler blocks, clearly textured, cool off-white, no windows. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_castle_walk_a",
+      "params": {
+        "seed": 45762,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: seen straight from above: the paved wall-walk on top of a medieval castle wall: worn grey stone flagstones of mixed rectangular sizes about 50 to 80 centimeters, laid in rows, narrow dark joints, slightly darker and cooler grey than limestone walls, a little lichen. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_castle_walk_b",
+      "params": {
+        "seed": 45763,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: seen straight from above: the paved wall-walk on top of a medieval castle wall: worn grey stone flagstones of mixed rectangular sizes about 50 to 80 centimeters, laid in rows, narrow dark joints, slightly darker and cooler grey than limestone walls, a little lichen. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_castle_cap_a",
+      "params": {
+        "seed": 45764,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of the face of a castle battlement merlon: three courses of pale grey-white limestone ashlar blocks topped by one continuous course of thicker flat coping stones along the top edge, slightly lighter than the blocks below, thin dark joints. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_castle_cap_b",
+      "params": {
+        "seed": 45765,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of the face of a castle battlement merlon: three courses of pale grey-white limestone ashlar blocks topped by one continuous course of thicker flat coping stones along the top edge, slightly lighter than the blocks below, thin dark joints. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_decal_castle_window_a",
+      "params": {
+        "seed": 45766,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, for a 16th-century English royal castle of pale grey-white limestone: a tall narrow Gothic pointed-arch lancet window: a pale limestone surround of dressed stone blocks with a pointed arch top, deep blue leaded glass divided into small diamond panes by thin dark lead lines, a few panes lighter blue, about 1 meter wide and 1.8 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Draw ONLY the door or window unit itself as a cut-out game sprite: its own frame is the outermost part of the drawing. There is no wall, no stones, no plaster and no bricks anywhere around it; everything outside the frame is transparent. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "north_europe_decal_castle_window_b",
+      "params": {
+        "seed": 45767,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, for a 16th-century English royal castle of pale grey-white limestone: a tall narrow Gothic pointed-arch lancet window: a pale limestone surround of dressed stone blocks with a pointed arch top, deep blue leaded glass divided into small diamond panes by thin dark lead lines, a few panes lighter blue, about 1 meter wide and 1.8 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Draw ONLY the door or window unit itself as a cut-out game sprite: its own frame is the outermost part of the drawing. There is no wall, no stones, no plaster and no bricks anywhere around it; everything outside the frame is transparent. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "north_europe_decal_castle_slit_a",
+      "params": {
+        "seed": 45768,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, for a 16th-century English royal castle of pale grey-white limestone: a medieval cross-shaped arrow slit (cruciform arrow loop): a narrow dark vertical slot crossed by a shorter horizontal slot, both ends slightly widened, cut in a single pale limestone slab with a thin dressed stone border, about 80 centimeters square. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Draw ONLY the door or window unit itself as a cut-out game sprite: its own frame is the outermost part of the drawing. There is no wall, no stones, no plaster and no bricks anywhere around it; everything outside the frame is transparent. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "north_europe_decal_castle_slit_b",
+      "params": {
+        "seed": 45769,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, for a 16th-century English royal castle of pale grey-white limestone: a medieval cross-shaped arrow slit (cruciform arrow loop): a narrow dark vertical slot crossed by a shorter horizontal slot, both ends slightly widened, cut in a single pale limestone slab with a thin dressed stone border, about 80 centimeters square. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Draw ONLY the door or window unit itself as a cut-out game sprite: its own frame is the outermost part of the drawing. There is no wall, no stones, no plaster and no bricks anywhere around it; everything outside the frame is transparent. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "north_europe_decal_castle_gate_a",
+      "params": {
+        "seed": 45770,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, for a 16th-century English royal castle of pale grey-white limestone: a castle gate: a pair of heavy dark oak plank door leaves filling a round-headed arch, vertical boards studded with rows of iron nails, long black iron strap hinges, a large iron ring handle on each leaf, surrounded by a pale limestone arch of wedge-shaped voussoir stones with a keystone, about 2.6 meters wide and 3.4 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Draw ONLY the door or window unit itself as a cut-out game sprite: its own frame is the outermost part of the drawing. There is no wall, no stones, no plaster and no bricks anywhere around it; everything outside the frame is transparent. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "north_europe_decal_castle_gate_b",
+      "params": {
+        "seed": 45771,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, for a 16th-century English royal castle of pale grey-white limestone: a castle gate: a pair of heavy dark oak plank door leaves filling a round-headed arch, vertical boards studded with rows of iron nails, long black iron strap hinges, a large iron ring handle on each leaf, surrounded by a pale limestone arch of wedge-shaped voussoir stones with a keystone, about 2.6 meters wide and 3.4 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Draw ONLY the door or window unit itself as a cut-out game sprite: its own frame is the outermost part of the drawing. There is no wall, no stones, no plaster and no bricks anywhere around it; everything outside the frame is transparent. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

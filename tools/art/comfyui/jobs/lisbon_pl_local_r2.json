@@ -1,0 +1,60 @@
+{
+ "_comment": "里斯本立面本地对照第 2 轮（用户 2026-10-19：提示词多写细节看本地还有没有提升）：同草图作参考，提示词加墙面质感、做旧、门窗细节与点缀；种子 8970–8973。",
+ "defaults": {
+  "steps": 40
+ },
+ "jobs": [
+  {
+   "id": "lispl2_house1f_0",
+   "params": {
+    "seed": 8970,
+    "width": 1152,
+    "height": 896,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up exactly 4x with nearest-neighbour, every pixel a crisp 4x4 block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/lisbon/pixellab_trial/facades/house1f_sketch4x.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, window, plaque and opening at exactly the same position and size, but redraw everything with rich detail. 16th century Lisbon, Portugal, sunny Mediterranean town. The wall is thick whitewashed lime plaster, warm off-white, with visible hand-trowelled texture: faint horizontal brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing irregular grey and ochre rubble stone underneath, faint greenish-brown water stains streaking down below the windowsills and the eave, darker grime and splashed mud along the bottom. Every door and window has a thick frame of carved pale limestone blocks with a slightly projecting sill and lintel, with chipped corners and soft shadows inside the reveal. Windows have small leaded glass panes catching a cool blue sky reflection, and dark green louvered wooden shutters with visible slats, iron hinges and a little peeling paint. Doors are heavy dark oak planks with rows of black iron studs, a wrought iron ring knocker, a worn stone threshold step. A low plinth of ochre-washed stone runs along the base. Along the top edge a row of curved red terracotta roof tiles overhangs as an eave, with dark shadow underneath. Lively details: a wrought iron lantern on a curly bracket, a small square panel of blue and white azulejo tiles, terracotta flower pots with red geraniums on a sill and by the door, a climbing vine with small leaves on one corner, a few weeds at the foot of the wall. The building is a single-story whitewashed fisherman house: one central dark oak door with a limestone frame, one small shuttered window on each side of the door, a coil of fishing net and a wicker basket leaning by the door."
+   }
+  },
+  {
+   "id": "lispl2_house1f_1",
+   "params": {
+    "seed": 8971,
+    "width": 1152,
+    "height": 896,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up exactly 4x with nearest-neighbour, every pixel a crisp 4x4 block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/lisbon/pixellab_trial/facades/house1f_sketch4x.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, window, plaque and opening at exactly the same position and size, but redraw everything with rich detail. 16th century Lisbon, Portugal, sunny Mediterranean town. The wall is thick whitewashed lime plaster, warm off-white, with visible hand-trowelled texture: faint horizontal brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing irregular grey and ochre rubble stone underneath, faint greenish-brown water stains streaking down below the windowsills and the eave, darker grime and splashed mud along the bottom. Every door and window has a thick frame of carved pale limestone blocks with a slightly projecting sill and lintel, with chipped corners and soft shadows inside the reveal. Windows have small leaded glass panes catching a cool blue sky reflection, and dark green louvered wooden shutters with visible slats, iron hinges and a little peeling paint. Doors are heavy dark oak planks with rows of black iron studs, a wrought iron ring knocker, a worn stone threshold step. A low plinth of ochre-washed stone runs along the base. Along the top edge a row of curved red terracotta roof tiles overhangs as an eave, with dark shadow underneath. Lively details: a wrought iron lantern on a curly bracket, a small square panel of blue and white azulejo tiles, terracotta flower pots with red geraniums on a sill and by the door, a climbing vine with small leaves on one corner, a few weeds at the foot of the wall. The building is a single-story whitewashed fisherman house: one central dark oak door with a limestone frame, one small shuttered window on each side of the door, a coil of fishing net and a wicker basket leaning by the door."
+   }
+  },
+  {
+   "id": "lispl2_bank_0",
+   "params": {
+    "seed": 8972,
+    "width": 1920,
+    "height": 1312,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up exactly 4x with nearest-neighbour, every pixel a crisp 4x4 block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/lisbon/pixellab_trial/facades/bank_sketch4x.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, window, plaque and opening at exactly the same position and size, but redraw everything with rich detail. 16th century Lisbon, Portugal, sunny Mediterranean town. The wall is thick whitewashed lime plaster, warm off-white, with visible hand-trowelled texture: faint horizontal brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing irregular grey and ochre rubble stone underneath, faint greenish-brown water stains streaking down below the windowsills and the eave, darker grime and splashed mud along the bottom. Every door and window has a thick frame of carved pale limestone blocks with a slightly projecting sill and lintel, with chipped corners and soft shadows inside the reveal. Windows have small leaded glass panes catching a cool blue sky reflection, and dark green louvered wooden shutters with visible slats, iron hinges and a little peeling paint. Doors are heavy dark oak planks with rows of black iron studs, a wrought iron ring knocker, a worn stone threshold step. A low plinth of ochre-washed stone runs along the base. Along the top edge a row of curved red terracotta roof tiles overhangs as an eave, with dark shadow underneath. Lively details: a wrought iron lantern on a curly bracket, a small square panel of blue and white azulejo tiles, terracotta flower pots with red geraniums on a sill and by the door, a climbing vine with small leaves on one corner, a few weeds at the foot of the wall. The building is a two-story merchant counting house: upper floor with two round-arched windows framed in limestone voussoirs and a carved limestone coat of arms plaque with a crown between them; ground floor with a large round-arched limestone doorway in the centre with a studded double door, and one barred shuttered window on each side; a thin limestone string course separates the floors; a hanging wrought iron sign bracket."
+   }
+  },
+  {
+   "id": "lispl2_bank_1",
+   "params": {
+    "seed": 8973,
+    "width": 1920,
+    "height": 1312,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up exactly 4x with nearest-neighbour, every pixel a crisp 4x4 block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/lisbon/pixellab_trial/facades/bank_sketch4x.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, window, plaque and opening at exactly the same position and size, but redraw everything with rich detail. 16th century Lisbon, Portugal, sunny Mediterranean town. The wall is thick whitewashed lime plaster, warm off-white, with visible hand-trowelled texture: faint horizontal brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing irregular grey and ochre rubble stone underneath, faint greenish-brown water stains streaking down below the windowsills and the eave, darker grime and splashed mud along the bottom. Every door and window has a thick frame of carved pale limestone blocks with a slightly projecting sill and lintel, with chipped corners and soft shadows inside the reveal. Windows have small leaded glass panes catching a cool blue sky reflection, and dark green louvered wooden shutters with visible slats, iron hinges and a little peeling paint. Doors are heavy dark oak planks with rows of black iron studs, a wrought iron ring knocker, a worn stone threshold step. A low plinth of ochre-washed stone runs along the base. Along the top edge a row of curved red terracotta roof tiles overhangs as an eave, with dark shadow underneath. Lively details: a wrought iron lantern on a curly bracket, a small square panel of blue and white azulejo tiles, terracotta flower pots with red geraniums on a sill and by the door, a climbing vine with small leaves on one corner, a few weeds at the foot of the wall. The building is a two-story merchant counting house: upper floor with two round-arched windows framed in limestone voussoirs and a carved limestone coat of arms plaque with a crown between them; ground floor with a large round-arched limestone doorway in the centre with a studded double door, and one barred shuttered window on each side; a thin limestone string course separates the floors; a hanging wrought iron sign bracket."
+   }
+  }
+ ]
+}

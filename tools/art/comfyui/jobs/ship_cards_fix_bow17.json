@@ -1,0 +1,57 @@
+{
+  "_comment": "中国式帆船补船头横板（横竖两版），种子 25977–25980。由 art_source/ui/ship_cards/make_jobs.py --fix-bow 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "ship_card_17_c",
+      "params": {
+        "seed": 25977,
+        "width": 1664,
+        "height": 928,
+        "prompt": "Keep image 1 exactly the same in every detail: the same junk, sails, rigging, red hull, eye, windows, sea, sky, light and composition. Fix only the bow at the left end of the hull: it is open and shows the inside of the hull. Close it with a solid flat transom wall of red-painted wooden planks with gold trim, the same height as the hull sides, so the hull is a fully closed box at the bow and no interior is visible. No text.",
+        "refs": [
+          "art_source/ui/ship_cards/raw/ship_card_17_b_s25387.png"
+        ]
+      }
+    },
+    {
+      "id": "ship_card_17_d",
+      "params": {
+        "seed": 25978,
+        "width": 1664,
+        "height": 928,
+        "prompt": "Keep image 1 exactly the same in every detail: the same junk, sails, rigging, red hull, eye, windows, sea, sky, light and composition. Fix only the bow at the left end of the hull: it is open and shows the inside of the hull. Close it with a solid flat transom wall of red-painted wooden planks with gold trim, the same height as the hull sides, so the hull is a fully closed box at the bow and no interior is visible. No text.",
+        "refs": [
+          "art_source/ui/ship_cards/raw/ship_card_17_b_s25387.png"
+        ]
+      }
+    },
+    {
+      "id": "ship_card_v_17_b",
+      "params": {
+        "seed": 25979,
+        "width": 960,
+        "height": 1280,
+        "prompt": "Keep image 1 exactly the same in every detail: the same junk, sails, rigging, red hull, eye, windows, sea, sky, light and composition. Fix only the bow at the left end of the hull: it is open and shows the inside of the hull. Close it with a solid flat transom wall of red-painted wooden planks with gold trim, the same height as the hull sides, so the hull is a fully closed box at the bow and no interior is visible. No text.",
+        "refs": [
+          "art_source/ui/ship_cards/raw/ship_card_v_17_a_s25931.png"
+        ]
+      }
+    },
+    {
+      "id": "ship_card_v_17_c",
+      "params": {
+        "seed": 25980,
+        "width": 960,
+        "height": 1280,
+        "prompt": "Keep image 1 exactly the same in every detail: the same junk, sails, rigging, red hull, eye, windows, sea, sky, light and composition. Fix only the bow at the left end of the hull: it is open and shows the inside of the hull. Close it with a solid flat transom wall of red-painted wooden planks with gold trim, the same height as the hull sides, so the hull is a fully closed box at the bow and no interior is visible. No text.",
+        "refs": [
+          "art_source/ui/ship_cards/raw/ship_card_v_17_a_s25931.png"
+        ]
+      }
+    }
+  ]
+}

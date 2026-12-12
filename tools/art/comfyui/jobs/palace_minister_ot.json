@@ -1,0 +1,40 @@
+{
+  "_comment": "RC-351 奥斯曼维齐尔样张 2 方向 × 2 种子，种子 32044–32047。由 art_source/facilities/20261121_palace_minister/make_jobs.py ottoman 生成。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "style": "This is an RGBA format image with transparency. Semi-realistic anime character portrait for a historical age-of-sail video game dialogue screen, half-body bust framed from the top of the head down to the hips, the whole head and hair inside the frame with a little margin. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric, leather and metal textures; warm soft lighting from the upper left. Early 16th-century Ottoman imperial court clothing of Istanbul, modest and fully clothed. The character's body is turned slightly toward the left of the image and the eyes look toward the left of the image.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "palace_minister_ot_a_grand_vizier_1",
+      "params": {
+        "seed": 32044,
+        "prompt": "A venerable Ottoman grand vizier in his sixties, light olive skin, a long full grey-white beard, a very large rounded white kavuk turban, a heavy dark green brocade kaftan lined and collared with brown sable fur over a cream silk inner robe, a wide sash, holding a rolled imperial firman with a red silk cord and a gold seal. No crown, no tiara. No text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "palace_minister_ot_a_grand_vizier_2",
+      "params": {
+        "seed": 32045,
+        "prompt": "A venerable Ottoman grand vizier in his sixties, light olive skin, a long full grey-white beard, a very large rounded white kavuk turban, a heavy dark green brocade kaftan lined and collared with brown sable fur over a cream silk inner robe, a wide sash, holding a rolled imperial firman with a red silk cord and a gold seal. No crown, no tiara. No text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "palace_minister_ot_b_vizier_1",
+      "params": {
+        "seed": 32046,
+        "prompt": "A shrewd Ottoman vizier in his late forties, light olive skin, a neatly trimmed black beard with grey streaks, a tall white turban wrapped around a red cap, a deep crimson silk kaftan with long hanging sleeves and an ermine collar over a gold-embroidered inner robe, a jewelled sash, holding a leather document case and a string of prayer beads. No crown, no tiara. No text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "palace_minister_ot_b_vizier_2",
+      "params": {
+        "seed": 32047,
+        "prompt": "A shrewd Ottoman vizier in his late forties, light olive skin, a neatly trimmed black beard with grey streaks, a tall white turban wrapped around a red cap, a deep crimson silk kaftan with long hanging sleeves and an ermine collar over a gold-embroidered inner robe, a jewelled sash, holding a leather document case and a string of prayer beads. No crown, no tiara. No text or letters. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

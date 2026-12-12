@@ -1,0 +1,963 @@
+{
+  "_comment": "发现物与海上事件量产第二轮（NAV-13）：方卡 98 全部重出、全幅 4 张、海上事件 4 张，修正人物与船只闯入（种子 21000 起，#246）。由 make_jobs.py r2 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "disc_0",
+      "params": {
+        "seed": 21000,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 斯通亨奇列石（英格兰南部（索尔兹伯里平原））—— 晨雾草原上的环状巨石阵，立柱与横梁剪影。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_1",
+      "params": {
+        "seed": 21001,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 罗塞塔石（埃及尼罗河口（罗塞塔））—— 半埋沙中的黑色玄武岩石碑，碑面刻着三段不同的古老刻纹（只是纹样，不是可读的文字）。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_2",
+      "params": {
+        "seed": 21002,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 金字塔（埃及开罗（吉萨））—— 夕照下的吉萨大金字塔与沙丘。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_3",
+      "params": {
+        "seed": 21003,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A creature illustration of a legendary beast alone in the wild: 大鳄鱼（尼罗河中游（努比亚））—— 河岸泥滩上张开巨口的大鳄鱼，近景压迫感。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_4",
+      "params": {
+        "seed": 21004,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 努比亚金字塔（苏丹（努比亚））—— 沙漠中成群的尖陡小金字塔。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_5",
+      "params": {
+        "seed": 21005,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of a natural wonder with nobody around: 德西塞大瀑布（埃塞俄比亚（青尼罗河源头））—— 雾气弥漫的宽幅瀑布与彩虹。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_6",
+      "params": {
+        "seed": 21006,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A respectful ethnographic illustration of local people in their own homeland: 努瓦人（尼罗河上游（南苏丹））—— 全身涂白灰的摔跤手对峙。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Only the local people themselves, no European sailors or explorers, no ships."
+      }
+    },
+    {
+      "id": "disc_7",
+      "params": {
+        "seed": 21007,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A creature illustration of a legendary beast alone in the wild: 禽龙（东非内陆（坦噶尼喀一带））—— 岩壁上展翼嘶叫的翼龙状怪鸟。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_8",
+      "params": {
+        "seed": 21008,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of a natural wonder with nobody around: 维多利亚湖（东非（维多利亚湖））—— 辽阔湖面与远处湖口瀑布。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_9",
+      "params": {
+        "seed": 21009,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 迪欧哥石碑（西非刚果河口）—— 刚果河口岬角上立着一根朴素的方形石柱（padrão），顶端是一个小石十字架，没有雕像。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_10",
+      "params": {
+        "seed": 21010,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A respectful ethnographic illustration of local people in their own homeland: 都根人（西非内陆（尼日尔河湾，马里））—— 夜空下戴面具的多贡人与天狼星。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Only the local people themselves, no European sailors or explorers, no ships."
+      }
+    },
+    {
+      "id": "disc_11",
+      "params": {
+        "seed": 21011,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A respectful ethnographic illustration of local people in their own homeland: 马察意人（西非草原）—— 草原上持矛的高大战士。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Only the local people themselves, no European sailors or explorers, no ships."
+      }
+    },
+    {
+      "id": "disc_12",
+      "params": {
+        "seed": 21012,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 犰狳（中非（刚果盆地南缘））—— 蜷成一团的鳞甲小兽（犰狳/穿山甲状）。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_13",
+      "params": {
+        "seed": 21013,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A creature illustration of a legendary beast alone in the wild: 蛇颈龙（中非内陆湖（原文“提雷湖”））—— 湖面伸出长颈的蛇颈龙状巨兽。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_14",
+      "params": {
+        "seed": 21014,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A respectful ethnographic illustration of local people in their own homeland: 矮黑人（中非热带雨林）—— 雨林中持弓的矮小猎人。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Only the local people themselves, no European sailors or explorers, no ships."
+      }
+    },
+    {
+      "id": "disc_15",
+      "params": {
+        "seed": 21015,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A respectful ethnographic illustration of local people in their own homeland: 丛林人（南部非洲（卡拉哈里））—— 荒原上拉弓的布须曼猎人。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Only the local people themselves, no European sailors or explorers, no ships."
+      }
+    },
+    {
+      "id": "disc_16",
+      "params": {
+        "seed": 21016,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 迪亚士石碑（南非好望角）—— 好望角海角岩顶上立着一根朴素的方形石柱（padrão），顶端是一个小石十字架，没有雕像，背景惊涛。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_17",
+      "params": {
+        "seed": 21017,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A respectful ethnographic illustration of local people in their own homeland: 霍屯督人（南部非洲）—— 村落前热情迎客的土著。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Only the local people themselves, no European sailors or explorers, no ships."
+      }
+    },
+    {
+      "id": "disc_18",
+      "params": {
+        "seed": 21018,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 人面兽（东非沿岸（索马里一带））—— 树上红脸长须的猴（山魈状）。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_19",
+      "params": {
+        "seed": 21019,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 渡渡鸟（毛里求斯岛）—— 海岛林地上蹒跚的渡渡鸟。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_20",
+      "params": {
+        "seed": 21020,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 变色龙（马达加斯加）—— 枝头伸舌捕虫的变色龙特写。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_21",
+      "params": {
+        "seed": 21021,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A botanical illustration of a plant in its natural habitat: 纸莎草纸（尼罗河三角洲）—— 水边茂密的纸莎草丛与一张纸莎草纸。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_22",
+      "params": {
+        "seed": 21022,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of a natural wonder with nobody around: 燃水（波斯湾沿岸沙漠）—— 沙地渗出的黑色油池燃起火焰。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_23",
+      "params": {
+        "seed": 21023,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 摩亨约达罗（印度河流域（信德））—— 土丘上的砖砌城址与佛塔残迹。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_24",
+      "params": {
+        "seed": 21024,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 眼镜王蛇（印度西岸）—— 竖起颈部扇形的眼镜王蛇。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_25",
+      "params": {
+        "seed": 21025,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A respectful ethnographic illustration of local people in their own homeland: 矮人（东南亚山地（缅甸一带））—— 脸绘对称花纹的山地族人。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Only the local people themselves, no European sailors or explorers, no ships."
+      }
+    },
+    {
+      "id": "disc_26",
+      "params": {
+        "seed": 21026,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 释迦牟尼佛像（暹罗（大城一带））—— 金色坐佛与暹罗式佛塔。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_27",
+      "params": {
+        "seed": 21027,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 犀鸟（中南半岛雨林）—— 雨林枝头的犀鸟。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_28",
+      "params": {
+        "seed": 21028,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 吴哥窟（柬埔寨（吴哥））—— 护城河倒影中的吴哥窟五塔。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_29",
+      "params": {
+        "seed": 21029,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 迦陵频伽（中国南部（广东一带））—— 云中展翅歌唱的人面鸟身神鸟（迦陵频伽），佛教壁画般的华丽羽毛。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_30",
+      "params": {
+        "seed": 21030,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A botanical illustration of a plant in its natural habitat: 冬虫夏草（中国西部（青藏一带））—— 雪地上从虫体长出的细草特写。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_31",
+      "params": {
+        "seed": 21031,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 登吕遗迹（日本（静冈，登吕））—— 水田旁的高床式谷仓与村落。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_32",
+      "params": {
+        "seed": 21032,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A respectful ethnographic illustration of local people in their own homeland: 剥鬼（日本东北（男鹿））—— 戴鬼面、披蓑衣的生剥鬼闯入民宅。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Only the local people themselves, no European sailors or explorers, no ships."
+      }
+    },
+    {
+      "id": "disc_33",
+      "params": {
+        "seed": 21033,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 乾陵（中国陕西（乾县））—— 依山陵墓与神道石像。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_34",
+      "params": {
+        "seed": 21034,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 万里长城（中国北方）—— 连绵山脊上的长城与烽火台。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_35",
+      "params": {
+        "seed": 21035,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 刺猬（中国华北）—— 蜷成刺球的刺猬。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_36",
+      "params": {
+        "seed": 21036,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 熊猫（中国四川山区）—— 竹林中啃竹的大熊猫。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_37",
+      "params": {
+        "seed": 21037,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 候鸽（北美东部（五大湖以东））—— 遮天蔽日的旅鸽鸟群。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_38",
+      "params": {
+        "seed": 21038,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A respectful ethnographic illustration of local people in their own homeland: 印第安人（北美东部林地）—— 羽冠与鹿皮衣的北美原住民猎人。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Only the local people themselves, no European sailors or explorers, no ships."
+      }
+    },
+    {
+      "id": "disc_39",
+      "params": {
+        "seed": 21039,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A still-life illustration of one treasure object shown alone: 翡翠面具（墨西哥湾南岸（尤卡坦一带））—— 单独放在幽暗石墓龛里的一副玛雅翡翠拼嵌面具，没有人佩戴，绿玉碎片拼成，贝壳与黑曜石眼睛，微微发光。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_40",
+      "params": {
+        "seed": 21040,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of a natural wonder with nobody around: 瓜达维达湖（南美北部（哥伦比亚））—— 群山环抱的圆形火山湖，湖心漂着一只空的芦苇筏，筏上放着金器，水面泛着金光。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_41",
+      "params": {
+        "seed": 21041,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A botanical illustration of a plant in its natural habitat: 仙人掌（墨西哥北部沙漠）—— 荒漠中的柱状仙人掌。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_42",
+      "params": {
+        "seed": 21042,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A creature illustration of a legendary beast alone in the wild: 鬣蜥（中美洲）—— 岩石上晒太阳的鬣蜥。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_43",
+      "params": {
+        "seed": 21043,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A botanical illustration of a plant in its natural habitat: 捕蝇草（北美东南（卡罗来纳））—— 正在合拢夹住昆虫的捕蝇草特写。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_44",
+      "params": {
+        "seed": 21044,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of a natural wonder with nobody around: 尼亚加拉大瀑布（北美五大湖（尼亚加拉））—— 马蹄形宽瀑与水雾。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_45",
+      "params": {
+        "seed": 21045,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A botanical illustration of a plant in its natural habitat: 王莲（亚马逊河流域）—— 河面巨大的王莲叶与花。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_46",
+      "params": {
+        "seed": 21046,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A creature illustration of a legendary beast alone in the wild: 森蚺（亚马逊河流域）—— 水边缠绕猎物的巨蟒。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_47",
+      "params": {
+        "seed": 21047,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of a natural wonder with nobody around: 亚马逊河大潮（亚马逊河口）—— 河口涌来的巨浪潮头。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_48",
+      "params": {
+        "seed": 21048,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 髭龟（亚马逊流域）—— 水中带刺甲壳的怪龟。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_49",
+      "params": {
+        "seed": 21049,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A still-life illustration of one treasure object shown alone: 苇草筏（南美北部内河）—— 河上挂方帆的芦苇筏。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers."
+      }
+    },
+    {
+      "id": "disc_50",
+      "params": {
+        "seed": 21050,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A botanical illustration of a plant in its natural habitat: 颠茄（亚马逊流域）—— 祭坛上的球形仙人掌与烟雾。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_51",
+      "params": {
+        "seed": 21051,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 狼蛛（亚马逊流域）—— 树干上的大狼蛛特写。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_52",
+      "params": {
+        "seed": 21052,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A respectful ethnographic illustration of local people in their own homeland: 亚马逊女族人（亚马逊河深处）—— 密林中拉弓的女战士。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Only the local people themselves, no European sailors or explorers, no ships."
+      }
+    },
+    {
+      "id": "disc_53",
+      "params": {
+        "seed": 21053,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 金蛙（南美北部雨林）—— 叶面上的金色小蛙。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_54",
+      "params": {
+        "seed": 21054,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 巨嘴鸟（巴西南部）—— 枝头巨嘴鸟侧影。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_55",
+      "params": {
+        "seed": 21055,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A still-life illustration of one treasure object shown alone: 怪兽泥像（巴西南部）—— 粗犷的大头獠牙泥塑。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_56",
+      "params": {
+        "seed": 21056,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A creature illustration of a legendary beast alone in the wild: 大树懒（南美（巴西南部））—— 林间直立的巨型地懒。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_57",
+      "params": {
+        "seed": 21057,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 食蚁兽（南美（巴西））—— 蚁冢前伸舌的大食蚁兽。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_58",
+      "params": {
+        "seed": 21058,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 莱昂企鹅（南美南端（麦哲伦海峡））—— 礁岸上成群的企鹅。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_59",
+      "params": {
+        "seed": 21059,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 吸血蝙蝠（南美南部）—— 夜色中掠过的吸血蝙蝠。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_60",
+      "params": {
+        "seed": 21060,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of a natural wonder with nobody around: 的的喀喀湖（南美安第斯（的的喀喀湖））—— 高原湖面与芦苇船。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers."
+      }
+    },
+    {
+      "id": "disc_61",
+      "params": {
+        "seed": 21061,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 瓦田索神坛遗迹（南美安第斯（秘鲁））—— 阶梯神殿与登顶石阶。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_62",
+      "params": {
+        "seed": 21062,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A still-life illustration of one treasure object shown alone: 梯拉可拓神像（南美北部（安第斯北段））—— 精雕的神像近景。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_63",
+      "params": {
+        "seed": 21063,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 巨型石球（中美洲（哥斯达黎加））—— 林间空地上的巨大石球。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_64",
+      "params": {
+        "seed": 21064,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A still-life illustration of one treasure object shown alone: 马尔尼克壁画（中美洲（危地马拉一带））—— 神殿内墙上的彩色玛雅壁画。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_65",
+      "params": {
+        "seed": 21065,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A still-life illustration of one treasure object shown alone: 波波儒手抄本（尤卡坦半岛）—— 摊开在石台上的玛雅折页树皮抄本，页面是彩色的图形与几何纹样。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_66",
+      "params": {
+        "seed": 21066,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A still-life illustration of one treasure object shown alone: 水晶人头（墨西哥（尤卡坦以西））—— 昏暗祭坛上的水晶头骨。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_67",
+      "params": {
+        "seed": 21067,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 石头像（墨西哥中部（特诺奇蒂特兰））—— 巨大石雕头像。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_68",
+      "params": {
+        "seed": 21068,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A still-life illustration of one treasure object shown alone: 太阳石（墨西哥中部）—— 阿兹特克太阳历石正面。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_69",
+      "params": {
+        "seed": 21069,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 毒蜥（北美西南（墨西哥北部））—— 岩石上的希拉毒蜥。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_70",
+      "params": {
+        "seed": 21070,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 北美野牛（北美大平原）—— 大平原上的野牛群。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_71",
+      "params": {
+        "seed": 21071,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 土拨鼠（北美西部草原）—— 洞口直立张望的土拨鼠。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_72",
+      "params": {
+        "seed": 21072,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 波拉布德佛殿（爪哇岛）—— 雨林火山前的婆罗浮屠。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_73",
+      "params": {
+        "seed": 21073,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A creature illustration of a legendary beast alone in the wild: 网纹蟒蛇（东南亚（爪哇））—— 缠在树上的网纹蟒。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_74",
+      "params": {
+        "seed": 21074,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A creature illustration of a legendary beast alone in the wild: 科摩多岛巨蜥（东南亚（科莫多岛））—— 海岛岩地上的科莫多巨蜥。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_75",
+      "params": {
+        "seed": 21075,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A respectful ethnographic illustration of local people in their own homeland: 阿波吉尼人（东南亚（小巽他群岛一带，原文“阿波吉尼人”））—— 密林中持武器的部落战士剪影。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Only the local people themselves, no European sailors or explorers, no ships."
+      }
+    },
+    {
+      "id": "disc_76",
+      "params": {
+        "seed": 21076,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 折鳃蜥（澳洲北部）—— 张开颈膜直立的伞蜥。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_77",
+      "params": {
+        "seed": 21077,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of a natural wonder with nobody around: 变色岩（澳洲中部）—— 荒原上被夕阳染红的巨岩。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_78",
+      "params": {
+        "seed": 21078,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 塔斯马尼魔鬼（塔斯马尼亚）—— 岩洞口龇牙的袋獾。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_79",
+      "params": {
+        "seed": 21079,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 考拉（澳洲东部）—— 抱着桉树枝的考拉。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_80",
+      "params": {
+        "seed": 21080,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 无翼鸟（新几内亚／大洋洲（原文“无翼鸟”））—— 夜色林地上的几维鸟状无翼鸟。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_81",
+      "params": {
+        "seed": 21081,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 极乐鸟（新几内亚）—— 光线中拖着长尾羽飞翔的极乐鸟。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_82",
+      "params": {
+        "seed": 21082,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 火山岩大佛（爪哇／东南亚）—— 山崖上的巨大石佛。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_83",
+      "params": {
+        "seed": 21083,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A botanical illustration of a plant in its natural habitat: 猪笼草（婆罗洲）—— 藤蔓上垂挂的猪笼草。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_84",
+      "params": {
+        "seed": 21084,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 树蛇（菲律宾）—— 从树枝间滑翔的金花蛇。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_85",
+      "params": {
+        "seed": 21085,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A respectful ethnographic illustration of local people in their own homeland: 伊洛哥特人（菲律宾（吕宋））—— 山地梯田前持刀的伊富高战士。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Only the local people themselves, no European sailors or explorers, no ships."
+      }
+    },
+    {
+      "id": "disc_86",
+      "params": {
+        "seed": 21086,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 恐鸟（新西兰）—— 林地上的巨型恐鸟。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_87",
+      "params": {
+        "seed": 21087,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 格陵兰海鸟（格陵兰）—— 冰岸礁石上的大海雀群。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_88",
+      "params": {
+        "seed": 21088,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of a natural wonder with nobody around: 极光（北极海（挪威以北））—— 冰海夜空的极光帷幕。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_89",
+      "params": {
+        "seed": 21089,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 海牛（白令海／北太平洋（原文“海牛”））—— 浮冰间露出水面的巨型海牛。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_90",
+      "params": {
+        "seed": 21090,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A respectful ethnographic illustration of local people in their own homeland: 爱斯基摩人（北美北极（加拿大北部））—— 冰屋前的因纽特人与雪橇犬。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Only the local people themselves, no European sailors or explorers, no ships."
+      }
+    },
+    {
+      "id": "disc_91",
+      "params": {
+        "seed": 21091,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A creature illustration of a legendary beast alone in the wild: 猛玛象（北美北极）—— 暴风雪中的长毛猛犸。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_92",
+      "params": {
+        "seed": 21092,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A creature illustration of a legendary beast alone in the wild: 剑齿虎（北美北极）—— 雪原上张口露獠牙的剑齿虎。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_93",
+      "params": {
+        "seed": 21093,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A respectful ethnographic illustration of local people in their own homeland: 拉德罗纳人（西太平洋（马里亚纳群岛））—— 独木舟上向船靠近的岛民。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Only the local people themselves, no European sailors or explorers, no ships."
+      }
+    },
+    {
+      "id": "disc_94",
+      "params": {
+        "seed": 21094,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A still-life illustration of one treasure object shown alone: 虎斑宝贝（西太平洋（加罗林群岛一带））—— 白沙上一枚带虎斑花纹的大宝贝贝壳特写，旁边是珊瑚与浅海。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_95",
+      "params": {
+        "seed": 21095,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 鼻行兽（南太平洋岛屿）—— 用长鼻倒立行走的奇兽（幻想风）。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_96",
+      "params": {
+        "seed": 21096,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wildlife illustration of an animal alone in its natural habitat: 加拉帕戈斯象龟（加拉帕戈斯群岛）—— 火山岩上缓行的象龟。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_97",
+      "params": {
+        "seed": 21097,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 巨石雕（复活节岛）—— 海岸草坡上一排摩艾石像。 The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_2_wide",
+      "params": {
+        "seed": 21100,
+        "width": 2560,
+        "height": 1440,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 金字塔（埃及吉萨）—— 尼罗河畔远眺三座金字塔与狮身人面像，16 世纪的样子。 Wide panoramic view, the main subject in the middle band of the frame, the lower 28 percent is plain ground or water. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_23_wide",
+      "params": {
+        "seed": 21101,
+        "width": 2560,
+        "height": 1440,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of an ancient monument with nobody around: 摩亨约达罗（印度河流域）—— 夕照下的砖砌城市废墟与大浴池，远处佛塔土丘，16 世纪的样子。 Wide panoramic view, the main subject in the middle band of the frame, the lower 28 percent is plain ground or water. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_44_wide",
+      "params": {
+        "seed": 21102,
+        "width": 2560,
+        "height": 1440,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of a natural wonder with nobody around: 尼亚加拉大瀑布（北美五大湖）—— 马蹄形瀑布与漫天水雾、彩虹，16 世纪的样子。 Wide panoramic view, the main subject in the middle band of the frame, the lower 28 percent is plain ground or water. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers. No ships, no boats, no ship decks, no masts or sails anywhere in the picture."
+      }
+    },
+    {
+      "id": "disc_60_wide",
+      "params": {
+        "seed": 21103,
+        "width": 2560,
+        "height": 1440,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A landscape illustration of a natural wonder with nobody around: 的的喀喀湖（南美安第斯）—— 高原湖面与芦苇船、远处雪山，16 世纪的样子。 Wide panoramic view, the main subject in the middle band of the frame, the lower 28 percent is plain ground or water. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame. Absolutely no people, no human figures, no sailors, no explorers."
+      }
+    },
+    {
+      "id": "sea_sirens",
+      "params": {
+        "seed": 21110,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wide sea scene seen from a distance: 16 世纪大航海时代的海上奇遇——远处海面传来妖艳歌声；部分水手被迷坠海。画面：月夜浓雾海面，礁石上的人影与歌声光晕，水手扶舷探身。The ship and the phenomenon fill the picture; sailors appear only as tiny distant figures on deck, no close-up character, no portrait. The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame."
+      }
+    },
+    {
+      "id": "sea_vanishing_ship",
+      "params": {
+        "seed": 21111,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wide sea scene seen from a distance: 16 世纪大航海时代的海上奇遇——浓雾中只闻钢索摩擦声；雾散后少了一条船。画面：浓雾中模糊的船影，只剩桅灯残光。The ship and the phenomenon fill the picture; sailors appear only as tiny distant figures on deck, no close-up character, no portrait. The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame."
+      }
+    },
+    {
+      "id": "sea_dragon",
+      "params": {
+        "seed": 21112,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wide sea scene seen from a distance: 16 世纪大航海时代的海上奇遇——雷鸣中巨龙擦着船尾飞过；水手惊恐。画面：闪电云层下掠过船尾的巨龙剪影。The ship and the phenomenon fill the picture; sailors appear only as tiny distant figures on deck, no close-up character, no portrait. The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame."
+      }
+    },
+    {
+      "id": "sea_ghost_ship",
+      "params": {
+        "seed": 21113,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Semi-realistic anime illustration for a historical exploration video game, square card composition with the subject centred, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wide sea scene seen from a distance: 16 世纪大航海时代的海上奇遇——桅折帆朽的破船无声漂来，无人生还却传来哭声。画面：薄雾中朽烂幽灵船，船舷幽光。The ship and the phenomenon fill the picture; sailors appear only as tiny distant figures on deck, no close-up character, no portrait. The subject is centred and fills about 70 percent of the square; keep a 6 percent margin on all sides. Full colour with rich natural colours, never grayscale or sepia. No text, no letters, no labels, no frame."
+      }
+    }
+  ]
+}

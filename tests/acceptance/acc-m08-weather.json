@@ -1,0 +1,475 @@
+{
+  "family": "ACC-M08-WEATHER",
+  "cases": [
+    {
+      "id": "ACC-M08-WEATHER-C01",
+      "title": "风流区域floor(y/72)*30+floor(x/72)；月索引3..8取夏表、其余冬表，洋流恒取current；越界坐标/月份拒绝",
+      "dimensions": [
+        2,
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:wind-season",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。 区域0..449全域；夏冬切换在3月/9月末的装载点，现代按当前月直接选表与之等价。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C02",
+      "title": "风表450区×3段与MONSTER 30非零+10零记录、初始10槽的来源绑定；缺行/重复/越字节/错段一律拒绝且不替换已载值",
+      "dimensions": [
+        2,
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:wind-season",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。 真实数据比对在NEWKOUKAI2_DATA提供时执行；未提供时该函数pending，不能计为通过。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C03",
+      "title": "无异常时普通风变化依次R2/R3/R5：速度min(7,低3+R2)、方向(基向+(R3-1)*floor(R5/4))mod8，保存风高位C0清零",
+      "dimensions": [
+        2,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:wind-season",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C04",
+      "title": "异常期间风更新不抽变化随机，保存风低3F不变、高位取区域原始字节C0，洋流取当前区域原始字节",
+      "dimensions": [
+        3,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:wind-season",
+      "expect_source": "hand:区域字节0x82/0x4b按位拆分手算",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C05",
+      "title": "在港：风更新仍刷新载荷但清异常低F，不抽随机，不改疾病位",
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:wind-season",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C06",
+      "title": "准入门：原始风80先于任何随机；R155>Luck+50；R11>活动船平均船首像；空活动舰队DIV0保留已发生的两次抽取",
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-admission",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C07",
+      "title": "准入Luck取主角与全名册岗位3/5（大副、航海长）的最大值，不只取最后一人",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-admission",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C08",
+      "title": "失踪船扫描（原始风40）在类型抽签前：槽升序非主角船长各R100，具名船长抽但不失踪，首个失踪即停",
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-admission",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C09",
+      "title": "失踪船提示正文编号与实参（原版用槽号作实例ID）",
+      "dimensions": [
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-admission",
+      "expect_source": "contract",
+      "status": "blocked",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。",
+      "reason": "发布的weather-select span止于1EAD2，1EA3D提示正文的文案编号未包含在研究包；core以world.missing_ship_text_pending诊断并发中性事件（world_weather_flow.gd TODO(needs-research)），待研究补证。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C10",
+      "title": "类型选择：C0高位40暴风R7+3>=速度先于香油门、80无风R6>=速度、C0雾R10==0后再R6；00无处理器不抽",
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-admission",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C11",
+      "title": "准入只置40预告不施效，效果等下一次检查；固定种子LCG逐步算例R155/R11/R7",
+      "dimensions": [
+        3,
+        4,
+        5
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-lifecycle",
+      "expect_source": "hand:种子25的LCG逐步独立算例",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C12",
+      "title": "预警官取名册最后的大副/航海长、直觉高者，平手取航海长；有官R100<=直觉才提示，无官不抽",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-admission",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C13",
+      "title": "公告：下次检查先提示352/354/356，清40置80后才施效；公告守卫阻止本次结束抽取",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-lifecycle",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C14",
+      "title": "公告/结束/失船提示的通用发言者8F64优先级与粗鲁(+1)变体",
+      "dimensions": [
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-lifecycle",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "中文MAIN反汇编逐处核定：1EA0B（336/337）、1EF33/1EFAB（358/359）、1F042（360/361）、1F0BC（362/363）、1F17A（350+2k/+1）均先调909B（副官优先），说话者非FF且人物+2F bit08置位时改说成对的下一句；1F120雾散固定364。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C15",
+      "title": "结束矩阵：暴风R8/雾R30且0或保存风80清除才结束(360/364)，无风R20==0且原始风低3非0才结束(362)并总清速度；已公告不抽；低F为0不抽",
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-lifecycle",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C16",
+      "title": "结束后同一风更新立即重新进入准入；上岸位18跳过暴风伤害与强度循环但保留结束抽取",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:storm-effects",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C17",
+      "title": "暴风伤害整数阶段：n=trunc((100-航海)/(floor(等级/5)+3))+1，min_unsigned(10,n)+R2，未保护×5；最大耐久max_u16(型号/4,旧-1)存BYTE（0-1→255）",
+      "dimensions": [
+        2
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:storm-effects",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C18",
+      "title": "暴风保护读船实例标志（中文实例+10:40，英文+12:40），每艘活动船恰一次R2",
+      "dimensions": [
+        4,
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:storm-effects",
+      "expect_source": "hand:航海100/等级0→D=1，保护1、未保护5",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。 版本差异只在实例字段偏移；现代模型以Ship.navigation_condition_64承载，不复制内存偏移。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C19",
+      "title": "主角船沉没：提示1031、结束状态0x18并提前返回，跳过后续船、强度刷新与结束抽取；航行在请求输入前停止",
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:storm-effects",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C20",
+      "title": "非主角沉船：具名船长名册首匹配暂置空→释放→恢复且岗位6；generic永久清名册/港口/在用并释放；全部沉没后强度0清active",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:storm-effects",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C21",
+      "title": "写入接口先校验后写、无随机；缺舰队服务/船型/强度越界时诊断并跳过，不改舰队",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:storm-effects",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C22",
+      "title": "鼠害/坏血病生成边界：天数>30且R(floor(等级/5)+2)==0后R105>Luck；>60时R105>Luck；已存在或出港猫缓存短路不抽",
+      "dimensions": [
+        2,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:rats-scurvy",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C23",
+      "title": "同夜施效顺序：食水→鼠生成→每船食物-=min(食物,10)无随机→坏血病生成→每活动船R2后损员min(船员,trunc((100-知识)/5)+R)",
+      "dimensions": [
+        3,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:rats-scurvy",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C24",
+      "title": "海上天数255回绕0只抑制新生成，旧鼠害/坏血病仍逐日损失",
+      "dimensions": [
+        2
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:rats-scurvy",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C25",
+      "title": "疗法：香油只清暴风但总抽R6设10..15天保护；鼠药清10、柠檬汁清20；未知疗法不抽",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-lifecycle",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。 物品删除（无论是否生效）属MOD06物品流程，由ACC-M06-TRADE用例另核。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C26",
+      "title": "午夜：清公告80与每日字节，保留40预告与疾病；香油天数日减至0不抽",
+      "dimensions": [
+        3,
+        5
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-lifecycle",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C27",
+      "title": "入港PortCall：flags&=C0，清异常低F与疾病10/20，保留40/80与香油天数，无随机",
+      "dimensions": [
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:rats-scurvy",
+      "expect_source": "hand:位掩码C0逐位推导",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C28",
+      "title": "事件槽匹配首个精确坐标；施效前清坐标；40条读尽后坐标0、类型保留旧值，BYTE游标继续并255→0回绕，0,0可再次触发",
+      "dimensions": [
+        2,
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:sea-event-queue",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。 overlays/world-eof补充层为权威；真实IO错误另走MOD04失败合同，不在本用例。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C29",
+      "title": "十个处理器各自写入集合（塞壬/海怪/幽灵船/蝠鲼/圣艾尔摩/凤凰/龙卷/龙/鲸/幽灵船长）且无业务随机；倒序非主角船长选择",
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/world/event-contracts.json#MOD08:DOS-EN:SEA-EVENT:TYPE:0..9",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C30",
+      "title": "船员百分比损失：low16乘积后有符号除100截零（2000×25回绕为-155）",
+      "dimensions": [
+        2
+      ],
+      "source": "exports/world-simulation/dos-v1/world/event-contracts.json#MOD08:DOS-EN:SEA-EVENT:TYPE:0..9",
+      "expect_source": "hand:s16(50000)=-15536，/100截零=-155",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C31",
+      "title": "施效成功依次两段提示510+2t/511+2t；无合格目标静默但仍补队列消耗；无效类型诊断后仍补队列",
+      "dimensions": [
+        1,
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:sea-event-queue",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C32",
+      "title": "事件消费后跳过本tick港口/地点瞭望并刷新瞭望范围缓存",
+      "dimensions": [
+        1,
+        5
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:sea-event-queue",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C33",
+      "title": "天气公告、疾病、事件提示等待中读档：旧状态只保留已提交前缀，不补写后续字段或随机",
+      "dimensions": [
+        3,
+        7
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-lifecycle",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C34",
+      "title": "模拟时间节奏：E31=0时仅t%12==0调用风更新（每日6次），读档恢复非0起点后至午夜每tick调用",
+      "dimensions": [
+        5
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:calendar",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C35",
+      "title": "宿主计时",
+      "dimensions": [
+        5
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-lifecycle",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。",
+      "reason": "风流/天气/疾病/海上事件规则只由MOD04模拟时钟驱动，不读宿主墙钟或帧时间；提示停留与音效播放属MOD13表现层，不改变规则状态或随机。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C36",
+      "title": "天气/疾病/事件状态存读档往返后继续下一次检查，与未存档运行逐字段、逐随机一致",
+      "dimensions": [
+        7
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-lifecycle",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C37",
+      "title": "天气/疾病/海上事件提示的中文原文外键（352..364、473/474、510..529、1031、358/809）绑定真实简繁文案",
+      "dimensions": [
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:sea-event-queue",
+      "expect_source": "contract",
+      "status": "blocked",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。",
+      "reason": "340..364、473/474、510..529、358/359、809、336/337 已按中文记录号绑定（ui:world.* variants，test_world_text_content.gd）；英文MESSAGE2 1031在中文版没有对应提示（中文1EEE3直接跳1EFFF结束，见world_weather_flow.gd）；粗鲁(+1)变体依赖未研究的通用发言者8F64（C14），故整体仍为blocked。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C38",
+      "title": "暴风逐船提交：失船提示中读档保留已提交的前缀，不处理后续船、不刷新强度",
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:storm-effects",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。"
+    },
+    {
+      "id": "ACC-M08-WEATHER-C39",
+      "title": "玩家取消/确认",
+      "dimensions": [
+        1
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:weather-admission",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "MOD08 B06..B09 共用英文DOS固定MAIN（6a02745a…）合同，中文版按已批准共用规则复用；covered只表示标题列明的向量有函数映射，不从单样本推及全部区域/全部种子。",
+      "reason": "风流、天气、疾病与海上事件均为自动结算，原流程没有玩家确认或取消入口；疗法物品的选择取消属MOD06物品流程。"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "黄昏的海面，艾泽格认输",
+      "speaker": {
+        "face": 25,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00004DB4"
+    },
+    {
+      "cue": "text",
+      "note": "艾泽格求死",
+      "speaker": {
+        "face": 25,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00004DEA"
+    },
+    {
+      "cue": "text",
+      "note": "奥托沉默",
+      "speaker": {
+        "face": 2,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00004DFF"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa3_3",
+      "note": "小艇载着艾泽格划向僚舰",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 2,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00004E32"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "艾泽格宣布退役",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 25,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00004ECB"
+    },
+    {
+      "cue": "text",
+      "note": "称奥托为“西方不败大侠”，淡出接结局",
+      "speaker": {
+        "face": 25,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00004F30"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR3:00001E2E",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

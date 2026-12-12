@@ -1,0 +1,64 @@
+{
+  "_comment": "HD-2D C4 第一轮补出：非洲 roof_a、南洋 roof_b、南洋 door_gate，各 2 个种子（7084–7089）。由 art_source/hd2d/c4/make_jobs_r1b.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "africa_mat_roof_a_c",
+      "params": {
+        "seed": 7084,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a flat continuous surface of thick dry grass thatch laid in long straight overlapping horizontal layers, golden-grey straw, uniform pattern, no huts, no circles, no cones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_roof_a_d",
+      "params": {
+        "seed": 7085,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a flat continuous surface of thick dry grass thatch laid in long straight overlapping horizontal layers, golden-grey straw, uniform pattern, no huts, no circles, no cones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_roof_b_c",
+      "params": {
+        "seed": 7086,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of small rectangular wooden shingles about 15 by 30 centimeters overlapping in straight staggered rows, each shingle clearly visible, weathered brown-grey wood. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_roof_b_d",
+      "params": {
+        "seed": 7087,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of small rectangular wooden shingles about 15 by 30 centimeters overlapping in straight staggered rows, each shingle clearly visible, weathered brown-grey wood. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_decal_door_gate_c",
+      "params": {
+        "seed": 7088,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Southeast Asian port town such as Malacca (bamboo and teak stilt houses with palm-thatch roofs): a large teak double door with carved floral panels in a thick carved teak door frame topped by a small carved wooden gable hood, only the door and its frame; no house, no walls, no windows, no roof, no plants, about 2.4 meters wide and 3 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "southeast_asia_decal_door_gate_d",
+      "params": {
+        "seed": 7089,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Southeast Asian port town such as Malacca (bamboo and teak stilt houses with palm-thatch roofs): a large teak double door with carved floral panels in a thick carved teak door frame topped by a small carved wooden gable hood, only the door and its frame; no house, no walls, no windows, no roof, no plants, about 2.4 meters wide and 3 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

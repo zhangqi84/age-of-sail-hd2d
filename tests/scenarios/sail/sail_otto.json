@@ -1,0 +1,489 @@
+{
+  "duel_rules": "classic",
+  "name": "sail_otto",
+  "mode": "route",
+  "hero": 2,
+  "seed": 231,
+  "provenance": "航行自然通关（口径 B，#322 第 9 项）：港口之间全部真实航海，不传送。推进器只做玩家能做的操作：酒馆招募、港务所补给、造船厂修船/买卖二手船/换乘（第 4 步）、海上 MENU28“战斗”主动开战（第 7 步，#326）、海战撤退。成长构造只用已登记字段，逐条写在步骤 construct 的 reason 里。与传送版差异：0.2→1.1 经任意港务所两次推进（第 6 步 note），第 7 步改为玩家攻击最近舰队。",
+  "policy": {
+    "combat.cargo.ship": -1,
+    "confirm:dos-zh:MESSAGE.DAT:byte:00005BB7": 0
+  },
+  "steps": [
+    {
+      "at": "town",
+      "port": 29,
+      "building": 5,
+      "expect": [
+        "SNR3:00000036"
+      ]
+    },
+    {
+      "at": "town",
+      "port": 29,
+      "building": 2,
+      "expect": [
+        "SNR3:0000004A"
+      ]
+    },
+    {
+      "at": "town",
+      "port": 29,
+      "building": 3,
+      "expect": [
+        "SNR3:00000046"
+      ]
+    },
+    {
+      "at": "town",
+      "port": 29,
+      "building": 1,
+      "calendar": {
+        "tick": [
+          24,
+          60
+        ]
+      },
+      "expect": [
+        "SNR3:0000003A"
+      ],
+      "stage_after": "0.1"
+    },
+    {
+      "at": "visit",
+      "port": 29,
+      "building": 2,
+      "construct": [
+        {
+          "field": "money",
+          "value": 100000,
+          "reason": "口径 B 以构造代替劫掠积累：推进器在 29 号港造船厂换船（见 note），开局现金只有 15"
+        }
+      ],
+      "answers": {
+        "facility.shipyard": [
+          1,
+          3,
+          4,
+          -1
+        ],
+        "shipyard.used": [
+          1,
+          -1
+        ],
+        "input_name:ui:fleet.ship_name": "Wolf",
+        "shipyard.sell.ship": [
+          4696,
+          -1
+        ],
+        "shipyard.sell.flagship": [
+          4699
+        ],
+        "shipyard.remodel": [
+          0,
+          -1
+        ],
+        "shipyard.remodel.ship": [
+          4699,
+          -1
+        ],
+        "shipyard.figurehead": [
+          6,
+          -1
+        ]
+      },
+      "note": "推进器策略（主导 A）：29 号港（工业 740）二手库存为 8/9/6/6/2 型，买 9 型（载重 600、耐久 50、有防暴风保护），卖掉开局小船并让主角改乘新船，再装 6 级船首像（500×36）压低暴风准入。开局小船在第 6 步追击 18 号舰队途中被暴风击沉（GAME_OVER 0x18）"
+    },
+    {
+      "at": "sea",
+      "day": 1,
+      "expect": [
+        "SNR3:000003D0"
+      ],
+      "stage_after": "0.2"
+    },
+    {
+      "at": "town",
+      "port": 1,
+      "building": 1,
+      "calendar": {
+        "tick": [
+          24,
+          60
+        ]
+      },
+      "expect": [
+        "SNR3:00000446",
+        "SNR3:00000446",
+        "SNR3:0000085C",
+        "SNR3:0000090F"
+      ],
+      "stage_after": "1.1",
+      "note": "航行版合并传送版第 5–8 步：0.2 的 SNR3:446 是任意港务所入口（第一次只置 flag_10，第二次推进到 0.3），出港经港务所两次即推进，不再走 1 号港酒馆 422 / 港务所 43A；随后航行第 1 天触发 85C（1.0），靠港即触发任意城镇入口 90F（1.1）"
+    },
+    {
+      "at": "battle",
+      "initiator": "player",
+      "tactic": "retreat",
+      "battle_tick": 53,
+      "construct": [
+        {
+          "field": "fleet.armament",
+          "value": 7,
+          "ammunition": 50,
+          "reason": "海战前整备：每艘现役船补满船员、装满 7 型火炮、弹药补到 50（不超过货舱空间）、耐久修到耐久上限（耐久上限不改）"
+        }
+      ],
+      "expect": [
+        "SNR3:000009A2",
+        "SNR3:000009EA"
+      ],
+      "stage_after": "2.0",
+      "target": "nearest",
+      "note": "航行版第 1.1 起 9A2（battle_before）/9EA（battle_after）对任意一场海战成立（v9=1 后 90F 不再安排 18 号舰队）；玩家用海上 MENU28“战斗”攻击最近的可攻击舰队，开战后按 tactic 撤退"
+    },
+    {
+      "at": "town",
+      "port": 8,
+      "building": 1,
+      "construct": [
+        {
+          "field": "hero_fame.piracy",
+          "value": 5000,
+          "reason": "2.0 要求海盗名声 >= 5000"
+        }
+      ],
+      "expect": [
+        "SNR3:00000A39"
+      ],
+      "stage_after": "2.1",
+      "construct_at": "arrival",
+      "note": "航行版：海盗名声构造改在抵达 8 号港后施加。SNR3:A39 是“任意港酒馆”入口（要求海盗名声 >= 5000），若在 1 号港出港前施加，推进器为解雇第 7 步整备补满的船员进 1 号港酒馆时即推进到 2.1，而 2.1 的港务所在 flag_0 未置时不放行出港"
+    },
+    {
+      "at": "town",
+      "port": 8,
+      "building": 0,
+      "calendar": {
+        "tick": [
+          30,
+          30
+        ]
+      },
+      "expect": [
+        "SNR3:00000A97"
+      ]
+    },
+    {
+      "at": "town",
+      "port": 8,
+      "building": 1,
+      "calendar": {
+        "tick": [
+          40,
+          40
+        ]
+      },
+      "expect": [
+        "SNR3:00000A9B"
+      ],
+      "stage_after": "3.0"
+    },
+    {
+      "at": "town",
+      "port": 8,
+      "building": 4,
+      "construct": [
+        {
+          "field": "hero_fame.piracy",
+          "value": 20000,
+          "reason": "3.0 经 SNR3:00000FBD 直接推进到 4.0 要求海盗名声 >= 20000（放弃 3.1 支线）"
+        }
+      ],
+      "expect": [
+        "SNR3:00000FBD"
+      ],
+      "stage_after": "4.0"
+    },
+    {
+      "at": "town",
+      "port": 8,
+      "building": 3,
+      "construct": [
+        {
+          "field": "hero_fame.piracy",
+          "value": 30000,
+          "reason": "4.0 要求海盗名声 >= 30000"
+        }
+      ],
+      "expect": [
+        "SNR3:0000125B"
+      ],
+      "stage_after": "4.1"
+    },
+    {
+      "at": "town",
+      "port": 29,
+      "building": 5,
+      "expect": [
+        "SNR3:00001297"
+      ]
+    },
+    {
+      "at": "town",
+      "port": 29,
+      "building": 6,
+      "expect": [
+        "SNR3:0000129B"
+      ],
+      "stage_after": "4.2"
+    },
+    {
+      "at": "battle",
+      "fleet_slot": 15,
+      "initiator": "player",
+      "answers": {
+        "combat.encounter": 1
+      },
+      "construct": [
+        {
+          "field": "hero.luck",
+          "value": 100,
+          "reason": "遭遇撤退判定 luck+nav_level > R150：构造幸运"
+        },
+        {
+          "field": "hero.nav_level",
+          "value": 50,
+          "reason": "遭遇撤退判定 luck+nav_level > R150：构造航海等级"
+        },
+        {
+          "field": "hero.leadership",
+          "value": 100,
+          "reason": "海战构造：统率"
+        },
+        {
+          "field": "hero.seamanship",
+          "value": 100,
+          "reason": "海战构造：航海术"
+        },
+        {
+          "field": "hero.courage",
+          "value": 100,
+          "reason": "海战构造：勇气"
+        },
+        {
+          "field": "hero.swordplay",
+          "value": 100,
+          "reason": "海战构造：剑术"
+        },
+        {
+          "field": "hero.battle_level",
+          "value": 50,
+          "reason": "海战构造：战斗等级"
+        },
+        {
+          "field": "fleet.armament",
+          "value": 7,
+          "ammunition": 50,
+          "reason": "海战前整备：每艘现役船补满船员、装满 7 型火炮、弹药补到 50（不超过货舱空间）、耐久修到耐久上限（耐久上限不改）"
+        },
+        {
+          "field": "fleet.add_ship",
+          "value": 22,
+          "count": 1,
+          "ammunition": 50,
+          "reason": "讨伐无敌舰队前扩充船队：一艘 22 型船，由同伴任船长"
+        }
+      ],
+      "expect": [
+        "SNR3:000014ED",
+        "SNR3:00001513"
+      ],
+      "stage_after": "4.4",
+      "tactic": "retreat",
+      "note": "SNR3:14ED 为第 4 章第 2 节“任意海战前”（battle_before，不限对手）。航行版在 29 号港外等 25 天，15 号舰队未来袭，回港即走城镇分支 14E9；改由玩家用 MENU28“战斗”攻击 15 号舰队，开战后撤退"
+    },
+    {
+      "at": "town",
+      "port": 50,
+      "building": 4,
+      "expect": [
+        "SNR3:000015CE"
+      ],
+      "stage_after": "4.5"
+    },
+    {
+      "at": "battle",
+      "fleet_slot": 15,
+      "initiator": "player",
+      "answers": {
+        "combat.encounter": 1
+      },
+      "construct": [
+        {
+          "field": "fleet.armament",
+          "value": 7,
+          "ammunition": 50,
+          "reason": "海战前整备：每艘现役船补满船员、装满 7 型火炮、弹药补到 50（不超过货舱空间）、耐久修到耐久上限（耐久上限不改）"
+        }
+      ],
+      "expect": [
+        "SNR3:0000160F",
+        "SNR3:00001635"
+      ],
+      "stage_after": "4.7",
+      "tactic": "retreat",
+      "note": "SNR3:160F/1635（第 5、6 节） 为第 4 章“任意海战前/后”（不限对手），与第 15 步同理由玩家用 MENU28“战斗”攻击 15 号舰队，开战后撤退"
+    },
+    {
+      "at": "battle",
+      "fleet_slot": 15,
+      "initiator": "player",
+      "answers": {
+        "combat.encounter": 1
+      },
+      "construct": [
+        {
+          "field": "money",
+          "value": 50000,
+          "reason": "口径 B 以构造代替劫掠积累：第 15–17 步追击 15 号舰队往返与港内补给已把现金用到 14，第 18 步驶往 56 号港附近攻击 15 号舰队后回 50 号港途中买不起粮"
+        },
+        {
+          "field": "fleet.armament",
+          "value": 7,
+          "ammunition": 50,
+          "reason": "海战前整备：每艘现役船补满船员、装满 7 型火炮、弹药补到 50（不超过货舱空间）、耐久修到耐久上限（耐久上限不改）"
+        }
+      ],
+      "expect": [
+        "SNR3:000016DD"
+      ],
+      "stage_after": "4.8",
+      "tactic": "retreat",
+      "note": "SNR3:16DD（第 7 节） 为第 4 章“任意海战前/后”（不限对手），与第 15 步同理由玩家用 MENU28“战斗”攻击 15 号舰队，开战后撤退"
+    },
+    {
+      "at": "sea",
+      "day": 5,
+      "expect": [
+        "SNR3:00001804"
+      ],
+      "stage_after": "5.0"
+    },
+    {
+      "at": "town",
+      "port": 13,
+      "building": 3,
+      "expect": [
+        "SNR3:00001880"
+      ],
+      "stage_after": "5.1"
+    },
+    {
+      "at": "town",
+      "port": 13,
+      "building": 1,
+      "calendar": {
+        "tick": [
+          24,
+          60
+        ]
+      },
+      "expect": [
+        "SNR3:000018BA"
+      ],
+      "stage_after": "5.2"
+    },
+    {
+      "at": "town",
+      "port": 13,
+      "building": 4,
+      "expect": [
+        "SNR3:00001BD6"
+      ],
+      "stage_after": "5.3"
+    },
+    {
+      "at": "wait",
+      "days": 31
+    },
+    {
+      "at": "sea",
+      "day": 1,
+      "expect": [
+        "SNR3:00001E16"
+      ]
+    },
+    {
+      "at": "battle",
+      "fleet_slot": 60,
+      "construct": [
+        {
+          "field": "money",
+          "value": 100000,
+          "reason": "口径 B 以构造代替劫掠积累：本步船队扩充到 5 艘（补船员、食水约 1.9 万），前往 27 号港附近攻击 60 号舰队（约 320 格）再回 13 号港补给，现有现金（约 2.7 万；海战走向不同的运行中曾只剩 9）撑不住往返"
+        },
+        {
+          "field": "fleet.armament",
+          "value": 7,
+          "ammunition": 50,
+          "reason": "海战前整备：每艘现役船补满船员、装满 7 型火炮、弹药补到 50（不超过货舱空间）、耐久修到耐久上限（耐久上限不改）"
+        },
+        {
+          "field": "hero.battle_level",
+          "value": 100,
+          "reason": "单挑构造：战斗等级（航行版 60 时 22 日出港单挑落败，结果 7；同若昂决战构造取 100）"
+        },
+        {
+          "field": "hero.equip",
+          "value": 11,
+          "reason": "单挑构造：购入并装备武器（原版物品 11）"
+        },
+        {
+          "field": "hero.equip",
+          "value": 19,
+          "reason": "单挑构造：购入并装备护甲（原版物品 19）"
+        },
+        {
+          "field": "party.hire",
+          "value": 3,
+          "reason": "波尔多决战前在酒馆招募 3 名航海者任船长"
+        },
+        {
+          "field": "fleet.add_ship",
+          "value": 22,
+          "count": 3,
+          "ammunition": 50,
+          "reason": "波尔多决战前扩充船队：三艘 22 型船"
+        },
+        {
+          "field": "fleet.flagship",
+          "value": 0,
+          "reason": "决战前主角换乘 0 号槽的 22 型船（玩家在船队里换乘旗舰）：原旗舰为 9 型船、船员上限 100，接近 60 号舰队旗舰途中被炮击到只剩 15 人，单挑门（己方船员＋运气抽值 ≥ 敌旗舰船员 180）不过，接舷战失船（RC-214）"
+        }
+      ],
+      "expect": [
+        "SNR3:00001E2E"
+      ],
+      "stage_after": "5.4",
+      "tactic": "duel",
+      "note": "航行版（A+C，推进器选择，原版随机未改）：战术用 duel（旗舰直取 60 号舰队旗舰接舷单挑，玩家操作），并在 13 号港等到 27 日后出港。整条运行试过的出港日与结果：21 日 autopilot、duel 结果 5（旗舰被击毁）；21 日 tick 30–40 出港 duel/autopilot 结果 5，tick 50–60 出港 duel 结果 7（单挑落败）；22 日 duel 结果 7、5，22 日 autopilot 结果 5；23 日 duel 结果 7，23 日 autopilot 结果 5；24、25、26 日 duel 结果 5，24 日 autopilot 结果 5；27 日 duel 结果 6（单挑获胜）。单挑战斗等级构造由 60 提到 100 后才有获胜的出港日",
+      "calendar": {
+        "day": [
+          27,
+          28
+        ]
+      }
+    },
+    {
+      "at": "town",
+      "port": 29,
+      "building": 5,
+      "expect": [
+        "SNR3:0000201A"
+      ]
+    }
+  ],
+  "expect": {},
+  "travel": "sail"
+}

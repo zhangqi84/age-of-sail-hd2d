@@ -1,0 +1,648 @@
+{
+  "_comment": "HD-2D 城市 NPC（north_europe）：Blender 姿势底图 + 若昂画风参考，写法 A 重绘；名册 art_source/hd2d/npc/roster.json，生成脚本 art_source/hd2d/npc/gen_jobs.py。只用项目自有素材。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_north_europe__walker_a_idle_down_00",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_a/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_idle_left_00",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_a/idle/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_idle_up_00",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_a/idle/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_left_00",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_a/walk/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_left_01",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_a/walk/left/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_left_02",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_a/walk/left/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_left_03",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_a/walk/left/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_left_04",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_a/walk/left/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_left_05",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_a/walk/left/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_left_06",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_a/walk/left/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_left_07",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_a/walk/left/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_down_00",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_down_01",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/down/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_down_02",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/down/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_down_03",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/down/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_down_04",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/down/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_down_05",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/down/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_down_06",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/down/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_down_07",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/down/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_up_00",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_up_01",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/up/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_up_02",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/up/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_up_03",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/up/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_up_04",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/up/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_up_05",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/up/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_up_06",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/up/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_a_walk_up_07",
+      "params": {
+        "seed": 9110,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch or English townsman: short sandy blond hair, a black wide-brimmed felt hat, a white starched ruff collar, a dark slate-grey doublet with buttons down the front, black puffed breeches, grey stockings, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_a/walk/up/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_idle_down_00",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_b/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_idle_left_00",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_b/idle/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_idle_up_00",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_b/idle/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_left_00",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_b/walk/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_left_01",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_b/walk/left/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_left_02",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_b/walk/left/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_left_03",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_b/walk/left/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_left_04",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_b/walk/left/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_left_05",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_b/walk/left/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_left_06",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_b/walk/left/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_left_07",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/walker_b/walk/left/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_down_00",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_down_01",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/down/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_down_02",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/down/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_down_03",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/down/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_down_04",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/down/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_down_05",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/down/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_down_06",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/down/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_down_07",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/down/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_up_00",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_up_01",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/up/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_up_02",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/up/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_up_03",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/up/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_up_04",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/up/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_up_05",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/up/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_up_06",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/up/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__walker_b_walk_up_07",
+      "params": {
+        "seed": 9111,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Dutch townswoman: blond hair under a crisp white linen cap, a white collar, a black fitted bodice, a long brown wool skirt to the ankles, a white apron in front, black shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose_bigstride/north_europe/walker_b/walk/up/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__stand_0_idle_down_00",
+      "params": {
+        "seed": 9112,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a wealthy 16th-century Hanseatic merchant: trimmed light brown beard, a tall black felt hat, a large white ruff, a long black fur-trimmed gown, a gold chain, holding a small ledger book, a shrewd face. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/stand_0/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__stand_1_idle_down_00",
+      "params": {
+        "seed": 9113,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century English sailor: weathered pale face, scruffy reddish-blond beard, a knitted brown wool cap, a thick off-white wool shirt, a brown leather jerkin, loose dark blue-grey slops trousers, bare feet. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/stand_1/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__guard_idle_down_00",
+      "params": {
+        "seed": 9114,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century English harbour guard: a steel cabasset helmet, a steel breastplate over a dark blue doublet, dark blue breeches, tall brown boots, holding a tall halberd upright at his side, a reddish moustache, stern face. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/guard/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_north_europe__stand_3_idle_down_00",
+      "params": {
+        "seed": 9115,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is an elderly 16th-century Protestant pastor: white hair, long white beard, a black skull cap, a long plain black gown with a small white collar, holding a black book and a walking stick, a gentle face. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/north_europe/stand_3/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    }
+  ]
+}

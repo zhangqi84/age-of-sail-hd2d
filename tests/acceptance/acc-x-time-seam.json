@@ -1,0 +1,226 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C01",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:DEPARTURE-TO-SEA",
+      "status": "covered",
+      "title": "出港：城市成本先消费，海上第一步再+1，追赶时隙按序"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C02",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:BUILDING-COST:03",
+      "status": "covered",
+      "title": "设施父层出航先消费入口成本；拒绝出航保留成本与城市会话"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C03",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:PORTCALL-TO-CITY",
+      "status": "covered",
+      "title": "靠港（显式/菜单）：NPC→靠港→INC/追赶→world→ARRIVED，只一个tick"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C04",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:PORTCALL-TO-CITY",
+      "status": "covered",
+      "title": "靠港拒绝：恢复无港并退出，但当前父步仍+1"
+    },
+    {
+      "dimensions": [
+        1,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C05",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-TIME-SEAM",
+      "status": "covered",
+      "title": "完整回合：战斗内部tick与父层INC分别计数"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C06",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-TIME-SEAM",
+      "status": "covered",
+      "title": "夜幕入口：≥63不多打一轮；62完成一轮后夜幕并跳过父层INC"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C07",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:LOAD-SAVE-UNWIND",
+      "status": "covered",
+      "title": "F0加载：输入期、world回调、日结回调采用新状态时旧栈不写、不追赶"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C08",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:SEA-BATTLE-TIME",
+      "status": "covered",
+      "title": "G终止：追赶在G检查前，跳过玩家移动与父层INC"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C09",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:PORTCALL-TO-CITY",
+      "status": "covered",
+      "title": "NPC阶段终止阻止靠港提示与港号写入"
+    },
+    {
+      "dimensions": [
+        1,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C10",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:LANDING-SAIL-WAIT",
+      "status": "covered",
+      "title": "登陆Wait一个tick后LANDED；重开跳过入场确认"
+    },
+    {
+      "dimensions": [
+        1,
+        5,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C11",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v2/return/return-cases.json#MENU-LOAD",
+      "status": "covered",
+      "title": "海上菜单读档：跳过本步tick"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C12",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-TIME-SEAM",
+      "status": "covered",
+      "title": "时间接缝零随机；登陆选点取消不取业务随机"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C13",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v1/actions/action-time.json#dos-en:action-time:timer",
+      "status": "covered",
+      "title": "宿主墙钟延迟不改变内部tick、父层步进与战略追赶"
+    },
+    {
+      "dimensions": [
+        5,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C14",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v1/actions/action-time.json#dos-en:action-time:resume-saved-date",
+      "status": "covered",
+      "title": "读档继续：新上下文只恢复日期，不重放旧追赶/天气"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C15",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/transitions/text-resource-interfaces.json",
+      "status": "covered",
+      "title": "靠港与出港确认使用正式界面文案键"
+    },
+    {
+      "dimensions": [
+        1,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C16",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:MANUAL-AUTO-WAYPOINT",
+      "status": "covered",
+      "title": "自动航行到达后拒绝重选、取消选点仍执行NPC与一个日历步"
+    },
+    {
+      "dimensions": [
+        1,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C17",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v1/clock/transitions.json#mod04-clock:day.entry",
+      "status": "covered",
+      "title": "中途出港采用当日海上日入口，不重入A0剧情"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-TIME-SEAM-C18",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v2/return/return-cases.json#BATTLE-EARLY",
+      "status": "covered",
+      "title": "部分战斗正常返回后序位复位，父步之后下一次遭遇从0开始"
+    }
+  ],
+  "family": "ACC-X-TIME-SEAM"
+}

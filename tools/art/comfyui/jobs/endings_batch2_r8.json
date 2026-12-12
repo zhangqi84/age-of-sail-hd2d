@@ -1,0 +1,32 @@
+{
+  "_comment": "结局插画第二批第八轮：e5_climax 人物比例重跑（用户 2026-10-24，20456 起，#246）。由 make_jobs.py r8 生成。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "style": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "e5_climax_e",
+      "params": {
+        "seed": 20456,
+        "refs": [
+          "content/art/shared/portraits/ali/bust_512.png"
+        ],
+        "prompt": "In front of a newly built white stone orphanage in an Ottoman port town, seen from a slightly low camera across an empty stone-paved square. The young man from the reference image (a lively young Ottoman sailor with short black hair under a red patterned turban cap, a teal vest over a long mustard robe and a red sash) stands at the top of a tall flight of steps, in front of the arched doorway, smiling and opening his arms, in the upper middle of the frame. He is a normal-sized adult: the arched doorway behind him is clearly about twice his height and the building towers over him. A group of happy children of different ages climbs the steps toward him in the middle ground, SAME SCALE as him: the tallest children reach only to his chest, the small ones to his waist. Correct realistic proportions between all people, the steps and the building. Warm afternoon light, a minaret and the sea behind. The lower part of the frame is the empty paved square with no people."
+      }
+    },
+    {
+      "id": "e5_climax_f",
+      "params": {
+        "seed": 20457,
+        "refs": [
+          "content/art/shared/portraits/ali/bust_512.png"
+        ],
+        "prompt": "In front of a newly built white stone orphanage in an Ottoman port town, seen from a slightly low camera across an empty stone-paved square. The young man from the reference image (a lively young Ottoman sailor with short black hair under a red patterned turban cap, a teal vest over a long mustard robe and a red sash) stands at the top of a tall flight of steps, in front of the arched doorway, smiling and opening his arms, in the upper middle of the frame. He is a normal-sized adult: the arched doorway behind him is clearly about twice his height and the building towers over him. A group of happy children of different ages climbs the steps toward him in the middle ground, SAME SCALE as him: the tallest children reach only to his chest, the small ones to his waist. Correct realistic proportions between all people, the steps and the building. Warm afternoon light, a minaret and the sea behind. The lower part of the frame is the empty paved square with no people."
+      }
+    }
+  ]
+}

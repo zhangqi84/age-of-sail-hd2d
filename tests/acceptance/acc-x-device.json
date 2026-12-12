@@ -1,0 +1,151 @@
+{
+  "family": "ACC-X-DEVICE",
+  "cases": [
+    {
+      "id": "ACC-X-DEVICE-C01",
+      "title": "1080p（1920×1080）窗口与全屏下各舞台帧时间达 60 FPS，画面完整",
+      "dimensions": [
+        5
+      ],
+      "source": "docs/research/有效目录/spec/重点验收案例.json ACC-X-DEVICE（Windows1080p/1440p、键重复/焦点/缩放/休眠、声音/退出、两小时）",
+      "expect_source": "hand:docs/release/device-matrix.md 实机用例矩阵",
+      "status": "pending",
+      "reason": "需要实机记录：macOS 待按 docs/release/device-matrix.md 实测；Windows 实机验收按用户 2026-10-22 决定暂缓（M7-1）",
+      "notes": "帧时间夹具结果另见 docs/release/perf.md；注入或无头测量不算实机。"
+    },
+    {
+      "id": "ACC-X-DEVICE-C02",
+      "title": "1440p（2560×1440）窗口与全屏下各舞台帧时间达 60 FPS，界面按比例缩放",
+      "dimensions": [
+        5
+      ],
+      "source": "docs/research/有效目录/spec/重点验收案例.json ACC-X-DEVICE（Windows1080p/1440p、键重复/焦点/缩放/休眠、声音/退出、两小时）",
+      "expect_source": "hand:docs/release/device-matrix.md 实机用例矩阵",
+      "status": "pending",
+      "reason": "需要实机记录：macOS 待按 docs/release/device-matrix.md 实测；Windows 实机验收按用户 2026-10-22 决定暂缓（M7-1）",
+      "notes": "含 HD-2D 港口、海上、海战、单挑、剧情、结局。"
+    },
+    {
+      "id": "ACC-X-DEVICE-C03",
+      "title": "系统缩放（Windows 125%/150%，macOS Retina 与外接普通屏）下界面清晰、不错位、不越出安全区",
+      "dimensions": [
+        6
+      ],
+      "source": "docs/research/有效目录/spec/重点验收案例.json ACC-X-DEVICE（Windows1080p/1440p、键重复/焦点/缩放/休眠、声音/退出、两小时）",
+      "expect_source": "hand:docs/release/device-matrix.md 实机用例矩阵",
+      "status": "pending",
+      "reason": "需要实机记录：macOS 待按 docs/release/device-matrix.md 实测；Windows 实机验收按用户 2026-10-22 决定暂缓（M7-1）",
+      "notes": "拖动窗口跨越不同缩放的显示器也要看一次。"
+    },
+    {
+      "id": "ACC-X-DEVICE-C04",
+      "title": "实体键盘按住方向键的系统连发、焦点导航与输入法关闭时的快捷键",
+      "dimensions": [
+        5
+      ],
+      "source": "docs/research/有效目录/spec/重点验收案例.json ACC-X-DEVICE（Windows1080p/1440p、键重复/焦点/缩放/休眠、声音/退出、两小时）",
+      "expect_source": "hand:docs/release/device-matrix.md 实机用例矩阵",
+      "status": "pending",
+      "reason": "需要实机记录：macOS 待按 docs/release/device-matrix.md 实测；Windows 实机验收按用户 2026-10-22 决定暂缓（M7-1）",
+      "notes": "现有 test_m5c_device_flows 等均为注入事件。"
+    },
+    {
+      "id": "ACC-X-DEVICE-C05",
+      "title": "只用实体手柄从开局到结局（见 docs/release/gamepad-acceptance.md）",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/research/有效目录/spec/重点验收案例.json ACC-X-DEVICE（Windows1080p/1440p、键重复/焦点/缩放/休眠、声音/退出、两小时）",
+      "expect_source": "hand:docs/release/device-matrix.md 实机用例矩阵",
+      "status": "pending",
+      "reason": "需要实机记录：macOS 待按 docs/release/device-matrix.md 实测；Windows 实机验收按用户 2026-10-22 决定暂缓（M7-1）",
+      "notes": "含热插拔、蓝牙休眠唤醒、Xbox/PS 布局提示。"
+    },
+    {
+      "id": "ACC-X-DEVICE-C06",
+      "title": "切换到其他应用再切回（Alt+Tab / Cmd+Tab、最小化恢复）后输入不卡、音乐继续、无重复按键",
+      "dimensions": [
+        5
+      ],
+      "source": "docs/research/有效目录/spec/重点验收案例.json ACC-X-DEVICE（Windows1080p/1440p、键重复/焦点/缩放/休眠、声音/退出、两小时）",
+      "expect_source": "hand:docs/release/device-matrix.md 实机用例矩阵",
+      "status": "pending",
+      "reason": "需要实机记录：macOS 待按 docs/release/device-matrix.md 实测；Windows 实机验收按用户 2026-10-22 决定暂缓（M7-1）",
+      "notes": "无。"
+    },
+    {
+      "id": "ACC-X-DEVICE-C07",
+      "title": "系统休眠后唤醒、合盖再开，游戏继续可玩，计时不跳变，存档不损坏",
+      "dimensions": [
+        5,
+        7
+      ],
+      "source": "docs/research/有效目录/spec/重点验收案例.json ACC-X-DEVICE（Windows1080p/1440p、键重复/焦点/缩放/休眠、声音/退出、两小时）",
+      "expect_source": "hand:docs/release/device-matrix.md 实机用例矩阵",
+      "status": "pending",
+      "reason": "需要实机记录：macOS 待按 docs/release/device-matrix.md 实测；Windows 实机验收按用户 2026-10-22 决定暂缓（M7-1）",
+      "notes": "模拟时间与宿主计时分开核对。"
+    },
+    {
+      "id": "ACC-X-DEVICE-C08",
+      "title": "音量与静音设置生效；切换系统音频输出设备（耳机/扬声器）后声音跟随",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/research/有效目录/spec/重点验收案例.json ACC-X-DEVICE（Windows1080p/1440p、键重复/焦点/缩放/休眠、声音/退出、两小时）",
+      "expect_source": "hand:docs/release/device-matrix.md 实机用例矩阵",
+      "status": "pending",
+      "reason": "需要实机记录：macOS 待按 docs/release/device-matrix.md 实测；Windows 实机验收按用户 2026-10-22 决定暂缓（M7-1）",
+      "notes": "无。"
+    },
+    {
+      "id": "ACC-X-DEVICE-C09",
+      "title": "正常退出（关窗口、Cmd+Q、Alt+F4、游戏内结束）不残留进程、不弹错误，偏好已保存",
+      "dimensions": [
+        1,
+        7
+      ],
+      "source": "docs/research/有效目录/spec/重点验收案例.json ACC-X-DEVICE（Windows1080p/1440p、键重复/焦点/缩放/休眠、声音/退出、两小时）",
+      "expect_source": "hand:docs/release/device-matrix.md 实机用例矩阵",
+      "status": "pending",
+      "reason": "需要实机记录：macOS 待按 docs/release/device-matrix.md 实测；Windows 实机验收按用户 2026-10-22 决定暂缓（M7-1）",
+      "notes": "退出后音频设备释放。"
+    },
+    {
+      "id": "ACC-X-DEVICE-C10",
+      "title": "连续游玩两小时：帧时间、静态内存、显存无持续增长，无崩溃",
+      "dimensions": [
+        5
+      ],
+      "source": "docs/research/有效目录/spec/重点验收案例.json ACC-X-DEVICE（Windows1080p/1440p、键重复/焦点/缩放/休眠、声音/退出、两小时）",
+      "expect_source": "hand:docs/release/device-matrix.md 实机用例矩阵",
+      "status": "pending",
+      "reason": "需要实机记录：macOS 待按 docs/release/device-matrix.md 实测；Windows 实机验收按用户 2026-10-22 决定暂缓（M7-1）",
+      "notes": "M7-6；macOS 静态内存缓慢增长原因另查。"
+    },
+    {
+      "id": "ACC-X-DEVICE-C11",
+      "title": "存档后完全退出，再启动读档，状态与存档时一致",
+      "dimensions": [
+        7
+      ],
+      "source": "docs/research/有效目录/spec/重点验收案例.json ACC-X-DEVICE（Windows1080p/1440p、键重复/焦点/缩放/休眠、声音/退出、两小时）",
+      "expect_source": "hand:docs/release/device-matrix.md 实机用例矩阵",
+      "status": "pending",
+      "reason": "需要实机记录：macOS 待按 docs/release/device-matrix.md 实测；Windows 实机验收按用户 2026-10-22 决定暂缓（M7-1）",
+      "notes": "无。"
+    },
+    {
+      "id": "ACC-X-DEVICE-C12",
+      "title": "未签名发布包在全新系统上按 how-to-open.txt 首次打开成功（Gatekeeper / SmartScreen）",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/research/有效目录/spec/重点验收案例.json ACC-X-DEVICE（Windows1080p/1440p、键重复/焦点/缩放/休眠、声音/退出、两小时）",
+      "expect_source": "hand:docs/release/device-matrix.md 实机用例矩阵",
+      "status": "pending",
+      "reason": "需要实机记录：macOS 待按 docs/release/device-matrix.md 实测；Windows 实机验收按用户 2026-10-22 决定暂缓（M7-1）",
+      "notes": "首发不签名，用户 2026-10-21 决定。"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "_comment": "设施第 1 批第二轮（#224）：首轮码头、酒馆、造船厂的提示词写了“某人可以站在这里”，模型直接画出了人物，违反“背景不放人”。本轮改为明确无人，酒馆去掉远处剪影；换种子重出。交易所首轮已合格，不重出。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "style": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "pub_0_night_c",
+      "params": {
+        "seed": 4111,
+        "prompt": "Interior of a cozy harbor tavern in Lisbon at night. A long polished wooden bar counter runs horizontally across the frame at about the middle height, its top edge slightly above the center, seen from the customer side. Behind the bar on the right, empty shelves area with shelves of wine bottles, clay jugs, pewter mugs and hanging hams; oil lamps and candles give warm orange light with a soft glow. In the far background, empty wooden tables and stools near a glowing stone fireplace. Low wooden ceiling beams, whitewashed walls with azulejo trim. The left third of the frame is a dim plain wall and a dark doorway, low in detail. The lower part of the frame is the dark wooden front panel of the bar. Eye-level view. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "pub_0_night_d",
+      "params": {
+        "seed": 4112,
+        "prompt": "Interior of a cozy harbor tavern in Lisbon at night. A long polished wooden bar counter runs horizontally across the frame at about the middle height, its top edge slightly above the center, seen from the customer side. Behind the bar on the right, empty shelves area with shelves of wine bottles, clay jugs, pewter mugs and hanging hams; oil lamps and candles give warm orange light with a soft glow. In the far background, empty wooden tables and stools near a glowing stone fireplace. Low wooden ceiling beams, whitewashed walls with azulejo trim. The left third of the frame is a dim plain wall and a dark doorway, low in detail. The lower part of the frame is the dark wooden front panel of the bar. Eye-level view. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "shipyard_0_c",
+      "params": {
+        "seed": 4211,
+        "prompt": "A shipyard on the Tagus river in Lisbon, bright daytime. In the center of the frame a large wooden ship hull under construction stands on a slipway: exposed keel and curved ribs, partial planking, wooden scaffolding, ladders and rope pulleys. Stacks of timber, adze and saws, a steaming pitch cauldron. In the background calm river water and the sails of moored ships, white houses with terracotta roofs on the far hills. On the right a stack of timber beams with empty open ground in front of it. The left third of the frame is the plain timber wall of a work shed, low in detail. The lower part of the frame is plain packed earth with wood shavings. Slightly elevated eye-level view. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "shipyard_0_d",
+      "params": {
+        "seed": 4212,
+        "prompt": "A shipyard on the Tagus river in Lisbon, bright daytime. In the center of the frame a large wooden ship hull under construction stands on a slipway: exposed keel and curved ribs, partial planking, wooden scaffolding, ladders and rope pulleys. Stacks of timber, adze and saws, a steaming pitch cauldron. In the background calm river water and the sails of moored ships, white houses with terracotta roofs on the far hills. On the right a stack of timber beams with empty open ground in front of it. The left third of the frame is the plain timber wall of a work shed, low in detail. The lower part of the frame is plain packed earth with wood shavings. Slightly elevated eye-level view. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "harbor_0_c",
+      "params": {
+        "seed": 4311,
+        "prompt": "The stone quay of the port of Lisbon, bright daytime, outdoors. The horizon line sits at about one third of the frame height. In the middle ground a long wooden pier with two carracks and a caravel moored, white sails furled, rigging and flags; small rowing boats on calm blue water; the Belem tower and white city in the distance. In the foreground a stone embankment with mooring bollards, coiled ropes, wooden crates and barrels. On the right the entrance of the pier with an empty paved area. The left third of the frame is open sky and calm water, low in detail. The lower part of the frame is plain stone paving. Eye-level view. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "harbor_0_d",
+      "params": {
+        "seed": 4312,
+        "prompt": "The stone quay of the port of Lisbon, bright daytime, outdoors. The horizon line sits at about one third of the frame height. In the middle ground a long wooden pier with two carracks and a caravel moored, white sails furled, rigging and flags; small rowing boats on calm blue water; the Belem tower and white city in the distance. In the foreground a stone embankment with mooring bollards, coiled ropes, wooden crates and barrels. On the right the entrance of the pier with an empty paved area. The left third of the frame is open sky and calm water, low in detail. The lower part of the frame is plain stone paving. Eye-level view. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    }
+  ]
+}

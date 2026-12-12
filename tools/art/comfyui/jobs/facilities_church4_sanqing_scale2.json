@@ -1,0 +1,31 @@
+{
+  "_comment": "教会组 4 元始天尊双手再缩到与两侧同大（白天，种子 24594–24595）。由 art_source/facilities/20261027_lighting/make_sanqing_jobs.py 生成。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "church_4_scale2_a",
+      "params": {
+        "seed": 24594,
+        "refs": [
+          "art_source/facilities/20261027_lighting/raw/church_4_scale_b_s24591.png"
+        ],
+        "prompt": "Edit image 1: make the two hands of the central statue (Yuanshi Tianzun, red robes, long black beard) smaller, about four fifths of their current size, so that they are exactly as small as the hands of the two side statues (the white-bearded one holding the fan and the one holding the jade ruyi). Keep the same gesture and position: the hand on the right side of the image is raised in front of the middle of his chest with the thumb and middle finger tips touching and nothing between them; the hand on the left side of the image rests low in front of his belly at the sleeve cuff, palm up, gently cupped and empty. Keep everything else, including his face, beard, sleeves, the two side statues, the hall and the daylight, exactly the same as in image 1; keep the same semi-realistic anime background art style. No pearl, no object in his hands. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_4_scale2_b",
+      "params": {
+        "seed": 24595,
+        "refs": [
+          "art_source/facilities/20261027_lighting/raw/church_4_scale_b_s24591.png"
+        ],
+        "prompt": "Edit image 1: make the two hands of the central statue (Yuanshi Tianzun, red robes, long black beard) smaller, about four fifths of their current size, so that they are exactly as small as the hands of the two side statues (the white-bearded one holding the fan and the one holding the jade ruyi). Keep the same gesture and position: the hand on the right side of the image is raised in front of the middle of his chest with the thumb and middle finger tips touching and nothing between them; the hand on the left side of the image rests low in front of his belly at the sleeve cuff, palm up, gently cupped and empty. Keep everything else, including his face, beard, sleeves, the two side statues, the hall and the daylight, exactly the same as in image 1; keep the same semi-realistic anime background art style. No pearl, no object in his hands. No people, no text, no letters, no borders."
+      }
+    }
+  ]
+}

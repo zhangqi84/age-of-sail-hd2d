@@ -1,0 +1,296 @@
+{
+  "_comment": "HD-2D 城市 NPC（china）：Blender 姿势底图 + 若昂画风参考，写法 A 重绘；名册 art_source/hd2d/npc/roster.json，生成脚本 art_source/hd2d/npc/gen_jobs.py。只用项目自有素材。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_china__walker_a_idle_down_00",
+      "params": {
+        "seed": 9160,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a Ming dynasty Chinese townsman: black hair in a top bun covered by a black net cap, a long dark blue cotton robe to the ankles with a white inner collar, a cloth belt, black cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_a/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_a_idle_left_00",
+      "params": {
+        "seed": 9160,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townsman: black hair in a top bun covered by a black net cap, a long dark blue cotton robe to the ankles with a white inner collar, a cloth belt, black cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_a/idle/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_a_idle_up_00",
+      "params": {
+        "seed": 9160,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a Ming dynasty Chinese townsman: black hair in a top bun covered by a black net cap, a long dark blue cotton robe to the ankles with a white inner collar, a cloth belt, black cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_a/idle/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_a_walk_left_00",
+      "params": {
+        "seed": 9160,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townsman: black hair in a top bun covered by a black net cap, a long dark blue cotton robe to the ankles with a white inner collar, a cloth belt, black cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_a/walk/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_a_walk_left_01",
+      "params": {
+        "seed": 9160,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townsman: black hair in a top bun covered by a black net cap, a long dark blue cotton robe to the ankles with a white inner collar, a cloth belt, black cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_a/walk/left/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_a_walk_left_02",
+      "params": {
+        "seed": 9160,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townsman: black hair in a top bun covered by a black net cap, a long dark blue cotton robe to the ankles with a white inner collar, a cloth belt, black cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_a/walk/left/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_a_walk_left_03",
+      "params": {
+        "seed": 9160,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townsman: black hair in a top bun covered by a black net cap, a long dark blue cotton robe to the ankles with a white inner collar, a cloth belt, black cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_a/walk/left/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_a_walk_left_04",
+      "params": {
+        "seed": 9160,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townsman: black hair in a top bun covered by a black net cap, a long dark blue cotton robe to the ankles with a white inner collar, a cloth belt, black cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_a/walk/left/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_a_walk_left_05",
+      "params": {
+        "seed": 9160,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townsman: black hair in a top bun covered by a black net cap, a long dark blue cotton robe to the ankles with a white inner collar, a cloth belt, black cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_a/walk/left/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_a_walk_left_06",
+      "params": {
+        "seed": 9160,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townsman: black hair in a top bun covered by a black net cap, a long dark blue cotton robe to the ankles with a white inner collar, a cloth belt, black cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_a/walk/left/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_a_walk_left_07",
+      "params": {
+        "seed": 9160,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townsman: black hair in a top bun covered by a black net cap, a long dark blue cotton robe to the ankles with a white inner collar, a cloth belt, black cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_a/walk/left/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_b_idle_down_00",
+      "params": {
+        "seed": 9161,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a Ming dynasty Chinese townswoman: black hair in a high bun with a simple hairpin, a pink cross-collar jacket with wide sleeves, a long light beige pleated skirt to the ankles, embroidered cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_b/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_b_idle_left_00",
+      "params": {
+        "seed": 9161,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townswoman: black hair in a high bun with a simple hairpin, a pink cross-collar jacket with wide sleeves, a long light beige pleated skirt to the ankles, embroidered cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_b/idle/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_b_idle_up_00",
+      "params": {
+        "seed": 9161,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a Ming dynasty Chinese townswoman: black hair in a high bun with a simple hairpin, a pink cross-collar jacket with wide sleeves, a long light beige pleated skirt to the ankles, embroidered cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_b/idle/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_b_walk_left_00",
+      "params": {
+        "seed": 9161,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townswoman: black hair in a high bun with a simple hairpin, a pink cross-collar jacket with wide sleeves, a long light beige pleated skirt to the ankles, embroidered cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_b/walk/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_b_walk_left_01",
+      "params": {
+        "seed": 9161,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townswoman: black hair in a high bun with a simple hairpin, a pink cross-collar jacket with wide sleeves, a long light beige pleated skirt to the ankles, embroidered cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_b/walk/left/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_b_walk_left_02",
+      "params": {
+        "seed": 9161,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townswoman: black hair in a high bun with a simple hairpin, a pink cross-collar jacket with wide sleeves, a long light beige pleated skirt to the ankles, embroidered cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_b/walk/left/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_b_walk_left_03",
+      "params": {
+        "seed": 9161,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townswoman: black hair in a high bun with a simple hairpin, a pink cross-collar jacket with wide sleeves, a long light beige pleated skirt to the ankles, embroidered cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_b/walk/left/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_b_walk_left_04",
+      "params": {
+        "seed": 9161,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townswoman: black hair in a high bun with a simple hairpin, a pink cross-collar jacket with wide sleeves, a long light beige pleated skirt to the ankles, embroidered cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_b/walk/left/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_b_walk_left_05",
+      "params": {
+        "seed": 9161,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townswoman: black hair in a high bun with a simple hairpin, a pink cross-collar jacket with wide sleeves, a long light beige pleated skirt to the ankles, embroidered cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_b/walk/left/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_b_walk_left_06",
+      "params": {
+        "seed": 9161,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townswoman: black hair in a high bun with a simple hairpin, a pink cross-collar jacket with wide sleeves, a long light beige pleated skirt to the ankles, embroidered cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_b/walk/left/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__walker_b_walk_left_07",
+      "params": {
+        "seed": 9161,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Ming dynasty Chinese townswoman: black hair in a high bun with a simple hairpin, a pink cross-collar jacket with wide sleeves, a long light beige pleated skirt to the ankles, embroidered cloth shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/walker_b/walk/left/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__stand_0_idle_down_00",
+      "params": {
+        "seed": 9162,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a Ming dynasty Chinese silk merchant: a thin black moustache and goatee, a black square scholar's cap, a long brown silk robe with a gold pattern, holding a small abacus, a calculating smile. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/stand_0/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__stand_1_idle_down_00",
+      "params": {
+        "seed": 9163,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a Ming dynasty Chinese junk sailor: a woven conical bamboo hat, a short grey-blue cross-collar jacket, loose grey-blue trousers rolled to the calves, bare feet, a weathered face. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/stand_1/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__stand_3_idle_down_00",
+      "params": {
+        "seed": 9165,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is an elderly Chinese Taoist scholar: white hair in a top bun, a long thin white beard, a long grey robe with wide sleeves, holding a wooden staff and a fan, a wise smiling face. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/stand_3/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_china__guard_idle_down_00",
+      "params": {
+        "seed": 9164,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a Ming dynasty Chinese soldier: a rounded dark iron helmet with a small spike and a red horsehair tassel on top (Ming-style helmet), a red knee-length padded war coat (pang'ao) with a dark studded armour vest (zhaojia) over it, a brown leather belt, dark trousers, black boots, black hair hidden under the helmet and dark brown eyes, holding a long spear (qiang) upright, a stern face. No round chest patch, no Qing-style horse-hoof cuffs, no queue braid. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/guard/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    }
+  ]
+}

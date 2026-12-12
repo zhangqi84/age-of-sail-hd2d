@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "rule": "同一场景从可用原版交响曲与该场景纯原创曲中等概率随机挑一首；若未在本地合成原版交响曲，则自动回退播放可用的纯原创曲。键优先级：port:<港口ID> > region:<交易区ID> > request:<原版请求号>。",
+  "notes": {
+    "request:4-9": "航海（按主角选曲）共用两首",
+    "request:10": "欧洲港口（交易区 0 伊比利亚、1 北欧西欧、2 地中海）",
+    "request:15": "补给港",
+    "region:3": "北非→中东曲",
+    "region:4": "东地中海、黑海（奥斯曼）→中东曲",
+    "region:5": "西非",
+    "region:6": "加勒比",
+    "region:7": "南美",
+    "region:8": "东非",
+    "region:9": "阿拉伯、波斯湾",
+    "region:10": "印度",
+    "region:11": "东南亚（安汶、马六甲、特尔纳特、班达、帝力、巴赛、巽他、邦加）→东南亚曲（主导 11-22 补）",
+    "region:12": "东亚：泉州、澳门、河内、长安用中国曲",
+    "port:98": "堺→日本曲",
+    "port:99": "长崎→日本曲"
+  },
+  "scenes": {
+    "request:4": [
+      "ORIG:sea_tailwind",
+      "ORIG:sea_farwater"
+    ],
+    "request:5": [
+      "ORIG:sea_tailwind",
+      "ORIG:sea_farwater"
+    ],
+    "request:6": [
+      "ORIG:sea_tailwind",
+      "ORIG:sea_farwater"
+    ],
+    "request:7": [
+      "ORIG:sea_tailwind",
+      "ORIG:sea_farwater"
+    ],
+    "request:8": [
+      "ORIG:sea_tailwind",
+      "ORIG:sea_farwater"
+    ],
+    "request:9": [
+      "ORIG:sea_tailwind",
+      "ORIG:sea_farwater"
+    ],
+    "request:10": [
+      "ORIG:port_market"
+    ],
+    "request:15": [
+      "ORIG:port_outpost"
+    ],
+    "region:3": [
+      "ORIG:city_mideast"
+    ],
+    "region:4": [
+      "ORIG:city_mideast"
+    ],
+    "region:5": [
+      "ORIG:city_africa"
+    ],
+    "region:6": [
+      "ORIG:city_americas"
+    ],
+    "region:7": [
+      "ORIG:city_americas"
+    ],
+    "region:8": [
+      "ORIG:city_africa"
+    ],
+    "region:9": [
+      "ORIG:city_mideast"
+    ],
+    "region:10": [
+      "ORIG:city_india"
+    ],
+    "region:11": [
+      "ORIG:city_seasia"
+    ],
+    "region:12": [
+      "ORIG:city_china"
+    ],
+    "port:98": [
+      "ORIG:city_japan"
+    ],
+    "port:99": [
+      "ORIG:city_japan"
+    ]
+  }
+}

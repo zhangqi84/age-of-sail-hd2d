@@ -1,0 +1,45 @@
+{
+  "format_version": 1,
+  "script": "example_greeting",
+  "entries": [
+    {
+      "id": "example:welcome",
+      "trigger": {"kind": "example_greeting", "params": {}},
+      "scope": "personal",
+      "chapter": 0,
+      "section": 0,
+      "start": "greeting"
+    }
+  ],
+  "nodes": {
+    "greeting": {"op": "say", "text_id": "example:text:greeting", "successors": ["choice"]},
+    "choice": {
+      "op": "choose",
+      "target": {"kind": "variable", "name": "accept_gift"},
+      "options": [
+        {"text_id": "example:text:yes", "value": 1},
+        {"text_id": "example:text:no", "value": 0}
+      ],
+      "successors": ["check"]
+    },
+    "check": {
+      "op": "if",
+      "condition": {
+        "operator": "equal",
+        "left": {"kind": "variable", "name": "accept_gift"},
+        "right": {"kind": "literal", "value": 1},
+        "width_bits": 16,
+        "signed": false
+      },
+      "successors": ["gift", "done"]
+    },
+    "gift": {
+      "op": "call_service",
+      "service": "EconomyService",
+      "method": "add_money",
+      "args": {"delta": 100, "source": "example_greeting"},
+      "successors": ["done"]
+    },
+    "done": {"op": "end", "successors": []}
+  }
+}

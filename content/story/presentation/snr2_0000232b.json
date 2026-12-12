@@ -1,0 +1,97 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "马沙华：卡特琳娜单独赴约决斗",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00006A61"
+    },
+    {
+      "cue": "text",
+      "note": "恩里克追问她凭什么认定仇人",
+      "speaker": {
+        "face": 32,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00006B95"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa1_5",
+      "note": "1522 年圣多明各港火攻（回忆，与若昂线共用）",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00006BDF"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "皮耶特觉得奇怪",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 4,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00006C8C"
+    },
+    {
+      "cue": "text",
+      "note": "若昂说明当时法雷尔家没有舰队",
+      "speaker": {
+        "face": 0,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00006D21"
+    },
+    {
+      "cue": "text",
+      "note": "卡特琳娜动摇",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00006E7A"
+    },
+    {
+      "cue": "text",
+      "note": "停在她背对众人的身影",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00006EE9"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR2:0000232B",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

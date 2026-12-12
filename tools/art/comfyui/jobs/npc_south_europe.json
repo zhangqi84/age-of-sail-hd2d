@@ -1,0 +1,43 @@
+{
+  "_comment": "HD-2D 城市 NPC（south_europe）：Blender 姿势底图 + 若昂画风参考，写法 A 重绘；名册 art_source/hd2d/npc/roster.json，生成脚本 art_source/hd2d/npc/gen_jobs.py。只用项目自有素材。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_south_europe__stand_0_idle_down_00",
+      "params": {
+        "seed": 9102,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a prosperous 16th-century Portuguese merchant: neat dark beard, a dark red velvet flat cap, a long dark blue merchant's coat to the knees with a fur collar, a gold chain on the chest, a leather purse at the belt, dark hose and shoes, a friendly confident face. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/stand_0/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__stand_1_idle_down_00",
+      "params": {
+        "seed": 9103,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Portuguese sailor: tanned skin, scruffy brown hair with a red bandana tied on the head, a loose off-white linen shirt with rolled sleeves, a short blue-grey sleeveless jerkin, a rope belt, loose brown knee-length trousers, bare feet in simple sandals. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/stand_1/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__stand_3_idle_down_00",
+      "params": {
+        "seed": 9105,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is an elderly 16th-century Catholic friar: white hair in a tonsure, a short white beard, a long dark brown hooded habit with a rope belt, a wooden cross on a cord around the neck, sandals, holding a simple wooden walking staff, a kind wrinkled face. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/stand_3/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    }
+  ]
+}

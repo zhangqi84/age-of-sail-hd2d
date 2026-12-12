@@ -1,0 +1,213 @@
+{
+  "spec": "docs/art/characters.md",
+  "entity_key": "original:portrait:31",
+  "slug": "portrait_31",
+  "name": "洛克",
+  "original_kao": 31,
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "art_specification_pass": true,
+  "user_visual_acceptance": true,
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "source_modified": true,
+  "processing": "Only alpha<=4 normalized to0, recorded crop and proportional Lanczos contain; raw generation retained unchanged, no anatomical painting.",
+  "source": {
+    "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v1/portrait_31/source_1024.png",
+    "sha256": "8e035e962423cacd114ecc7463b97c75393f6828bbf2064491fe9130b88d79f4",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "raw_generation_source": {
+    "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v1/portrait_31/portrait_31_native_b.png",
+    "sha256": "73c5512e9f52e346fb5e96b378aed8e31bdc09d0ef7fd8fb26c0b43be9631df6",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "generator": {
+    "model": "qwen-image-2.1-UC-fp8.safetensors",
+    "version": "Qwen-image-2.1 UC fp8",
+    "comfyui_version": "0.38.0",
+    "seed": 7131,
+    "steps": 40,
+    "cfg": 1,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "workflow": "qwen21_t2i.api.json",
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. FULLY CLOTHED SAILOR: opaque full-length brown wool trousers cover both thighs and legs, no shorts and no bare legs. One distinct character. A medium-distance three-quarter-length figure from complete head down to BOTH UPPER THIGHS. Rocco, an old experienced sailor and highly skilled swordsman, unassuming appearance. Warm fair weathered skin, thick reddish chestnut wavy hair combed back, LARGE broad heavy face, broad nose, blue eyes, bushy eyebrows. Dense very long reddish FULL BEARD and moustache join the cheek whiskers and reach upper chest with a broad beard tip. No hat. Teal-blue linen sailor shirt, weathered ochre-brown sleeveless short overcoat, simple brown belt and practical scabbarded sword. Broad sturdy torso, calm slightly amused expression, simple relaxed open hands. Not noble, not polished armor.  The entire waist, full hips, hands and upper thighs must be visible, with empty transparent margin around head, shoulders and hips. Not a chest close-up. Keep head near y=12%, belt around y=62%, full hips by y=85%; silhouette inside x=15%-85% y=6%-94%. No scenery or ground shadow, no text or modern logos. The image has an alpha channel and a transparent background.",
+    "references": []
+  },
+  "generation_records": {
+    "intent": {
+      "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v1/portrait_31/portrait_31_native_b.intent.json",
+      "sha256": "ede2a0bf542458059cac1c1ea845cfc88b99e4a9f85bb715c9c3496f590d9883"
+    },
+    "result": {
+      "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v1/portrait_31/portrait_31_native_b.result.json",
+      "sha256": "5d22d26405661e59548a2eee32457c5cc22e612cf2d6c45f691b86774f7c267f"
+    }
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "fa7d08411ac1fd6365745bb1f403988bcb323c4a6d68f728f74fb47bd2fae437",
+      "alpha_bbox": [
+        84,
+        4,
+        427,
+        508
+      ],
+      "transform": {
+        "alpha_bbox_in_input_crop": [
+          9,
+          13,
+          536,
+          788
+        ],
+        "scaled_size": [
+          343,
+          504
+        ],
+        "scale_x_ratio": [
+          343,
+          527
+        ],
+        "scale_y_ratio": [
+          504,
+          775
+        ],
+        "destination_offset": [
+          84,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "input_crop_box_original_pixels": [
+          246,
+          32,
+          790,
+          820
+        ]
+      },
+      "canvas": [
+        512,
+        512
+      ],
+      "format": "RGBA PNG",
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "face_in_upper_third": true,
+      "face_center_px": [
+        246.38804554079698,
+        94.72
+      ],
+      "eyes_px": [
+        229.14041745730552,
+        55.05032258064516
+      ]
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "1327a38b6a6490138b364e6e67a74ceae8a5b3f50b9219a406a0877031747560",
+      "alpha_bbox": [
+        4,
+        21,
+        152,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          372,
+          -32,
+          649,
+          244
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "format": "RGBA PNG",
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "mouth_px": [
+        47.9,
+        106.9
+      ],
+      "nose_px": [
+        36.3,
+        92.4
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        45.0,
+        75.0
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "ee9e639c1fc48375e485d0c5209bd45d7d8b0c7ec8e9d3bf51ebdccaaf68a4ec",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    },
+    "bust_tall": {
+      "file": "bust_tall.png",
+      "sha256": "f96d7384c06a4d4d702a078da71c6b767ceb5f269890f7f120ec10b13f38bd65",
+      "canvas": [
+        512,
+        624
+      ],
+      "format": "RGBA PNG",
+      "derived_from": "bust_512.png",
+      "rows_0_507": "与 bust_512.png 逐像素相同（原像素原位不动）",
+      "transform": {
+        "method": "下方外扩补画：Qwen-image-2.1 outpaint（qwen21_outpaint，40 步，cfg 1），画布 2 倍后缩回 512 宽，绿底抠透明，接缝 496–507 行按列校色",
+        "seed": 31203,
+        "workflow": "qwen21_outpaint.api.json",
+        "scripts": "nk2-art-packs/wip/bust_ext（mk.py、compose.py）"
+      },
+      "usage": "单挑卡等需要补到腿部的画面；其余画面仍用 bust（RC-379，主导与用户 11-26 批准）"
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-10-18",
+    "specification_comment": 6248600024,
+    "user_decision_comment": 6248611458,
+    "pr": 257,
+    "approved_revision": "4abdaec5",
+    "merge_commit": "ca1f607130fb1b92e7e404d5e1b407255723e25f"
+  }
+}

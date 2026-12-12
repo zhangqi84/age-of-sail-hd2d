@@ -1,0 +1,33 @@
+{
+  "_comment": "HD-2D 海战海岸绘制图 africa/east v3（第二套：密/疏/自然，房屋多样），种子 22552 起（#246）。由 art_source/hd2d/battle_coast/make_jobs.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "coast_africa_east_bv3_a",
+      "params": {
+        "seed": 22552,
+        "width": 2048,
+        "height": 2176,
+        "refs": [
+          "art_source/hd2d/battle_coast/guides/africa_east_bv3_oblique.png"
+        ],
+        "prompt": "Edit image 1. Image 1 is a colour layout map. Repaint image 1 as a tropical West African coast in the 16th century: blue-green sea, white foam, red laterite earth and cliffs, golden savanna grass with flat-topped acacia trees and a few huge baobabs, and a distant slope of savanna woodland painted with the same detail. The sea is on the LEFT and the land on the RIGHT: from left to right shallow sea, a rocky shore with a low cliff, the land behind the shore, forest, and the distant slope at the far right. This version is an untouched natural coast with NO buildings at all: a wide pale sand beach, low dunes with golden grass, then savanna with acacias. Absolutely no man-made structures anywhere: no houses, no huts, no ruins, no towers, no walls, no piers, no boats; the rocks are natural rounded and jagged stones only., seen from the SOUTH looking NORTH at a 34 degree downward angle in orthographic projection (no perspective shrinking, no vanishing point): every building shows its south-facing wall below its roof; the rocky shore shows a cliff face with real height; rocks, towers and trees are three-dimensional with shadows falling to the lower right. Keep EXACTLY the positions and widths of every colour band of image 1, keep each building, tower and pier where its block is at the same size, and do NOT add any houses where image 1 has none. No horizon, no sky, no clouds, no ships on the water, no people, no grid lines, no hexagons, no text, no frame. A hand-PAINTED illustration, not a photograph: highly detailed painted aerial view in the style of a premium HD-2D strategy game map, rich saturated natural colours, crisp painterly detail, sunlight from the upper left with soft shadows falling to the lower right."
+      }
+    },
+    {
+      "id": "coast_africa_east_bv3_b",
+      "params": {
+        "seed": 22553,
+        "width": 2048,
+        "height": 2176,
+        "refs": [
+          "art_source/hd2d/battle_coast/guides/africa_east_bv3_oblique.png"
+        ],
+        "prompt": "Edit image 1. Image 1 is a colour layout map. Repaint image 1 as a tropical West African coast in the 16th century: blue-green sea, white foam, red laterite earth and cliffs, golden savanna grass with flat-topped acacia trees and a few huge baobabs, and a distant slope of savanna woodland painted with the same detail. The sea is on the LEFT and the land on the RIGHT: from left to right shallow sea, a rocky shore with a low cliff, the land behind the shore, forest, and the distant slope at the far right. This version is an untouched natural coast with NO buildings at all: a wide pale sand beach, low dunes with golden grass, then savanna with acacias. Absolutely no man-made structures anywhere: no houses, no huts, no ruins, no towers, no walls, no piers, no boats; the rocks are natural rounded and jagged stones only., seen from the SOUTH looking NORTH at a 34 degree downward angle in orthographic projection (no perspective shrinking, no vanishing point): every building shows its south-facing wall below its roof; the rocky shore shows a cliff face with real height; rocks, towers and trees are three-dimensional with shadows falling to the lower right. Keep EXACTLY the positions and widths of every colour band of image 1, keep each building, tower and pier where its block is at the same size, and do NOT add any houses where image 1 has none. No horizon, no sky, no clouds, no ships on the water, no people, no grid lines, no hexagons, no text, no frame. A hand-PAINTED illustration, not a photograph: highly detailed painted aerial view in the style of a premium HD-2D strategy game map, rich saturated natural colours, crisp painterly detail, sunlight from the upper left with soft shadows falling to the lower right."
+      }
+    }
+  ]
+}

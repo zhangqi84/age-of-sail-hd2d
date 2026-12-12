@@ -1,0 +1,60 @@
+{
+  "_comment": "酒馆女侍立绘第 1 批（主导 2026-10-21 转用户要求：与店员立绘同样式，每文化组一人）：组 0 南欧、组 2 伊斯兰各 3 个种子，11400 起（#246 登记 11400–11499）。规格同店员（1024 透明源图、半身到胯、视线朝画面左侧）；组 1 北欧选定组 0 后以其为参考图换装。导出用 export_facilities.py --clerk barmaid:<组>，ID modern:clerk:barmaid:<组>。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "negative": "",
+    "style": "This is an RGBA format image with transparency. Semi-realistic anime character portrait for a historical age-of-sail video game dialogue screen, half-body bust framed from the top of the head down to the hips, the whole head and hair inside the frame with a little margin. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric, leather and metal textures; warm soft lighting from the upper left. Early 16th-century Portuguese clothing. The character's body is turned slightly toward the left of the image and the eyes look toward the left of the image."
+  },
+  "jobs": [
+    {
+      "id": "clerk_barmaid_0_a",
+      "params": {
+        "seed": 11400,
+        "prompt": "A cheerful young Lisbon tavern barmaid around twenty, olive skin, bright brown eyes, dark brown wavy hair loosely tied back with a few strands framing her face, a low white linen chemise with puffed sleeves under a laced dark red bodice, a short brown skirt edge and a cream apron, carrying a wooden tray with two pewter mugs of wine on one hand, a friendly welcoming smile, warm candlelit night lighting on her face. The image has an alpha channel and a transparent background.",
+        "style": "This is an RGBA format image with transparency. Semi-realistic anime character portrait for a historical age-of-sail video game dialogue screen, half-body bust framed from the top of the head down to the hips, the whole head and hair inside the frame with a little margin. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric, leather and metal textures; warm soft lighting from the upper left. Early 16th-century Portuguese clothing. The character's body is turned slightly toward the left of the image and the eyes look toward the left of the image."
+      }
+    },
+    {
+      "id": "clerk_barmaid_0_b",
+      "params": {
+        "seed": 11401,
+        "prompt": "A cheerful young Lisbon tavern barmaid around twenty, olive skin, bright brown eyes, dark brown wavy hair loosely tied back with a few strands framing her face, a low white linen chemise with puffed sleeves under a laced dark red bodice, a short brown skirt edge and a cream apron, carrying a wooden tray with two pewter mugs of wine on one hand, a friendly welcoming smile, warm candlelit night lighting on her face. The image has an alpha channel and a transparent background.",
+        "style": "This is an RGBA format image with transparency. Semi-realistic anime character portrait for a historical age-of-sail video game dialogue screen, half-body bust framed from the top of the head down to the hips, the whole head and hair inside the frame with a little margin. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric, leather and metal textures; warm soft lighting from the upper left. Early 16th-century Portuguese clothing. The character's body is turned slightly toward the left of the image and the eyes look toward the left of the image."
+      }
+    },
+    {
+      "id": "clerk_barmaid_0_c",
+      "params": {
+        "seed": 11402,
+        "prompt": "A cheerful young Lisbon tavern barmaid around twenty, olive skin, bright brown eyes, dark brown wavy hair loosely tied back with a few strands framing her face, a low white linen chemise with puffed sleeves under a laced dark red bodice, a short brown skirt edge and a cream apron, carrying a wooden tray with two pewter mugs of wine on one hand, a friendly welcoming smile, warm candlelit night lighting on her face. The image has an alpha channel and a transparent background.",
+        "style": "This is an RGBA format image with transparency. Semi-realistic anime character portrait for a historical age-of-sail video game dialogue screen, half-body bust framed from the top of the head down to the hips, the whole head and hair inside the frame with a little margin. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric, leather and metal textures; warm soft lighting from the upper left. Early 16th-century Portuguese clothing. The character's body is turned slightly toward the left of the image and the eyes look toward the left of the image."
+      }
+    },
+    {
+      "id": "clerk_barmaid_2_a",
+      "params": {
+        "seed": 11403,
+        "prompt": "A graceful young Ottoman coffeehouse serving girl around twenty from Istanbul, warm light brown skin, dark almond eyes, black hair mostly covered by a soft rose-coloured silk headscarf with a thin gold-thread border, a long turquoise silk entari robe with small buttons over a cream shirt, a wide embroidered sash, carrying a small brass tray with a coffee pot and two small cups, a polite gentle smile, warm lamplight on her face. No cross, no Christian symbols, no alcohol, no text or letters. The image has an alpha channel and a transparent background.",
+        "style": "This is an RGBA format image with transparency. Semi-realistic anime character portrait for a historical age-of-sail video game dialogue screen, half-body bust framed from the top of the head down to the hips, the whole head and hair inside the frame with a little margin. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric, leather and metal textures; warm soft lighting from the upper left. Early 16th-century Ottoman and eastern Mediterranean Islamic clothing, historically grounded. The character's body is turned slightly toward the left of the image and the eyes look toward the left of the image."
+      }
+    },
+    {
+      "id": "clerk_barmaid_2_b",
+      "params": {
+        "seed": 11404,
+        "prompt": "A graceful young Ottoman coffeehouse serving girl around twenty from Istanbul, warm light brown skin, dark almond eyes, black hair mostly covered by a soft rose-coloured silk headscarf with a thin gold-thread border, a long turquoise silk entari robe with small buttons over a cream shirt, a wide embroidered sash, carrying a small brass tray with a coffee pot and two small cups, a polite gentle smile, warm lamplight on her face. No cross, no Christian symbols, no alcohol, no text or letters. The image has an alpha channel and a transparent background.",
+        "style": "This is an RGBA format image with transparency. Semi-realistic anime character portrait for a historical age-of-sail video game dialogue screen, half-body bust framed from the top of the head down to the hips, the whole head and hair inside the frame with a little margin. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric, leather and metal textures; warm soft lighting from the upper left. Early 16th-century Ottoman and eastern Mediterranean Islamic clothing, historically grounded. The character's body is turned slightly toward the left of the image and the eyes look toward the left of the image."
+      }
+    },
+    {
+      "id": "clerk_barmaid_2_c",
+      "params": {
+        "seed": 11405,
+        "prompt": "A graceful young Ottoman coffeehouse serving girl around twenty from Istanbul, warm light brown skin, dark almond eyes, black hair mostly covered by a soft rose-coloured silk headscarf with a thin gold-thread border, a long turquoise silk entari robe with small buttons over a cream shirt, a wide embroidered sash, carrying a small brass tray with a coffee pot and two small cups, a polite gentle smile, warm lamplight on her face. No cross, no Christian symbols, no alcohol, no text or letters. The image has an alpha channel and a transparent background.",
+        "style": "This is an RGBA format image with transparency. Semi-realistic anime character portrait for a historical age-of-sail video game dialogue screen, half-body bust framed from the top of the head down to the hips, the whole head and hair inside the frame with a little margin. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric, leather and metal textures; warm soft lighting from the upper left. Early 16th-century Ottoman and eastern Mediterranean Islamic clothing, historically grounded. The character's body is turned slightly toward the left of the image and the eyes look toward the left of the image."
+      }
+    }
+  ]
+}

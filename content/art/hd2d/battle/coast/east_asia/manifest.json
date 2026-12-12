@@ -1,0 +1,329 @@
+{
+  "spec": "docs/art/hd2d-battle-coast-paintings.md",
+  "path_basis": "manifest_directory",
+  "biome": "east_asia",
+  "assets": {
+    "east_v1": {
+      "id": "hd2d:battle:coast:east_asia:east:v1",
+      "direction": "east",
+      "variant": "v1",
+      "file": "east_v1.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "0af66879a67348d46a93daa9a9795efdd98a7222200251f7e3cf6980a90d9726",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_east_asia_east_bv1_a_s22596.png",
+        "sha256": "c2c20375b39da4050fb29d54a7a54addaa2efc8fe029be201fddff26bdb2c091",
+        "seed": 22596,
+        "guide": "art_source/hd2d/battle_coast/guides/east_asia_east_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": -0.25
+    },
+    "east_v2": {
+      "id": "hd2d:battle:coast:east_asia:east:v2",
+      "direction": "east",
+      "variant": "v2",
+      "file": "east_v2.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "774183046733f0a509e0eee8ed9d524539b4ba595c3a2b67c77fa4e6ea38e62a",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_east_asia_east_bv2_a_s22598.png",
+        "sha256": "e16ad65f55a045b4ac79a52382e60cb1956e5532614a53d7245d5949964772c8",
+        "seed": 22598,
+        "guide": "art_source/hd2d/battle_coast/guides/east_asia_east_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": 0.625
+    },
+    "east_v3": {
+      "id": "hd2d:battle:coast:east_asia:east:v3",
+      "direction": "east",
+      "variant": "v3",
+      "file": "east_v3.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "8e26225b06abab6fefb175a9b22662dfec2bb3484dcbe3a5f6cc5c8589638b8d",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_east_asia_east_bv3_a_s22600.png",
+        "sha256": "2ca091f6db534211189ec24df917255b518bde6c98dcbcf98e831cf387264b43",
+        "seed": 22600,
+        "guide": "art_source/hd2d/battle_coast/guides/east_asia_east_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": -0.125
+    },
+    "north_v1": {
+      "id": "hd2d:battle:coast:east_asia:north:v1",
+      "direction": "north",
+      "variant": "v1",
+      "file": "north_v1.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "8f542229591258893e87b4b1eb15d901fb2b6b1d232fd07d3adac1ea2f324b17",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_east_asia_north_bv1_a_s22608.png",
+        "sha256": "7b50b929befce7bd116d5374392925f677006f4c5c589476544b6cf6a4d18d1d",
+        "seed": 22608,
+        "guide": "art_source/hd2d/battle_coast/guides/east_asia_north_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": -0.125
+    },
+    "north_v2": {
+      "id": "hd2d:battle:coast:east_asia:north:v2",
+      "direction": "north",
+      "variant": "v2",
+      "file": "north_v2.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "06ae4210b91dc54a92d498bf518c88eeae9763e8ec074708c9ca6291e6d118dd",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_east_asia_north_bv2_a_s22610.png",
+        "sha256": "40fc4b6932a0b0739d054a7df8851d2060079310c57e2486383bd75d906a4cd4",
+        "seed": 22610,
+        "guide": "art_source/hd2d/battle_coast/guides/east_asia_north_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "north_v3": {
+      "id": "hd2d:battle:coast:east_asia:north:v3",
+      "direction": "north",
+      "variant": "v3",
+      "file": "north_v3.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "b9924f3209c03822b45c6932a284cd752e436b07033b0a9c721b5c44d5263d19",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_east_asia_north_bv3_a_s22612.png",
+        "sha256": "4e8eaf2e06ca608112727c6c3f6979347fbaec1731e0314310c75a8149fa0518",
+        "seed": 22612,
+        "guide": "art_source/hd2d/battle_coast/guides/east_asia_north_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v1": {
+      "id": "hd2d:battle:coast:east_asia:south:v1",
+      "direction": "south",
+      "variant": "v1",
+      "file": "south_v1.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "42de10ee4c1ff39a4cf625e4a5d3b49ab02755e768de456d773cd95494a10e50",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_east_asia_south_bv1_a_s22614.png",
+        "sha256": "ee286c16cd27d5edb89c6ae16c0a753710884aab6a10316beec5c31dff9d6204",
+        "seed": 22614,
+        "guide": "art_source/hd2d/battle_coast/guides/east_asia_south_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": 0.125
+    },
+    "south_v2": {
+      "id": "hd2d:battle:coast:east_asia:south:v2",
+      "direction": "south",
+      "variant": "v2",
+      "file": "south_v2.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "0906effd07b5152600a5265f3457718fea97e4be615f5f11d74020927bcb3706",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_east_asia_south_bv2_a_s22616.png",
+        "sha256": "951818420fb1703af7f2a376341c97e34234b9f503bc7ca9d0e55e9970068805",
+        "seed": 22616,
+        "guide": "art_source/hd2d/battle_coast/guides/east_asia_south_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": 0.5
+    },
+    "south_v3": {
+      "id": "hd2d:battle:coast:east_asia:south:v3",
+      "direction": "south",
+      "variant": "v3",
+      "file": "south_v3.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "014ff2c0e3575b0168dd89123fee5835b9b2f11251e27e838f9cf955a108a3d2",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_east_asia_south_bv3_a_s22618.png",
+        "sha256": "88714d4f39582a2b35a2294c13aa29d76de8f4a5d885817a7591c3d08f46e0e4",
+        "seed": 22618,
+        "guide": "art_source/hd2d/battle_coast/guides/east_asia_south_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": 0.0
+    },
+    "west_v1": {
+      "id": "hd2d:battle:coast:east_asia:west:v1",
+      "direction": "west",
+      "variant": "v1",
+      "file": "west_v1.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "433410fa6bb2f638f2ea6eddcdaf904dfd282b0e16443e82c1c2e3e41d99050a",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_east_asia_west_bv1_a_s22602.png",
+        "sha256": "381cd5423a7014c039592b72eb485c29c39f06bc2b292f6b4e01c6958b791308",
+        "seed": 22602,
+        "guide": "art_source/hd2d/battle_coast/guides/east_asia_west_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": -0.25
+    },
+    "west_v2": {
+      "id": "hd2d:battle:coast:east_asia:west:v2",
+      "direction": "west",
+      "variant": "v2",
+      "file": "west_v2.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "df27ec1680f3249d2f9c76fb5cd5ed55bf4dd9c2dca36abbc5cb283d0add598a",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_east_asia_west_bv2_a_s22604.png",
+        "sha256": "9fe26e8879c503627922f9389f8f5e8f5b27ca6d4cc1372a3310de4ce3e3e728",
+        "seed": 22604,
+        "guide": "art_source/hd2d/battle_coast/guides/east_asia_west_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": 1.0
+    },
+    "west_v3": {
+      "id": "hd2d:battle:coast:east_asia:west:v3",
+      "direction": "west",
+      "variant": "v3",
+      "file": "west_v3.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "5d352dc72a0ecc6859ea3e1d6dca3c938fa869aec3dd3325d10ca9d9c85763c9",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_east_asia_west_bv3_b_s22607.png",
+        "sha256": "d29f1389205167c419b8a7ce9ec40fc798888cf197ec04a2ba26ba77f9100a0c",
+        "seed": 22607,
+        "guide": "art_source/hd2d/battle_coast/guides/east_asia_west_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": 2.25
+    }
+  }
+}

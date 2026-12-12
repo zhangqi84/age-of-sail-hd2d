@@ -1,0 +1,478 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C01",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.recruit",
+      "status": "covered",
+      "title": "招募：全额退款仍设当日位、不重置访问气氛；输入取消保留当日位/现金/船员"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C02",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.recruit maximum/pool",
+      "status": "covered",
+      "title": "招募：满员或现金<10在输入和随机前拒绝；外港按主角爵位与池消息"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C03",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.dismiss",
+      "status": "covered",
+      "title": "解雇：输入取消保留先前船上的已提交变更，不退招募费"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C04",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.treat",
+      "status": "covered",
+      "title": "请客：数量取消不扣款，确认后付款且气氛min(100,…)截断；招募上限与有符号付款/退款截断"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C05",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/upstream/game-details/buildings.md#pub-command-dialogue；中文MAIN 2B048..2B071",
+      "status": "covered",
+      "title": "请客的王宫邀请段：公共章字节0且B16或B17置位、B18清零时对白409/410+国籍/416并置B17；不抽随机"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C06",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.meet",
+      "status": "covered",
+      "title": "交谈对象：饮酒留在子菜单、现金不足不改忠诚；聘用预检→R20→R3后回正确菜单，不预扣工资"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C07",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.meet binding",
+      "status": "covered",
+      "title": "酒馆人物池扩展必须显式声明，原版池不被扩展内容改写"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C08",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.meet contract；docs/architecture/modules/economy.md#M3-F",
+      "status": "covered",
+      "title": "酒馆任务原生分支：取消/无候选/门失败不强制任务不抽随机；饮酒先付后判任务，拒图不退款"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C09",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.meet、lodge.gossip",
+      "status": "covered",
+      "title": "酒馆交谈与旅馆传闻的ST对话业务"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C10",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.waitress",
+      "status": "covered",
+      "title": "普通女侍：选择、一次入口费、交谈、送礼、发现故事与调查"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C11",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.gamble；docs/parallel/gambling-command-contract.md",
+      "status": "covered",
+      "title": "赌博入场：拒绝仍消耗头像抽取但无赌注/洗牌；零现金在菜单、头像和随机前拒绝"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "oracle:tests/oracles/economy/gambling.json",
+      "id": "ACC-M06-SERVICE-C12",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.gamble blackjack",
+      "status": "covered",
+      "title": "21点：48组冻结结算、四种子洗牌牌序与随机序列；DOS取消要牌后结算保留赌注"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "oracle:tests/oracles/economy/gambling.json",
+      "id": "ACC-M06-SERVICE-C13",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.gamble dice",
+      "status": "covered",
+      "title": "骰子：结算与加注内核、512组比较保持原参与者顺序、静态合同非对称平局"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C14",
+      "notes": "原版FF越界写栈属已知缺陷，DEC-DEFECTS决定修复；本例核修复后的界面行为。合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/docs/mod06-final-handoff.md#原版缺陷 1",
+      "status": "covered",
+      "title": "骰子保留阶段取消FF在索引前结束选择，只锁定待定标志（原版越界写入按DEC-DEFECTS修复）"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C15",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.gamble dice-hold",
+      "status": "covered",
+      "title": "骰子：不保留时抽15次、零转换不重排；NPC保留标记配对并保留旧未配对标志"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C16",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#harbor.supply；dk2-rebuild/exports/economy-facilities/dos-v1/services-supplement/overlay.json",
+      "status": "covered",
+      "title": "补给：装/卸/取消提交，卸货无退款，沿用活体港口价格"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C17",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#harbor.supply",
+      "status": "covered",
+      "title": "补给数字取消与无现金只读"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C18",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services-supplement/overlay.json#补给价格 +10h/+17h",
+      "status": "covered",
+      "title": "补给价格低16位有符号除法；异常负价诊断且不改现金、库存和随机"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C19",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#harbor.supply capacity",
+      "status": "covered",
+      "title": "补给写入器超舱拒绝不触库存；满舱补给不变"
+    },
+    {
+      "dimensions": [
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C20",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/docs/mod06-final-handoff.md#补给价格；dk2-rebuild/exports/economy-facilities/dos-v1/services-supplement/overlay.json#supply_port_variant",
+      "status": "covered",
+      "title": "补给港沿上次普通港价格指针，开局零近指针取固定原数据；补给港设施按现金部分上限"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C21",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#harbor.sail",
+      "status": "covered",
+      "title": "出航：航行船员累加器边界，确认后出港且不额外推进时间；拒绝或零补给不写"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C22",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/docs/mod06-final-handoff.md#港口改名；dk2-rebuild/exports/economy-facilities/dos-v1/services-supplement/overlay.json",
+      "status": "covered",
+      "title": "补给港改名：旧档缺字段、重名恢复、取消回父层退出、成功保留并存档往返；中文8字节（4汉字）"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C23",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "reason": "core/flows/economy/supply_port_rename_flow.gd TODO(needs-research)：新内容包原名未绑定K04；归#152 第四节坏档/越界保守策略研究批。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services-supplement/overlay.json#rename duplicate",
+      "status": "blocked",
+      "title": "扩展内容包港口原名未绑定K04时的重名比较"
+    },
+    {
+      "dimensions": [
+        1,
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C24",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#lodge.checkin",
+      "status": "covered",
+      "title": "旅馆就寝：免费请求、设rest位，不推进时间不抽随机并退出父层"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C25",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#lodge.gossip",
+      "status": "covered",
+      "title": "旅馆交谈：对面酒馆过滤、无单挑、嵌套取消；聘用忽略酒馆忠诚门，满员先于随机拒绝，否/资格失败不改"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C26",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#lodge.portinfo",
+      "status": "covered",
+      "title": "旅馆港口情报：不收费、不要求空位、只读"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C27",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#church.pray",
+      "status": "covered",
+      "title": "祈祷：访问内首次R2、幸运封顶100，重复不抽；新访问重置；宗教不符无随机"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C28",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#church.donate",
+      "status": "covered",
+      "title": "捐款：比例≤10（恰好十分之一）先提交幸运再扣钱；零/取消/q11/低于阈值保持精确随机"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C29",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#church.donate difference",
+      "status": "covered",
+      "title": "捐款金额输入Esc在中文版的取消标志（AB2A→DX:AX）：中文592A/5597只在回车返回、Esc不处理，原版不能取消；现代取消等同输入0回车"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C30",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#fortune.life..mates payment/cancel",
+      "status": "covered",
+      "title": "占卜：付费后伙伴列表取消不退费；拒绝或贫穷不收费；贫穷无确认不退出父层"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C31",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。2026-11-16 起依据 DEC-MODERNIZE 与用户 11-16 对签文卡的意见（主导定）：原句不再逐句念，改为一句引子＋签文卡，断言对象从对话文本换成签文卡两栏的值与末尾短评，参数（65535、14400、高好感姓名）仍逐项核对。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#fortune.career、fortune.love",
+      "status": "covered",
+      "title": "占卜子结果：事业按字节等级且爵位9读相邻字；爱情取首个合格且仅高好感显示姓名"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C32",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#palace.defect",
+      "status": "covered",
+      "title": "改国籍：保留高位身份、爵位与赠船次数；选否保持一切"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C33",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#palace.meet、guild.job-interface",
+      "status": "covered",
+      "title": "王宫觐见/商会任务入口：剧情服务未装配时显式诊断不抽随机；装配后由K11处理"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C34",
+      "notes": "证据：core/flows/economy/facilities/palace_meet_ruler_flow.gd、palace_grant_flow.gd；既有 ACC-M06-BANK-C29 仅为 ready 消费者映射，不推广为 MENU37 全族完成。#292 本次仅更新原因和静态证据。",
+      "reason": "ruler_menu_ready 已由 PalaceMeetRulerFlow.run 消费并分派 MENU55；tests/flows/economy/test_palace_grants.gd::test_meet_ruler_consumes_only_ready_result 验证 ready/no-ready 门，故旧“无消费者”理由失效。该测试未证明原合同 MENU37 君主菜单与现 MENU55 分派的全部选项对应和返回语义；仍需这两接口的明确证据对照及本编号完整断言映射，保留 blocked。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#palace.meet command",
+      "status": "blocked",
+      "title": "王宫MENU37君主菜单（ruler_menu_ready消费者）"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C35",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#initial_records、versions",
+      "status": "covered",
+      "title": "设施版本数值与消息ID、数据族完整校验与读副本隔离、炮装载有符号低字"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C36",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#source_sha256；dk2-rebuild/exports/economy-facilities/dos-v1/services-supplement/overlay.json",
+      "status": "covered",
+      "title": "设施数据抽取：错误主程序先拒绝、批准价格指针与指令守卫、候选族缺失/宽度错拒绝、中文字节一致"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C37",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.recruit day_gate、church.pray",
+      "status": "covered",
+      "title": "当日招募屏蔽存档后保留至日结；访问旗标（祈祷）不入存档"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C38",
+      "notes": "不适用维度单列。",
+      "reason": "设施/经济业务不读取宿主计时器；宿主计时只在K13呈现层（ACC-M13-INPUT/ACC-X-DEVICE）。模拟时间维度由同族其他用例核验。",
+      "source": "dk2-rebuild/docs/mod06-final-handoff.md",
+      "status": "not_applicable",
+      "title": "宿主计时器维度"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SERVICE-C39",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/upstream/game-details/buildings.md#pub-command-dialogue；中文MAIN 2DB31..2DBB2",
+      "status": "covered",
+      "title": "码头入口的王宫邀请检测：同请客之门再比港口国籍低3位与主角国籍低4位，相同才对白并置B17"
+    }
+  ],
+  "family": "ACC-M06-SERVICE"
+}

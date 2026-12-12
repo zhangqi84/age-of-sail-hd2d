@@ -1,0 +1,66 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "王宫冷色调：吉尔伯特当众羞辱",
+      "speaker": {
+        "face": 26,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00004785"
+    },
+    {
+      "cue": "text",
+      "note": "镜头从奥托背后拍他面对国王",
+      "speaker": {
+        "face": 27,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:000047F6"
+    },
+    {
+      "cue": "text",
+      "note": "国王失望",
+      "speaker": {
+        "face": 27,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00004837"
+    },
+    {
+      "cue": "text",
+      "note": "命他前往塞维利亚",
+      "speaker": {
+        "face": 27,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00004889"
+    },
+    {
+      "cue": "text",
+      "note": "退场时的窃语",
+      "speaker": {
+        "face": 26,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:000048A6"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR3:00001BAE",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

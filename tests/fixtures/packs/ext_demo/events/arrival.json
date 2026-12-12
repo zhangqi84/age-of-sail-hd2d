@@ -1,0 +1,35 @@
+{
+  "entries": [
+    {
+      "chapter": 0,
+      "id": "ext_demo:arrival:entry",
+      "scope": "public",
+      "section": 0,
+      "start": "say",
+      "trigger": {
+        "kind": "synthetic",
+        "params": {
+          "person": {
+            "key": "ext_demo:person:sample",
+            "kind": "person"
+          }
+        }
+      }
+    }
+  ],
+  "format_version": 1,
+  "nodes": {
+    "end": {
+      "op": "end",
+      "successors": []
+    },
+    "say": {
+      "op": "say",
+      "successors": [
+        "end"
+      ],
+      "text_id": "ext_demo:greeting"
+    }
+  },
+  "script": "ext_demo:arrival"
+}

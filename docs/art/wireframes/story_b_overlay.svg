@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="sans-serif">
+<rect x="0" y="0" width="1280" height="720" fill="#4A6A80"/>
+<text x="16" y="28" font-size="20" fill="#fff">剧情·B 级叠加对话（线框示意，1280×720 参考，非成品）</text>
+<text x="640" y="150" font-size="24" fill="#DDE6EE" text-anchor="middle">当前 HD-2D 场景（城市街道、设施内、海上）继续显示，不切画面</text>
+<rect x="0" y="40" width="1280" height="680" fill="#000" opacity="0.25"/>
+<text x="640" y="185" font-size="16" fill="#DDE6EE" text-anchor="middle">进入对话时整体压暗约 25%，镜头向说话人所在位置轻推（约 5%），退出时还原</text>
+<ellipse cx="760" cy="330" rx="70" ry="90" fill="none" stroke="#FFD24A" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="760" y="440" font-size="16" fill="#FFD24A" text-anchor="middle">镜头焦点：场景中的说话人精灵</text>
+<rect x="40" y="250" width="300" height="300" fill="#F6EBC8" stroke="#3B2416" stroke-width="3" opacity="0.95"/>
+<text x="190" y="390" font-size="18" fill="#3B2416" text-anchor="middle">说话人半身立绘（左）</text>
+<text x="190" y="415" font-size="14" fill="#3B2416" text-anchor="middle">bust_512，换人时淡入淡出</text>
+<rect x="940" y="250" width="300" height="300" fill="#F6EBC8" stroke="#3B2416" stroke-width="3" opacity="0.55"/>
+<text x="1090" y="390" font-size="18" fill="#3B2416" text-anchor="middle">对方立绘（右）</text>
+<text x="1090" y="415" font-size="14" fill="#3B2416" text-anchor="middle">未说话时压暗、略缩小</text>
+<rect x="40" y="520" width="1200" height="170" fill="#EAD9B0" stroke="#3B2416" stroke-width="4"/>
+<rect x="46" y="526" width="1188" height="158" fill="none" stroke="#8A5A1E" stroke-width="2"/>
+<rect x="60" y="500" width="200" height="40" fill="#F6EBC8" stroke="#3B2416" stroke-width="4"/>
+<text x="160" y="527" font-size="16" fill="#3B2416" text-anchor="middle">人物名牌</text>
+<text x="360" y="580" font-size="18" fill="#3B2416">原版台词逐句显示（可润色、拆句，规则相关文本不改义）</text>
+<text x="360" y="620" font-size="18" fill="#3B2416">点击任意处继续；长按快进；不显示“跳过”（B 级不进回想）</text>
+<text x="1200" y="670" font-size="20" fill="#3B2416" text-anchor="end">▼</text>
+<rect x="1060" y="60" width="200" height="40" fill="#EAD9B0" stroke="#3B2416" stroke-width="3"/>
+<text x="1160" y="86" font-size="16" fill="#3B2416" text-anchor="middle">场所条：港口·设施</text>
+<text x="40" y="712" font-size="15" fill="#fff">C 级：同一版式但不压暗、不推镜，只有立绘与对话框；无头像的路人只显示名牌或不显示名牌</text>
+</svg>

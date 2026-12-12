@@ -1,0 +1,55 @@
+{
+  "spec": "docs/art/hd2d-battle-cliffs.md",
+  "path_basis": "manifest_directory",
+  "set": "laterite",
+  "assets": {
+    "cliff": {
+      "id": "hd2d:battle:land:laterite:mat:cliff",
+      "file": "cliff.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "colors": 32,
+      "sha256": "28552ff5bfcdd0731def65bf90b5f7c52543fbe6823ed10c85392ea177d68fd4",
+      "source": {
+        "file": "art_source/hd2d/battle_land/raw/cliff_laterite_cliff_a_s20912.png",
+        "sha256": "3a5b5ce8ed551a9d8ed0ec7eb7311d95859ee15edd0ffed8b533a0cc90718da0",
+        "seed": 20912
+      }
+    },
+    "cliff_top": {
+      "id": "hd2d:battle:land:laterite:mat:cliff_top",
+      "file": "cliff_top.png",
+      "size": [
+        256,
+        64
+      ],
+      "mode": "RGBA",
+      "colors": 32,
+      "sha256": "a89378d4ac70d97a91c8621cb99c59bc10de30808f27458ce7cee63899a283fe",
+      "source": {
+        "file": "art_source/hd2d/battle_land/raw/cliff_laterite_cliff_top_a_s20914.png",
+        "sha256": "ce2ff7fab59576991264d1c82ee6df5757f8bffd5afc081162094af907e34257",
+        "seed": 20914
+      }
+    },
+    "cliff_foot": {
+      "id": "hd2d:battle:land:laterite:mat:cliff_foot",
+      "file": "cliff_foot.png",
+      "size": [
+        256,
+        64
+      ],
+      "mode": "RGBA",
+      "colors": 32,
+      "sha256": "ba818b5fb895626f108b670fa3d4c33876ca7139a54168ea3909a5453bf65509",
+      "source": {
+        "file": "art_source/hd2d/battle_land/raw/cliff_laterite_cliff_foot_a_s20916.png",
+        "sha256": "cabcc74e2f92d9fe843fbc0ddc0a86b2a38e4e3b9db66115590edf96b1f2bb07",
+        "seed": 20916
+      }
+    }
+  }
+}

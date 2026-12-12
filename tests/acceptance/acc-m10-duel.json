@@ -1,0 +1,303 @@
+{
+  "family": "ACC-M10-DUEL",
+  "cases": [
+    {
+      "id": "ACC-M10-DUEL-C01",
+      "title": "玩家门：仅玩家旗舰对敌旗舰，770确认后才R(Luck)；u16(船员+roll)无符号≥目标船员；失败771并走普通接舷；拒绝无随机",
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "source": "exports/combat/dos-v1/duel/contracts.json#MOD10:DOS-EN:DUEL:player-gate",
+      "expect_source": "hand:65535+1→u16 0<1",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C02",
+      "title": "玩家方AI与僚舰（即使显式玩家命令）不进玩家门，走普通接舷",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "docs/architecture/modules/combat.md#M3-E 单挑（中文1005B/13B5E）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C03",
+      "title": "敌方门：R15+敌剑≥玩家剑后才抽R(玩家船员)且Luck≥roll；首门失败不预取第二随机",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/combat/dos-v1/duel/contracts.json#MOD10:DOS-EN:DUEL:enemy-gate",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C04",
+      "title": "敌方挑战成功跳过普通接舷路径（含超时）",
+      "dimensions": [
+        1
+      ],
+      "source": "exports/combat/dos-v1/duel/contracts.json#MOD10:DOS-EN:DUEL:enemy-gate（13DD4）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C05",
+      "title": "敌方挑战余额两次u8(200-当前值)翻转，返回后取单挑结束时的值而非恢复旧值",
+      "dimensions": [
+        2,
+        3
+      ],
+      "source": "exports/combat/dos-v1/duel/contracts.json#MOD10:DOS-EN:DUEL:orientation（中文13BE9）",
+      "expect_source": "hand:u8(200-70)=130",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C06",
+      "title": "对手缓存：同一海战同对手沿用余额、换对手重置100",
+      "dimensions": [
+        3
+      ],
+      "source": "exports/combat/dos-v1/duel/contracts.json#MOD10:DOS-EN:DUEL:cache",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C07",
+      "title": "海战结果：mode0 0→6/200→7，mode1 200→6/0→7；非端点不写结果",
+      "dimensions": [
+        1,
+        2
+      ],
+      "source": "exports/combat/dos-v1/duel/contracts.json#MOD10:DOS-EN:DUEL:naval-result",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C08",
+      "title": "mode1目标role&C0（援军）端点清目标船员、不写结果",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "exports/combat/dos-v1/duel/contracts.json#MOD10:DOS-EN:DUEL:naval-result",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C09",
+      "title": "接受挑战返回1不等于胜利：20交换超时也返回接受、结果码不变",
+      "dimensions": [
+        1
+      ],
+      "source": "exports/combat/dos-v1/duel/contracts.json#MOD10:DOS-EN:DUEL:player-gate（returns1 even if duel times out）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C10",
+      "title": "最多20次交替交换；输入取消重试同一AI选择、不撤回已交换余额",
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "source": "exports/combat/dos-v1/duel/inherited.json#MOD10:REUSE:DUEL:timeout-cancel",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C11",
+      "title": "伤害公式DOS低字宽度与bonus→negation随机顺序",
+      "dimensions": [
+        2,
+        4
+      ],
+      "source": "exports/combat/dos-v1/duel/inherited.json#MOD10:REUSE:DUEL:base-damage（中文1751F..17690）",
+      "expect_source": "oracle:tests/oracles/combat/duel_vectors.json",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C12",
+      "title": "AI选择：单次R10，进攻按武器族、防守按护具≥60/≥20/其余的两门",
+      "dimensions": [
+        2,
+        4
+      ],
+      "source": "exports/combat/dos-v1/duel/inherited.json#MOD10:REUSE:DUEL:equipment-ai（中文164B2..16594）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C13",
+      "title": "装备：NPC武器下标min(等级,24)>>3（3改航海%3+3）、护具下标min(航海,24)>>3；玩家只扫已装备",
+      "dimensions": [
+        2,
+        6
+      ],
+      "source": "exports/combat/dos-v1/duel/inherited.json#MOD10:REUSE:DUEL:equipment-ai（中文17690..17812）",
+      "expect_source": "oracle:tests/oracles/combat/duel_vectors.json",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C14",
+      "title": "海战单挑成长：胜10×对手等级否则3×；共享升级或对手剑≥主角才两次R3，剑/勇封顶100",
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "source": "exports/combat/dos-v1/duel/inherited.json#MOD10:REUSE:DUEL:post-growth（中文17CF0）",
+      "expect_source": "hand:7×10=70、7×3=21、99+2→100",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C15",
+      "title": "剧情E8直接单挑：mode1余额100起，不领海战经验、不写6/7，余额留给selector6；不推进模拟时间",
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "source": "exports/combat/dos-v1/duel/contracts.json#MOD10:DOS-EN:DUEL:script-interface",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C16",
+      "title": "selector6余额生命周期：运行中实时值、结束保留；状态/服务替换后为0",
+      "dimensions": [
+        3,
+        5
+      ],
+      "source": "docs/validation/m3-e-review-evidence.md（中文DS:9C2A）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C17",
+      "title": "DOS随机界限0不推进、界限1仍推进（不套Windows n≤1规则）",
+      "dimensions": [
+        2,
+        4
+      ],
+      "source": "exports/combat/dos-v1/duel/contracts.json#MOD10:DOS-EN:DUEL:random-domain",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C18",
+      "title": "入口拒绝：重入、无效mode、海战缺battle/target、缺人物、海战缺fleet服务，均在随机与写入前",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/architecture/modules/combat.md#M3-E 单挑",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C19",
+      "title": "读档替换：首次交换后替换立即退出，不写旧/新状态",
+      "dimensions": [
+        3,
+        7
+      ],
+      "source": "docs/architecture/modules/combat.md#M3-E 单挑",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C20",
+      "title": "余额与对手缓存不入存档，读档后新状态查询为0",
+      "dimensions": [
+        7
+      ],
+      "source": "docs/validation/m3-e-review-evidence.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C21",
+      "title": "攻防菜单文案偏移与敌方挑战提示0x4747E",
+      "dimensions": [
+        6
+      ],
+      "source": "exports/combat/dos-v1/duel/inherited.json#MOD10:REUSE:DUEL:equipment-ai",
+      "expect_source": "oracle:tests/oracles/combat/duel_vectors.json",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C22",
+      "title": "接缝：缺CombatService时接舷门诊断一次combat.duel_unwired并走普通接舷",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "core/flows/combat/duel_challenge_flow.gd（combat.duel_unwired）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C23",
+      "title": "接缝：E8缺CombatService不抽随机不写状态",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/combat/dos-v1/duel/contracts.json#MOD10:DOS-EN:DUEL:script-interface",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C24",
+      "title": "E8后继剧情分支（selector6消费与逐剧情后继条件）",
+      "dimensions": [
+        1
+      ],
+      "source": "exports/combat/dos-v1/duel/scenario-interface.json",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "G组M3收尾：非covered不计入覆盖，原因见reason。",
+      "reason": "研究明确剧情后继业务归MOD09（ACC-M09族），本族只验证E8入口与余额接口。"
+    },
+    {
+      "id": "ACC-M10-DUEL-C25",
+      "title": "Windows自然样本（BTL-17/19 自然胜、超时延续、剧情救援）",
+      "dimensions": [
+        4
+      ],
+      "source": "exports/combat/dos-v1/duel/inherited.json#MOD10:REUSE:DUEL:natural-traces",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "G组M3收尾：非covered不计入覆盖，原因见reason。",
+      "reason": "该证据为Windows原版自然轨迹，DOS中文主基准不重跑；随机与宽度差异按version_boundary不得互换，已由C11 DOS向量覆盖公式。"
+    }
+  ]
+}

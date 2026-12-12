@@ -1,0 +1,130 @@
+{
+ "_comment": "城市设施标识图标（主导 2026-10-19 新需求：游玩视角下建筑上要有明确的设施标识）；以状态条设施图标放大图为造型参考，按 48×48 重画；种子 9530 起。",
+ "defaults": {
+  "steps": 40,
+  "width": 1024,
+  "height": 1024
+ },
+ "jobs": [
+  {
+   "id": "sign_bank",
+   "params": {
+    "seed": 9530,
+    "refs": [
+     "art_source/hd2d/city_signs/ref/bank_ref.png"
+    ],
+    "prompt": "This is an RGBA format image with transparency. Use image 1 as the design to follow: redraw this facility emblem as a crisp pixel-art sign icon for a JRPG town, the symbol is a money bag with coins, keep the same symbol, the same layout and the same colour scheme as image 1: a warm brass frame around a dark shield-shaped plaque. Make it a bold, simple, instantly readable silhouette that stays clear at 48 by 48 pixels: the whole image is a 48x48 pixel sprite scaled up with nearest-neighbour, every pixel a crisp square block, thick dark brown outline, at most 16 colours, flat colours with simple 2-tone shading, no text, no letters, no tiny details. The icon fills the image, nothing else. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign_church",
+   "params": {
+    "seed": 9531,
+    "refs": [
+     "art_source/hd2d/city_signs/ref/church_ref.png"
+    ],
+    "prompt": "This is an RGBA format image with transparency. Use image 1 as the design to follow: redraw this facility emblem as a crisp pixel-art sign icon for a JRPG town, the symbol is a Christian cross, keep the same symbol, the same layout and the same colour scheme as image 1: a warm brass frame around a dark shield-shaped plaque. Make it a bold, simple, instantly readable silhouette that stays clear at 48 by 48 pixels: the whole image is a 48x48 pixel sprite scaled up with nearest-neighbour, every pixel a crisp square block, thick dark brown outline, at most 16 colours, flat colours with simple 2-tone shading, no text, no letters, no tiny details. The icon fills the image, nothing else. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign_church_islamic",
+   "params": {
+    "seed": 9532,
+    "refs": [
+     "art_source/hd2d/city_signs/ref/church_islamic_ref.png"
+    ],
+    "prompt": "This is an RGBA format image with transparency. Use image 1 as the design to follow: redraw this facility emblem as a crisp pixel-art sign icon for a JRPG town, the symbol is a crescent moon with a small star, keep the same symbol, the same layout and the same colour scheme as image 1: a warm brass frame around a dark shield-shaped plaque. Make it a bold, simple, instantly readable silhouette that stays clear at 48 by 48 pixels: the whole image is a 48x48 pixel sprite scaled up with nearest-neighbour, every pixel a crisp square block, thick dark brown outline, at most 16 colours, flat colours with simple 2-tone shading, no text, no letters, no tiny details. The icon fills the image, nothing else. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign_fortune",
+   "params": {
+    "seed": 9533,
+    "refs": [
+     "art_source/hd2d/city_signs/ref/fortune_ref.png"
+    ],
+    "prompt": "This is an RGBA format image with transparency. Use image 1 as the design to follow: redraw this facility emblem as a crisp pixel-art sign icon for a JRPG town, the symbol is a crystal ball on a stand, keep the same symbol, the same layout and the same colour scheme as image 1: a warm brass frame around a dark shield-shaped plaque. Make it a bold, simple, instantly readable silhouette that stays clear at 48 by 48 pixels: the whole image is a 48x48 pixel sprite scaled up with nearest-neighbour, every pixel a crisp square block, thick dark brown outline, at most 16 colours, flat colours with simple 2-tone shading, no text, no letters, no tiny details. The icon fills the image, nothing else. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign_guild",
+   "params": {
+    "seed": 9534,
+    "refs": [
+     "art_source/hd2d/city_signs/ref/guild_ref.png"
+    ],
+    "prompt": "This is an RGBA format image with transparency. Use image 1 as the design to follow: redraw this facility emblem as a crisp pixel-art sign icon for a JRPG town, the symbol is a rolled scroll with a red wax seal, keep the same symbol, the same layout and the same colour scheme as image 1: a warm brass frame around a dark shield-shaped plaque. Make it a bold, simple, instantly readable silhouette that stays clear at 48 by 48 pixels: the whole image is a 48x48 pixel sprite scaled up with nearest-neighbour, every pixel a crisp square block, thick dark brown outline, at most 16 colours, flat colours with simple 2-tone shading, no text, no letters, no tiny details. The icon fills the image, nothing else. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign_harbor",
+   "params": {
+    "seed": 9535,
+    "refs": [
+     "art_source/hd2d/city_signs/ref/harbor_ref.png"
+    ],
+    "prompt": "This is an RGBA format image with transparency. Use image 1 as the design to follow: redraw this facility emblem as a crisp pixel-art sign icon for a JRPG town, the symbol is a ship's anchor, keep the same symbol, the same layout and the same colour scheme as image 1: a warm brass frame around a dark shield-shaped plaque. Make it a bold, simple, instantly readable silhouette that stays clear at 48 by 48 pixels: the whole image is a 48x48 pixel sprite scaled up with nearest-neighbour, every pixel a crisp square block, thick dark brown outline, at most 16 colours, flat colours with simple 2-tone shading, no text, no letters, no tiny details. The icon fills the image, nothing else. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign_item_shop",
+   "params": {
+    "seed": 9536,
+    "refs": [
+     "art_source/hd2d/city_signs/ref/item_shop_ref.png"
+    ],
+    "prompt": "This is an RGBA format image with transparency. Use image 1 as the design to follow: redraw this facility emblem as a crisp pixel-art sign icon for a JRPG town, the symbol is a navigator's astrolabe, keep the same symbol, the same layout and the same colour scheme as image 1: a warm brass frame around a dark shield-shaped plaque. Make it a bold, simple, instantly readable silhouette that stays clear at 48 by 48 pixels: the whole image is a 48x48 pixel sprite scaled up with nearest-neighbour, every pixel a crisp square block, thick dark brown outline, at most 16 colours, flat colours with simple 2-tone shading, no text, no letters, no tiny details. The icon fills the image, nothing else. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign_lodge",
+   "params": {
+    "seed": 9537,
+    "refs": [
+     "art_source/hd2d/city_signs/ref/lodge_ref.png"
+    ],
+    "prompt": "This is an RGBA format image with transparency. Use image 1 as the design to follow: redraw this facility emblem as a crisp pixel-art sign icon for a JRPG town, the symbol is a bed with a pillow, keep the same symbol, the same layout and the same colour scheme as image 1: a warm brass frame around a dark shield-shaped plaque. Make it a bold, simple, instantly readable silhouette that stays clear at 48 by 48 pixels: the whole image is a 48x48 pixel sprite scaled up with nearest-neighbour, every pixel a crisp square block, thick dark brown outline, at most 16 colours, flat colours with simple 2-tone shading, no text, no letters, no tiny details. The icon fills the image, nothing else. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign_market",
+   "params": {
+    "seed": 9538,
+    "refs": [
+     "art_source/hd2d/city_signs/ref/market_ref.png"
+    ],
+    "prompt": "This is an RGBA format image with transparency. Use image 1 as the design to follow: redraw this facility emblem as a crisp pixel-art sign icon for a JRPG town, the symbol is a balance scale, keep the same symbol, the same layout and the same colour scheme as image 1: a warm brass frame around a dark shield-shaped plaque. Make it a bold, simple, instantly readable silhouette that stays clear at 48 by 48 pixels: the whole image is a 48x48 pixel sprite scaled up with nearest-neighbour, every pixel a crisp square block, thick dark brown outline, at most 16 colours, flat colours with simple 2-tone shading, no text, no letters, no tiny details. The icon fills the image, nothing else. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign_palace",
+   "params": {
+    "seed": 9539,
+    "refs": [
+     "art_source/hd2d/city_signs/ref/palace_ref.png"
+    ],
+    "prompt": "This is an RGBA format image with transparency. Use image 1 as the design to follow: redraw this facility emblem as a crisp pixel-art sign icon for a JRPG town, the symbol is a royal crown, keep the same symbol, the same layout and the same colour scheme as image 1: a warm brass frame around a dark shield-shaped plaque. Make it a bold, simple, instantly readable silhouette that stays clear at 48 by 48 pixels: the whole image is a 48x48 pixel sprite scaled up with nearest-neighbour, every pixel a crisp square block, thick dark brown outline, at most 16 colours, flat colours with simple 2-tone shading, no text, no letters, no tiny details. The icon fills the image, nothing else. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign_pub",
+   "params": {
+    "seed": 9540,
+    "refs": [
+     "art_source/hd2d/city_signs/ref/pub_ref.png"
+    ],
+    "prompt": "This is an RGBA format image with transparency. Use image 1 as the design to follow: redraw this facility emblem as a crisp pixel-art sign icon for a JRPG town, the symbol is a wine goblet, keep the same symbol, the same layout and the same colour scheme as image 1: a warm brass frame around a dark shield-shaped plaque. Make it a bold, simple, instantly readable silhouette that stays clear at 48 by 48 pixels: the whole image is a 48x48 pixel sprite scaled up with nearest-neighbour, every pixel a crisp square block, thick dark brown outline, at most 16 colours, flat colours with simple 2-tone shading, no text, no letters, no tiny details. The icon fills the image, nothing else. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign_shipyard",
+   "params": {
+    "seed": 9541,
+    "refs": [
+     "art_source/hd2d/city_signs/ref/shipyard_ref.png"
+    ],
+    "prompt": "This is an RGBA format image with transparency. Use image 1 as the design to follow: redraw this facility emblem as a crisp pixel-art sign icon for a JRPG town, the symbol is a hammer crossed with a curved ship's rib, keep the same symbol, the same layout and the same colour scheme as image 1: a warm brass frame around a dark shield-shaped plaque. Make it a bold, simple, instantly readable silhouette that stays clear at 48 by 48 pixels: the whole image is a 48x48 pixel sprite scaled up with nearest-neighbour, every pixel a crisp square block, thick dark brown outline, at most 16 colours, flat colours with simple 2-tone shading, no text, no letters, no tiny details. The icon fills the image, nothing else. The image has an alpha channel and a transparent background."
+   }
+  }
+ ]
+}

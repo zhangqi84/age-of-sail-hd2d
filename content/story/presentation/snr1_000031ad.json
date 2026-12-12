@@ -1,0 +1,71 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；室内HD-2D场景尚未交付"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa1_6",
+      "note": "路琪亚拒绝海盗威胁",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 98,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00009AFF",
+      "transition": "crossfade"
+    },
+    {
+      "cue": "text",
+      "note": "洛克受制于人质",
+      "speaker": {
+        "face": 31,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00009BF4"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "卡特琳娜现身相救",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00009C86"
+    },
+    {
+      "cue": "text",
+      "note": "若昂向卡特琳娜道谢",
+      "speaker": {
+        "face": 0,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00009CAF"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR1:000031AD",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

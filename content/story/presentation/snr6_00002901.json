@@ -1,0 +1,66 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "威尼斯银行行长室",
+      "speaker": {
+        "face": 93,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00008DCE"
+    },
+    {
+      "cue": "text",
+      "note": "夏洛克开出高价，紧张",
+      "speaker": {
+        "face": 93,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00008E42"
+    },
+    {
+      "cue": "text",
+      "note": "转为无偿奉送",
+      "speaker": {
+        "face": 93,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00008F0E"
+    },
+    {
+      "cue": "text",
+      "note": "富翁的空虚，镜头缓推",
+      "speaker": {
+        "face": 93,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00008FB0"
+    },
+    {
+      "cue": "text",
+      "note": "试探了他的决心",
+      "speaker": {
+        "face": 93,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:000090AB"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR6:00002901",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

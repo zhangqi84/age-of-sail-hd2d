@@ -1,0 +1,308 @@
+{
+  "_comment": "结局插画第二批（ART-7，docs/art/endings.md §3）：其余 19 张各 2 个种子（20400 起，#246）。由 art_source/endings/20261024_batch2/make_jobs.py 生成。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "style": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "e1_climax_a",
+      "params": {
+        "seed": 20400,
+        "prompt": "The open sea after a battle, smoke clearing in golden afternoon light. The woman from the reference image (a fierce young Spanish woman with wavy bright red shoulder-length hair, a dark red sleeveless bodice over a white long-sleeved blouse, a navy skirt and a rapier at her hip) stands at the bow of her ship in the middle right of the frame, one hand resting on the hilt of her sword, wind in her red hair, looking out to sea; far away on the left the burning flagship of her enemy sinks beneath the waves. The lower part of the frame shows only sea, floor or ground, no faces there.",
+        "refs": [
+          "content/art/shared/portraits/catalina/bust_512.png"
+        ]
+      }
+    },
+    {
+      "id": "e1_climax_b",
+      "params": {
+        "seed": 20401,
+        "prompt": "The open sea after a battle, smoke clearing in golden afternoon light. The woman from the reference image (a fierce young Spanish woman with wavy bright red shoulder-length hair, a dark red sleeveless bodice over a white long-sleeved blouse, a navy skirt and a rapier at her hip) stands at the bow of her ship in the middle right of the frame, one hand resting on the hilt of her sword, wind in her red hair, looking out to sea; far away on the left the burning flagship of her enemy sinks beneath the waves. The lower part of the frame shows only sea, floor or ground, no faces there.",
+        "refs": [
+          "content/art/shared/portraits/catalina/bust_512.png"
+        ]
+      }
+    },
+    {
+      "id": "e1_epilogue_a",
+      "params": {
+        "seed": 20402,
+        "prompt": "A quiet room in a Spanish townhouse in Seville, warm late afternoon. On the white plaster wall hangs a slender rapier with a swept silver hilt above a dark wooden chest; through an open arched window the bell tower of a cathedral and the masts of the river port are visible, a few birds in the sky suggesting the sound of harbour bells. No people. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "e1_epilogue_b",
+      "params": {
+        "seed": 20403,
+        "prompt": "A quiet room in a Spanish townhouse in Seville, warm late afternoon. On the white plaster wall hangs a slender rapier with a swept silver hilt above a dark wooden chest; through an open arched window the bell tower of a cathedral and the masts of the river port are visible, a few birds in the sky suggesting the sound of harbour bells. No people. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "e2_bg_a",
+      "params": {
+        "seed": 20404,
+        "prompt": "An empty royal audience hall of the English Tudor court: dark oak panelling, rich tapestries, tall leaded windows, a raised dais with a carved throne under a red and gold canopy bearing heraldic lions, candles and banners. Eye-level interior view, the throne and windows in the upper and middle part of the frame, the lower part is plain floor. No people."
+      }
+    },
+    {
+      "id": "e2_bg_b",
+      "params": {
+        "seed": 20405,
+        "prompt": "An empty royal audience hall of the English Tudor court: dark oak panelling, rich tapestries, tall leaded windows, a raised dais with a carved throne under a red and gold canopy bearing heraldic lions, candles and banners. Eye-level interior view, the throne and windows in the upper and middle part of the frame, the lower part is plain floor. No people."
+      }
+    },
+    {
+      "id": "e2_climax_a",
+      "params": {
+        "seed": 20406,
+        "prompt": "The destruction of a great Spanish armada seen from afar: a violent storm at sea at dusk, dozens of tall galleons scattered, burning and wrecked among huge waves, fire ships glowing, lightning in black clouds, a smaller English fleet holding the wind in the foreground right. Epic wide seascape, the fleets in the middle band of the frame. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "e2_climax_b",
+      "params": {
+        "seed": 20407,
+        "prompt": "The destruction of a great Spanish armada seen from afar: a violent storm at sea at dusk, dozens of tall galleons scattered, burning and wrecked among huge waves, fire ships glowing, lightning in black clouds, a smaller English fleet holding the wind in the foreground right. Epic wide seascape, the fleets in the middle band of the frame. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "e2_epilogue_a",
+      "params": {
+        "seed": 20408,
+        "prompt": "On the quarterdeck of a Royal Navy flagship on a bright windy morning, the captain from the reference image (a stern veteran sea captain with short swept silver-grey hair, clean-shaven, a long dark navy wool coat and a red sash), seen from the side in the middle right of the frame, raises his arm to give an order; behind him a disciplined fleet of English warships sails in a long line of battle under billowing sails with red-cross flags. The lower part of the frame shows only sea, floor or ground, no faces there.",
+        "refs": [
+          "content/art/shared/portraits/otto/bust_512.png"
+        ]
+      }
+    },
+    {
+      "id": "e2_epilogue_b",
+      "params": {
+        "seed": 20409,
+        "prompt": "On the quarterdeck of a Royal Navy flagship on a bright windy morning, the captain from the reference image (a stern veteran sea captain with short swept silver-grey hair, clean-shaven, a long dark navy wool coat and a red sash), seen from the side in the middle right of the frame, raises his arm to give an order; behind him a disciplined fleet of English warships sails in a long line of battle under billowing sails with red-cross flags. The lower part of the frame shows only sea, floor or ground, no faces there.",
+        "refs": [
+          "content/art/shared/portraits/otto/bust_512.png"
+        ]
+      }
+    },
+    {
+      "id": "e3_bg_a",
+      "params": {
+        "seed": 20410,
+        "prompt": "A Ming dynasty Chinese river port town on the Yellow River on a clear sunny day: wooden piers, junks with ribbed sails, a city wall with a gate tower, tiled roofs and red lanterns, a welcoming crowd gathered on the quay. Eye-level view from the water's edge, the town and crowd in the upper and middle part of the frame, the lower part is water and planks."
+      }
+    },
+    {
+      "id": "e3_bg_b",
+      "params": {
+        "seed": 20411,
+        "prompt": "A Ming dynasty Chinese river port town on the Yellow River on a clear sunny day: wooden piers, junks with ribbed sails, a city wall with a gate tower, tiled roofs and red lanterns, a welcoming crowd gathered on the quay. Eye-level view from the water's edge, the town and crowd in the upper and middle part of the frame, the lower part is water and planks."
+      }
+    },
+    {
+      "id": "e3_climax_a",
+      "params": {
+        "seed": 20412,
+        "prompt": "The young scholar from the reference image (a calm young Dutch scholar with long straight pale blond hair, an ochre long coat over a navy waistcoat) and a fourteen-year-old East Asian girl translator with long black hair tied back, a simple pale blue Ming-style jacket and skirt stand side by side at the railing of a ship, seen from the side in the middle of the frame, looking forward as the ship leaves a Chinese harbour with junks and a pagoda behind them, soft morning light, gulls. The lower part of the frame shows only sea, floor or ground, no faces there.",
+        "refs": [
+          "content/art/shared/portraits/ernst/bust_512.png"
+        ]
+      }
+    },
+    {
+      "id": "e3_climax_b",
+      "params": {
+        "seed": 20413,
+        "prompt": "The young scholar from the reference image (a calm young Dutch scholar with long straight pale blond hair, an ochre long coat over a navy waistcoat) and a fourteen-year-old East Asian girl translator with long black hair tied back, a simple pale blue Ming-style jacket and skirt stand side by side at the railing of a ship, seen from the side in the middle of the frame, looking forward as the ship leaves a Chinese harbour with junks and a pagoda behind them, soft morning light, gulls. The lower part of the frame shows only sea, floor or ground, no faces there.",
+        "refs": [
+          "content/art/shared/portraits/ernst/bust_512.png"
+        ]
+      }
+    },
+    {
+      "id": "e3_epilogue_a",
+      "params": {
+        "seed": 20414,
+        "prompt": "Inside a ship's cabin, a large wooden chart table under a hanging lantern: an unfinished hand-drawn world map spread out, its coastlines detailed but large areas still blank, dividers, a compass, an ink pot and beside it a slender writing brush and a small notebook with neat dates. Warm light through a stern window showing the sea. No people. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "e3_epilogue_b",
+      "params": {
+        "seed": 20415,
+        "prompt": "Inside a ship's cabin, a large wooden chart table under a hanging lantern: an unfinished hand-drawn world map spread out, its coastlines detailed but large areas still blank, dividers, a compass, an ink pot and beside it a slender writing brush and a small notebook with neat dates. Warm light through a stern window showing the sea. No people. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "e4_bg_a",
+      "params": {
+        "seed": 20416,
+        "prompt": "An empty elegant reception room of a Portuguese noble family's mansion in Lisbon: blue and white azulejo tiles, a carved wooden ceiling, high-backed chairs, a fireplace with a family coat of arms, portraits on the walls, sunlight through tall windows. Eye-level interior view, the furniture and walls in the upper and middle part of the frame, the lower part is plain floor. No people."
+      }
+    },
+    {
+      "id": "e4_bg_b",
+      "params": {
+        "seed": 20417,
+        "prompt": "An empty elegant reception room of a Portuguese noble family's mansion in Lisbon: blue and white azulejo tiles, a carved wooden ceiling, high-backed chairs, a fireplace with a family coat of arms, portraits on the walls, sunlight through tall windows. Eye-level interior view, the furniture and walls in the upper and middle part of the frame, the lower part is plain floor. No people."
+      }
+    },
+    {
+      "id": "e4_climax_a",
+      "params": {
+        "seed": 20418,
+        "prompt": "Deep in the South American jungle, the ruins of a lost golden city are revealed: a huge stepped stone temple covered in vines with gold glinting in its carvings, shafts of sunlight through the canopy. The adventurer from the reference image (a rugged Italian adventurer with curly dark auburn hair and stubble, a rust red leather jerkin over a white shirt) and a few companions stand small at the entrance in the middle of the frame, seen from behind and the side, gazing up in awe. The lower part of the frame shows only sea, floor or ground, no faces there.",
+        "refs": [
+          "content/art/shared/portraits/pietro/bust_512.png"
+        ]
+      }
+    },
+    {
+      "id": "e4_climax_b",
+      "params": {
+        "seed": 20419,
+        "prompt": "Deep in the South American jungle, the ruins of a lost golden city are revealed: a huge stepped stone temple covered in vines with gold glinting in its carvings, shafts of sunlight through the canopy. The adventurer from the reference image (a rugged Italian adventurer with curly dark auburn hair and stubble, a rust red leather jerkin over a white shirt) and a few companions stand small at the entrance in the middle of the frame, seen from behind and the side, gazing up in awe. The lower part of the frame shows only sea, floor or ground, no faces there.",
+        "refs": [
+          "content/art/shared/portraits/pietro/bust_512.png"
+        ]
+      }
+    },
+    {
+      "id": "e4_epilogue_a",
+      "params": {
+        "seed": 20420,
+        "prompt": "The same kind of elegant Lisbon reception room with azulejo tiles: on the wall above a fireplace hangs a newly framed hand-drawn sea chart of the Atlantic and the New World, with many blank uncharted areas; a brass astrolabe and a few curios from distant lands on the mantelpiece. Afternoon light. No people. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "e4_epilogue_b",
+      "params": {
+        "seed": 20421,
+        "prompt": "The same kind of elegant Lisbon reception room with azulejo tiles: on the wall above a fireplace hangs a newly framed hand-drawn sea chart of the Atlantic and the New World, with many blank uncharted areas; a brass astrolabe and a few curios from distant lands on the mantelpiece. Afternoon light. No people. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "e5_climax_a",
+      "params": {
+        "seed": 20422,
+        "prompt": "In front of a newly built white stone orphanage with a wooden sign-less door and a small garden, in an Ottoman port town, the young man from the reference image (a lively young Ottoman sailor with short black hair under a red patterned turban cap, a teal vest over a long mustard robe and a red sash) kneels and smiles in the middle of the frame as many happy children of different ages gather around him; warm afternoon light, a minaret and the sea behind. The lower part of the frame shows only sea, floor or ground, no faces there.",
+        "refs": [
+          "content/art/shared/portraits/ali/bust_512.png"
+        ]
+      }
+    },
+    {
+      "id": "e5_climax_b",
+      "params": {
+        "seed": 20423,
+        "prompt": "In front of a newly built white stone orphanage with a wooden sign-less door and a small garden, in an Ottoman port town, the young man from the reference image (a lively young Ottoman sailor with short black hair under a red patterned turban cap, a teal vest over a long mustard robe and a red sash) kneels and smiles in the middle of the frame as many happy children of different ages gather around him; warm afternoon light, a minaret and the sea behind. The lower part of the frame shows only sea, floor or ground, no faces there.",
+        "refs": [
+          "content/art/shared/portraits/ali/bust_512.png"
+        ]
+      }
+    },
+    {
+      "id": "e5_epilogue_a",
+      "params": {
+        "seed": 20424,
+        "prompt": "A sunny harbour quay in an Ottoman port: a group of children, seen from behind, wave and run along the stone pier as a merchant sailing ship with patched sails comes in to dock, gulls above, the town and a minaret on the hill behind. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "e5_epilogue_b",
+      "params": {
+        "seed": 20425,
+        "prompt": "A sunny harbour quay in an Ottoman port: a group of children, seen from behind, wave and run along the stone pier as a merchant sailing ship with patched sails comes in to dock, gulls above, the town and a minaret on the hill behind. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "d_bg_a",
+      "params": {
+        "seed": 20426,
+        "prompt": "An empty grand European royal palace hall prepared for a knighting ceremony: a red carpet leading to a raised throne, a jewelled sword resting on a velvet cushion on a stand, banners without clear national emblems, gilded columns and chandeliers. Eye-level interior view, the throne in the upper and middle part of the frame, the lower part is plain floor and carpet. No people."
+      }
+    },
+    {
+      "id": "d_bg_b",
+      "params": {
+        "seed": 20427,
+        "prompt": "An empty grand European royal palace hall prepared for a knighting ceremony: a red carpet leading to a raised throne, a jewelled sword resting on a velvet cushion on a stand, banners without clear national emblems, gilded columns and chandeliers. Eye-level interior view, the throne in the upper and middle part of the frame, the lower part is plain floor and carpet. No people."
+      }
+    },
+    {
+      "id": "d_epilogue_a",
+      "params": {
+        "seed": 20428,
+        "prompt": "Early morning mist over a great harbour: a magnificent ducal flagship with full sails is the first to sail out of the port, its pennants streaming, other ships still at anchor in the haze behind, the first sunlight breaking through the fog. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "d_epilogue_b",
+      "params": {
+        "seed": 20429,
+        "prompt": "Early morning mist over a great harbour: a magnificent ducal flagship with full sails is the first to sail out of the port, its pennants streaming, other ships still at anchor in the haze behind, the first sunlight breaking through the fog. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "r_epilogue_a",
+      "params": {
+        "seed": 20430,
+        "prompt": "A quiet study overlooking a harbour at sunset: on an old wooden desk by the window lies a closed leather-bound ship's log with a brass sextant resting on it, a quill and a candle, rolled charts in a basket; through the window the sun sets over the masts in the port. No people. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "r_epilogue_b",
+      "params": {
+        "seed": 20431,
+        "prompt": "A quiet study overlooking a harbour at sunset: on an old wooden desk by the window lies a closed leather-bound ship's log with a brass sextant resting on it, a quill and a candle, rolled charts in a basket; through the window the sun sets over the masts in the port. No people. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "h2_a",
+      "params": {
+        "seed": 20432,
+        "prompt": "The rise of new sea powers: from a busy northern European harbour with brick warehouses and windmills, two great fleets of English and Dutch tall ships under red-cross and orange-white-blue flags sail out together into a grey-blue sea under dramatic clouds. Panoramic view from an elevated position, the fleets in the middle band of the frame. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "h2_b",
+      "params": {
+        "seed": 20433,
+        "prompt": "The rise of new sea powers: from a busy northern European harbour with brick warehouses and windmills, two great fleets of English and Dutch tall ships under red-cross and orange-white-blue flags sail out together into a grey-blue sea under dramatic clouds. Panoramic view from an elevated position, the fleets in the middle band of the frame. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "h3_a",
+      "params": {
+        "seed": 20434,
+        "prompt": "European ocean-going carracks arrive at a Japanese port in the 16th century: a black-hulled carrack anchored in a bay framed by green hills, small boats rowing out, a crowd of people in kimono and samurai gathered curiously on the beach and wooden pier, a castle and pine trees on the hills. Panoramic view, the ship and crowd in the middle band of the frame. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "h3_b",
+      "params": {
+        "seed": 20435,
+        "prompt": "European ocean-going carracks arrive at a Japanese port in the 16th century: a black-hulled carrack anchored in a bay framed by green hills, small boats rowing out, a crowd of people in kimono and samurai gathered curiously on the beach and wooden pier, a castle and pine trees on the hills. Panoramic view, the ship and crowd in the middle band of the frame. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "h4_a",
+      "params": {
+        "seed": 20436,
+        "prompt": "A panoramic world map in the style of an early 16th century illuminated chart, painted as a grand illustration: all the continents with mountains, forests and cities drawn in miniature, a few tiny ships, and golden sea routes with rhumb lines connecting Europe, Africa, Asia and the Americas, compass roses and sea monsters in the oceans, aged parchment tones. No readable text or letters on the map."
+      }
+    },
+    {
+      "id": "h4_b",
+      "params": {
+        "seed": 20437,
+        "prompt": "A panoramic world map in the style of an early 16th century illuminated chart, painted as a grand illustration: all the continents with mountains, forests and cities drawn in miniature, a few tiny ships, and golden sea routes with rhumb lines connecting Europe, Africa, Asia and the Americas, compass roses and sea monsters in the oceans, aged parchment tones. No readable text or letters on the map."
+      }
+    }
+  ]
+}

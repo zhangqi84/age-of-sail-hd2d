@@ -1,0 +1,296 @@
+{
+  "_comment": "HD-2D C3 北欧、伊斯兰城市材质（docs/art/hd2d-city.md §4.1）：每区 10 键各 2 个种子，北欧 9400–9419、伊斯兰 9420–9439。由 art_source/hd2d/c3/make_mat_jobs.py 生成。伊斯兰 roof_b 以亚历山大圆顶贴图为参考图。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "north_europe_mat_ground_paving_a",
+      "params": {
+        "seed": 9400,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a sixteenth-century Hanseatic town street of rounded grey, blue-grey and brown fieldstone cobbles about 10 to 15 centimeters across, set in sand, a little dark moss in some joints, cool grey tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_ground_paving_b",
+      "params": {
+        "seed": 9401,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a sixteenth-century Hanseatic town street of rounded grey, blue-grey and brown fieldstone cobbles about 10 to 15 centimeters across, set in sand, a little dark moss in some joints, cool grey tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_ground_plaza_a",
+      "params": {
+        "seed": 9402,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a market square paved with squared grey granite setts about 15 centimeters wide laid in straight rows, worn smooth, slightly uneven, cool grey and pale brown tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_ground_plaza_b",
+      "params": {
+        "seed": 9403,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a market square paved with squared grey granite setts about 15 centimeters wide laid in straight rows, worn smooth, slightly uneven, cool grey and pale brown tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_ground_dirt_a",
+      "params": {
+        "seed": 9404,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a dry compacted earth and gravel road of a northern European port town: light grey-brown packed soil densely covered with fine crushed stones and small pebbles, two faint shallow cart ruts, clean and dry, no mud, no puddles, even light grey-beige tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_ground_dirt_b",
+      "params": {
+        "seed": 9405,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a dry compacted earth and gravel road of a northern European port town: light grey-brown packed soil densely covered with fine crushed stones and small pebbles, two faint shallow cart ruts, clean and dry, no mud, no puddles, even light grey-beige tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_ground_grass_a",
+      "params": {
+        "seed": 9406,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a short green meadow lawn with clover and a few tiny white daisies, cool fresh green, soft variation, no bare soil patches. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_ground_grass_b",
+      "params": {
+        "seed": 9407,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a short green meadow lawn with clover and a few tiny white daisies, cool fresh green, soft variation, no bare soil patches. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_wall_a_a",
+      "params": {
+        "seed": 9408,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a half-timbered house wall of northern Germany: dark brown oak timber framing with vertical posts about one meter apart, one horizontal rail and a diagonal brace, panels filled with cream lime plaster, timber beams about 20 centimeters wide, clearly textured wood grain and plaster. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_wall_a_b",
+      "params": {
+        "seed": 9409,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a half-timbered house wall of northern Germany: dark brown oak timber framing with vertical posts about one meter apart, one horizontal rail and a diagonal brace, panels filled with cream lime plaster, timber beams about 20 centimeters wide, clearly textured wood grain and plaster. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_wall_b_a",
+      "params": {
+        "seed": 9410,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a weathered dark red brick wall in Flemish bond, bricks about 25 centimeters long, grey lime mortar joints, a few darker burnt bricks and soot stains, muted brick red tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_wall_b_b",
+      "params": {
+        "seed": 9411,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a weathered dark red brick wall in Flemish bond, bricks about 25 centimeters long, grey lime mortar joints, a few darker burnt bricks and soot stains, muted brick red tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_roof_a_a",
+      "params": {
+        "seed": 9412,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof covered with rows of overlapping dark grey slate tiles about 30 centimeters wide, slightly irregular edges, a few bluish and greenish slates, cool dark grey tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_roof_a_b",
+      "params": {
+        "seed": 9413,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof covered with rows of overlapping dark grey slate tiles about 30 centimeters wide, slightly irregular edges, a few bluish and greenish slates, cool dark grey tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_roof_b_a",
+      "params": {
+        "seed": 9414,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a thick thatched straw roof, combed reed straw in long layers, weathered grey-gold colour with darker aged patches, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_roof_b_b",
+      "params": {
+        "seed": 9415,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a thick thatched straw roof, combed reed straw in long layers, weathered grey-gold colour with darker aged patches, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_timber_a",
+      "params": {
+        "seed": 9416,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of horizontal overlapping weatherboard planks coated with old black-brown pine tar, about 20 centimeters wide, visible wood grain and nail heads, dark brown tones with a slight sheen of wear. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_timber_b",
+      "params": {
+        "seed": 9417,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of horizontal overlapping weatherboard planks coated with old black-brown pine tar, about 20 centimeters wide, visible wood grain and nail heads, dark brown tones with a slight sheen of wear. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_quay_a",
+      "params": {
+        "seed": 9418,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a harbour embankment wall of large rough grey granite blocks about 60 centimeters long with a few courses of dark red brick, damp darker stains, cool grey tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_quay_b",
+      "params": {
+        "seed": 9419,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a harbour embankment wall of large rough grey granite blocks about 60 centimeters long with a few courses of dark red brick, damp darker stains, cool grey tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_ground_paving_a",
+      "params": {
+        "seed": 9420,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a street of an Egyptian port town paved with worn sun-dried mud bricks laid flat in rows, partly covered by packed pale sandy earth, small pebbles, warm beige and light ochre, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_ground_paving_b",
+      "params": {
+        "seed": 9421,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a street of an Egyptian port town paved with worn sun-dried mud bricks laid flat in rows, partly covered by packed pale sandy earth, small pebbles, warm beige and light ochre, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_ground_plaza_a",
+      "params": {
+        "seed": 9422,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of square paving of pale limestone and darker basalt slabs in an Islamic geometric eight-pointed star and cross pattern, worn smooth, sand in the joints, warm cream, grey and ochre. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_ground_plaza_b",
+      "params": {
+        "seed": 9423,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of square paving of pale limestone and darker basalt slabs in an Islamic geometric eight-pointed star and cross pattern, worn smooth, sand in the joints, warm cream, grey and ochre. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_ground_dirt_a",
+      "params": {
+        "seed": 9424,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of packed pale sandy earth street of a dry Egyptian port town, fine dust, small pebbles, faint footprints and cart ruts, a few scattered pale limestone chips, warm beige and light ochre. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_ground_dirt_b",
+      "params": {
+        "seed": 9425,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of packed pale sandy earth street of a dry Egyptian port town, fine dust, small pebbles, faint footprints and cart ruts, a few scattered pale limestone chips, warm beige and light ochre. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_ground_grass_a",
+      "params": {
+        "seed": 9426,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of sparse dry grass on sandy soil, short olive and yellowish green tufts with sand showing between, Egyptian coast. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_ground_grass_b",
+      "params": {
+        "seed": 9427,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of sparse dry grass on sandy soil, short olive and yellowish green tufts with sand showing between, Egyptian coast. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_wall_a_a",
+      "params": {
+        "seed": 9428,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a rough warm ochre-yellow lime plaster wall over rubble stone, hairline cracks, small flaked patches showing pale sandstone blocks, faint dust stains, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_wall_a_b",
+      "params": {
+        "seed": 9429,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a rough warm ochre-yellow lime plaster wall over rubble stone, hairline cracks, small flaked patches showing pale sandstone blocks, faint dust stains, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_wall_b_a",
+      "params": {
+        "seed": 9430,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a whitewashed lime plaster wall, off-white with faint warm grey patches, trowel marks, hairline cracks and a few chips showing pale sandstone, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_wall_b_b",
+      "params": {
+        "seed": 9431,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a whitewashed lime plaster wall, off-white with faint warm grey patches, trowel marks, hairline cracks and a few chips showing pale sandstone, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_roof_a_a",
+      "params": {
+        "seed": 9432,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a flat roof of an Egyptian house: smoothed lime and mud plaster, pale beige with grey patches, cracks, a few small stones, patched repairs. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_roof_a_b",
+      "params": {
+        "seed": 9433,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a flat roof of an Egyptian house: smoothed lime and mud plaster, pale beige with grey patches, cracks, a few small stones, patched repairs. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_roof_b_a",
+      "params": {
+        "seed": 9434,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of the surface of a Mamluk stone dome: warm ochre sandstone blocks carved with a continuous raised chevron zigzag relief pattern, each zigzag band about 25 centimeters wide, dark brown joints, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours.",
+        "refs": [
+          "art_source/hd2d/alexandria/mats/dome_stone.png"
+        ]
+      }
+    },
+    {
+      "id": "islamic_mat_roof_b_b",
+      "params": {
+        "seed": 9435,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of the surface of a Mamluk stone dome: warm ochre sandstone blocks carved with a continuous raised chevron zigzag relief pattern, each zigzag band about 25 centimeters wide, dark brown joints, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours.",
+        "refs": [
+          "art_source/hd2d/alexandria/mats/dome_stone.png"
+        ]
+      }
+    },
+    {
+      "id": "islamic_mat_timber_a",
+      "params": {
+        "seed": 9436,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of vertical planks of aged cedar wood, warm reddish brown, fine straight grain, a few iron nail heads, slightly sun-bleached. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_timber_b",
+      "params": {
+        "seed": 9437,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of vertical planks of aged cedar wood, warm reddish brown, fine straight grain, a few iron nail heads, slightly sun-bleached. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_quay_a",
+      "params": {
+        "seed": 9438,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a harbour quay wall of large squared pale limestone blocks about 60 centimeters long, sand-coloured, worn edges, faint salt stains, warm cream tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_quay_b",
+      "params": {
+        "seed": 9439,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a harbour quay wall of large squared pale limestone blocks about 60 centimeters long, sand-coloured, worn edges, faint salt stains, warm cream tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    }
+  ]
+}

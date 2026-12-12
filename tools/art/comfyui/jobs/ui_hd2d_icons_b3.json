@@ -1,0 +1,54 @@
+{
+  "_comment": "HD-2D 界面图标第三批：标题菜单 verb.new_game 与 verb.recollection，各 3 个种子，11928 起。由 art_source/ui/hd2d/icons/make_jobs.py --b3 生成。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "style": "This is an RGBA format image with transparency. A single small game UI icon for a historical Age of Sail JRPG in the style of Octopath Traveler menus: one object cast in polished brass, embossed relief with strong volume, light from the upper left, bright gold highlights and deep brown shadows in the recesses, a clean dark brown outline, bold simple silhouette that stays readable when shrunk to 48 pixels, centered, filling most of the canvas. No round medallion or coin base unless asked, no frame, no text, no letters, no numbers, no background, no ground, no shadow. The image has an alpha channel and a transparent background.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "icon_verb_new_game_a",
+      "params": {
+        "seed": 11928,
+        "prompt": "The icon shows an unrolled old sea chart with curled edges, a quill pen and a pair of navigation dividers lying on it. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters."
+      }
+    },
+    {
+      "id": "icon_verb_new_game_b",
+      "params": {
+        "seed": 11929,
+        "prompt": "The icon shows an unrolled old sea chart with curled edges, a quill pen and a pair of navigation dividers lying on it. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters."
+      }
+    },
+    {
+      "id": "icon_verb_new_game_c",
+      "params": {
+        "seed": 11930,
+        "prompt": "The icon shows an unrolled old sea chart with curled edges, a quill pen and a pair of navigation dividers lying on it. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters."
+      }
+    },
+    {
+      "id": "icon_verb_recollection_a",
+      "params": {
+        "seed": 11931,
+        "prompt": "The icon shows a small bundle of old folded letters tied with a ribbon bow, with a dried flower tucked under the ribbon. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters."
+      }
+    },
+    {
+      "id": "icon_verb_recollection_b",
+      "params": {
+        "seed": 11932,
+        "prompt": "The icon shows a small bundle of old folded letters tied with a ribbon bow, with a dried flower tucked under the ribbon. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters."
+      }
+    },
+    {
+      "id": "icon_verb_recollection_c",
+      "params": {
+        "seed": 11933,
+        "prompt": "The icon shows a small bundle of old folded letters tied with a ribbon bow, with a dried flower tucked under the ribbon. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters."
+      }
+    }
+  ]
+}

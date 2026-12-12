@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "cases": {
+      "items": {
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "not": {
+                    "const": "covered"
+                  }
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        ],
+        "properties": {
+          "dimensions": {
+            "items": {
+              "maximum": 7,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "expect_source": {
+            "pattern": "^(contract$|oracle:tests/oracles/.+|hand:.+)",
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^ACC-[A-Z0-9]+(?:-[A-Z0-9]+)+-C[0-9]{2,}$",
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "reason": {
+            "pattern": ".*\\S.*",
+            "type": "string"
+          },
+          "source": {
+            "pattern": ".*\\S.*",
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "covered",
+              "pending",
+              "not_applicable",
+              "blocked"
+            ]
+          },
+          "title": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "dimensions",
+          "source",
+          "expect_source",
+          "status",
+          "notes"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "family": {
+      "pattern": "^ACC-[A-Z0-9]+(?:-[A-Z0-9]+)+$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "family",
+    "cases"
+  ],
+  "type": "object"
+}

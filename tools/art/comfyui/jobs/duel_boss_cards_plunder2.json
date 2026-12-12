@@ -1,0 +1,61 @@
+{
+  "_comment": "BOSS 劫掠第三轮：乱刃卡框加 l 插画，插画区缩放压到 3% 以内，种子 25965–25968（#246）。由 make_jobs_boss_cards.py plunder2 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "boss_pirate_r_plunder_n",
+      "params": {
+        "seed": 25965,
+        "width": 832,
+        "height": 1152,
+        "prompt": "Keep image 1's card frame, outer shape, proportions, nameplate, text panel, cost gem and badge frame at exactly the same positions and sizes. Replace only the painted illustration inside the frame with the illustration of image 2: the same pirate admiral, pose, hands, loot and lighting. Inside the small round metal badge in the top-right corner put a single raised eight-pointed compass star, not crossed swords. No text, no letters, no numbers. Anatomically correct figure: exactly two arms and two hands, each hand clearly attached to its own arm, natural shoulder, elbow and wrist angles, the sword hilt held firmly in a visible hand.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_storm_b_s25892.png",
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_plunder_l_s25959.png"
+        ]
+      }
+    },
+    {
+      "id": "boss_pirate_r_plunder_o",
+      "params": {
+        "seed": 25966,
+        "width": 832,
+        "height": 1152,
+        "prompt": "Keep image 1's card frame, outer shape, proportions, nameplate, text panel, cost gem and badge frame at exactly the same positions and sizes. Replace only the painted illustration inside the frame with the illustration of image 2: the same pirate admiral, pose, hands, loot and lighting. Inside the small round metal badge in the top-right corner put a single raised eight-pointed compass star, not crossed swords. No text, no letters, no numbers. Anatomically correct figure: exactly two arms and two hands, each hand clearly attached to its own arm, natural shoulder, elbow and wrist angles, the sword hilt held firmly in a visible hand.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_storm_b_s25892.png",
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_plunder_l_s25959.png"
+        ]
+      }
+    },
+    {
+      "id": "boss_pirate_r_plunder_p",
+      "params": {
+        "seed": 25967,
+        "width": 832,
+        "height": 1152,
+        "prompt": "Keep image 1's card frame, outer shape, proportions, nameplate, text panel, cost gem and badge frame at exactly the same positions and sizes. Replace only the painted illustration inside the frame with the illustration of image 2: the same pirate admiral, pose, hands, loot and lighting. Inside the small round metal badge in the top-right corner put a single raised eight-pointed compass star, not crossed swords. No text, no letters, no numbers. Anatomically correct figure: exactly two arms and two hands, each hand clearly attached to its own arm, natural shoulder, elbow and wrist angles, the sword hilt held firmly in a visible hand.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_storm_b_s25892.png",
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_plunder_l_s25959.png"
+        ]
+      }
+    },
+    {
+      "id": "boss_pirate_r_plunder_q",
+      "params": {
+        "seed": 25968,
+        "width": 832,
+        "height": 1152,
+        "prompt": "Keep image 1's card frame, outer shape, proportions, nameplate, text panel, cost gem and badge frame at exactly the same positions and sizes. Replace only the painted illustration inside the frame with the illustration of image 2: the same pirate admiral, pose, hands, loot and lighting. Inside the small round metal badge in the top-right corner put a single raised eight-pointed compass star, not crossed swords. No text, no letters, no numbers. Anatomically correct figure: exactly two arms and two hands, each hand clearly attached to its own arm, natural shoulder, elbow and wrist angles, the sword hilt held firmly in a visible hand.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_storm_b_s25892.png",
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_plunder_l_s25959.png"
+        ]
+      }
+    }
+  ]
+}

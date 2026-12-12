@@ -1,0 +1,345 @@
+{
+  "spec": "docs/art/hd2d-sea.md §4.2、§4.4、§4.7",
+  "format": "marker：海上点选光标与目的地标记（平放贴地，横排 2 帧闪烁，frame_w 为单帧宽）；water：海面法线、浪花、岸线泡沫，供城市港内水面与海战复用。海上视图的地表、植被、海面法线来自 chunks/（区块文件格式第 1 版），不在本清单；ships：25 种船型的 3D 船模（glTF 二进制，船头朝 +X、船长 1 个模型单位，材质名 flag 的面为素白旗帜，运行时按国别色着色；length_m 为设计船长，视图按 sea.json 的 ships 段换算成格）。ships/ 带 .gdignore，不经编辑器导入，运行时由 ArtResolver.resolve_model 读字节生成；world：全世界地貌权重场（1080×540，1 像素 = 2 格，东西向首尾相接；biome_w0–2 的 RGBA 依次为 sea.json biome_light.keys 各档案的权重 0–255），海上光照按船位插值用；port：港口挂牌徽标（glTF 二进制，约 1.06 格见方、高 0.1，自带贴图；港口层挂到区块节点上，夜间配暖色点光）。port/ 带 .gdignore；village：海上村庄标记（茅草屋群三种构图，每种 ground/house/glow 三层，用法见 village/village.json）",
+  "source": "art_source/hd2d/sea/s1/sea（S1，用户 2026-10-19 验收）；船模 art_source/hd2d/sea/models/build_ships.py（用户 2026-10-20 改为 3D 船模，第 6 轮定稿）；地貌权重 art_source/hd2d/sea/world/biome_w（全球推广）；港口挂牌 art_source/hd2d/sea/s1/sea/models/port_plaque.glb（港口 logo 木板，用户已定）",
+  "path_basis": "manifest_directory",
+  "assets": {
+    "marker_cursor": {
+      "id": "hd2d:sea:marker:cursor",
+      "file": "marker/cursor.png",
+      "size": [
+        256,
+        128
+      ],
+      "sha256": "8c4c0323c991689d242e550633b5b4996abad567fdee3c045f2136b2837e59ca",
+      "frames": 2,
+      "frame_w": 128
+    },
+    "marker_destination": {
+      "id": "hd2d:sea:marker:destination",
+      "file": "marker/destination.png",
+      "size": [
+        256,
+        128
+      ],
+      "sha256": "58514b1bfeff8023b122dcfae0f1e621bccbf6683ffb5fee27b91bfa5666c9b4",
+      "frames": 2,
+      "frame_w": 128
+    },
+    "water_normal": {
+      "id": "hd2d:sea:water:normal",
+      "file": "water/normal.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "795fb6eb59653a128c36c413dfbe7cb0144b668d17ef1b56c63799af048eb0a2"
+    },
+    "water_foam": {
+      "id": "hd2d:sea:water:foam",
+      "file": "water/foam.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "97c0186c5c4e00eb3fd3a469cf8e9a3f43e87bdd167b5e1938536e6290d30b25"
+    },
+    "water_shoreline": {
+      "id": "hd2d:sea:water:shoreline",
+      "file": "water/shoreline.png",
+      "size": [
+        256,
+        64
+      ],
+      "sha256": "833de0e0205ba660a05b3f07e274d27c567bd397f595c1e6d607063db6436cf9"
+    },
+    "ship_00": {
+      "id": "original:ship_type:0:model",
+      "file": "ships/ship_00.glb",
+      "sha256": "a1f445d5b06e5b4c3dbd9de58dc7a5c70f37010d47a1f045f63f5e7c6470c966",
+      "length_m": 10,
+      "name": "轻木帆船"
+    },
+    "ship_01": {
+      "id": "original:ship_type:1:model",
+      "file": "ships/ship_01.glb",
+      "sha256": "85a7294716fe34708af0698176843b1e739c25679dbfd05405d662e671cfc2d6",
+      "length_m": 15,
+      "name": "单桅帆船"
+    },
+    "ship_02": {
+      "id": "original:ship_type:2:model",
+      "file": "ships/ship_02.glb",
+      "sha256": "9830e70271ebb66a1f133b0091c11e7853e3b06990489621ce142505ffe95931",
+      "length_m": 14,
+      "name": "单桅三角帆船"
+    },
+    "ship_03": {
+      "id": "original:ship_type:3:model",
+      "file": "ships/ship_03.glb",
+      "sha256": "1ca16d575aef94298aa68eff99ee16a7c410c85839833add3ad901a9d1e32dbc",
+      "length_m": 26,
+      "name": "多桅帆船"
+    },
+    "ship_04": {
+      "id": "original:ship_type:4:model",
+      "file": "ships/ship_04.glb",
+      "sha256": "bc08723236e6707112390ec57a448268206343e639d50ce4b2e3ddf743990455",
+      "length_m": 16,
+      "name": "三角帆船"
+    },
+    "ship_05": {
+      "id": "original:ship_type:5:model",
+      "file": "ships/ship_05.glb",
+      "sha256": "26ceeb8aafba0c3f9e676edea71ec142c5af47bc8da799e6bfc4df5b5acbe275",
+      "length_m": 20,
+      "name": "多桅三角帆船"
+    },
+    "ship_06": {
+      "id": "original:ship_type:6:model",
+      "file": "ships/ship_06.glb",
+      "sha256": "01a05e1b055bd1818073f079a48f3b1aec884fde5249103f661996b59528c5aa",
+      "length_m": 22,
+      "name": "多桅横帆船"
+    },
+    "ship_07": {
+      "id": "original:ship_type:7:model",
+      "file": "ships/ship_07.glb",
+      "sha256": "c8e22bdd2ea085781876d031a0199208bdfaf45de4442780cddbf518066cd44d",
+      "length_m": 20,
+      "name": "多桅小型帆船"
+    },
+    "ship_08": {
+      "id": "original:ship_type:8:model",
+      "file": "ships/ship_08.glb",
+      "sha256": "bda37672359962d23bfdc2f07b9821f786d8453d714b395459cbce7b1f978507",
+      "length_m": 26,
+      "name": "中型帆船"
+    },
+    "ship_09": {
+      "id": "original:ship_type:9:model",
+      "file": "ships/ship_09.glb",
+      "sha256": "cc931ecb29c5d907f751fd45e627f6d218c311edce484a87c8b37494e19f0664",
+      "length_m": 30.0,
+      "name": "武装帆船"
+    },
+    "ship_10": {
+      "id": "original:ship_type:10:model",
+      "file": "ships/ship_10.glb",
+      "sha256": "4d46d31fdfea0e7111577ecfa504e4f2596970222b9aaaccf73bcbfbd67a08e3",
+      "length_m": 38,
+      "name": "西班牙大帆船"
+    },
+    "ship_11": {
+      "id": "original:ship_type:11:model",
+      "file": "ships/ship_11.glb",
+      "sha256": "7b92d0dc11c1f353779f2098ae29e56695064861a7c0828a5c80947bd184c61f",
+      "length_m": 32,
+      "name": "三桅帆船"
+    },
+    "ship_12": {
+      "id": "original:ship_type:12:model",
+      "file": "ships/ship_12.glb",
+      "sha256": "7af7d78ca2657cb4cf11157415310ef3235e932ee9daf7bf1dfed8e2916363d6",
+      "length_m": 18,
+      "name": "轻型帆船"
+    },
+    "ship_13": {
+      "id": "original:ship_type:13:model",
+      "file": "ships/ship_13.glb",
+      "sha256": "8543bea4283013f550ef9544b7c7b703ffbb531439c364451a29811c7aff1302",
+      "length_m": 18,
+      "name": "单桅快船"
+    },
+    "ship_14": {
+      "id": "original:ship_type:14:model",
+      "file": "ships/ship_14.glb",
+      "sha256": "cbe81f35aef9834cc850fbf3a77a6f25caa7c2c8824abbc6c786b56efbf7acf3",
+      "length_m": 40,
+      "name": "武装快船"
+    },
+    "ship_15": {
+      "id": "original:ship_type:15:model",
+      "file": "ships/ship_15.glb",
+      "sha256": "053e3a10a2cdeb113ee4dfe721cc52ef76c9678377197325774c24b2fd7292b7",
+      "length_m": 45,
+      "name": "三桅大型帆船"
+    },
+    "ship_16": {
+      "id": "original:ship_type:16:model",
+      "file": "ships/ship_16.glb",
+      "sha256": "d17e8cf825ad07683f064c7727d9fa39d7ba2961d1ea9f137e7dd4a455f810d6",
+      "length_m": 50,
+      "name": "大型轮船"
+    },
+    "ship_17": {
+      "id": "original:ship_type:17:model",
+      "file": "ships/ship_17.glb",
+      "sha256": "2d1e600f313831c1b2392d4cab275c1011979dfbf372909eb5f4db0b98cf2baa",
+      "length_m": 30,
+      "name": "中国式帆船"
+    },
+    "ship_18": {
+      "id": "original:ship_type:18:model",
+      "file": "ships/ship_18.glb",
+      "sha256": "617b6261762e751665fcb55a9d1ba4aba667db282592dc73d38a97a006651dab",
+      "length_m": 12,
+      "name": "轻型三角帆船"
+    },
+    "ship_19": {
+      "id": "original:ship_type:19:model",
+      "file": "ships/ship_19.glb",
+      "sha256": "8dbe6af448944373d2eaf51372bce7769cea2711b00b5735f610f5db070735d7",
+      "length_m": 30,
+      "name": "佛兰德帆船"
+    },
+    "ship_20": {
+      "id": "original:ship_type:20:model",
+      "file": "ships/ship_20.glb",
+      "sha256": "0dabea673ff8f614846739d389822969b7d14da71de506b52364ea8713b2221f",
+      "length_m": 46,
+      "name": "威尼斯炮舰"
+    },
+    "ship_21": {
+      "id": "original:ship_type:21:model",
+      "file": "ships/ship_21.glb",
+      "sha256": "1ef8b055c003a6d61485a31b6fb26d7a171780b7b596d2ce80c8bed20a441246",
+      "length_m": 32,
+      "name": "混合式快船"
+    },
+    "ship_22": {
+      "id": "original:ship_type:22:model",
+      "file": "ships/ship_22.glb",
+      "sha256": "3118b6fa155055eba66fe03c88b2f04d0b174cc2d384add5a2d71fd6d6559570",
+      "length_m": 40,
+      "name": "铁甲船"
+    },
+    "ship_23": {
+      "id": "original:ship_type:23:model",
+      "file": "ships/ship_23.glb",
+      "sha256": "67db7c8eb8a4c08f5d005c2bf70045691621b749ee453b752c02bbda5e6e078e",
+      "length_m": 32,
+      "name": "安宅船"
+    },
+    "ship_24": {
+      "id": "original:ship_type:24:model",
+      "file": "ships/ship_24.glb",
+      "sha256": "c5b2f27bf92c24c127aba79cb9e083c113313b9f4e132a697bc743c2897d6678",
+      "length_m": 22,
+      "name": "关船"
+    },
+    "biome_w0": {
+      "id": "hd2d:sea:biome_w:0",
+      "file": "world/biome_w0.png",
+      "size": [
+        1080,
+        540
+      ],
+      "sha256": "74ec70c784acaa88b435eb359809771a3bb698bfdc3e97ace9b3856a8ff5f335"
+    },
+    "biome_w1": {
+      "id": "hd2d:sea:biome_w:1",
+      "file": "world/biome_w1.png",
+      "size": [
+        1080,
+        540
+      ],
+      "sha256": "42b120d9d60c6c13e31cb9be5781e30418cbb6ebf85460e406acccf86e580705"
+    },
+    "biome_w2": {
+      "id": "hd2d:sea:biome_w:2",
+      "file": "world/biome_w2.png",
+      "size": [
+        1080,
+        540
+      ],
+      "sha256": "39c131c14804f7a49c98873a3e9aa295e7eab264497b94cf8b6a866258aa0cac"
+    },
+    "port_plaque": {
+      "id": "hd2d:sea:port:plaque",
+      "file": "port/plaque.glb",
+      "sha256": "c36c53c5884bac41ae6461b21d8859942942e2a22357afa301d09917f02759ef"
+    },
+    "village_a_ground": {
+      "id": "hd2d:sea:village:a:ground",
+      "file": "village/village_a_ground.png",
+      "size": [
+        512,
+        497
+      ],
+      "sha256": "815dd7f66b1063d6d3efcd356b6149a62398be14813a568de1e167778973b903"
+    },
+    "village_a_house": {
+      "id": "hd2d:sea:village:a:house",
+      "file": "village/village_a_house.png",
+      "size": [
+        512,
+        497
+      ],
+      "sha256": "702d530e8e1902ae3a41c5afc77f35b31cfc073e93a5d6c4e8530b1cf61cb990"
+    },
+    "village_a_glow": {
+      "id": "hd2d:sea:village:a:glow",
+      "file": "village/village_a_glow.png",
+      "size": [
+        512,
+        497
+      ],
+      "sha256": "fe6f4f02c31f1d112b3a099f110b4e08a8e200d496a9cd2681129db21f4f11b2"
+    },
+    "village_b_ground": {
+      "id": "hd2d:sea:village:b:ground",
+      "file": "village/village_b_ground.png",
+      "size": [
+        512,
+        406
+      ],
+      "sha256": "9ea7e47c2a851c93227e5f89d70cdbdb2585e84397ef6532cc226f870eb1c5d0"
+    },
+    "village_b_house": {
+      "id": "hd2d:sea:village:b:house",
+      "file": "village/village_b_house.png",
+      "size": [
+        512,
+        406
+      ],
+      "sha256": "532205724cce5388ceeca1e8e31ceb7eab2076dd86335c16817483eb2110eb3d"
+    },
+    "village_b_glow": {
+      "id": "hd2d:sea:village:b:glow",
+      "file": "village/village_b_glow.png",
+      "size": [
+        512,
+        406
+      ],
+      "sha256": "7e05952cbcebee993cd83bd548c61e4365ceaa622af04985582b51e199afe0df"
+    },
+    "village_c_ground": {
+      "id": "hd2d:sea:village:c:ground",
+      "file": "village/village_c_ground.png",
+      "size": [
+        512,
+        508
+      ],
+      "sha256": "11138ab02740af6b141a0f16d3cdc1d848b12e5ec5a50eaa7dd9ddf396b3b2a2"
+    },
+    "village_c_house": {
+      "id": "hd2d:sea:village:c:house",
+      "file": "village/village_c_house.png",
+      "size": [
+        512,
+        508
+      ],
+      "sha256": "07fade4611eb4271677eba9f2139a2dd0c23c465eed73a4b35ec7c6871d951a4"
+    },
+    "village_c_glow": {
+      "id": "hd2d:sea:village:c:glow",
+      "file": "village/village_c_glow.png",
+      "size": [
+        512,
+        508
+      ],
+      "sha256": "e2f61642d13b8bf92ccba5bdfdbb101180ff7b835bd7f87e25cf91633a727835"
+    }
+  }
+}

@@ -1,0 +1,3888 @@
+{
+  "entity_key": "original:person:4",
+  "person_id": 4,
+  "slug": "pietro",
+  "art_set": "hd2d",
+  "canvas": [
+    66,
+    66
+  ],
+  "pixels_per_meter": 32,
+  "pixel_size": 0.03125,
+  "anchor": [
+    32.5,
+    57
+  ],
+  "anchor_convention": {
+    "x": "pixel-center coordinate; canvas geometric center32.5",
+    "y": "pixel-center baseline on grounded last opaque row57",
+    "grounded_last_opaque_y": 57,
+    "grounded_exclusive_bottom_edge_y": 58,
+    "airborne": "preserve source gaps; no paste to57"
+  },
+  "sprite_outline": {
+    "width": 1,
+    "rgb": [
+      66,
+      40,
+      21
+    ],
+    "mode": "inner8neighbor boundary"
+  },
+  "palette_file": "content/art/hd2d/characters/pietro/palette.json",
+  "palette_sha256": "9c9ce5cf5e9d3ab1b84f7802bdeb683c08a4de198f220b2666a714d109217b33",
+  "palette_status": "joint_all68_shared_palette_verified",
+  "path_basis": "repository_root",
+  "states": {
+    "idle": {
+      "frames_per_direction": 1,
+      "frame_count": 8,
+      "hold": false,
+      "loop": "time",
+      "playback_driver": "time",
+      "timing_by_direction": {
+        "up": {
+          "frame_count": 1
+        },
+        "up_right": {
+          "frame_count": 1
+        },
+        "right": {
+          "frame_count": 1
+        },
+        "down_right": {
+          "frame_count": 1
+        },
+        "down": {
+          "frame_count": 1
+        },
+        "down_left": {
+          "frame_count": 1
+        },
+        "left": {
+          "frame_count": 1
+        },
+        "up_left": {
+          "frame_count": 1
+        }
+      },
+      "directions": [
+        {
+          "asset_key": "original:person:4:idle:up",
+          "file": "content/art/hd2d/characters/pietro/idle/up/frame_000.png",
+          "package_file": "idle/up/frame_000.png",
+          "sha256": "7e0ebe712f385f1d56f5597eea26a08ddb2cfee36c7093a5ed0ee532aa0707d4",
+          "direction": "up",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:idle:up_right",
+          "file": "content/art/hd2d/characters/pietro/idle/up_right/frame_000.png",
+          "package_file": "idle/up_right/frame_000.png",
+          "sha256": "766fffb500f5cdc2fc1b8cbca4b4eef99ba9d802c1ea4e05b426430c22762dbd",
+          "direction": "up_right",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:idle:right",
+          "file": "content/art/hd2d/characters/pietro/idle/right/frame_000.png",
+          "package_file": "idle/right/frame_000.png",
+          "sha256": "ff38e1821fd769914f0248d8a0db681364b1146d4ea1ed18a0a4e82045d61947",
+          "direction": "right",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:idle:down_right",
+          "file": "content/art/hd2d/characters/pietro/idle/down_right/frame_000.png",
+          "package_file": "idle/down_right/frame_000.png",
+          "sha256": "214de35374743a7036799f44b0f4d4ba2f26152dbf32627c8d005377aaf65a2e",
+          "direction": "down_right",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:idle:down",
+          "file": "content/art/hd2d/characters/pietro/idle/down/frame_000.png",
+          "package_file": "idle/down/frame_000.png",
+          "sha256": "d59cc847498392bc28ebd63dfd38e2bd91ddf9984c7beea34595e92ae426f2bb",
+          "direction": "down",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:idle:down_left",
+          "file": "content/art/hd2d/characters/pietro/idle/down_left/frame_000.png",
+          "package_file": "idle/down_left/frame_000.png",
+          "sha256": "5cc2d27eaf019c750de7194ddd35f4b569df04886fb7a3c87479b6621b956c6a",
+          "direction": "down_left",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:idle:left",
+          "file": "content/art/hd2d/characters/pietro/idle/left/frame_000.png",
+          "package_file": "idle/left/frame_000.png",
+          "sha256": "1eca3f64b3e3545e02f17eb8498263a25f3d1e4ca337426152e33225631bca03",
+          "direction": "left",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:idle:up_left",
+          "file": "content/art/hd2d/characters/pietro/idle/up_left/frame_000.png",
+          "package_file": "idle/up_left/frame_000.png",
+          "sha256": "9509e816f858154b783eb6d7eb6db10d91ddaa89ed75f7b27b038c8c5d1e5923",
+          "direction": "up_left",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        }
+      ]
+    },
+    "walk": {
+      "frames_per_direction": 12,
+      "frame_count": 96,
+      "hold": false,
+      "loop": "repeat",
+      "playback_driver": "distance (gait.motion_drive); fixed fps fallback; restart at frame 0 on turn",
+      "timing_by_direction": {
+        "up": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "up_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "down_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "down": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "down_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "up_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        }
+      },
+      "directions": [
+        {
+          "asset_key": "original:person:4:walk:up",
+          "file": "content/art/hd2d/characters/pietro/walk/up/frame_000.png",
+          "package_file": "walk/up/frame_000.png",
+          "sha256": "e599755621e159763064184f459ee5092949280c0bad13f5c0b20aa562e54880",
+          "direction": "up",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up",
+          "file": "content/art/hd2d/characters/pietro/walk/up/frame_001.png",
+          "package_file": "walk/up/frame_001.png",
+          "sha256": "f7a0d0e4bb618f253de552ae2d2b47dccd799d6b04f26826732eb7605bc5c72e",
+          "direction": "up",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up",
+          "file": "content/art/hd2d/characters/pietro/walk/up/frame_002.png",
+          "package_file": "walk/up/frame_002.png",
+          "sha256": "fdb29baf9ac87ec9c38d0970fc2b45261efa34a2ad38bfb595d0ac99d70bed4a",
+          "direction": "up",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up",
+          "file": "content/art/hd2d/characters/pietro/walk/up/frame_003.png",
+          "package_file": "walk/up/frame_003.png",
+          "sha256": "8531fd78200bb270c6b54e2b53b3c7c1f9dc45614fd934e5ba96796774f12cdb",
+          "direction": "up",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up",
+          "file": "content/art/hd2d/characters/pietro/walk/up/frame_004.png",
+          "package_file": "walk/up/frame_004.png",
+          "sha256": "e7a1d25d8de268220b6d17af4ff4caf4a0000d6f83fbc58c9b88b7ec49f58ec8",
+          "direction": "up",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up",
+          "file": "content/art/hd2d/characters/pietro/walk/up/frame_005.png",
+          "package_file": "walk/up/frame_005.png",
+          "sha256": "6d817cb9016b2265f78a92a285c5fa7b1ac82b2a509b5c8c44f796e1fbd635cd",
+          "direction": "up",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up",
+          "file": "content/art/hd2d/characters/pietro/walk/up/frame_006.png",
+          "package_file": "walk/up/frame_006.png",
+          "sha256": "795c4a7228075f3998b53f206eaeb0e813669b71fc71661532c3773fb8573c95",
+          "direction": "up",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up",
+          "file": "content/art/hd2d/characters/pietro/walk/up/frame_007.png",
+          "package_file": "walk/up/frame_007.png",
+          "sha256": "52d894bf55fe84f9f6d3bc9a5822bfa38e05b8b0cdd2dbd82f8b5aff01c26a65",
+          "direction": "up",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up",
+          "file": "content/art/hd2d/characters/pietro/walk/up/frame_008.png",
+          "package_file": "walk/up/frame_008.png",
+          "sha256": "e66231c0eae120fe316734209b8d621d999269f2c837b5658bfae9354c534c37",
+          "direction": "up",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up",
+          "file": "content/art/hd2d/characters/pietro/walk/up/frame_009.png",
+          "package_file": "walk/up/frame_009.png",
+          "sha256": "132a7c8174cbac2fe9eec7aeded554c507e50c2a19e7a0c7d5fbe60154b3a809",
+          "direction": "up",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up",
+          "file": "content/art/hd2d/characters/pietro/walk/up/frame_010.png",
+          "package_file": "walk/up/frame_010.png",
+          "sha256": "8918d31d9b0cd9ee4bb62c8191ef53a007d002218ad9f658ef2293cdcd1e69a1",
+          "direction": "up",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up",
+          "file": "content/art/hd2d/characters/pietro/walk/up/frame_011.png",
+          "package_file": "walk/up/frame_011.png",
+          "sha256": "ed9109322f25c1cd791e55274713489b81f362a2ca56c43d87eae8219ff1e22f",
+          "direction": "up",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_right",
+          "file": "content/art/hd2d/characters/pietro/walk/up_right/frame_000.png",
+          "package_file": "walk/up_right/frame_000.png",
+          "sha256": "906840c3cbab721889b19dd437ec4970090d7fbbb98ee2fc9424f07961dbbf74",
+          "direction": "up_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_right",
+          "file": "content/art/hd2d/characters/pietro/walk/up_right/frame_001.png",
+          "package_file": "walk/up_right/frame_001.png",
+          "sha256": "6ace6017fcbf3aa9d9e088264c9da34e21344b628cc66a747291e0ac7df762ec",
+          "direction": "up_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_right",
+          "file": "content/art/hd2d/characters/pietro/walk/up_right/frame_002.png",
+          "package_file": "walk/up_right/frame_002.png",
+          "sha256": "41a079bddc7b48f6c7d8b6bd26e7271f5fd30b3b3da62f4b67ec484324a72691",
+          "direction": "up_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_right",
+          "file": "content/art/hd2d/characters/pietro/walk/up_right/frame_003.png",
+          "package_file": "walk/up_right/frame_003.png",
+          "sha256": "1f27261f415bcd91a22fbc99cb68a692ff2f1153a3bc96abe3d4c7df7fad405e",
+          "direction": "up_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_right",
+          "file": "content/art/hd2d/characters/pietro/walk/up_right/frame_004.png",
+          "package_file": "walk/up_right/frame_004.png",
+          "sha256": "ed7ac417e4f33a1d2137dfe69b5167c251c37d665da327a91a683d4b74302c90",
+          "direction": "up_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_right",
+          "file": "content/art/hd2d/characters/pietro/walk/up_right/frame_005.png",
+          "package_file": "walk/up_right/frame_005.png",
+          "sha256": "fa136c22932dac9be4e26067a60342e656a9aa25a4d05277b16de3a5fe474fc8",
+          "direction": "up_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_right",
+          "file": "content/art/hd2d/characters/pietro/walk/up_right/frame_006.png",
+          "package_file": "walk/up_right/frame_006.png",
+          "sha256": "726a9677e66ef4ba63f599c4ee7818898d52df9c4a9360582e3e25821a5416a7",
+          "direction": "up_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_right",
+          "file": "content/art/hd2d/characters/pietro/walk/up_right/frame_007.png",
+          "package_file": "walk/up_right/frame_007.png",
+          "sha256": "89ce41540d49a30d33acc231579b83f265984a5fa0fab54487a1c9de63fe9608",
+          "direction": "up_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_right",
+          "file": "content/art/hd2d/characters/pietro/walk/up_right/frame_008.png",
+          "package_file": "walk/up_right/frame_008.png",
+          "sha256": "9c60369f2e2bb697d98488091d76c317bd1d51c969f78aa2b2a148ca07ea09cd",
+          "direction": "up_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_right",
+          "file": "content/art/hd2d/characters/pietro/walk/up_right/frame_009.png",
+          "package_file": "walk/up_right/frame_009.png",
+          "sha256": "b2a4c322a5c5d79672e8430355a6dd215cdf8dc18ab503a3dd5489a1efc27e36",
+          "direction": "up_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_right",
+          "file": "content/art/hd2d/characters/pietro/walk/up_right/frame_010.png",
+          "package_file": "walk/up_right/frame_010.png",
+          "sha256": "59b5e12ad556b8fa6bf3eda782bd3c48b49f80a473bf757033fb39776cedf269",
+          "direction": "up_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_right",
+          "file": "content/art/hd2d/characters/pietro/walk/up_right/frame_011.png",
+          "package_file": "walk/up_right/frame_011.png",
+          "sha256": "6a8fa1cf2309a10509c4c3bf296203cea5f5f6295e1813dc7efc17de3656181b",
+          "direction": "up_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:right",
+          "file": "content/art/hd2d/characters/pietro/walk/right/frame_000.png",
+          "package_file": "walk/right/frame_000.png",
+          "sha256": "b1be9dfb8f21289a2aa689c08a2eb488ff3c4de31998132d6bab2254cca18bc9",
+          "direction": "right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:right",
+          "file": "content/art/hd2d/characters/pietro/walk/right/frame_001.png",
+          "package_file": "walk/right/frame_001.png",
+          "sha256": "f260657afa4dea22fdf7739f61e528b194f60e0765015f8a222fde994b80a7ac",
+          "direction": "right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:right",
+          "file": "content/art/hd2d/characters/pietro/walk/right/frame_002.png",
+          "package_file": "walk/right/frame_002.png",
+          "sha256": "7cf08ca36e00f7d865956bd8fc016efca2d14139c13c375149d5c3a264978ec4",
+          "direction": "right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:right",
+          "file": "content/art/hd2d/characters/pietro/walk/right/frame_003.png",
+          "package_file": "walk/right/frame_003.png",
+          "sha256": "3c3e41bc8eef19800c1541b2bb084acded7fbe241a898debc7dd1ca8c9db7613",
+          "direction": "right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:right",
+          "file": "content/art/hd2d/characters/pietro/walk/right/frame_004.png",
+          "package_file": "walk/right/frame_004.png",
+          "sha256": "b428a32376c041c6494626bc0e724f2e6ee8bac8486ecdf7430ece97f1c40fa7",
+          "direction": "right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:right",
+          "file": "content/art/hd2d/characters/pietro/walk/right/frame_005.png",
+          "package_file": "walk/right/frame_005.png",
+          "sha256": "b2cf9188a4714ac4f7cb2b940c3b6e5c2922a656bcba53924ba3850e8cbf73aa",
+          "direction": "right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:right",
+          "file": "content/art/hd2d/characters/pietro/walk/right/frame_006.png",
+          "package_file": "walk/right/frame_006.png",
+          "sha256": "ee1a673e5d1783eefff7969e2be3561cc8d4f2acf4a2e8d3cf4dd1f4d2b89d68",
+          "direction": "right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:right",
+          "file": "content/art/hd2d/characters/pietro/walk/right/frame_007.png",
+          "package_file": "walk/right/frame_007.png",
+          "sha256": "49c6fc16eeb0c9828867c5d30f9a27882ea7b77e3bb02909de9d7a0a146cf0c2",
+          "direction": "right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:right",
+          "file": "content/art/hd2d/characters/pietro/walk/right/frame_008.png",
+          "package_file": "walk/right/frame_008.png",
+          "sha256": "263af62d8507f6825ae43eb57e355c23796e3b97e82b26346b02ce2d8c5cd45e",
+          "direction": "right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:right",
+          "file": "content/art/hd2d/characters/pietro/walk/right/frame_009.png",
+          "package_file": "walk/right/frame_009.png",
+          "sha256": "01a76ad666bb739ae611933d4c294791acbba09c9a9aebfffbbdd37c32951ce7",
+          "direction": "right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:right",
+          "file": "content/art/hd2d/characters/pietro/walk/right/frame_010.png",
+          "package_file": "walk/right/frame_010.png",
+          "sha256": "b43cd9a046763db5a6f5a68c66eaa3de8af9cb0b7571e2df7038b3d739d6577d",
+          "direction": "right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:right",
+          "file": "content/art/hd2d/characters/pietro/walk/right/frame_011.png",
+          "package_file": "walk/right/frame_011.png",
+          "sha256": "ef6929c85c24322ed3cf7293b4c3a065e0e959701d3e42fca87ecc721fa7acb1",
+          "direction": "right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_right",
+          "file": "content/art/hd2d/characters/pietro/walk/down_right/frame_000.png",
+          "package_file": "walk/down_right/frame_000.png",
+          "sha256": "876103fa49de30b538d9e0bb9396484d740642a733d522ab54837a646a3c616a",
+          "direction": "down_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_right",
+          "file": "content/art/hd2d/characters/pietro/walk/down_right/frame_001.png",
+          "package_file": "walk/down_right/frame_001.png",
+          "sha256": "30768253d6bcb46cd66ab670553cb07783854fe76612809d5b53fc93305bdf12",
+          "direction": "down_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_right",
+          "file": "content/art/hd2d/characters/pietro/walk/down_right/frame_002.png",
+          "package_file": "walk/down_right/frame_002.png",
+          "sha256": "f8aa321d8ebb0de9d3f82d73eb087ee892de4feeba75235cf31f600b9efe01aa",
+          "direction": "down_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_right",
+          "file": "content/art/hd2d/characters/pietro/walk/down_right/frame_003.png",
+          "package_file": "walk/down_right/frame_003.png",
+          "sha256": "6a56a6769a3df70a7be66cdcd98764693363737efd2499500f27baae2a2b9833",
+          "direction": "down_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_right",
+          "file": "content/art/hd2d/characters/pietro/walk/down_right/frame_004.png",
+          "package_file": "walk/down_right/frame_004.png",
+          "sha256": "6a4cb9ce23c214416de7c83ec8d8f5b508984ec84bcdf3e4488264a88e27ba81",
+          "direction": "down_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_right",
+          "file": "content/art/hd2d/characters/pietro/walk/down_right/frame_005.png",
+          "package_file": "walk/down_right/frame_005.png",
+          "sha256": "8bd037013d69b8d85efa9b9d4b95b64d6051e8344ff1c393e635027c8a46c213",
+          "direction": "down_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_right",
+          "file": "content/art/hd2d/characters/pietro/walk/down_right/frame_006.png",
+          "package_file": "walk/down_right/frame_006.png",
+          "sha256": "207a53ca4a1a7b9fcaebad23d75a49599a082d27853f410175bffeb330f30f1b",
+          "direction": "down_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_right",
+          "file": "content/art/hd2d/characters/pietro/walk/down_right/frame_007.png",
+          "package_file": "walk/down_right/frame_007.png",
+          "sha256": "09c7838f89bdfa57a6320cfe9047fa85e24496d1c62d219b96d264305950f205",
+          "direction": "down_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_right",
+          "file": "content/art/hd2d/characters/pietro/walk/down_right/frame_008.png",
+          "package_file": "walk/down_right/frame_008.png",
+          "sha256": "3597496897bbe22024f10da1304b3dbbbf419ddba4f9e40e73f944784f23cc12",
+          "direction": "down_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_right",
+          "file": "content/art/hd2d/characters/pietro/walk/down_right/frame_009.png",
+          "package_file": "walk/down_right/frame_009.png",
+          "sha256": "8babacb5a5eb75e575acb9996bcc01b71f30beb520daf471ce9faad259ac49e2",
+          "direction": "down_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_right",
+          "file": "content/art/hd2d/characters/pietro/walk/down_right/frame_010.png",
+          "package_file": "walk/down_right/frame_010.png",
+          "sha256": "adf669a2b5c747c6bb64fdba7e917203c46b3d036c7950860164e4e04fd5bb28",
+          "direction": "down_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_right",
+          "file": "content/art/hd2d/characters/pietro/walk/down_right/frame_011.png",
+          "package_file": "walk/down_right/frame_011.png",
+          "sha256": "a333ef4e944c5f8910e584f0f6de1ca6d42754ccad72c6e9b788e3575aba565d",
+          "direction": "down_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down",
+          "file": "content/art/hd2d/characters/pietro/walk/down/frame_000.png",
+          "package_file": "walk/down/frame_000.png",
+          "sha256": "bc1e9c2e2b9d7f6ef487723ea0b03a980f2afca1eda97f447656bbd00d553213",
+          "direction": "down",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down",
+          "file": "content/art/hd2d/characters/pietro/walk/down/frame_001.png",
+          "package_file": "walk/down/frame_001.png",
+          "sha256": "a19540a4ca5ba2258e4a699f07b512e4aae41da9857eae9ba4d2c06a8db5ffef",
+          "direction": "down",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down",
+          "file": "content/art/hd2d/characters/pietro/walk/down/frame_002.png",
+          "package_file": "walk/down/frame_002.png",
+          "sha256": "77006e9b0a4d8f8ecb4d6751216682c57d770831570bc86f58781421f03eb736",
+          "direction": "down",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down",
+          "file": "content/art/hd2d/characters/pietro/walk/down/frame_003.png",
+          "package_file": "walk/down/frame_003.png",
+          "sha256": "a83156562011332e7e69b5aeda03a1970eb46fd8a6fff2f492a2d296c73c9de4",
+          "direction": "down",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down",
+          "file": "content/art/hd2d/characters/pietro/walk/down/frame_004.png",
+          "package_file": "walk/down/frame_004.png",
+          "sha256": "f35cc6b5823325b87667030930464e2fdc01aabf553936a2fdb675f2631ff461",
+          "direction": "down",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down",
+          "file": "content/art/hd2d/characters/pietro/walk/down/frame_005.png",
+          "package_file": "walk/down/frame_005.png",
+          "sha256": "305124955ff919925c4d4456de0005f4fc6ad7be0591fc17e78646bd57a7fbbe",
+          "direction": "down",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down",
+          "file": "content/art/hd2d/characters/pietro/walk/down/frame_006.png",
+          "package_file": "walk/down/frame_006.png",
+          "sha256": "551377cb14852f106a36a0e033a774d9823f6be9f62cdbb47ef2afeb68d3385c",
+          "direction": "down",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down",
+          "file": "content/art/hd2d/characters/pietro/walk/down/frame_007.png",
+          "package_file": "walk/down/frame_007.png",
+          "sha256": "05ac42c17e557199504feb3670a3f029bfad031167f086bde58e0cebe86918a4",
+          "direction": "down",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down",
+          "file": "content/art/hd2d/characters/pietro/walk/down/frame_008.png",
+          "package_file": "walk/down/frame_008.png",
+          "sha256": "41b8bcf5ca6f4d4870a389ea96f7d8ec6ae6a8199b99dcec01daf6c3ea4504bd",
+          "direction": "down",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down",
+          "file": "content/art/hd2d/characters/pietro/walk/down/frame_009.png",
+          "package_file": "walk/down/frame_009.png",
+          "sha256": "58e883668cdcc89506b10255911923a396f9d34d396b7f90f0d3b8b7ba794e3b",
+          "direction": "down",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down",
+          "file": "content/art/hd2d/characters/pietro/walk/down/frame_010.png",
+          "package_file": "walk/down/frame_010.png",
+          "sha256": "7318855778d2b40b75eb55158d59a56c638d2a907368ac0dd236a328d0db7f39",
+          "direction": "down",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down",
+          "file": "content/art/hd2d/characters/pietro/walk/down/frame_011.png",
+          "package_file": "walk/down/frame_011.png",
+          "sha256": "365022828515d5ea285098ce40d9364988b181dd5e8317e4df3352b09087b5e3",
+          "direction": "down",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_left",
+          "file": "content/art/hd2d/characters/pietro/walk/down_left/frame_000.png",
+          "package_file": "walk/down_left/frame_000.png",
+          "sha256": "491310b349dac63583930145cf86e1e9d1e0ee0c50bba383ccdbdd47fd6a134d",
+          "direction": "down_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_left",
+          "file": "content/art/hd2d/characters/pietro/walk/down_left/frame_001.png",
+          "package_file": "walk/down_left/frame_001.png",
+          "sha256": "8bb5c3969b6988b8af4918200a625971bd41d918b9a92aa95d9a3a6f3c8ef45f",
+          "direction": "down_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_left",
+          "file": "content/art/hd2d/characters/pietro/walk/down_left/frame_002.png",
+          "package_file": "walk/down_left/frame_002.png",
+          "sha256": "a6a05b0a876fca0f80223e7b54ecdb4e62fe50dc5ca1b724f7bff8614b9c9fb2",
+          "direction": "down_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_left",
+          "file": "content/art/hd2d/characters/pietro/walk/down_left/frame_003.png",
+          "package_file": "walk/down_left/frame_003.png",
+          "sha256": "1be053a9fd2b8df482cf306b50e8bcb0e6c0c553cc851886b326ca5ebb0d9983",
+          "direction": "down_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_left",
+          "file": "content/art/hd2d/characters/pietro/walk/down_left/frame_004.png",
+          "package_file": "walk/down_left/frame_004.png",
+          "sha256": "0866dcac6d3a6586356ffc22140cec3cb2917c3a3fd0d0bdb876337265ae2f42",
+          "direction": "down_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_left",
+          "file": "content/art/hd2d/characters/pietro/walk/down_left/frame_005.png",
+          "package_file": "walk/down_left/frame_005.png",
+          "sha256": "8c88ea7e2b64a919fd9a6e88179306df50a8c0e6e8bf8f20285564ec011e61e9",
+          "direction": "down_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_left",
+          "file": "content/art/hd2d/characters/pietro/walk/down_left/frame_006.png",
+          "package_file": "walk/down_left/frame_006.png",
+          "sha256": "687f3e46abe7d605518fd2be0aa05c62777498ed46088aa94a48873fe7b9401c",
+          "direction": "down_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_left",
+          "file": "content/art/hd2d/characters/pietro/walk/down_left/frame_007.png",
+          "package_file": "walk/down_left/frame_007.png",
+          "sha256": "1c43b40dae766325990ac491f5cf09ae2cc6ad9c217cad083c68752426e5a373",
+          "direction": "down_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_left",
+          "file": "content/art/hd2d/characters/pietro/walk/down_left/frame_008.png",
+          "package_file": "walk/down_left/frame_008.png",
+          "sha256": "38fefc34328d54873c5538fcd309bde1cf0bfe916aab862565d88aad794acd3e",
+          "direction": "down_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_left",
+          "file": "content/art/hd2d/characters/pietro/walk/down_left/frame_009.png",
+          "package_file": "walk/down_left/frame_009.png",
+          "sha256": "24ebd62ef852b008e29d5f8cf38b01fd9600991f9a9e808d43665addf8f93ca0",
+          "direction": "down_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_left",
+          "file": "content/art/hd2d/characters/pietro/walk/down_left/frame_010.png",
+          "package_file": "walk/down_left/frame_010.png",
+          "sha256": "1c014a70b224a91adb7f09a86c3089861965187e6f062f895d545a81923eae59",
+          "direction": "down_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:down_left",
+          "file": "content/art/hd2d/characters/pietro/walk/down_left/frame_011.png",
+          "package_file": "walk/down_left/frame_011.png",
+          "sha256": "a87ffe216174e03c947972703515bfc31ff416e29ef55f795bda1d6e6e0a49f4",
+          "direction": "down_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:left",
+          "file": "content/art/hd2d/characters/pietro/walk/left/frame_000.png",
+          "package_file": "walk/left/frame_000.png",
+          "sha256": "29074ae4047a7ef5177a50c32005e331e75cda3da6be5fd16c3f0f982b675104",
+          "direction": "left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:left",
+          "file": "content/art/hd2d/characters/pietro/walk/left/frame_001.png",
+          "package_file": "walk/left/frame_001.png",
+          "sha256": "95873c1fdbe75a0eb7c6f864db02901646a991a8ace22b01b3eac408c86cde6c",
+          "direction": "left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:left",
+          "file": "content/art/hd2d/characters/pietro/walk/left/frame_002.png",
+          "package_file": "walk/left/frame_002.png",
+          "sha256": "a52aba1c00ee71912253a8e62a97ddc047d63db1bee8a556969c87c1f076d381",
+          "direction": "left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:left",
+          "file": "content/art/hd2d/characters/pietro/walk/left/frame_003.png",
+          "package_file": "walk/left/frame_003.png",
+          "sha256": "5e12395f360192dac18f256ff1d90ba483d2516d813adddf22951c70e6015ced",
+          "direction": "left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:left",
+          "file": "content/art/hd2d/characters/pietro/walk/left/frame_004.png",
+          "package_file": "walk/left/frame_004.png",
+          "sha256": "0bed59748a9d7da8b48c39d534a85ef16b0cb12b5455bfeb53edda7e934cc98e",
+          "direction": "left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:left",
+          "file": "content/art/hd2d/characters/pietro/walk/left/frame_005.png",
+          "package_file": "walk/left/frame_005.png",
+          "sha256": "bc547b88ec518ab6f5559144a6ed3a0de8385e1b3dddf504a732b2dd8c95d8ac",
+          "direction": "left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:left",
+          "file": "content/art/hd2d/characters/pietro/walk/left/frame_006.png",
+          "package_file": "walk/left/frame_006.png",
+          "sha256": "6e1651ecfbf88757bb58d9640167c60ecb9a935f2c01fbe8e3bf63d0b77fdf0c",
+          "direction": "left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:left",
+          "file": "content/art/hd2d/characters/pietro/walk/left/frame_007.png",
+          "package_file": "walk/left/frame_007.png",
+          "sha256": "d8a5017528eac1a225b4204db0c5d5980a19cba51cc82d49fa2cf92c4d355a36",
+          "direction": "left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:left",
+          "file": "content/art/hd2d/characters/pietro/walk/left/frame_008.png",
+          "package_file": "walk/left/frame_008.png",
+          "sha256": "d706b030643c0a9e45ab502fc7b74ba281d5548d912ec8b97da9afd1fe03273e",
+          "direction": "left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:left",
+          "file": "content/art/hd2d/characters/pietro/walk/left/frame_009.png",
+          "package_file": "walk/left/frame_009.png",
+          "sha256": "e6e38485c635cc5d9898eb6f5b30ef0ce1e9bf335c153848e957dac93db4f9d3",
+          "direction": "left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:left",
+          "file": "content/art/hd2d/characters/pietro/walk/left/frame_010.png",
+          "package_file": "walk/left/frame_010.png",
+          "sha256": "52555dc084716435e10a31ea6c953b21ecbd4cc6e8abbb3ce2479346da29ba48",
+          "direction": "left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:left",
+          "file": "content/art/hd2d/characters/pietro/walk/left/frame_011.png",
+          "package_file": "walk/left/frame_011.png",
+          "sha256": "d3ba67be9acb43976c95b3dbb61217c1bf946df9bdebc1d86b0df2b2c954fd15",
+          "direction": "left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_left",
+          "file": "content/art/hd2d/characters/pietro/walk/up_left/frame_000.png",
+          "package_file": "walk/up_left/frame_000.png",
+          "sha256": "a6ad54bc23e05f3762312bab2775873a2a95c54b75087327b2d7cb7834b62a5a",
+          "direction": "up_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_left",
+          "file": "content/art/hd2d/characters/pietro/walk/up_left/frame_001.png",
+          "package_file": "walk/up_left/frame_001.png",
+          "sha256": "99fe60d7fa355ef2137a92659ce34ee8a8086101fd32b6e957a970c59f6d61e7",
+          "direction": "up_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_left",
+          "file": "content/art/hd2d/characters/pietro/walk/up_left/frame_002.png",
+          "package_file": "walk/up_left/frame_002.png",
+          "sha256": "f6b1aa4f1a35b44b7d11e98e268c8a5ec66992dac02e6801706585cbb5b5410a",
+          "direction": "up_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_left",
+          "file": "content/art/hd2d/characters/pietro/walk/up_left/frame_003.png",
+          "package_file": "walk/up_left/frame_003.png",
+          "sha256": "602382a7a1defd5a96648d7c3cd890bc464b9bda857bc69a6cc2198f1388567e",
+          "direction": "up_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_left",
+          "file": "content/art/hd2d/characters/pietro/walk/up_left/frame_004.png",
+          "package_file": "walk/up_left/frame_004.png",
+          "sha256": "f543dc38d8a5cbd1f0e7d1544058a42c9c237638732b10442572c313187c2a70",
+          "direction": "up_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_left",
+          "file": "content/art/hd2d/characters/pietro/walk/up_left/frame_005.png",
+          "package_file": "walk/up_left/frame_005.png",
+          "sha256": "be968332eb9421836a0a07c35c331f0e2d2f6b4ccf602bda7e15408652bf8832",
+          "direction": "up_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_left",
+          "file": "content/art/hd2d/characters/pietro/walk/up_left/frame_006.png",
+          "package_file": "walk/up_left/frame_006.png",
+          "sha256": "7a93ef1da4fe404392f5dbe5ee4ec402915ca1330d3acbefb41f68323a35f428",
+          "direction": "up_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_left",
+          "file": "content/art/hd2d/characters/pietro/walk/up_left/frame_007.png",
+          "package_file": "walk/up_left/frame_007.png",
+          "sha256": "30432acfcd49e77d9e7bfe6b350fab3e7a757020d8c58813f50243e79cf1f4ad",
+          "direction": "up_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_left",
+          "file": "content/art/hd2d/characters/pietro/walk/up_left/frame_008.png",
+          "package_file": "walk/up_left/frame_008.png",
+          "sha256": "3c7609b8d5e01908c71f24a4480a8e9ea4609d829445aa09bcadf2dca8645aef",
+          "direction": "up_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_left",
+          "file": "content/art/hd2d/characters/pietro/walk/up_left/frame_009.png",
+          "package_file": "walk/up_left/frame_009.png",
+          "sha256": "09717a1a872e6188401f103a8ade563f509f4e052c52782a0c4a9c559ab15a89",
+          "direction": "up_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_left",
+          "file": "content/art/hd2d/characters/pietro/walk/up_left/frame_010.png",
+          "package_file": "walk/up_left/frame_010.png",
+          "sha256": "52b8aab7594fddc7273fc07882b0fbcad94288e7c7c196a66e1e28a6af91e825",
+          "direction": "up_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:walk:up_left",
+          "file": "content/art/hd2d/characters/pietro/walk/up_left/frame_011.png",
+          "package_file": "walk/up_left/frame_011.png",
+          "sha256": "bdf01ab31f316dff1d4f9f13efc40be2372585fd545d4d4c360a250b6f1db5bd",
+          "direction": "up_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        }
+      ]
+    },
+    "run": {
+      "frames_per_direction": 12,
+      "frame_count": 96,
+      "hold": false,
+      "loop": "repeat",
+      "playback_driver": "distance (gait.motion_drive); fixed fps fallback; restart at frame 0 on turn",
+      "timing_by_direction": {
+        "up": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "up_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "down_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "down": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "down_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "up_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        }
+      },
+      "directions": [
+        {
+          "asset_key": "original:person:4:run:up",
+          "file": "content/art/hd2d/characters/pietro/run/up/frame_000.png",
+          "package_file": "run/up/frame_000.png",
+          "sha256": "63ee2a3431ec1d0f47cdb85b9a13b68f4348ee95900bf5e6b6496b401d7811ce",
+          "direction": "up",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up",
+          "file": "content/art/hd2d/characters/pietro/run/up/frame_001.png",
+          "package_file": "run/up/frame_001.png",
+          "sha256": "6e43c8ba39830806b0115f38464461a7e3bda2149d61232ee9d363f2c656caba",
+          "direction": "up",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up",
+          "file": "content/art/hd2d/characters/pietro/run/up/frame_002.png",
+          "package_file": "run/up/frame_002.png",
+          "sha256": "7712064e17955e3f4bb59ec35c59f9cbf680ef5a46d3d7bfe341d2734cdbfa5e",
+          "direction": "up",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up",
+          "file": "content/art/hd2d/characters/pietro/run/up/frame_003.png",
+          "package_file": "run/up/frame_003.png",
+          "sha256": "c5987f80d14e1add25e2da1516ca8e0453aff6e2fd49241cd4ac778208129bd5",
+          "direction": "up",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up",
+          "file": "content/art/hd2d/characters/pietro/run/up/frame_004.png",
+          "package_file": "run/up/frame_004.png",
+          "sha256": "d947adcd096055db5535f9091c7044e07e67f34594ea7eca2b2a6ba1c3850ebc",
+          "direction": "up",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up",
+          "file": "content/art/hd2d/characters/pietro/run/up/frame_005.png",
+          "package_file": "run/up/frame_005.png",
+          "sha256": "dcb83fcd67e50aacfd912d8c1c0b47630705b13cebac178fc242dd0ef01ed23b",
+          "direction": "up",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up",
+          "file": "content/art/hd2d/characters/pietro/run/up/frame_006.png",
+          "package_file": "run/up/frame_006.png",
+          "sha256": "95d5b53c36857a1d0524892caa590a45b4d795383250f2f893472c1a52fc2cfb",
+          "direction": "up",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up",
+          "file": "content/art/hd2d/characters/pietro/run/up/frame_007.png",
+          "package_file": "run/up/frame_007.png",
+          "sha256": "6ab5001d1c6ad32bec01507e46f591a2a9c96093fdb4c72ec1ad3cef305e76c1",
+          "direction": "up",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up",
+          "file": "content/art/hd2d/characters/pietro/run/up/frame_008.png",
+          "package_file": "run/up/frame_008.png",
+          "sha256": "bbc2552f4efaeab3ef977ef814e9da0a4a96f7eff0992964f5c60a0932ec167f",
+          "direction": "up",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up",
+          "file": "content/art/hd2d/characters/pietro/run/up/frame_009.png",
+          "package_file": "run/up/frame_009.png",
+          "sha256": "c599c954a55f68c794ed312800b688dfab11850ab6dfff887e353c29169d5709",
+          "direction": "up",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up",
+          "file": "content/art/hd2d/characters/pietro/run/up/frame_010.png",
+          "package_file": "run/up/frame_010.png",
+          "sha256": "266a968b135b02d9d1adfb290a4e9fb05c5bf9b11eeb8059903958a56f37bad1",
+          "direction": "up",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up",
+          "file": "content/art/hd2d/characters/pietro/run/up/frame_011.png",
+          "package_file": "run/up/frame_011.png",
+          "sha256": "b359c07fef337b1d275d29023194cab7c77e268f8c16ff80cce303dbbc3b6780",
+          "direction": "up",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_right",
+          "file": "content/art/hd2d/characters/pietro/run/up_right/frame_000.png",
+          "package_file": "run/up_right/frame_000.png",
+          "sha256": "de380c92a8ec1cc976c21d8c85a4f5dfe7326637d984c2cd48bc97fa726d7a2b",
+          "direction": "up_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_right",
+          "file": "content/art/hd2d/characters/pietro/run/up_right/frame_001.png",
+          "package_file": "run/up_right/frame_001.png",
+          "sha256": "69df1629e6c0604d3c4036c76c13240ac9a8ee35071a5589be73a39c631af779",
+          "direction": "up_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_right",
+          "file": "content/art/hd2d/characters/pietro/run/up_right/frame_002.png",
+          "package_file": "run/up_right/frame_002.png",
+          "sha256": "ce15b4ef70a1612d3a95177973df3bb99ccf7ca7aa2dc9d94048d73538adb8d0",
+          "direction": "up_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_right",
+          "file": "content/art/hd2d/characters/pietro/run/up_right/frame_003.png",
+          "package_file": "run/up_right/frame_003.png",
+          "sha256": "b7cf8f88088954e81e3cf631cbcca9c415fcada5af8c5cd57864494c7a30f2b2",
+          "direction": "up_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_right",
+          "file": "content/art/hd2d/characters/pietro/run/up_right/frame_004.png",
+          "package_file": "run/up_right/frame_004.png",
+          "sha256": "5f39ed25c3764115c060a2ca90c9d85857baa7c2711f0d2ddcde8d01993a5e9a",
+          "direction": "up_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_right",
+          "file": "content/art/hd2d/characters/pietro/run/up_right/frame_005.png",
+          "package_file": "run/up_right/frame_005.png",
+          "sha256": "f787e5f9d20efc9a0bee8dc0482c928f34b1c9aab62bb461c756af1a4ecee2c6",
+          "direction": "up_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_right",
+          "file": "content/art/hd2d/characters/pietro/run/up_right/frame_006.png",
+          "package_file": "run/up_right/frame_006.png",
+          "sha256": "dfd6431f8a50de96855bf13895d456fb93713a2eae2d869c0cf9d541f8f87a2b",
+          "direction": "up_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_right",
+          "file": "content/art/hd2d/characters/pietro/run/up_right/frame_007.png",
+          "package_file": "run/up_right/frame_007.png",
+          "sha256": "d165dd5cc2de8c6f81a152cc572772871a3402e1af6200a3671f4281933a0458",
+          "direction": "up_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_right",
+          "file": "content/art/hd2d/characters/pietro/run/up_right/frame_008.png",
+          "package_file": "run/up_right/frame_008.png",
+          "sha256": "6f7661910d189771ba355c73548319fee1d34a3d5305ecf758d971b819b5fd20",
+          "direction": "up_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_right",
+          "file": "content/art/hd2d/characters/pietro/run/up_right/frame_009.png",
+          "package_file": "run/up_right/frame_009.png",
+          "sha256": "080eceb53c0de38745904b633e52c50d52424822d10a4c6c53d101bee8480085",
+          "direction": "up_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_right",
+          "file": "content/art/hd2d/characters/pietro/run/up_right/frame_010.png",
+          "package_file": "run/up_right/frame_010.png",
+          "sha256": "7efd06dc76e9ac1b2473b2846bc424e4b3826f0062eff11236c6cb28f4cb43ef",
+          "direction": "up_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_right",
+          "file": "content/art/hd2d/characters/pietro/run/up_right/frame_011.png",
+          "package_file": "run/up_right/frame_011.png",
+          "sha256": "b614bdf3bcc62aae26cf480faf7c1a16a61e35fe795d80eb283a07874014c195",
+          "direction": "up_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:right",
+          "file": "content/art/hd2d/characters/pietro/run/right/frame_000.png",
+          "package_file": "run/right/frame_000.png",
+          "sha256": "38d7a5377df18b25f4e2094f6378a4fe98d4a52f356fab0fe92a98a33befb1b0",
+          "direction": "right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:right",
+          "file": "content/art/hd2d/characters/pietro/run/right/frame_001.png",
+          "package_file": "run/right/frame_001.png",
+          "sha256": "980fd373c81b2681efdd2480a8576093707a68ae00e0588ecd714e79e2552394",
+          "direction": "right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:right",
+          "file": "content/art/hd2d/characters/pietro/run/right/frame_002.png",
+          "package_file": "run/right/frame_002.png",
+          "sha256": "39f70ccfd1d2c9e7f4ee4cf4695a17cee1a845e4b04a7ab51ae5e3ccca56262a",
+          "direction": "right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:right",
+          "file": "content/art/hd2d/characters/pietro/run/right/frame_003.png",
+          "package_file": "run/right/frame_003.png",
+          "sha256": "668ea2003a5a58f67425ff242b440bb079dea7cbf1ad57212225ce1d90921590",
+          "direction": "right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:right",
+          "file": "content/art/hd2d/characters/pietro/run/right/frame_004.png",
+          "package_file": "run/right/frame_004.png",
+          "sha256": "179c83a19b5c30472fd34fd3d406490b97d9eca820e205db6a3807fd3e09c4a1",
+          "direction": "right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:right",
+          "file": "content/art/hd2d/characters/pietro/run/right/frame_005.png",
+          "package_file": "run/right/frame_005.png",
+          "sha256": "250b0d2939872b614738af20c1f3fc00dd4ccfb7eda41e0e18ec6c5797bf985f",
+          "direction": "right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:right",
+          "file": "content/art/hd2d/characters/pietro/run/right/frame_006.png",
+          "package_file": "run/right/frame_006.png",
+          "sha256": "de2c6e31d34c90e5fe8bcdb608ab167de36255524a47772132824aaa7030bee6",
+          "direction": "right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:right",
+          "file": "content/art/hd2d/characters/pietro/run/right/frame_007.png",
+          "package_file": "run/right/frame_007.png",
+          "sha256": "d3beffabf543b098592016fbb61da5d258266c748bddd82c674b747e5838606f",
+          "direction": "right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:right",
+          "file": "content/art/hd2d/characters/pietro/run/right/frame_008.png",
+          "package_file": "run/right/frame_008.png",
+          "sha256": "45e208d319b30b29636db8584bfab333278fd7cd5d71718a1bb6055f27476573",
+          "direction": "right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:right",
+          "file": "content/art/hd2d/characters/pietro/run/right/frame_009.png",
+          "package_file": "run/right/frame_009.png",
+          "sha256": "4801226f20f77266052afb8ddb5b8dc1777b36a2a6180f78898e17b8f63ad7b7",
+          "direction": "right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:right",
+          "file": "content/art/hd2d/characters/pietro/run/right/frame_010.png",
+          "package_file": "run/right/frame_010.png",
+          "sha256": "e8559d3f5dc048be9ce2d6aed1fe6be25a60fcc93371c8d950841de49ad05582",
+          "direction": "right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:right",
+          "file": "content/art/hd2d/characters/pietro/run/right/frame_011.png",
+          "package_file": "run/right/frame_011.png",
+          "sha256": "ecb5644fa7d5d7542ba869d279267263ba2b01b154e7afaad722fd26fea43261",
+          "direction": "right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_right",
+          "file": "content/art/hd2d/characters/pietro/run/down_right/frame_000.png",
+          "package_file": "run/down_right/frame_000.png",
+          "sha256": "747045d708dcb1ed9e7781c01c34edca73304c25064224cb1011226bbb5dd50b",
+          "direction": "down_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_right",
+          "file": "content/art/hd2d/characters/pietro/run/down_right/frame_001.png",
+          "package_file": "run/down_right/frame_001.png",
+          "sha256": "080eb91af87d1501235e6218d04d9f3c406d637d496cf777adea0f26cbc37d4a",
+          "direction": "down_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_right",
+          "file": "content/art/hd2d/characters/pietro/run/down_right/frame_002.png",
+          "package_file": "run/down_right/frame_002.png",
+          "sha256": "b7ddffc6e6e8f77259fb47d3a79f1dd25c32b00f4ef58791f70cee04eb320c81",
+          "direction": "down_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_right",
+          "file": "content/art/hd2d/characters/pietro/run/down_right/frame_003.png",
+          "package_file": "run/down_right/frame_003.png",
+          "sha256": "de065b20aae969662638d138c4a2a7afc1b742dbc265584425528f496c3aa5b8",
+          "direction": "down_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_right",
+          "file": "content/art/hd2d/characters/pietro/run/down_right/frame_004.png",
+          "package_file": "run/down_right/frame_004.png",
+          "sha256": "449dcfab264b9cd4876cd5506607c928019e20050c1fbb918a8c0a6aef5f1c75",
+          "direction": "down_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_right",
+          "file": "content/art/hd2d/characters/pietro/run/down_right/frame_005.png",
+          "package_file": "run/down_right/frame_005.png",
+          "sha256": "b2b954a9359908be721fe210061b7f67696f3ff02caeeb550c120673c5622fbc",
+          "direction": "down_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_right",
+          "file": "content/art/hd2d/characters/pietro/run/down_right/frame_006.png",
+          "package_file": "run/down_right/frame_006.png",
+          "sha256": "991c9961138a58994419aeced6893e6b9b7926684d3542738f3f09e3e917afc4",
+          "direction": "down_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_right",
+          "file": "content/art/hd2d/characters/pietro/run/down_right/frame_007.png",
+          "package_file": "run/down_right/frame_007.png",
+          "sha256": "ced20ab514350532fd43b71347c008533c7fd887e0ad1c195f706f9c9a9212d9",
+          "direction": "down_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_right",
+          "file": "content/art/hd2d/characters/pietro/run/down_right/frame_008.png",
+          "package_file": "run/down_right/frame_008.png",
+          "sha256": "a4f0e977c643e94a15baa7dac0255d483d3702b25afa01fcc7d1f9c77a93e020",
+          "direction": "down_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_right",
+          "file": "content/art/hd2d/characters/pietro/run/down_right/frame_009.png",
+          "package_file": "run/down_right/frame_009.png",
+          "sha256": "c456896ea2323ea3f8fb83423a339e2b95732d10d067261579d2f3b013ef1e69",
+          "direction": "down_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_right",
+          "file": "content/art/hd2d/characters/pietro/run/down_right/frame_010.png",
+          "package_file": "run/down_right/frame_010.png",
+          "sha256": "930af51d7bb9affbfb10e03e3889d8443b785cc22faf8962e20779ccfd4f85c6",
+          "direction": "down_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_right",
+          "file": "content/art/hd2d/characters/pietro/run/down_right/frame_011.png",
+          "package_file": "run/down_right/frame_011.png",
+          "sha256": "8de1903d292a6a89edd8eeb62282c538e783223bf524bd49e479ff01b660ea65",
+          "direction": "down_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down",
+          "file": "content/art/hd2d/characters/pietro/run/down/frame_000.png",
+          "package_file": "run/down/frame_000.png",
+          "sha256": "f44fb797ffb7496ce8972ffdd28f44105400a89a3516476c99f836f845829df1",
+          "direction": "down",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down",
+          "file": "content/art/hd2d/characters/pietro/run/down/frame_001.png",
+          "package_file": "run/down/frame_001.png",
+          "sha256": "b5d2a0fd28ad80fd5bd93c2faf2fd9f63d2873d44c59dcfa85ca2a9771ba5068",
+          "direction": "down",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down",
+          "file": "content/art/hd2d/characters/pietro/run/down/frame_002.png",
+          "package_file": "run/down/frame_002.png",
+          "sha256": "d054cc40227d246997858fa3ae46b43ddf59f43028311dfc3e5206e77cc34a3f",
+          "direction": "down",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down",
+          "file": "content/art/hd2d/characters/pietro/run/down/frame_003.png",
+          "package_file": "run/down/frame_003.png",
+          "sha256": "318ead1e84515f5105d702dfb94ff3f1c05a1656da6bb250822b31edf3f8c6e5",
+          "direction": "down",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down",
+          "file": "content/art/hd2d/characters/pietro/run/down/frame_004.png",
+          "package_file": "run/down/frame_004.png",
+          "sha256": "6102944b38d72220f86126aa786ac69de853b2e4fcd19fc80fce29ab4357a46d",
+          "direction": "down",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down",
+          "file": "content/art/hd2d/characters/pietro/run/down/frame_005.png",
+          "package_file": "run/down/frame_005.png",
+          "sha256": "822baa9f4350b0780c595b4c956211b024f2156d82c9e54e31594ee5952f36b2",
+          "direction": "down",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down",
+          "file": "content/art/hd2d/characters/pietro/run/down/frame_006.png",
+          "package_file": "run/down/frame_006.png",
+          "sha256": "8c94f2e21cabdc7cb00691d89886df79ffdfb3951d921d66cd1679c681a719c2",
+          "direction": "down",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down",
+          "file": "content/art/hd2d/characters/pietro/run/down/frame_007.png",
+          "package_file": "run/down/frame_007.png",
+          "sha256": "a5fa89e228dbb04bdcafa39e6fe9af56aa2ce0606ee7d192a627cd527dde9e8f",
+          "direction": "down",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down",
+          "file": "content/art/hd2d/characters/pietro/run/down/frame_008.png",
+          "package_file": "run/down/frame_008.png",
+          "sha256": "a5eb895eda56f1b2eb428901411c48e09dd14bf3e6f6a856bba245540d1dc005",
+          "direction": "down",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down",
+          "file": "content/art/hd2d/characters/pietro/run/down/frame_009.png",
+          "package_file": "run/down/frame_009.png",
+          "sha256": "e5b6128b0367613f99edee894e6ccd558e4b37e4d22f313b6f27c3a8d481414d",
+          "direction": "down",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down",
+          "file": "content/art/hd2d/characters/pietro/run/down/frame_010.png",
+          "package_file": "run/down/frame_010.png",
+          "sha256": "5ff4a1a4c264afbe83c030c236d2a571b90ffe347035fec64bd6a7de4b618a32",
+          "direction": "down",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down",
+          "file": "content/art/hd2d/characters/pietro/run/down/frame_011.png",
+          "package_file": "run/down/frame_011.png",
+          "sha256": "af05b149da8f53c82d8acb6dec81e6ec0d4bdd8556dfe051cea7387040e38149",
+          "direction": "down",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_left",
+          "file": "content/art/hd2d/characters/pietro/run/down_left/frame_000.png",
+          "package_file": "run/down_left/frame_000.png",
+          "sha256": "cecd6728f96c7e3917d07a9530db8d7efe20157d699dc402e7f182a5ce92d380",
+          "direction": "down_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_left",
+          "file": "content/art/hd2d/characters/pietro/run/down_left/frame_001.png",
+          "package_file": "run/down_left/frame_001.png",
+          "sha256": "bb48184aef13484519525c9d1a935a315c9f67db6b8153a7098a7f1a0997c445",
+          "direction": "down_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_left",
+          "file": "content/art/hd2d/characters/pietro/run/down_left/frame_002.png",
+          "package_file": "run/down_left/frame_002.png",
+          "sha256": "3fd6f8bec225b34753a665bb3f8f5712d7760d8376b37f8c33245a506a0fd8d3",
+          "direction": "down_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_left",
+          "file": "content/art/hd2d/characters/pietro/run/down_left/frame_003.png",
+          "package_file": "run/down_left/frame_003.png",
+          "sha256": "0313414d300d92a97a81220b4063cb07f395af44daf33a26612c06f490979a28",
+          "direction": "down_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_left",
+          "file": "content/art/hd2d/characters/pietro/run/down_left/frame_004.png",
+          "package_file": "run/down_left/frame_004.png",
+          "sha256": "0156819b0b8a6dd2e655e995c12869a85f3d5214a052a964d951737f5d6ec059",
+          "direction": "down_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_left",
+          "file": "content/art/hd2d/characters/pietro/run/down_left/frame_005.png",
+          "package_file": "run/down_left/frame_005.png",
+          "sha256": "55714924cdc5f84e43385e121e7c40eccbff39424d36206935993d5d2c7a5331",
+          "direction": "down_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_left",
+          "file": "content/art/hd2d/characters/pietro/run/down_left/frame_006.png",
+          "package_file": "run/down_left/frame_006.png",
+          "sha256": "4218fcedbf116d511806cbf6cb07897ae7cd92454b949f7fa5cd0bb8ced37b9e",
+          "direction": "down_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_left",
+          "file": "content/art/hd2d/characters/pietro/run/down_left/frame_007.png",
+          "package_file": "run/down_left/frame_007.png",
+          "sha256": "df77fcb87f7848be953a51b98b73b41b868ed0a920352646f319370d9a56218b",
+          "direction": "down_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_left",
+          "file": "content/art/hd2d/characters/pietro/run/down_left/frame_008.png",
+          "package_file": "run/down_left/frame_008.png",
+          "sha256": "6d02cc315c78c45041769c37fbdc458c772884d809c7a518405c10483e9e4d34",
+          "direction": "down_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_left",
+          "file": "content/art/hd2d/characters/pietro/run/down_left/frame_009.png",
+          "package_file": "run/down_left/frame_009.png",
+          "sha256": "d1d08f4f2c900edf52ca2e12362881ef18a64b4303d265f3bf53a3ba7292cef4",
+          "direction": "down_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_left",
+          "file": "content/art/hd2d/characters/pietro/run/down_left/frame_010.png",
+          "package_file": "run/down_left/frame_010.png",
+          "sha256": "f562f9b436133a9a7d05b025b84c02a52a6f787ff2867ca258c78d2c147d0641",
+          "direction": "down_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:down_left",
+          "file": "content/art/hd2d/characters/pietro/run/down_left/frame_011.png",
+          "package_file": "run/down_left/frame_011.png",
+          "sha256": "3bd28358d66fcfa539fa0880c9714cf91166b1669dff0810d256e8b998a26fc3",
+          "direction": "down_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:left",
+          "file": "content/art/hd2d/characters/pietro/run/left/frame_000.png",
+          "package_file": "run/left/frame_000.png",
+          "sha256": "c065116474076ae74a91f282d5a69fcce87b3aa97161e2b24b9a580ca7d538b4",
+          "direction": "left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:left",
+          "file": "content/art/hd2d/characters/pietro/run/left/frame_001.png",
+          "package_file": "run/left/frame_001.png",
+          "sha256": "8cd08dc8c659cea82db640af1d2dd4b9a7d2b3a3c2a88565998e60cd1b7d171d",
+          "direction": "left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:left",
+          "file": "content/art/hd2d/characters/pietro/run/left/frame_002.png",
+          "package_file": "run/left/frame_002.png",
+          "sha256": "01662142d1c61fce3652faec56d377c8c4ae7a3fdbd0395009639cfc88931957",
+          "direction": "left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:left",
+          "file": "content/art/hd2d/characters/pietro/run/left/frame_003.png",
+          "package_file": "run/left/frame_003.png",
+          "sha256": "37f3c15aada4566545f35c7a3c426dacb66403acbb89c5e82e903fa9d336bab0",
+          "direction": "left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:left",
+          "file": "content/art/hd2d/characters/pietro/run/left/frame_004.png",
+          "package_file": "run/left/frame_004.png",
+          "sha256": "98bf7bf60b13b9ee360cff6c8e232c2b73463de67fdd770af0893a07b2cb57e3",
+          "direction": "left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:left",
+          "file": "content/art/hd2d/characters/pietro/run/left/frame_005.png",
+          "package_file": "run/left/frame_005.png",
+          "sha256": "38a74fc315a668683b7e2f199e8804e2c3e10fb2afd0a61eae48f4a509073a1d",
+          "direction": "left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:left",
+          "file": "content/art/hd2d/characters/pietro/run/left/frame_006.png",
+          "package_file": "run/left/frame_006.png",
+          "sha256": "868506c214b6b58dad7c6ef5dfaa4af7b6d8dd7fe29339ff8b044e11594ce780",
+          "direction": "left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:left",
+          "file": "content/art/hd2d/characters/pietro/run/left/frame_007.png",
+          "package_file": "run/left/frame_007.png",
+          "sha256": "a416bf70697079c1ed7477d80e72c095e07401cae234515a2fbd8c11df9d2c47",
+          "direction": "left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:left",
+          "file": "content/art/hd2d/characters/pietro/run/left/frame_008.png",
+          "package_file": "run/left/frame_008.png",
+          "sha256": "592db45c1df959c938f662c67fb95d35fcbee5f2c0335bd2f6c8b2fecea269e8",
+          "direction": "left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:left",
+          "file": "content/art/hd2d/characters/pietro/run/left/frame_009.png",
+          "package_file": "run/left/frame_009.png",
+          "sha256": "62cb69e77c43708d0cabfec1338f0b22ea107bf2a04a4c0534a7c2c09abc1e66",
+          "direction": "left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:left",
+          "file": "content/art/hd2d/characters/pietro/run/left/frame_010.png",
+          "package_file": "run/left/frame_010.png",
+          "sha256": "6cf5b33f6f508077688a1d0a1bc7c2c103be75a49b7bd02b17edf2ee5848ad78",
+          "direction": "left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:left",
+          "file": "content/art/hd2d/characters/pietro/run/left/frame_011.png",
+          "package_file": "run/left/frame_011.png",
+          "sha256": "5e44cd6e3a24affd61aebb386c5c5cea8d3a07904d6c36e705fa3cbd9c62d035",
+          "direction": "left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_left",
+          "file": "content/art/hd2d/characters/pietro/run/up_left/frame_000.png",
+          "package_file": "run/up_left/frame_000.png",
+          "sha256": "dc5b4785c207cbc34983a855a9ecbe2a03565c040b19ff06a80a6dfa51d29f20",
+          "direction": "up_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_left",
+          "file": "content/art/hd2d/characters/pietro/run/up_left/frame_001.png",
+          "package_file": "run/up_left/frame_001.png",
+          "sha256": "5b86b4263d7b7f8777504f88ad2f5acee24c72aba3342e07fd0e29799d1e8f73",
+          "direction": "up_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_left",
+          "file": "content/art/hd2d/characters/pietro/run/up_left/frame_002.png",
+          "package_file": "run/up_left/frame_002.png",
+          "sha256": "8ae3cfc322fd1232318dcc3426e2eac36c0b7707f3327cab519fbb4613ee7ad2",
+          "direction": "up_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_left",
+          "file": "content/art/hd2d/characters/pietro/run/up_left/frame_003.png",
+          "package_file": "run/up_left/frame_003.png",
+          "sha256": "57106234a9524fda09982f065b091beae7d82f81ce028bf7b0f7a2e1355f5ff6",
+          "direction": "up_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_left",
+          "file": "content/art/hd2d/characters/pietro/run/up_left/frame_004.png",
+          "package_file": "run/up_left/frame_004.png",
+          "sha256": "23f59086831deb1347310c4d8c851643cf8fcaa98dfb792b6a56d59140276630",
+          "direction": "up_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_left",
+          "file": "content/art/hd2d/characters/pietro/run/up_left/frame_005.png",
+          "package_file": "run/up_left/frame_005.png",
+          "sha256": "bcf4bfb036c70eb1b28af2e470fb225da811a4617bcbf20d8879c8794b27f3a5",
+          "direction": "up_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_left",
+          "file": "content/art/hd2d/characters/pietro/run/up_left/frame_006.png",
+          "package_file": "run/up_left/frame_006.png",
+          "sha256": "2885d2ace203a36c43ef49bb04bada5aa29f970f400994a3e11d0c3a0cae3d3c",
+          "direction": "up_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_left",
+          "file": "content/art/hd2d/characters/pietro/run/up_left/frame_007.png",
+          "package_file": "run/up_left/frame_007.png",
+          "sha256": "8909d670e76b22cf5b297c86acb186a2540d890a163b69a352ba5ebbb328a0db",
+          "direction": "up_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_left",
+          "file": "content/art/hd2d/characters/pietro/run/up_left/frame_008.png",
+          "package_file": "run/up_left/frame_008.png",
+          "sha256": "29d52c96cd6e4c7bf664d410128a00cd2466998cd2989c359c75f49cb0a2d68c",
+          "direction": "up_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_left",
+          "file": "content/art/hd2d/characters/pietro/run/up_left/frame_009.png",
+          "package_file": "run/up_left/frame_009.png",
+          "sha256": "02625f21c8d1a10658f00323e502e8683f681a34858f697cb6a4bf6b40d1d587",
+          "direction": "up_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_left",
+          "file": "content/art/hd2d/characters/pietro/run/up_left/frame_010.png",
+          "package_file": "run/up_left/frame_010.png",
+          "sha256": "8fdc872ffabee80f86b3c62241d04a72e7f8cb3b84d51f694b2881ff97f69d5b",
+          "direction": "up_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:4:run:up_left",
+          "file": "content/art/hd2d/characters/pietro/run/up_left/frame_011.png",
+          "package_file": "run/up_left/frame_011.png",
+          "sha256": "0d390128d7cb49167918a9c25f87942aaff817086cbe3add23dee92e1b2b8e5a",
+          "direction": "up_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        }
+      ]
+    }
+  },
+  "frame_count": 200,
+  "state_counts": {
+    "idle": 8,
+    "walk": 96,
+    "run": 96
+  },
+  "source_set_manifest": {
+    "file": "art_source/characters/20261016_revision/five_character_batch/pietro/revision_20261017_r2/review_set/set_manifest.json",
+    "sha256": "b2442dbc9ef05fc36bdd54b8743abd791a3b88e68f34a9bc67b89f3f44bd2ae5",
+    "schema": "groups"
+  },
+  "acceptance_status": "technical_candidate_visual_pending",
+  "user_visual_acceptance": false,
+  "strict_contact_numeric_pass": null,
+  "exceptions": [],
+  "source_acceptance_record": null,
+  "source_review_status": "design_phase_technical_selfcheck_pass_visual_pending",
+  "source_readback_audit": null,
+  "source_final_visual_acceptance": false,
+  "generated_calls": 0,
+  "image_transformations": 0,
+  "engineering_defaults": {
+    "walk_pixels_per_second": 128,
+    "run_pixels_per_second": 256,
+    "changes_rules": false
+  },
+  "prior_runtime_snapshot": "art_source/characters/20261017_runtime_exports_remaining/pietro_r2/snapshots/pietro/inventory.json",
+  "compatibility": "states.<state>.directions flattened frame records retained; idle asset_keys unchanged; movement key adds frame index",
+  "revision_44deg": {
+    "source": "art/npc-h3-walk bed505831 art_source/hd2d/npc/h3_walk/heroes/pietro/out",
+    "note": "idle 与 walk 换成 44° H3 新帧，四向各自生成不镜像；walk 的每循环像素与 frame_weights 取美术清单。run 未换（城市视图不用 run）。新帧不在 palette.json 共享色板内。"
+  },
+  "downscale": {
+    "from_pixels_per_meter": 64,
+    "from_canvas": [
+      128,
+      128
+    ],
+    "method": "2×2 预乘 alpha 面积平均（四格至少两格不透明）+ 量化回原帧颜色 + 按 outline 色重画 1 像素 8 邻域内描边 + 四周 1 像素透明边（tools/hd2d/halve_city_sprites.py）"
+  },
+  "gait": {
+    "facing_side_bias": 0.35,
+    "run_min_speed_mps": 3.0,
+    "settle_transition_s": 0.08,
+    "motion_drive": true,
+    "eight_directions": true
+  },
+  "run_d_route": {
+    "source": "nk2-art-packs/wip/walk_trial/deliver/D_skel/pietro",
+    "decision": "用户 2026-11-25 看实机录像“可以，定稿”",
+    "note": "run 12 帧 1.92 米/循环，transition_frames [2,8]；上身取待机原像素，臂与腿按共用步态表重画；北向臂与挎包二改，待机北向同步；11-25：8 向摆臂与腿返修，朝南用 B 垂臂，西南待机清脏点"
+  },
+  "walk_d_route": {
+    "source": "nk2-art-packs/wip/walk_trial/deliver/D_skel/pietro",
+    "decision": "用户 2026-11-25 看实机录像“可以，定稿”",
+    "note": "walk 12 帧 0.8 米/循环，transition_frames [3,9]；北向臂与挎包改版；11-25：8 向摆臂与腿返修，朝南用 B 垂臂，西南待机清脏点"
+  }
+}

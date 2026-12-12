@@ -1,0 +1,66 @@
+{
+  "_comment": "左向走路整体重做（用户 2026-10-19：逐帧重绘头部、胡子、手臂不一致）：8 帧侧面姿势拼成 4×2 一张图一次重绘，参考图 3 为该角色左向待机重绘帧。先做伊斯兰 A、新大陆 B 两段试样。key4：8 帧整张时 Qwen 把各帧画成同一姿势（或排成 12 个）；改为 2×2 只画 4 个差别明显的关键姿势，再按 4 姿势走法组成 8 帧。",
+  "defaults": {
+    "steps": 40,
+    "width": 1280,
+    "height": 1280
+  },
+  "jobs": [
+    {
+      "id": "npc_islamic__walker_a_walksheet_left_side",
+      "params": {
+        "seed": 9120,
+        "width": 1280,
+        "height": 1280,
+        "prompt": "Image 1 shows exactly 8 figures in 2 rows of 4: a side-view walking cycle facing left, frame 1 to 8, left to right, top row then bottom row. Redraw image 1 as a pixel-art sprite sheet with exactly the same 8 figures in exactly the same 2 rows of 4, each figure at the same position and the same size as in image 1, each with exactly the same leg and arm pose as in image 1 (legs stepping forward and back, arms swinging forward and back in opposition to the legs, hands visible), so the 8 frames form a smooth walk cycle, all facing the left of the image (side view). Draw every figure as exactly the character shown in image 3, in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, clean 1-pixel dark brown outline, cel shading, crisp pixels): the head, face, beard, hair, headwear and clothes must be identical in all 8 frames, the same as image 3. The character is a 16th-century Ottoman townsman: a full black beard, a white wrapped turban, a long white cotton robe to the ankles with a dark red open sleeveless vest over it, a striped sash at the waist, soft red leather slippers. The outfit is left-right symmetric (nothing on only one side). Do not keep the 3D plastic look of image 1. Do not add or remove figures. Plain flat blue-grey background, no text, no grid lines, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/islamic/walker_a_walk_left_poses_side.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png",
+          "art_source/hd2d/npc/redraw/islamic/npc_islamic__walker_a_idle_left_00_s9120.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_americas__walker_b_walksheet_left_side",
+      "params": {
+        "seed": 9131,
+        "width": 1280,
+        "height": 1280,
+        "prompt": "Image 1 shows exactly 8 figures in 2 rows of 4: a side-view walking cycle facing left, frame 1 to 8, left to right, top row then bottom row. Redraw image 1 as a pixel-art sprite sheet with exactly the same 8 figures in exactly the same 2 rows of 4, each figure at the same position and the same size as in image 1, each with exactly the same leg and arm pose as in image 1 (legs stepping forward and back, arms swinging forward and back in opposition to the legs, hands visible), so the 8 frames form a smooth walk cycle, all facing the left of the image (side view). Draw every figure as exactly the character shown in image 3, in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, clean 1-pixel dark brown outline, cel shading, crisp pixels): the head, face, beard, hair, headwear and clothes must be identical in all 8 frames, the same as image 3. The character is a 16th-century indigenous Caribbean woman: long straight black hair with a woven red and white band across the forehead, a white cotton blouse, a long wrap skirt woven in red, orange and black geometric patterns, a necklace of shells, bare feet. The outfit is left-right symmetric (nothing on only one side). Do not keep the 3D plastic look of image 1. Do not add or remove figures. Plain flat blue-grey background, no text, no grid lines, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/americas/walker_b_walk_left_poses_side.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png",
+          "art_source/hd2d/npc/redraw/americas/npc_americas__walker_b_idle_left_00_s9131.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_islamic__walker_a_walkkey4_left",
+      "params": {
+        "seed": 9120,
+        "width": 1280,
+        "height": 1280,
+        "prompt": "Image 1 shows exactly 4 large figures in a 2 by 2 grid, one figure in each quarter: key poses of a side-view walk facing left. Top-left: one leg stepping far forward and the other far back, arms swinging. Top-right: legs together under the body, passing. Bottom-left: the other leg stepping far forward, arms swinging the other way. Bottom-right: legs together, passing. Redraw image 1 as a pixel-art sprite sheet with exactly these 4 large figures, one in each quarter, each at the same position and size as in image 1 and each with exactly its own leg and arm pose from image 1, all facing the left of the image. Draw every figure as exactly the character shown in image 3, in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, clean 1-pixel dark brown outline, cel shading, crisp pixels): the head, face, beard, hair, headwear and clothes must be identical in all 4 figures, the same as image 3. The character is a 16th-century Ottoman townsman: a full black beard, a white wrapped turban, a long white cotton robe to the ankles with a dark red open sleeveless vest over it, a striped sash at the waist, soft red leather slippers. The outfit is left-right symmetric (nothing on only one side). Do not keep the 3D plastic look of image 1. Exactly 4 figures, no more. Plain flat blue-grey background, no text, no grid lines, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/islamic/walker_a_walk_left_poses_key4.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png",
+          "art_source/hd2d/npc/redraw/islamic/npc_islamic__walker_a_idle_left_00_s9120.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_americas__walker_b_walkkey4_left",
+      "params": {
+        "seed": 9131,
+        "width": 1280,
+        "height": 1280,
+        "prompt": "Image 1 shows exactly 4 large figures in a 2 by 2 grid, one figure in each quarter: key poses of a side-view walk facing left. Top-left: one leg stepping far forward and the other far back, arms swinging. Top-right: legs together under the body, passing. Bottom-left: the other leg stepping far forward, arms swinging the other way. Bottom-right: legs together, passing. Redraw image 1 as a pixel-art sprite sheet with exactly these 4 large figures, one in each quarter, each at the same position and size as in image 1 and each with exactly its own leg and arm pose from image 1, all facing the left of the image. Draw every figure as exactly the character shown in image 3, in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, clean 1-pixel dark brown outline, cel shading, crisp pixels): the head, face, beard, hair, headwear and clothes must be identical in all 4 figures, the same as image 3. The character is a 16th-century indigenous Caribbean woman: long straight black hair with a woven red and white band across the forehead, a white cotton blouse, a long wrap skirt woven in red, orange and black geometric patterns, a necklace of shells, bare feet. The outfit is left-right symmetric (nothing on only one side). Do not keep the 3D plastic look of image 1. Exactly 4 figures, no more. Plain flat blue-grey background, no text, no grid lines, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/americas/walker_b_walk_left_poses_key4.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png",
+          "art_source/hd2d/npc/redraw/americas/npc_americas__walker_b_idle_left_00_s9131.png"
+        ]
+      }
+    }
+  ]
+}

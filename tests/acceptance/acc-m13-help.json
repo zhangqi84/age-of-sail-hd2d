@@ -1,0 +1,142 @@
+{
+  "family": "ACC-M13-HELP",
+  "cases": [
+    {
+      "id": "ACC-M13-HELP-C01",
+      "title": "现代帮助键名来自运行时输入映射，直接翻页页码正确",
+      "dimensions": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "source": "docs/validation/m5-b-help-sources.md",
+      "expect_source": "hand:Issue161及覆盖决定6230592924",
+      "status": "covered",
+      "notes": "现test_modern_help单测1/1、11断言；不以直接turn_page称真实设备输入。"
+    },
+    {
+      "id": "ACC-M13-HELP-C02",
+      "title": "移动偏好隐藏窗口项且保留音量/帮助，动画0立即",
+      "dimensions": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "source": "docs/validation/m5-b-help-sources.md",
+      "expect_source": "hand:Issue161及覆盖决定6230592924",
+      "status": "covered",
+      "notes": "现test_m5b_preferences单测2/2、6断言；现代界面音效按6230592924开放。"
+    },
+    {
+      "id": "ACC-M13-HELP-C03",
+      "title": "桌面尺寸边界归一、工程默认恢复及当前屏幕适配",
+      "dimensions": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "source": "docs/validation/m5-b-help-sources.md",
+      "expect_source": "hand:Issue161及覆盖决定6230592924",
+      "status": "covered",
+      "notes": "模拟屏幕与DisplayServer提交接缝：窗口4/4、22断言；无头安全返回，不宣称物理显示器测量。"
+    },
+    {
+      "id": "ACC-M13-HELP-C04",
+      "title": "帮助入口只在偏好且不增加原版标题/普通菜单项",
+      "dimensions": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "source": "docs/validation/m5-b-help-sources.md",
+      "expect_source": "hand:Issue161及覆盖决定6230592924",
+      "status": "covered",
+      "notes": "源码扫描限定帮助引用只在偏好面板、协调器与主场景接线；标题菜单按钮无帮助项；偏好面板恰有一个Help按钮。无头验证，不含原版全部菜单逐项核对。"
+    },
+    {
+      "id": "ACC-M13-HELP-C05",
+      "title": "帮助打开/翻页/关闭前后游戏状态及三个随机源不变",
+      "dimensions": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "source": "docs/validation/m5-b-help-sources.md",
+      "expect_source": "hand:Issue161及覆盖决定6230592924",
+      "status": "covered",
+      "notes": "经真实GameMain偏好入口打开帮助并翻页关闭：整份GameState序列化、三个随机源种子与追踪条数不变；帮助对象无会话/交互/随机源成员。"
+    },
+    {
+      "id": "ACC-M13-HELP-C06",
+      "title": "键鼠/手柄/触屏及classic/modern布局可打开翻页关闭",
+      "dimensions": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "source": "docs/validation/m5-b-help-sources.md",
+      "expect_source": "hand:Issue161及覆盖决定6230592924",
+      "status": "covered",
+      "notes": "键盘、手柄、鼠标点按（模拟触屏）三路径在classic与modern两种布局下打开、翻页、关闭；实体触屏事件由test_m5c_device_flows覆盖。不含实体设备截图。"
+    },
+    {
+      "id": "ACC-M13-HELP-C07",
+      "title": "四组规则摘要与最新用户决定/研究出处逐条一致",
+      "dimensions": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "source": "docs/validation/m5-b-help-sources.md",
+      "expect_source": "hand:Issue161及覆盖决定6230592924",
+      "status": "covered",
+      "notes": "出处表登记全部帮助文案键；存档槽数、自动槽数取自实际常量，退休年份1553取自日期规则，文案数字与之一致；设置页关键词在位。"
+    },
+    {
+      "id": "ACC-M13-HELP-C08",
+      "title": "实体触屏与物理手柄上帮助两种布局的截图验收",
+      "dimensions": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "source": "docs/validation/m5-b-help-sources.md",
+      "expect_source": "hand:Issue161及覆盖决定6230592924",
+      "status": "blocked",
+      "reason": "需要Android/iOS真机触屏和物理手柄逐页截图，无头环境只能注入模拟事件，见真机清单。",
+      "notes": "C06只证明注入路径与布局的行为，不证明实体设备手感与可读性。"
+    },
+    {
+      "id": "ACC-M13-HELP-C09",
+      "title": "四页帮助文案的人工终审",
+      "dimensions": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "source": "docs/validation/m5-b-help-sources.md",
+      "expect_source": "hand:Issue161及覆盖决定6230592924",
+      "status": "blocked",
+      "reason": "全部帮助文案review=machine，措辞与繁体译文需负责人人工终审；测试只能校验数字与出处登记。",
+      "notes": "C07只校验数字和出处表，不替代文案审阅。"
+    }
+  ]
+}

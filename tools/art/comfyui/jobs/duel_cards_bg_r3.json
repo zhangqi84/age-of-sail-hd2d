@@ -1,0 +1,51 @@
+{
+  "_comment": "单挑整屏背景第三轮：舷墙栏杆向左右延伸出画，种子 25623 起（#246）。由 make_jobs_bg.py r3 生成。",
+  "defaults": {
+    "width": 1920,
+    "height": 1088,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "duel_bg_edit3_a",
+      "params": {
+        "seed": 25623,
+        "prompt": "Edit image 1: the wooden bulwark with its turned-baluster railing and the deck end too early on the left and right sides, leaving empty sky below the railing at both sides. Extend the bulwark, the railing and the deck planks sideways so they run straight off both the left and right edges of the image at the same height, with no sky visible below the top of the railing anywhere. Keep the mast, the barrel, the cannon, the coiled rope, the rope ladder, the camera angle, the sky and everything else exactly the same. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_edit2_b_s25620.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_bg_edit3_b",
+      "params": {
+        "seed": 25624,
+        "prompt": "Edit image 1: the wooden bulwark with its turned-baluster railing and the deck end too early on the left and right sides, leaving empty sky below the railing at both sides. Extend the bulwark, the railing and the deck planks sideways so they run straight off both the left and right edges of the image at the same height, with no sky visible below the top of the railing anywhere. Keep the mast, the barrel, the cannon, the coiled rope, the rope ladder, the camera angle, the sky and everything else exactly the same. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_edit2_b_s25620.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_bg_edit3_c",
+      "params": {
+        "seed": 25625,
+        "prompt": "Edit image 1: the wooden bulwark with its turned-baluster railing and the deck end too early on the left and right sides, leaving empty sky below the railing at both sides. Extend the bulwark, the railing and the deck planks sideways so they run straight off both the left and right edges of the image at the same height, with no sky visible below the top of the railing anywhere. Keep the mast, the barrel, the cannon, the coiled rope, the rope ladder, the camera angle, the sky and everything else exactly the same. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_edit2_b_s25620.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_bg_edit3_d",
+      "params": {
+        "seed": 25626,
+        "prompt": "Edit image 1: the wooden bulwark with its turned-baluster railing and the deck end too early on the left and right sides, leaving empty sky below the railing at both sides. Extend the bulwark, the railing and the deck planks sideways so they run straight off both the left and right edges of the image at the same height, with no sky visible below the top of the railing anywhere. Keep the mast, the barrel, the cannon, the coiled rope, the rope ladder, the camera angle, the sky and everything else exactly the same. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_edit2_b_s25620.png"
+        ]
+      }
+    }
+  ]
+}

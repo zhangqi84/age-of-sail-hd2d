@@ -1,0 +1,51 @@
+{
+  "_comment": "教会组 4 元始天尊双手局部重绘（裁切放大 4 倍，种子 24596–24599）。由 art_source/facilities/20261027_lighting/sanqing_hands_patch.py 生成。",
+  "defaults": {
+    "width": 800,
+    "height": 960,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "church_4_patch_a",
+      "params": {
+        "seed": 24596,
+        "refs": [
+          "art_source/facilities/20261027_lighting/raw/church_4_scale_b_crop_x4.png"
+        ],
+        "prompt": "Edit image 1, a close-up of a seated painted Daoist deity statue (Yuanshi Tianzun) with red robes, a long black beard and a jewelled crown. Redraw only his two hands smaller, at natural human proportion: each hand from wrist to fingertip is about as long as his face from chin to hairline, with slender fingers, and the sleeves stay as they are. The hand on the right side of the image is raised in front of the middle of his chest with the thumb and middle finger tips lightly touching and nothing between them; the hand on the left side of the image rests low in front of his belly just out of the sleeve cuff, palm up, gently cupped and completely empty. Keep his face, beard, crown, robes, sleeves, pose, the background and the lighting exactly the same as in image 1, in the same semi-realistic anime background art style with fine clean line art. No pearl, no object in his hands, no text."
+      }
+    },
+    {
+      "id": "church_4_patch_b",
+      "params": {
+        "seed": 24597,
+        "refs": [
+          "art_source/facilities/20261027_lighting/raw/church_4_scale_b_crop_x4.png"
+        ],
+        "prompt": "Edit image 1, a close-up of a seated painted Daoist deity statue (Yuanshi Tianzun) with red robes, a long black beard and a jewelled crown. Redraw only his two hands smaller, at natural human proportion: each hand from wrist to fingertip is about as long as his face from chin to hairline, with slender fingers, and the sleeves stay as they are. The hand on the right side of the image is raised in front of the middle of his chest with the thumb and middle finger tips lightly touching and nothing between them; the hand on the left side of the image rests low in front of his belly just out of the sleeve cuff, palm up, gently cupped and completely empty. Keep his face, beard, crown, robes, sleeves, pose, the background and the lighting exactly the same as in image 1, in the same semi-realistic anime background art style with fine clean line art. No pearl, no object in his hands, no text."
+      }
+    },
+    {
+      "id": "church_4_patch_c",
+      "params": {
+        "seed": 24598,
+        "refs": [
+          "art_source/facilities/20261027_lighting/raw/church_4_scale_b_crop_x4.png"
+        ],
+        "prompt": "Edit image 1, a close-up of a seated painted Daoist deity statue (Yuanshi Tianzun) with red robes, a long black beard and a jewelled crown. Redraw only his two hands smaller, at natural human proportion: each hand from wrist to fingertip is about as long as his face from chin to hairline, with slender fingers, and the sleeves stay as they are. The hand on the right side of the image is raised in front of the middle of his chest in the classic Daoist pinching gesture: the tip of the thumb touches the tip of the middle finger to form a small closed ring with nothing inside it, the index finger points gently upward and the ring and little fingers are lightly curled; the hand on the left side of the image rests low in front of his belly just out of the sleeve cuff, palm up, gently cupped and completely empty. Keep his face, beard, crown, robes, sleeves, pose, the background and the lighting exactly the same as in image 1, in the same semi-realistic anime background art style with fine clean line art. No pearl, no object in his hands, no text."
+      }
+    },
+    {
+      "id": "church_4_patch_d",
+      "params": {
+        "seed": 24599,
+        "refs": [
+          "art_source/facilities/20261027_lighting/raw/church_4_scale_b_crop_x4.png"
+        ],
+        "prompt": "Edit image 1, a close-up of a seated painted Daoist deity statue (Yuanshi Tianzun) with red robes, a long black beard and a jewelled crown. Redraw only his two hands smaller, at natural human proportion: each hand from wrist to fingertip is about as long as his face from chin to hairline, with slender fingers, and the sleeves stay as they are. The hand on the right side of the image is raised in front of the middle of his chest in the classic Daoist pinching gesture: the tip of the thumb touches the tip of the middle finger to form a small closed ring with nothing inside it, the index finger points gently upward and the ring and little fingers are lightly curled; the hand on the left side of the image rests low in front of his belly just out of the sleeve cuff, palm up, gently cupped and completely empty. Keep his face, beard, crown, robes, sleeves, pose, the background and the lighting exactly the same as in image 1, in the same semi-realistic anime background art style with fine clean line art. No pearl, no object in his hands, no text."
+      }
+    }
+  ]
+}

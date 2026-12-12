@@ -1,0 +1,32 @@
+{
+  "_comment": "造船厂船图单船重出 ship_22，25442–25443。由 art_source/ui/ship_cards/make_jobs.py 生成。",
+  "defaults": {
+    "width": 1664,
+    "height": 928,
+    "steps": 40,
+    "style": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "ship_card_22_a",
+      "params": {
+        "seed": 25442,
+        "refs": [
+          "art_source/ui/ship_cards/base/ship_22_base.png"
+        ],
+        "prompt": "Repaint image 1 as a finished painted illustration of the same ship. Keep the ship exactly as in image 1: the same hull shape and length, hull colours and stripes, the same number of masts, the same sail types, sail shapes and arrangement, the same castles, gun ports, oars and flags, the same viewing angle, size and position in the frame. The ship is a Japanese tekkosen ironclad warship of Oda Nobunaga, a boxy fortress-like hull completely covered with dark iron plates, a small black lacquered tower on top, one mast with a square sail, oars along the sides. Place it sailing on an open sea with gentle waves and a little white foam at the bow, under a bright sky with soft clouds in daylight, the horizon low behind the hull. No people in the foreground, no other ships. The gun ports are exactly those of image 1: one single neat horizontal row of evenly spaced, equal-sized square gun ports shut with closed wooden lids, in a straight line along the hull; do not add any other gun ports, holes or cannon muzzles anywhere on the hull. The oars come out of their own separate row of small round oar ports with wooden rims, set below the gun ports, all oars evenly spaced and at exactly the same angle; no oar comes out of a gun port or through a bare wall."
+      }
+    },
+    {
+      "id": "ship_card_22_b",
+      "params": {
+        "seed": 25443,
+        "refs": [
+          "art_source/ui/ship_cards/base/ship_22_base.png"
+        ],
+        "prompt": "Repaint image 1 as a finished painted illustration of the same ship. Keep the ship exactly as in image 1: the same hull shape and length, hull colours and stripes, the same number of masts, the same sail types, sail shapes and arrangement, the same castles, gun ports, oars and flags, the same viewing angle, size and position in the frame. The ship is a Japanese tekkosen ironclad warship of Oda Nobunaga, a boxy fortress-like hull completely covered with dark iron plates, a small black lacquered tower on top, one mast with a square sail, oars along the sides. Place it sailing on an open sea with gentle waves and a little white foam at the bow, under a bright sky with soft clouds in daylight, the horizon low behind the hull. No people in the foreground, no other ships. The gun ports are exactly those of image 1: one single neat horizontal row of evenly spaced, equal-sized square gun ports shut with closed wooden lids, in a straight line along the hull; do not add any other gun ports, holes or cannon muzzles anywhere on the hull. The oars come out of their own separate row of small round oar ports with wooden rims, set below the gun ports, all oars evenly spaced and at exactly the same angle; no oar comes out of a gun port or through a bare wall."
+      }
+    }
+  ]
+}

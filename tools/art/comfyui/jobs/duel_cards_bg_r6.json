@@ -1,0 +1,31 @@
+{
+  "_comment": "单挑整屏背景第六轮：去掉甲板上烤死的人物影子，种子 25653 起（#246）。由 make_jobs_bg.py r6 生成。",
+  "defaults": {
+    "width": 1920,
+    "height": 1088,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "duel_bg_edit6_a",
+      "params": {
+        "seed": 25653,
+        "prompt": "Edit image 1: remove the dark oval shadow lying on the wooden deck planks in the middle left of the picture, continuing the planks cleanly where it was. Keep everything else exactly the same: the mast, the railing, the barrel, the cannon, the coiled rope, the rope ladder, the deck, the sky, the camera angle and the colors. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_edit5_d_s25634.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_bg_edit6_b",
+      "params": {
+        "seed": 25654,
+        "prompt": "Edit image 1: remove the dark oval shadow lying on the wooden deck planks in the middle left of the picture, continuing the planks cleanly where it was. Keep everything else exactly the same: the mast, the railing, the barrel, the cannon, the coiled rope, the rope ladder, the deck, the sky, the camera angle and the colors. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_edit5_d_s25634.png"
+        ]
+      }
+    }
+  ]
+}

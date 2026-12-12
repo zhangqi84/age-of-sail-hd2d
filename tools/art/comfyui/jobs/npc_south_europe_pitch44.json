@@ -1,0 +1,43 @@
+{
+  "_comment": "HD-2D 城市 NPC 底图俯角试验（docs/art/hd2d-character-walk.md D3）：南欧 walker_a 待机底图按游玩镜头 44° 重渲后重绘，与 15° 成品对比。种子同成品 8710。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_south_europe__walker_a_idle_down_00",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_idle_left_00",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/idle/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_idle_up_00",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/idle/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    }
+  ]
+}

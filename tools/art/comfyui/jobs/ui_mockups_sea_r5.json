@@ -1,0 +1,166 @@
+{
+  "_comment": "海上航行界面效果图第五轮：三个方向（右侧竖排、底部横排、左侧面板），各 3 个种子（11370 起，#246 登记 11300–11399）。由 art_source/ui/mockups/sea_r5/make_jobs.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "width": 1664,
+    "height": 928
+  },
+  "jobs": [
+    {
+      "id": "sea5_a_right_a",
+      "params": {
+        "seed": 11370,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/sea_r5/base_day.png",
+          "art_source/ui/mockups/sea_r5/ref_r2_sea.png"
+        ],
+        "prompt": "Edit image 1: keep the scene of image 1 exactly as it is — the same top-down map of the Atlantic coast near Lisbon with blue ocean on the left, dense green forest on the right, the river, the small sailing ship and the small red port sign in the middle of the screen; do not redraw, move or restyle the scene, the ship or the sign. Only add a high resolution 2D-HD JRPG user interface on top of it, in the style of Octopath Traveler menus, for an Age of Discovery sea voyage screen. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans, no serif strokes. Use image 2 only as the reference for the UI panel style: dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, small engraved brass icons before each command. Keep the middle of the screen, where the ship and the red port sign are, completely free of UI. On the right edge of the screen, vertically centred, a column of four square command buttons, each with an engraved brass icon above its label: “情报” (an open book), “人事” (two sailors), “指令” (a ship's bell), “航海” (a ship's wheel); “航海” is pressed and glowing gold. To the left of that column a tall menu panel titled “航海” lists six commands, each with a small brass icon: “委任”, “停船”, “靠港”, “登陆”, “随身物”, “功能”, with “委任” highlighted. A slim dark wood status bar along the top left showing a calendar icon with “1522年5月22日”, a gold coin icon with “12,345”, a bread icon with “粮食 32日” and a water drop icon with “水 28日”. At the bottom left a compact fleet panel: a square portrait frame on its left (an empty dark portrait slot), the ship name “圣玛丽亚号”, a small compass showing heading and wind, and two thin bars “耐久” in gold and “水手” in blue. In the top right corner a small round brass gear button (a cog wheel icon on a dark wood disc) for display preferences, no text on it.  The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold triangle arrow cursor; no white text anywhere on highlights. No watermark, no English text."
+      }
+    },
+    {
+      "id": "sea5_a_right_b",
+      "params": {
+        "seed": 11371,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/sea_r5/base_day.png",
+          "art_source/ui/mockups/sea_r5/ref_r2_sea.png"
+        ],
+        "prompt": "Edit image 1: keep the scene of image 1 exactly as it is — the same top-down map of the Atlantic coast near Lisbon with blue ocean on the left, dense green forest on the right, the river, the small sailing ship and the small red port sign in the middle of the screen; do not redraw, move or restyle the scene, the ship or the sign. Only add a high resolution 2D-HD JRPG user interface on top of it, in the style of Octopath Traveler menus, for an Age of Discovery sea voyage screen. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans, no serif strokes. Use image 2 only as the reference for the UI panel style: dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, small engraved brass icons before each command. Keep the middle of the screen, where the ship and the red port sign are, completely free of UI. On the right edge of the screen, vertically centred, a column of four square command buttons, each with an engraved brass icon above its label: “情报” (an open book), “人事” (two sailors), “指令” (a ship's bell), “航海” (a ship's wheel); “航海” is pressed and glowing gold. To the left of that column a tall menu panel titled “航海” lists six commands, each with a small brass icon: “委任”, “停船”, “靠港”, “登陆”, “随身物”, “功能”, with “委任” highlighted. A slim dark wood status bar along the top left showing a calendar icon with “1522年5月22日”, a gold coin icon with “12,345”, a bread icon with “粮食 32日” and a water drop icon with “水 28日”. At the bottom left a compact fleet panel: a square portrait frame on its left (an empty dark portrait slot), the ship name “圣玛丽亚号”, a small compass showing heading and wind, and two thin bars “耐久” in gold and “水手” in blue. In the top right corner a small round brass gear button (a cog wheel icon on a dark wood disc) for display preferences, no text on it.  The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold triangle arrow cursor; no white text anywhere on highlights. No watermark, no English text."
+      }
+    },
+    {
+      "id": "sea5_a_right_c",
+      "params": {
+        "seed": 11372,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/sea_r5/base_day.png",
+          "art_source/ui/mockups/sea_r5/ref_r2_sea.png"
+        ],
+        "prompt": "Edit image 1: keep the scene of image 1 exactly as it is — the same top-down map of the Atlantic coast near Lisbon with blue ocean on the left, dense green forest on the right, the river, the small sailing ship and the small red port sign in the middle of the screen; do not redraw, move or restyle the scene, the ship or the sign. Only add a high resolution 2D-HD JRPG user interface on top of it, in the style of Octopath Traveler menus, for an Age of Discovery sea voyage screen. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans, no serif strokes. Use image 2 only as the reference for the UI panel style: dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, small engraved brass icons before each command. Keep the middle of the screen, where the ship and the red port sign are, completely free of UI. On the right edge of the screen, vertically centred, a column of four square command buttons, each with an engraved brass icon above its label: “情报” (an open book), “人事” (two sailors), “指令” (a ship's bell), “航海” (a ship's wheel); “航海” is pressed and glowing gold. To the left of that column a tall menu panel titled “航海” lists six commands, each with a small brass icon: “委任”, “停船”, “靠港”, “登陆”, “随身物”, “功能”, with “委任” highlighted. A slim dark wood status bar along the top left showing a calendar icon with “1522年5月22日”, a gold coin icon with “12,345”, a bread icon with “粮食 32日” and a water drop icon with “水 28日”. At the bottom left a compact fleet panel: a square portrait frame on its left (an empty dark portrait slot), the ship name “圣玛丽亚号”, a small compass showing heading and wind, and two thin bars “耐久” in gold and “水手” in blue. In the top right corner a small round brass gear button (a cog wheel icon on a dark wood disc) for display preferences, no text on it.  The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold triangle arrow cursor; no white text anywhere on highlights. No watermark, no English text."
+      }
+    },
+    {
+      "id": "sea5_b_bottom_a",
+      "params": {
+        "seed": 11373,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/sea_r5/base_day.png",
+          "art_source/ui/mockups/sea_r5/ref_r2_sea.png"
+        ],
+        "prompt": "Edit image 1: keep the scene of image 1 exactly as it is — the same top-down map of the Atlantic coast near Lisbon with blue ocean on the left, dense green forest on the right, the river, the small sailing ship and the small red port sign in the middle of the screen; do not redraw, move or restyle the scene, the ship or the sign. Only add a high resolution 2D-HD JRPG user interface on top of it, in the style of Octopath Traveler menus, for an Age of Discovery sea voyage screen. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans, no serif strokes. Use image 2 only as the reference for the UI panel style: dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, small engraved brass icons before each command. Keep the middle of the screen, where the ship and the red port sign are, completely free of UI. Along the bottom centre-right of the screen a horizontal command bar of four wide buttons side by side, each with an engraved brass icon left of its label: “情报” (an open book), “人事” (two sailors), “指令” (a ship's bell), “航海” (a ship's wheel); “情报” is pressed and glowing gold. Above the “情报” button a menu panel pops up, titled “情报”, with exactly ten items in two columns of five rows, each item appearing only once, with small brass icons. Left column from top: “自舰队情报”, “舰船情报”, “人物情报”, “主公情报”, “积载情报”. Right column from top: “积载一览表”, “发现物情报”, “航海图”, “航海日志”, “海港地图”. “航海日志” is highlighted. A slim dark wood status bar along the top left showing a calendar icon with “1522年5月22日”, a gold coin icon with “12,345”, a bread icon with “粮食 32日” and a water drop icon with “水 28日”. At the bottom left a compact fleet panel: a square portrait frame on its left (an empty dark portrait slot), the ship name “圣玛丽亚号”, a small compass showing heading and wind, and two thin bars “耐久” in gold and “水手” in blue. In the top right corner a small round brass gear button (a cog wheel icon on a dark wood disc) for display preferences, no text on it.  The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold triangle arrow cursor; no white text anywhere on highlights. No watermark, no English text."
+      }
+    },
+    {
+      "id": "sea5_b_bottom_b",
+      "params": {
+        "seed": 11374,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/sea_r5/base_day.png",
+          "art_source/ui/mockups/sea_r5/ref_r2_sea.png"
+        ],
+        "prompt": "Edit image 1: keep the scene of image 1 exactly as it is — the same top-down map of the Atlantic coast near Lisbon with blue ocean on the left, dense green forest on the right, the river, the small sailing ship and the small red port sign in the middle of the screen; do not redraw, move or restyle the scene, the ship or the sign. Only add a high resolution 2D-HD JRPG user interface on top of it, in the style of Octopath Traveler menus, for an Age of Discovery sea voyage screen. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans, no serif strokes. Use image 2 only as the reference for the UI panel style: dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, small engraved brass icons before each command. Keep the middle of the screen, where the ship and the red port sign are, completely free of UI. Along the bottom centre-right of the screen a horizontal command bar of four wide buttons side by side, each with an engraved brass icon left of its label: “情报” (an open book), “人事” (two sailors), “指令” (a ship's bell), “航海” (a ship's wheel); “情报” is pressed and glowing gold. Above the “情报” button a menu panel pops up, titled “情报”, with exactly ten items in two columns of five rows, each item appearing only once, with small brass icons. Left column from top: “自舰队情报”, “舰船情报”, “人物情报”, “主公情报”, “积载情报”. Right column from top: “积载一览表”, “发现物情报”, “航海图”, “航海日志”, “海港地图”. “航海日志” is highlighted. A slim dark wood status bar along the top left showing a calendar icon with “1522年5月22日”, a gold coin icon with “12,345”, a bread icon with “粮食 32日” and a water drop icon with “水 28日”. At the bottom left a compact fleet panel: a square portrait frame on its left (an empty dark portrait slot), the ship name “圣玛丽亚号”, a small compass showing heading and wind, and two thin bars “耐久” in gold and “水手” in blue. In the top right corner a small round brass gear button (a cog wheel icon on a dark wood disc) for display preferences, no text on it.  The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold triangle arrow cursor; no white text anywhere on highlights. No watermark, no English text."
+      }
+    },
+    {
+      "id": "sea5_b_bottom_c",
+      "params": {
+        "seed": 11375,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/sea_r5/base_day.png",
+          "art_source/ui/mockups/sea_r5/ref_r2_sea.png"
+        ],
+        "prompt": "Edit image 1: keep the scene of image 1 exactly as it is — the same top-down map of the Atlantic coast near Lisbon with blue ocean on the left, dense green forest on the right, the river, the small sailing ship and the small red port sign in the middle of the screen; do not redraw, move or restyle the scene, the ship or the sign. Only add a high resolution 2D-HD JRPG user interface on top of it, in the style of Octopath Traveler menus, for an Age of Discovery sea voyage screen. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans, no serif strokes. Use image 2 only as the reference for the UI panel style: dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, small engraved brass icons before each command. Keep the middle of the screen, where the ship and the red port sign are, completely free of UI. Along the bottom centre-right of the screen a horizontal command bar of four wide buttons side by side, each with an engraved brass icon left of its label: “情报” (an open book), “人事” (two sailors), “指令” (a ship's bell), “航海” (a ship's wheel); “情报” is pressed and glowing gold. Above the “情报” button a menu panel pops up, titled “情报”, with exactly ten items in two columns of five rows, each item appearing only once, with small brass icons. Left column from top: “自舰队情报”, “舰船情报”, “人物情报”, “主公情报”, “积载情报”. Right column from top: “积载一览表”, “发现物情报”, “航海图”, “航海日志”, “海港地图”. “航海日志” is highlighted. A slim dark wood status bar along the top left showing a calendar icon with “1522年5月22日”, a gold coin icon with “12,345”, a bread icon with “粮食 32日” and a water drop icon with “水 28日”. At the bottom left a compact fleet panel: a square portrait frame on its left (an empty dark portrait slot), the ship name “圣玛丽亚号”, a small compass showing heading and wind, and two thin bars “耐久” in gold and “水手” in blue. In the top right corner a small round brass gear button (a cog wheel icon on a dark wood disc) for display preferences, no text on it.  The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold triangle arrow cursor; no white text anywhere on highlights. No watermark, no English text."
+      }
+    },
+    {
+      "id": "sea5_c_left_a",
+      "params": {
+        "seed": 11376,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/sea_r5/base_day.png",
+          "art_source/ui/mockups/sea_r5/ref_r2_sea.png"
+        ],
+        "prompt": "Edit image 1: keep the scene of image 1 exactly as it is — the same top-down map of the Atlantic coast near Lisbon with blue ocean on the left, dense green forest on the right, the river, the small sailing ship and the small red port sign in the middle of the screen; do not redraw, move or restyle the scene, the ship or the sign. Only add a high resolution 2D-HD JRPG user interface on top of it, in the style of Octopath Traveler menus, for an Age of Discovery sea voyage screen. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans, no serif strokes. Use image 2 only as the reference for the UI panel style: dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, small engraved brass icons before each command. Keep the middle of the screen, where the ship and the red port sign are, completely free of UI. On the left side of the screen, over the open ocean, a tall dark wood side panel: at its top the date “1522年5月22日”, a gold coin icon with “12,345”, “粮食 32日” and “水 28日” in small text, and a small compass rose showing wind and heading; below that a vertical list of four large commands with engraved brass icons: “情报” (an open book), “人事” (two sailors), “指令” (a ship's bell), “航海” (a ship's wheel), with “指令” highlighted. To the right of that panel, still over the ocean, a submenu panel titled “指令” lists six commands with small brass icons: “侦察”, “交涉”, “战斗”, “队形变更”, “粮食分配”, “酬金设定”, with “侦察” highlighted. At the bottom left, under the side panel, a compact fleet panel with a square portrait frame (an empty dark portrait slot), the ship name “圣玛丽亚号” and two thin bars “耐久” and “水手”. In the top right corner a small round brass gear button (a cog wheel icon on a dark wood disc) for display preferences, no text on it.  The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold triangle arrow cursor; no white text anywhere on highlights. No watermark, no English text."
+      }
+    },
+    {
+      "id": "sea5_c_left_b",
+      "params": {
+        "seed": 11377,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/sea_r5/base_day.png",
+          "art_source/ui/mockups/sea_r5/ref_r2_sea.png"
+        ],
+        "prompt": "Edit image 1: keep the scene of image 1 exactly as it is — the same top-down map of the Atlantic coast near Lisbon with blue ocean on the left, dense green forest on the right, the river, the small sailing ship and the small red port sign in the middle of the screen; do not redraw, move or restyle the scene, the ship or the sign. Only add a high resolution 2D-HD JRPG user interface on top of it, in the style of Octopath Traveler menus, for an Age of Discovery sea voyage screen. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans, no serif strokes. Use image 2 only as the reference for the UI panel style: dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, small engraved brass icons before each command. Keep the middle of the screen, where the ship and the red port sign are, completely free of UI. On the left side of the screen, over the open ocean, a tall dark wood side panel: at its top the date “1522年5月22日”, a gold coin icon with “12,345”, “粮食 32日” and “水 28日” in small text, and a small compass rose showing wind and heading; below that a vertical list of four large commands with engraved brass icons: “情报” (an open book), “人事” (two sailors), “指令” (a ship's bell), “航海” (a ship's wheel), with “指令” highlighted. To the right of that panel, still over the ocean, a submenu panel titled “指令” lists six commands with small brass icons: “侦察”, “交涉”, “战斗”, “队形变更”, “粮食分配”, “酬金设定”, with “侦察” highlighted. At the bottom left, under the side panel, a compact fleet panel with a square portrait frame (an empty dark portrait slot), the ship name “圣玛丽亚号” and two thin bars “耐久” and “水手”. In the top right corner a small round brass gear button (a cog wheel icon on a dark wood disc) for display preferences, no text on it.  The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold triangle arrow cursor; no white text anywhere on highlights. No watermark, no English text."
+      }
+    },
+    {
+      "id": "sea5_c_left_c",
+      "params": {
+        "seed": 11378,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/sea_r5/base_day.png",
+          "art_source/ui/mockups/sea_r5/ref_r2_sea.png"
+        ],
+        "prompt": "Edit image 1: keep the scene of image 1 exactly as it is — the same top-down map of the Atlantic coast near Lisbon with blue ocean on the left, dense green forest on the right, the river, the small sailing ship and the small red port sign in the middle of the screen; do not redraw, move or restyle the scene, the ship or the sign. Only add a high resolution 2D-HD JRPG user interface on top of it, in the style of Octopath Traveler menus, for an Age of Discovery sea voyage screen. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans, no serif strokes. Use image 2 only as the reference for the UI panel style: dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, small engraved brass icons before each command. Keep the middle of the screen, where the ship and the red port sign are, completely free of UI. On the left side of the screen, over the open ocean, a tall dark wood side panel: at its top the date “1522年5月22日”, a gold coin icon with “12,345”, “粮食 32日” and “水 28日” in small text, and a small compass rose showing wind and heading; below that a vertical list of four large commands with engraved brass icons: “情报” (an open book), “人事” (two sailors), “指令” (a ship's bell), “航海” (a ship's wheel), with “指令” highlighted. To the right of that panel, still over the ocean, a submenu panel titled “指令” lists six commands with small brass icons: “侦察”, “交涉”, “战斗”, “队形变更”, “粮食分配”, “酬金设定”, with “侦察” highlighted. At the bottom left, under the side panel, a compact fleet panel with a square portrait frame (an empty dark portrait slot), the ship name “圣玛丽亚号” and two thin bars “耐久” and “水手”. In the top right corner a small round brass gear button (a cog wheel icon on a dark wood disc) for display preferences, no text on it.  The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold triangle arrow cursor; no white text anywhere on highlights. No watermark, no English text."
+      }
+    },
+    {
+      "id": "sea5_b_bottom_d",
+      "params": {
+        "seed": 11379,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/sea_r5/base_day.png",
+          "art_source/ui/mockups/sea_r5/ref_r2_sea.png"
+        ],
+        "prompt": "Edit image 1: keep the scene of image 1 exactly as it is — the same top-down map of the Atlantic coast near Lisbon with blue ocean on the left, dense green forest on the right, the river, the small sailing ship and the small red port sign in the middle of the screen; do not redraw, move or restyle the scene, the ship or the sign. Only add a high resolution 2D-HD JRPG user interface on top of it, in the style of Octopath Traveler menus, for an Age of Discovery sea voyage screen. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans, no serif strokes. Use image 2 only as the reference for the UI panel style: dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, small engraved brass icons before each command. Keep the middle of the screen, where the ship and the red port sign are, completely free of UI. Along the bottom centre-right of the screen a horizontal command bar of four wide buttons side by side, each with an engraved brass icon left of its label: “情报” (an open book), “人事” (two sailors), “指令” (a ship's bell), “航海” (a ship's wheel); “情报” is pressed and glowing gold. Above the “情报” button a menu panel pops up, titled “情报”, with exactly ten items in two columns of five rows, each item appearing only once, with small brass icons. Left column from top: “自舰队情报”, “舰船情报”, “人物情报”, “主公情报”, “积载情报”. Right column from top: “积载一览表”, “发现物情报”, “航海图”, “航海日志”, “海港地图”. “航海日志” is highlighted. A slim dark wood status bar along the top left showing a calendar icon with “1522年5月22日”, a gold coin icon with “12,345”, a bread icon with “粮食 32日” and a water drop icon with “水 28日”. At the bottom left a compact fleet panel: a square portrait frame on its left (an empty dark portrait slot), the ship name “圣玛丽亚号”, a small compass showing heading and wind, and two thin bars “耐久” in gold and “水手” in blue. In the top right corner a small round brass gear button (a cog wheel icon on a dark wood disc) for display preferences, no text on it.  The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold triangle arrow cursor; no white text anywhere on highlights. No watermark, no English text."
+      }
+    },
+    {
+      "id": "sea5_b_bottom_e",
+      "params": {
+        "seed": 11380,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/sea_r5/base_day.png",
+          "art_source/ui/mockups/sea_r5/ref_r2_sea.png"
+        ],
+        "prompt": "Edit image 1: keep the scene of image 1 exactly as it is — the same top-down map of the Atlantic coast near Lisbon with blue ocean on the left, dense green forest on the right, the river, the small sailing ship and the small red port sign in the middle of the screen; do not redraw, move or restyle the scene, the ship or the sign. Only add a high resolution 2D-HD JRPG user interface on top of it, in the style of Octopath Traveler menus, for an Age of Discovery sea voyage screen. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans, no serif strokes. Use image 2 only as the reference for the UI panel style: dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, small engraved brass icons before each command. Keep the middle of the screen, where the ship and the red port sign are, completely free of UI. Along the bottom centre-right of the screen a horizontal command bar of four wide buttons side by side, each with an engraved brass icon left of its label: “情报” (an open book), “人事” (two sailors), “指令” (a ship's bell), “航海” (a ship's wheel); “情报” is pressed and glowing gold. Above the “情报” button a menu panel pops up, titled “情报”, with exactly ten items in two columns of five rows, each item appearing only once, with small brass icons. Left column from top: “自舰队情报”, “舰船情报”, “人物情报”, “主公情报”, “积载情报”. Right column from top: “积载一览表”, “发现物情报”, “航海图”, “航海日志”, “海港地图”. “航海日志” is highlighted. A slim dark wood status bar along the top left showing a calendar icon with “1522年5月22日”, a gold coin icon with “12,345”, a bread icon with “粮食 32日” and a water drop icon with “水 28日”. At the bottom left a compact fleet panel: a square portrait frame on its left (an empty dark portrait slot), the ship name “圣玛丽亚号”, a small compass showing heading and wind, and two thin bars “耐久” in gold and “水手” in blue. In the top right corner a small round brass gear button (a cog wheel icon on a dark wood disc) for display preferences, no text on it.  The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold triangle arrow cursor; no white text anywhere on highlights. No watermark, no English text."
+      }
+    },
+    {
+      "id": "sea5_b_bottom_f",
+      "params": {
+        "seed": 11381,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/sea_r5/base_day.png",
+          "art_source/ui/mockups/sea_r5/ref_r2_sea.png"
+        ],
+        "prompt": "Edit image 1: keep the scene of image 1 exactly as it is — the same top-down map of the Atlantic coast near Lisbon with blue ocean on the left, dense green forest on the right, the river, the small sailing ship and the small red port sign in the middle of the screen; do not redraw, move or restyle the scene, the ship or the sign. Only add a high resolution 2D-HD JRPG user interface on top of it, in the style of Octopath Traveler menus, for an Age of Discovery sea voyage screen. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans, no serif strokes. Use image 2 only as the reference for the UI panel style: dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, small engraved brass icons before each command. Keep the middle of the screen, where the ship and the red port sign are, completely free of UI. Along the bottom centre-right of the screen a horizontal command bar of four wide buttons side by side, each with an engraved brass icon left of its label: “情报” (an open book), “人事” (two sailors), “指令” (a ship's bell), “航海” (a ship's wheel); “情报” is pressed and glowing gold. Above the “情报” button a menu panel pops up, titled “情报”, with exactly ten items in two columns of five rows, each item appearing only once, with small brass icons. Left column from top: “自舰队情报”, “舰船情报”, “人物情报”, “主公情报”, “积载情报”. Right column from top: “积载一览表”, “发现物情报”, “航海图”, “航海日志”, “海港地图”. “航海日志” is highlighted. A slim dark wood status bar along the top left showing a calendar icon with “1522年5月22日”, a gold coin icon with “12,345”, a bread icon with “粮食 32日” and a water drop icon with “水 28日”. At the bottom left a compact fleet panel: a square portrait frame on its left (an empty dark portrait slot), the ship name “圣玛丽亚号”, a small compass showing heading and wind, and two thin bars “耐久” in gold and “水手” in blue. In the top right corner a small round brass gear button (a cog wheel icon on a dark wood disc) for display preferences, no text on it.  The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold triangle arrow cursor; no white text anywhere on highlights. No watermark, no English text."
+      }
+    }
+  ]
+}

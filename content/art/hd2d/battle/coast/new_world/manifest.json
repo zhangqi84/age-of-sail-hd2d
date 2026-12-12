@@ -1,0 +1,321 @@
+{
+  "spec": "docs/art/hd2d-battle-coast-paintings.md",
+  "path_basis": "manifest_directory",
+  "biome": "new_world",
+  "assets": {
+    "east_v1": {
+      "id": "hd2d:battle:coast:new_world:east:v1",
+      "direction": "east",
+      "variant": "v1",
+      "file": "east_v1.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "20241a406d14923c66d811415fb4230e71751fb8ed22aeec36894fd248f77543",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_new_world_east_bv1_a_s22620.png",
+        "sha256": "70f190c343214093bae038f554ca48bd95886c9fe6a237918c8b771ecd6ed3aa",
+        "seed": 22620,
+        "guide": "art_source/hd2d/battle_coast/guides/new_world_east_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "east_v2": {
+      "id": "hd2d:battle:coast:new_world:east:v2",
+      "direction": "east",
+      "variant": "v2",
+      "file": "east_v2.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "c4081fbad35b14c3a9cf0758b4d7a59d990e69483cb74518f8d60364688c6d98",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_new_world_east_bv2_a_s22622.png",
+        "sha256": "0ae9b2805ae6dd5f5c8a0776a3f454c9f839151812479f52aeefd4ca8946e077",
+        "seed": 22622,
+        "guide": "art_source/hd2d/battle_coast/guides/new_world_east_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "east_v3": {
+      "id": "hd2d:battle:coast:new_world:east:v3",
+      "direction": "east",
+      "variant": "v3",
+      "file": "east_v3.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "6f21ba34cb06478ade8490d13ab922f7c84fe12358e2d209fd052efb37b5692e",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_new_world_east_bv3_a_s22624.png",
+        "sha256": "58a0de793064f991c0c75e20c5ffbddce50755d0c881e50e12b8beec3151312c",
+        "seed": 22624,
+        "guide": "art_source/hd2d/battle_coast/guides/new_world_east_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "north_v1": {
+      "id": "hd2d:battle:coast:new_world:north:v1",
+      "direction": "north",
+      "variant": "v1",
+      "file": "north_v1.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "e2503305dd128e700d9611b4304a10ee4fec18dc69a8e18ae06b43bc72106b84",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_new_world_north_bv1_a_s22632.png",
+        "sha256": "6ae8c7c77a8e1a847d2138e0b1ccbaa8a62fff43c0dce348ba971cc45dc6c3f7",
+        "seed": 22632,
+        "guide": "art_source/hd2d/battle_coast/guides/new_world_north_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "north_v2": {
+      "id": "hd2d:battle:coast:new_world:north:v2",
+      "direction": "north",
+      "variant": "v2",
+      "file": "north_v2.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "1596eeb67a47f875bab28b4ac41ed239d172c1e5369780e0e1fc28576a825d63",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_new_world_north_bv2_b_s22635.png",
+        "sha256": "94ee6326dbc0abf1c3556691a143731bee7ee39107d03165e4b928c07deaf1f0",
+        "seed": 22635,
+        "guide": "art_source/hd2d/battle_coast/guides/new_world_north_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": -0.25
+    },
+    "north_v3": {
+      "id": "hd2d:battle:coast:new_world:north:v3",
+      "direction": "north",
+      "variant": "v3",
+      "file": "north_v3.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "9ca89164a6328d340539e73b016795140baa0956c79859eba061b68bfe211d2f",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_new_world_north_bv3_a_s22636.png",
+        "sha256": "ae57178b7110ec16a07c5ea5c6d3060d30704d842c74288585fa1628cb1000ed",
+        "seed": 22636,
+        "guide": "art_source/hd2d/battle_coast/guides/new_world_north_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v1": {
+      "id": "hd2d:battle:coast:new_world:south:v1",
+      "direction": "south",
+      "variant": "v1",
+      "file": "south_v1.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "443189ebc31d5d4dbdc9c154270da0c697ccab38261bd9c67e8f618515b46d84",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_new_world_south_bv1_a_s22638.png",
+        "sha256": "b3eadac5f764e9d818ce5fb1f511d7beec2672fa2a7217703c46c1a54e137cc3",
+        "seed": 22638,
+        "guide": "art_source/hd2d/battle_coast/guides/new_world_south_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v2": {
+      "id": "hd2d:battle:coast:new_world:south:v2",
+      "direction": "south",
+      "variant": "v2",
+      "file": "south_v2.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "c500b9d1aa556c7c8e06e296499054aa184a38f848e109ff4e2709888b603b01",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_new_world_south_bv2_a_s22640.png",
+        "sha256": "d5830fa203e39965d9f18f329076566e86cf8911264643aa124c25887adb3e6d",
+        "seed": 22640,
+        "guide": "art_source/hd2d/battle_coast/guides/new_world_south_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v3": {
+      "id": "hd2d:battle:coast:new_world:south:v3",
+      "direction": "south",
+      "variant": "v3",
+      "file": "south_v3.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "f58a2b3a19aa6ede6d27b285a45c594068ac3603ef30c0175f77f3ea8f154b19",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_new_world_south_bv3_a_s22642.png",
+        "sha256": "b3111aa3024b52b9887c51849bc05ba3ad920c70baed995bf888b817660e0ce0",
+        "seed": 22642,
+        "guide": "art_source/hd2d/battle_coast/guides/new_world_south_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "west_v1": {
+      "id": "hd2d:battle:coast:new_world:west:v1",
+      "direction": "west",
+      "variant": "v1",
+      "file": "west_v1.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "00ba1101428307ca6fff425a8a56239bdf4b8b8407fa712fed061ceaf3ac3a77",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_new_world_west_bv1_a_s22626.png",
+        "sha256": "83375241109b91708b81af7a60fe9b2f7146cffb31e111e06b05c107ed268af8",
+        "seed": 22626,
+        "guide": "art_source/hd2d/battle_coast/guides/new_world_west_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": -0.375
+    },
+    "west_v2": {
+      "id": "hd2d:battle:coast:new_world:west:v2",
+      "direction": "west",
+      "variant": "v2",
+      "file": "west_v2.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "d11e8dd6f68379d7577fb50530ab8e5a36c4f75730ad678041ae678365753aa8",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_new_world_west_bv2_a_s22628.png",
+        "sha256": "2db8cb72ca347a8361769c80587e65d4b9a41c712fafa8d91c808c9f03013e27",
+        "seed": 22628,
+        "guide": "art_source/hd2d/battle_coast/guides/new_world_west_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "west_v3": {
+      "id": "hd2d:battle:coast:new_world:west:v3",
+      "direction": "west",
+      "variant": "v3",
+      "file": "west_v3.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "2aeb0b40c8745ca7e71f42906870c5a38e7a03e57e7308a0321952b6e985e92e",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_new_world_west_bv3_b_s22631.png",
+        "sha256": "8c6efb842c8cf9a3021706d54aaf6cdac722c9f944dc1dec8f5b838b3707f6df",
+        "seed": 22631,
+        "guide": "art_source/hd2d/battle_coast/guides/new_world_west_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    }
+  }
+}

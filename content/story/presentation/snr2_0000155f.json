@@ -1,0 +1,75 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "阴暗酒馆角落，佩罗来访",
+      "speaker": {
+        "face": 96,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00004487"
+    },
+    {
+      "cue": "text",
+      "note": "纪德掐住佩罗的喜剧动作",
+      "speaker": {
+        "face": 35,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:0000457C"
+    },
+    {
+      "cue": "text",
+      "note": "佩罗说出有人知道若昂的行踪",
+      "speaker": {
+        "face": 96,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000046E3"
+    },
+    {
+      "cue": "text",
+      "note": "交换条件：把酒馆姑娘路琪亚带走",
+      "speaker": {
+        "face": 96,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:0000487E"
+    },
+    {
+      "cue": "text",
+      "note": "卡特琳娜犹豫",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00004987"
+    },
+    {
+      "cue": "text",
+      "note": "答应交易，镜头停在她的侧脸",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000049F3"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR2:0000155F",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

@@ -1,0 +1,229 @@
+{
+ "_comment": "亚历山大立面（伊斯兰文化区切片，2026-10-19）：本地 Qwen 详细提示词，程序草图作构图参考；种子 9300 起按立面名排序。",
+ "defaults": {
+  "steps": 40
+ },
+ "jobs": [
+  {
+   "id": "alx_bank",
+   "params": {
+    "seed": 9300,
+    "width": 1920,
+    "height": 1280,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/bank_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in light ochre plaster, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a two-storey money changer's house of solid stone with a heavy bronze-studded door in a pointed horseshoe arch, two small iron-barred windows below and two lattice windows above, a carved stone plaque with a geometric star."
+   }
+  },
+  {
+   "id": "alx_cottage_b",
+   "params": {
+    "seed": 9301,
+    "width": 1536,
+    "height": 896,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/cottage_b_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in pale sand-yellow plaster, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a low single-storey house with a wide horseshoe-arched door, two small square lattice windows and a woven reed sunshade over the door."
+   }
+  },
+  {
+   "id": "alx_fortune",
+   "params": {
+    "seed": 9302,
+    "width": 1536,
+    "height": 1216,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/fortune_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in deep ochre plaster, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a small mysterious astrologer's house with a dark horseshoe-arched door hung with a patterned curtain, a brass star lantern, a small window with blue glass and an astrolabe sign."
+   }
+  },
+  {
+   "id": "alx_guild",
+   "params": {
+    "seed": 9303,
+    "width": 2560,
+    "height": 1280,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/guild_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in pale sand-yellow plaster, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a two-storey merchants' hall with a ground floor arcade of three pointed horseshoe arches on slender marble columns (the central one is the door), a row of upper mashrabiya windows and a carved geometric frieze."
+   }
+  },
+  {
+   "id": "alx_harbor",
+   "params": {
+    "seed": 9304,
+    "width": 1536,
+    "height": 1280,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/harbor_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in pale sand-yellow plaster, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a two-storey harbour master's office with a ship's bell, coiled ropes and a bronze anchor on the wall, a horseshoe-arched door and a lattice window above."
+   }
+  },
+  {
+   "id": "alx_house_a",
+   "params": {
+    "seed": 9305,
+    "width": 1152,
+    "height": 896,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/house_a_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in warm off-white whitewash, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a single-storey whitewashed house with one central horseshoe-arched door and a small lattice-screened window on each side, clay jars by the door."
+   }
+  },
+  {
+   "id": "alx_house_b",
+   "params": {
+    "seed": 9306,
+    "width": 1472,
+    "height": 1440,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/house_b_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in pale sand-yellow plaster, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a two-storey townhouse with a projecting wooden mashrabiya oriel box on the upper floor and a horseshoe-arched door with a zellige tile surround below."
+   }
+  },
+  {
+   "id": "alx_house_c",
+   "params": {
+    "seed": 9307,
+    "width": 1344,
+    "height": 1280,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/house_c_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in warm white lime plaster, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a two-storey townhouse with two small pointed-arch upper windows with lattice screens and an arched door with a tile panel."
+   }
+  },
+  {
+   "id": "alx_house_d",
+   "params": {
+    "seed": 9308,
+    "width": 1536,
+    "height": 1280,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/house_d_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in light ochre plaster, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a two-storey townhouse with a band of blue zellige tiles, two lattice-screened upper windows, an arched door and a wooden bench by the wall."
+   }
+  },
+  {
+   "id": "alx_house_e",
+   "params": {
+    "seed": 9309,
+    "width": 1152,
+    "height": 1472,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/house_e_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in warm off-white whitewash, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a narrow tall two-storey townhouse with a wooden mashrabiya oriel window upstairs and a small arched door below."
+   }
+  },
+  {
+   "id": "alx_item_shop",
+   "params": {
+    "seed": 9310,
+    "width": 2304,
+    "height": 1152,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/item_shop_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in warm white lime plaster, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a two-storey shop with an open wooden shop counter under a small striped cloth awning showing brass lamps, glass bottles, rolled carpets and copper pots, and a horseshoe-arched door on the right, one lattice window above."
+   }
+  },
+  {
+   "id": "alx_lodge",
+   "params": {
+    "seed": 9311,
+    "width": 2560,
+    "height": 1280,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/lodge_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in warm off-white whitewash, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a two-storey caravanserai inn (wikala) with a grand central horseshoe-arched gateway with ablaq stripes, a row of four small lattice windows upstairs and two arched windows below."
+   }
+  },
+  {
+   "id": "alx_mansion",
+   "params": {
+    "seed": 9312,
+    "width": 2560,
+    "height": 1376,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/mansion_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in warm white lime plaster, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a two-storey wealthy merchant's palace house with a large projecting wooden mashrabiya oriel across the upper floor, a grand pointed-arch portal with a muqarnas stalactite hood and zellige tiles, and two barred lower windows."
+   }
+  },
+  {
+   "id": "alx_market",
+   "params": {
+    "seed": 9313,
+    "width": 2304,
+    "height": 1344,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/market_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in warm white lime plaster, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a two-storey covered bazaar (souk) building: on the ground floor a wide open shop front under a striped red and cream cloth awning showing baskets of spices, dates, oranges and copper pots, a horseshoe-arched door on the right; upstairs a row of three lattice-screened windows."
+   }
+  },
+  {
+   "id": "alx_mosque",
+   "params": {
+    "seed": 9314,
+    "width": 2560,
+    "height": 1152,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/mosque_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria, a Mamluk style mosque. Walls of pale golden limestone ashlar with alternating courses of white and ochre stone (ablaq), fine mortar lines, weathered edges, faint rain streaks; a carved band of Arabic-style geometric and floral arabesque (no readable letters) runs below the top; the top edge has a row of carved stepped and fleur-de-lis cresting merlons. Openings are tall pointed and horseshoe arches with striped voussoirs, windows filled with pierced stucco grilles and small coloured glass, turned wooden lattice screens below. Blue and turquoise zellige tile panels, bronze-clad cedar doors with geometric star patterns, a worn marble step at the base. No roof tiles, no eaves, no sky. The building is the front of a Mamluk mosque with a tall central pointed horseshoe-arched portal under a carved muqarnas hood with bronze doors, flanked on each side by two tall pointed-arch windows with stucco grilles, a wide band of turquoise and white tiles."
+   }
+  },
+  {
+   "id": "alx_pub",
+   "params": {
+    "seed": 9315,
+    "width": 1920,
+    "height": 1280,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/pub_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in light ochre plaster, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a two-storey coffee house and travellers' tavern with a central horseshoe-arched door flanked by two arched windows with brass lanterns, a striped awning, low wooden benches with cushions by the wall, and two upper mashrabiya windows."
+   }
+  },
+  {
+   "id": "alx_shipyard",
+   "params": {
+    "seed": 9316,
+    "width": 1536,
+    "height": 1280,
+    "style": "Highly detailed 2D pixel art for an HD-2D style JRPG town in the spirit of Octopath Traveler, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up with nearest-neighbour, every pixel a crisp block), limited palette of about 40 colours, dark brown 1-pixel outlines around every shape, hand-placed pixel clusters for texture, careful 3-tone cel shading with a soft top-left light and light ordered dithering, no blur, no anti-aliasing, no gradients. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/alexandria/sketch/shipyard_ref.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, gate, window, arch, screen and opening at exactly the same position and size as in image 1, but completely repaint the materials and style as described. 16th century Alexandria in Mamluk and Ottoman Egypt, a sunny Mediterranean Islamic port town. The wall is thick lime plaster over rubble stone, in light ochre plaster, with visible hand-trowelled texture: faint brush strokes, small hairline cracks, a few patches where the plaster has flaked off revealing pale sandstone blocks underneath, faint dusty brown water stains below the window sills and parapet, sand-coloured grime along the bottom. Doors and windows are framed with dressed pale limestone; doorways are horseshoe arches or pointed arches with alternating light and dark voussoir stripes (ablaq). Windows are small, deep-set, with turned wooden lattice screens (mashrabiya) in dark cedar brown, some upper windows in a projecting wooden mashrabiya oriel box on carved brackets. Doors are heavy cedar planks with geometric bronze studs and a bronze ring knocker, a worn stone threshold step. Small square panels of blue, turquoise and white geometric zellige tiles around a doorway or as a band. The top edge is a flat roof: a plain plaster parapet crowned with a row of small stepped crenellations, a wooden water spout sticking out, no roof tiles, no eaves. Lively details: a hanging brass lantern, a woven rug or striped textile draped over a sill, clay water jars by the door, a potted date palm or jasmine, a little sand drifted against the wall foot. The building is a two-storey shipwright's workshop with timber planks and oars leaning on the wall, a wide arched door and a small window, a wooden pulley beam above."
+   }
+  }
+ ]
+}

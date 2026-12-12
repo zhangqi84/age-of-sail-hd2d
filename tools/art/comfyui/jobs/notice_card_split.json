@@ -1,0 +1,46 @@
+{
+  "_comment": "通知卡片：补给拆成淡水、粮食两枚火漆，种子 25878–25881（#246）。由 make_jobs.py split 生成。",
+  "defaults": {
+    "steps": 40,
+    "style": "Semi-realistic hand-painted game UI asset for a 16th-century Age of Sail JRPG in the style of Octopath Traveler menus, warm painterly lighting from the upper left, fine detail, isolated on a plain flat dark charcoal background, front view, perfectly flat and centered. No text, no letters, no writing, no numbers, no signatures.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "notice_seal_water_a",
+      "params": {
+        "seed": 25878,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a wooden water cask with water droplets. The relief is moulded in the same red wax, monochrome red only, no gold, no wood or other colours."
+      }
+    },
+    {
+      "id": "notice_seal_water_b",
+      "params": {
+        "seed": 25879,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a wooden water cask with water droplets. The relief is moulded in the same red wax, monochrome red only, no gold, no wood or other colours."
+      }
+    },
+    {
+      "id": "notice_seal_food_a",
+      "params": {
+        "seed": 25880,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a round loaf of bread with a wheat ear. The relief is moulded in the same red wax, monochrome red only, no gold, no wood or other colours."
+      }
+    },
+    {
+      "id": "notice_seal_food_b",
+      "params": {
+        "seed": 25881,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a round loaf of bread with a wheat ear. The relief is moulded in the same red wax, monochrome red only, no gold, no wood or other colours."
+      }
+    }
+  ]
+}

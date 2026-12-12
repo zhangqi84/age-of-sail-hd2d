@@ -1,0 +1,33 @@
+{
+  "_comment": "HD-2D 海战海岸绘制图 mediterranean/south v1（第二套：密/疏/自然，房屋多样），种子 21618 起（#246）。由 art_source/hd2d/battle_coast/make_jobs.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "coast_mediterranean_south_bv1_a",
+      "params": {
+        "seed": 21618,
+        "width": 2176,
+        "height": 1024,
+        "refs": [
+          "art_source/hd2d/battle_coast/guides/mediterranean_south_bv1_oblique.png"
+        ],
+        "prompt": "Edit image 1. Image 1 is a colour layout map. Repaint image 1 as a sunny Mediterranean coast in the 16th century: clear turquoise shallow sea over pale sand and rocks, white foam along the shore, dense green hillside forest of Mediterranean pines and holm oaks, and a distant slope of woods and small meadows painted with the same detail. The sea is at the TOP and the land at the BOTTOM: from top to bottom the sea, foam and rocks, the cliff top edge seen from behind (the cliff face itself faces away and is NOT visible), the terraces, forest, and the distant slope along the bottom edge. This version has a densely built small town on the terraces, with a mix of 16th-century Mediterranean building styles, not all alike: whitewashed, pale beige, ochre and grey-stone walls; some pitched terracotta tile roofs, some faded tile roofs, some flat roofs with parapets, a few grey stone-slab roofs: a church with a square bell tower, a manor house with a crenellated stone tower, long ochre harbour warehouses, stone farmhouses, small huts in walled olive gardens; stone garden walls and narrow lanes between them., seen from the SOUTH looking NORTH at a 34 degree downward angle in orthographic projection (no perspective shrinking, no vanishing point): every building shows its south-facing wall below its roof; the rocky shore shows a cliff face with real height; rocks, towers and trees are three-dimensional with shadows falling to the lower right. Keep EXACTLY the positions and widths of every colour band of image 1, keep each building, tower and pier where its block is at the same size, and do NOT add any houses where image 1 has none. No horizon, no sky, no clouds, no ships on the water, no people, no grid lines, no hexagons, no text, no frame. A hand-PAINTED illustration, not a photograph: highly detailed painted aerial view in the style of a premium HD-2D strategy game map, rich saturated natural colours, crisp painterly detail, sunlight from the upper left with soft shadows falling to the lower right."
+      }
+    },
+    {
+      "id": "coast_mediterranean_south_bv1_b",
+      "params": {
+        "seed": 21619,
+        "width": 2176,
+        "height": 1024,
+        "refs": [
+          "art_source/hd2d/battle_coast/guides/mediterranean_south_bv1_oblique.png"
+        ],
+        "prompt": "Edit image 1. Image 1 is a colour layout map. Repaint image 1 as a sunny Mediterranean coast in the 16th century: clear turquoise shallow sea over pale sand and rocks, white foam along the shore, dense green hillside forest of Mediterranean pines and holm oaks, and a distant slope of woods and small meadows painted with the same detail. The sea is at the TOP and the land at the BOTTOM: from top to bottom the sea, foam and rocks, the cliff top edge seen from behind (the cliff face itself faces away and is NOT visible), the terraces, forest, and the distant slope along the bottom edge. This version has a densely built small town on the terraces, with a mix of 16th-century Mediterranean building styles, not all alike: whitewashed, pale beige, ochre and grey-stone walls; some pitched terracotta tile roofs, some faded tile roofs, some flat roofs with parapets, a few grey stone-slab roofs: a church with a square bell tower, a manor house with a crenellated stone tower, long ochre harbour warehouses, stone farmhouses, small huts in walled olive gardens; stone garden walls and narrow lanes between them., seen from the SOUTH looking NORTH at a 34 degree downward angle in orthographic projection (no perspective shrinking, no vanishing point): every building shows its south-facing wall below its roof; the rocky shore shows a cliff face with real height; rocks, towers and trees are three-dimensional with shadows falling to the lower right. Keep EXACTLY the positions and widths of every colour band of image 1, keep each building, tower and pier where its block is at the same size, and do NOT add any houses where image 1 has none. No horizon, no sky, no clouds, no ships on the water, no people, no grid lines, no hexagons, no text, no frame. A hand-PAINTED illustration, not a photograph: highly detailed painted aerial view in the style of a premium HD-2D strategy game map, rich saturated natural colours, crisp painterly detail, sunlight from the upper left with soft shadows falling to the lower right."
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "_comment": "BOSS 劫掠第二轮：以乱刃卡作参考图只换插画，种子 25955–25958（#246）。由 make_jobs_boss_cards.py plunder 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "boss_pirate_r_plunder_h",
+      "params": {
+        "seed": 25955,
+        "width": 832,
+        "height": 1152,
+        "prompt": "Keep image 1's card frame, nameplate, text panel, cost gem, badge and their exact positions and sizes unchanged; replace only the painted illustration inside the frame with: a big bearded pirate admiral in a long battered black coat with a wide plumed hat, seen from the side in shadow on a ship deck, exactly two arms: his raised LEFT hand holds up a glowing stolen playing card, his lowered RIGHT hand grips the hilt of a curved sabre pointing down, each hand clearly attached to its own arm, gold coins and loot scattered on the deck at his feet. Painterly semi-realistic card art, warm dramatic light, the figure seen from behind or in shadow, no recognizable face. No text, no letters, no numbers. Anatomically correct figure: exactly two arms and two hands, each hand clearly attached to its own arm, natural shoulder, elbow and wrist angles, the sword hilt held firmly in a visible hand.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_storm_b_s25892.png"
+        ]
+      }
+    },
+    {
+      "id": "boss_pirate_r_plunder_i",
+      "params": {
+        "seed": 25956,
+        "width": 832,
+        "height": 1152,
+        "prompt": "Keep image 1's card frame, nameplate, text panel, cost gem, badge and their exact positions and sizes unchanged; replace only the painted illustration inside the frame with: a big bearded pirate admiral in a long battered black coat with a wide plumed hat, seen from the side in shadow on a ship deck, exactly two arms: his raised LEFT hand holds up a glowing stolen playing card, his lowered RIGHT hand grips the hilt of a curved sabre pointing down, each hand clearly attached to its own arm, gold coins and loot scattered on the deck at his feet. Painterly semi-realistic card art, warm dramatic light, the figure seen from behind or in shadow, no recognizable face. No text, no letters, no numbers. Anatomically correct figure: exactly two arms and two hands, each hand clearly attached to its own arm, natural shoulder, elbow and wrist angles, the sword hilt held firmly in a visible hand.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_storm_b_s25892.png"
+        ]
+      }
+    },
+    {
+      "id": "boss_pirate_r_plunder_j",
+      "params": {
+        "seed": 25957,
+        "width": 832,
+        "height": 1152,
+        "prompt": "Keep image 1's card frame, nameplate, text panel, cost gem, badge and their exact positions and sizes unchanged; replace only the painted illustration inside the frame with: a big bearded pirate admiral in a long battered black coat with a wide plumed hat, seen from the side in shadow on a ship deck, exactly two arms: his raised LEFT hand holds up a glowing stolen playing card, his lowered RIGHT hand grips the hilt of a curved sabre pointing down, each hand clearly attached to its own arm, gold coins and loot scattered on the deck at his feet. Painterly semi-realistic card art, warm dramatic light, the figure seen from behind or in shadow, no recognizable face. No text, no letters, no numbers. Anatomically correct figure: exactly two arms and two hands, each hand clearly attached to its own arm, natural shoulder, elbow and wrist angles, the sword hilt held firmly in a visible hand.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_storm_b_s25892.png"
+        ]
+      }
+    },
+    {
+      "id": "boss_pirate_r_plunder_k",
+      "params": {
+        "seed": 25958,
+        "width": 832,
+        "height": 1152,
+        "prompt": "Keep image 1's card frame, nameplate, text panel, cost gem, badge and their exact positions and sizes unchanged; replace only the painted illustration inside the frame with: a big bearded pirate admiral in a long battered black coat with a wide plumed hat, seen from the side in shadow on a ship deck, exactly two arms: his raised LEFT hand holds up a glowing stolen playing card, his lowered RIGHT hand grips the hilt of a curved sabre pointing down, each hand clearly attached to its own arm, gold coins and loot scattered on the deck at his feet. Painterly semi-realistic card art, warm dramatic light, the figure seen from behind or in shadow, no recognizable face. No text, no letters, no numbers. Anatomically correct figure: exactly two arms and two hands, each hand clearly attached to its own arm, natural shoulder, elbow and wrist angles, the sword hilt held firmly in a visible hand.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_storm_b_s25892.png"
+        ]
+      }
+    }
+  ]
+}

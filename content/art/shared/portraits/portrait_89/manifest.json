@@ -1,0 +1,180 @@
+{
+  "spec": "docs/art/other-portraits.md",
+  "entity_key": "original:portrait:89",
+  "slug": "portrait_89",
+  "name": "艾登·雷斯",
+  "original_kao": 89,
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "user_visual_acceptance": "spot_check",
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "processing": "Only alpha<=4 normalized to 0; bust: whole alpha>32 bbox (source is waist-up, cut at mid-thigh); face: fixed square head box and proportional Lanczos contain; raw generation retained unchanged.",
+  "source": {
+    "file": "../../../../../art_source/characters/20261026_other/raw/portrait_89_kb_s24279.png",
+    "sha256": "5dd6a7758852d99e13589070a0c4642e4318461cab997cf877c17a545043b8cd",
+    "size": [
+      896,
+      1152
+    ],
+    "seed": 24279
+  },
+  "generator": {
+    "model": "qwen-image-2.1",
+    "seed": 24279,
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Full-colour illustration with saturation matching the other characters of the series: warm natural skin tones, clearly coloured clothes, no grey wash, no sepia. Use reference image 1, the character's original game portrait, for his identity: keep the same face shape, hairline, hair and beard shape and colours, eye colour, expression and head angle, but redraw him in this series' semi-realistic anime style at much higher detail, not pixel art, and ignore the reference's flat blue background. Aydin Reis, a Barbary corsair admiral of Algiers, about thirty-five, a rough Blackbeard-like pirate. A broad rugged face, wild shaggy messy BLACK hair with loose strands falling over the forehead and ears, a thick bushy full black beard and moustache covering the jaw, heavy black brows drawn into a scowl, narrowed fierce eyes, mouth open in a snarl as if shouting an order; face almost frontal, turned slightly toward the left side of the image, head tilted a little; a savage, intimidating look. A loose cream-white shirt with a wide open collar, a red and orange vest over it, a red sash, a cutlass. One distinct character, a close MEDIUM SHOT, WAIST-UP portrait that ends just below the hips, cropped at the MIDDLE OF THE THIGHS: the bottom edge of the image cuts through the mid-thighs, so the knees, lower legs, feet and shoes are outside the image and NOT visible. Large in frame: top of head near y=5percent, chin near y=25percent (the head takes about one quarter of the image height), waist near y=62percent, mid-thigh at the very bottom edge. Body turned slightly toward the viewer, face clearly visible, centred horizontally. Natural five-finger hands, understated film-anime shading matching Joao. No scenery, floor, ground shadow, letters, symbols with writing, watermark, border. The image has an alpha channel and a transparent background.",
+    "references": [
+      {
+        "file": "art_source/characters/20261026_other/kao_refs/kao_089_ref.png",
+        "sha256": "bf645f2b8b2684d21d5a7c7147bc5683897e80cc8b12ec67a56b499af4ecfaa4"
+      }
+    ],
+    "job_file": "tools/art/comfyui/jobs/portraits_other_89k.json"
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "da230a9c9ad96b5283ff21c66ee9e93fbb7cfe8a3cbe042462f32e4e5547bf27",
+      "alpha_bbox": [
+        77,
+        4,
+        493,
+        512
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          78,
+          0,
+          896,
+          1152
+        ],
+        "alpha_bbox_in_input_crop": [
+          0,
+          0,
+          818,
+          1152
+        ],
+        "scaled_size": [
+          358,
+          504
+        ],
+        "destination_offset": [
+          77,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "format": "RGBA PNG",
+      "side_fill": {
+        "date": "2026-11-27",
+        "method": "原图在 x=434 处被竖直切断，右臂（画面右侧）外缘用 Qwen-image-2.1 从右侧外扩补完整（qwen21_outpaint，40 步，cfg 1，种子 31301，绿底 2 倍画布、蒙版 x≥426、y 215–660）；只填原透明像素，原图不透明像素一个未动；切边右侧 10 列按行校色，切边附近 3×3 中值消竖痕",
+        "scripts": "nk2-art-packs/wip/bust_ext（mk_side.py、compose_side.py）",
+        "approved": "主导 11-27 核对照图后定补（bust_512 与 bust_tall 都换；face_156、plate_232 不动）"
+      }
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "f2f1e0239312616ebf9519a442c960afecd0a4731d267d71bdbe79bdfd386210",
+      "alpha_bbox": [
+        16,
+        18,
+        152,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          182,
+          -66,
+          780,
+          532
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "format": "RGBA PNG",
+      "mouth_px": [
+        65.1,
+        107.7
+      ],
+      "nose_px": [
+        57.8,
+        92.7
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        61.6,
+        75.4
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "bd165652e1a017b48a088e3ef55dd6664b0020a5d8a53cd98ab24467750c18bc",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    },
+    "bust_tall": {
+      "file": "bust_tall.png",
+      "sha256": "9f2b466586e4c9d8ca794480aafd6d77ea54dd0ec54bfc9244645ea33c328e1a",
+      "canvas": [
+        512,
+        960
+      ],
+      "format": "RGBA PNG",
+      "derived_from": "bust_512.png",
+      "rows_0_507": "与 bust_512.png 逐像素相同（原像素原位不动）",
+      "transform": {
+        "method": "下方外扩补画：Qwen-image-2.1 outpaint（qwen21_outpaint，40 步，cfg 1），画布 2 倍后缩回 512 宽，绿底抠透明，接缝 496–507 行按列校色",
+        "seed": 31104,
+        "workflow": "qwen21_outpaint.api.json",
+        "scripts": "nk2-art-packs/wip/bust_ext（mk.py、compose.py）"
+      },
+      "usage": "单挑卡等需要补到腿部的画面；其余画面仍用 bust（RC-379，主导与用户 11-26 批准）",
+      "side_fill": {
+        "date": "2026-11-27",
+        "method": "原图在 x=434 处被竖直切断，右臂（画面右侧）外缘用 Qwen-image-2.1 从右侧外扩补完整（qwen21_outpaint，40 步，cfg 1，种子 31301，绿底 2 倍画布、蒙版 x≥426、y 215–660）；只填原透明像素，原图不透明像素一个未动；切边右侧 10 列按行校色，切边附近 3×3 中值消竖痕",
+        "scripts": "nk2-art-packs/wip/bust_ext（mk_side.py、compose_side.py）",
+        "approved": "主导 11-27 核对照图后定补（bust_512 与 bust_tall 都换；face_156、plate_232 不动）"
+      }
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-10-26",
+    "decision": "用户选定（对照原版头像重出的 ②）"
+  }
+}

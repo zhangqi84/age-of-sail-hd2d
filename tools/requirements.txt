@@ -1,0 +1,16 @@
+# -*- coding: utf-8 -*-
+# #3 中经 Claude 批准的开发工具版本。
+pytest==8.4.2
+ruff==0.13.3
+gdtoolkit==4.5.0
+# #9 批准：仅用于离线 JSON Schema Draft 2020-12 校验。
+jsonschema==4.26.0
+attrs==26.1.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.9.1
+typing-extensions==4.16.0; python_version < "3.13"
+
+# M2-A #34 预批准，仅离线PNG与繁简转换。
+Pillow==11.3.0
+OpenCC==1.1.9

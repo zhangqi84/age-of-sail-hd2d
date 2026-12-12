@@ -1,0 +1,274 @@
+# 需求：REQ-M13-PRESENT   验收：ACC-M13-PRESENT
+# 出处：docs/art/hd2d-city.md §4.6；hd2d.md §5；hd2d-character-walk.md E3、E9；审计 CITY-20、HD2D-21、ART-27。
+# 路人走一格时播 walk 并按 Hd2dCityStroll 匀速走到新格（RC-162）；走完在 walk 留一个格步的宽限期再停步回 idle（E3）；跳格或新出现时直接落位。
+# 人物换用人物材质并挂接触影（E1、E2、E7），移轴焦带对准主角所在行（E6）。
+# 门由门贴花表现：贴花有图时不画门格占位方块，缺图时才画。
+extends GutTest
+
+const HD2D_PORT: PackedScene = preload("res://game/scenes/hd2d/port.tscn")
+
+
+func _lisbon() -> CityMapDef:
+	return _city("000")
+
+
+func _city(map_id: String) -> CityMapDef:
+	var directory: String = OS.get_environment("NEWKOUKAI2_DATA")
+	var path: String = directory.path_join("maps/city/%s.json" % map_id)
+	if directory.is_empty() or not PackFiles.exists(path):
+		pending("真实城市地图须设置 NEWKOUKAI2_DATA；缺数据不计为通过")
+		return null
+	var parsed: Variant = JSON.parse_string(PackFiles.read_text(path))
+	var row: Dictionary = parsed if parsed is Dictionary else {}
+	return CityMapDef.from_dict(row)
+
+
+func _view(map: CityMapDef, art: ArtResolver, speed: float) -> Hd2dCityView:
+	var data: GameData = GameData.load_from(SyntheticData.write_package())
+	var session: GameSession = GameSession.new(
+		data, ScriptedInteraction.new([], fail_test), EventBus.new()
+	)
+	assert_true(session.reset_title())
+	var walk: CityWalkState = CityWalkRules.enter(map, 0)
+	session.ctx.services.city._walk = walk
+	var stage: Node3D = HD2D_PORT.instantiate()
+	add_child_autofree(stage)
+	var view: Hd2dCityView = stage.get_node("View")
+	view.configure(session, art, speed)
+	view.enter(0, walk)
+	return view
+
+
+func _door_marks(view: Hd2dCityView) -> int:
+	var count: int = 0
+	for child: Node in view._geometry.get_children():
+		if String(child.name).begins_with("DoorMark_"):
+			count += 1
+	return count
+
+
+func _valid_doors(map: CityMapDef) -> int:
+	var count: int = 0
+	for door: Dictionary in map.doors:
+		var x: int = door["x"]
+		var y: int = door["y"]
+		var building: int = door["building_id"]
+		if Hd2dCitySigns.is_valid_door(map, Vector2i(x, y), building):
+			count += 1
+	return count
+
+
+func test_walker_steps_with_walk_frames_and_snaps_on_jump() -> void:
+	var map: CityMapDef = _lisbon()
+	if map == null:
+		return
+	var view: Hd2dCityView = _view(map, ArtResolver.new("user://missing-data"), 4.0)
+	var walker: CityActor = CityActor.new()
+	walker.slot = 0
+	walker.position = view.walk.position() + Vector2i(2, 0)
+	walker.direction = 1
+	view.walk.actors = [walker]
+	view.refresh()
+	var sprite: Hd2dCharacter = view.actors.get_child(0)
+	assert_eq(sprite.position, view.feet_point(walker.position), "新出现直接落位")
+	assert_eq(sprite.animator.state, Hd2dSpriteAnimator.IDLE)
+	# RC-162：路人按 Hd2dCityStroll 匀速走，_stroll_frame 按固定 1/60 秒推进（不依赖帧率）；连走 20 格。
+	# E3：走完一格后在 walk 留宽限期，下一步接着累计相位，8 帧都播得到；E9：位置在 1/64 米网格上。
+	var seen: Dictionary = {}
+	var tick: float = 1.0 / 60.0
+	# 只核对相位跨格累计：去掉换帧上限（行走专项 B1 丙的缺省 1.6），相位才等于走过的距离。
+	var cap: float = Hd2dCharacter.walk_cycle_cap_hz
+	Hd2dCharacter.walk_cycle_cap_hz = 0.0
+	for walked: int in 20:
+		var start: Vector3 = sprite.position
+		walker.position += Vector2i(1, 0)
+		view.refresh()
+		assert_eq(sprite.animator.state, Hd2dSpriteAnimator.WALK, "走一格播 walk（第 %d 格）" % walked)
+		assert_eq(sprite.position, start, "从原位起走，不瞬移")
+		view._stroll_frame(tick)
+		var midway: Vector3 = sprite.position
+		view.refresh()
+		assert_eq(sprite.animator.state, Hd2dSpriteAnimator.WALK, "刷新不打断走到一半的路人")
+		assert_eq(sprite.position, midway, "刷新不改走到一半的位置")
+		var target: Vector3 = view.feet_point(walker.position)
+		for part: int in 600:
+			if sprite.position == target:
+				break
+			view._stroll_frame(tick)
+			seen[sprite.animator.frame] = true
+			assert_eq(view.snap_point(sprite.position), sprite.position, "位置与镜头取整设置一致")
+		assert_almost_eq(sprite.animator.distance_px, 64.0 * (walked + 1), 1.0, "相位跨格累计")
+		assert_eq(sprite.position, target, "走完落在新格")
+		assert_eq(sprite.animator.state, Hd2dSpriteAnimator.WALK, "宽限期内仍在 walk")
+	if sprite.has_art() and sprite.animator.distance_per_cycle_px <= 64.0 * 20.0:
+		assert_eq(seen.size(), sprite.animator.frame_count, "一循环的每一帧都播到（不再只播前半）")
+	view._stroll_frame(view.step_duration() * 1.01)
+	assert_eq(sprite.animator.state, Hd2dSpriteAnimator.IDLE, "宽限期过后停步回 idle")
+	walker.position += Vector2i(3, 0)
+	view.refresh()
+	assert_eq(sprite.position, view.feet_point(walker.position), "跳格直接落位")
+	assert_eq(sprite.animator.state, Hd2dSpriteAnimator.IDLE)
+	Hd2dCharacter.walk_cycle_cap_hz = cap
+	view.leave()
+
+
+## RC-162（用户 2026-11-01 复看）：core 每个空闲帧以 1/3 概率让路人走一格；画面保留走走停停。
+## 行走专项 B1（用户 2026-11-10 选定方案丙）：走的时候速度平滑，最快不超过散步速度的 CATCHUP_MAX 倍，
+## 队列超过 CATCHUP_AFTER 格才加速追上，不再瞬移对齐。
+func test_walker_walks_smoothly_and_stops_between_steps() -> void:
+	var map: CityMapDef = _lisbon()
+	if map == null:
+		return
+	var view: Hd2dCityView = _view(map, ArtResolver.new("user://missing-data"), 1.0)
+	var walker: CityActor = CityActor.new()
+	walker.slot = 0
+	walker.position = view.walk.position() + Vector2i(2, 0)
+	walker.direction = 1
+	view.walk.actors = [walker]
+	view.refresh()
+	var sprite: Hd2dCharacter = view.actors.get_child(0)
+	var stroll: Hd2dCityStroll = view._strolls[0]
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 162
+	var tick: float = 1.0 / 60.0
+	var frame: float = CityActorRules.IDLE_FRAME_MODERN_MSEC / 1000.0
+	var pace: float = view.cell_size / Hd2dCityStroll.CELL_S
+	var clock: float = 0.0
+	var walking: int = 0
+	var too_fast: int = 0
+	var jerk: int = 0
+	var standing: int = 0
+	var last_speed: float = 0.0
+	for index: int in 60 * 30:
+		clock += tick
+		if clock >= frame:
+			clock -= frame
+			if rng.randi_range(0, 2) == 0:
+				walker.position += Vector2i(1, 0)
+				view.refresh()
+		var queued: bool = not stroll.points.is_empty()
+		var aligned: int = stroll.aligned
+		var before: Vector3 = sprite.position
+		view._stroll_frame(tick)
+		var speed: float = before.distance_to(sprite.position) / tick
+		if not queued:
+			standing += 1
+		elif not stroll.points.is_empty() and stroll.aligned == aligned:
+			# 这一帧从头到尾都在走（没走空）：不超过追赶上限，相邻帧速度变化不超过缓动的加速度。
+			walking += 1
+			too_fast += 0 if speed <= pace * Hd2dCityStroll.CATCHUP_MAX * 1.02 else 1
+			var accel: float = pace / Hd2dCityStroll.EASE_S
+			jerk += 0 if absf(speed - last_speed) <= accel * tick * 1.05 + 0.02 * pace else 1
+		# 这一帧把队列走空＝到站停下（Hd2dCityStroll 把速度清零）；下一帧若紧接着来新格，是从停下重新缓起，
+		# 不拿到站那一帧的余速来比（每格 0.6 秒后这种衔接更常碰到，0.45 秒时同样存在）。
+		last_speed = 0.0 if stroll.points.is_empty() else speed
+	assert_gt(walking, 600, "大部分时间在走")
+	assert_eq(too_fast, 0, "最快不超过散步速度的 CATCHUP_MAX 倍")
+	assert_eq(jerk, 0, "速度平滑变化，不突变")
+	assert_gt(standing, 60, "core 没给下一格时停下，保留走走停停")
+	assert_eq(stroll.aligned, 0, "不再瞬移对齐")
+	view.leave()
+
+
+func test_characters_dressed_and_tilt_focus_follows_hero() -> void:
+	var map: CityMapDef = _lisbon()
+	if map == null:
+		return
+	var view: Hd2dCityView = _view(map, ArtResolver.new("user://missing-data"), 0.0)
+	var walker: CityActor = CityActor.new()
+	walker.slot = 0
+	walker.position = view.walk.position() + Vector2i(2, 0)
+	view.walk.actors = [walker]
+	view.refresh()
+	var sprite: Hd2dCharacter = view.actors.get_child(0)
+	var dressed: Array[Hd2dCharacter] = [view.hero, sprite]
+	for character: Hd2dCharacter in dressed:
+		assert_not_null(character.sprite_material, "人物材质（E2、E7）：" + character.name)
+		assert_not_null(character.contact_shadow, "接触影（E1）：" + character.name)
+	# E6：移轴焦带对准主角身体所在的画面行。
+	var camera: Camera3D = view.stage.camera()
+	var body: Vector3 = view.hero.position + Vector3(0, Hd2dCityView.FADE_CENTER_HEIGHT, 0)
+	var size: Vector2 = view.get_viewport().get_visible_rect().size
+	var row: float = clampf(camera.unproject_position(body).y / size.y, 0.2, 0.8)
+	assert_almost_eq(view.stage.tilt_focus(), row, 0.001)
+	view.leave()
+
+
+## RC-163（RC5 多城）：主角贴门站着时身后的立面越往上越靠近镜头，屏幕圆按深度把它当成挡人的、大片抖动透明。
+## 视图把主角脚下的 z 交给淡出材质（focus_z），着色器只淡出比它更靠南的面。
+func test_circle_fade_only_south_of_hero() -> void:
+	var map: CityMapDef = _lisbon()
+	if map == null:
+		return
+	var view: Hd2dCityView = _view(map, ArtResolver.new("user://missing-data"), 0.0)
+	view._focus(view.hero.position)
+	var materials: Array[ShaderMaterial] = (
+		view.geometry.fade_materials + view.geometry.tree_fade_materials
+	)
+	assert_gt(materials.size(), 0, "有淡出材质")
+	for material: ShaderMaterial in materials:
+		var feet: float = material.get_shader_parameter(&"focus_z")
+		assert_almost_eq(feet, view.hero.position.z, 0.001, "屏幕圆的南北分界是主角脚下")
+	view.leave()
+
+
+func test_door_placeholder_only_when_door_decal_art_missing() -> void:
+	var map: CityMapDef = _lisbon()
+	if map == null:
+		return
+	var view: Hd2dCityView = _view(map, ArtResolver.new("user://missing-data"), 0.0)
+	assert_eq(_door_marks(view), 0, "门贴花有图时不画占位方块")
+	view.leave()
+	var bare: Hd2dCityView = _view(
+		map, ArtResolver.new("user://missing-data", "user://missing-art"), 0.0
+	)
+	assert_eq(_door_marks(bare), _valid_doors(map), "缺图时每个有效门一块占位")
+	bare.leave()
+
+
+## 门左右两格的路人与站位人物（CityActorRules.initial_actors）原版站在建筑格上：画面挪到墙外，
+## 两脚下那一行不是盒体，人不再卡在墙里（用户 2026-11-06 指出马六甲；新大陆 42–56 号港每港 3–7 人）；
+## core 的格子不动。取 42 号港。
+func test_door_side_actors_stand_clear_of_walls() -> void:
+	var map: CityMapDef = _city("042")
+	if map == null:
+		return
+	var view: Hd2dCityView = _view(map, ArtResolver.new("user://missing-data"), 0.0)
+	var moved: int = 0
+	for actor: CityActor in CityActorRules.initial_actors(map):
+		if actor.position.x >= 200:
+			continue
+		var feet: Vector3 = view.feet_point(actor.position)
+		var shown: Vector3 = view._actor_point(actor.position)
+		assert_eq(shown.x, feet.x, "只往南挪")
+		assert_gte(shown.z, feet.z)
+		if shown.z > feet.z:
+			moved += 1
+		var row: int = floori(shown.z / view.cell_size)
+		for column: int in [actor.position.x, actor.position.x + 1]:
+			assert_false(
+				view.geometry.is_solid(Vector2i(column, row)),
+				"槽 %d %s 两脚不在盒体里" % [actor.slot, actor.position]
+			)
+	assert_gt(moved, 0, "42 号港门旁有人原本站在建筑格上")
+
+
+## RC-254：补给港地图除码头外的门都是 0/0 占位，跟着这些门的开局人物站在地图左上角，画面不画；
+## 跟着码头（真门）的人照常画。
+func test_actors_of_placeholder_doors_are_not_drawn() -> void:
+	var map: CityMapDef = _city("100")
+	if map == null:
+		return
+	var view: Hd2dCityView = _view(map, ArtResolver.new("user://missing-data"), 0.0)
+	view.walk.actors = CityActorRules.initial_actors(map)
+	view.refresh()
+	var corner: int = 0
+	var drawn: int = 0
+	for actor: CityActor in view.walk.actors:
+		# 地图外（255,255 或 u8 回绕到 254）的人照常建节点，只是不在画面里。
+		if maxi(actor.position.x, actor.position.y) <= 3:
+			corner += 1
+		else:
+			drawn += 1
+	assert_gt(corner, 0, "补给港有跟着占位门站在角落的人")
+	assert_eq(view.actors.get_child_count(), drawn, "角落的人不画，其余照常")

@@ -1,0 +1,362 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C01",
+      "notes": "按批准6226925915，详情随MENU33同一次choose；不新增独立窗口等键/取消输入。",
+      "source": "docs/validation/m5-a-research.md#父流程、取消和接入",
+      "status": "covered",
+      "title": "选物品取消退出，窗口/MENU33取消回物品选择"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C02",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL",
+      "status": "covered",
+      "title": "佩戴提交后再取消不回退先前装备；三组槽互斥"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C03",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL",
+      "status": "covered",
+      "title": "香油失败仍删除第一个同ID槽，后续取消不返还"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C04",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL",
+      "status": "covered",
+      "title": "情报窗口取消不改战斗标记/行动/时间，保留菜单等待随机"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C05",
+      "notes": "物品等待点见C11..C15；本例补情报窗口等待点。合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL",
+      "status": "covered",
+      "title": "等待中会话重绑立即中止，不对新会话写入"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C06",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL",
+      "status": "covered",
+      "title": "文案等待与嵌套参数不改变既定提交点"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C07",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。",
+      "source": "docs/validation/m5-a-review-acc.md",
+      "status": "not_applicable",
+      "title": "历史空号保留（尚无独立验收语义）"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C08",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。",
+      "source": "docs/validation/m5-a-review-acc.md",
+      "status": "not_applicable",
+      "title": "历史空号保留（尚无独立验收语义）"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C09",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。",
+      "source": "docs/validation/m5-a-review-acc.md",
+      "status": "not_applicable",
+      "title": "历史空号保留（尚无独立验收语义）"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C10",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#父流程取消与分阶段提交",
+      "status": "covered",
+      "title": "MENU33取消回选择器，选择器取消退出；同次只读详情不新增等待"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C11",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#父流程取消与分阶段提交",
+      "status": "covered",
+      "title": "MENU33等待中替换会话返回LOAD_REQUESTED，旧物品未装备"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C12",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#父流程取消与分阶段提交",
+      "status": "covered",
+      "title": "香油反馈等待读档：旧效果已提交，旧槽仍在，R6一次，停止删除"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C13",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#父流程取消与分阶段提交",
+      "status": "covered",
+      "title": "装备反馈等待读档：LOAD_REQUESTED且旧物品仍未装备"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C14",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#反馈等待与写入者代次保护",
+      "status": "covered",
+      "title": "反馈已清坏血但经济writer替换时，旧/新槽均不删除并返回LOAD_REQUESTED"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C15",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#反馈等待与写入者代次保护",
+      "status": "covered",
+      "title": "装备反馈时人物writer替换，旧/新装备均不写并返回LOAD_REQUESTED"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C16",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL；dk2-rebuild/docs/mod06-final-handoff.md#议价取消",
+      "status": "covered",
+      "title": "船价议价取消：恢复原报价后仍查资金并付款、命名，已付不回滚"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C17",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL；dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:00",
+      "status": "covered",
+      "title": "市场议价/数量取消回列表不付款；同次访问已提交的买入保留"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C18",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL；dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#new-order、royal-claim、rename",
+      "status": "covered",
+      "title": "命名取消：新造付款后有预填名的命名页取消即沿用默认名放行（DEC-SHIP-NAME-DEFAULT，产品差异），王室赠船赠予后命名框预填船型名、取消即沿用默认名放行（RC-353），均不二次收费；改造→更改船名取消仍为取消改名、保留前名"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C19",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL；dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#capacity",
+      "status": "covered",
+      "title": "改舱取消：超载不扣费不部分写；炮数取消回船员；改造逐项提交跨菜单退出保留"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C20",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL；MOD07:C:DOS-EN:RULE:duty-percent/reassign-health",
+      "status": "covered",
+      "title": "比例箭头：每次箭头即提交，取消退出保留；人数取消保留前次健康，剩余池须确认解散"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C21",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL；MOD10 结果合同",
+      "status": "covered",
+      "title": "俘获后取消：俘获先提交再命名重试；确认取消不改实体；俘获取消不撤销先前货池随机"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C22",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL；dk2-rebuild/docs/mod06-final-handoff.md#港口改名",
+      "status": "covered",
+      "title": "港口改名取消恢复旧名并退出父设施，成功名存档往返"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C23",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL；dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#guns",
+      "status": "covered",
+      "title": "炮装备先付款后取消，保留已付炮型与数量"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C24",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL；dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#fortune、guild.countryinfo",
+      "status": "covered",
+      "title": "付费服务的后续取消不退款：占卜伙伴列表、国家情报显示"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C25",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL；dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.treat、pub.recruit",
+      "status": "covered",
+      "title": "酒馆分阶段：请客取消后付款保留气氛；招募全额退款仍设当日位"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C26",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL",
+      "status": "covered",
+      "title": "分阶段提交后存档：已付待交船与已佩戴装备读档后保留并可继续"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-STAGED-CANCEL-C27",
+      "notes": "不适用维度单列。",
+      "reason": "设施/经济业务不读取宿主计时器；宿主计时只在K13呈现层（ACC-M13-INPUT/ACC-X-DEVICE）。模拟时间维度由同族其他用例核验。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-STAGED-CANCEL",
+      "status": "not_applicable",
+      "title": "宿主计时器维度"
+    },
+    {
+      "id": "ACC-X-STAGED-CANCEL-C28",
+      "title": "MENU55取消回父菜单，申请成功后仍回MENU55",
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "中文2F7EC/2F64D/2F6D1；仅当前合成用例及原函数分支。"
+    },
+    {
+      "id": "ACC-X-STAGED-CANCEL-C29",
+      "title": "免税第一/第二确认取消均不扣款、不授予",
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "中文2F7EC/2F64D/2F6D1；仅当前合成用例及原函数分支。"
+    }
+  ],
+  "family": "ACC-X-STAGED-CANCEL"
+}

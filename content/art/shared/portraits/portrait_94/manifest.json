@@ -1,0 +1,195 @@
+{
+  "spec": "docs/art/characters.md",
+  "entity_key": "original:portrait:94",
+  "slug": "portrait_94",
+  "name": "塔法利一世",
+  "original_kao": 94,
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "art_specification_pass": true,
+  "user_visual_acceptance": true,
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "source_modified": true,
+  "processing": "Only alpha<=4 normalized to0, recorded crop and proportional Lanczos contain; raw generation retained unchanged, no anatomical painting.",
+  "source": {
+    "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v2/portrait_94/source_1024.png",
+    "sha256": "e6daf78145062dd988306495a2ed2edd254daaf8375f6148920e1cca0c43223d",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "raw_generation_source": {
+    "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v2/portrait_94/portrait_94_role_r2_b.png",
+    "sha256": "4c23bd7aa253a3bcb575966a4c76f3054ab1f4f6faef909dcac6741a6cdcf570",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "generator": {
+    "model": "qwen-image-2.1-UC-fp8.safetensors",
+    "version": "Qwen-image-2.1 UC fp8",
+    "comfyui_version": "0.38.0",
+    "seed": 7594,
+    "steps": 40,
+    "cfg": 1,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "workflow": "qwen21_t2i.api.json",
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Tafali I, an elderly ill ETHIOPIAN EAST AFRICAN CHRISTIAN KING, about SEVENTY-FIVE YEARS OLD. DEEP DARK BROWN SKIN, African facial features with a broad nose, sunken tired eyes, deeply lined cheeks, short tightly curled white hair and a white beard. Frail bent posture and visible illness, humane dignified face. Wear a traditional ETHIOPIAN WHITE COTTON SHAMMA wrapped around shoulders and torso over a long plain ivory robe, narrow muted woven edge, a simple small wooden Christian cross pendant, modest white royal headwrap. One hand leans on an ordinary wooden walking staff, the other relaxed near torso. Not East Asian, not a Chinese robe, no armor, no young healthy muscular king. One distinct adult character in a1024square transparent image. Medium-distance THREE-QUARTER LENGTH from complete top of head to BOTH UPPER THIGHS, full waist and hips visible. Head near y=12percent, waist y=62percent, hips by y=85percent, silhouette within x15-85percent y6-94percent. Natural five-finger hands, understated film-anime shading matching Joao. No scenery, floor, ground shadow, letters, symbols with writing, watermark, border. The image has an alpha channel and a transparent background.",
+    "references": []
+  },
+  "generation_records": {
+    "intent": {
+      "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v2/portrait_94/portrait_94_role_r2_b.intent.json",
+      "sha256": "441e81569495a6b6e27939418e3435a03a2fd8bfbfb388200b3f0b4be7f4afb9"
+    },
+    "result": {
+      "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v2/portrait_94/portrait_94_role_r2_b.result.json",
+      "sha256": "67dd667d255558dd0984d0ecb8b3a5f49a36207cf17d706d2ff43877e144372c"
+    }
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "40b6c980bc6e83db07a5822e51b54b1a94832e3ccdbda6faf7f2fd69ed5661f0",
+      "alpha_bbox": [
+        120,
+        4,
+        392,
+        508
+      ],
+      "transform": {
+        "alpha_bbox_in_input_crop": [
+          8,
+          3,
+          437,
+          798
+        ],
+        "scaled_size": [
+          272,
+          504
+        ],
+        "scale_x_ratio": [
+          272,
+          429
+        ],
+        "scale_y_ratio": [
+          504,
+          795
+        ],
+        "destination_offset": [
+          120,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "input_crop_box_original_pixels": [
+          270,
+          28,
+          742,
+          826
+        ]
+      },
+      "canvas": [
+        512,
+        512
+      ],
+      "format": "RGBA PNG",
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "face_in_upper_third": true,
+      "face_center_px": [
+        255.36596736596735,
+        94.97358490566037
+      ],
+      "eyes_px": [
+        251.87878787878788,
+        114.94339622641509
+      ]
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "ae99819d324da5f79cf30fa1ca445b9f3566d32d466272d43183ebd9199ed5ac",
+      "alpha_bbox": [
+        4,
+        11,
+        152,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          338,
+          -20,
+          708,
+          350
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "format": "RGBA PNG",
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "mouth_px": [
+        79.3,
+        102.2
+      ],
+      "nose_px": [
+        77.1,
+        92.8
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        73.1,
+        79.7
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "5b9f40271e42c3b8db669caafc72a2b2207c93741a7afaf78e080887826c60c0",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-10-18",
+    "specification_comment": 6248600024,
+    "user_decision_comment": 6248611458,
+    "pr": 257,
+    "approved_revision": "4abdaec5",
+    "merge_commit": "ca1f607130fb1b92e7e404d5e1b407255723e25f"
+  }
+}

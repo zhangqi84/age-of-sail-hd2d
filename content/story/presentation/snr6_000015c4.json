@@ -1,0 +1,97 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:ev6_2",
+      "note": "巴斯拉萧条酒馆，萨莎回头",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 127,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00005A42"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "你有没有哥哥",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 5,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00005A8B"
+    },
+    {
+      "cue": "text",
+      "note": "小时候就分开了",
+      "speaker": {
+        "face": 127,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00005ACA"
+    },
+    {
+      "cue": "text",
+      "note": "说出全名时的停顿",
+      "speaker": {
+        "face": 5,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00005B77"
+    },
+    {
+      "cue": "text",
+      "note": "我是你哥哥",
+      "speaker": {
+        "face": 5,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00005B91"
+    },
+    {
+      "cue": "text",
+      "note": "萨达姆插科打诨缓和气氛",
+      "speaker": {
+        "face": 40,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00005C7B"
+    },
+    {
+      "cue": "text",
+      "note": "看他的眼睛就知道他没说谎",
+      "speaker": {
+        "face": 127,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00005DD5"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR6:000015C4",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

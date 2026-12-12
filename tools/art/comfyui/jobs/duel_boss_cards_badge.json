@@ -1,0 +1,33 @@
+{
+  "_comment": "BOSS 劫掠徽章改罗盘星，种子 25959–25960（#246）。由 make_jobs_boss_cards.py badge 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "boss_pirate_r_plunder_l",
+      "params": {
+        "seed": 25959,
+        "width": 832,
+        "height": 1152,
+        "prompt": "Keep image 1 exactly the same in every detail: the same card frame, illustration, figure, colours, nameplate, text panel and gems. Change only the emblem inside the small round metal badge in the top-right corner: replace the crossed swords with a single raised eight-pointed compass star, in the same metal and the same size. No text.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_plunder_i_s25956.png"
+        ]
+      }
+    },
+    {
+      "id": "boss_pirate_r_plunder_m",
+      "params": {
+        "seed": 25960,
+        "width": 832,
+        "height": 1152,
+        "prompt": "Keep image 1 exactly the same in every detail: the same card frame, illustration, figure, colours, nameplate, text panel and gems. Change only the emblem inside the small round metal badge in the top-right corner: replace the crossed swords with a single raised eight-pointed compass star, in the same metal and the same size. No text.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_plunder_i_s25956.png"
+        ]
+      }
+    }
+  ]
+}

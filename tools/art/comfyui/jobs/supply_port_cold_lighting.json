@@ -1,0 +1,51 @@
+{
+  "_comment": "补给港码头寒带版黄昏、夜晚，各 2 个种子（25310–25313）。由 art_source/facilities/20261031_cold_supply/make_jobs.py 生成。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "supply_port_3_cold_dusk_a",
+      "params": {
+        "seed": 25310,
+        "refs": [
+          "art_source/facilities/20261031_cold_supply/raw/supply_port_3_cold_b_s25301.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, the forest, the pier, the shed, the ship, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows and lamps: golden-hour dusk on a cold northern coast: the low sun near the horizon casts long warm shadows across the pebbles, an orange and violet sky with lit cloud edges above the dark spruce forest, the sea reflects orange light, a lantern at the fishing shed has just been lit. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "supply_port_3_cold_dusk_b",
+      "params": {
+        "seed": 25311,
+        "refs": [
+          "art_source/facilities/20261031_cold_supply/raw/supply_port_3_cold_b_s25301.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, the forest, the pier, the shed, the ship, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows and lamps: golden-hour dusk on a cold northern coast: the low sun near the horizon casts long warm shadows across the pebbles, an orange and violet sky with lit cloud edges above the dark spruce forest, the sea reflects orange light, a lantern at the fishing shed has just been lit. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "supply_port_3_cold_night_a",
+      "params": {
+        "seed": 25312,
+        "refs": [
+          "art_source/facilities/20261031_cold_supply/raw/supply_port_3_cold_b_s25301.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, the forest, the pier, the shed, the ship, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows and lamps: night on a cold northern coast: a deep blue night sky with a moon and many stars, moonlight glitters on the sea and the wet pebbles, a lantern at the fishing shed and a small fire on the shingle beach give warm orange light, the spruce forest is a dark silhouette, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "supply_port_3_cold_night_b",
+      "params": {
+        "seed": 25313,
+        "refs": [
+          "art_source/facilities/20261031_cold_supply/raw/supply_port_3_cold_b_s25301.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, the forest, the pier, the shed, the ship, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows and lamps: night on a cold northern coast: a deep blue night sky with a moon and many stars, moonlight glitters on the sea and the wet pebbles, a lantern at the fishing shed and a small fire on the shingle beach give warm orange light, the spruce forest is a dark silhouette, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+ "format": "music-remaster-v1",
+ "sample_rate": 48000,
+ "channels": 2,
+ "loop_rule": "文件长度等于 loop_end_frame；播放到文件末尾跳回 loop_start_frame。loop_available=false 的曲目只播一次。",
+ "source_rule": "公开仓库仅保留 11 首纯原创配乐（ORIG:*）；原版 D2.MML 的 22 首交响改编曲与剧情配乐由 tools/build_content.py 在玩家本地从正版 DOS 原件生成并合并写入 data/music/remaster/index.json。",
+ "generator": {
+  "soundfont": {
+   "name": "MuseScore_General v0.2 (sf3)",
+   "license": "MIT",
+   "sha256": "5b85b6c2c61d10b2b91cddd41efcce7b25cd31c8271d511c73afafbef20b6fa3"
+  },
+  "encoder": "libvorbis 1.3.7 VBR q0.5，带 LOOPSTART/LOOPLENGTH 注释",
+  "orig_compose_sha256": "685261d7015fe4cc854667bcc57e1282fcd7480c90779bffa324280d32416faa"
+ },
+ "tracks": [
+  {
+   "id": "ORIG:city_africa",
+   "file": "orig_city_africa.ogg",
+   "sha256": "0c525587f99211cd13fc1f68385071008221e2aad29d1c8932356c3a8282fdfb",
+   "frames": 6283667,
+   "loop_available": true,
+   "loop_start_frame": 2094545,
+   "loop_end_frame": 6283667,
+   "scene": "port",
+   "scene_basis": "原创配乐候选表 pool.json（西非 region:5、东非 region:8，与原曲轮换）"
+  },
+  {
+   "id": "ORIG:city_americas",
+   "file": "orig_city_americas.ogg",
+   "sha256": "3263ca9f7c67d4ce60b331f60db5cd6180816bc8d4ab635228e963a0a8bca582",
+   "frames": 5760000,
+   "loop_available": true,
+   "loop_start_frame": 1920000,
+   "loop_end_frame": 5760000,
+   "scene": "port",
+   "scene_basis": "原创配乐候选表 pool.json（加勒比 region:6、南美 region:7，与原曲轮换）"
+  },
+  {
+   "id": "ORIG:city_china",
+   "file": "orig_city_china.ogg",
+   "sha256": "e05e5ee7ec78743f46e37058e89724b703ab8cd68d96a2f08d44d72e366b8b7b",
+   "frames": 9874277,
+   "loop_available": true,
+   "loop_start_frame": 3291429,
+   "loop_end_frame": 9874277,
+   "scene": "port",
+   "scene_basis": "原创配乐候选表 pool.json（东亚中国港 region:12，与原曲轮换）"
+  },
+  {
+   "id": "ORIG:city_india",
+   "file": "orig_city_india.ogg",
+   "sha256": "8871410e0b0f6ef03fc82de083d4338b2a28d30c1b434e96915da475e3e9626f",
+   "frames": 5760000,
+   "loop_available": true,
+   "loop_start_frame": 1920000,
+   "loop_end_frame": 5760000,
+   "scene": "port",
+   "scene_basis": "原创配乐候选表 pool.json（印度 region:10，与原曲轮换）"
+  },
+  {
+   "id": "ORIG:city_japan",
+   "file": "orig_city_japan.ogg",
+   "sha256": "34b83425fb1a038ae86c15908ecffb927ac78fc28b25395288b777cc17bf4dcc",
+   "frames": 7680000,
+   "loop_available": true,
+   "loop_start_frame": 2560000,
+   "loop_end_frame": 7680000,
+   "scene": "port",
+   "scene_basis": "原创配乐候选表 pool.json（堺 port:98、长崎 port:99，与原曲轮换）"
+  },
+  {
+   "id": "ORIG:city_mideast",
+   "file": "orig_city_mideast.ogg",
+   "sha256": "1b6ec313196dc315235d39eca8cdb8177e0899db017409ffeb340672170a58de",
+   "frames": 5529600,
+   "loop_available": true,
+   "loop_start_frame": 1843200,
+   "loop_end_frame": 5529600,
+   "scene": "port",
+   "scene_basis": "原创配乐候选表 pool.json（北非 region:3、奥斯曼 region:4、阿拉伯 region:9，与原曲轮换）"
+  },
+  {
+   "id": "ORIG:city_seasia",
+   "file": "orig_city_seasia.ogg",
+   "sha256": "e025b132fc575fe5479b5eebc80c7adfa483a61e4a00c58d0ac98750b65cf670",
+   "frames": 6912000,
+   "loop_available": true,
+   "loop_start_frame": 2304000,
+   "loop_end_frame": 6912000,
+   "scene": "port",
+   "scene_basis": "原创配乐候选表 pool.json（东南亚 region:11，与原曲轮换）"
+  },
+  {
+   "id": "ORIG:port_market",
+   "file": "orig_port_market.ogg",
+   "sha256": "a163296e44877a35dff23028f1bbe2061828805fc9b33b2a3cb1c7b32f4e202d",
+   "frames": 7975390,
+   "loop_available": true,
+   "loop_start_frame": 2658462,
+   "loop_end_frame": 7975390,
+   "scene": "port",
+   "scene_basis": "原创配乐候选表 pool.json（欧洲港口 request:10，与原曲轮换）"
+  },
+  {
+   "id": "ORIG:port_outpost",
+   "file": "orig_port_outpost.ogg",
+   "sha256": "3163ba293e747576fa23fb702a33e2014e6aaa008db8b4c8e589274365827c26",
+   "frames": 6283665,
+   "loop_available": true,
+   "loop_start_frame": 2094545,
+   "loop_end_frame": 6283665,
+   "scene": "port",
+   "scene_basis": "原创配乐候选表 pool.json（补给港 request:15，与原曲轮换）"
+  },
+  {
+   "id": "ORIG:sea_farwater",
+   "file": "orig_sea_farwater.ogg",
+   "sha256": "230dcc0174bfe28e2bf3082ba519d3c9fb798be67766e82130652a1e19ecd41d",
+   "frames": 7405723,
+   "loop_available": true,
+   "loop_start_frame": 2468571,
+   "loop_end_frame": 7405723,
+   "scene": "sea",
+   "scene_basis": "原创配乐候选表 pool.json（航海 request:4–9，与原曲轮换）"
+  },
+  {
+   "id": "ORIG:sea_tailwind",
+   "file": "orig_sea_tailwind.ogg",
+   "sha256": "22c0d40f83d62dddce8c1f838a66f07136ac9a85b9ad26743bc6ef6b35040673",
+   "frames": 12020845,
+   "loop_available": true,
+   "loop_start_frame": 4006957,
+   "loop_end_frame": 12020845,
+   "scene": "sea",
+   "scene_basis": "原创配乐候选表 pool.json（航海 request:4–9，与原曲轮换）"
+  }
+ ]
+}

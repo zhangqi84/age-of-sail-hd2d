@@ -1,0 +1,120 @@
+{
+  "_comment": "单挑人物 HD-2D 像素精灵：若昂 idle 一帧，A 2.5 头身 / B 4 头身 / C 高分辨率下采样，各 3 个种子（11500 起，#246 登记 11500–11599）。由 art_source/hd2d/duel_px/make_jobs.py 生成。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "style": "This is an RGBA format image with transparency. A single full-body character sprite for a modern HD-2D JRPG in the style of Octopath Traveler and Triangle Strategy: refined high-resolution pixel art, crisp clean dark brown outline, three to four tone shading with clear light from the upper left, small highlights, carefully placed detail pixels on the face, buttons, fabric folds and the sword. Not a 3D render, not a plush toy, not chibi unless asked. The image has an alpha channel and a transparent background, no ground, no shadow, no text.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "duel_px_joao_idle_a_a",
+      "params": {
+        "seed": 11500,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_idle_25.png",
+          "content/art/shared/portraits/joao/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right.png"
+        ],
+        "prompt": "The character is Joao from image 2: a young Portuguese swordsman around eighteen, blond wavy hair to the jaw with a few curls, clear blue-green eyes, a teal doublet with a dark navy collar and three gold frog buttons, a white linen shirt with puffed sleeves, a dark crimson sash over a brown leather belt with a gold buckle, cream trousers, brown leather boots with folded cuffs, a scabbard at his left hip, holding a gold-hilted rapier in his right hand. Colours as in image 3. He stands in a sword duel ready stance exactly like the pose in image 1: body facing right and turned about 25 degrees toward the viewer so his face is visible, sword held forward and low pointing to the right, left hand relaxed back, feet apart, knees slightly bent. Proportions: cute but refined SD proportions, about 2.5 heads tall, large head, compact body, like a classic 16-bit JRPG battle sprite drawn about 96 pixels tall with chunky readable pixels."
+      }
+    },
+    {
+      "id": "duel_px_joao_idle_a_b",
+      "params": {
+        "seed": 11501,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_idle_25.png",
+          "content/art/shared/portraits/joao/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right.png"
+        ],
+        "prompt": "The character is Joao from image 2: a young Portuguese swordsman around eighteen, blond wavy hair to the jaw with a few curls, clear blue-green eyes, a teal doublet with a dark navy collar and three gold frog buttons, a white linen shirt with puffed sleeves, a dark crimson sash over a brown leather belt with a gold buckle, cream trousers, brown leather boots with folded cuffs, a scabbard at his left hip, holding a gold-hilted rapier in his right hand. Colours as in image 3. He stands in a sword duel ready stance exactly like the pose in image 1: body facing right and turned about 25 degrees toward the viewer so his face is visible, sword held forward and low pointing to the right, left hand relaxed back, feet apart, knees slightly bent. Proportions: cute but refined SD proportions, about 2.5 heads tall, large head, compact body, like a classic 16-bit JRPG battle sprite drawn about 96 pixels tall with chunky readable pixels."
+      }
+    },
+    {
+      "id": "duel_px_joao_idle_a_c",
+      "params": {
+        "seed": 11502,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_idle_25.png",
+          "content/art/shared/portraits/joao/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right.png"
+        ],
+        "prompt": "The character is Joao from image 2: a young Portuguese swordsman around eighteen, blond wavy hair to the jaw with a few curls, clear blue-green eyes, a teal doublet with a dark navy collar and three gold frog buttons, a white linen shirt with puffed sleeves, a dark crimson sash over a brown leather belt with a gold buckle, cream trousers, brown leather boots with folded cuffs, a scabbard at his left hip, holding a gold-hilted rapier in his right hand. Colours as in image 3. He stands in a sword duel ready stance exactly like the pose in image 1: body facing right and turned about 25 degrees toward the viewer so his face is visible, sword held forward and low pointing to the right, left hand relaxed back, feet apart, knees slightly bent. Proportions: cute but refined SD proportions, about 2.5 heads tall, large head, compact body, like a classic 16-bit JRPG battle sprite drawn about 96 pixels tall with chunky readable pixels."
+      }
+    },
+    {
+      "id": "duel_px_joao_idle_b_a",
+      "params": {
+        "seed": 11503,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_idle_25.png",
+          "content/art/shared/portraits/joao/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right.png"
+        ],
+        "prompt": "The character is Joao from image 2: a young Portuguese swordsman around eighteen, blond wavy hair to the jaw with a few curls, clear blue-green eyes, a teal doublet with a dark navy collar and three gold frog buttons, a white linen shirt with puffed sleeves, a dark crimson sash over a brown leather belt with a gold buckle, cream trousers, brown leather boots with folded cuffs, a scabbard at his left hip, holding a gold-hilted rapier in his right hand. Colours as in image 3. He stands in a sword duel ready stance exactly like the pose in image 1: body facing right and turned about 25 degrees toward the viewer so his face is visible, sword held forward and low pointing to the right, left hand relaxed back, feet apart, knees slightly bent. Proportions: about 4 heads tall, slim youthful body, like an Octopath Traveler character sprite drawn about 160 pixels tall, every pixel deliberate."
+      }
+    },
+    {
+      "id": "duel_px_joao_idle_b_b",
+      "params": {
+        "seed": 11504,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_idle_25.png",
+          "content/art/shared/portraits/joao/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right.png"
+        ],
+        "prompt": "The character is Joao from image 2: a young Portuguese swordsman around eighteen, blond wavy hair to the jaw with a few curls, clear blue-green eyes, a teal doublet with a dark navy collar and three gold frog buttons, a white linen shirt with puffed sleeves, a dark crimson sash over a brown leather belt with a gold buckle, cream trousers, brown leather boots with folded cuffs, a scabbard at his left hip, holding a gold-hilted rapier in his right hand. Colours as in image 3. He stands in a sword duel ready stance exactly like the pose in image 1: body facing right and turned about 25 degrees toward the viewer so his face is visible, sword held forward and low pointing to the right, left hand relaxed back, feet apart, knees slightly bent. Proportions: about 4 heads tall, slim youthful body, like an Octopath Traveler character sprite drawn about 160 pixels tall, every pixel deliberate."
+      }
+    },
+    {
+      "id": "duel_px_joao_idle_b_c",
+      "params": {
+        "seed": 11505,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_idle_25.png",
+          "content/art/shared/portraits/joao/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right.png"
+        ],
+        "prompt": "The character is Joao from image 2: a young Portuguese swordsman around eighteen, blond wavy hair to the jaw with a few curls, clear blue-green eyes, a teal doublet with a dark navy collar and three gold frog buttons, a white linen shirt with puffed sleeves, a dark crimson sash over a brown leather belt with a gold buckle, cream trousers, brown leather boots with folded cuffs, a scabbard at his left hip, holding a gold-hilted rapier in his right hand. Colours as in image 3. He stands in a sword duel ready stance exactly like the pose in image 1: body facing right and turned about 25 degrees toward the viewer so his face is visible, sword held forward and low pointing to the right, left hand relaxed back, feet apart, knees slightly bent. Proportions: about 4 heads tall, slim youthful body, like an Octopath Traveler character sprite drawn about 160 pixels tall, every pixel deliberate."
+      }
+    },
+    {
+      "id": "duel_px_joao_idle_c_a",
+      "params": {
+        "seed": 11506,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_idle_25.png",
+          "content/art/shared/portraits/joao/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right.png"
+        ],
+        "prompt": "The character is Joao from image 2: a young Portuguese swordsman around eighteen, blond wavy hair to the jaw with a few curls, clear blue-green eyes, a teal doublet with a dark navy collar and three gold frog buttons, a white linen shirt with puffed sleeves, a dark crimson sash over a brown leather belt with a gold buckle, cream trousers, brown leather boots with folded cuffs, a scabbard at his left hip, holding a gold-hilted rapier in his right hand. Colours as in image 3. He stands in a sword duel ready stance exactly like the pose in image 1: body facing right and turned about 25 degrees toward the viewer so his face is visible, sword held forward and low pointing to the right, left hand relaxed back, feet apart, knees slightly bent. Proportions: about 5 heads tall, natural youthful body, a high-resolution detailed pixel art painting with rich shading and fine detail, later reduced to about 200 pixels tall."
+      }
+    },
+    {
+      "id": "duel_px_joao_idle_c_b",
+      "params": {
+        "seed": 11507,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_idle_25.png",
+          "content/art/shared/portraits/joao/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right.png"
+        ],
+        "prompt": "The character is Joao from image 2: a young Portuguese swordsman around eighteen, blond wavy hair to the jaw with a few curls, clear blue-green eyes, a teal doublet with a dark navy collar and three gold frog buttons, a white linen shirt with puffed sleeves, a dark crimson sash over a brown leather belt with a gold buckle, cream trousers, brown leather boots with folded cuffs, a scabbard at his left hip, holding a gold-hilted rapier in his right hand. Colours as in image 3. He stands in a sword duel ready stance exactly like the pose in image 1: body facing right and turned about 25 degrees toward the viewer so his face is visible, sword held forward and low pointing to the right, left hand relaxed back, feet apart, knees slightly bent. Proportions: about 5 heads tall, natural youthful body, a high-resolution detailed pixel art painting with rich shading and fine detail, later reduced to about 200 pixels tall."
+      }
+    },
+    {
+      "id": "duel_px_joao_idle_c_c",
+      "params": {
+        "seed": 11508,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_idle_25.png",
+          "content/art/shared/portraits/joao/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right.png"
+        ],
+        "prompt": "The character is Joao from image 2: a young Portuguese swordsman around eighteen, blond wavy hair to the jaw with a few curls, clear blue-green eyes, a teal doublet with a dark navy collar and three gold frog buttons, a white linen shirt with puffed sleeves, a dark crimson sash over a brown leather belt with a gold buckle, cream trousers, brown leather boots with folded cuffs, a scabbard at his left hip, holding a gold-hilted rapier in his right hand. Colours as in image 3. He stands in a sword duel ready stance exactly like the pose in image 1: body facing right and turned about 25 degrees toward the viewer so his face is visible, sword held forward and low pointing to the right, left hand relaxed back, feet apart, knees slightly bent. Proportions: about 5 heads tall, natural youthful body, a high-resolution detailed pixel art painting with rich shading and fine detail, later reduced to about 200 pixels tall."
+      }
+    }
+  ]
+}

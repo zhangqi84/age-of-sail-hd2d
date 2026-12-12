@@ -1,0 +1,320 @@
+{
+  "spec": "docs/art/hd2d-battle-coast-paintings.md",
+  "path_basis": "manifest_directory",
+  "biome": "arid",
+  "assets": {
+    "east_v1": {
+      "id": "hd2d:battle:coast:arid:east:v1",
+      "direction": "east",
+      "variant": "v1",
+      "file": "east_v1.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "5f3b860cc7fe19a6ac0facf9668580fff0fd20e06084f9d208f3d078fa2d22e7",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_arid_east_bv1_a_s22500.png",
+        "sha256": "2cfdb0b7ead9676945649aca9fe04cecbf3b237561dfbbfe894200135d1d2cbd",
+        "seed": 22500,
+        "guide": "art_source/hd2d/battle_coast/guides/arid_east_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "east_v2": {
+      "id": "hd2d:battle:coast:arid:east:v2",
+      "direction": "east",
+      "variant": "v2",
+      "file": "east_v2.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "e969c04cdfc7e2dfc372211752c57433fe7b30806966c01392af0b69b3f41a5d",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_arid_east_bv2_a_s22502.png",
+        "sha256": "71fbff418a78bd589e79208fa56534ef7a4dd56579f719a7cc6bf4eafdff04b7",
+        "seed": 22502,
+        "guide": "art_source/hd2d/battle_coast/guides/arid_east_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "east_v3": {
+      "id": "hd2d:battle:coast:arid:east:v3",
+      "direction": "east",
+      "variant": "v3",
+      "file": "east_v3.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "129b2099ff43645278d914330d0f1822a858cebb2f2f9a3716b6df039b2bebec",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_arid_east_bv3_a_s22504.png",
+        "sha256": "854d5b010cb0e3358b8481dee3464f9de00c47a6686b3ca3a6f1eae2f29dfe31",
+        "seed": 22504,
+        "guide": "art_source/hd2d/battle_coast/guides/arid_east_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "north_v1": {
+      "id": "hd2d:battle:coast:arid:north:v1",
+      "direction": "north",
+      "variant": "v1",
+      "file": "north_v1.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "aff131e22ba4e70c648dc8def0ef94779ad7d34b0d5a20bca0554db7c15b4424",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_arid_north_bv1_a_s22512.png",
+        "sha256": "1e55af8440e98e9140d7c99ced46c01420ac19c29399257209bd4b890b121923",
+        "seed": 22512,
+        "guide": "art_source/hd2d/battle_coast/guides/arid_north_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "north_v2": {
+      "id": "hd2d:battle:coast:arid:north:v2",
+      "direction": "north",
+      "variant": "v2",
+      "file": "north_v2.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "5129a67a49e1a89dcb3b0dbe60ea357d2a73371135d68fb85b45516826fb3b35",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_arid_north_bv2_a_s22514.png",
+        "sha256": "a6fc47800084ddbaa21e5c90ac144f1d877d0711a6b28a85afe5c4e330c88af4",
+        "seed": 22514,
+        "guide": "art_source/hd2d/battle_coast/guides/arid_north_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": -0.25
+    },
+    "north_v3": {
+      "id": "hd2d:battle:coast:arid:north:v3",
+      "direction": "north",
+      "variant": "v3",
+      "file": "north_v3.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "b6a3259a3642db28fcdfb4b16afe40a59d6ff5a653a374db7973e0da763f0147",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_arid_north_bv3_a_s22516.png",
+        "sha256": "b7dbbfdb84122c568af22feb175a9a8d504ae3e88d0a03c2b6562a02a8e47de4",
+        "seed": 22516,
+        "guide": "art_source/hd2d/battle_coast/guides/arid_north_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v1": {
+      "id": "hd2d:battle:coast:arid:south:v1",
+      "direction": "south",
+      "variant": "v1",
+      "file": "south_v1.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "b5907603ebcc1784a5d082aa2dd2862458acee7cd196c40c2e90d1ade25165c7",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_arid_south_bv1_b_s22519.png",
+        "sha256": "e9d216f0bca57bdaa65fd810fe2de58e4f2f9ea1fb00b957cec03bafc968d434",
+        "seed": 22519,
+        "guide": "art_source/hd2d/battle_coast/guides/arid_south_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v2": {
+      "id": "hd2d:battle:coast:arid:south:v2",
+      "direction": "south",
+      "variant": "v2",
+      "file": "south_v2.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "0a7de448a4d227996d7f083cd231811fdd1c4b866c18e797d895fe600cdc383d",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_arid_south_bv2_a_s22520.png",
+        "sha256": "ae7c801fc4ff108c93efd15f517606a11c5c77c24c91ba6bca9aafc9656491f0",
+        "seed": 22520,
+        "guide": "art_source/hd2d/battle_coast/guides/arid_south_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v3": {
+      "id": "hd2d:battle:coast:arid:south:v3",
+      "direction": "south",
+      "variant": "v3",
+      "file": "south_v3.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "4fe984697e3cf4b1bb66a064ff815c8ed26308a494bb613b8ba5a054048cf9b9",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_arid_south_bv3_a_s22522.png",
+        "sha256": "4781c30953c0206bd1a087337872efe31be75fd0fd697d878e4a5e0cd58a76ee",
+        "seed": 22522,
+        "guide": "art_source/hd2d/battle_coast/guides/arid_south_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "west_v1": {
+      "id": "hd2d:battle:coast:arid:west:v1",
+      "direction": "west",
+      "variant": "v1",
+      "file": "west_v1.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "198a658af6305ba08d6533e626a92eb9138a329c49066e18b2dffe38a4a11418",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_arid_west_bv1_a_s22506.png",
+        "sha256": "735852ad05e4f5ce27f8a8b536b349dba111183d972eeccceffdd0b35c83c872",
+        "seed": 22506,
+        "guide": "art_source/hd2d/battle_coast/guides/arid_west_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "west_v2": {
+      "id": "hd2d:battle:coast:arid:west:v2",
+      "direction": "west",
+      "variant": "v2",
+      "file": "west_v2.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "8036b70b40091cd99669df39ed658abbe5c445a51fd0bae813d45d109475f905",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_arid_west_bv2_b_s22509.png",
+        "sha256": "98d3fa50bbc1dd8c192ff39fa86084ab6de2c8e140e985a7f91c7dde44ab28c6",
+        "seed": 22509,
+        "guide": "art_source/hd2d/battle_coast/guides/arid_west_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "west_v3": {
+      "id": "hd2d:battle:coast:arid:west:v3",
+      "direction": "west",
+      "variant": "v3",
+      "file": "west_v3.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "1e195c3b399ba2b8ee3e7a0a557aafb1eee9a39157c544c7835431af09568fde",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_arid_west_bv3_a_s22510.png",
+        "sha256": "9f3ad38b1234db0be54c04c20d04625f463855cfd5c5ec7c69035ae244280fe0",
+        "seed": 22510,
+        "guide": "art_source/hd2d/battle_coast/guides/arid_west_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    }
+  }
+}

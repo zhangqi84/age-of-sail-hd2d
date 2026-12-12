@@ -1,0 +1,79 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "夜港：卡特琳娜决意夺一条船",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00001FE3"
+    },
+    {
+      "cue": "text",
+      "note": "挟持桑多上船，紧张配乐",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000020AD"
+    },
+    {
+      "cue": "text",
+      "note": "桑多主动入伙，气氛反转",
+      "speaker": {
+        "face": 34,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00002149"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa2_2",
+      "note": "旗舰命名“瑞贝尔”：升帆、夜出塞维尔港",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000021E1"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "桑多：反叛之名正适合女海盗",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 34,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00002206"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR2:000004A7",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

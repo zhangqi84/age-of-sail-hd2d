@@ -1,0 +1,751 @@
+{
+  "duel_rules": "classic",
+  "expect": {},
+  "hero": 0,
+  "mode": "route",
+  "name": "natural_joao",
+  "policy": {},
+  "provenance": "口径 A 纯自然抽样（docs/validation/natural-clear-a.md）：步骤与航行版 sail_joao 相同，港口之间真实航海；growth = natural 时各步 construct 不施加，只当作剧情门槛的目标值，由推进器按玩家打法（贸易、瞭望与报告、袭击舰队）自然积累，预算内没攒到才补构造并记为卡点。",
+  "seed": 231,
+  "steps": [
+    {
+      "at": "town",
+      "port": 0,
+      "building": 7,
+      "expect": [
+        "SNR1:00000032"
+      ],
+      "note": "航行版开局：若昂开局没有船（初态主角舰队为空），里斯本（0 号港）开局教学按旗标顺序推进：SNR1:32（7 号设施，flag_0，0x25C 预留 5 型船）→ SNR1:42（2 号设施，flag_3，0x5CD 编入船队）→ SNR1:3E（10 号设施，flag_2）→ SNR1:36（1 号酒馆，flag_5，给 1000 金）→ 夜里再访 SNR1:32（0x7A 读当前时刻，flag_5 已置且 tick >= 66 才置 flag_1）。flag_1 未置时酒馆事件以 f8 截断、无法招募水手；港务所 SNR1:46 检查以上旗标后才放行出港。传送版不出港，未走这些步骤"
+    },
+    {
+      "at": "town",
+      "port": 0,
+      "building": 2,
+      "expect": [
+        "SNR1:00000042"
+      ]
+    },
+    {
+      "at": "town",
+      "port": 0,
+      "building": 10,
+      "expect": [
+        "SNR1:0000003E"
+      ]
+    },
+    {
+      "at": "town",
+      "port": 0,
+      "building": 1,
+      "expect": [
+        "SNR1:00000036"
+      ]
+    },
+    {
+      "at": "town",
+      "port": 0,
+      "building": 7,
+      "calendar": {
+        "tick": [
+          66,
+          71
+        ]
+      },
+      "expect": [
+        "SNR1:00000032"
+      ]
+    },
+    {
+      "at": "sea",
+      "construct": [
+        {
+          "field": "money",
+          "value": 50000,
+          "reason": "口径 B 以构造代替贸易积累：若昂开局现金 0，开局教学给 1000 金，招募水手后只剩约 960，出海后买不起粮食"
+        }
+      ],
+      "day": 1,
+      "expect": [
+        "SNR1:00000056"
+      ],
+      "stage_after": "0.1"
+    },
+    {
+      "at": "sea",
+      "day": 3,
+      "expect": [
+        "SNR1:0000086E"
+      ],
+      "stage_after": "1.0"
+    },
+    {
+      "at": "town",
+      "building": 3,
+      "construct": [
+        {
+          "field": "hero_fame.adventure",
+          "reason": "1.0 推进要求冒险名声 >= 2000",
+          "value": 2000
+        }
+      ],
+      "expect": [
+        "SNR1:00000932"
+      ],
+      "port": 1,
+      "stage_after": "1.1"
+    },
+    {
+      "at": "town",
+      "building": 1,
+      "calendar": {
+        "tick": [
+          24,
+          51
+        ]
+      },
+      "expect": [
+        "SNR1:000009B9"
+      ],
+      "port": 8
+    },
+    {
+      "at": "town",
+      "building": 2,
+      "expect": [
+        "SNR1:000009CD"
+      ],
+      "port": 8
+    },
+    {
+      "at": "town",
+      "building": 3,
+      "expect": [
+        "SNR1:000009C5"
+      ],
+      "port": 8,
+      "stage_after": "1.2"
+    },
+    {
+      "at": "town",
+      "building": 7,
+      "expect": [
+        "SNR1:00000D8E"
+      ],
+      "port": 0
+    },
+    {
+      "at": "town",
+      "building": 5,
+      "expect": [
+        "SNR1:00000D96"
+      ],
+      "port": 0
+    },
+    {
+      "at": "town",
+      "building": 7,
+      "expect": [
+        "SNR1:00000D8E"
+      ],
+      "port": 0
+    },
+    {
+      "at": "town",
+      "building": 3,
+      "expect": [
+        "SNR1:00000D92"
+      ],
+      "port": 0
+    },
+    {
+      "at": "sea",
+      "day": 1,
+      "expect": [
+        "SNR1:00000D9E"
+      ],
+      "stage_after": "2.0"
+    },
+    {
+      "at": "town",
+      "building": 3,
+      "construct": [
+        {
+          "field": "hero_fame.adventure",
+          "reason": "2.0 推进要求冒险名声 >= 8000",
+          "value": 8000
+        }
+      ],
+      "expect": [
+        "SNR1:000012CD"
+      ],
+      "port": 1,
+      "stage_after": "2.1"
+    },
+    {
+      "at": "town",
+      "building": 1,
+      "expect": [
+        "SNR1:00001392"
+      ],
+      "port": 8
+    },
+    {
+      "at": "town",
+      "building": 1,
+      "expect": [
+        "SNR1:00001392"
+      ],
+      "port": 13,
+      "repeat": {
+        "max": 20,
+        "ports": [
+          13,
+          8
+        ],
+        "until": {
+          "flag": 1
+        }
+      }
+    },
+    {
+      "at": "town",
+      "building": 3,
+      "expect": [
+        "SNR1:00001396"
+      ],
+      "port": 1
+    },
+    {
+      "at": "sea",
+      "day": 1,
+      "expect": [
+        "SNR1:0000139E"
+      ],
+      "stage_after": "2.2"
+    },
+    {
+      "at": "town",
+      "building": 1,
+      "expect": [
+        "SNR1:0000156E"
+      ],
+      "port": 8
+    },
+    {
+      "at": "town",
+      "building": 1,
+      "expect": [
+        "SNR1:0000156E"
+      ],
+      "port": 13,
+      "repeat": {
+        "max": 20,
+        "ports": [
+          13,
+          8
+        ],
+        "until": {
+          "flag": 1
+        }
+      }
+    },
+    {
+      "at": "town",
+      "construct": [
+        {
+          "field": "hero.swordplay",
+          "value": 100,
+          "reason": "海战构造：10 号舰队来袭（第 28 步）会对若昂发起单挑，开局剑术不足会输掉单挑（结果 7）"
+        },
+        {
+          "field": "hero.battle_level",
+          "value": 100,
+          "reason": "海战构造：同上，单挑用战斗等级（战斗等级 50 时仍输掉单挑）"
+        },
+        {
+          "field": "hero.equip",
+          "value": 11,
+          "reason": "海战构造：同上，经既有装备服务装备 30 级剑（同第 60 步决战构造）"
+        },
+        {
+          "field": "hero.equip",
+          "value": 19,
+          "reason": "海战构造：同上，经既有装备服务装备 40 级护甲（同第 60 步决战构造）"
+        }
+      ],
+      "building": 3,
+      "expect": [
+        "SNR1:00001572"
+      ],
+      "port": 8
+    },
+    {
+      "at": "wait",
+      "days": 60
+    },
+    {
+      "at": "sea",
+      "day": 1,
+      "expect": [
+        "SNR1:0000157A"
+      ],
+      "stage_after": "2.3"
+    },
+    {
+      "at": "town",
+      "building": 3,
+      "expect": [
+        "SNR1:00001750"
+      ],
+      "port": 8,
+      "stage_after": "2.4",
+      "note": "航行版：港务所入口 SNR1:1750 不限港口，在 8 号港触发（原传送版去 1 号港）；随后在 8 号港内等候再出港迎战 10 号舰队"
+    },
+    {
+      "at": "wait",
+      "days": 60
+    },
+    {
+      "at": "battle",
+      "expect": [
+        "SNR1:000017D3",
+        "SNR1:00001814"
+      ],
+      "fleet_slot": 10,
+      "initiator": "enemy",
+      "stage_after": "2.6",
+      "tactic": "retreat",
+      "construct": [
+        {
+          "field": "party.hire",
+          "reason": "#254路线战前合法雇用一名酒馆待聘者作船长",
+          "value": 1
+        },
+        {
+          "ammunition": 50,
+          "count": 1,
+          "field": "fleet.add_ship",
+          "reason": "#254路线原先通过传送越过买船，补玩家合法22型船以进入战前入口；不构造NPC船",
+          "value": 22
+        }
+      ],
+      "calendar": {
+        "tick": [
+          47,
+          49
+        ]
+      },
+      "note": "航行版（A+C，推进器选择，原版随机未改）：10 号舰队在 8 号港外等候，出港即来袭。tick 27 出港时开战，撤退途中旗舰（5 型小船，耐久 30）被击毁（结果 5，试过拿到 2.4 当刻、等 60/61 天三种出港日）；改在 tick 47–49 出港，傍晚开战撤退撑到收兵（与此前跑通时 tick 51 开战相同）。2.4 后港内等 60 天沿用此前跑通的顺序"
+    },
+    {
+      "at": "town",
+      "building": 1,
+      "port": 8,
+      "stage_after": "2.7"
+    },
+    {
+      "at": "town",
+      "building": 1,
+      "port": 0,
+      "stage_after": "2.8"
+    },
+    {
+      "at": "visit",
+      "port": 0,
+      "building": 2,
+      "answers": {
+        "facility.shipyard": [
+          3,
+          4,
+          -1
+        ],
+        "shipyard.sell.ship": [
+          4696,
+          -1
+        ],
+        "shipyard.sell.flagship": [
+          "ship_best"
+        ],
+        "shipyard.remodel": [
+          0,
+          -1
+        ],
+        "shipyard.remodel.ship": [
+          "ship_best",
+          -1
+        ],
+        "shipyard.figurehead": [
+          6,
+          -1
+        ]
+      },
+      "note": "推进器策略（同恩斯特第 3 步）：第 32 步要从 0 号港远航 76 号港（约 1100 格，绕非洲），开局 5 型小船（耐久 30）在途中被暴风击沉（GAME_OVER 0x18）；在 0 号港造船厂卖掉 5 型小船、主角改乘第 28 步构造的 22 型船，并装 6 级船首像压低暴风准入"
+    },
+    {
+      "at": "town",
+      "building": 1,
+      "port": 76,
+      "stage_after": "2.9"
+    },
+    {
+      "at": "town",
+      "building": 4,
+      "port": 2,
+      "stage_after": "3.0"
+    },
+    {
+      "at": "sea",
+      "construct": [
+        {
+          "field": "hero_fame.adventure",
+          "reason": "SNR1:1D97与1E1C均要求冒险名声>=16000",
+          "value": 16000
+        }
+      ],
+      "day": 5,
+      "stage_after": "3.1"
+    },
+    {
+      "at": "town",
+      "building": 11,
+      "port": 74,
+      "stage_after": "3.2"
+    },
+    {
+      "at": "town",
+      "building": 10,
+      "port": 74,
+      "stage_after": "3.3"
+    },
+    {
+      "at": "town",
+      "building": 7,
+      "port": 74,
+      "stage_after": "3.4"
+    },
+    {
+      "at": "town",
+      "building": 11,
+      "port": 74,
+      "stage_after": "3.5"
+    },
+    {
+      "at": "town",
+      "building": 7,
+      "port": 0,
+      "stage_after": "3.6",
+      "construct": [
+        {
+          "field": "money",
+          "value": 100000,
+          "reason": "口径 B 以构造代替贸易积累：第 32–35 步往返 0、76、2、74 号港等远洋航线（单程 30–40 天）已把现金用到 11，第 39 步从 74 号港回 0 号港（约 1000 格）途中买不起食水"
+        }
+      ]
+    },
+    {
+      "at": "town",
+      "building": 7,
+      "port": 74
+    },
+    {
+      "at": "wait",
+      "days": 40
+    },
+    {
+      "at": "town",
+      "building": 7,
+      "port": 74,
+      "stage_after": "3.7",
+      "calendar": {
+        "day": [
+          10,
+          28
+        ]
+      },
+      "note": "SNR1:2375 首访记下“当月+1”，再访要求已到该月且日 >= 10（0x241C）；航行版等 40 天后为 3 日，在港内等到 10 日再访"
+    },
+    {
+      "at": "town",
+      "building": 7,
+      "port": 74,
+      "stage_after": "3.8"
+    },
+    {
+      "at": "town",
+      "building": 3,
+      "port": 74,
+      "stage_after": "3.9"
+    },
+    {
+      "at": "battle",
+      "construct": [
+        {
+          "field": "party.hire",
+          "reason": "#264跨月后原借用船已失活且party为空，战前合法招募新船长",
+          "value": 1
+        },
+        {
+          "ammunition": 50,
+          "count": 1,
+          "field": "fleet.add_ship",
+          "reason": "#264跨月后原玩家船crew0/activity0；经ShipRules.acquire补玩家现役22型船，不改NPC",
+          "value": 22
+        }
+      ],
+      "fleet_slot": 25,
+      "initiator": "enemy",
+      "stage_after": "3.10",
+      "tactic": "retreat"
+    },
+    {
+      "at": "battle",
+      "battle_tick": 26,
+      "construct": [
+        {
+          "field": "party.hire",
+          "reason": "#264第二次剧情战前合法雇用新船长，防止上一场失船后无现役船",
+          "value": 1
+        },
+        {
+          "ammunition": 50,
+          "count": 1,
+          "field": "fleet.add_ship",
+          "reason": "#264第二次剧情战前通过ShipRules.acquire合法补玩家船；不改NPC；船长用本步招来的航海者：默认会让 70 号同行者任船长，长崎入口 SNR1:2CEB 要求 70 号不是船长，剧情停在 4.1（RC-214）",
+          "value": 22,
+          "captain": "hired"
+        }
+      ],
+      "fleet_slot": 26,
+      "initiator": "enemy",
+      "stage_after": "3.12",
+      "tactic": "retreat"
+    },
+    {
+      "at": "town",
+      "building": 11,
+      "port": 74,
+      "stage_after": "3.13"
+    },
+    {
+      "at": "town",
+      "building": 7,
+      "port": 74,
+      "stage_after": "3.14"
+    },
+    {
+      "at": "town",
+      "building": 3,
+      "port": 74,
+      "stage_after": "4.0"
+    },
+    {
+      "at": "town",
+      "building": 1,
+      "construct": [
+        {
+          "field": "hero_fame.adventure",
+          "reason": "SNR1:2C59要求冒险名声>=30000",
+          "value": 30000
+        }
+      ],
+      "port": 8,
+      "stage_after": "4.1"
+    },
+    {
+      "at": "town",
+      "building": 3,
+      "port": 99,
+      "stage_after": "5.0"
+    },
+    {
+      "at": "town",
+      "building": 11,
+      "construct": [
+        {
+          "field": "hero_fame.adventure",
+          "reason": "SNR1:2EEE要求冒险名声>=40000",
+          "value": 40000
+        }
+      ],
+      "port": 99,
+      "stage_after": "5.1"
+    },
+    {
+      "at": "town",
+      "building": 6,
+      "port": 0,
+      "stage_after": "5.2"
+    },
+    {
+      "at": "town",
+      "building": 7,
+      "port": 98,
+      "stage_after": "5.3"
+    },
+    {
+      "at": "town",
+      "building": 11,
+      "calendar": {
+        "tick": [
+          24,
+          50
+        ]
+      },
+      "port": 42,
+      "repeat": {
+        "max": 100,
+        "ports": [
+          42,
+          43
+        ],
+        "until": {
+          "flag": 0
+        }
+      }
+    },
+    {
+      "at": "town",
+      "building": 1,
+      "construct": [
+        {
+          "field": "hero.swordplay",
+          "reason": "#264剧情E8单挑的合法剑术成长构造",
+          "value": 100
+        },
+        {
+          "field": "hero.battle_level",
+          "reason": "#264剧情E8单挑的合法战斗等级成长构造",
+          "value": 100
+        }
+      ],
+      "port": 42,
+      "stage_after": "5.4"
+    },
+    {
+      "at": "town",
+      "building": 3,
+      "port": 42,
+      "stage_after": "5.5"
+    },
+    {
+      "at": "wait",
+      "days": 1
+    },
+    {
+      "at": "battle",
+      "battle_tick": 36,
+      "construct": [
+        {
+          "field": "party.hire",
+          "reason": "#264决战前合法招募船长",
+          "value": 1
+        },
+        {
+          "ammunition": 50,
+          "count": 1,
+          "field": "fleet.add_ship",
+          "reason": "#264决战前合法补玩家船",
+          "value": 22
+        }
+      ],
+      "fleet_slot": 15,
+      "initiator": "enemy",
+      "stage_after": "5.6",
+      "tactic": "retreat",
+      "calendar": {
+        "tick": [
+          25,
+          44
+        ]
+      },
+      "note": "航行版：42 号港港务所 SNR1:359F 只在“日期不同于记下的那天”且 tick 25..44 时放行出港（0x35B4..0x35E2），否则 f8 截断；先在港内等 1 天，再在该时段出港"
+    },
+    {
+      "answers": {
+        "combat.cargo.item": -1,
+        "combat.cargo.ship": -1
+      },
+      "at": "battle",
+      "battle_tick": 36,
+      "construct": [
+        {
+          "field": "money",
+          "reason": "#264决战整备与工资合法资金构造",
+          "value": 1000000
+        },
+        {
+          "field": "party.hire",
+          "reason": "#264决战前合法招募6名待聘船长（航行版此前已有4艘现役船）",
+          "value": 6
+        },
+        {
+          "ammunition": 100,
+          "count": 6,
+          "field": "fleet.add_ship",
+          "reason": "#264决战前合法扩充6艘22型玩家船，现役总计10艘（航行版此前已有4艘）",
+          "value": 22
+        },
+        {
+          "field": "fleet.armament",
+          "value": 7,
+          "ammunition": 100,
+          "reason": "海战前整备：每艘现役船补满船员、装满 7 型火炮、弹药补到 100（不超过货舱空间）、耐久修到耐久上限（耐久上限不改）；航行版远航前把船员解雇到最低船员数的 5/4，决战前需补满"
+        },
+        {
+          "field": "hero.leadership",
+          "reason": "#264决战前主角合法成长上限构造；经岗位服务任旗舰后用于实际战斗",
+          "value": 100
+        },
+        {
+          "field": "hero.seamanship",
+          "reason": "#264决战前主角合法成长上限构造；经岗位服务任旗舰后用于实际战斗",
+          "value": 100
+        },
+        {
+          "field": "hero.courage",
+          "reason": "#264决战前主角合法成长上限构造；经岗位服务任旗舰后用于实际战斗",
+          "value": 100
+        },
+        {
+          "field": "hero.luck",
+          "reason": "#264决战前主角合法成长上限构造；经岗位服务任旗舰后用于实际战斗",
+          "value": 100
+        },
+        {
+          "field": "hero.nav_level",
+          "reason": "#264决战前主角合法成长上限构造；经岗位服务任旗舰后用于实际战斗",
+          "value": 100
+        },
+        {
+          "field": "fleet.flagship",
+          "reason": "#264经既有FleetService.assign_post让主角合法指挥玩家现役槽0，使用此前合法成长；不改敌方",
+          "value": 0
+        },
+        {
+          "field": "hero.equip",
+          "reason": "#264决战前经既有装备服务装备30级剑",
+          "value": 11
+        },
+        {
+          "field": "hero.equip",
+          "reason": "#264决战前经既有装备服务装备40级护甲",
+          "value": 19
+        }
+      ],
+      "fleet_slot": 60,
+      "initiator": "player",
+      "stage_after": "5.7",
+      "tactic": "duel"
+    },
+    {
+      "at": "town",
+      "building": 7,
+      "expect": [
+        "SNR1:00003C1F"
+      ],
+      "port": 0
+    }
+  ],
+  "travel": "sail",
+  "growth": "natural"
+}

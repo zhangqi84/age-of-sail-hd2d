@@ -1,0 +1,378 @@
+{
+  "spec": "docs/art/hd2d-city.md 第 4.6 节",
+  "region": "islamic",
+  "source": "44° Blender 底图 + Qwen 重绘待机（tools/art/comfyui/jobs/npc_all_pitch44.json）；路人走路为 H3 图生视频抽帧（art_source/hd2d/npc/h3_walk.py），站桩为 build_npc.py；汇总脚本 art_source/hd2d/npc/assemble44.py",
+  "canvas": [
+    66,
+    66
+  ],
+  "anchor": [
+    32.5,
+    57
+  ],
+  "outline_rgb": [
+    66,
+    40,
+    21
+  ],
+  "alpha_values": [
+    0,
+    255
+  ],
+  "segments": {
+    "hd2d:npc:islamic:guard:idle:down": {
+      "dir": "guard/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "3e71dad62929757358588be1efb59f6b95afc4dfb95336a1c267b7fb27c69432",
+        "7b32114edda3aec1cb735a38a4e016062cb8925ab4aa430d6108b29690d57171",
+        "7b32114edda3aec1cb735a38a4e016062cb8925ab4aa430d6108b29690d57171",
+        "3e71dad62929757358588be1efb59f6b95afc4dfb95336a1c267b7fb27c69432"
+      ]
+    },
+    "hd2d:npc:islamic:stand_0:idle:down": {
+      "dir": "stand_0/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "9911c4b2311fb5c0cd5ff90be4fd26e8c9ca78bdc2b1eb729529ce76aca0fd02",
+        "f18896251be7a4b13d6f3d1efdd013c7cde1a93d69528a003a79dfd2d029bbf3",
+        "f18896251be7a4b13d6f3d1efdd013c7cde1a93d69528a003a79dfd2d029bbf3",
+        "9911c4b2311fb5c0cd5ff90be4fd26e8c9ca78bdc2b1eb729529ce76aca0fd02"
+      ]
+    },
+    "hd2d:npc:islamic:stand_1:idle:down": {
+      "dir": "stand_1/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "fea33f0914aea413de9a28701ee6eee5b1226f46191f100663b7a42997d968f7",
+        "6d0a0233333f42951314055a965477602459f879f6674d35665263608d698768",
+        "6d0a0233333f42951314055a965477602459f879f6674d35665263608d698768",
+        "fea33f0914aea413de9a28701ee6eee5b1226f46191f100663b7a42997d968f7"
+      ],
+      "source": "RC-072：原版 m006 第 18、19 帧为坐着的黑狗；Qwen 重绘（tools/art/comfyui/jobs/npc_stand1_dog_r2.json，种子 24419）→ art_source/hd2d/npc/dog/build_dog.py，九区共用"
+    },
+    "hd2d:npc:islamic:stand_3:idle:down": {
+      "dir": "stand_3/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "9f5162a2c12e87fe49e45a4ffe02da47f6fe5bbac2600fe2db01320e98dadd90",
+        "9fccb8ae4ed5bfafff956bcf09260135c704764069dc432743dbb094e991684d",
+        "9fccb8ae4ed5bfafff956bcf09260135c704764069dc432743dbb094e991684d",
+        "9f5162a2c12e87fe49e45a4ffe02da47f6fe5bbac2600fe2db01320e98dadd90"
+      ]
+    },
+    "hd2d:npc:islamic:walker_a:idle:down": {
+      "dir": "walker_a/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "cf84aaae90ab6823d29f759ac1b61e024a71e75b2e62d0027963ba44dc434394",
+        "803419ccef7b1bfbeaa7222f268e2768d510d1ebeb891b98dc72acd1b5b38b1a",
+        "803419ccef7b1bfbeaa7222f268e2768d510d1ebeb891b98dc72acd1b5b38b1a",
+        "cf84aaae90ab6823d29f759ac1b61e024a71e75b2e62d0027963ba44dc434394"
+      ]
+    },
+    "hd2d:npc:islamic:walker_a:idle:left": {
+      "dir": "walker_a/idle/left",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "6a4eed8d66b1a8b376d8834b59a818db45c8a671e3ba5e8d5fd93aab3812f4b4",
+        "6630362e9f30f5c8b3642f8b70332a3100c2524ad040545336895163fb2b0470",
+        "6630362e9f30f5c8b3642f8b70332a3100c2524ad040545336895163fb2b0470",
+        "6a4eed8d66b1a8b376d8834b59a818db45c8a671e3ba5e8d5fd93aab3812f4b4"
+      ]
+    },
+    "hd2d:npc:islamic:walker_a:idle:right": {
+      "dir": "walker_a/idle/right",
+      "frames": 4,
+      "mirrored_from": "left",
+      "sha256": [
+        "88f3ba608089d287c8309e1406e8b20d85c40284110e859541204bf7ec930736",
+        "fa62dbf1dc1ed4db524f05a3f05fb627da66097b0e23af9b9dfb34424b1ef794",
+        "fa62dbf1dc1ed4db524f05a3f05fb627da66097b0e23af9b9dfb34424b1ef794",
+        "88f3ba608089d287c8309e1406e8b20d85c40284110e859541204bf7ec930736"
+      ]
+    },
+    "hd2d:npc:islamic:walker_a:idle:up": {
+      "dir": "walker_a/idle/up",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "c11ced6863151a069e60bf74b1b7cf5dbb69a1b56c4ba71f7b86fee3138f9ab0",
+        "5df26a378a6f966dbdf2b7f264a3e2bee8747b437c0bf4837d057f1837c906a3",
+        "5df26a378a6f966dbdf2b7f264a3e2bee8747b437c0bf4837d057f1837c906a3",
+        "c11ced6863151a069e60bf74b1b7cf5dbb69a1b56c4ba71f7b86fee3138f9ab0"
+      ]
+    },
+    "hd2d:npc:islamic:walker_a:walk:down": {
+      "dir": "walker_a/walk/down",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "15b1d07c8797aa661cacceb41bcce3878445fd840aea65f04e51d360c2a308ae",
+        "cc55fb0b7724d41e5d5685120619d796d31fea4477a4f5720c3598289dd51a12",
+        "d6ff23b9332b5d82e885a737d4aa8456a03718a9925700d127379716666118c1",
+        "a655525987e029ba610933d71af7f7b61e5d2b73ff33d7e99b56c14a7ba6a426",
+        "97322101883d2b59ee9f38da151961a8096b28496d51099cfdc4e96a6049a984",
+        "a931f3d614ae9837434f884a9724f217e0f1500dd5bd2f67b0f32c65c50c9f89",
+        "8378543dac9c23096af0b0d5b6864c3d8711c4814f292deea8d0f16f13fd1779",
+        "a931f3d614ae9837434f884a9724f217e0f1500dd5bd2f67b0f32c65c50c9f89",
+        "97322101883d2b59ee9f38da151961a8096b28496d51099cfdc4e96a6049a984",
+        "263d49afa3c3199ee1dbdb523eae268e48fe982961455c9fb8621ad3a1c9f20f",
+        "d6ff23b9332b5d82e885a737d4aa8456a03718a9925700d127379716666118c1",
+        "cc55fb0b7724d41e5d5685120619d796d31fea4477a4f5720c3598289dd51a12"
+      ],
+      "distance_per_cycle_px": 54,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/islamic_walker_a，路人第 3 批，主导 11-26 核过；北欧 b 北向待机已改）；步幅按实测着地脚后移 54 像素/循环"
+    },
+    "hd2d:npc:islamic:walker_a:walk:left": {
+      "dir": "walker_a/walk/left",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "ebe97be346de2248911f4cf76060a965f27dac384c8e4292b35734ff3dc4c1a3",
+        "6ce2d600b713532fc9e26eefaef36202eef60d1a02d1a5abd839591a33cde207",
+        "9c9cf24164efe888f02941890a078d21f8b886ddf7bb29cf060bb89a1e9a1fbb",
+        "715ffd9ee0e3d899f16f1e875d4fc4c719e1a098c06fb2f3bba437d492d6a150",
+        "03e290786acb66243ff73dd321dd1bdc1d572e56e1eb8c27abbcda80cdbead50",
+        "acfbd6d5d7f624f9f71f86a3857c50b57b930734568065377f3e185dbf2bf271",
+        "022e24b775f945c87e5630080a2b60e269f13e9edb9ba2209cd8c5055c1b3001",
+        "c1c39b03f1428579e421a0a6e8ebfb3b50a48e0a42c54e96bb51d00385fe1c71",
+        "5bf8c30a657b41e1c4e355ec3732466a3a61c1b21d247205becfe1ddc683868d",
+        "f638592ded1b148f337be03b002b9e9d2e39eb8c60d8d620a68a5c0d252638ad",
+        "5f1c70d11628889146260aac9e406327b86ea90c8203a3fd6befcbea4ae84066",
+        "6c836b5c8df5d3045b77845facb8667f924cc014d07a61a3f263ff5273c943fc"
+      ],
+      "distance_per_cycle_px": 54,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/islamic_walker_a，路人第 3 批，主导 11-26 核过；北欧 b 北向待机已改）；步幅按实测着地脚后移 54 像素/循环"
+    },
+    "hd2d:npc:islamic:walker_a:walk:right": {
+      "dir": "walker_a/walk/right",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "b94c9e0692e8f2378ee7d3084938cd429e5fc191853d77ccfaa67dba287c7395",
+        "49128237717e2a3111ecd98e6cbf6cca2f0923fe80d066e568505db73a4beedb",
+        "3b435cbafcfc9cd93e92fa5cba3eafafdce354bba1d920822c95ece49261b6f6",
+        "005fe2daa0c792dd3e63331741ac81bd4bf54a509b346d4d8420f90d5e7626ee",
+        "42a40b8674842b00eb2e8cb9361b036bdb72cf5b5662b1e8e36eda2ba62b4a66",
+        "f8d7a378a79f172e35f9763baf9126ac13031e61c83d6cf173a115a3fb9fcdf2",
+        "404884f58a58d30134c25239a6bdee1aa900a6e418c3732c8d3723322d97e3a4",
+        "c5f31d1239748d8c39d0a02e4bd715c2e101f80f7d7e618f21d30fb579eb888c",
+        "eb59028b93679b5f8191e07089e39858cb83d25b5b0da644b2f144ac52c004f3",
+        "ac71ac587751c2be79f2e4f00c08202f860828a23a9927a168a712fe620e29cf",
+        "5140bf68d145e3a151425a77dfe7b4025805d62f3fc0fde3f83f6d73204fa972",
+        "788c99388d704f245842b145a588c6ac127e22b727c84fa4525bf4a92e3091a3"
+      ],
+      "distance_per_cycle_px": 54,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/islamic_walker_a，路人第 3 批，主导 11-26 核过；北欧 b 北向待机已改）；步幅按实测着地脚后移 54 像素/循环"
+    },
+    "hd2d:npc:islamic:walker_a:walk:up": {
+      "dir": "walker_a/walk/up",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "7fb696a64f913d649160e7df2df13376f1d6b05f011755e89353415b6e2942b5",
+        "b0dbe651f10edeec22631aaaf76c26e012c04de3d50658a4df52e2e10181e95d",
+        "a452609cc19fbdd571761f23f5d448375e34e207d3d1efa05485ece38cd6a3c5",
+        "b3f097aba1d0ec3d2dc098da4455c8e62e7ce2c1eb02c63d89600a39dce21a72",
+        "a34822cb23b907c94e51ccdd052689e8ea0999827f80f0da03405f4962fd1e3b",
+        "8751dfe52543fd338d4838e5eea44ef21701f90f57afb4bcd2f93c96f24fdadc",
+        "cac5d25253342b250fdacdda6af85814c33d473fc046da9cbf469207548380c5",
+        "8751dfe52543fd338d4838e5eea44ef21701f90f57afb4bcd2f93c96f24fdadc",
+        "a34822cb23b907c94e51ccdd052689e8ea0999827f80f0da03405f4962fd1e3b",
+        "59a420402bc5824d95ebc6f7655a28e55efa810724d3639330d5f9da0d981054",
+        "a452609cc19fbdd571761f23f5d448375e34e207d3d1efa05485ece38cd6a3c5",
+        "b0dbe651f10edeec22631aaaf76c26e012c04de3d50658a4df52e2e10181e95d"
+      ],
+      "distance_per_cycle_px": 54,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/islamic_walker_a，路人第 3 批，主导 11-26 核过；北欧 b 北向待机已改）；步幅按实测着地脚后移 54 像素/循环"
+    },
+    "hd2d:npc:islamic:walker_b:idle:down": {
+      "dir": "walker_b/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "91f1a00c14618122abe590834d8f251f4025a1e19c9c1d0682c6315bee2de328",
+        "9c11836624d0edce0769811fe844d45d1a38b492a70edbe2c4a313f2e7ced990",
+        "9c11836624d0edce0769811fe844d45d1a38b492a70edbe2c4a313f2e7ced990",
+        "91f1a00c14618122abe590834d8f251f4025a1e19c9c1d0682c6315bee2de328"
+      ],
+      "source": "待机改帧（同上目录，路人第 4 批实机返修（主导 11-26 17:38）；待机已改）"
+    },
+    "hd2d:npc:islamic:walker_b:idle:left": {
+      "dir": "walker_b/idle/left",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "86338e16ba258375b03b668bd53115238b2e3493a974037d6aadaaba281c3d10",
+        "d8958b9431e330476a13871d48c74c4b8c31127ae88bc6a13af76f52ace2acde",
+        "d8958b9431e330476a13871d48c74c4b8c31127ae88bc6a13af76f52ace2acde",
+        "86338e16ba258375b03b668bd53115238b2e3493a974037d6aadaaba281c3d10"
+      ],
+      "source": "待机改帧（同上目录，路人第 4 批实机返修（主导 11-26 17:38）；待机已改）"
+    },
+    "hd2d:npc:islamic:walker_b:idle:right": {
+      "dir": "walker_b/idle/right",
+      "frames": 4,
+      "mirrored_from": "left",
+      "sha256": [
+        "9229c2df78bcda00ca72db1801484af1db74258ca3fa39c46aba8ea8890f5348",
+        "45e3a3fc27019ccf1d93ba30f4023182838f3775acba208c1eeec4abf28d82aa",
+        "45e3a3fc27019ccf1d93ba30f4023182838f3775acba208c1eeec4abf28d82aa",
+        "9229c2df78bcda00ca72db1801484af1db74258ca3fa39c46aba8ea8890f5348"
+      ],
+      "source": "待机改帧（同上目录，路人第 4 批实机返修（主导 11-26 17:38）；待机已改）"
+    },
+    "hd2d:npc:islamic:walker_b:idle:up": {
+      "dir": "walker_b/idle/up",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "488e3489178e4727222fed9619cc1d4445daa98bdaa5d2527394d15a9aeb4f22",
+        "c28fd75a09594c971efd545f34147fddad945fbefdf84ad276290d4a2f006553",
+        "c28fd75a09594c971efd545f34147fddad945fbefdf84ad276290d4a2f006553",
+        "488e3489178e4727222fed9619cc1d4445daa98bdaa5d2527394d15a9aeb4f22"
+      ],
+      "source": "待机改帧（同上目录，路人第 4 批实机返修（主导 11-26 17:38）；待机已改）"
+    },
+    "hd2d:npc:islamic:walker_b:walk:down": {
+      "dir": "walker_b/walk/down",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "b38ef26f21fac6327a01dad7b1be884f2fdec4604886096d8e4af3d267f11466",
+        "e7fac71ca3b8da79258d5def2d92a5b71082c0f06f24cc185eb2a938a07c1500",
+        "2765482ad0fffec3d9984fef600ae0f5b153015240e4ef117a88b7c5acd50287",
+        "78ae9eef4ad404d8a4be572db83b07a48b88ed02e700d0a67e7c9d704c766f08",
+        "46ae611cc105cbb1ebe5ea004cb7e31d1a1eb068398323cb6800f953160ed29a",
+        "a5e1ffc5114540a6ed7793fd4a2b741bb06692dbe84b4b3f981d5a648f1f8b1d",
+        "80dcff17e079779f76794e80bc5390e1883b90cc0fcf8596ca9d0f79dff2641b",
+        "a5e1ffc5114540a6ed7793fd4a2b741bb06692dbe84b4b3f981d5a648f1f8b1d",
+        "46ae611cc105cbb1ebe5ea004cb7e31d1a1eb068398323cb6800f953160ed29a",
+        "b0bf5feedb60631195ced032a7897aa92d50d317e342ce19d2183e7cde01eac6",
+        "2765482ad0fffec3d9984fef600ae0f5b153015240e4ef117a88b7c5acd50287",
+        "e7fac71ca3b8da79258d5def2d92a5b71082c0f06f24cc185eb2a938a07c1500"
+      ],
+      "distance_per_cycle_px": 54,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/islamic_walker_b，路人第 4 批实机返修（主导 11-26 17:38）；待机已改）；步幅按实测着地脚后移 54 像素/循环"
+    },
+    "hd2d:npc:islamic:walker_b:walk:left": {
+      "dir": "walker_b/walk/left",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "9a746447e0eca6e6d212a1c243ca2958f8a8521122c42bef5dc0f1bfc0652ce2",
+        "c7abd730bc24288b51fb79a5b3be315065cee8d3462f0678e928973d7a624329",
+        "01be0f84cc1cbad7b7c8af7c80c6f7f07b85be4c22e0278b0f13471c85a10b1a",
+        "98b4f695537429f6842878b32e6fdefab9a9bf675262be2a75fd96ac6fca7b58",
+        "b223ff462a7b85474a3312b8580b11186a08266963498d9bd90b813939c8f607",
+        "808912edc4333b6185d4013cac1051e20250d2642b6ef3359af609555b309295",
+        "d67e6eda27b5a74558eb1e219a24cd996bb538c802d6c71ec871e6046d87307d",
+        "db956aba8d699b657f3f6b050b85f45a1957b611161540dbb055246de4d57ec3",
+        "997980df32593f542df01ec2aeafa98f6debd581d601b4964eaa19c76c5b5db7",
+        "ab5d8951123df887f27c0f0e3f8b5f7cf22831f61f1aeec0952cb9ee9a3401b0",
+        "2109079a985b60ba00de5560f77edc27281c035b25ebd694715c970e0f7449ae",
+        "5fadb639f9037ae8005244af8e3735397c02bc76ddab1ef55f73e96606abc6d1"
+      ],
+      "distance_per_cycle_px": 54,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/islamic_walker_b，路人第 4 批实机返修（主导 11-26 17:38）；待机已改）；步幅按实测着地脚后移 54 像素/循环"
+    },
+    "hd2d:npc:islamic:walker_b:walk:right": {
+      "dir": "walker_b/walk/right",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "6661ddadce2f84833e18a0ce2a1e0c487ca9f4d647c317215f308d65054bdc86",
+        "08c3684cd3ff0e409c8b45956bbbaee4cce7d03aca1d27eced6d47d931eb2985",
+        "e7e85d1ec8a5de73b3bb3096c79ff727d21783fcd769c2f9ea2775f9e7aa0aba",
+        "61e128f4eb40ace411e42984917c578772107f06e35081b0168d29a8d5bd592d",
+        "c3e01e85460f69f2163988052d6fb6764c8f1d7e1acbb9841fa3052de99ea0dc",
+        "28f33b104c79e0eb2909431dfa9ba66e9a509058d64ccbc3d620d8b282c45561",
+        "66edb8b7a8ecccce41064189fda1602c615e118f887325c7908c0c1aa77fd98a",
+        "fb5914776c050e51036cfe6b1f80e675d7214a41ef9a1977ea06a55b1847a176",
+        "99412b8ca583dce4f5b3ba2ba93fb0a2a9b08bb06b50fad54d2627d327d010a1",
+        "f9f242f067b6313a5ef72ad7ac9bfb77c2ac9a9c7ff7f6119622f6e583eb9567",
+        "20115b9bce29735ad411807a99b4e29e05cfd050d31377363348e0fa6aa418ee",
+        "d83a1173b9f6ccd84e5aec6ab558e2f33ba7149884176c55759a1ffa40c42e80"
+      ],
+      "distance_per_cycle_px": 54,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/islamic_walker_b，路人第 4 批实机返修（主导 11-26 17:38）；待机已改）；步幅按实测着地脚后移 54 像素/循环"
+    },
+    "hd2d:npc:islamic:walker_b:walk:up": {
+      "dir": "walker_b/walk/up",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "7ad102344010905261cfd124b23ceba2809fccd9b68afc41f211fc1842e407e8",
+        "94f0b81933be9ef84cf99a35979be995648dc4fe651b05c9a547867e196e84d7",
+        "2773b9e1dc5f1104498c12ee0933da1bacffb2bcc2639b5dfe2951e47120fb53",
+        "11ff94d3098102617050aab7b133d17be587adf249ed5ea33db660a08148ca95",
+        "053844779ef5ec168c543aa704c1878a79e3f7ff59f3227f289964f87030131e",
+        "98dbefc897d48f89c45bb7f2a4fc551b09e54893d6813ea628f657e29babce43",
+        "39728b2dd443a43dd59779c6ba82f3d76f7dd03fb48b9a717c34befb72bcdcbd",
+        "98dbefc897d48f89c45bb7f2a4fc551b09e54893d6813ea628f657e29babce43",
+        "053844779ef5ec168c543aa704c1878a79e3f7ff59f3227f289964f87030131e",
+        "79ec23e7534fa3b35f31a708194f770819e762ffdba950b8c04fe240e1ff5419",
+        "2773b9e1dc5f1104498c12ee0933da1bacffb2bcc2639b5dfe2951e47120fb53",
+        "94f0b81933be9ef84cf99a35979be995648dc4fe651b05c9a547867e196e84d7"
+      ],
+      "distance_per_cycle_px": 54,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/islamic_walker_b，路人第 4 批实机返修（主导 11-26 17:38）；待机已改）；步幅按实测着地脚后移 54 像素/循环"
+    }
+  },
+  "pixels_per_meter": 32,
+  "downscale": {
+    "from_pixels_per_meter": 64,
+    "from_canvas": [
+      128,
+      128
+    ],
+    "method": "2×2 预乘 alpha 面积平均（四格至少两格不透明）+ 量化回原帧颜色 + 按 outline 色重画 1 像素 8 邻域内描边 + 四周 1 像素透明边（tools/hd2d/halve_city_sprites.py）"
+  }
+}

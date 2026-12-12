@@ -1,0 +1,190 @@
+{
+  "_comment": "HD-2D C3 贴花第三轮：第二轮带墙面背景的键重出，提示词要求只画物体本身；每键 2 个种子（9500–9517），伊斯兰遮阳篷补 2 个（9518–9519）。由 art_source/hd2d/c3/make_decal_jobs_r3.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "north_europe_decal_window_small_c",
+      "params": {
+        "seed": 9500,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century northern European Hanseatic port town such as Lubeck, Bremen or Amsterdam (half-timbered and red brick houses): a small square window with a dark oak frame, small leaded diamond glass panes and a plain timber sill. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "north_europe_decal_window_small_d",
+      "params": {
+        "seed": 9501,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century northern European Hanseatic port town such as Lubeck, Bremen or Amsterdam (half-timbered and red brick houses): a small square window with a dark oak frame, small leaded diamond glass panes and a plain timber sill. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "north_europe_decal_window_upper_c",
+      "params": {
+        "seed": 9502,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century northern European Hanseatic port town such as Lubeck, Bremen or Amsterdam (half-timbered and red brick houses): an upper-floor window with dark oak frame, small leaded glass panes and two plain wooden shutters painted dark green, open. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "north_europe_decal_window_upper_d",
+      "params": {
+        "seed": 9503,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century northern European Hanseatic port town such as Lubeck, Bremen or Amsterdam (half-timbered and red brick houses): an upper-floor window with dark oak frame, small leaded glass panes and two plain wooden shutters painted dark green, open. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "north_europe_decal_awning_c",
+      "params": {
+        "seed": 9504,
+        "width": 1536,
+        "height": 768,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century northern European Hanseatic port town such as Lubeck, Bremen or Amsterdam (half-timbered and red brick houses): a plain canvas market awning in faded blue-grey and cream stripes on a dark wooden frame, seen straight from the front. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "north_europe_decal_awning_d",
+      "params": {
+        "seed": 9505,
+        "width": 1536,
+        "height": 768,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century northern European Hanseatic port town such as Lubeck, Bremen or Amsterdam (half-timbered and red brick houses): a plain canvas market awning in faded blue-grey and cream stripes on a dark wooden frame, seen straight from the front. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_window_small_c",
+      "params": {
+        "seed": 9506,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): a small window with a pale limestone frame and a fine wooden lattice screen (mashrabiya) of turned wood. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_window_small_d",
+      "params": {
+        "seed": 9507,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): a small window with a pale limestone frame and a fine wooden lattice screen (mashrabiya) of turned wood. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_window_large_c",
+      "params": {
+        "seed": 9508,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): a large ground-floor shop opening with a pale limestone frame, a pointed arch top and folding cedar wood shutters with geometric panels. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_window_large_d",
+      "params": {
+        "seed": 9509,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): a large ground-floor shop opening with a pale limestone frame, a pointed arch top and folding cedar wood shutters with geometric panels. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_window_upper_c",
+      "params": {
+        "seed": 9510,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): an upper-floor projecting wooden lattice bay window (mashrabiya) of dark cedar wood with fine turned latticework, on small carved stone corbels. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_window_upper_d",
+      "params": {
+        "seed": 9511,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): an upper-floor projecting wooden lattice bay window (mashrabiya) of dark cedar wood with fine turned latticework, on small carved stone corbels. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_balcony_c",
+      "params": {
+        "seed": 9512,
+        "width": 1536,
+        "height": 768,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): a long projecting wooden lattice balcony (mashrabiya) of cedar wood with fine geometric latticework and a small carved wooden cornice, seen straight from the front. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_balcony_d",
+      "params": {
+        "seed": 9513,
+        "width": 1536,
+        "height": 768,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): a long projecting wooden lattice balcony (mashrabiya) of cedar wood with fine geometric latticework and a small carved wooden cornice, seen straight from the front. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_awning_c",
+      "params": {
+        "seed": 9514,
+        "width": 1536,
+        "height": 768,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): a flat market awning of woven palm-fibre matting stretched on a thin wooden frame with two slanted wooden support poles, faded straw colour, seen straight from the front, no building. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_awning_d",
+      "params": {
+        "seed": 9515,
+        "width": 1536,
+        "height": 768,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): a flat market awning of woven palm-fibre matting stretched on a thin wooden frame with two slanted wooden support poles, faded straw colour, seen straight from the front, no building. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_chimney_c",
+      "params": {
+        "seed": 9516,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): a rooftop wind catcher (malqaf) in flat front elevation: a short square whitewashed plaster tower about 1.5 meters tall with a slanted wooden hood and one open side, seen straight from the front with no perspective, no house below, no roof. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_chimney_d",
+      "params": {
+        "seed": 9517,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): a rooftop wind catcher (malqaf) in flat front elevation: a short square whitewashed plaster tower about 1.5 meters tall with a slanted wooden hood and one open side, seen straight from the front with no perspective, no house below, no roof. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_awning_e",
+      "params": {
+        "seed": 9518,
+        "width": 1536,
+        "height": 768,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): a single rectangular sun canopy of woven straw palm matting with a ragged fringed front edge, held up by two thin crooked wooden poles, isolated object floating on its own, no wall, no house, no shop, no people. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_awning_f",
+      "params": {
+        "seed": 9519,
+        "width": 1536,
+        "height": 768,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): a single rectangular sun canopy of woven straw palm matting with a ragged fringed front edge, held up by two thin crooked wooden poles, isolated object floating on its own, no wall, no house, no shop, no people. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

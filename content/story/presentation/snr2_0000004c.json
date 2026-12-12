@@ -1,0 +1,97 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "司令部：请求借兵讨伐葡萄牙",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00001361"
+    },
+    {
+      "cue": "text",
+      "note": "艾泽格驳回：会引起两国全面战争",
+      "speaker": {
+        "face": 25,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000013F9"
+    },
+    {
+      "cue": "text",
+      "note": "赠出米格尔准将的遗剑，给剑身特写",
+      "speaker": {
+        "face": 25,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:0000145A"
+    },
+    {
+      "cue": "text",
+      "note": "艾泽格宣读米格尔舰队失联的报告，镜头缓推卡特琳娜",
+      "speaker": {
+        "face": 25,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:0000154F"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa2_1",
+      "note": "现场发现的将军旗：米格尔的遗剑与将军旗",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 25,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000016F4"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "卡特琳娜无言",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00001752"
+    },
+    {
+      "cue": "text",
+      "note": "收在窗外港口的阴天",
+      "speaker": {
+        "face": 25,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00001757"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR2:0000004C",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

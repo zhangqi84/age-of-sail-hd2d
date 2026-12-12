@@ -1,0 +1,171 @@
+{
+  "_comment": "HD-2D 海战岸崖贴图（docs/art/hd2d-battle-cliffs.md）：每套 cliff / cliff_top / cliff_foot 各 2 个种子；种子 20900 起每套占 6 个（limestone 20900、granite 20906、laterite 20912、sandstone 20918，#246）。由 art_source/hd2d/battle_land/make_jobs.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "cliff_granite_cliff_a",
+      "params": {
+        "seed": 20906,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture, straight orthographic front view of a natural vertical sea cliff rock face of granite: cool grey and blue-grey, blocky joints and rounded cracked blocks, NOT a man-made wall, no bricks, no masonry: ONLY 6 TO 8 THICK horizontal rock strata stacked across the whole height of the image, each stratum about one eighth of the image height, each separated by a deep dark shadowed crevice, strata alternating clearly lighter and darker tones with strong contrast, rough weathered surface inside each stratum, a few irregular vertical fractures. Uniform across the whole image, no sky, no ground, no edges, no borders. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_granite_cliff_b",
+      "params": {
+        "seed": 20907,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture, straight orthographic front view of a natural vertical sea cliff rock face of granite: cool grey and blue-grey, blocky joints and rounded cracked blocks, NOT a man-made wall, no bricks, no masonry: ONLY 6 TO 8 THICK horizontal rock strata stacked across the whole height of the image, each stratum about one eighth of the image height, each separated by a deep dark shadowed crevice, strata alternating clearly lighter and darker tones with strong contrast, rough weathered surface inside each stratum, a few irregular vertical fractures. Uniform across the whole image, no sky, no ground, no edges, no borders. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_granite_cliff_top_a",
+      "params": {
+        "seed": 20908,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the top edge of a sea cliff of granite: cool grey and blue-grey, blocky joints and rounded cracked blocks: a band of green grass turf and small shrubs along the upper part, with grass tufts, roots and loose pebbles hanging down over the rock face below; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_granite_cliff_top_b",
+      "params": {
+        "seed": 20909,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the top edge of a sea cliff of granite: cool grey and blue-grey, blocky joints and rounded cracked blocks: a band of green grass turf and small shrubs along the upper part, with grass tufts, roots and loose pebbles hanging down over the rock face below; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_granite_cliff_foot_a",
+      "params": {
+        "seed": 20910,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the bottom of a sea cliff of granite: cool grey and blue-grey, blocky joints and rounded cracked blocks where it meets the sea: dark wet rock, green and brown seaweed, barnacles and white foam marks along the lower part, drier rock above; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_granite_cliff_foot_b",
+      "params": {
+        "seed": 20911,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the bottom of a sea cliff of granite: cool grey and blue-grey, blocky joints and rounded cracked blocks where it meets the sea: dark wet rock, green and brown seaweed, barnacles and white foam marks along the lower part, drier rock above; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_laterite_cliff_a",
+      "params": {
+        "seed": 20912,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture, straight orthographic front view of a natural vertical sea cliff rock face of laterite: red-brown and rust, weathered pitted surface with patches of green moss, NOT a man-made wall, no bricks, no masonry: ONLY 6 TO 8 THICK horizontal rock strata stacked across the whole height of the image, each stratum about one eighth of the image height, each separated by a deep dark shadowed crevice, strata alternating clearly lighter and darker tones with strong contrast, rough weathered surface inside each stratum, a few irregular vertical fractures. Uniform across the whole image, no sky, no ground, no edges, no borders. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_laterite_cliff_b",
+      "params": {
+        "seed": 20913,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture, straight orthographic front view of a natural vertical sea cliff rock face of laterite: red-brown and rust, weathered pitted surface with patches of green moss, NOT a man-made wall, no bricks, no masonry: ONLY 6 TO 8 THICK horizontal rock strata stacked across the whole height of the image, each stratum about one eighth of the image height, each separated by a deep dark shadowed crevice, strata alternating clearly lighter and darker tones with strong contrast, rough weathered surface inside each stratum, a few irregular vertical fractures. Uniform across the whole image, no sky, no ground, no edges, no borders. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_laterite_cliff_top_a",
+      "params": {
+        "seed": 20914,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the top edge of a sea cliff of laterite: red-brown and rust, weathered pitted surface with patches of green moss: a band of green grass turf and small shrubs along the upper part, with grass tufts, roots and loose pebbles hanging down over the rock face below; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_laterite_cliff_top_b",
+      "params": {
+        "seed": 20915,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the top edge of a sea cliff of laterite: red-brown and rust, weathered pitted surface with patches of green moss: a band of green grass turf and small shrubs along the upper part, with grass tufts, roots and loose pebbles hanging down over the rock face below; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_laterite_cliff_foot_a",
+      "params": {
+        "seed": 20916,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the bottom of a sea cliff of laterite: red-brown and rust, weathered pitted surface with patches of green moss where it meets the sea: dark wet rock, green and brown seaweed, barnacles and white foam marks along the lower part, drier rock above; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_laterite_cliff_foot_b",
+      "params": {
+        "seed": 20917,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the bottom of a sea cliff of laterite: red-brown and rust, weathered pitted surface with patches of green moss where it meets the sea: dark wet rock, green and brown seaweed, barnacles and white foam marks along the lower part, drier rock above; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_sandstone_cliff_a",
+      "params": {
+        "seed": 20918,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture, straight orthographic front view of a natural vertical sea cliff rock face of sandstone: yellow-brown and orange-brown, cross-bedded wavy layers, NOT a man-made wall, no bricks, no masonry: ONLY 6 TO 8 THICK horizontal rock strata stacked across the whole height of the image, each stratum about one eighth of the image height, each separated by a deep dark shadowed crevice, strata alternating clearly lighter and darker tones with strong contrast, rough weathered surface inside each stratum, a few irregular vertical fractures. Uniform across the whole image, no sky, no ground, no edges, no borders. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_sandstone_cliff_b",
+      "params": {
+        "seed": 20919,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture, straight orthographic front view of a natural vertical sea cliff rock face of sandstone: yellow-brown and orange-brown, cross-bedded wavy layers, NOT a man-made wall, no bricks, no masonry: ONLY 6 TO 8 THICK horizontal rock strata stacked across the whole height of the image, each stratum about one eighth of the image height, each separated by a deep dark shadowed crevice, strata alternating clearly lighter and darker tones with strong contrast, rough weathered surface inside each stratum, a few irregular vertical fractures. Uniform across the whole image, no sky, no ground, no edges, no borders. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_sandstone_cliff_top_a",
+      "params": {
+        "seed": 20920,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the top edge of a sea cliff of sandstone: yellow-brown and orange-brown, cross-bedded wavy layers: a band of green grass turf and small shrubs along the upper part, with grass tufts, roots and loose pebbles hanging down over the rock face below; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_sandstone_cliff_top_b",
+      "params": {
+        "seed": 20921,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the top edge of a sea cliff of sandstone: yellow-brown and orange-brown, cross-bedded wavy layers: a band of green grass turf and small shrubs along the upper part, with grass tufts, roots and loose pebbles hanging down over the rock face below; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_sandstone_cliff_foot_a",
+      "params": {
+        "seed": 20922,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the bottom of a sea cliff of sandstone: yellow-brown and orange-brown, cross-bedded wavy layers where it meets the sea: dark wet rock, green and brown seaweed, barnacles and white foam marks along the lower part, drier rock above; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_sandstone_cliff_foot_b",
+      "params": {
+        "seed": 20923,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the bottom of a sea cliff of sandstone: yellow-brown and orange-brown, cross-bedded wavy layers where it meets the sea: dark wet rock, green and brown seaweed, barnacles and white foam marks along the lower part, drier rock above; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "_comment": "新大陆 NPC 补绘：walker_a 左向 9 帧（待机 1、走路 8）全部画成了三个小人；同种子，提示词写明只画一个大人物。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_americas__walker_a_idle_left_00",
+      "params": {
+        "seed": 9130,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Spanish colonist in the Caribbean: dark hair, a straw wide-brimmed hat, a loose white cotton shirt, an open tan leather vest, brown breeches, leather boots. The outfit is left-right symmetric (nothing on only one side). Exactly one single large character, as large as the figure in image 1, filling the same area; never several small figures. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/americas/walker_a/idle/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_americas__walker_a_walk_left_00",
+      "params": {
+        "seed": 9130,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Spanish colonist in the Caribbean: dark hair, a straw wide-brimmed hat, a loose white cotton shirt, an open tan leather vest, brown breeches, leather boots. The outfit is left-right symmetric (nothing on only one side). Exactly one single large character, as large as the figure in image 1, filling the same area; never several small figures. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/americas/walker_a/walk/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_americas__walker_a_walk_left_01",
+      "params": {
+        "seed": 9130,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Spanish colonist in the Caribbean: dark hair, a straw wide-brimmed hat, a loose white cotton shirt, an open tan leather vest, brown breeches, leather boots. The outfit is left-right symmetric (nothing on only one side). Exactly one single large character, as large as the figure in image 1, filling the same area; never several small figures. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/americas/walker_a/walk/left/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_americas__walker_a_walk_left_02",
+      "params": {
+        "seed": 9130,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Spanish colonist in the Caribbean: dark hair, a straw wide-brimmed hat, a loose white cotton shirt, an open tan leather vest, brown breeches, leather boots. The outfit is left-right symmetric (nothing on only one side). Exactly one single large character, as large as the figure in image 1, filling the same area; never several small figures. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/americas/walker_a/walk/left/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_americas__walker_a_walk_left_03",
+      "params": {
+        "seed": 9130,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Spanish colonist in the Caribbean: dark hair, a straw wide-brimmed hat, a loose white cotton shirt, an open tan leather vest, brown breeches, leather boots. The outfit is left-right symmetric (nothing on only one side). Exactly one single large character, as large as the figure in image 1, filling the same area; never several small figures. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/americas/walker_a/walk/left/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_americas__walker_a_walk_left_04",
+      "params": {
+        "seed": 9130,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Spanish colonist in the Caribbean: dark hair, a straw wide-brimmed hat, a loose white cotton shirt, an open tan leather vest, brown breeches, leather boots. The outfit is left-right symmetric (nothing on only one side). Exactly one single large character, as large as the figure in image 1, filling the same area; never several small figures. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/americas/walker_a/walk/left/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_americas__walker_a_walk_left_05",
+      "params": {
+        "seed": 9130,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Spanish colonist in the Caribbean: dark hair, a straw wide-brimmed hat, a loose white cotton shirt, an open tan leather vest, brown breeches, leather boots. The outfit is left-right symmetric (nothing on only one side). Exactly one single large character, as large as the figure in image 1, filling the same area; never several small figures. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/americas/walker_a/walk/left/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_americas__walker_a_walk_left_06",
+      "params": {
+        "seed": 9130,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Spanish colonist in the Caribbean: dark hair, a straw wide-brimmed hat, a loose white cotton shirt, an open tan leather vest, brown breeches, leather boots. The outfit is left-right symmetric (nothing on only one side). Exactly one single large character, as large as the figure in image 1, filling the same area; never several small figures. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/americas/walker_a/walk/left/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_americas__walker_a_walk_left_07",
+      "params": {
+        "seed": 9130,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Spanish colonist in the Caribbean: dark hair, a straw wide-brimmed hat, a loose white cotton shirt, an open tan leather vest, brown breeches, leather boots. The outfit is left-right symmetric (nothing on only one side). Exactly one single large character, as large as the figure in image 1, filling the same area; never several small figures. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/americas/walker_a/walk/left/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    }
+  ]
+}

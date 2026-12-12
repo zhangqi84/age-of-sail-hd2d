@@ -1,0 +1,382 @@
+{
+  "spec": "docs/art/hd2d-city.md 第 4.6 节",
+  "region": "africa",
+  "source": "44° Blender 底图 + Qwen 重绘待机（tools/art/comfyui/jobs/npc_all_pitch44.json）；路人走路为 H3 图生视频抽帧（art_source/hd2d/npc/h3_walk.py），站桩为 build_npc.py；汇总脚本 art_source/hd2d/npc/assemble44.py",
+  "canvas": [
+    66,
+    66
+  ],
+  "anchor": [
+    32.5,
+    57
+  ],
+  "outline_rgb": [
+    66,
+    40,
+    21
+  ],
+  "alpha_values": [
+    0,
+    255
+  ],
+  "segments": {
+    "hd2d:npc:africa:guard:idle:down": {
+      "dir": "guard/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "d8ee5c6e6f51b32da2dfd155670eaa13d0d9260096c3bd953af27cc37cdbf064",
+        "b944e61ef3b6552f3dabbcf5d72a498f6a4edf0473c2bf26e6cde41bb68bdf28",
+        "b944e61ef3b6552f3dabbcf5d72a498f6a4edf0473c2bf26e6cde41bb68bdf28",
+        "d8ee5c6e6f51b32da2dfd155670eaa13d0d9260096c3bd953af27cc37cdbf064"
+      ]
+    },
+    "hd2d:npc:africa:stand_0:idle:down": {
+      "dir": "stand_0/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "0a3003adb03bb849eb3bb5b1ac1e0a10ea6444535f66e3764a8b0d3cf7d81312",
+        "4df55464714df317ed3fbb66d28ad07fe8d8d0b325c0ab1f5b45abf8a79d42ba",
+        "4df55464714df317ed3fbb66d28ad07fe8d8d0b325c0ab1f5b45abf8a79d42ba",
+        "0a3003adb03bb849eb3bb5b1ac1e0a10ea6444535f66e3764a8b0d3cf7d81312"
+      ]
+    },
+    "hd2d:npc:africa:stand_1:idle:down": {
+      "dir": "stand_1/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "fea33f0914aea413de9a28701ee6eee5b1226f46191f100663b7a42997d968f7",
+        "6d0a0233333f42951314055a965477602459f879f6674d35665263608d698768",
+        "6d0a0233333f42951314055a965477602459f879f6674d35665263608d698768",
+        "fea33f0914aea413de9a28701ee6eee5b1226f46191f100663b7a42997d968f7"
+      ],
+      "source": "RC-072：原版 m006 第 18、19 帧为坐着的黑狗；Qwen 重绘（tools/art/comfyui/jobs/npc_stand1_dog_r2.json，种子 24419）→ art_source/hd2d/npc/dog/build_dog.py，九区共用"
+    },
+    "hd2d:npc:africa:stand_3:idle:down": {
+      "dir": "stand_3/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "0df491584808ad8499f2383b1b9a4d804bb841094f981b846f589467afac1f8b",
+        "cd10dcbcf4417090ae3fee9ba7773582ca602239f335559f314cec02b07dfb71",
+        "cd10dcbcf4417090ae3fee9ba7773582ca602239f335559f314cec02b07dfb71",
+        "0df491584808ad8499f2383b1b9a4d804bb841094f981b846f589467afac1f8b"
+      ]
+    },
+    "hd2d:npc:africa:walker_a:idle:down": {
+      "dir": "walker_a/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "69f1092185ec1fbff7e9e3e954d5aa3a622e47b760c1ac6e6eb7cbce2b78a6eb",
+        "caca399b7d6608ee9f2c2abf047e4cf3346e906538d4c9ef1a98e7e15d6ec9a8",
+        "caca399b7d6608ee9f2c2abf047e4cf3346e906538d4c9ef1a98e7e15d6ec9a8",
+        "69f1092185ec1fbff7e9e3e954d5aa3a622e47b760c1ac6e6eb7cbce2b78a6eb"
+      ],
+      "source": "待机改帧（同上目录，路人第 2 批，主导 11-26 核过（非洲 a 东西向返修为前臂露出摆动）；待机已改）"
+    },
+    "hd2d:npc:africa:walker_a:idle:left": {
+      "dir": "walker_a/idle/left",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "4f8f8ef97fda1e0aafb112dfee3dbdc3c44b3ea46a232ec86adcab0b2ba4dba1",
+        "99df129dc71449a0bd962746ea23157e1dd06b4911f67c7a23476eb92f86457e",
+        "99df129dc71449a0bd962746ea23157e1dd06b4911f67c7a23476eb92f86457e",
+        "4f8f8ef97fda1e0aafb112dfee3dbdc3c44b3ea46a232ec86adcab0b2ba4dba1"
+      ],
+      "source": "待机改帧（同上目录，路人第 2 批，主导 11-26 核过（非洲 a 东西向返修为前臂露出摆动）；待机已改）"
+    },
+    "hd2d:npc:africa:walker_a:idle:right": {
+      "dir": "walker_a/idle/right",
+      "frames": 4,
+      "mirrored_from": "left",
+      "sha256": [
+        "fe5b02102720a840417f739ff3e8fef7a02795806915e1a77ed9bf7634689db1",
+        "1780f7eb87df953e0e253463ee795f1e5ed9af9699b5b5d8e1e39e96fa8bfa5e",
+        "1780f7eb87df953e0e253463ee795f1e5ed9af9699b5b5d8e1e39e96fa8bfa5e",
+        "fe5b02102720a840417f739ff3e8fef7a02795806915e1a77ed9bf7634689db1"
+      ],
+      "source": "待机改帧（同上目录，路人第 2 批，主导 11-26 核过（非洲 a 东西向返修为前臂露出摆动）；待机已改）"
+    },
+    "hd2d:npc:africa:walker_a:idle:up": {
+      "dir": "walker_a/idle/up",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "96202b02d7e068481966ed65ae79cd96264215bf7399fb78b68ab7b352e9dc8a",
+        "48b25fbc361b53c63b08a99f555ab3bfbe16812f2ad594907abb43e165e89433",
+        "48b25fbc361b53c63b08a99f555ab3bfbe16812f2ad594907abb43e165e89433",
+        "96202b02d7e068481966ed65ae79cd96264215bf7399fb78b68ab7b352e9dc8a"
+      ],
+      "source": "待机改帧（同上目录，路人第 2 批，主导 11-26 核过（非洲 a 东西向返修为前臂露出摆动）；待机已改）"
+    },
+    "hd2d:npc:africa:walker_a:walk:down": {
+      "dir": "walker_a/walk/down",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "953e1ca083808c3b1b7ea64c129a291d8d93f39b45a6d8e5a4e551e5e756bde3",
+        "a9e13c5a98c7377702578814bb9cf6de646f925d129ee0da5fcdadb1b972bf18",
+        "f64ff35bdaca84a0869e03e47cfe18a32088e19dae1c12fdf2618ca0d16fe5db",
+        "b8259e14e175c6fd4c873bae06008b450628a8cc551dcfe45d87d524a6c7385c",
+        "b9ad3cef0b83e0d3664fcefd7aaab18e7c0605aa411abe7dc678cac0d9e94b32",
+        "1e2ec8ca240a33e1855f2a57d759d92bdcc536e24703eb0325653a519037aba8",
+        "278821f9ec16d803f5ed62a72f88f1d5d8e139492fe9417fe1b255d757db0c2e",
+        "1e2ec8ca240a33e1855f2a57d759d92bdcc536e24703eb0325653a519037aba8",
+        "b9ad3cef0b83e0d3664fcefd7aaab18e7c0605aa411abe7dc678cac0d9e94b32",
+        "123ba66c06e7f555cca95cc9f1c909d19c3aeed29fcc15ab2db88271b24b905e",
+        "f64ff35bdaca84a0869e03e47cfe18a32088e19dae1c12fdf2618ca0d16fe5db",
+        "a9e13c5a98c7377702578814bb9cf6de646f925d129ee0da5fcdadb1b972bf18"
+      ],
+      "distance_per_cycle_px": 50,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/africa_walker_a，路人第 2 批，主导 11-26 核过（非洲 a 东西向返修为前臂露出摆动）；待机已改）；步幅按线 1 实机 v2 量法核定 50 像素/循环（11-26 18:41）"
+    },
+    "hd2d:npc:africa:walker_a:walk:left": {
+      "dir": "walker_a/walk/left",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "668b4aad7592009c7ed517685c61d8a0a4be9cb0b041bc28ce68238a27b338bc",
+        "a1929e93b4d18109f0ce64ce0f01ff7f4d957c373d948543cf93286f5d879c94",
+        "b3e2e4d4abceb1a6ee04bed81d5ed0999d76ff0a1cf22e62420a0165fc238cab",
+        "396aafff82a128dea146f13e8e0830ea5f366be3d745f79f28d0b749e366f098",
+        "2cf88983b0ce7d60bdd76794cd6bae623ad6a6896056511f17a87dff5c794c20",
+        "be7121c9921cd5a01deaf402854d9d839a287f519ac00f875e5bb2d38cf49d3b",
+        "86a2b09d58b0c067729d087e40140c303b164fdfe3a1433fd84e1ef03b765e6c",
+        "1ba0824a1c4da86e56b3c1627fbf48c0175d2f9321eeffdb5ba22b3ac21bff59",
+        "f48f4483a1d0e4701f1820fd423eaeb2be030df646da3693b4f7fd1bade3641e",
+        "2e10fd8d7a6db503fd97f7fc5e108566a6fba725242e7d88883a121926afea0d",
+        "414f97f381d3f84388c8a50646b767dc6365d5cb2b0feb8b563fbd727d76a944",
+        "93db4bcb6d6663f4c755a7d2aca84dfb69d3a9688f8a073fc6fffd85b242785e"
+      ],
+      "distance_per_cycle_px": 50,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/africa_walker_a，路人第 2 批，主导 11-26 核过（非洲 a 东西向返修为前臂露出摆动）；待机已改）；步幅按线 1 实机 v2 量法核定 50 像素/循环（11-26 18:41）"
+    },
+    "hd2d:npc:africa:walker_a:walk:right": {
+      "dir": "walker_a/walk/right",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "c8ef2b89b674e9a02cf89a2c9b408e3dac83c08be30c97561b9ab68db8ca25ed",
+        "12b6219102c8c31c700763cfa035da983d23939489ea84e263f9afa44e68ec7a",
+        "5ac85344515c700ef778f249d2aabd06d225b13bb4f6ee3ffd2fc0dd1373ec54",
+        "ffc24a5bd09b8e8bb9f1970a0a84a3aa3079b1712b7aee59541eb5e8cd1981fe",
+        "7785bb438d73b73046d94d1221b62b398a7dda0f4bfe1132ec72855f7d12b1a3",
+        "f7318f627e0b922a65931fa89c0921b520ea82570cc4d8729f0d1175f3b9ae02",
+        "d9cd6785a26a3698bcf267e56272072d1941cd0a3436c624abb5837cacef8145",
+        "e18539e0122e52bdb8a5c969cdf1c07ed94801ad1373feee7d7c96426287fa74",
+        "f649fb72b613eead1d174a431127af5eb348f4fb23693ad14824f529cbb3797a",
+        "55d932869f491fb724068c42ea5b5be6921d2ae01c82770c7d9371077ceb6178",
+        "328f2a40e6382334954c91373f3fc3c113b6e3897672bbd975cbf5851d1a8e3a",
+        "5b502a71779b37fc79e4e8a10b55fbe8d97bf88ece53bd5289085f23002907f9"
+      ],
+      "distance_per_cycle_px": 50,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/africa_walker_a，路人第 2 批，主导 11-26 核过（非洲 a 东西向返修为前臂露出摆动）；待机已改）；步幅按线 1 实机 v2 量法核定 50 像素/循环（11-26 18:41）"
+    },
+    "hd2d:npc:africa:walker_a:walk:up": {
+      "dir": "walker_a/walk/up",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "549d790f32a841c1d8f96f5ad376255c0f41510762087794296a0d5fd98ba41a",
+        "56b6ce4d6c6976cb911b308474a10d3c7a6721a1335ef353b07d5e7934fe32f4",
+        "a2615ee426f0f34ee610bee9c5d1341dd33a0fe1818831ce5d27d44df7fb30ee",
+        "6d6b68c2e3566fd2d68f65b85b95659627666a8d7542039a2a40d5b1e1dd03d8",
+        "981c587489cfc2a0820c0e1620e8abc547081d6a0705bd6d1f7474e6ba6d5d2a",
+        "07dcd1f07b47e077c5142e82d5b8196f9fe215c4203199e9d81e45721c14c36f",
+        "5b349acb126f8c53b5db3e1fb2495f02d3fc9ae3a871c57928a63d84f9bdccbf",
+        "07dcd1f07b47e077c5142e82d5b8196f9fe215c4203199e9d81e45721c14c36f",
+        "981c587489cfc2a0820c0e1620e8abc547081d6a0705bd6d1f7474e6ba6d5d2a",
+        "698fbaae355a62dbd02d90c7c569349bd1e2f05d8fd1b0410e8c65996e3c8b18",
+        "a2615ee426f0f34ee610bee9c5d1341dd33a0fe1818831ce5d27d44df7fb30ee",
+        "56b6ce4d6c6976cb911b308474a10d3c7a6721a1335ef353b07d5e7934fe32f4"
+      ],
+      "distance_per_cycle_px": 50,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/africa_walker_a，路人第 2 批，主导 11-26 核过（非洲 a 东西向返修为前臂露出摆动）；待机已改）；步幅按线 1 实机 v2 量法核定 50 像素/循环（11-26 18:41）"
+    },
+    "hd2d:npc:africa:walker_b:idle:down": {
+      "dir": "walker_b/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "fbedbb9f4335b7156e3f0d74322485b87c56239d0dfae7e18d0baac44de12ec0",
+        "0f45989e3332e35ce2225c18cf65c4b2670413952ca151c252b16ad1d99c1db0",
+        "0f45989e3332e35ce2225c18cf65c4b2670413952ca151c252b16ad1d99c1db0",
+        "fbedbb9f4335b7156e3f0d74322485b87c56239d0dfae7e18d0baac44de12ec0"
+      ],
+      "source": "待机改帧（同上目录，路人第 2 批实机返修 2（主导 11-26 18:05：南北手提亮）；待机已改）"
+    },
+    "hd2d:npc:africa:walker_b:idle:left": {
+      "dir": "walker_b/idle/left",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "df2516687b95e5471c65112ab98fde817341945f8652fb95b5396503c8f59482",
+        "9fd78934f9a6fd8312e12cdf585867f7bcedb5bb545de383e13915c848d87da1",
+        "9fd78934f9a6fd8312e12cdf585867f7bcedb5bb545de383e13915c848d87da1",
+        "df2516687b95e5471c65112ab98fde817341945f8652fb95b5396503c8f59482"
+      ],
+      "source": "待机改帧（同上目录，路人第 2 批实机返修 2（主导 11-26 18:05：南北手提亮）；待机已改）"
+    },
+    "hd2d:npc:africa:walker_b:idle:right": {
+      "dir": "walker_b/idle/right",
+      "frames": 4,
+      "mirrored_from": "left",
+      "sha256": [
+        "fa660233c253cafd5d4be0cdd6c8e39ab230af08c76ac8e576d6de011b92ceb5",
+        "c0a18773908dd078264289f037b04c1f0a17c1a2b2dc0ff98367f49cc5638a9d",
+        "c0a18773908dd078264289f037b04c1f0a17c1a2b2dc0ff98367f49cc5638a9d",
+        "fa660233c253cafd5d4be0cdd6c8e39ab230af08c76ac8e576d6de011b92ceb5"
+      ],
+      "source": "待机改帧（同上目录，路人第 2 批实机返修 2（主导 11-26 18:05：南北手提亮）；待机已改）"
+    },
+    "hd2d:npc:africa:walker_b:idle:up": {
+      "dir": "walker_b/idle/up",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "0962e24ef3593a48aac11002cf9b28b711b1358f5b62a0b391133b952b13bb01",
+        "5f44dbdc0c510f42575c4b98cf8177c47b09b01525d1877418d0adab3e515067",
+        "5f44dbdc0c510f42575c4b98cf8177c47b09b01525d1877418d0adab3e515067",
+        "0962e24ef3593a48aac11002cf9b28b711b1358f5b62a0b391133b952b13bb01"
+      ],
+      "source": "待机改帧（同上目录，路人第 2 批实机返修 2（主导 11-26 18:05：南北手提亮）；待机已改）"
+    },
+    "hd2d:npc:africa:walker_b:walk:down": {
+      "dir": "walker_b/walk/down",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "7a1773ec302535d08b536743f8a5b718468d0221595455f88b79be694caeff52",
+        "c4ae27d3a3014ff5936ca1a1bff605aeaca9b586c0b0971ac0f7da6703dc616c",
+        "a99322d2a1a7277ea5549041f8cf109cec94a91928fe09abc4e3e9d3676007d4",
+        "3f701871193559aba9116832826ea04d819d1dbb96e82f12454656b080dce862",
+        "23573d1b6851f8b1f0604963c3fbcab77434160e4473ebf616638848e031abee",
+        "24000250eda80dbf7e369f7797a3b4304a7002e4959676f92458c8e0ee00b7c7",
+        "7147a52e2452bf10e9f56a31def102e18cc50e5193b9eb9556cb987d37b63e89",
+        "24000250eda80dbf7e369f7797a3b4304a7002e4959676f92458c8e0ee00b7c7",
+        "23573d1b6851f8b1f0604963c3fbcab77434160e4473ebf616638848e031abee",
+        "1ebbc283061243d12980be088c657097edb39284f96628522674a7c6597ef33f",
+        "a99322d2a1a7277ea5549041f8cf109cec94a91928fe09abc4e3e9d3676007d4",
+        "c4ae27d3a3014ff5936ca1a1bff605aeaca9b586c0b0971ac0f7da6703dc616c"
+      ],
+      "distance_per_cycle_px": 50,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/africa_walker_b，路人第 2 批实机返修 2（主导 11-26 18:05：南北手提亮）；待机已改）；步幅按实测着地脚后移 50 像素/循环"
+    },
+    "hd2d:npc:africa:walker_b:walk:left": {
+      "dir": "walker_b/walk/left",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "77c164684ac322dcf3af289fe3d74415901dbfc782e7e7bd23d781d170f69482",
+        "f93fd6ae749678fc297f755929aa475dd897885357cdd7b06d0d353dae8d3951",
+        "078bf2608dea8cdd0579ce2d13937941a57a33d2b40220b3b4302c1d850e86a4",
+        "3ff9f84df2ff24dc3854928d464d4f58b137b7417de6eda2f6889cd2cf3b3621",
+        "e65528c4f9a88d7646447fab2789b2a89304006a72de7087df2161f914f1d0df",
+        "bc348306dbdb5da0e4331928512ae3d050ba3298ef6c69e5a1a5036c48b9ff7f",
+        "98bff809cb07c4d0fd2cef8620a971092734fea62eb0a93128e6965265c2af77",
+        "202d55f052735a2a85757a2d15191efc05628f0377601afa39fa20f77743a37a",
+        "aeddf1b1f9dd0cdcf4bd8487db2a69b6383a13ce38460e9d95ac3716e061dcb5",
+        "e3af48888907b68338acb839b382c849df75f9b5ad38f84f2ec45861b48c8e43",
+        "c3d66e711f83cd279b41fb00c466ecc1184a701155cc30e7719d1c4f845ef74f",
+        "98fc58f5b72387c476d055cc18d1e465be94486c81f417d601f80b2bdbb509db"
+      ],
+      "distance_per_cycle_px": 50,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/africa_walker_b，路人第 2 批实机返修 2（主导 11-26 18:05：南北手提亮）；待机已改）；步幅按实测着地脚后移 50 像素/循环"
+    },
+    "hd2d:npc:africa:walker_b:walk:right": {
+      "dir": "walker_b/walk/right",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "a07516f31a4457e37fd2e823fcb4532d0745193560b89ad079e00eda89cc3084",
+        "73eb40ae3153d68547834dfe44247ad8c694274cf4b956c423e11d3917296999",
+        "28710d58b87cfd74689e1b94c1be25b03c1af4c4c6aae1f8bef6a1663f8b1d60",
+        "f205136c284f0809a98949fc3c7ace1c56ef746d9fad459b9bb6bf87d57f5e53",
+        "27d204264f1de8f1ab56b6837c08cdfe9b9bfe5d699b3e743e9698e2c35c91a8",
+        "1cd0a968dc022750dca2bf5bfdef3ae52f85d4e654d148e1c9e77ed33fdfe0a7",
+        "53fb7dd0a861196b87803b0c1279fc9667ab65a4bf590ba34a3c665344c600b7",
+        "8cdfac66bfba8d92ae03096ac9e67224f066241df38dfba2538ef51f1aecc1ac",
+        "9572966b6f8c38ae67550c3508ef285a9cce7e38e1254f401ba2cfb600c1758f",
+        "27216eecb4dde41610214180aedf7ec0de1560dd726c7b6ae4569fe36aac62bc",
+        "b716c2cecbd7437fd7653ab09d48f3435b9885c20f564d20e0b7d6d3b1e20956",
+        "79d854c76ae0c840b822d5a93b1f8e10458b911b7bbb63b2069049abc35e029e"
+      ],
+      "distance_per_cycle_px": 50,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/africa_walker_b，路人第 2 批实机返修 2（主导 11-26 18:05：南北手提亮）；待机已改）；步幅按实测着地脚后移 50 像素/循环"
+    },
+    "hd2d:npc:africa:walker_b:walk:up": {
+      "dir": "walker_b/walk/up",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "a1b8ce6b6d8ca5e99b5b5391c9397189f4c5cbbb80ae2240351d096a3e02f929",
+        "305577be753c806b6133978f53fe8c33cd872fe58221ae82b2ddafa2d43c6371",
+        "25b5d1c95cc3f299eae3f2cc4bc19b8df0bca342878dc7a4c49392c1eb91bfea",
+        "30623b38442606266d57e1a8009c95e3e58a19be5b0ea0e5461c265774718ce6",
+        "37fc629dcbbe25110c85465b36a20a132abbc33d4eb9f0ab654e218d218f860b",
+        "6e8793249f97740556f1fb650cf111b9a3ae7ba3be567f49e62ed6809e78beb7",
+        "adc6aba21673bc36b6f31c198c6d624fd61de609de6674401431de4c0df88fcb",
+        "6e8793249f97740556f1fb650cf111b9a3ae7ba3be567f49e62ed6809e78beb7",
+        "37fc629dcbbe25110c85465b36a20a132abbc33d4eb9f0ab654e218d218f860b",
+        "bc7421a7e4de8e18cce83f3f4dd901502edc5af4330536b6db6ececad24ee228",
+        "25b5d1c95cc3f299eae3f2cc4bc19b8df0bca342878dc7a4c49392c1eb91bfea",
+        "305577be753c806b6133978f53fe8c33cd872fe58221ae82b2ddafa2d43c6371"
+      ],
+      "distance_per_cycle_px": 50,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/africa_walker_b，路人第 2 批实机返修 2（主导 11-26 18:05：南北手提亮）；待机已改）；步幅按实测着地脚后移 50 像素/循环"
+    }
+  },
+  "pixels_per_meter": 32,
+  "downscale": {
+    "from_pixels_per_meter": 64,
+    "from_canvas": [
+      128,
+      128
+    ],
+    "method": "2×2 预乘 alpha 面积平均（四格至少两格不透明）+ 量化回原帧颜色 + 按 outline 色重画 1 像素 8 邻域内描边 + 四周 1 像素透明边（tools/hd2d/halve_city_sprites.py）"
+  }
+}

@@ -1,0 +1,200 @@
+{
+ "name": "sail_ernst",
+ "mode": "route",
+ "hero": 3,
+ "seed": 231,
+ "travel": "sail",
+ "provenance": "航行自然通关（口径 B，#322 第 9 项）：港口之间全部真实航海，不传送。推进器在第 3 步 33 号港造船厂换乘二手 9 型船并装船首像（开局 5 型小船食水只够约 16 天，横渡大洋到不了中途港）；现金构造只用于买船。",
+ "policy": {},
+ "expect": {},
+ "steps": [
+  {
+   "at": "town",
+   "port": 33,
+   "building": 7,
+   "expect": [
+    "SNR4:0000002E"
+   ],
+   "stage_after": "0.1"
+  },
+  {
+   "at": "town",
+   "port": 33,
+   "building": 3,
+   "expect": [
+    "SNR4:000001FF"
+   ],
+   "stage_after": "1.0"
+  },
+  {
+   "at": "town",
+   "port": 33,
+   "building": 3,
+   "construct": [
+    {
+     "field": "hero_fame.adventure",
+     "value": 1000,
+     "reason": "1.0 推进要求冒险名声 >= 1000"
+    }
+   ],
+   "expect": [
+    "SNR4:00000276"
+   ],
+   "stage_after": "2.0"
+  },
+  {
+   "at": "visit",
+   "port": 33,
+   "building": 2,
+   "construct": [
+    {
+     "field": "money",
+     "value": 100000,
+     "reason": "口径 B 以构造代替贸易积累：推进器在 33 号港造船厂换船（见 note），开局现金 3500 不够买船与船首像"
+    }
+   ],
+   "answers": {
+    "facility.shipyard": [
+     1,
+     3,
+     4,
+     -1
+    ],
+    "shipyard.used": [
+     2,
+     -1
+    ],
+    "input_name:ui:fleet.ship_name": "Adler",
+    "shipyard.sell.ship": [
+     4696,
+     -1
+    ],
+    "shipyard.sell.flagship": [
+     4699
+    ],
+    "shipyard.remodel": [
+     0,
+     -1
+    ],
+    "shipyard.remodel.ship": [
+     4699,
+     -1
+    ],
+    "shipyard.figurehead": [
+     6,
+     -1
+    ]
+   },
+   "note": "推进器策略（主导 A）：33 号港（工业 730）二手库存为 1/8/9/2/5 型，买 9 型（载重 600、耐久 50、有防暴风保护），卖掉开局 5 型小船并让主角改乘新船，再装 6 级船首像（500×36）压低暴风准入。5 型小船食水只够约 16 天，第 7 步从 50 号港去 95 号港要横渡大洋，中途港远超航程；50 号港工业 80，库存只有共享池的 0/1 型小船（ShipyardStockRules 按港口工业筛本地船型）"
+  },
+  {
+   "at": "town",
+   "port": 50,
+   "building": 3,
+   "construct": [
+    {
+     "field": "hero_fame.adventure",
+     "value": 5000,
+     "reason": "2.0 推进要求冒险名声 >= 5000"
+    }
+   ],
+   "expect": [
+    "SNR4:00000434"
+   ],
+   "stage_after": "3.0"
+  },
+  {
+   "at": "town",
+   "port": 50,
+   "building": 3,
+   "construct": [
+    {
+     "field": "hero_fame.adventure",
+     "value": 20000,
+     "reason": "3.0 推进要求冒险名声 >= 20000"
+    }
+   ],
+   "expect": [
+    "SNR4:000005C7"
+   ],
+   "stage_after": "4.0"
+  },
+  {
+   "at": "town",
+   "port": 50,
+   "building": 3,
+   "construct": [
+    {
+     "field": "hero_fame.adventure",
+     "value": 40000,
+     "reason": "4.0 写 flag_0 要求冒险名声 >= 40000"
+    }
+   ],
+   "expect": [
+    "SNR4:00000757"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 50,
+   "building": 3,
+   "expect": [
+    "SNR4:00000757"
+   ],
+   "stage_after": "4.1"
+  },
+  {
+   "at": "town",
+   "port": 95,
+   "building": 3,
+   "expect": [
+    "SNR4:0000092A"
+   ],
+   "stage_after": "4.2"
+  },
+  {
+   "at": "town",
+   "port": 98,
+   "building": 3,
+   "expect": [
+    "SNR4:00000A55"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 98,
+   "building": 1,
+   "expect": [
+    "SNR4:00000A59"
+   ],
+   "stage_after": "4.3"
+  },
+  {
+   "at": "town",
+   "port": 98,
+   "building": 3,
+   "repeat": {
+    "ports": [
+     98,
+     99
+    ],
+    "max": 30,
+    "until": {
+     "stage": "4.4"
+    }
+   },
+   "expect": [
+    "SNR4:00000C68"
+   ],
+   "stage_after": "4.4"
+  },
+  {
+   "at": "town",
+   "port": 97,
+   "building": 7,
+   "expect": [
+    "SNR4:00000E4F"
+   ]
+  }
+ ]
+}

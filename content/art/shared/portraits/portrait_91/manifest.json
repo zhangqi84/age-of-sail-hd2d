@@ -1,0 +1,163 @@
+{
+  "spec": "docs/art/other-portraits.md",
+  "entity_key": "original:portrait:91",
+  "slug": "portrait_91",
+  "name": "沃尔格·阿里",
+  "original_kao": 91,
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "user_visual_acceptance": "spot_check",
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "processing": "Only alpha<=4 normalized to 0; bust: whole alpha>32 bbox (source is waist-up, cut at mid-thigh); face: fixed square head box and proportional Lanczos contain; raw generation retained unchanged.",
+  "source": {
+    "file": "../../../../../art_source/characters/20261026_other/raw/portrait_91_b_s24191.png",
+    "sha256": "98701eb46152a80d0a78e1dbd9a72ae1ece58858220dadbd91aeb0807beb0d04",
+    "size": [
+      896,
+      1152
+    ],
+    "seed": 24191
+  },
+  "generator": {
+    "model": "qwen-image-2.1",
+    "seed": 24191,
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Full-colour illustration with saturation matching the other characters of the series: warm natural skin tones, clearly coloured clothes, no grey wash, no sepia. Uluj Ali, a corsair admiral of Tunis, about thirty-five, dark slicked hair and a thick moustache, a cunning smirk; a green turban, a dark red vest over a white shirt, a gold sash. One distinct character, a close MEDIUM SHOT, WAIST-UP portrait that ends just below the hips, cropped at the MIDDLE OF THE THIGHS: the bottom edge of the image cuts through the mid-thighs, so the knees, lower legs, feet and shoes are outside the image and NOT visible. Large in frame: top of head near y=5percent, chin near y=25percent (the head takes about one quarter of the image height), waist near y=62percent, mid-thigh at the very bottom edge. Body turned slightly toward the viewer, face clearly visible, centred horizontally. Natural five-finger hands, understated film-anime shading matching Joao. No scenery, floor, ground shadow, letters, symbols with writing, watermark, border. The image has an alpha channel and a transparent background.",
+    "references": [],
+    "job_file": "tools/art/comfyui/jobs/portraits_other.json"
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "e2430bc13ca9c03c150d43f2379d61ddf2d2e524f954272ba02800e53683eddf",
+      "alpha_bbox": [
+        71,
+        4,
+        441,
+        508
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          29,
+          35,
+          848,
+          1152
+        ],
+        "alpha_bbox_in_input_crop": [
+          0,
+          0,
+          819,
+          1117
+        ],
+        "scaled_size": [
+          370,
+          504
+        ],
+        "destination_offset": [
+          71,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "format": "RGBA PNG"
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "6f5f9bd8722a7456e25f527d40f06919462fc4db5c3b79f7cdfbfd66dcf936af",
+      "alpha_bbox": [
+        4,
+        12,
+        136,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          278,
+          8,
+          655,
+          384
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "format": "RGBA PNG",
+      "mouth_px": [
+        73.6,
+        103.5
+      ],
+      "nose_px": [
+        65.2,
+        92.5
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        66.2,
+        73.9
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "11bd3d4b033ac148c65cacbcd00db1716f4eaa0854634efbb74639c39bbc05d3",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    },
+    "bust_tall": {
+      "file": "bust_tall.png",
+      "sha256": "1cdd1264a8afb62a49d5f5635378ce25d5e19334905b009840a51cee4e50d24e",
+      "canvas": [
+        512,
+        592
+      ],
+      "format": "RGBA PNG",
+      "derived_from": "bust_512.png",
+      "rows_0_507": "与 bust_512.png 逐像素相同（原像素原位不动）",
+      "transform": {
+        "method": "下方外扩补画：Qwen-image-2.1 outpaint（qwen21_outpaint，40 步，cfg 1），画布 2 倍后缩回 512 宽，绿底抠透明，接缝 496–507 行按列校色；新区不预填色带（NOSTRIP）",
+        "seed": 31143,
+        "workflow": "qwen21_outpaint.api.json",
+        "scripts": "nk2-art-packs/wip/bust_ext（mk.py、compose.py）"
+      },
+      "usage": "单挑卡等需要补到腿部的画面；其余画面仍用 bust（RC-379，主导与用户 11-26 批准）"
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-10-26",
+    "decision": "主导转达用户：美术按规则代选，用户抽查总览图"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "source": "exports\\people-fleet\\dos-v1\\overlays\\summary-arithmetic-overlay-final.json",
+  "sha256": "996f2c362fe43e917ef21f74788aaf2d1958986361cb3e62d0dbb79604e55601",
+  "examples": [
+    {
+      "input": {
+        "model": 10,
+        "row": 0,
+        "power": 65,
+        "crew": 120,
+        "navigation": 50,
+        "minimum_crew": 45,
+        "load": 400,
+        "capacity": 800,
+        "nav_level": 8,
+        "seamanship": 80
+      },
+      "stages": {
+        "navigation_ratio": 100,
+        "wind": 10,
+        "load_product_s16": -25536,
+        "load_quotient": -31,
+        "load_factor": 0,
+        "wind_power_u16": 650,
+        "ratio_product_s16": -536,
+        "first_quotient": -5,
+        "after_load": 0,
+        "nav_gain": 0,
+        "after_nav_cap": 0,
+        "score": 0
+      }
+    },
+    {
+      "input": {
+        "model": 16,
+        "row": 0,
+        "power": 65,
+        "crew": 300,
+        "navigation": 50,
+        "minimum_crew": 45,
+        "load": 800,
+        "capacity": 1200,
+        "nav_level": 8,
+        "seamanship": 80
+      },
+      "stages": {
+        "navigation_ratio": 100,
+        "wind": 8,
+        "load_product_s16": 14464,
+        "load_quotient": 12,
+        "load_factor": 150,
+        "wind_power_u16": 520,
+        "ratio_product_s16": -13536,
+        "first_quotient": -135,
+        "after_load": 452,
+        "nav_gain": 361,
+        "after_nav_cap": 30,
+        "score": 32
+      }
+    }
+  ]
+}

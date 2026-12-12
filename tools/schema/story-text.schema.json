@@ -1,0 +1,88 @@
+{
+  "$defs": {
+    "entry": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "not": {
+              "required": [
+                "rewrite_of"
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "source_note": {
+                "pattern": "^现代改写"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rewrite_of"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "controls": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "review": {
+          "enum": [
+            "machine",
+            "human"
+          ]
+        },
+        "rewrite_of": {
+          "pattern": "^dos-zh:SNR[0-9]\\.MES:byte:[0-9A-F]{8}$",
+          "type": "string"
+        },
+        "source_note": {
+          "pattern": "^现代(改写|新增)，非原版",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "text",
+        "controls",
+        "review",
+        "source_note"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "entries": {
+      "additionalProperties": {
+        "$ref": "#/$defs/entry"
+      },
+      "propertyNames": {
+        "pattern": "^story:[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+      },
+      "type": "object"
+    },
+    "locale": {
+      "enum": [
+        "zh_Hans",
+        "zh_Hant"
+      ]
+    }
+  },
+  "required": [
+    "locale",
+    "entries"
+  ],
+  "title": "剧情改写文本包（content/text/story_modern/<locale>.json，#220）",
+  "type": "object"
+}

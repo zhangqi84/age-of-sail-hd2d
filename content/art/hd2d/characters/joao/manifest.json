@@ -1,0 +1,4181 @@
+{
+  "entity_key": "original:person:0",
+  "person_id": 0,
+  "slug": "joao",
+  "art_set": "hd2d",
+  "canvas": [
+    66,
+    66
+  ],
+  "pixels_per_meter": 32,
+  "pixel_size": 0.03125,
+  "anchor": [
+    32.5,
+    57
+  ],
+  "anchor_convention": {
+    "x": "pixel-center coordinate; canvas geometric center32.5",
+    "y": "pixel-center baseline on grounded last opaque row57",
+    "grounded_last_opaque_y": 57,
+    "grounded_exclusive_bottom_edge_y": 58,
+    "airborne": "preserve source gaps; no paste to57"
+  },
+  "sprite_outline": {
+    "width": 1,
+    "rgb": [
+      66,
+      40,
+      21
+    ],
+    "mode": "inner8neighbor boundary"
+  },
+  "palette_file": "content/art/hd2d/characters/joao/palette.json",
+  "palette_sha256": "891dad8a0a3ea1c07462daefbd41ac9a80e5d5f971c19e11b202603a1ccf45e3",
+  "palette_status": "joint_all68_shared_palette_verified",
+  "path_basis": "repository_root",
+  "states": {
+    "idle": {
+      "frames_per_direction": 1,
+      "frame_count": 8,
+      "hold": false,
+      "loop": "time",
+      "playback_driver": "time",
+      "timing_by_direction": {
+        "up": {
+          "frame_count": 1
+        },
+        "up_right": {
+          "frame_count": 1
+        },
+        "right": {
+          "frame_count": 1
+        },
+        "down_right": {
+          "frame_count": 1
+        },
+        "down": {
+          "frame_count": 1
+        },
+        "down_left": {
+          "frame_count": 1
+        },
+        "left": {
+          "frame_count": 1
+        },
+        "up_left": {
+          "frame_count": 1
+        }
+      },
+      "directions": [
+        {
+          "asset_key": "original:person:0:idle:up",
+          "file": "content/art/hd2d/characters/joao/idle/up/frame_000.png",
+          "package_file": "idle/up/frame_000.png",
+          "sha256": "e95744ac321751e7c47c2930c36564e75572088f4c9a92806e192e2b5224d908",
+          "direction": "up",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:idle:up_right",
+          "file": "content/art/hd2d/characters/joao/idle/up_right/frame_000.png",
+          "package_file": "idle/up_right/frame_000.png",
+          "sha256": "3d4edd97199f8ff09fbff31684835ee948308a53966f090a0d48b22eb7cf3908",
+          "direction": "up_right",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:idle:right",
+          "file": "content/art/hd2d/characters/joao/idle/right/frame_000.png",
+          "package_file": "idle/right/frame_000.png",
+          "sha256": "66d0738b993851788d116f901884455e76704ef4fd416afad1b0f18e6208fe43",
+          "direction": "right",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:idle:down_right",
+          "file": "content/art/hd2d/characters/joao/idle/down_right/frame_000.png",
+          "package_file": "idle/down_right/frame_000.png",
+          "sha256": "798150cf1a400fbec917467e4ae82f3308df18e56ded362191e43f1758c051e9",
+          "direction": "down_right",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:idle:down",
+          "file": "content/art/hd2d/characters/joao/idle/down/frame_000.png",
+          "package_file": "idle/down/frame_000.png",
+          "sha256": "4b1a1540d5cc9e0bdff8b79ba8d1dfff4c4fdabc5dd6884f3f6f0a8560587d07",
+          "direction": "down",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:idle:down_left",
+          "file": "content/art/hd2d/characters/joao/idle/down_left/frame_000.png",
+          "package_file": "idle/down_left/frame_000.png",
+          "sha256": "0a5ef4859751d417f6e603e261257d5b817a3076f569586a0dfe94e1820f2ea4",
+          "direction": "down_left",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:idle:left",
+          "file": "content/art/hd2d/characters/joao/idle/left/frame_000.png",
+          "package_file": "idle/left/frame_000.png",
+          "sha256": "9158266f1f0a4b917c85a40eba5addb8746e55c7bc22bff37fa15f103a51ea73",
+          "direction": "left",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:idle:up_left",
+          "file": "content/art/hd2d/characters/joao/idle/up_left/frame_000.png",
+          "package_file": "idle/up_left/frame_000.png",
+          "sha256": "5ec94c3463401c3ced1afb815df8c2137597393683063bdaa9decd0f639c75c2",
+          "direction": "up_left",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        }
+      ]
+    },
+    "walk": {
+      "frames_per_direction": 12,
+      "frame_count": 96,
+      "hold": false,
+      "loop": "repeat",
+      "playback_driver": "distance (gait.motion_drive); fixed fps fallback; restart at frame 0 on turn",
+      "timing_by_direction": {
+        "up": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 46.0,
+          "fps": 25.0435,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "up_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 46.0,
+          "fps": 25.0435,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 46.0,
+          "fps": 25.0435,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "down_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 46.0,
+          "fps": 25.0435,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "down": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 46.0,
+          "fps": 25.0435,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "down_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 46.0,
+          "fps": 25.0435,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 46.0,
+          "fps": 25.0435,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "up_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 46.0,
+          "fps": 25.0435,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        }
+      },
+      "directions": [
+        {
+          "asset_key": "original:person:0:walk:up",
+          "file": "content/art/hd2d/characters/joao/walk/up/frame_000.png",
+          "package_file": "walk/up/frame_000.png",
+          "sha256": "dc77148d1dcad2e4f3ef9d3ef8f17c18a631f166e091bf65cf53ccd60485d205",
+          "direction": "up",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up",
+          "file": "content/art/hd2d/characters/joao/walk/up/frame_001.png",
+          "package_file": "walk/up/frame_001.png",
+          "sha256": "856d9ec3611ee6bb2436ff9b95f48f780ad7abe819752f3c5a84bf81c19f3a62",
+          "direction": "up",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up",
+          "file": "content/art/hd2d/characters/joao/walk/up/frame_002.png",
+          "package_file": "walk/up/frame_002.png",
+          "sha256": "b3f5426a9a03eee747c1fed3d053eadf3348798e5fa779c675cc6d87e6cb74ac",
+          "direction": "up",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up",
+          "file": "content/art/hd2d/characters/joao/walk/up/frame_003.png",
+          "package_file": "walk/up/frame_003.png",
+          "sha256": "1fdea97c78f9b42d528ec2086a7715aa73037ddbbcc301b11c4cad26804a667a",
+          "direction": "up",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up",
+          "file": "content/art/hd2d/characters/joao/walk/up/frame_004.png",
+          "package_file": "walk/up/frame_004.png",
+          "sha256": "c8a199076edabe957aaa88ef1b022c74a4f523aa539efa9ebdfd11a716ab1390",
+          "direction": "up",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up",
+          "file": "content/art/hd2d/characters/joao/walk/up/frame_005.png",
+          "package_file": "walk/up/frame_005.png",
+          "sha256": "ebef73ffba7f8b47f49e8a9cde954045213d597491841ac9908f50c93b9e1363",
+          "direction": "up",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up",
+          "file": "content/art/hd2d/characters/joao/walk/up/frame_006.png",
+          "package_file": "walk/up/frame_006.png",
+          "sha256": "24bf6b2f50ffcf707eae77544ebfa80b18dc185b27c53bf123022fefce04aa66",
+          "direction": "up",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up",
+          "file": "content/art/hd2d/characters/joao/walk/up/frame_007.png",
+          "package_file": "walk/up/frame_007.png",
+          "sha256": "22821a27c6a44832d7dc0da596f88536cb5b56b8efa607311853cfad97a5e84d",
+          "direction": "up",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up",
+          "file": "content/art/hd2d/characters/joao/walk/up/frame_008.png",
+          "package_file": "walk/up/frame_008.png",
+          "sha256": "c9d6d056ffce47ac94824c11a9adf751fe3281f8178852cef4cdc7dc6255a067",
+          "direction": "up",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up",
+          "file": "content/art/hd2d/characters/joao/walk/up/frame_009.png",
+          "package_file": "walk/up/frame_009.png",
+          "sha256": "6b96680a14824b745191c2e896c88fe73bb09ee9c32c24b14032b6cb95d0d8af",
+          "direction": "up",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up",
+          "file": "content/art/hd2d/characters/joao/walk/up/frame_010.png",
+          "package_file": "walk/up/frame_010.png",
+          "sha256": "56b430ce727f58beae81a44eb970290a55a3091d794957a091a71220a1c84cb6",
+          "direction": "up",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up",
+          "file": "content/art/hd2d/characters/joao/walk/up/frame_011.png",
+          "package_file": "walk/up/frame_011.png",
+          "sha256": "9a82584306e77b3bca2641f625e888e6d6793d57776caa1cb51b8773a6b11199",
+          "direction": "up",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_right",
+          "file": "content/art/hd2d/characters/joao/walk/up_right/frame_000.png",
+          "package_file": "walk/up_right/frame_000.png",
+          "sha256": "8860f6c81c9ae609c372da78eaec4e1478a80b16dd3bc40f1ee4e4b8e2958fd9",
+          "direction": "up_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_right",
+          "file": "content/art/hd2d/characters/joao/walk/up_right/frame_001.png",
+          "package_file": "walk/up_right/frame_001.png",
+          "sha256": "d22cf6afb51f7c42e5ef881531dc36878c8a08b89c8c4d880f74cd532b165956",
+          "direction": "up_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_right",
+          "file": "content/art/hd2d/characters/joao/walk/up_right/frame_002.png",
+          "package_file": "walk/up_right/frame_002.png",
+          "sha256": "b50a22d45899bf48e8c355f673cfc4d38cc8485fbc96dc0d616e25c0a1efd088",
+          "direction": "up_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_right",
+          "file": "content/art/hd2d/characters/joao/walk/up_right/frame_003.png",
+          "package_file": "walk/up_right/frame_003.png",
+          "sha256": "a84a3bf99823733788a756eed046e61bcee1784819db9945438303775d4b6646",
+          "direction": "up_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_right",
+          "file": "content/art/hd2d/characters/joao/walk/up_right/frame_004.png",
+          "package_file": "walk/up_right/frame_004.png",
+          "sha256": "fff971209d9ca4b22f7a5486d1a7dc1cafc26d97bf416e62da3208fae98d2592",
+          "direction": "up_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_right",
+          "file": "content/art/hd2d/characters/joao/walk/up_right/frame_005.png",
+          "package_file": "walk/up_right/frame_005.png",
+          "sha256": "bd50f55dea4531749a3426396a5e72724bc554f192ab4ced2517d0807f1010dc",
+          "direction": "up_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_right",
+          "file": "content/art/hd2d/characters/joao/walk/up_right/frame_006.png",
+          "package_file": "walk/up_right/frame_006.png",
+          "sha256": "be91802095af4482a40e04a2211b130a1215336fab95f63f845058afc07f04e7",
+          "direction": "up_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_right",
+          "file": "content/art/hd2d/characters/joao/walk/up_right/frame_007.png",
+          "package_file": "walk/up_right/frame_007.png",
+          "sha256": "9532613ff2a085e4e308a512fe04d51d6264865c43d6bb9bf0e134acf69d1807",
+          "direction": "up_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_right",
+          "file": "content/art/hd2d/characters/joao/walk/up_right/frame_008.png",
+          "package_file": "walk/up_right/frame_008.png",
+          "sha256": "c9cad5d484ecc49389f4e1f45451c9dff508c85cd6ca9ddce19863acca6417c0",
+          "direction": "up_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_right",
+          "file": "content/art/hd2d/characters/joao/walk/up_right/frame_009.png",
+          "package_file": "walk/up_right/frame_009.png",
+          "sha256": "7f845ef5030328a25eedc3e42a8045865eab292b9d42e9058ce6acaa112b5fae",
+          "direction": "up_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_right",
+          "file": "content/art/hd2d/characters/joao/walk/up_right/frame_010.png",
+          "package_file": "walk/up_right/frame_010.png",
+          "sha256": "f71adb139c3bea192699c2d42d472e07e16af845cce4081acbc7d76df4d3368d",
+          "direction": "up_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_right",
+          "file": "content/art/hd2d/characters/joao/walk/up_right/frame_011.png",
+          "package_file": "walk/up_right/frame_011.png",
+          "sha256": "f818cc18a8f845dbb4b09d67bb885eeea73887531ee72cdc39c2828d3fe7c256",
+          "direction": "up_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:right",
+          "file": "content/art/hd2d/characters/joao/walk/right/frame_000.png",
+          "package_file": "walk/right/frame_000.png",
+          "sha256": "6b7b5297c2d58e5f2e857a622d74347287598f9ead499caf6aaa7aa2c4715e3a",
+          "direction": "right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:right",
+          "file": "content/art/hd2d/characters/joao/walk/right/frame_001.png",
+          "package_file": "walk/right/frame_001.png",
+          "sha256": "8e05367af8fc190681dd81d39c48895c368350550e3647f8b743009d63feb31d",
+          "direction": "right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:right",
+          "file": "content/art/hd2d/characters/joao/walk/right/frame_002.png",
+          "package_file": "walk/right/frame_002.png",
+          "sha256": "52515f26e55e5dc5a105eca043a1ee87dd7e510679cb1877c39fa7712b8180e9",
+          "direction": "right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:right",
+          "file": "content/art/hd2d/characters/joao/walk/right/frame_003.png",
+          "package_file": "walk/right/frame_003.png",
+          "sha256": "e997d9a58a81fcbd0650c6f59bca363c1b18ac2ba9f7c1661dc7b5bb02986cdb",
+          "direction": "right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:right",
+          "file": "content/art/hd2d/characters/joao/walk/right/frame_004.png",
+          "package_file": "walk/right/frame_004.png",
+          "sha256": "fe736f575331e775aea7103b8fb3f9e036c0bc450af089e9540b3a0c3e8f60ff",
+          "direction": "right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:right",
+          "file": "content/art/hd2d/characters/joao/walk/right/frame_005.png",
+          "package_file": "walk/right/frame_005.png",
+          "sha256": "ab4ceac40121c8d371fbe2b0ccc8b3e7b72df6f6b50e5860e8dc4c6888149556",
+          "direction": "right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:right",
+          "file": "content/art/hd2d/characters/joao/walk/right/frame_006.png",
+          "package_file": "walk/right/frame_006.png",
+          "sha256": "63f11c9f8b0ed186cce5e952a42f173de0387dc65ba6771b4d35b97e9330306c",
+          "direction": "right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:right",
+          "file": "content/art/hd2d/characters/joao/walk/right/frame_007.png",
+          "package_file": "walk/right/frame_007.png",
+          "sha256": "e019b08145634374e10cd8ebccb4e6d2c418543527fedc9bf27bf28ce4a18030",
+          "direction": "right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:right",
+          "file": "content/art/hd2d/characters/joao/walk/right/frame_008.png",
+          "package_file": "walk/right/frame_008.png",
+          "sha256": "e6aa2407a569651a59c4fd76e325cfa8a9072ab05569d9a40f3a5585b179a5c7",
+          "direction": "right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:right",
+          "file": "content/art/hd2d/characters/joao/walk/right/frame_009.png",
+          "package_file": "walk/right/frame_009.png",
+          "sha256": "8ac9a27e815226246659359a6b0d84ddb6922809d2171cc4fb72b1cf11020036",
+          "direction": "right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:right",
+          "file": "content/art/hd2d/characters/joao/walk/right/frame_010.png",
+          "package_file": "walk/right/frame_010.png",
+          "sha256": "4277ba81925494bb26d7b4170e9c968006ee4e89b5c7f9a7944e6cb2617d5239",
+          "direction": "right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:right",
+          "file": "content/art/hd2d/characters/joao/walk/right/frame_011.png",
+          "package_file": "walk/right/frame_011.png",
+          "sha256": "a6e01243c1b29842ca00dd805d0ddc16efc87f514572277cb86af49e76b1f4ea",
+          "direction": "right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_right",
+          "file": "content/art/hd2d/characters/joao/walk/down_right/frame_000.png",
+          "package_file": "walk/down_right/frame_000.png",
+          "sha256": "31d05ebdd9c6eb3c8b3227f19bc2e4324ba6ee287900d6c672cbc2969f70e0fb",
+          "direction": "down_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_right",
+          "file": "content/art/hd2d/characters/joao/walk/down_right/frame_001.png",
+          "package_file": "walk/down_right/frame_001.png",
+          "sha256": "2af67c973da577a312e1de6d3e7671fa1d477c6c17d720d9c8d83f696c7ab757",
+          "direction": "down_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_right",
+          "file": "content/art/hd2d/characters/joao/walk/down_right/frame_002.png",
+          "package_file": "walk/down_right/frame_002.png",
+          "sha256": "4948e94f5316ffe0c291947f29ca7106e0d874abc7430401d995cc777694b217",
+          "direction": "down_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_right",
+          "file": "content/art/hd2d/characters/joao/walk/down_right/frame_003.png",
+          "package_file": "walk/down_right/frame_003.png",
+          "sha256": "d4799860a4fdcc50f28e95d20eeb496c53b52cf18ff3c406b20671ff143c62b1",
+          "direction": "down_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_right",
+          "file": "content/art/hd2d/characters/joao/walk/down_right/frame_004.png",
+          "package_file": "walk/down_right/frame_004.png",
+          "sha256": "d9cd859b8213d26fdbb31424be1ff377fa3e8bc8c5336cc436ee1e06fd0d45ae",
+          "direction": "down_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_right",
+          "file": "content/art/hd2d/characters/joao/walk/down_right/frame_005.png",
+          "package_file": "walk/down_right/frame_005.png",
+          "sha256": "f0330b204a13694bac8486756be45737266f15fc8d2167d68b5dd32751d015f6",
+          "direction": "down_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_right",
+          "file": "content/art/hd2d/characters/joao/walk/down_right/frame_006.png",
+          "package_file": "walk/down_right/frame_006.png",
+          "sha256": "e2529368ac5394113bdbf1618ef11b773fe4e66ae8a73db7b3d6865652222304",
+          "direction": "down_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_right",
+          "file": "content/art/hd2d/characters/joao/walk/down_right/frame_007.png",
+          "package_file": "walk/down_right/frame_007.png",
+          "sha256": "cbb9749c399061954f974f4fb016ed009e2ad2a7c966169f4c5c364ec4855039",
+          "direction": "down_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_right",
+          "file": "content/art/hd2d/characters/joao/walk/down_right/frame_008.png",
+          "package_file": "walk/down_right/frame_008.png",
+          "sha256": "a7fcf3cb4c85beaab850c5479b18dca9715a5ea281f228c599d47ed927288842",
+          "direction": "down_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_right",
+          "file": "content/art/hd2d/characters/joao/walk/down_right/frame_009.png",
+          "package_file": "walk/down_right/frame_009.png",
+          "sha256": "5e81e03f5bcb98701cd36844d265daf41830f20d818a9b337103e65e31094a3c",
+          "direction": "down_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_right",
+          "file": "content/art/hd2d/characters/joao/walk/down_right/frame_010.png",
+          "package_file": "walk/down_right/frame_010.png",
+          "sha256": "1af6d7179601cc78604cdb330a6e34728304097debc9b5e6abc0ecc61a2aa095",
+          "direction": "down_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_right",
+          "file": "content/art/hd2d/characters/joao/walk/down_right/frame_011.png",
+          "package_file": "walk/down_right/frame_011.png",
+          "sha256": "00f0fe6d0e132c8ae46c0f814053d1267d66e0bfff22625a59656b31db38a821",
+          "direction": "down_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down",
+          "file": "content/art/hd2d/characters/joao/walk/down/frame_000.png",
+          "package_file": "walk/down/frame_000.png",
+          "sha256": "e00390d9c1c23354bac3590a41c62a4a112f12665f0a7eff732ba77efd001563",
+          "direction": "down",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down",
+          "file": "content/art/hd2d/characters/joao/walk/down/frame_001.png",
+          "package_file": "walk/down/frame_001.png",
+          "sha256": "ae0d5a88b72075a31f9e22543b18f70712398c080974bf1e3246c7e6d8a8035a",
+          "direction": "down",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down",
+          "file": "content/art/hd2d/characters/joao/walk/down/frame_002.png",
+          "package_file": "walk/down/frame_002.png",
+          "sha256": "79befe6da129e9b2e112b5b7587c0c63a7ec9603f0504ea212da6ef3966a5407",
+          "direction": "down",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down",
+          "file": "content/art/hd2d/characters/joao/walk/down/frame_003.png",
+          "package_file": "walk/down/frame_003.png",
+          "sha256": "bef3683c0eb9ef21ac3a0871b88a600e2615fa4547d9a7f99dbea490f828bd36",
+          "direction": "down",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down",
+          "file": "content/art/hd2d/characters/joao/walk/down/frame_004.png",
+          "package_file": "walk/down/frame_004.png",
+          "sha256": "8c537b0f77b2a82f465b0e63cce214b501610bbb19ad2879b79c1f7f5030a5fb",
+          "direction": "down",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down",
+          "file": "content/art/hd2d/characters/joao/walk/down/frame_005.png",
+          "package_file": "walk/down/frame_005.png",
+          "sha256": "6693b63f9f7ad2084cfbc27145edf8c9f8b55ac5d0b7a584ebbb2872487a3703",
+          "direction": "down",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down",
+          "file": "content/art/hd2d/characters/joao/walk/down/frame_006.png",
+          "package_file": "walk/down/frame_006.png",
+          "sha256": "4872ff93990eda7aa4059626561e0e4c5aa67de47d4ce28af9691746f76399db",
+          "direction": "down",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down",
+          "file": "content/art/hd2d/characters/joao/walk/down/frame_007.png",
+          "package_file": "walk/down/frame_007.png",
+          "sha256": "4510ca2b712096b916f941bd66735124b9c3d7d44f475af270a961c688d5e6da",
+          "direction": "down",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down",
+          "file": "content/art/hd2d/characters/joao/walk/down/frame_008.png",
+          "package_file": "walk/down/frame_008.png",
+          "sha256": "55ddda800e7a24b9280770b5b904c31784040189eea266eed3d1de3341038e7f",
+          "direction": "down",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down",
+          "file": "content/art/hd2d/characters/joao/walk/down/frame_009.png",
+          "package_file": "walk/down/frame_009.png",
+          "sha256": "13daed08c266bfb0cf845147dfedd16888547b153284c0ad7d4bfff65b24e015",
+          "direction": "down",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down",
+          "file": "content/art/hd2d/characters/joao/walk/down/frame_010.png",
+          "package_file": "walk/down/frame_010.png",
+          "sha256": "10c9f1e71bf1393498b4747ef1e3b940cebb3681baf4fa6d0384061345407606",
+          "direction": "down",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down",
+          "file": "content/art/hd2d/characters/joao/walk/down/frame_011.png",
+          "package_file": "walk/down/frame_011.png",
+          "sha256": "7c12a0398877c4c859c85160a969ffb841f77a1c5e8f2f6fbfe16558dc0dcc56",
+          "direction": "down",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_left",
+          "file": "content/art/hd2d/characters/joao/walk/down_left/frame_000.png",
+          "package_file": "walk/down_left/frame_000.png",
+          "sha256": "de2910fe63bdca9c2ff61dbb7a0a5a8796ac272550851c1475e6b9646eeed8db",
+          "direction": "down_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_left",
+          "file": "content/art/hd2d/characters/joao/walk/down_left/frame_001.png",
+          "package_file": "walk/down_left/frame_001.png",
+          "sha256": "8a58536d24fd14e5c7487baa8e596d08e579a22403ac5bb2316272e540c4717f",
+          "direction": "down_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_left",
+          "file": "content/art/hd2d/characters/joao/walk/down_left/frame_002.png",
+          "package_file": "walk/down_left/frame_002.png",
+          "sha256": "dcd1f39b6948bcca3b87a0b2d69d5f4cff877e8ab438ad120ade4ad7a079c418",
+          "direction": "down_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_left",
+          "file": "content/art/hd2d/characters/joao/walk/down_left/frame_003.png",
+          "package_file": "walk/down_left/frame_003.png",
+          "sha256": "2ae3ad5d2c3f55565da6887f7d15879e60cf2be246eef4ae42f76cfc706700cb",
+          "direction": "down_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_left",
+          "file": "content/art/hd2d/characters/joao/walk/down_left/frame_004.png",
+          "package_file": "walk/down_left/frame_004.png",
+          "sha256": "6a1ce292a4f7352e0a55a38cddbba101d256368cfd347fd99e9a7c425e5da3c1",
+          "direction": "down_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_left",
+          "file": "content/art/hd2d/characters/joao/walk/down_left/frame_005.png",
+          "package_file": "walk/down_left/frame_005.png",
+          "sha256": "01bd727033890d826df32d337770cecf2a43a50b9f672e401f49a48307a84845",
+          "direction": "down_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_left",
+          "file": "content/art/hd2d/characters/joao/walk/down_left/frame_006.png",
+          "package_file": "walk/down_left/frame_006.png",
+          "sha256": "ca59e638bc26d3ecee6d243ce966e9585bc6637ba33e33aec2f18ff82e9e2556",
+          "direction": "down_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_left",
+          "file": "content/art/hd2d/characters/joao/walk/down_left/frame_007.png",
+          "package_file": "walk/down_left/frame_007.png",
+          "sha256": "21b72b50df04f8ead1bcb04bafe3c361ed9855ec652ed91a26e74af63e22b939",
+          "direction": "down_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_left",
+          "file": "content/art/hd2d/characters/joao/walk/down_left/frame_008.png",
+          "package_file": "walk/down_left/frame_008.png",
+          "sha256": "c38b7454f653af649b34b0de256c79acff4d155af20659b2dfd483ee4afbbe8d",
+          "direction": "down_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_left",
+          "file": "content/art/hd2d/characters/joao/walk/down_left/frame_009.png",
+          "package_file": "walk/down_left/frame_009.png",
+          "sha256": "9a5ca0ee211e319d2edb79d79fbd0e08f81657be1e05d07d7d679eaee320e99e",
+          "direction": "down_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_left",
+          "file": "content/art/hd2d/characters/joao/walk/down_left/frame_010.png",
+          "package_file": "walk/down_left/frame_010.png",
+          "sha256": "0b63b617a334a7e6b07689859316516b81222c92bd7bc40136e7ec9a3dc2f3e2",
+          "direction": "down_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:down_left",
+          "file": "content/art/hd2d/characters/joao/walk/down_left/frame_011.png",
+          "package_file": "walk/down_left/frame_011.png",
+          "sha256": "bbd2e6f587c9a610f6f435ece2eff628420153735e72a523314fd243c4fb162d",
+          "direction": "down_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:left",
+          "file": "content/art/hd2d/characters/joao/walk/left/frame_000.png",
+          "package_file": "walk/left/frame_000.png",
+          "sha256": "b9157ef38f63fc28f465d282394edb01582e2d3a9486da4eaa60298db4933826",
+          "direction": "left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:left",
+          "file": "content/art/hd2d/characters/joao/walk/left/frame_001.png",
+          "package_file": "walk/left/frame_001.png",
+          "sha256": "de4637c7dca9e51b356c41354a7900021c5ffd9ef1dbb858104da7cd8f81ea8d",
+          "direction": "left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:left",
+          "file": "content/art/hd2d/characters/joao/walk/left/frame_002.png",
+          "package_file": "walk/left/frame_002.png",
+          "sha256": "f10a09efb6942ff172f0d079c56ca888d5e257c68c4a9c9e45f56bcc48d519a0",
+          "direction": "left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:left",
+          "file": "content/art/hd2d/characters/joao/walk/left/frame_003.png",
+          "package_file": "walk/left/frame_003.png",
+          "sha256": "bf45a0c2df09f8a973e03f837e948d2851ea13f5acc95a7806474123cc216644",
+          "direction": "left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:left",
+          "file": "content/art/hd2d/characters/joao/walk/left/frame_004.png",
+          "package_file": "walk/left/frame_004.png",
+          "sha256": "ddbaae253d61934f6f9731a9e05e0cf878420f5ffe00d52706a1af21d369f980",
+          "direction": "left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:left",
+          "file": "content/art/hd2d/characters/joao/walk/left/frame_005.png",
+          "package_file": "walk/left/frame_005.png",
+          "sha256": "0a9eab7d902b9b1d94f3bbdb1e2d552c0c48cb62deead06472faa9367ccf4118",
+          "direction": "left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:left",
+          "file": "content/art/hd2d/characters/joao/walk/left/frame_006.png",
+          "package_file": "walk/left/frame_006.png",
+          "sha256": "46fcb1518015efcea8361fae6f262ec33977c95795b684f8540e8369a42b02a7",
+          "direction": "left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:left",
+          "file": "content/art/hd2d/characters/joao/walk/left/frame_007.png",
+          "package_file": "walk/left/frame_007.png",
+          "sha256": "c404e1095d4a610065fa7587b80023c4406ec3a1486658c9afb3688be194e365",
+          "direction": "left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:left",
+          "file": "content/art/hd2d/characters/joao/walk/left/frame_008.png",
+          "package_file": "walk/left/frame_008.png",
+          "sha256": "9dbaa1645eaeeda1628809185050e4a085aa9376fa91c2b8198320e3e6a575cd",
+          "direction": "left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:left",
+          "file": "content/art/hd2d/characters/joao/walk/left/frame_009.png",
+          "package_file": "walk/left/frame_009.png",
+          "sha256": "b9685f58f109ce08f9dd4b54e03a75c10fc99e99e629583401ac9fdb8c083e2c",
+          "direction": "left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:left",
+          "file": "content/art/hd2d/characters/joao/walk/left/frame_010.png",
+          "package_file": "walk/left/frame_010.png",
+          "sha256": "010aad82e8bf72dcdc16d393b46d25312bc449373356a4145da02c379687d06a",
+          "direction": "left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:left",
+          "file": "content/art/hd2d/characters/joao/walk/left/frame_011.png",
+          "package_file": "walk/left/frame_011.png",
+          "sha256": "6db87e3bbd3c1f7109bfa144d718e91db913c92f8ecb2ca3483d6ddda41febd9",
+          "direction": "left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_left",
+          "file": "content/art/hd2d/characters/joao/walk/up_left/frame_000.png",
+          "package_file": "walk/up_left/frame_000.png",
+          "sha256": "7de83cf4fc52d879c15b8bd80a20505db7c5958437fc3ee5b64a096e2d92760e",
+          "direction": "up_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_left",
+          "file": "content/art/hd2d/characters/joao/walk/up_left/frame_001.png",
+          "package_file": "walk/up_left/frame_001.png",
+          "sha256": "f86798ced073826992e3bfd81f78dfadceebd2018e6b8118a920b150e385a369",
+          "direction": "up_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_left",
+          "file": "content/art/hd2d/characters/joao/walk/up_left/frame_002.png",
+          "package_file": "walk/up_left/frame_002.png",
+          "sha256": "8e39c871a57bc30fd18485dfde91e828d7d67f412df4075373e0eef5f7227eb4",
+          "direction": "up_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_left",
+          "file": "content/art/hd2d/characters/joao/walk/up_left/frame_003.png",
+          "package_file": "walk/up_left/frame_003.png",
+          "sha256": "410095a37dbfa59fac031e0f2119843e20cce15cbac0cbe55d498b93b0e7ee10",
+          "direction": "up_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_left",
+          "file": "content/art/hd2d/characters/joao/walk/up_left/frame_004.png",
+          "package_file": "walk/up_left/frame_004.png",
+          "sha256": "286dfc940bc7842cdc2f710ca7f58f644e1911d831e2518c24cc45dddc29e41b",
+          "direction": "up_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_left",
+          "file": "content/art/hd2d/characters/joao/walk/up_left/frame_005.png",
+          "package_file": "walk/up_left/frame_005.png",
+          "sha256": "3377fc52940d3b594d536e951830e3a3089dca1dd955de73dd11524833f044db",
+          "direction": "up_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_left",
+          "file": "content/art/hd2d/characters/joao/walk/up_left/frame_006.png",
+          "package_file": "walk/up_left/frame_006.png",
+          "sha256": "69b3b72658415606cc478514f68cb4997bd12ab6a637aeadd8e358102cba5813",
+          "direction": "up_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_left",
+          "file": "content/art/hd2d/characters/joao/walk/up_left/frame_007.png",
+          "package_file": "walk/up_left/frame_007.png",
+          "sha256": "d9abc35be6768dc4517b4904bb7ce1f4fb0d992bd6ef352c97455ad61a64bbb0",
+          "direction": "up_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_left",
+          "file": "content/art/hd2d/characters/joao/walk/up_left/frame_008.png",
+          "package_file": "walk/up_left/frame_008.png",
+          "sha256": "fac89c31c5673597e6e7446d3e3420382aac8b613bf100875351317cf4a260f4",
+          "direction": "up_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_left",
+          "file": "content/art/hd2d/characters/joao/walk/up_left/frame_009.png",
+          "package_file": "walk/up_left/frame_009.png",
+          "sha256": "5d72f552ee2b412046b5ff50ca9308554165c834c0f0b923247d36addf2e343a",
+          "direction": "up_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_left",
+          "file": "content/art/hd2d/characters/joao/walk/up_left/frame_010.png",
+          "package_file": "walk/up_left/frame_010.png",
+          "sha256": "cae1aeb926e2d26ee8ad4ba33fc1245e2071209d7cc2efaa77c9d7679ef3a5a6",
+          "direction": "up_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:walk:up_left",
+          "file": "content/art/hd2d/characters/joao/walk/up_left/frame_011.png",
+          "package_file": "walk/up_left/frame_011.png",
+          "sha256": "bc938e058329f24364bc127a4a727b0fa49081083a890fc5be86f401f1b94341",
+          "direction": "up_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        }
+      ]
+    },
+    "run": {
+      "frames_per_direction": 12,
+      "frame_count": 96,
+      "hold": false,
+      "loop": "repeat",
+      "playback_driver": "distance (gait.motion_drive); fixed fps fallback; restart at frame 0 on turn",
+      "timing_by_direction": {
+        "up": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "up_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "down_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "down": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "down_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "up_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        }
+      },
+      "directions": [
+        {
+          "asset_key": "original:person:0:run:up",
+          "file": "content/art/hd2d/characters/joao/run/up/frame_000.png",
+          "package_file": "run/up/frame_000.png",
+          "sha256": "c61fb130fca42e0b6ccd3a6525e767b5e6c441974e18a11534c474b754635beb",
+          "direction": "up",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up",
+          "file": "content/art/hd2d/characters/joao/run/up/frame_001.png",
+          "package_file": "run/up/frame_001.png",
+          "sha256": "c3d2af3cb4128aa4fccfc7264948b86ea322ee4efb5a94bf3703cb705432b73d",
+          "direction": "up",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up",
+          "file": "content/art/hd2d/characters/joao/run/up/frame_002.png",
+          "package_file": "run/up/frame_002.png",
+          "sha256": "95816d792ec43c368bc7013abff151f1d9566dc7bf18e1ec1891ac1acb502b9a",
+          "direction": "up",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up",
+          "file": "content/art/hd2d/characters/joao/run/up/frame_003.png",
+          "package_file": "run/up/frame_003.png",
+          "sha256": "9a00866f1515349aa5fc89356b0a5cb086f103dbb518dd0f5605587c0c0f3c71",
+          "direction": "up",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up",
+          "file": "content/art/hd2d/characters/joao/run/up/frame_004.png",
+          "package_file": "run/up/frame_004.png",
+          "sha256": "1a79f47e9e7f0deb3282fbd556d824d287304df3e68646d6aa9a21d642d4af97",
+          "direction": "up",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up",
+          "file": "content/art/hd2d/characters/joao/run/up/frame_005.png",
+          "package_file": "run/up/frame_005.png",
+          "sha256": "e1ec92b401bcf73c20db7d8a9cc9d62b1f28cda28548abfff6d405eff14d44ca",
+          "direction": "up",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up",
+          "file": "content/art/hd2d/characters/joao/run/up/frame_006.png",
+          "package_file": "run/up/frame_006.png",
+          "sha256": "9967dee734bc6e0fb29e03ba4f597930286234e5c0518596ea9ae0ace2655e53",
+          "direction": "up",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up",
+          "file": "content/art/hd2d/characters/joao/run/up/frame_007.png",
+          "package_file": "run/up/frame_007.png",
+          "sha256": "0fefc44ab6bf226a7edd28ee9c6366f1e55b0dbfa919d82167f82d1eb98b09ca",
+          "direction": "up",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up",
+          "file": "content/art/hd2d/characters/joao/run/up/frame_008.png",
+          "package_file": "run/up/frame_008.png",
+          "sha256": "ed07d995059da018647e832ad0542665bf496ae6e8ad23e19feed91073ff23df",
+          "direction": "up",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up",
+          "file": "content/art/hd2d/characters/joao/run/up/frame_009.png",
+          "package_file": "run/up/frame_009.png",
+          "sha256": "9d54e0213f328e0a375a1739a81094e1f9bb1a79237d1d96416f9db76e7e2878",
+          "direction": "up",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up",
+          "file": "content/art/hd2d/characters/joao/run/up/frame_010.png",
+          "package_file": "run/up/frame_010.png",
+          "sha256": "3c3ae93b0cf6d16c02db8fd9e479709794859f6ecec6fc8edd068c34381d88ba",
+          "direction": "up",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up",
+          "file": "content/art/hd2d/characters/joao/run/up/frame_011.png",
+          "package_file": "run/up/frame_011.png",
+          "sha256": "0f7b933e8a6c46bccdb59f84c34367abad319e29f5eee3849eefbee71bdd3436",
+          "direction": "up",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_right",
+          "file": "content/art/hd2d/characters/joao/run/up_right/frame_000.png",
+          "package_file": "run/up_right/frame_000.png",
+          "sha256": "68ea1bcc5303b1863855ddeea34876dee23dceddebca8c6655485ef33ab61393",
+          "direction": "up_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_right",
+          "file": "content/art/hd2d/characters/joao/run/up_right/frame_001.png",
+          "package_file": "run/up_right/frame_001.png",
+          "sha256": "ab3c27bc224102d7904b75196f35016ec1a3f459b18b5ec8306335d167057e61",
+          "direction": "up_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_right",
+          "file": "content/art/hd2d/characters/joao/run/up_right/frame_002.png",
+          "package_file": "run/up_right/frame_002.png",
+          "sha256": "49ba789bb0df37439df9f38559eb409edb30196c52da0c33a7a41e696046d812",
+          "direction": "up_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_right",
+          "file": "content/art/hd2d/characters/joao/run/up_right/frame_003.png",
+          "package_file": "run/up_right/frame_003.png",
+          "sha256": "f29c9c0cdee5f23ed7a4ca644c0d78d7863d52f89093282ce992a98844c6b2ff",
+          "direction": "up_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_right",
+          "file": "content/art/hd2d/characters/joao/run/up_right/frame_004.png",
+          "package_file": "run/up_right/frame_004.png",
+          "sha256": "abc5c5aa515f46bdcf1d8cd8852f8f99c6215157b0f1b2e9bac45d25e21e14af",
+          "direction": "up_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_right",
+          "file": "content/art/hd2d/characters/joao/run/up_right/frame_005.png",
+          "package_file": "run/up_right/frame_005.png",
+          "sha256": "ce36f589405dc2ffc332b8fb238d24ed1a2065da22d9ec9464d73fdcf7f849cb",
+          "direction": "up_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_right",
+          "file": "content/art/hd2d/characters/joao/run/up_right/frame_006.png",
+          "package_file": "run/up_right/frame_006.png",
+          "sha256": "868cea01b7681520a00ff388769824389866adb900051294ed4e6c57b646d0b3",
+          "direction": "up_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_right",
+          "file": "content/art/hd2d/characters/joao/run/up_right/frame_007.png",
+          "package_file": "run/up_right/frame_007.png",
+          "sha256": "0c35967f86be3f3b02e2296dfc4907a6e32404b9d4952a7dce4326ad0d77712a",
+          "direction": "up_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_right",
+          "file": "content/art/hd2d/characters/joao/run/up_right/frame_008.png",
+          "package_file": "run/up_right/frame_008.png",
+          "sha256": "e96da7d6f0fd01080b6123fd398e24e1566024426dffe26b9315e5a25a3033d9",
+          "direction": "up_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_right",
+          "file": "content/art/hd2d/characters/joao/run/up_right/frame_009.png",
+          "package_file": "run/up_right/frame_009.png",
+          "sha256": "f436ae5db7ae7d8675773f1fa6fc99066863cfe1910acb5b2ab0a7005f8e81a5",
+          "direction": "up_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_right",
+          "file": "content/art/hd2d/characters/joao/run/up_right/frame_010.png",
+          "package_file": "run/up_right/frame_010.png",
+          "sha256": "1bf3dcf30987043a5083e422f08fb564d338a3aef0468a57b86b954333a4ceb4",
+          "direction": "up_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_right",
+          "file": "content/art/hd2d/characters/joao/run/up_right/frame_011.png",
+          "package_file": "run/up_right/frame_011.png",
+          "sha256": "09a2d0843f37930a3b5bf5ff9886cad82bbd2dfe055af6fb061f316f5df66332",
+          "direction": "up_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:right",
+          "file": "content/art/hd2d/characters/joao/run/right/frame_000.png",
+          "package_file": "run/right/frame_000.png",
+          "sha256": "a4ea1b9408589abc83dd17f1ecc2e7482af8cc842b41f2e7f11cc7ba2808f9d0",
+          "direction": "right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:right",
+          "file": "content/art/hd2d/characters/joao/run/right/frame_001.png",
+          "package_file": "run/right/frame_001.png",
+          "sha256": "4d4ceccbc3601c0096b2eab81225bc9f1376b05af4a637227e0c1b09018e737d",
+          "direction": "right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:right",
+          "file": "content/art/hd2d/characters/joao/run/right/frame_002.png",
+          "package_file": "run/right/frame_002.png",
+          "sha256": "ff421f9d3154cfa34871b2bfe3ed135dc17a3ec17846bd491eb4e1b576f7b84f",
+          "direction": "right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:right",
+          "file": "content/art/hd2d/characters/joao/run/right/frame_003.png",
+          "package_file": "run/right/frame_003.png",
+          "sha256": "b37b82984590a883d8cb06d0bd2d991db83eb54d46fbcac5a96c165c705d8ebf",
+          "direction": "right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:right",
+          "file": "content/art/hd2d/characters/joao/run/right/frame_004.png",
+          "package_file": "run/right/frame_004.png",
+          "sha256": "fe99b6ade21a156d24d9bb1e983d0c6ebcd2cac0e238ccda34a6996757b96b6f",
+          "direction": "right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:right",
+          "file": "content/art/hd2d/characters/joao/run/right/frame_005.png",
+          "package_file": "run/right/frame_005.png",
+          "sha256": "cfbab58da6baf1e21129a78f8719fce796204f76b70bee8916561dca486f6ab8",
+          "direction": "right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:right",
+          "file": "content/art/hd2d/characters/joao/run/right/frame_006.png",
+          "package_file": "run/right/frame_006.png",
+          "sha256": "4b9e34904e25e3d425990550e184c8f4e8ef860a329386cea1f97f02d4120a7f",
+          "direction": "right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:right",
+          "file": "content/art/hd2d/characters/joao/run/right/frame_007.png",
+          "package_file": "run/right/frame_007.png",
+          "sha256": "ab8e2d1f288dc2964be59e9ef366c165b35a760ba64797514fb1b864e58124fc",
+          "direction": "right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:right",
+          "file": "content/art/hd2d/characters/joao/run/right/frame_008.png",
+          "package_file": "run/right/frame_008.png",
+          "sha256": "377e316ce7127710036d6c395d9ce058f6e1c8f1022cb9259fc99592f556d7a3",
+          "direction": "right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:right",
+          "file": "content/art/hd2d/characters/joao/run/right/frame_009.png",
+          "package_file": "run/right/frame_009.png",
+          "sha256": "d50115501efb047047f38f2adadddac2cef889f7a04779314feb0925f662a4de",
+          "direction": "right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:right",
+          "file": "content/art/hd2d/characters/joao/run/right/frame_010.png",
+          "package_file": "run/right/frame_010.png",
+          "sha256": "9f570b46b6dae7ff482899cd429fcc83bc2a89d0d0261c36d12dbbb3c922804f",
+          "direction": "right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:right",
+          "file": "content/art/hd2d/characters/joao/run/right/frame_011.png",
+          "package_file": "run/right/frame_011.png",
+          "sha256": "faabbe25452a2464e172df9b62aaf9b2c2e336a879d68cce7a1d833944df21b1",
+          "direction": "right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_right",
+          "file": "content/art/hd2d/characters/joao/run/down_right/frame_000.png",
+          "package_file": "run/down_right/frame_000.png",
+          "sha256": "5228b4c6646e077c172dbddb7ba5c7fb93481edcd21f35f772794a45eb6fa120",
+          "direction": "down_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_right",
+          "file": "content/art/hd2d/characters/joao/run/down_right/frame_001.png",
+          "package_file": "run/down_right/frame_001.png",
+          "sha256": "e25a2cbd37b2d67a5c5680268909d77bdac2c83228385abb1b67438b6ea70d1e",
+          "direction": "down_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_right",
+          "file": "content/art/hd2d/characters/joao/run/down_right/frame_002.png",
+          "package_file": "run/down_right/frame_002.png",
+          "sha256": "c7c37cfb4dcad20cd2fdfbce9c2c3b7f3d220f7d844a13f578eb62d7a0346ca3",
+          "direction": "down_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_right",
+          "file": "content/art/hd2d/characters/joao/run/down_right/frame_003.png",
+          "package_file": "run/down_right/frame_003.png",
+          "sha256": "c6f26faf2a42a8e8b7990917624cfc8f0cb49b35ff3542f26d57aef477d34023",
+          "direction": "down_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_right",
+          "file": "content/art/hd2d/characters/joao/run/down_right/frame_004.png",
+          "package_file": "run/down_right/frame_004.png",
+          "sha256": "7f6c3f056d1dc9a2625b84e0158abbbf07a5a6079c7ccaccaf0f502cda40f141",
+          "direction": "down_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_right",
+          "file": "content/art/hd2d/characters/joao/run/down_right/frame_005.png",
+          "package_file": "run/down_right/frame_005.png",
+          "sha256": "97aee761a99c02fed53daa7c0b77028a679c72beefefe4153d55714ae408bfeb",
+          "direction": "down_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_right",
+          "file": "content/art/hd2d/characters/joao/run/down_right/frame_006.png",
+          "package_file": "run/down_right/frame_006.png",
+          "sha256": "44878ef433163b82b543fbd64852fdc0ab29b1b6535781d114596ffba5c9bbad",
+          "direction": "down_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_right",
+          "file": "content/art/hd2d/characters/joao/run/down_right/frame_007.png",
+          "package_file": "run/down_right/frame_007.png",
+          "sha256": "71fd1f01ab4dbcf7266d6a9cfa954c8ba945dcab39a03d735fe54f308f64d714",
+          "direction": "down_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_right",
+          "file": "content/art/hd2d/characters/joao/run/down_right/frame_008.png",
+          "package_file": "run/down_right/frame_008.png",
+          "sha256": "63a38d872b93480c316b77104f6624469d74a77abe02a153be053bebd0817f79",
+          "direction": "down_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_right",
+          "file": "content/art/hd2d/characters/joao/run/down_right/frame_009.png",
+          "package_file": "run/down_right/frame_009.png",
+          "sha256": "fd0d1e11896bf4a48e623cbcc66f3ff08da333486b1078baacc3b9ad2c1561e4",
+          "direction": "down_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_right",
+          "file": "content/art/hd2d/characters/joao/run/down_right/frame_010.png",
+          "package_file": "run/down_right/frame_010.png",
+          "sha256": "c179fb2709a3bf950134c0f9d1d864acdfbca7c62164a7d5297af50efc9d0d85",
+          "direction": "down_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_right",
+          "file": "content/art/hd2d/characters/joao/run/down_right/frame_011.png",
+          "package_file": "run/down_right/frame_011.png",
+          "sha256": "873755c67a6f9adc49a0665a22b98ed4ad021ba75a219c14e925709567a38fa6",
+          "direction": "down_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down",
+          "file": "content/art/hd2d/characters/joao/run/down/frame_000.png",
+          "package_file": "run/down/frame_000.png",
+          "sha256": "16473f2a0c0cc5524b3a23e3e4b24d06d252813b7b4ed4275c2a1343271d91b3",
+          "direction": "down",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down",
+          "file": "content/art/hd2d/characters/joao/run/down/frame_001.png",
+          "package_file": "run/down/frame_001.png",
+          "sha256": "1ca909e36e100ea510994c3b1310252da2a167ee9ea58025bf9d1030d3f4f4ec",
+          "direction": "down",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down",
+          "file": "content/art/hd2d/characters/joao/run/down/frame_002.png",
+          "package_file": "run/down/frame_002.png",
+          "sha256": "57b35f0aa498635873f73a9af54ce94737be29c9142ff1c5c0b31c2e2bd7c9c8",
+          "direction": "down",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down",
+          "file": "content/art/hd2d/characters/joao/run/down/frame_003.png",
+          "package_file": "run/down/frame_003.png",
+          "sha256": "6d4f14f067a59e2ebe612119555a4b62e55543c4480b4ca9269ef191d45ccbdf",
+          "direction": "down",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down",
+          "file": "content/art/hd2d/characters/joao/run/down/frame_004.png",
+          "package_file": "run/down/frame_004.png",
+          "sha256": "e3677901a5ee531161d466c1a438e710a21902017be85992817c649ba681c26c",
+          "direction": "down",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down",
+          "file": "content/art/hd2d/characters/joao/run/down/frame_005.png",
+          "package_file": "run/down/frame_005.png",
+          "sha256": "e75dea44fe252170af70629cb714cd7c1c4f181f3734b265acae9a600eacd8cc",
+          "direction": "down",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down",
+          "file": "content/art/hd2d/characters/joao/run/down/frame_006.png",
+          "package_file": "run/down/frame_006.png",
+          "sha256": "1388c59a52f60f12652f31ed3dccb6d68aa1fffd5c06995637d01f486fe0bf4e",
+          "direction": "down",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down",
+          "file": "content/art/hd2d/characters/joao/run/down/frame_007.png",
+          "package_file": "run/down/frame_007.png",
+          "sha256": "a625c0d13aa382a57b58e02c0fdb45453f00ab5457d5dfad7a15d56d5d3f4d9b",
+          "direction": "down",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down",
+          "file": "content/art/hd2d/characters/joao/run/down/frame_008.png",
+          "package_file": "run/down/frame_008.png",
+          "sha256": "0b40963558208a4d13b98be355641b8a0e6a934cd5923c2801030dbd48699117",
+          "direction": "down",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down",
+          "file": "content/art/hd2d/characters/joao/run/down/frame_009.png",
+          "package_file": "run/down/frame_009.png",
+          "sha256": "af405b296acea44c239cef2b348aa7e21655dcf6e6506bb448d2be28ff96139f",
+          "direction": "down",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down",
+          "file": "content/art/hd2d/characters/joao/run/down/frame_010.png",
+          "package_file": "run/down/frame_010.png",
+          "sha256": "f9a58c08ec2d3551feb66bc113c07401a9a121bd69cc2161fe9aebe098543fd9",
+          "direction": "down",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down",
+          "file": "content/art/hd2d/characters/joao/run/down/frame_011.png",
+          "package_file": "run/down/frame_011.png",
+          "sha256": "3ac2313a8a69317245c17299b58582e0dc73679714280740380c823d7221e659",
+          "direction": "down",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_left",
+          "file": "content/art/hd2d/characters/joao/run/down_left/frame_000.png",
+          "package_file": "run/down_left/frame_000.png",
+          "sha256": "1ecc637c9fdb55e13c8e7084866a0d02fb6d5b92ad6aa656c866d9f05868f250",
+          "direction": "down_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_left",
+          "file": "content/art/hd2d/characters/joao/run/down_left/frame_001.png",
+          "package_file": "run/down_left/frame_001.png",
+          "sha256": "49b87d6a8bfd2a6d391fc2e3b7b283816f7dcf9b019940a60f72a6721d751670",
+          "direction": "down_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_left",
+          "file": "content/art/hd2d/characters/joao/run/down_left/frame_002.png",
+          "package_file": "run/down_left/frame_002.png",
+          "sha256": "f836f3509284e10978c945fd98433a48e42d6bb35e80003a7171c597ade67501",
+          "direction": "down_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_left",
+          "file": "content/art/hd2d/characters/joao/run/down_left/frame_003.png",
+          "package_file": "run/down_left/frame_003.png",
+          "sha256": "aeac3d7326471bb39fdb3fdc711faf6b6cc89e47f5af1c4819e269e32c780b2b",
+          "direction": "down_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_left",
+          "file": "content/art/hd2d/characters/joao/run/down_left/frame_004.png",
+          "package_file": "run/down_left/frame_004.png",
+          "sha256": "013f2d7f10479e469a769712a153dd9f9d075a586e26a9c01071e95c37d2b98e",
+          "direction": "down_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_left",
+          "file": "content/art/hd2d/characters/joao/run/down_left/frame_005.png",
+          "package_file": "run/down_left/frame_005.png",
+          "sha256": "4230647341787e82351ad3e92cd0893ca93047f03985787cd4c669a3c76f90d1",
+          "direction": "down_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_left",
+          "file": "content/art/hd2d/characters/joao/run/down_left/frame_006.png",
+          "package_file": "run/down_left/frame_006.png",
+          "sha256": "bfc6fe25208804195091e85ce9e6e8e6ccabfeb4bba2f5170220d2507f9dcfef",
+          "direction": "down_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_left",
+          "file": "content/art/hd2d/characters/joao/run/down_left/frame_007.png",
+          "package_file": "run/down_left/frame_007.png",
+          "sha256": "f84d3a5fb2657efcaa1694e00a519350a99280f1e9b9f650493cae7c942c230b",
+          "direction": "down_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_left",
+          "file": "content/art/hd2d/characters/joao/run/down_left/frame_008.png",
+          "package_file": "run/down_left/frame_008.png",
+          "sha256": "d18fe5864d92b87862fd58ffefe0910f51c471afa08f3039140917aa63151199",
+          "direction": "down_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_left",
+          "file": "content/art/hd2d/characters/joao/run/down_left/frame_009.png",
+          "package_file": "run/down_left/frame_009.png",
+          "sha256": "c70f6625c744c34ebda7e713c7f928100a05979b39ca69d484f38152f890f909",
+          "direction": "down_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_left",
+          "file": "content/art/hd2d/characters/joao/run/down_left/frame_010.png",
+          "package_file": "run/down_left/frame_010.png",
+          "sha256": "de4d0c1f173cc3dc63717bf20212c07cad9f556ea1038ac5abc2f073289057b8",
+          "direction": "down_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:down_left",
+          "file": "content/art/hd2d/characters/joao/run/down_left/frame_011.png",
+          "package_file": "run/down_left/frame_011.png",
+          "sha256": "30d8cc465d1fad242b4ed260004d6d7962183525c0f89017bd2371ecdab31039",
+          "direction": "down_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:left",
+          "file": "content/art/hd2d/characters/joao/run/left/frame_000.png",
+          "package_file": "run/left/frame_000.png",
+          "sha256": "6b6047ba398733b97e0076358107137f28edbe2ff86aa0ca8fd52e29a616a755",
+          "direction": "left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:left",
+          "file": "content/art/hd2d/characters/joao/run/left/frame_001.png",
+          "package_file": "run/left/frame_001.png",
+          "sha256": "1a42b4960e1b211f774f5f02b80878506cfeb57b3f8027567b8b911dbda9f46a",
+          "direction": "left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:left",
+          "file": "content/art/hd2d/characters/joao/run/left/frame_002.png",
+          "package_file": "run/left/frame_002.png",
+          "sha256": "953d793552326c4da0e16c0919f86c3a8b48048f0cbf809cbf23dfb01f611bbc",
+          "direction": "left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:left",
+          "file": "content/art/hd2d/characters/joao/run/left/frame_003.png",
+          "package_file": "run/left/frame_003.png",
+          "sha256": "e109a7e99eef83030a8801194c479b536986534d0796f6498c442b3806abed6c",
+          "direction": "left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:left",
+          "file": "content/art/hd2d/characters/joao/run/left/frame_004.png",
+          "package_file": "run/left/frame_004.png",
+          "sha256": "258638426effffc39ba389acaad81f4f0e90f726d76baa22d56b18733b03a4d1",
+          "direction": "left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:left",
+          "file": "content/art/hd2d/characters/joao/run/left/frame_005.png",
+          "package_file": "run/left/frame_005.png",
+          "sha256": "77abccaca26bcd91752fb96615109ba8d8d58d9a3e9f52206c7ec2104c176c44",
+          "direction": "left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:left",
+          "file": "content/art/hd2d/characters/joao/run/left/frame_006.png",
+          "package_file": "run/left/frame_006.png",
+          "sha256": "d9fb520ebb26d428da7919e290b42a0b1e2df577e1aa0dc86390262af16d30f3",
+          "direction": "left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:left",
+          "file": "content/art/hd2d/characters/joao/run/left/frame_007.png",
+          "package_file": "run/left/frame_007.png",
+          "sha256": "9e3fb20249e28e073ff8f60f43e4ec92f17cf3838afb04487df504e9690b8d38",
+          "direction": "left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:left",
+          "file": "content/art/hd2d/characters/joao/run/left/frame_008.png",
+          "package_file": "run/left/frame_008.png",
+          "sha256": "8c9845448416c0f2b2070350797892873b30c531dcce337c7a84f98c5f79d229",
+          "direction": "left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:left",
+          "file": "content/art/hd2d/characters/joao/run/left/frame_009.png",
+          "package_file": "run/left/frame_009.png",
+          "sha256": "9ba2cd25ec12922809de5be3b21a98ade276a455d70c8f2753b2475e83db7bcd",
+          "direction": "left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:left",
+          "file": "content/art/hd2d/characters/joao/run/left/frame_010.png",
+          "package_file": "run/left/frame_010.png",
+          "sha256": "841bcbb7de74b78897ad2df805fa22d85388a7e3885d1ced8dd4adc8d1903110",
+          "direction": "left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:left",
+          "file": "content/art/hd2d/characters/joao/run/left/frame_011.png",
+          "package_file": "run/left/frame_011.png",
+          "sha256": "108465a996d88837288ee74b521fff95915115eae7d22d8fc8fc4f6cb6fd8e30",
+          "direction": "left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_left",
+          "file": "content/art/hd2d/characters/joao/run/up_left/frame_000.png",
+          "package_file": "run/up_left/frame_000.png",
+          "sha256": "46a05354b6018a8ee18ca9ab90055d0c14a1d037d129e287679bbf7a8c6fb03f",
+          "direction": "up_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_left",
+          "file": "content/art/hd2d/characters/joao/run/up_left/frame_001.png",
+          "package_file": "run/up_left/frame_001.png",
+          "sha256": "5fdf3b6646c3336a509ea9f652cd6efe36bdc2cbfccf98ea9b7eab495c478dbf",
+          "direction": "up_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_left",
+          "file": "content/art/hd2d/characters/joao/run/up_left/frame_002.png",
+          "package_file": "run/up_left/frame_002.png",
+          "sha256": "ae5b5a288737ae1fe450fa0b2c24bb3b803d38005f591b18e64f0fe05d12c8a2",
+          "direction": "up_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_left",
+          "file": "content/art/hd2d/characters/joao/run/up_left/frame_003.png",
+          "package_file": "run/up_left/frame_003.png",
+          "sha256": "cf0a09de5846e8b406d0e945af8f37a75f913dcf10aa8281b8609658cc77f9ac",
+          "direction": "up_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_left",
+          "file": "content/art/hd2d/characters/joao/run/up_left/frame_004.png",
+          "package_file": "run/up_left/frame_004.png",
+          "sha256": "81a87252ef2468cd20dc851042f080170e9cf1aeac5b043185b3047413663c76",
+          "direction": "up_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_left",
+          "file": "content/art/hd2d/characters/joao/run/up_left/frame_005.png",
+          "package_file": "run/up_left/frame_005.png",
+          "sha256": "dbf1b70929cec10f45aa7d56d89b0e1f0f3ff8a121b9ec49679a4e6802e86f6d",
+          "direction": "up_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_left",
+          "file": "content/art/hd2d/characters/joao/run/up_left/frame_006.png",
+          "package_file": "run/up_left/frame_006.png",
+          "sha256": "386c884b2045d7a3ff83926286e013bdc86f48facf96ed22cdce8fe3074aba68",
+          "direction": "up_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_left",
+          "file": "content/art/hd2d/characters/joao/run/up_left/frame_007.png",
+          "package_file": "run/up_left/frame_007.png",
+          "sha256": "80f58e6e7fcb0de98cfd4326a09d0983720ffc1111f3a35cb53aaa649a14b1da",
+          "direction": "up_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_left",
+          "file": "content/art/hd2d/characters/joao/run/up_left/frame_008.png",
+          "package_file": "run/up_left/frame_008.png",
+          "sha256": "2a02aa93f834442f5bc611e44a7858f8907301e1f9d7606482af4e9edd98533e",
+          "direction": "up_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_left",
+          "file": "content/art/hd2d/characters/joao/run/up_left/frame_009.png",
+          "package_file": "run/up_left/frame_009.png",
+          "sha256": "89a79d1e3afa3ee7a027de2a5ac65b1197b9fcab8d86b935b4ce7a84df228020",
+          "direction": "up_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_left",
+          "file": "content/art/hd2d/characters/joao/run/up_left/frame_010.png",
+          "package_file": "run/up_left/frame_010.png",
+          "sha256": "031c436ec6bac85251c5ebd57235f95d6b0faadd2af5550b59e2f6c5b93613e8",
+          "direction": "up_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:0:run:up_left",
+          "file": "content/art/hd2d/characters/joao/run/up_left/frame_011.png",
+          "package_file": "run/up_left/frame_011.png",
+          "sha256": "ec8b2a605a71453f790d1132236a68e6b4f346d347d88dd67c885f5e57d68839",
+          "direction": "up_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        }
+      ]
+    }
+  },
+  "frame_count": 200,
+  "state_counts": {
+    "idle": 8,
+    "walk": 96,
+    "run": 96
+  },
+  "source_set_manifest": {
+    "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/set_manifest.json",
+    "sha256": "148f5d8405bffc227544fc3878e71583ee5ad83b31d83254dce1e7dd58ceb8a4",
+    "schema": "groups"
+  },
+  "acceptance_status": "user_visually_accepted",
+  "user_visual_acceptance": true,
+  "strict_contact_numeric_pass": true,
+  "exceptions": [],
+  "source_acceptance_record": {
+    "file": "art_source/characters/20261017_delivery/joao_acceptance_20261017.json",
+    "sha256": "4bec7651c9dbd88edf8a3122434759010362d58cb9597ffadc9919499d429478",
+    "path_resolution_base": "art_source/characters/20261016_revision/five_character_batch/joao",
+    "record": {
+      "entity_key": "original:person:0",
+      "user_visual_acceptance": true,
+      "strict_contact_numeric_pass": true,
+      "exceptions": [],
+      "decision_comment_id": 6220455003,
+      "decision_comment_url": "https://github.com/zhangqi84/NewKoukai2/pull/69#issuecomment-6220455003",
+      "decision": "Claude转达用户若昂68帧7de41d0视觉验收通过；右跑D66接受并保留",
+      "source_set_file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/set_manifest.json",
+      "source_set_sha256": "148f5d8405bffc227544fc3878e71583ee5ad83b31d83254dce1e7dd58ceb8a4",
+      "accepted_frames": [
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/idle_down/frames/frame_000.png",
+          "sha256": "8fb5a710c94cbe1f49262f77b0f3e8cd0670dcbea529d81703ed44e7f88a21db"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/idle_up/frames/frame_000.png",
+          "sha256": "b23f1646366e66c152570139ff8090e9475e44d2fe38e27935d0a5290ee57b10"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/idle_left/frames/frame_000.png",
+          "sha256": "51ef37dc974669056c9e2222954f5b83648037789b6f177e6543e544851e1c3c"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/idle_right/frames/frame_000.png",
+          "sha256": "93c3228d8044357ef050036415e032d33258a9c73d38a90ba541ae6a52448843"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_down/frames/frame_000.png",
+          "sha256": "0ad2306b71bf1216aefbc3aee658325386073123f55c744cfaeab7e887e094b2"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_down/frames/frame_001.png",
+          "sha256": "03efcf5b9426939c3cc4af3e668b827e0c1154e34f2ae91753a543727af16486"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_down/frames/frame_002.png",
+          "sha256": "f25d1acf510902552ee2f830fb4358ce6962ffa4887e09e846f89f3822e0a936"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_down/frames/frame_003.png",
+          "sha256": "e56aec976b93f29bc83da6bc7e6ab38cb7f495dda06fbe7cbfe859befa38cfee"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_down/frames/frame_004.png",
+          "sha256": "53d77d6c9ca32867573f82cf9b9cca9cb4210accc44c7b6d8542f6bc07eb44d3"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_down/frames/frame_005.png",
+          "sha256": "1a5fb082472e4de5336aae305b3e5f3704944679afa409e4630fbe55554173c3"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_down/frames/frame_006.png",
+          "sha256": "1ac81acc496eeb48727c93ed4b4ac469869c2549fea5022e6d39e3ef57598bc9"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_down/frames/frame_007.png",
+          "sha256": "20755cd3fb0f64a63a2b7d9c70932a9c3e077e3091ba5a6438f6cb3d0323bdca"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_up/frames/frame_000.png",
+          "sha256": "d9bf7dc25a487e83a587b9308287185b4c9689deb5d3db141f9f23fd8e0a9ae2"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_up/frames/frame_001.png",
+          "sha256": "f56f0c554359c3247f2ce53b6aea34448a035b407f2e1adcc91a4cde3dcf746a"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_up/frames/frame_002.png",
+          "sha256": "d02ab0b25403bf1b403ee4c6e42368da819e1b5a021f7b617654776f57e4ce91"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_up/frames/frame_003.png",
+          "sha256": "d67f157a0a18a794e0b62e092154e8943e773d106e4eec41f053cbd13e2d9613"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_up/frames/frame_004.png",
+          "sha256": "5ba4c0606429418aaa16dea00f312645df0055436e720c3cb031269c1708677a"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_up/frames/frame_005.png",
+          "sha256": "b96785a3fc79113fdb450d2522fef0eda21ffcf7723f2710a9fe0215823b9a9b"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_up/frames/frame_006.png",
+          "sha256": "00c4c2fbbd48a363802ce07d36c96ffa583f1bf4bf6197f60159e16e68eb90e3"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_up/frames/frame_007.png",
+          "sha256": "79b3fff88023a7efbe52360a259d7fad5ed80baec9ffe0706e1982571313d43b"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_left/frames/frame_000.png",
+          "sha256": "8c486cde3cb70111bbb82406aa9dfe2055d61029a3a6995409ba1550cf4e7298"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_left/frames/frame_001.png",
+          "sha256": "d18e41edb03803ed665a286201ed55829537a67f194b0858d8371a9a956b4988"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_left/frames/frame_002.png",
+          "sha256": "49dc888ba8dd930ec6d494ccf9b4337345188beba221f8b1ebea4fbb2682332f"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_left/frames/frame_003.png",
+          "sha256": "2a7960d0d946efbb1ef7b1fce8a90c762a93aa43c9b8b138cda192129c8372ad"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_left/frames/frame_004.png",
+          "sha256": "2e995cf7d3b90d9b5e7d569366ae29e6e5b1eb493f2c6a596a6d02e6fc81054c"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_left/frames/frame_005.png",
+          "sha256": "fd51ec9f05521682e6ac79833637957f0d18518a99b122e45e89f1b10c15e319"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_left/frames/frame_006.png",
+          "sha256": "fd2e16c8d597f577aebe3891f59b62a266114279a696301cfb3bc2f3e37f5072"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_left/frames/frame_007.png",
+          "sha256": "1b11a9a7b409622971c41318f446bf3664c6586cbcf2fe266e338b01dea4224f"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_right/frames/frame_000.png",
+          "sha256": "a5d94cca4977f843c345ce4f4ad71737f0c436fd6e1b28ea6445390fd284b54f"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_right/frames/frame_001.png",
+          "sha256": "6b835592d164e48e8855348cbbfa5683ffe568ad8caf609c0a0419394901d5b2"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_right/frames/frame_002.png",
+          "sha256": "8903b88ad1f0b2a420177de7bdc83c4219ed417cfaee6d868b7abcfc1f3541b2"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_right/frames/frame_003.png",
+          "sha256": "23a6679d7d71acc6b7fb560527018d517a478c781f3539f3638a3d2b463b6765"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_right/frames/frame_004.png",
+          "sha256": "9f39f09ef567e697e2c31220d287401ba941feb21162170de46acb9d96293de2"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_right/frames/frame_005.png",
+          "sha256": "5411e57ab7bd51a3ff03a510c80de684548592cf8b718adba4161c5f9776975a"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_right/frames/frame_006.png",
+          "sha256": "3a4293739601b15e10055d38d363b11f681232524c0fe8a0d78f9e2dc608e3a0"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/walk_right/frames/frame_007.png",
+          "sha256": "a655056f8e8021bcfd8271ff41e77ba155d1abf13bbd30c4030bb56571191f04"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_down/frames/frame_000.png",
+          "sha256": "4c820fe7bba77a02c6aa27bfc5212bd152a2242c8c16206e96cfcf00b6d8054c"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_down/frames/frame_001.png",
+          "sha256": "9781b96a26305a6e124508b81c3c517f43f311e07a4104d3a4fdae6b0e5744ad"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_down/frames/frame_002.png",
+          "sha256": "81e606189999c07ab664b391b177c4419756abcd462ce64ebaaf118570cfa7f2"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_down/frames/frame_003.png",
+          "sha256": "c322a16e71279f4d7d1e26936510cfc05ffecbdad78add4c27a9694f39851aeb"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_down/frames/frame_004.png",
+          "sha256": "6080bec19458ebcdfd9d7517c8c763e469e7c7f777bcc4f49ae9095f244cea21"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_down/frames/frame_005.png",
+          "sha256": "f40d90f925a01d58316339627cfca0ba56e1bc15a23d0345a3a0104f613bd1fa"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_down/frames/frame_006.png",
+          "sha256": "7b65950a778ff98f1c7998ddfdfff7317ce9eca2469832ce81418cfdb2b2eb0a"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_down/frames/frame_007.png",
+          "sha256": "56d85c49d9f90d6e76bce5b8ff08b5fdd68104d269968d177213bac8d88ba197"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_up/frames/frame_000.png",
+          "sha256": "0c67e1c5b8ee95d5637d6f4790941caf0932986100b5ec6a7689b2227eed23a7"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_up/frames/frame_001.png",
+          "sha256": "68ca5801671e8f4ed0c82996cbba2ac6cec50f1aa10fd0e9fb018898927fef87"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_up/frames/frame_002.png",
+          "sha256": "f5868157ee29619a207dd56d089e81d79dda402be6ff2d8fafc770e5298d08c3"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_up/frames/frame_003.png",
+          "sha256": "5cf968f22802ee775b74093045e7715b0fdc25e4d842214a1e3c2bc9d08db029"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_up/frames/frame_004.png",
+          "sha256": "56880507c4419c68f50682d8725054b3bb220ccab87b0708ddcf8bdb0f31f47c"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_up/frames/frame_005.png",
+          "sha256": "8692703bf82782780f48aedf5a51c32d0ce37e9b76edf40dbb7e28ec67d7fa90"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_up/frames/frame_006.png",
+          "sha256": "f2f2b6a2270fb5ec871d89d134050b676a7b27991c79e50cfdb01a038b0d7170"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_up/frames/frame_007.png",
+          "sha256": "a5af3d1f7d933f4419bef41692e3f6d3d5808b99b45b62eb6843e439e948927f"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_left/frames/frame_000.png",
+          "sha256": "3fc3c398bb7d4ea5311dcc583ceff4020a447b92771ffcc6b8a6ac2a48c2107c"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_left/frames/frame_001.png",
+          "sha256": "174e986a7a5ce5c1f7ad73baac513c16eef5e3f9e2f8f55f9a9f831270d9725e"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_left/frames/frame_002.png",
+          "sha256": "f9212384c38dea620f8bf835c81496ac02845606abe6bb9ad80c3420ab014323"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_left/frames/frame_003.png",
+          "sha256": "cb86cb6623399beea90df48b068d3a55613c80ce2088c489ca5cf50e3197e895"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_left/frames/frame_004.png",
+          "sha256": "4954d30e9ce8285e6e71820c65ed1f29e3bb142038f41700e594fc7072c52313"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_left/frames/frame_005.png",
+          "sha256": "28799e18527076de5226c2d7f3612f58730e98185c884db3700295d6c0beca6a"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_left/frames/frame_006.png",
+          "sha256": "6023a2700b908efb4cf74ece632908ea3472354d83b2efde9f72fbcbe507e28f"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_left/frames/frame_007.png",
+          "sha256": "635fbb4e337f440fd6b26e9ca2a42f19c921724a739615cdeacc3779f70bd8fb"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_right/frames/frame_000.png",
+          "sha256": "ebe571c5293ad5394b10fd65cbd75c55cc1ba9aed6977e74e3b085de9bad9443"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_right/frames/frame_001.png",
+          "sha256": "2749632f823abcb0ac024d5c0ae120631105a2f3d57d82d969c61fcb3210db02"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_right/frames/frame_002.png",
+          "sha256": "e9ea2b1aae8e86c37e4bc1a2d39817b0a0f3efc2647b5c4dcd77e193e48a73b5"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_right/frames/frame_003.png",
+          "sha256": "09b07fc34f032a3c16e038b772228b87b2ca4ee57f5525494389f96e223af4a2"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_right/frames/frame_004.png",
+          "sha256": "9e406ad02d5c186798d54de17816cf40f61bcfa15cb081c76493f20296b32697"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_right/frames/frame_005.png",
+          "sha256": "59b15a734d9a9484645ca8a3b9ec0b6d86756dd329125a60c2a537ea0abd336c"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_right/frames/frame_006.png",
+          "sha256": "c666596cd77171790b517b7b0e847aa33c84f4b040c04bd801a54f67a7425e1b"
+        },
+        {
+          "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/run_right/frames/frame_007.png",
+          "sha256": "e52bc7f262954ef304595bc5b578743c11cb42c87f883a0149470ce48f61fbc7"
+        }
+      ]
+    }
+  },
+  "source_review_status": "20261017 updated visual candidate for Claude review",
+  "source_readback_audit": {
+    "file": "art_source/characters/20261016_revision/five_character_batch/joao/review_20261017/readback_audit.json",
+    "sha256": "52eb5b1ab7e6bc7f93f08d9bdd7ec7ed5c786527600aa4a8fc3223ad30de4517"
+  },
+  "source_final_visual_acceptance": true,
+  "generated_calls": 0,
+  "image_transformations": 0,
+  "engineering_defaults": {
+    "walk_pixels_per_second": 128,
+    "run_pixels_per_second": 256,
+    "changes_rules": false
+  },
+  "prior_runtime_snapshot": "art_source/characters/20261017_runtime_exports_remaining/joao_acceptance/snapshots/joao/inventory.json",
+  "compatibility": "states.<state>.directions flattened frame records retained; idle asset_keys unchanged; movement key adds frame index",
+  "revision_44deg": {
+    "source": "art/npc-h3-walk bed505831 art_source/hd2d/npc/h3_walk/heroes/joao/out",
+    "note": "idle 与 walk 换成 44° H3 新帧，四向各自生成不镜像；walk 的每循环像素与 frame_weights 取美术清单。run 未换（城市视图不用 run）。新帧不在 palette.json 共享色板内。"
+  },
+  "downscale": {
+    "from_pixels_per_meter": 64,
+    "from_canvas": [
+      128,
+      128
+    ],
+    "method": "2×2 预乘 alpha 面积平均（四格至少两格不透明）+ 量化回原帧颜色 + 按 outline 色重画 1 像素 8 邻域内描边 + 四周 1 像素透明边（tools/hd2d/halve_city_sprites.py）"
+  },
+  "gait": {
+    "facing_side_bias": 0.35,
+    "run_min_speed_mps": 3.0,
+    "settle_transition_s": 0.08,
+    "motion_drive": true,
+    "eight_directions": true
+  },
+  "run_d_route": {
+    "source": "nk2-art-packs/wip/walk_trial/deliver/D_skel/joao/run（D 骨架驱动 PixelLab，钉脚 1.92 m 终版）",
+    "decision": "用户 2026-11-23 看三路正式版录像：“可以，定这条路线”；用户 2026-11-26 批准“可以，替换”",
+    "note": "run 8 向×12 帧；1.92 米/循环＝122.88 单位；baseline 58（各向脚底中位 57.5～58.5）；rest_frames [2,8] 两脚交错帧作 transition_frames，其余为 contact_frames；fps 20.8333 为 3.33 米/秒钉脚的固定帧率兜底。gait.motion_drive、eight_directions 为真：按位移换帧、取 8 方向。新帧不在 palette.json 共享色板内。；11-26：11 格并脚帧上身贴待机（跑东、东北、西北只换躯干）；12-02 v9：用户 12-02 定稿“回到 D 版（4c393caea）再修”，在其 run 96 帧上局部手修（东北 9～11 腿、举过肩的手臂放到胸前、单腿过长收回第 57 行、南向灰块、西向表外色、西南鞘尾），fps 与步长不变",
+    "idle": "待机 8 向（美术 11-23）：四正向沿用现行待机，剑鞘截到与 D run 同长、截断处描边色；四斜向为 PixelLab 建角色时的斜向待机，同样截剑；8 向脚底最低行第 57 行（下边缘 58）。"
+  },
+  "walk_d_route": {
+    "source": "nk2-art-packs/wip/walk_trial/deliver/D_skel/joao/walk（D 骨架驱动 PixelLab walk_kp6，东北／西北两腿按均匀步态重画 v3b，南、北向补重复帧）",
+    "decision": "用户 2026-11-23 看实机录像：“可以，定稿”；用户 2026-11-26 批准“可以，替换”",
+    "note": "walk 8 向×12 帧；0.71875 米/循环＝46 单位；transition_frames [3,9] 为两脚交错帧；fps 25.0435 为 1.5 米/秒的固定帧率兜底，gait.motion_drive 为真时按位移换帧。替换原 4 向×6 帧（walk_redo）。新帧不在 palette.json 共享色板内。；11-26：11 格并脚帧上身贴待机（跑东、东北、西北只换躯干）"
+  }
+}

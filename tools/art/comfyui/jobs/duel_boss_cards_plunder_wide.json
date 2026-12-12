@@ -1,0 +1,57 @@
+{
+  "_comment": "BOSS 劫掠第三轮：乱刃卡框加 l 插画，插画区缩放压到 3% 以内，种子 25965–25968（#246）。由 make_jobs_boss_cards.py plunder2 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "boss_pirate_r_plunder_r",
+      "params": {
+        "seed": 25969,
+        "width": 864,
+        "height": 1152,
+        "prompt": "Keep image 1 exactly the same in every detail: the same card frame, illustration, figure, badge, gems, nameplate and text panel. The whole card fills the canvas edge to edge with only a thin dark margin. No text, no letters, no numbers.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_plunder_l_s25959.png"
+        ]
+      }
+    },
+    {
+      "id": "boss_pirate_r_plunder_s",
+      "params": {
+        "seed": 25970,
+        "width": 864,
+        "height": 1152,
+        "prompt": "Keep image 1 exactly the same in every detail: the same card frame, illustration, figure, badge, gems, nameplate and text panel. The whole card fills the canvas edge to edge with only a thin dark margin. No text, no letters, no numbers.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_plunder_l_s25959.png"
+        ]
+      }
+    },
+    {
+      "id": "boss_pirate_r_plunder_t",
+      "params": {
+        "seed": 25971,
+        "width": 880,
+        "height": 1152,
+        "prompt": "Keep image 1 exactly the same in every detail: the same card frame, illustration, figure, badge, gems, nameplate and text panel. The whole card fills the canvas edge to edge with only a thin dark margin. No text, no letters, no numbers.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_plunder_l_s25959.png"
+        ]
+      }
+    },
+    {
+      "id": "boss_pirate_r_plunder_u",
+      "params": {
+        "seed": 25972,
+        "width": 880,
+        "height": 1152,
+        "prompt": "Keep image 1 exactly the same in every detail: the same card frame, illustration, figure, badge, gems, nameplate and text panel. The whole card fills the canvas edge to edge with only a thin dark margin. No text, no letters, no numbers.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/boss_pirate_r_plunder_l_s25959.png"
+        ]
+      }
+    }
+  ]
+}

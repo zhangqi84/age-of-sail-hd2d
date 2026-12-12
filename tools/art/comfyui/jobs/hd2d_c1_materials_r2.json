@@ -1,0 +1,52 @@
+{
+  "_comment": "HD-2D C1 南欧材质重出（白墙、赭墙、土路）：首轮太平、半透明时难辨认，提示词改写为更明确的纹理；种子 8520 段。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "mat_wall_a_c",
+      "params": {
+        "seed": 8520,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of an off-white lime-washed rubble stone wall: faint outlines of irregular stones about 20 to 40 centimeters under the thin limewash, small chips where grey stone shows through, light grey-beige tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_wall_a_d",
+      "params": {
+        "seed": 8521,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of an off-white lime-washed rubble stone wall: faint outlines of irregular stones about 20 to 40 centimeters under the thin limewash, small chips where grey stone shows through, light grey-beige tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_wall_b_c",
+      "params": {
+        "seed": 8522,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a weathered ochre lime plaster wall: visible trowel marks, hairline cracks, darker mottled patches and a few spots where reddish bricks about 25 centimeters long show through, muted ochre and sand tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_wall_b_d",
+      "params": {
+        "seed": 8523,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a weathered ochre lime plaster wall: visible trowel marks, hairline cracks, darker mottled patches and a few spots where reddish bricks about 25 centimeters long show through, muted ochre and sand tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_ground_dirt_c",
+      "params": {
+        "seed": 8524,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a dusty back alley of packed yellow-brown earth with many small pebbles, gravel, faint cart ruts and footprints, muted ochre and grey-brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_ground_dirt_d",
+      "params": {
+        "seed": 8525,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a dusty back alley of packed yellow-brown earth with many small pebbles, gravel, faint cart ruts and footprints, muted ochre and grey-brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    }
+  ]
+}

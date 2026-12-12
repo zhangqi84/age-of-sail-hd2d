@@ -1,0 +1,6294 @@
+{
+  "commands": [
+    {
+      "chinese": {
+        "index": 0,
+        "text_id": "dos-zh:MENU.DAT:byte:0000010F"
+      },
+      "english": {
+        "byte_length": 9,
+        "file_offset": 278,
+        "index": 0,
+        "raw_sha256": "3ccd6d05aba8e8c6bac94dea4c9663bf5a64555a955c532cd57f093870db098b"
+      },
+      "facility_id": 0,
+      "index_differs": false,
+      "menu": 6,
+      "parent_id": "MOD11:DOS-EN:PARENT:00",
+      "selector": 0,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:00:COMMAND:00",
+      "ui_keys": [
+        "ui:facility.market.buy"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 1,
+        "text_id": "dos-zh:MENU.DAT:byte:00000118"
+      },
+      "english": {
+        "byte_length": 10,
+        "file_offset": 288,
+        "index": 1,
+        "raw_sha256": "1a5594ea8338095a0c4682f52fcd5be781b5c3b219546ffaa41adf27c51428ca"
+      },
+      "facility_id": 0,
+      "index_differs": false,
+      "menu": 6,
+      "parent_id": "MOD11:DOS-EN:PARENT:00",
+      "selector": 1,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:00:COMMAND:01",
+      "ui_keys": [
+        "ui:facility.market.sell"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 2,
+        "text_id": "dos-zh:MENU.DAT:byte:00000121"
+      },
+      "english": {
+        "byte_length": 6,
+        "file_offset": 299,
+        "index": 2,
+        "raw_sha256": "6ddab95dc70415d9dbae6bb262a3b0be7d3b705593ed98be9fc99591a7e3c8fa"
+      },
+      "facility_id": 0,
+      "index_differs": false,
+      "menu": 6,
+      "parent_id": "MOD11:DOS-EN:PARENT:00",
+      "selector": 2,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:00:COMMAND:02",
+      "ui_keys": [
+        "ui:facility.market.invest"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 3,
+        "text_id": "dos-zh:MENU.DAT:byte:0000012A"
+      },
+      "english": {
+        "byte_length": 11,
+        "file_offset": 306,
+        "index": 3,
+        "raw_sha256": "eea71c77bd07f1cb1e61b582133577bd025ba4e1eddf513a913f73793d680722"
+      },
+      "facility_id": 0,
+      "index_differs": false,
+      "menu": 6,
+      "parent_id": "MOD11:DOS-EN:PARENT:00",
+      "selector": 3,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:00:COMMAND:03",
+      "ui_keys": [
+        "ui:facility.market.rate"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 0,
+        "text_id": "dos-zh:MENU.DAT:byte:00000204"
+      },
+      "english": {
+        "byte_length": 12,
+        "file_offset": 540,
+        "index": 0,
+        "raw_sha256": "71ab8bc409db1c956f6d0372702ea0a7198105f1695afe6508d4a86192a3f4e5"
+      },
+      "facility_id": 1,
+      "index_differs": false,
+      "menu": 15,
+      "parent_id": "MOD11:DOS-EN:PARENT:01",
+      "selector": 0,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:01:COMMAND:00",
+      "ui_keys": [
+        "ui:facility.pub.recruit_crew"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 1,
+        "text_id": "dos-zh:MENU.DAT:byte:0000020D"
+      },
+      "english": {
+        "byte_length": 12,
+        "file_offset": 553,
+        "index": 1,
+        "raw_sha256": "038a094930a35de4173c70a3773e8432e34edcc417b5682ec9706b2c732be615"
+      },
+      "facility_id": 1,
+      "index_differs": false,
+      "menu": 15,
+      "parent_id": "MOD11:DOS-EN:PARENT:01",
+      "selector": 1,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:01:COMMAND:01",
+      "ui_keys": [
+        "ui:facility.pub.dismiss_crew"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 2,
+        "text_id": "dos-zh:MENU.DAT:byte:00000216"
+      },
+      "english": {
+        "byte_length": 5,
+        "file_offset": 566,
+        "index": 2,
+        "raw_sha256": "42c731d93cda81e6faf515568e07558568b5b226666d1b27df2cac5a19ab50f2"
+      },
+      "facility_id": 1,
+      "index_differs": false,
+      "menu": 15,
+      "parent_id": "MOD11:DOS-EN:PARENT:01",
+      "selector": 2,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:01:COMMAND:02",
+      "ui_keys": [
+        "ui:facility.pub.treat"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 3,
+        "text_id": "dos-zh:MENU.DAT:byte:0000021F"
+      },
+      "english": {
+        "byte_length": 4,
+        "file_offset": 572,
+        "index": 3,
+        "raw_sha256": "74567d3512cd2c293c6d4a0835e85b25d0b17faa6f3d4f9706e8219be1c1c064"
+      },
+      "facility_id": 1,
+      "index_differs": false,
+      "menu": 15,
+      "parent_id": "MOD11:DOS-EN:PARENT:01",
+      "selector": 3,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:01:COMMAND:03",
+      "ui_keys": [
+        "ui:facility.pub.meet"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 4,
+        "text_id": "dos-zh:MENU.DAT:byte:0000022C"
+      },
+      "english": {
+        "byte_length": 8,
+        "file_offset": 577,
+        "index": 4,
+        "raw_sha256": "92cbcc417dfce3e5b6cc961c86236c3f698ef295964e3ab93b3a4d92dfee6b7a"
+      },
+      "facility_id": 1,
+      "index_differs": false,
+      "menu": 15,
+      "parent_id": "MOD11:DOS-EN:PARENT:01",
+      "selector": 4,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:01:COMMAND:04",
+      "ui_keys": [
+        "ui:facility.pub.waitress"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 5,
+        "text_id": "dos-zh:MENU.DAT:byte:00000235"
+      },
+      "english": {
+        "byte_length": 6,
+        "file_offset": 586,
+        "index": 5,
+        "raw_sha256": "b12075ac7a57a26acbeac376487c2930835903824b71f8e0383bb7e147feacce"
+      },
+      "facility_id": 1,
+      "index_differs": false,
+      "menu": 15,
+      "parent_id": "MOD11:DOS-EN:PARENT:01",
+      "selector": 5,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:01:COMMAND:05",
+      "ui_keys": [
+        "ui:facility.pub.gamble"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 0,
+        "text_id": "dos-zh:MENU.DAT:byte:000002E7"
+      },
+      "english": {
+        "byte_length": 8,
+        "file_offset": 778,
+        "index": 0,
+        "raw_sha256": "72a87df0166cc2e253075571a6313d581c033368ee0776e21d23ef0f5b53d84d"
+      },
+      "facility_id": 2,
+      "index_differs": false,
+      "menu": 22,
+      "parent_id": "MOD11:DOS-EN:PARENT:02",
+      "selector": 0,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:02:COMMAND:00",
+      "ui_keys": [
+        "ui:facility.shipyard.new_ship"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 1,
+        "text_id": "dos-zh:MENU.DAT:byte:000002EE"
+      },
+      "english": {
+        "byte_length": 9,
+        "file_offset": 787,
+        "index": 1,
+        "raw_sha256": "77529d74157e2b166dff479e626c64f3ed7d77e66abf23e8272cae70b7061f45"
+      },
+      "facility_id": 2,
+      "index_differs": false,
+      "menu": 22,
+      "parent_id": "MOD11:DOS-EN:PARENT:02",
+      "selector": 1,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:02:COMMAND:01",
+      "ui_keys": [
+        "ui:facility.shipyard.used_ship"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 2,
+        "text_id": "dos-zh:MENU.DAT:byte:000002F5"
+      },
+      "english": {
+        "byte_length": 6,
+        "file_offset": 797,
+        "index": 2,
+        "raw_sha256": "1196b6c538ecc61a658445255dcb19ebe23e05465acd46c4aa5d995667bd8cfe"
+      },
+      "facility_id": 2,
+      "index_differs": false,
+      "menu": 22,
+      "parent_id": "MOD11:DOS-EN:PARENT:02",
+      "selector": 2,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:02:COMMAND:02",
+      "ui_keys": [
+        "ui:facility.shipyard.repair"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 3,
+        "text_id": "dos-zh:MENU.DAT:byte:000002FC"
+      },
+      "english": {
+        "byte_length": 4,
+        "file_offset": 804,
+        "index": 3,
+        "raw_sha256": "2ec1e28159466f2a82a3d778394486baba97f065f20073206788bcfdc7f6d2ec"
+      },
+      "facility_id": 2,
+      "index_differs": false,
+      "menu": 22,
+      "parent_id": "MOD11:DOS-EN:PARENT:02",
+      "selector": 3,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:02:COMMAND:03",
+      "ui_keys": [
+        "ui:facility.shipyard.sell"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 4,
+        "text_id": "dos-zh:MENU.DAT:byte:00000303"
+      },
+      "english": {
+        "byte_length": 7,
+        "file_offset": 809,
+        "index": 4,
+        "raw_sha256": "feb5566a20bfa0c27c92cd2b9b24d3db6e5e8f13b0f55afe7fab7068767883a6"
+      },
+      "facility_id": 2,
+      "index_differs": false,
+      "menu": 22,
+      "parent_id": "MOD11:DOS-EN:PARENT:02",
+      "selector": 4,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:02:COMMAND:04",
+      "ui_keys": [
+        "ui:facility.shipyard.remodel"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 5,
+        "text_id": "dos-zh:MENU.DAT:byte:0000030A"
+      },
+      "english": {
+        "byte_length": 6,
+        "file_offset": 817,
+        "index": 5,
+        "raw_sha256": "6ddab95dc70415d9dbae6bb262a3b0be7d3b705593ed98be9fc99591a7e3c8fa"
+      },
+      "facility_id": 2,
+      "index_differs": false,
+      "menu": 22,
+      "parent_id": "MOD11:DOS-EN:PARENT:02",
+      "selector": 5,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:02:COMMAND:05",
+      "ui_keys": [
+        "ui:facility.shipyard.invest"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 0,
+        "text_id": "dos-zh:MENU.DAT:byte:0000015C"
+      },
+      "english": {
+        "byte_length": 4,
+        "file_offset": 362,
+        "index": 0,
+        "raw_sha256": "17e1dc94a7571083b5167e9008dd8ae308da273cdad2f82ed680e65f1fec6ef4"
+      },
+      "facility_id": 3,
+      "index_differs": false,
+      "menu": 9,
+      "parent_id": "MOD11:DOS-EN:PARENT:03",
+      "selector": 0,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:03:COMMAND:00",
+      "ui_keys": [
+        "ui:facility.harbor.sail"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 1,
+        "text_id": "dos-zh:MENU.DAT:byte:00000163"
+      },
+      "english": {
+        "byte_length": 6,
+        "file_offset": 367,
+        "index": 1,
+        "raw_sha256": "bf428d3ff5c6e4de55176c555db4a496b31f33e53e026098bf983a8bfba6fd43"
+      },
+      "facility_id": 3,
+      "index_differs": false,
+      "menu": 9,
+      "parent_id": "MOD11:DOS-EN:PARENT:03",
+      "selector": 1,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:03:COMMAND:01",
+      "ui_keys": [
+        "ui:facility.harbor.supply"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 2,
+        "text_id": "dos-zh:MENU.DAT:byte:0000016A"
+      },
+      "english": {
+        "byte_length": 4,
+        "file_offset": 374,
+        "index": 2,
+        "raw_sha256": "4dc22e25c8799593d0533f01342ddf24b81a5aa6ace9c6835fdb59fc63a6d200"
+      },
+      "facility_id": 3,
+      "index_differs": false,
+      "menu": 9,
+      "parent_id": "MOD11:DOS-EN:PARENT:03",
+      "selector": 2,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:03:COMMAND:02",
+      "ui_keys": [
+        "ui:facility.harbor.moor"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 0,
+        "text_id": "dos-zh:MENU.DAT:byte:000000DE"
+      },
+      "english": {
+        "byte_length": 8,
+        "file_offset": 239,
+        "index": 0,
+        "raw_sha256": "f49fc7767bcfb17b0e9522ca6dee83d655e39826e6599b8ab1d9b47a4c42af25"
+      },
+      "facility_id": 4,
+      "index_differs": false,
+      "menu": 4,
+      "parent_id": "MOD11:DOS-EN:PARENT:04",
+      "selector": 0,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:04:COMMAND:00",
+      "ui_keys": [
+        "ui:facility.lodge.gossip"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 1,
+        "text_id": "dos-zh:MENU.DAT:byte:000000EB"
+      },
+      "english": {
+        "byte_length": 6,
+        "file_offset": 248,
+        "index": 1,
+        "raw_sha256": "725628b0e06a3c3ef5c9488dde4a3de6c6cb7c43ca4543966d77d3d642520efb"
+      },
+      "facility_id": 4,
+      "index_differs": false,
+      "menu": 4,
+      "parent_id": "MOD11:DOS-EN:PARENT:04",
+      "selector": 1,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:04:COMMAND:01",
+      "ui_keys": [
+        "ui:facility.lodge.port_info"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 2,
+        "text_id": "dos-zh:MENU.DAT:byte:000000F6"
+      },
+      "english": {
+        "byte_length": 9,
+        "file_offset": 255,
+        "index": 2,
+        "raw_sha256": "8b35b354af0d5dd5c4c914b94bb353792ec2a6dcbb860a2b35bde2e731cf879d"
+      },
+      "facility_id": 4,
+      "index_differs": false,
+      "menu": 4,
+      "parent_id": "MOD11:DOS-EN:PARENT:04",
+      "selector": 2,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:04:COMMAND:02",
+      "ui_keys": [
+        "ui:facility.lodge.check_in"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 0,
+        "text_id": "dos-zh:MENU.DAT:byte:0000023C"
+      },
+      "english": {
+        "byte_length": 10,
+        "file_offset": 595,
+        "index": 0,
+        "raw_sha256": "95cce157a39da15eb335c8cdc1d12f0178e9e9cafc43422a6c914f72cf67032d"
+      },
+      "facility_id": 5,
+      "index_differs": false,
+      "menu": 16,
+      "parent_id": "MOD11:DOS-EN:PARENT:05",
+      "selector": 0,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:05:COMMAND:00",
+      "ui_keys": [
+        "ui:facility.palace.meet_ruler"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 1,
+        "text_id": "dos-zh:MENU.DAT:byte:00000245"
+      },
+      "english": {
+        "byte_length": 6,
+        "file_offset": 606,
+        "index": 1,
+        "raw_sha256": "68e6cf9102420831310c84445e109b379ddd9f7957949b74572ba3d58df58700"
+      },
+      "facility_id": 5,
+      "index_differs": false,
+      "menu": 16,
+      "parent_id": "MOD11:DOS-EN:PARENT:05",
+      "selector": 1,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:05:COMMAND:01",
+      "ui_keys": [
+        "ui:facility.palace.defect"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 2,
+        "text_id": "dos-zh:MENU.DAT:byte:0000024E"
+      },
+      "english": {
+        "byte_length": 4,
+        "file_offset": 613,
+        "index": 2,
+        "raw_sha256": "6249df4367d0a2e088c8eb1117ef59430f0d7dad4bf0fcf8a01d7f0415f4d511"
+      },
+      "facility_id": 5,
+      "index_differs": false,
+      "menu": 16,
+      "parent_id": "MOD11:DOS-EN:PARENT:05",
+      "selector": 2,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:05:COMMAND:02",
+      "ui_keys": [
+        "ui:facility.palace.gold"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 3,
+        "text_id": "dos-zh:MENU.DAT:byte:00000257"
+      },
+      "english": {
+        "byte_length": 4,
+        "file_offset": 618,
+        "index": 3,
+        "raw_sha256": "40970cf7b5e2e4deffe19b3447affc897de1f9ee34b8a391cf6975be024e2ed1"
+      },
+      "facility_id": 5,
+      "index_differs": false,
+      "menu": 16,
+      "parent_id": "MOD11:DOS-EN:PARENT:05",
+      "selector": 3,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:05:COMMAND:03",
+      "ui_keys": [
+        "ui:facility.palace.ship"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 0,
+        "text_id": "dos-zh:MENU.DAT:byte:0000009A"
+      },
+      "english": {
+        "byte_length": 14,
+        "file_offset": 156,
+        "index": 0,
+        "raw_sha256": "24d32674d29b9b12cce9e5195f3f0feed952d818bb3f80a5727c7849ccbf529c"
+      },
+      "facility_id": 6,
+      "index_differs": false,
+      "menu": 1,
+      "parent_id": "MOD11:DOS-EN:PARENT:06",
+      "selector": 0,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:06:COMMAND:00",
+      "ui_keys": [
+        "ui:facility.guild.job"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 1,
+        "text_id": "dos-zh:MENU.DAT:byte:000000A3"
+      },
+      "english": {
+        "byte_length": 12,
+        "file_offset": 171,
+        "index": 1,
+        "raw_sha256": "62a7a79d366ea35b763beb3bccb27381edc69f14ec498c6cca76686d0606562d"
+      },
+      "facility_id": 6,
+      "index_differs": false,
+      "menu": 1,
+      "parent_id": "MOD11:DOS-EN:PARENT:06",
+      "selector": 1,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:06:COMMAND:01",
+      "ui_keys": [
+        "ui:facility.guild.country_info"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 0,
+        "text_id": "dos-zh:MENU.DAT:byte:0000007C"
+      },
+      "english": {
+        "byte_length": 7,
+        "file_offset": 124,
+        "index": 0,
+        "raw_sha256": "0da00b600a2df4981e1ecea7973a4a13d50c722b7cf177e878ffdbf8ec0af351"
+      },
+      "facility_id": 8,
+      "index_differs": false,
+      "menu": 0,
+      "parent_id": "MOD11:DOS-EN:PARENT:08",
+      "selector": 0,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:08:COMMAND:00",
+      "ui_keys": [
+        "ui:facility.bank.deposit"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 1,
+        "text_id": "dos-zh:MENU.DAT:byte:00000083"
+      },
+      "english": {
+        "byte_length": 8,
+        "file_offset": 132,
+        "index": 1,
+        "raw_sha256": "164546a9c54814805d81b2474160728961ec0230d8efe0c5eb1626c7a2b55fe7"
+      },
+      "facility_id": 8,
+      "index_differs": false,
+      "menu": 0,
+      "parent_id": "MOD11:DOS-EN:PARENT:08",
+      "selector": 1,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:08:COMMAND:01",
+      "ui_keys": [
+        "ui:facility.bank.withdraw"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 2,
+        "text_id": "dos-zh:MENU.DAT:byte:0000008A"
+      },
+      "english": {
+        "byte_length": 6,
+        "file_offset": 141,
+        "index": 2,
+        "raw_sha256": "2edfb168b38b627242288f3f88f59bc8c18815de4d11f864a3f489b590ce3eb3"
+      },
+      "facility_id": 8,
+      "index_differs": false,
+      "menu": 0,
+      "parent_id": "MOD11:DOS-EN:PARENT:08",
+      "selector": 2,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:08:COMMAND:02",
+      "ui_keys": [
+        "ui:facility.bank.borrow"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 3,
+        "text_id": "dos-zh:MENU.DAT:byte:00000091"
+      },
+      "english": {
+        "byte_length": 5,
+        "file_offset": 148,
+        "index": 3,
+        "raw_sha256": "b50e071a00bf2cb9db0aa1b0d690f84dce4ee5ae3a1231dd396427686fc5dbf5"
+      },
+      "facility_id": 8,
+      "index_differs": false,
+      "menu": 0,
+      "parent_id": "MOD11:DOS-EN:PARENT:08",
+      "selector": 3,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:08:COMMAND:03",
+      "ui_keys": [
+        "ui:facility.bank.repay"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 0,
+        "text_id": "dos-zh:MENU.DAT:byte:000000FF"
+      },
+      "english": {
+        "byte_length": 3,
+        "file_offset": 267,
+        "index": 0,
+        "raw_sha256": "64e3cb0e4960ba69298843d481376d1ce7b92cd43cf70e61a982da651c0335f3"
+      },
+      "facility_id": 9,
+      "index_differs": false,
+      "menu": 5,
+      "parent_id": "MOD11:DOS-EN:PARENT:09",
+      "selector": 0,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:09:COMMAND:00",
+      "ui_keys": [
+        "ui:facility.item_shop.buy"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 1,
+        "text_id": "dos-zh:MENU.DAT:byte:00000106"
+      },
+      "english": {
+        "byte_length": 4,
+        "file_offset": 271,
+        "index": 1,
+        "raw_sha256": "2ec1e28159466f2a82a3d778394486baba97f065f20073206788bcfdc7f6d2ec"
+      },
+      "facility_id": 9,
+      "index_differs": false,
+      "menu": 5,
+      "parent_id": "MOD11:DOS-EN:PARENT:09",
+      "selector": 1,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:09:COMMAND:01",
+      "ui_keys": [
+        "ui:facility.item_shop.sell"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 0,
+        "text_id": "dos-zh:MENU.DAT:byte:00000135"
+      },
+      "english": {
+        "byte_length": 4,
+        "file_offset": 320,
+        "index": 0,
+        "raw_sha256": "a34bd307df74f9d3c5e4bfeb7832a5a6a5123d67a5587ecba97b61d7aa90c139"
+      },
+      "facility_id": 10,
+      "index_differs": false,
+      "menu": 7,
+      "parent_id": "MOD11:DOS-EN:PARENT:10",
+      "selector": 0,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:10:COMMAND:00",
+      "ui_keys": [
+        "ui:facility.church.pray"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 1,
+        "text_id": "dos-zh:MENU.DAT:byte:0000013C"
+      },
+      "english": {
+        "byte_length": 6,
+        "file_offset": 325,
+        "index": 1,
+        "raw_sha256": "c91ee0f2799df915efcc117ba063d95e0cbf0d5e8e6eca5373333bb9b06c5f13"
+      },
+      "facility_id": 10,
+      "index_differs": false,
+      "menu": 7,
+      "parent_id": "MOD11:DOS-EN:PARENT:10",
+      "selector": 1,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:10:COMMAND:01",
+      "ui_keys": [
+        "ui:facility.church.donate"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 0,
+        "text_id": "dos-zh:MENU.DAT:byte:00000269"
+      },
+      "english": {
+        "byte_length": 4,
+        "file_offset": 637,
+        "index": 0,
+        "raw_sha256": "52d46ffedcf86c4d0859f4b77883cbe66ed1dd3e7162a72a355dc7a318ce01f4"
+      },
+      "facility_id": 11,
+      "index_differs": false,
+      "menu": 17,
+      "parent_id": "MOD11:DOS-EN:PARENT:11",
+      "selector": 0,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:11:COMMAND:00",
+      "ui_keys": [
+        "ui:facility.fortune.life"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 1,
+        "text_id": "dos-zh:MENU.DAT:byte:00000270"
+      },
+      "english": {
+        "byte_length": 6,
+        "file_offset": 642,
+        "index": 1,
+        "raw_sha256": "732863fa5c6125a201487a2f52e400a2f29a8c9548512fc84c35da1aef3d710d"
+      },
+      "facility_id": 11,
+      "index_differs": false,
+      "menu": 17,
+      "parent_id": "MOD11:DOS-EN:PARENT:11",
+      "selector": 1,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:11:COMMAND:01",
+      "ui_keys": [
+        "ui:facility.fortune.career"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 2,
+        "text_id": "dos-zh:MENU.DAT:byte:00000277"
+      },
+      "english": {
+        "byte_length": 4,
+        "file_offset": 649,
+        "index": 2,
+        "raw_sha256": "9f4024faec10ef6d29aa32d7935d94b1a816fd4fe0359fbf12d49d44b5ff33b8"
+      },
+      "facility_id": 11,
+      "index_differs": false,
+      "menu": 17,
+      "parent_id": "MOD11:DOS-EN:PARENT:11",
+      "selector": 2,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:11:COMMAND:02",
+      "ui_keys": [
+        "ui:facility.fortune.love"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 3,
+        "text_id": "dos-zh:MENU.DAT:byte:0000027E"
+      },
+      "english": {
+        "byte_length": 5,
+        "file_offset": 654,
+        "index": 3,
+        "raw_sha256": "db5606c9ed92426d575289a0c05490cb3aa9648c8fa5a4ee4a74f5c1e57276bd"
+      },
+      "facility_id": 11,
+      "index_differs": false,
+      "menu": 17,
+      "parent_id": "MOD11:DOS-EN:PARENT:11",
+      "selector": 3,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:FACILITY:11:COMMAND:03",
+      "ui_keys": [
+        "ui:facility.fortune.mates"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 0,
+        "text_id": "dos-zh:MENU.DAT:byte:0000092D"
+      },
+      "english": {
+        "byte_length": 4,
+        "file_offset": 2471,
+        "index": 0,
+        "raw_sha256": "17e1dc94a7571083b5167e9008dd8ae308da273cdad2f82ed680e65f1fec6ef4"
+      },
+      "facility_id": null,
+      "index_differs": false,
+      "menu": 57,
+      "parent_id": "MOD11:DOS-EN:SUPPLY-HARBOR",
+      "selector": 0,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:SUPPLY-HARBOR:COMMAND:00",
+      "ui_keys": [
+        "ui:facility.supply_port.sail",
+        "ui:supply_port.sail"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 1,
+        "text_id": "dos-zh:MENU.DAT:byte:00000934"
+      },
+      "english": {
+        "byte_length": 6,
+        "file_offset": 2476,
+        "index": 1,
+        "raw_sha256": "bf428d3ff5c6e4de55176c555db4a496b31f33e53e026098bf983a8bfba6fd43"
+      },
+      "facility_id": null,
+      "index_differs": false,
+      "menu": 57,
+      "parent_id": "MOD11:DOS-EN:SUPPLY-HARBOR",
+      "selector": 1,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:SUPPLY-HARBOR:COMMAND:01",
+      "ui_keys": [
+        "ui:facility.supply_port.supply",
+        "ui:supply_port.supply"
+      ]
+    },
+    {
+      "chinese": {
+        "index": 2,
+        "text_id": "dos-zh:MENU.DAT:byte:0000093B"
+      },
+      "english": {
+        "byte_length": 11,
+        "file_offset": 2483,
+        "index": 2,
+        "raw_sha256": "96d4da279faeeabe1a5e83e58f5dae57a3d1e98de3cd0825f96e941c4e469cfc"
+      },
+      "facility_id": null,
+      "index_differs": false,
+      "menu": 57,
+      "parent_id": "MOD11:DOS-EN:SUPPLY-HARBOR",
+      "selector": 2,
+      "selector_differs": false,
+      "stable_id": "MOD06:DOS-EN:SUPPLY-HARBOR:COMMAND:02",
+      "ui_keys": [
+        "ui:facility.supply_port.rename",
+        "ui:supply_port.rename"
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "7fe23f671d2ae8d68f280ace0df43169ff79cdcf3c3fc53659aa51998221ad03",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:0:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2E4E8"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000007C",
+          "ui_keys": [
+            "ui:facility.bank.deposit"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "40aaa0899e728aa04511150007435c3021a58f4061422e41fa05981e82811711",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:0:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2E4E8"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000083",
+          "ui_keys": [
+            "ui:facility.bank.withdraw"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "b42b6981145f182aa4d5c7b5fbddbc83b2307ca12a3979ceae1eb635fd45a7d0",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:0:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2E4E8"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000008A",
+          "ui_keys": [
+            "ui:facility.bank.borrow"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 3,
+          "raw_sha256": "644c1efff409dcefe968c0e7a7522959a39d81a2c8f684037d7101738c16183e",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:0:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2E4E8"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000091",
+          "ui_keys": [
+            "ui:facility.bank.repay"
+          ]
+        }
+      ],
+      "entry_count": 4,
+      "menu": 0
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 0,
+          "raw_sha256": "92285d511a395959eb5f55d1025f97a28ef2c40ac446e3430afbb08e98dbb552",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:1:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:323C8"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000009A",
+          "ui_keys": [
+            "ui:facility.guild.job"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "6338bb50e9274407df9435987678fb26170dc845e934c142d5aed59e6169abf5",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:1:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:323C8"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000000A3",
+          "ui_keys": [
+            "ui:facility.guild.country_info"
+          ]
+        }
+      ],
+      "entry_count": 2,
+      "menu": 1
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 0,
+          "raw_sha256": "92d7323a8694ff87e26a09e67a779caa66975a04d35782d16f2bc2ed427cd990",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:2:TEXT:0",
+          "scene_ids": [
+            "dos-zh:menu-call:2DC9D"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000000AE",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "194a297b3391228450f203f1e5c51da945a12826ab0c5ef8c64eff10397e3014",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:2:TEXT:1",
+          "scene_ids": [
+            "dos-zh:menu-call:2DC9D"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000000B3",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "1bb36031752e149c928b4eb73ece412f8680565526530aa3c5d05f85b08d221d",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:2:TEXT:2",
+          "scene_ids": [
+            "dos-zh:menu-call:2DC9D"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000000BA",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 2
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 0,
+          "raw_sha256": "c3062428b3aca0d75506425ea83b99f84aceb1322a109d00153a601f7ba92e6f",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:3:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2DCAC"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000000C3",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "7d38276bdeeb1009dd1cb5758f3a2493aef1491d19222a77b17352c08effbf87",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:3:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2DCAC"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000000CE",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "cd9efcb3dd9f1b1235b01bad3e2cf59088cc983d26eba67659f504aa4699ef26",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:3:TEXT:2",
+          "scene_ids": [
+            "dos-zh:menu-call:2DCAC"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000000D5",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 3
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 12,
+          "entry": 0,
+          "raw_sha256": "2082b98f64ce6a992e351445ac218975ba144eb5fc89cee30601b3fd96253416",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:4:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2DF4C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000000DE",
+          "ui_keys": [
+            "ui:facility.lodge.gossip"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 1,
+          "raw_sha256": "9b7ddfcc4dbf4df3058c69ba0a35e9bea0ba2b022e8a99f053465332f9d3b00d",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:4:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2DF4C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000000EB",
+          "ui_keys": [
+            "ui:facility.lodge.port_info"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "1cc0e0428b7c2d526b23b2db15a0a1a4c3876ddcef7bf6b49629571844825539",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:4:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2DF4C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000000F6",
+          "ui_keys": [
+            "ui:facility.lodge.check_in"
+          ]
+        }
+      ],
+      "entry_count": 3,
+      "menu": 4
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "ae081f8c4cc953b886b55a4d354af4c82b3d174ea9cb329c27f6a5c32c7db327",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:5:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2F03A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000000FF",
+          "ui_keys": [
+            "ui:facility.item_shop.buy"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "6a29c4a9b6162d88e850e3d3cbfb09a4515db4996f8ef76a3d31ed6f9a7f5e3c",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:5:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2F03A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000106",
+          "ui_keys": [
+            "ui:facility.item_shop.sell"
+          ]
+        }
+      ],
+      "entry_count": 2,
+      "menu": 5
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 0,
+          "raw_sha256": "fd44962e26126692cadff9986d1e0f7158dffefda542c217ef641f18a2ce7402",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:6:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2A55D"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000010F",
+          "ui_keys": [
+            "ui:facility.market.buy"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "ce48b59cd9bb3f5a02bd05e4b4c69f5312a5fcf5ee5dc51f7240a6b20fe19872",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:6:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2A55D"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000118",
+          "ui_keys": [
+            "ui:facility.market.sell"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 2,
+          "raw_sha256": "4621fea5678d664b82c9a0578583a32caf37e9df5cbc52af993a288ecf710a8c",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:6:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2A55D"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000121",
+          "ui_keys": [
+            "ui:facility.market.invest"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 3,
+          "raw_sha256": "52e6f9c4d51c9fac646483a6d03f70ff4cdcfec912fb21e367b2bc4c23ffc253",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:6:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2A55D"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000012A",
+          "ui_keys": [
+            "ui:facility.market.rate"
+          ]
+        }
+      ],
+      "entry_count": 4,
+      "menu": 6
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "afb9bf9eb38c17e49ca8297e5fdce2ff6f57841c84626233071bf25bed3380c8",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:7:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:31DEC"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000135",
+          "ui_keys": [
+            "ui:facility.church.pray"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "9f27c73c540c818c49ba6b8cb142c6ac877be68fd04f1775f74e183739baa51d",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:7:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:31DEC"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000013C",
+          "ui_keys": [
+            "ui:facility.church.donate"
+          ]
+        }
+      ],
+      "entry_count": 2,
+      "menu": 7
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "52a64915d4e346dcf856f024bacfdbc4f891334873004261ea9548b0e8e65bad",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:8:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2D6CA"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000145",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "704bebd18863783f1f13f192f9911e4c5bc77a81d52379941a473c729dabeb50",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:8:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2D6CA"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000014C",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "da85bae6a2465d71457374bcaf71c43f9e32757111d096a406f5e514bfd4bc17",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:8:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2D6CA"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000153",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 8
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "3bac85421f14bcd300ff77264645504cc21a1591290af9b12926c0d5120f6fb8",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:9:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2DB29"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000015C",
+          "ui_keys": [
+            "ui:facility.harbor.sail"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "af9f180cf8cd23a324d95330f0edbbc79c60c8ef26de5cf846e9af8853baad5a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:9:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2DB29"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000163",
+          "ui_keys": [
+            "ui:facility.harbor.supply"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "b67624537fa1c37879840687bb8f7f77f8d0adb2a5b7859d26703116084c4fd6",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:9:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2DB29"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000016A",
+          "ui_keys": [
+            "ui:facility.harbor.moor"
+          ]
+        }
+      ],
+      "entry_count": 3,
+      "menu": 9
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 0,
+          "raw_sha256": "c965c4b172f87a90f479a165bbf4a0bdab45b0362312099ea25a85023ade3aa6",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:10:TEXT:0",
+          "scene_ids": [
+            "dos-zh:menu-call:2AFAF"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000173",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 1,
+          "raw_sha256": "ca7629fe10a5c9e0af8b0937961e6f2ec358b0b197104e03b8b1db2f753a6e3a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:10:TEXT:1",
+          "scene_ids": [
+            "dos-zh:menu-call:2AFAF"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000178",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "599d1065f83020e8cbf0bd0d58d4fc0bd9bf1755ec1d6be1461a43c72b20b90c",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:10:TEXT:2",
+          "scene_ids": [
+            "dos-zh:menu-call:2AFAF"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000017D",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 10
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 0,
+          "raw_sha256": "92d7323a8694ff87e26a09e67a779caa66975a04d35782d16f2bc2ed427cd990",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:11:TEXT:0",
+          "scene_ids": [
+            "dos-zh:menu-call:2AEDD",
+            "dos-zh:menu-call:2B2A6"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000186",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "194a297b3391228450f203f1e5c51da945a12826ab0c5ef8c64eff10397e3014",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:11:TEXT:1",
+          "scene_ids": [
+            "dos-zh:menu-call:2AEDD",
+            "dos-zh:menu-call:2B2A6"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000018B",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "1bb36031752e149c928b4eb73ece412f8680565526530aa3c5d05f85b08d221d",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:11:TEXT:2",
+          "scene_ids": [
+            "dos-zh:menu-call:2AEDD",
+            "dos-zh:menu-call:2B2A6"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000192",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 11
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 0,
+          "raw_sha256": "3c89e76ef7962a923733d74651210ae72eebb971bce4231e11f13f4963db4b9a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:12:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2BA45"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000019B",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 1,
+          "raw_sha256": "c3062428b3aca0d75506425ea83b99f84aceb1322a109d00153a601f7ba92e6f",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:12:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2BA45"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000001A4",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "7d38276bdeeb1009dd1cb5758f3a2493aef1491d19222a77b17352c08effbf87",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:12:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2BA45"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000001AF",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 3,
+          "raw_sha256": "cd9efcb3dd9f1b1235b01bad3e2cf59088cc983d26eba67659f504aa4699ef26",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:12:TEXT:3",
+          "scene_ids": [
+            "dos-zh:menu-call:2BA45"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000001B6",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 4,
+      "menu": 12
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 0,
+          "raw_sha256": "984dc377421acb78de55f259c5f06b88c5baa07be552dd1d2671f75b1b63924b",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:13:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2C4E0"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000001BF",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "c892a3921c36af099677fa029dec3ce69162c850c82abb0c61d57ce2afe88ac3",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:13:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2C4E0"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000001CA",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 2,
+          "raw_sha256": "9e0882b78cf64525710dd4aacbc7e8f2ac24ca9a4394ffda72bc7a270db93fa5",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:13:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2C4E0"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000001D3",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 13
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 0,
+          "raw_sha256": "01ac3b33ab1d8d494c9c39d9b7f6bff5d3e18fc347a42e7a46232df813b2ea6c",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:14:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2C549"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000001DE",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "3bc1648d0dd0e2ddda29d50b067d3450ea1e1ed808a4b683c3c35d374db70e0f",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:14:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2C549"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000001E7",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 2,
+          "raw_sha256": "e8c998ab3a3978e2e0c4981b5baa7a7882d0b107b22f5b02a71eb09743220960",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:14:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2C549"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000001F0",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 3,
+          "raw_sha256": "8e9c270eb656c5d2ec1f87074e02949f166b69a8542e030f0ae7134fb8931254",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:14:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2C549"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000001F9",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 4,
+      "menu": 14
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 0,
+          "raw_sha256": "364fd52aa8ff280fa9608f69a8811f9d4b1c7e50bbd06575452a59f1cbbbf0fe",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:15:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2C92A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000204",
+          "ui_keys": [
+            "ui:facility.pub.recruit_crew"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "ab7692e3bd9a9aafb15acbfebeddf5a9f81b664b8ac78fbc51be63d96a0ce52e",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:15:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2C92A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000020D",
+          "ui_keys": [
+            "ui:facility.pub.dismiss_crew"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 2,
+          "raw_sha256": "6dbe4528d5e023a658f7f7e5044bfcf121047aab974a543310f5165d7091f5d6",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:15:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2C92A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000216",
+          "ui_keys": [
+            "ui:facility.pub.treat"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 12,
+          "entry": 3,
+          "raw_sha256": "2082b98f64ce6a992e351445ac218975ba144eb5fc89cee30601b3fd96253416",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:15:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2C92A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000021F",
+          "ui_keys": [
+            "ui:facility.pub.meet"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 4,
+          "raw_sha256": "a236dded9519ac3f044747d1d519b558ca0394e919580d6211fedf8711b63484",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:15:TEXT:4",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2C92A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000022C",
+          "ui_keys": [
+            "ui:facility.pub.waitress"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 5,
+          "raw_sha256": "2ef354f9b2d60cff194b6c3ed83f4c1d5bb272cc9a0365f2f1b02582c8ac6c51",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:15:TEXT:5",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2C92A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000235",
+          "ui_keys": [
+            "ui:facility.pub.gamble"
+          ]
+        }
+      ],
+      "entry_count": 6,
+      "menu": 15
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 0,
+          "raw_sha256": "4cbc967c5c6e6aa387aaf2189ec8e06fb2b6f539d21e25810057a7d50e4ed20a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:16:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2FDA6"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000023C",
+          "ui_keys": [
+            "ui:facility.palace.meet_ruler"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "9890cc6bb3d61504ff204c4c509653d53e5cb3df071a5a57fbfc5cdb68c69e68",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:16:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2FDA6"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000245",
+          "ui_keys": [
+            "ui:facility.palace.defect"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 2,
+          "raw_sha256": "4593cf369f193e079bb4e285430938c6669b0f422e750248f462255da0ea3dd3",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:16:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2FDA6"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000024E",
+          "ui_keys": [
+            "ui:facility.palace.gold"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 3,
+          "raw_sha256": "baa237e336dec1124120b450bc51187b7bc1834c6f72c22e3b9cebbac517a626",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:16:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2FDA6"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000257",
+          "ui_keys": [
+            "ui:facility.palace.ship"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 4,
+          "raw_sha256": "b55f0044104932680667d0525afc08d74782e7b765f7d32c731736d20b530ff7",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:16:TEXT:4",
+          "scene_ids": [
+            "dos-zh:menu-call:2FDA6"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000260",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 5,
+      "menu": 16
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "e57b8a1e304f0471d716a06977f94cf5f004c7e32758f73febed0caa76aca877",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:17:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:32600"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000269",
+          "ui_keys": [
+            "ui:facility.fortune.life"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "f60f0c586763333f42d9c3e7ae4609d2e1baeff4f4e99a39b9e3607da0091bec",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:17:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:32600"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000270",
+          "ui_keys": [
+            "ui:facility.fortune.career"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "6873c28f4051ead78849186e1c62cc2a9aeabcdf05e51f343078f9ba776386c3",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:17:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:32600"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000277",
+          "ui_keys": [
+            "ui:facility.fortune.love"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 3,
+          "raw_sha256": "42d01fa113ea8ba3fa42328d8cb3bac214e68486604923f2842837b2e77b2343",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:17:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:32600"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000027E",
+          "ui_keys": [
+            "ui:facility.fortune.mates"
+          ]
+        }
+      ],
+      "entry_count": 4,
+      "menu": 17
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 0,
+          "raw_sha256": "92d7323a8694ff87e26a09e67a779caa66975a04d35782d16f2bc2ed427cd990",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:18:TEXT:0",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:00000287",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "194a297b3391228450f203f1e5c51da945a12826ab0c5ef8c64eff10397e3014",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:18:TEXT:1",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:0000028C",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "1bb36031752e149c928b4eb73ece412f8680565526530aa3c5d05f85b08d221d",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:18:TEXT:2",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:00000293",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 18
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 0,
+          "raw_sha256": "3f0fa0b9868ac4157b894aeb0b382801dfa9a6439ea39a00e246e841ecb864ff",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:19:TEXT:0",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:0000029C",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 1,
+          "raw_sha256": "ca7629fe10a5c9e0af8b0937961e6f2ec358b0b197104e03b8b1db2f753a6e3a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:19:TEXT:1",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:000002A1",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 2,
+          "raw_sha256": "a8dcfffa99164b81e73aeef3b455ef534c8a519a1e673c0fb893c1a9e742a1cb",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:19:TEXT:2",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:000002A6",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 19
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 0,
+          "raw_sha256": "6dfb42e4a46451e4176ec06be24eb94063419e4218faa33edfc6f2fa052d2bbf",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:20:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:267D1"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000002AD",
+          "ui_keys": [
+            "ui:sea.options.options",
+            "ui:sea_options.0"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "91d63226652050da7f77cfa7352e523e7d88a22a9a22a957968b4c6e855242a1",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:20:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:267D1"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000002B6",
+          "ui_keys": [
+            "ui:sea.options.save",
+            "ui:sea_options.1"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 2,
+          "raw_sha256": "d91d581639171c1eebaf72bbd6c6f2c3c05e58b006a665babdfff2c8441c05c1",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:20:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:267D1"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000002BF",
+          "ui_keys": [
+            "ui:sea.options.load",
+            "ui:sea_options.2"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 3,
+          "raw_sha256": "0c836098b14cf06b01826a151361ca3975504c2d3855a126affb9ca46996dc88",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:20:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:267D1"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000002C8",
+          "ui_keys": [
+            "ui:sea.options.return_to_title",
+            "ui:sea_options.3"
+          ]
+        }
+      ],
+      "entry_count": 4,
+      "menu": 20
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 2,
+          "entry": 0,
+          "raw_sha256": "2f505be8ce46f64a75ea78c1130f7a4bfa83b8ac3abe396a9f8f84b762b1d763",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:21:TEXT:0",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:000002D3",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 1,
+          "raw_sha256": "eb3d189893b70278ad026ec162ef93e51c588382cb273df2e6c69ba5f520fcb4",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:21:TEXT:1",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:000002D6",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 2,
+          "raw_sha256": "0eb992ab3ff7e54dea855cc9d076026fe0d3598f6ff6706dccaccdca5c3470e2",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:21:TEXT:2",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:000002DB",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 3,
+          "raw_sha256": "aeefecb73c867f5051f5ad13fb1669f7d6974eff72a24fd7812ccbfd23185af4",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:21:TEXT:3",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:000002E0",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 4,
+      "menu": 21
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "534d4c35f98ccfaa81cd1c06add93eac129e30319d953160b63636e635bd35ce",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:22:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:31BDF"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000002E7",
+          "ui_keys": [
+            "ui:facility.shipyard.new_ship"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "551699289e74115b264fb34f3f84209c1f8fcc3bfd74a7f5636ae6d85d860074",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:22:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:31BDF"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000002EE",
+          "ui_keys": [
+            "ui:facility.shipyard.used_ship"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "8cf35c318aa679280a19a035a86ec4d0cfbca5b40848f73e8d5850127bc2071a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:22:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:31BDF"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000002F5",
+          "ui_keys": [
+            "ui:facility.shipyard.repair"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 3,
+          "raw_sha256": "adc382c04f317c787d31286fc1d98d462f1d0278fcae1c4a03085389cbad5f49",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:22:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:31BDF"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000002FC",
+          "ui_keys": [
+            "ui:facility.shipyard.sell"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 4,
+          "raw_sha256": "7aa3e93325c31c2c6e7c5a79867f3b2a809e1548ff139c6a979c7187979ba0fd",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:22:TEXT:4",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:31BDF"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000303",
+          "ui_keys": [
+            "ui:facility.shipyard.remodel"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 5,
+          "raw_sha256": "1f5fe7a3534ac079f490625a91fe804d799a2a76026a12ba6e6b1398a4fc7e36",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:22:TEXT:5",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:31BDF"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000030A",
+          "ui_keys": [
+            "ui:facility.shipyard.invest"
+          ]
+        }
+      ],
+      "entry_count": 6,
+      "menu": 22
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "d08646ad771d8fba84f26d7ed42f969a4aa349ff302c3900a5afaaf1c7c3c08d",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:23:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:3187E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000315",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "f3e2ee0c45410b4d16279fe70eb2a7c741230ff9640856e503c336c4ce16331e",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:23:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:3187E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000031C",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 12,
+          "entry": 2,
+          "raw_sha256": "25ec71b245b7f5537f8455daf3b18c5dcea7ca2eda5fab1f0a1ef12a1601b4fa",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:23:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:3187E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000323",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 3,
+          "raw_sha256": "adc730a1b09ec7ea0eede1f38315c98d3400fec5708d881b4b9b7b7ea924bdb6",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:23:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:3187E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000330",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 4,
+      "menu": 23
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "2fe17c232a39c32ff171e26b795888bf016269d877d57f0ab0850a582057bfd1",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:24:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:32A49"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000033B",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 1,
+          "raw_sha256": "cd85e6dc0179984d0c556491f4df507618bffcb955858270bd043e2b74a33073",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:24:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:32A49"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000342",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 2,
+          "raw_sha256": "1de943247143d6a2ec909fb7df127cf10aeee3f7a0c2d4b7dc5544fe518a8162",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:24:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:32A49"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000034D",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 24
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "2fe17c232a39c32ff171e26b795888bf016269d877d57f0ab0850a582057bfd1",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:25:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:32F12"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000358",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "d36903aded68a64da8c3625858bf0f8ae18a23a9c5a5e8a83eb9e89a732ab85d",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:25:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:32F12"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000035F",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 2,
+          "raw_sha256": "1ff86afc24688bb2291af0d9f4948bde8bdf6b624f84de12a2bcd735f149f2fa",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:25:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:32F12"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000368",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 3,
+          "raw_sha256": "7d50c3138d271325afb19288cc13f0892011008177c9bee05e86530be716bc6e",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:25:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:32F12"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000371",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 4,
+      "menu": 25
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 0,
+          "raw_sha256": "813d20bd5ab638d181401287cd326d7cbb6fe0f907141ce78a84199f66fd4598",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:26:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25DDC"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000037C",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "9e060d6c9b0af051612d146082bb3f70ffe5a12a97f207ceb8b6b4d0c467b4b5",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:26:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25DDC"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000387",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 2,
+          "raw_sha256": "be929ac66804f88b6d52561973cf8d6e5631ccab0afb991a0da6ab707501cc6e",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:26:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25DDC"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000390",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 3,
+          "raw_sha256": "f7beb0f778e0d8f9d1a1cea86eea0bf4e61fa60700a2e79a225076c42aad607a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:26:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25DDC"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000399",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 4,
+          "raw_sha256": "ccad86c938e8143caefad9168a253cb05521e660e3d68ac043c70202b549eacb",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:26:TEXT:4",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25DDC"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000003A2",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 5,
+          "raw_sha256": "68bd255abe13a3bffc4894b4e4b98e2d7d36b1d5871e578050f8a092e41dc9e5",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:26:TEXT:5",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25DDC"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000003AB",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 6,
+          "raw_sha256": "edbbb7a010550a8ba341cbb0bc8421cdeb71185d6bb9f432d4d3a3c54642e6da",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:26:TEXT:6",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25DDC"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000003B6",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 7,
+          "raw_sha256": "d167c999029b6f9a478b8bb1ecd61d156b26c16fb3986a3e6cd5b3d9123a5305",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:26:TEXT:7",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25DDC"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000003C1",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 8,
+          "raw_sha256": "f3fce71ee1f1f47e28c25d056d0c913e5ef98e162e8afe76deede15f9d8229a5",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:26:TEXT:8",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25DDC"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000003C8",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 9,
+          "raw_sha256": "94dc0dd8c8f30095225d3fd94e61e9a20c12a94eef02720c938ebc2a2a1e8954",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:26:TEXT:9",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25DDC"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000003D1",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 10,
+      "menu": 26
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 0,
+          "raw_sha256": "233f0a27ed72e3d7556cb3231bc4b1a7ccab9abb0d839eceb4c1aa75f56df2e7",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:27:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25F7F"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000003DC",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "9ee558c8b331a51ca949ef81cfc3644698fddded46220eb146cd985713d92c41",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:27:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25F7F"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000003E5",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 2,
+          "raw_sha256": "c2cf8e4b32166f07c126e5a0d783d2cee37816e39d0ea03a1c01860a88557ef9",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:27:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25F7F"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000003EE",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 3,
+          "raw_sha256": "270bce016f46038473c15937abffff596e6d71bb24b4121eb5ddbc3afedd67db",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:27:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25F7F"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000003F7",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 4,
+          "raw_sha256": "91430a747c0302b0c7293a29accb5932cedfa5c9f8c320809fd7ded448b693f1",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:27:TEXT:4",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25F7F"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000400",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 5,
+          "raw_sha256": "62a29fe6bacb673997c88621cd69f43982c3e910ebe5a11b664ac67f9a714715",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:27:TEXT:5",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:25F7F"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000409",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 6,
+      "menu": 27
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "a25a6a7fa71c784ff5f459331a32bc98abc55841a98603c1f50e75b27d32f1ee",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:28:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2604A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000414",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "b455ef3230cb17b45b594810c7a1f2185bff8cc08b223163efbe2e9bde3beecd",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:28:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2604A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000041B",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "c599d95a8c772855a5a475542186c27abb5f0a120ec40d68509f163ac37c70ba",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:28:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2604A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000422",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 3,
+          "raw_sha256": "4afc37b39cc6de871875c4f3e68faae713fc365c549f93c54efa1320b315bbcd",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:28:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2604A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000429",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 4,
+          "raw_sha256": "b96370b49889759545c75cdcd7381f50ba8d425b67931af82c5784f2870afbe2",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:28:TEXT:4",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2604A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000432",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 5,
+          "raw_sha256": "0582f3957d9a597d5c39cbce0ddc179b68e26985c44ef3ce52159a2db3fd4af2",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:28:TEXT:5",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2604A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000043B",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 6,
+      "menu": 28
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "4d1f2a01ee3797350d06941e39ff336bd3dffef05f7a4b5bbb26909339066442",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:29:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2614E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000446",
+          "ui_keys": [
+            "ui:voyage.menu.29.auto"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "70ea7c2c58ee7b56824e43e01ca8625c378400f5ee7ad31d078725cba347c35e",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:29:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2614E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000044D",
+          "ui_keys": [
+            "ui:voyage.menu.29.anchor"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "900c025cfa51101e55fed8d33269aa2983c6dbedb7e109a3251bf9d9970d8676",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:29:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2614E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000454",
+          "ui_keys": [
+            "ui:voyage.menu.29.port_call"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 3,
+          "raw_sha256": "c703f64be56dd3a41545135dcd640475d71f07f33fcd964f82bfd9c597a38fce",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:29:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2614E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000045B",
+          "ui_keys": [
+            "ui:voyage.menu.29.landing"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 4,
+          "raw_sha256": "566de6c44fe18d022632b1fb767e75692951176d88407ef42766b85850583e81",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:29:TEXT:4",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2614E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000462",
+          "ui_keys": [
+            "ui:voyage.menu.29.items"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 5,
+          "raw_sha256": "01a08926d3c26261fec3bfcd050e7bd35440c9a44afe9b4f8d7d4a24d1562767",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:29:TEXT:5",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2614E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000469",
+          "ui_keys": [
+            "ui:voyage.menu.29.options"
+          ]
+        }
+      ],
+      "entry_count": 6,
+      "menu": 29
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 0,
+          "raw_sha256": "a660ae2257054837f0371fe2bcc6777bd539065551048e3f3277955a51152380",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:30:TEXT:0",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:00000472",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "ebd7cc5d6cae7885ac57ef688e397c1bd400bc6481b275f6653f1ff34843320a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:30:TEXT:1",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:0000047B",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 2,
+          "raw_sha256": "2bfb8266f2f5ccac926b4f63c900f78554ed47807c193142f815134ebf79edd7",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:30:TEXT:2",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:00000484",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 3,
+          "raw_sha256": "ec7d56a01607001e6401366417c5e2eb00ffa0df17ca1a9a831e0b32c8f11bf7",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:30:TEXT:3",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:0000048D",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 3,
+          "entry": 4,
+          "raw_sha256": "ba19e9c3d5f49882ddaafed4f286a8a81491150426d321179270e27e74a89097",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:30:TEXT:4",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:00000492",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 5,
+          "entry": 5,
+          "raw_sha256": "d486dfbd5fb578340bccbdd0a662527eab38550648d5f44517e5ac71b8824703",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:30:TEXT:5",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:00000496",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 6,
+      "menu": 30
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 0,
+          "raw_sha256": "21b1502a17e18087d6364f16eba4a82b561d1d99c1ec927e704abd6a64403686",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:31:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-menu-display:351A3",
+            "dos-zh:menu-call:35167"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000049E",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 1,
+          "raw_sha256": "33dd3b09342c6cf710af10c588d7c4a4058364f22c82fd1cb4d4d2efa2c89513",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:31:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-menu-display:351A3",
+            "dos-zh:menu-call:35167"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004A3",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 2,
+          "raw_sha256": "c5917d2e52a8ccdde16177ff2ac1ebc4ce2ebc70f9d602be38748a707aa34dc4",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:31:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-menu-display:351A3",
+            "dos-zh:menu-call:35167"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004A8",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 3,
+          "raw_sha256": "c09ad4216d175b2acb5f2869c2d96b45d6a6eb719ab547bb94a5aa0d14bba2a3",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:31:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-menu-display:351A3",
+            "dos-zh:menu-call:35167"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004AD",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 4,
+          "raw_sha256": "884fb4636d8cb23a7be82fba2c6e89f09acb0821cb81d24c392afc06c08652a4",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:31:TEXT:4",
+          "scene_ids": [
+            "dos-zh:main-menu-display:351A3",
+            "dos-zh:menu-call:35167"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004B2",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 5,
+          "raw_sha256": "bb615cc7e3fb8809e4df31c9e895995303aa36203d638b2af0712341be880549",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:31:TEXT:5",
+          "scene_ids": [
+            "dos-zh:main-menu-display:351A3",
+            "dos-zh:menu-call:35167"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004B7",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 6,
+      "menu": 31
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 3,
+          "entry": 0,
+          "raw_sha256": "ecee40251ea0b2db6cf2f258a6661a5269e756251d90d9b256973adae855c80f",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004BE",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 3,
+          "entry": 1,
+          "raw_sha256": "ada2af7222f2976f8619882983d165187ab47e6c191e37b31538caebe1a1bac7",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004C2",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 3,
+          "entry": 2,
+          "raw_sha256": "5cebf492a36f89b0c87ea25145576e6c159345ed2c734b0452a85bb53b84bbdb",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004C6",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 3,
+          "entry": 3,
+          "raw_sha256": "3abd02516eede0d20e0832654b4519ecb762a289f7736fc2084fc9bd9bcac643",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004CA",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 3,
+          "entry": 4,
+          "raw_sha256": "d087d0dc865f4f4c34bf91862db169a42df5e4d133bf6c80e6f65a5b1d963d74",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:4",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004CE",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 3,
+          "entry": 5,
+          "raw_sha256": "1448bf01eeba7f0cd18cebf2dbb7ae72d550bd5cb65cb0faa728dd0f40bed203",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:5",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004D2",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 3,
+          "entry": 6,
+          "raw_sha256": "e32c1e45e31794f3513aaa072ba6b062d96a6b50b8a0542c384b3fd3781a195b",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:6",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004D6",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 3,
+          "entry": 7,
+          "raw_sha256": "ad33b8b834e15f56aeaaf26de868f4824dcf8d86c90b481dfc5bcd3f0416606d",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:7",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004DA",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 3,
+          "entry": 8,
+          "raw_sha256": "99832618271712a400a03656f64e038f8e19e8fa94271d88868622a333977f34",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:8",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004DE",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 9,
+          "raw_sha256": "0a5f5ec5ff2cb0dc7e1d65037fc3bb3004f8bb7c33c33d531abc478c10615ec1",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:9",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004E2",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 10,
+          "raw_sha256": "1cccff14905f5310631d85324ef8b0a2284a998ef105d8077515cc64f29f28dd",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:10",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004E7",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 11,
+          "raw_sha256": "c544525ea8ee65ef63e08ac126f2716db496445cecf6eb2d4e0a3644707c4d00",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:11",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004EC",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 12,
+          "raw_sha256": "14b9c1920d8e7a29cc3a5eef9f8716c99d0b7e1480823360b95914f2e4dfe7a3",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:12",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004F1",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 13,
+          "raw_sha256": "67f4df9a72a6362d9532ea4c317f8fed43f3cf2cff90ef7d4627d42129f6c915",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:13",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004F6",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 14,
+          "raw_sha256": "37150133de69698eeb0da946cb37d6137e9e4200a18298cb594bcae45e5239f5",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:14",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000004FB",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 15,
+          "raw_sha256": "d1e57cf19188642a21f32fe030b67a74e7eec7dac2822a013a99f1dc1fc9b559",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:15",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000500",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 16,
+          "raw_sha256": "04b3404d3130765cc87788ef96a67bfe2e301c10a1f1d4c156907b5f9b37f4ad",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:16",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000505",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 17,
+          "raw_sha256": "07fd72f1372b06b2b6edd4be2ad023f11e35fa0c9b45fd7fb6dfe7191d3aeef0",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:17",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000050A",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 18,
+          "raw_sha256": "a6273d96979945961ca952935ccfed2d7e79060215f26bb682f5e2a476938c83",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:18",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000050F",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 19,
+          "raw_sha256": "6d1a3b58a8e2634786166c71b92ee9e5599f2d6445ed1030188c0e6a69777c42",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:32:TEXT:19",
+          "scene_ids": [
+            "dos-zh:main-menu-display:35253",
+            "dos-zh:menu-call:3521A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000514",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 20,
+      "menu": 32
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "4a841db9a53775dd4e73b53795cac69ee3dae98569b3b9e5dc1e94404b4fef2a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:33:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2ECB1"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000051B",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "eb2b2a62bc499a52c397fc954c74ef0161a96de7d0cc465d94e768d2ca1f7059",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:33:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2ECB1"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000522",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 2,
+      "menu": 33
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 2,
+          "entry": 0,
+          "raw_sha256": "b5c46893bc6a1d73d05fc65e3756cb9a1819a846712db455c8a74a06cde46eb2",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:34:TEXT:0",
+          "scene_ids": [
+            "dos-zh:discovery-label:39A63",
+            "dos-zh:final-single-s:2E624",
+            "dos-zh:final-single-s:2E658",
+            "dos-zh:menu-call:2E5E7"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000052B",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 2,
+          "entry": 1,
+          "raw_sha256": "2bc534ec1c865f6ee14cebdbe552fc4e9970c69129484e9bcd14bad062679841",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:34:TEXT:1",
+          "scene_ids": [
+            "dos-zh:discovery-label:39A63",
+            "dos-zh:final-single-s:2E624",
+            "dos-zh:final-single-s:2E658",
+            "dos-zh:menu-call:2E5E7"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000052E",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 2,
+          "entry": 2,
+          "raw_sha256": "0207ce5299216261d6865caebc616c1db834bb1e26d300386c4b9d03d3303da3",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:34:TEXT:2",
+          "scene_ids": [
+            "dos-zh:discovery-label:39A63",
+            "dos-zh:final-single-s:2E624",
+            "dos-zh:final-single-s:2E658",
+            "dos-zh:menu-call:2E5E7"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000531",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 2,
+          "entry": 3,
+          "raw_sha256": "1f49eea9ca8f718b1ae89ba7d3a1dbcbe21ccae8523427b4316a8232917fa74c",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:34:TEXT:3",
+          "scene_ids": [
+            "dos-zh:discovery-label:39A63",
+            "dos-zh:final-single-s:2E624",
+            "dos-zh:final-single-s:2E658",
+            "dos-zh:menu-call:2E5E7"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000534",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 1,
+          "entry": 4,
+          "raw_sha256": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:34:TEXT:4",
+          "scene_ids": [
+            "dos-zh:discovery-label:39A63",
+            "dos-zh:final-single-s:2E624",
+            "dos-zh:final-single-s:2E658",
+            "dos-zh:menu-call:2E5E7"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000537",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 5,
+      "menu": 34
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "6ec45b4ca1ff8e8d0a06394b7309b267596053e83c841573a1f676fe6d68f710",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:35:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:39EEE"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000053B",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "f81b566d0df19a4a61a9ef16ad6d6ae2c626e0d62a170b41c4002dd6a8a52fb7",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:35:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:39EEE"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000542",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 2,
+          "raw_sha256": "792d679de888c7fd2b1c3baca829c07fd5e0caebe060d931f2a7d6a7d80f73b7",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:35:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:39EEE"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000054B",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 3,
+          "raw_sha256": "3bac85421f14bcd300ff77264645504cc21a1591290af9b12926c0d5120f6fb8",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:35:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:39EEE"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000554",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 4,
+          "raw_sha256": "0ac1a8f77c728bd719aa28df4652518fe671e15f70e8dc1de8c006f12847c01b",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:35:TEXT:4",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:39EEE"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000055B",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 5,
+      "menu": 35
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "3bac85421f14bcd300ff77264645504cc21a1591290af9b12926c0d5120f6fb8",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:36:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:39F70"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000564",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "bd81fce80b2c8cc8ae42a2c2bba7251175139725428aa0911af54592e842b27e",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:36:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:39F70"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000056B",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "6ec45b4ca1ff8e8d0a06394b7309b267596053e83c841573a1f676fe6d68f710",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:36:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:39F70"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000574",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 3,
+          "raw_sha256": "0ac1a8f77c728bd719aa28df4652518fe671e15f70e8dc1de8c006f12847c01b",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:36:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:39F70"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000057B",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 4,
+      "menu": 36
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 0,
+          "raw_sha256": "2d79327ef495155f20da73479158bb7759b1b1d305493faf6b415a396a6dbfd4",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:37:TEXT:0",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:00000584",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "8d4fd41ecf9d7c18c6c771b4813a23471e50929fe10bc00df16bbf245f71d857",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:37:TEXT:1",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:0000058D",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 2,
+      "menu": 37
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 0,
+          "raw_sha256": "e2febb7f3329b21fefb4cd1721188bc93978f83eedf1a0309a4a126c8c9ad6f5",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:38:TEXT:0",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:00000598",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "6338bb50e9274407df9435987678fb26170dc845e934c142d5aed59e6169abf5",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:38:TEXT:1",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:000005A1",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 2,
+      "menu": 38
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 0,
+          "raw_sha256": "92d7323a8694ff87e26a09e67a779caa66975a04d35782d16f2bc2ed427cd990",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:39:TEXT:0",
+          "scene_ids": [
+            "dos-zh:menu-call:250C1"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005AC",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "194a297b3391228450f203f1e5c51da945a12826ab0c5ef8c64eff10397e3014",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:39:TEXT:1",
+          "scene_ids": [
+            "dos-zh:menu-call:250C1"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005B1",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "1bb36031752e149c928b4eb73ece412f8680565526530aa3c5d05f85b08d221d",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:39:TEXT:2",
+          "scene_ids": [
+            "dos-zh:menu-call:250C1"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005B8",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 39
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 2,
+          "entry": 0,
+          "raw_sha256": "ed00056d9d58aecbb91c9b592bab3a7ce50202e0341d15ac630f4976816b8c9c",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:40:TEXT:0",
+          "scene_ids": [
+            "dos-zh:final-single-s:251E5",
+            "dos-zh:menu-call:250D0"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005C1",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 1,
+          "raw_sha256": "084d0bf5791813d51c59c0cd0a08e691e222e302d1e2b3d66bbcf4f65786e63a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:40:TEXT:1",
+          "scene_ids": [
+            "dos-zh:menu-call:250D0"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005C4",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 2,
+          "entry": 2,
+          "raw_sha256": "ccf794e6fdf64ff552abf117479a5824be93a65376842d9410f8a21eccdae8b8",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:40:TEXT:2",
+          "scene_ids": [
+            "dos-zh:menu-call:250D0"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005C9",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 3,
+          "raw_sha256": "27e08ef7bead7a861d789c5c336b7a9b09438a4f05d3643e34aef3716bef79e1",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:40:TEXT:3",
+          "scene_ids": [
+            "dos-zh:menu-call:250D0"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005CC",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 2,
+          "entry": 4,
+          "raw_sha256": "1f3bbb626fb40bb3a642d00a0137633f923d327f8f98e0a1a7d799c772320206",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:40:TEXT:4",
+          "scene_ids": [
+            "dos-zh:menu-call:250D0"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005D1",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 5,
+          "raw_sha256": "e14d5d9f809a61da4be87fc1d5619540dd59f0f2959732772d8c47057f4e1ab0",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:40:TEXT:5",
+          "scene_ids": [
+            "dos-zh:menu-call:250D0"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005D4",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 2,
+          "entry": 6,
+          "raw_sha256": "9200b15defde502baa62350b1e584b84ec51cea9e7bf58afd50632cd0db32532",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:40:TEXT:6",
+          "scene_ids": [
+            "dos-zh:menu-call:250D0"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005D9",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 7,
+          "raw_sha256": "1d0f38a97dcaa68da990ef6d61a00fdc639637e23fc012d7fad7c1cf8d5c80c1",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:40:TEXT:7",
+          "scene_ids": [
+            "dos-zh:menu-call:250D0"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005DC",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 8,
+      "menu": 40
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "a6776f1a57957bbbd7f99c65d4ec797ebdd6285305d48dbf2c325dfe10b9f98e",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:41:TEXT:0",
+          "scene_ids": [
+            "dos-zh:menu-call:213B8",
+            "dos-zh:menu-call:21868"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005E3",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "05d8ec485c9749fb53d604e3d76ffbbfc2caf9c70467da9602b54b4968d278cd",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:41:TEXT:1",
+          "scene_ids": [
+            "dos-zh:menu-call:213B8",
+            "dos-zh:menu-call:21868"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005EA",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "fc30d0536ed8f92ff64a6bbd40a9d6bd506c7310eaea7764d9c221b4ee446d56",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:41:TEXT:2",
+          "scene_ids": [
+            "dos-zh:menu-call:213B8",
+            "dos-zh:menu-call:21868"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005F1",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 3,
+          "raw_sha256": "36e4eb846ae8e080feecd5c29f8cb970d92c7952bdf37f3e2773f08acb5e9b92",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:41:TEXT:3",
+          "scene_ids": [
+            "dos-zh:menu-call:213B8",
+            "dos-zh:menu-call:21868"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005F8",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 4,
+          "raw_sha256": "3edb99de7cd641a90e76fd5b85ded3bb4a06e1a906d4c721f019b7c68e44abe9",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:41:TEXT:4",
+          "scene_ids": [
+            "dos-zh:menu-call:213B8",
+            "dos-zh:menu-call:21868"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000005FF",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 5,
+          "raw_sha256": "52ed89b1a50acd22c2c43c0d06a0338afca0e101e272f9460079b614f441485e",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:41:TEXT:5",
+          "scene_ids": [
+            "dos-zh:menu-call:213B8",
+            "dos-zh:menu-call:21868"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000604",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 6,
+          "raw_sha256": "7f22459db999c340d3403669644d22eb97c6aed393faa2de3b11dddd68f498e8",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:41:TEXT:6",
+          "scene_ids": [
+            "dos-zh:menu-call:213B8",
+            "dos-zh:menu-call:21868"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000060B",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 7,
+      "menu": 41
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 0,
+          "raw_sha256": "3f0fa0b9868ac4157b894aeb0b382801dfa9a6439ea39a00e246e841ecb864ff",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:42:TEXT:0",
+          "scene_ids": [
+            "dos-zh:menu-call:21E24"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000616",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 1,
+          "raw_sha256": "ca7629fe10a5c9e0af8b0937961e6f2ec358b0b197104e03b8b1db2f753a6e3a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:42:TEXT:1",
+          "scene_ids": [
+            "dos-zh:menu-call:21E24"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000061B",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 2,
+          "raw_sha256": "a8dcfffa99164b81e73aeef3b455ef534c8a519a1e673c0fb893c1a9e742a1cb",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:42:TEXT:2",
+          "scene_ids": [
+            "dos-zh:menu-call:21E24"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000620",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 42
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "65483fccd739e5279f60ec2424684111f5cce643cc3ed92e68d7b41c3332d6ad",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:43:TEXT:0",
+          "scene_ids": [
+            "dos-zh:menu-call:32B4C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000627",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 1,
+          "raw_sha256": "acaee087137d69fe2a51318832d4122e3e485c57226425bb168d4dc7c2b4548c",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:43:TEXT:1",
+          "scene_ids": [
+            "dos-zh:menu-call:32B4C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000062E",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 2,
+          "raw_sha256": "4b78ea28a939d6c69dda415ba6aa0f0ad1f28380e8e43699b4f4c791fc901bba",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:43:TEXT:2",
+          "scene_ids": [
+            "dos-zh:menu-call:32B4C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000633",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 43
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 0,
+          "raw_sha256": "741fee4677ed820f39d669f89ce88973ac2b4cf9865122e80fac39179dae2f21",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:44:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2BE2F",
+            "dos-zh:menu-call:2BED8"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000063A",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "6c30de97e687f0ab118aed19ddba3d32dd111d807285042744335d49ccea3307",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:44:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2BE2F",
+            "dos-zh:menu-call:2BED8"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000063F",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 2,
+          "raw_sha256": "29a3aa8b35faf5d56e025ac477509b87e41bb98fd2588af1b04091c8536f5205",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:44:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2BE2F",
+            "dos-zh:menu-call:2BED8"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000648",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 44
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 0,
+          "raw_sha256": "21026b278ab9d460a131dd858d3a6a113a83303c4c050360ebe3b69a32028a8b",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:45:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2BE2F",
+            "dos-zh:menu-call:2BED8"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000653",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "541bfbffce6b0715ebb01340003c64087fb65bf0fe3ae7e630081d50439fce2f",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:45:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2BE2F",
+            "dos-zh:menu-call:2BED8"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000065E",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 2,
+          "raw_sha256": "048bf78f8b55f6f2bd46ed64300879334bb9f6c4f12f0c33b879766fdd9edd1f",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:45:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2BE2F",
+            "dos-zh:menu-call:2BED8"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000667",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 45
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "4d1f2a01ee3797350d06941e39ff336bd3dffef05f7a4b5bbb26909339066442",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:46:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2614E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000672",
+          "ui_keys": [
+            "ui:voyage.menu.46.auto"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "3bac85421f14bcd300ff77264645504cc21a1591290af9b12926c0d5120f6fb8",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:46:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2614E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000679",
+          "ui_keys": [
+            "ui:voyage.menu.46.anchor"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "900c025cfa51101e55fed8d33269aa2983c6dbedb7e109a3251bf9d9970d8676",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:46:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2614E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000680",
+          "ui_keys": [
+            "ui:voyage.menu.46.port_call"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 3,
+          "raw_sha256": "c703f64be56dd3a41545135dcd640475d71f07f33fcd964f82bfd9c597a38fce",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:46:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2614E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000687",
+          "ui_keys": [
+            "ui:voyage.menu.46.landing"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 4,
+          "raw_sha256": "566de6c44fe18d022632b1fb767e75692951176d88407ef42766b85850583e81",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:46:TEXT:4",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2614E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000068E",
+          "ui_keys": [
+            "ui:voyage.menu.46.items"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 5,
+          "raw_sha256": "01a08926d3c26261fec3bfcd050e7bd35440c9a44afe9b4f8d7d4a24d1562767",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:46:TEXT:5",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2614E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000695",
+          "ui_keys": [
+            "ui:voyage.menu.46.options"
+          ]
+        }
+      ],
+      "entry_count": 6,
+      "menu": 46
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 0,
+          "raw_sha256": "d64db3fb2459ee06e07f7bde334f844d0becfa6e8f4b12094c2e2bfb6a3c8960",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:0",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000069E",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 18,
+          "entry": 1,
+          "raw_sha256": "8c99283d98e08f7565d25310b785eee4dbc2e37365850b251b65090fd1b53f9f",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:1",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000006A9",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 11,
+          "entry": 2,
+          "raw_sha256": "8818b777e7c8f5e9e328ad1f7452281ab91ca2113428e1bbddc818e9a5c112ae",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:2",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000006BC",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 3,
+          "raw_sha256": "56b0246643960b815cc8312268cf349f3d4b75d852b29071023e17774848e75e",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:3",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000006C8",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 19,
+          "entry": 4,
+          "raw_sha256": "62e4e1b5ab87abe1359191e9500fb5ab91277467f1f7c4923771200670a82eb8",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:4",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000006D3",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 2,
+          "entry": 5,
+          "raw_sha256": "2ac110bbcdd9f8a14028ae983280a68156f8f3a2a3a46796c92469f65207a46a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:5",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000006E7",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 6,
+          "raw_sha256": "de7ef659b91751d24ae18069d00844a20cb3a3361b6c952f33542290846e88ab",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:6",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000006EA",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 19,
+          "entry": 7,
+          "raw_sha256": "ac0cb2e2a275516428a6313b1397d5845e8da4421f1f3b823018a72d71f9f6b0",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:7",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000006F5",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 8,
+          "raw_sha256": "b04aa056f9ac7c269abfd6b60b2bc05713a5fd76f5b3b873c29851d7eeb01cf4",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:8",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000709",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 23,
+          "entry": 9,
+          "raw_sha256": "fa47f4916008f160da88abd5ba1330113b2d4861ce4f9735f842483e6e5dd1a2",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:9",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000710",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 10,
+          "raw_sha256": "d64db3fb2459ee06e07f7bde334f844d0becfa6e8f4b12094c2e2bfb6a3c8960",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:10",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000728",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 15,
+          "entry": 11,
+          "raw_sha256": "6996c46d948bc144256a6c21baf99102707e3b99dd8b7871d5af71dabd1a8310",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:11",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000733",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 12,
+          "raw_sha256": "da91523c547fe44f10764a415e76bd952576ac6a01fd0708fb000f0153ec7409",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:12",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000743",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 13,
+          "raw_sha256": "04ce0adead05a3b6633924de028802e62fe26913c056aa58380d031c429fbc27",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:13",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000074E",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 14,
+          "raw_sha256": "1235fba149a5021112bccb4daeace0fe86b98877767a227d7dab3d9fa2f9ba2b",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:14",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000757",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 15,
+          "raw_sha256": "2f839271fbde187505e4b5293135bc58af38f1792846f38b4c29393d4d4eda54",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:15",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000760",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 16,
+          "raw_sha256": "d08646ad771d8fba84f26d7ed42f969a4aa349ff302c3900a5afaaf1c7c3c08d",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:16",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000767",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 17,
+          "raw_sha256": "18855d0bbc7b1c7770a76639e348bbf7b57d981c8a75834f6979ee1e00ae65c4",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:17",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000076E",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 18,
+          "raw_sha256": "6261ac7c26c147f8bd5e85a48f5984783837e7d295c6cb06836988f062f6801e",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:18",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000775",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 19,
+          "raw_sha256": "ca37f69cb681eaa94124e54a6566b555319000493148ccce157de8cf6f31cf50",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:19",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000077E",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 20,
+          "raw_sha256": "15bab86b0d0fbebd83c72e23c1f47f7b6bbf66323311eba08bf6b49d4b00a6af",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:47:TEXT:20",
+          "scene_ids": [
+            "dos-zh:final-single-s:1A59D",
+            "dos-zh:menu-call:1A567"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000787",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 21,
+      "menu": 47
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 0,
+          "raw_sha256": "6037224747cd2edccd009b3c31b21f9ecccba1ab23e2de2c0bc68e42b7dfea36",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:48:TEXT:0",
+          "scene_ids": [
+            "dos-zh:menu-call:328C3"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000792",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 1,
+          "raw_sha256": "62045703e8280d105a6f292b483ff3d6fcab88073b86a2de3a55c5b620d07bb5",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:48:TEXT:1",
+          "scene_ids": [
+            "dos-zh:menu-call:328C3"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000797",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 2,
+          "raw_sha256": "8800215b8b8328a5d3446226f8576d452539a2611656cd1ebf1ae74e6d533880",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:48:TEXT:2",
+          "scene_ids": [
+            "dos-zh:menu-call:328C3"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000079C",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 3,
+          "raw_sha256": "f8b745033bab897b94338e8873064f78d2cb661056586dfd20dbc9a70840b5a6",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:48:TEXT:3",
+          "scene_ids": [
+            "dos-zh:menu-call:328C3"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000007A1",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 4,
+      "menu": 48
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 14,
+          "entry": 0,
+          "raw_sha256": "80d2fdf28bafdc7de84f7efd6830c461087c83c0dadec2349a9fd4f7d234a1e6",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:49:TEXT:0",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:000007A8",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 1,
+      "menu": 49
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "ae988d41c559d58799eed665898d5191218e243c6934e3b7e087c19ca334f1de",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:50:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:10AD7"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000007B9",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "b58c65fe2878197c63b3823ad1b680caa9bbae112c12d491392a2633ac42c98a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:50:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:10AD7"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000007C0",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "9e073aa3590cf05b572162c49da305426a36ad277749a9491877cb64ca3af09e",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:50:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:10AD7"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000007C7",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 3,
+          "raw_sha256": "4853b6c48fc5ff5277f770941ea7ac44a516d8636433c43770d31510598253e6",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:50:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:10AD7"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000007CE",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 4,
+          "raw_sha256": "123cb7ca86e3baf12bc72fa930eec5a51d85f77182cea5492eb8cab8d2f71110",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:50:TEXT:4",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:10AD7"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000007D5",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 5,
+          "raw_sha256": "70ea7c2c58ee7b56824e43e01ca8625c378400f5ee7ad31d078725cba347c35e",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:50:TEXT:5",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:10AD7"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000007DC",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 6,
+          "raw_sha256": "566de6c44fe18d022632b1fb767e75692951176d88407ef42766b85850583e81",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:50:TEXT:6",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:10AD7"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000007E3",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 7,
+          "raw_sha256": "6e9a28bb8743f731843d4cd0375238c0648d7424164d74596be471a77ba17e7b",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:50:TEXT:7",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:10AD7"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000007EA",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 8,
+      "menu": 50
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "1be42ed432ccfbc0df5b2104012f207c687b130e9e1c4116f4242bde1aaa1c70",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:51:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:10492"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000007F3",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 1,
+          "raw_sha256": "9a2be3689119f385f8150d4df30e551d58f70b7f413fa791a6c85dda9129eef1",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:51:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:10492"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000007FA",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 2,
+          "raw_sha256": "25645e5c3a35ff5383144bd30c05098f267a906a2a37486f5ddfbed185067e3c",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:51:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:10492"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000805",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 3,
+          "raw_sha256": "0cc2f2c2ec437c12b0b1c9c7c8b839f73631a4425d1009b4140e3fd18d2da7c8",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:51:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:10492"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000810",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 4,
+          "raw_sha256": "aac0a89aeef4d444f4fff5386106d1919c36c1f4af2575ede1a56d36ea0fafbe",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:51:TEXT:4",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:10492"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000817",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 5,
+          "raw_sha256": "7317de403be11105c18c99dc5afc6eca26481bd224369c170ce808c1e90a898f",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:51:TEXT:5",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:10492"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000822",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 6,
+          "raw_sha256": "a45c7403eab8c67b1e21f1326c58829a9b837a2e58ee8efec9cc71a6577e6e17",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:51:TEXT:6",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:10492"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000082D",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 7,
+      "menu": 51
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 2,
+          "entry": 0,
+          "raw_sha256": "b3181de994141175de3a6bf26805fa7ed350a9a8472a6dd9412f32f42f2aecde",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:52:TEXT:0",
+          "scene_ids": [
+            "dos-zh:menu-call:23685"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000838",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 1,
+          "raw_sha256": "741fee4677ed820f39d669f89ce88973ac2b4cf9865122e80fac39179dae2f21",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:52:TEXT:1",
+          "scene_ids": [
+            "dos-zh:menu-call:23685"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000083B",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 2,
+          "raw_sha256": "d9360a230dd94c01a6497102874d0e1dfb2eaf66f585f0f2081d2e855a05c4a6",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:52:TEXT:2",
+          "scene_ids": [
+            "dos-zh:menu-call:23685"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000840",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 52
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 0,
+          "raw_sha256": "7180dbcf3c9033d71fea40dae658dbc89e2909dfa5285be5e6c067a86cd7152c",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:53:TEXT:0",
+          "scene_ids": [
+            "dos-zh:menu-call:23694"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000847",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 22,
+          "entry": 1,
+          "raw_sha256": "b3987468bb149af0eab2a60dda2f0f036ae2e91df38850a81c5af62ec22284c6",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:53:TEXT:1",
+          "scene_ids": [
+            "dos-zh:menu-call:23694"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000852",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 24,
+          "entry": 2,
+          "raw_sha256": "24610560d60ea4cba28aa637ce8edf0425ed45ef1a1ee96804bf9bd4c4fe3f0c",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:53:TEXT:2",
+          "scene_ids": [
+            "dos-zh:menu-call:23694"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000869",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 53
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "1e71e549a9b1008fdf4accfccb7ac348e9086b548d535bd89856991cd272823c",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:54:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:14D2A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000884",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "6e9a28bb8743f731843d4cd0375238c0648d7424164d74596be471a77ba17e7b",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:54:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:14D2A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000088B",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "9efbfdd3dd1e5431f15a6aa758f00b7ef71d753517cf483d0e35ae4d7cbc9884",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:54:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:14D2A"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000892",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 54
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 0,
+          "raw_sha256": "8308210e6811788ceec5d1d29e3b3851a6bcb86d4afeb847223506d1453b8500",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:55:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2F78E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000089B",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 1,
+          "raw_sha256": "43314d98c2bfc694489f3988f6591dad43b1aaa75ff37a57bbb747bab006fdb4",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:55:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2F78E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000008A4",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "9b0dab6e63b3283fbe40d698629f1080f0f6648377201fa310072cecc6ee1f18",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:55:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2F78E"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000008AF",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 3,
+      "menu": 55
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 22,
+          "entry": 0,
+          "raw_sha256": "082e868045e3eb8b4bd618cd262f4acef0cc4fc41dca47c0af55b8675320df57",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:56:TEXT:0",
+          "scene_ids": [
+            "dos-zh:menu-call:1BC1B",
+            "dos-zh:menu-call:1C27B",
+            "dos-zh:save-slot-header:1BC03"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000008B8",
+          "ui_keys": [
+            "ui:title.load"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 28,
+          "entry": 1,
+          "raw_sha256": "448d1ce9b5012d5f81e5f418d360262e54adebdc31b9e122196b4965155d96fe",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:56:TEXT:1",
+          "scene_ids": [
+            "dos-zh:menu-call:1BC1B",
+            "dos-zh:menu-call:1C27B"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000008CF",
+          "ui_keys": [
+            "ui:title.new"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 20,
+          "entry": 2,
+          "raw_sha256": "8fff051b62cd8f5b4ce6aeb31461b110615ad242fcc934d3b3fd8b56453a2596",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:56:TEXT:2",
+          "scene_ids": [
+            "dos-zh:menu-call:1BC1B",
+            "dos-zh:menu-call:1C27B"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:000008EC",
+          "ui_keys": [
+            "ui:title.options"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 20,
+          "entry": 3,
+          "raw_sha256": "c458018bf7ef039bd5369fa25fed1b67e870ca23caacf853989013f43de2c0ed",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:56:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:1C22F",
+            "dos-zh:menu-call:1BC1B",
+            "dos-zh:menu-call:1C27B"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000901",
+          "ui_keys": [
+            "ui:title.quit"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 20,
+          "entry": 4,
+          "raw_sha256": "47cff26628f5191478196cbf35eba62d44270c013edd80080f0100ad75c1504d",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:56:TEXT:4",
+          "scene_ids": [
+            "dos-zh:menu-call:1BC1B",
+            "dos-zh:menu-call:1C27B",
+            "dos-zh:save-slot-header:1BC03"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000916",
+          "ui_keys": [
+            "ui:title.stored_save_progress"
+          ]
+        }
+      ],
+      "entry_count": 5,
+      "menu": 56
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 0,
+          "raw_sha256": "3bac85421f14bcd300ff77264645504cc21a1591290af9b12926c0d5120f6fb8",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:57:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2D8C1"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000092D",
+          "ui_keys": [
+            "ui:facility.supply_port.sail",
+            "ui:supply_port.sail"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 1,
+          "raw_sha256": "af9f180cf8cd23a324d95330f0edbbc79c60c8ef26de5cf846e9af8853baad5a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:57:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2D8C1"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000934",
+          "ui_keys": [
+            "ui:facility.supply_port.supply",
+            "ui:supply_port.supply"
+          ]
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "eb90b512cb62b364b781afad3509ea11da079f9ff5c67de207fe7ce604000fa8",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:57:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:18B09",
+            "dos-zh:menu-call:2D8C1"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000093B",
+          "ui_keys": [
+            "ui:facility.supply_port.rename",
+            "ui:supply_port.rename"
+          ]
+        }
+      ],
+      "entry_count": 3,
+      "menu": 57
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 0,
+          "raw_sha256": "823d2d85bbd82147d59bb31ee2ed4040d3ed5ebbaf090ac8befab681c10dd6cd",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:58:TEXT:0",
+          "scene_ids": [
+            "dos-zh:main-array-source:23336",
+            "dos-zh:menu-call:2329C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000944",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 1,
+          "raw_sha256": "54059ccdb8884831676ed77fe287aa27029e8fe5bd7323fa49968bf968287b35",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:58:TEXT:1",
+          "scene_ids": [
+            "dos-zh:main-array-source:23336",
+            "dos-zh:menu-call:2329C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000949",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 2,
+          "raw_sha256": "c1c74d115740d7cd4f64d592aa976bbe9740803d6f44a478e1dd02444eaf8bb6",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:58:TEXT:2",
+          "scene_ids": [
+            "dos-zh:main-array-source:23336",
+            "dos-zh:menu-call:2329C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000094E",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 2,
+          "entry": 3,
+          "raw_sha256": "2ac110bbcdd9f8a14028ae983280a68156f8f3a2a3a46796c92469f65207a46a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:58:TEXT:3",
+          "scene_ids": [
+            "dos-zh:main-array-source:23336",
+            "dos-zh:menu-call:2329C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000955",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 4,
+          "raw_sha256": "f2021e8721e324442a17914ff425345c4062df42a0ab5405daff6c28fd19d0c1",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:58:TEXT:4",
+          "scene_ids": [
+            "dos-zh:main-array-source:23336",
+            "dos-zh:menu-call:2329C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000958",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 5,
+          "raw_sha256": "f1ad48a05ab24183790fbec6f0e336bfd02b01b22f7f36db18292b78f4cd3584",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:58:TEXT:5",
+          "scene_ids": [
+            "dos-zh:main-array-source:23336",
+            "dos-zh:menu-call:2329C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000095D",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 6,
+          "raw_sha256": "93ba6c9a222b650f5c5b372f977995bbed3e0aca7e623b883bbd9c096154a7c5",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:58:TEXT:6",
+          "scene_ids": [
+            "dos-zh:main-array-source:23336",
+            "dos-zh:menu-call:2329C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000962",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 7,
+          "raw_sha256": "dd5fc988f53750f58bc61a2c84a32d37a2b9164adbfd5777d69f1555f2a0d4b6",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:58:TEXT:7",
+          "scene_ids": [
+            "dos-zh:menu-call:2329C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000969",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 8,
+          "raw_sha256": "c1e94329970135d332a078bf2ba064575dac7d2f8a4b2cc3e64d6ff88f67bf77",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:58:TEXT:8",
+          "scene_ids": [
+            "dos-zh:main-array-source:23336",
+            "dos-zh:menu-call:2329C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000970",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 9,
+          "raw_sha256": "c29a6b115f2b550cde22ee5d19eea040e1ce7317d01369f97afb1ebf51b28e9f",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:58:TEXT:9",
+          "scene_ids": [
+            "dos-zh:main-array-source:23336",
+            "dos-zh:menu-call:2329C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:00000975",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 4,
+          "entry": 10,
+          "raw_sha256": "543af42aed957f18b217494dd446b27494c28d4814b40dd89589026960b64809",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:58:TEXT:10",
+          "scene_ids": [
+            "dos-zh:main-array-source:23336",
+            "dos-zh:menu-call:2329C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000097A",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 6,
+          "entry": 11,
+          "raw_sha256": "74faecd485abd6e82a6df0ffc4b202cf058d8179ff2be0532ce763b5f4590c4b",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:58:TEXT:11",
+          "scene_ids": [
+            "dos-zh:main-array-source:23336",
+            "dos-zh:menu-call:2329C"
+          ],
+          "text_id": "dos-zh:MENU.DAT:byte:0000097F",
+          "ui_keys": [
+            "ui:facility.fortune_teller"
+          ]
+        }
+      ],
+      "entry_count": 12,
+      "menu": 58
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 0,
+          "raw_sha256": "7c486896592503b44ab5a9217927bd7159bbc9223d58fe473e64d067e7554b5a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:59:TEXT:0",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:00000988",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 1,
+          "raw_sha256": "7c486896592503b44ab5a9217927bd7159bbc9223d58fe473e64d067e7554b5a",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:59:TEXT:1",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:00000993",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 2,
+      "menu": 59
+    },
+    {
+      "entries": [
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 0,
+          "raw_sha256": "fc037cf624667e1f03c648ce60745646243a909325a8db0c70a5c67e94657948",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:60:TEXT:0",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:000009A0",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 1,
+          "raw_sha256": "a660ae2257054837f0371fe2bcc6777bd539065551048e3f3277955a51152380",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:60:TEXT:1",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:000009A9",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 2,
+          "raw_sha256": "bc2080222fc605068418c5cbd89a659cf81644ac2d6d6905b2ce1c410e077904",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:60:TEXT:2",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:000009B2",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 3,
+          "raw_sha256": "52f37a4c37a3b488f3fcf8e06208b3104a9ee28d8fb35cf47dc26ac7a77f66b1",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:60:TEXT:3",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:000009BB",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 10,
+          "entry": 4,
+          "raw_sha256": "2053e967eaa82b564b0c5c338bb8272053bf300c4701f2dbc00257112ade8654",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:60:TEXT:4",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:000009C6",
+          "ui_keys": []
+        },
+        {
+          "built": {
+            "zh_hans": "ok",
+            "zh_hant": "ok",
+            "zh_hant_original": "ok"
+          },
+          "byte_length": 8,
+          "entry": 5,
+          "raw_sha256": "b1439220af23a36d37943098e64376953d608cf92f7f5a7d80bf8c4200982324",
+          "resource_id": "MOD01:DOS:MENU.DAT:MENU:60:TEXT:5",
+          "scene_ids": [],
+          "text_id": "dos-zh:MENU.DAT:byte:000009D1",
+          "ui_keys": []
+        }
+      ],
+      "entry_count": 6,
+      "menu": 60
+    }
+  ],
+  "problems": [],
+  "schema": "menu_text_bindings",
+  "schema_version": 1,
+  "sources": {
+    "exports/application/dos-v1/families/commands/command-bindings.json": "186d92ccfb78868974662d26c9455e0b10a8b45b77b9b43a247390bc01c404cc",
+    "exports/application/dos-v1/families/commands/supply-variants.json": "cd74751919dd24f013b361b4a2cd8102e2f581007cdcce86079af0df08ab4016",
+    "exports/presentation/dos-v1/families/ui/all-menu-texts.json": "307b86a27fe46df735eac13c026c98736082ac4d1a7143e33948832af5d0ce38",
+    "exports/presentation/dos-v1/families/ui/menu-resource-interfaces.json": "6a733af20f1ac72dde211bc5aa9d1d230bef5791aef91660555cf4c3048c6d5e"
+  },
+  "summary": {
+    "body_sha256": "4ae97baae20c3c72aed2d729863ef042abf0008caa510f75a1b30644fa6f85aa",
+    "built_locales": [
+      "zh_hans",
+      "zh_hant",
+      "zh_hant_original"
+    ],
+    "commands": 43,
+    "commands_bound_to_ui": 43,
+    "english_index_differences": 0,
+    "menus": 61,
+    "menus_bound_to_ui": 17,
+    "problems": 0,
+    "selector_differences": 0,
+    "texts": 289,
+    "texts_bound_to_ui": 65,
+    "ui_keys": 72
+  }
+}

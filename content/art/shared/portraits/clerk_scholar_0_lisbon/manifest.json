@@ -1,0 +1,60 @@
+{
+  "entity_key": "modern:clerk:scholar:0:lisbon",
+  "slug": "clerk_scholar_0_lisbon",
+  "facility": "scholar",
+  "tileset_group": 0,
+  "spec": "docs/art/facilities.md",
+  "same_person_as": "original:portrait:6",
+  "note": "RC-346：里斯本学者宅执事麦克即剧情管家麦克，用 KAO 6 原图按 scholar:0 规格裁，不生图",
+  "source": {
+    "file": "art_source/story/20261024_kao/raw/portrait_6_e_s20550.png",
+    "sha256": "b340437b5bba6d8e5ed5df07c5f78b837311f2690abe39ba0d51a06c88b146c1",
+    "size": [
+      1024,
+      1024
+    ],
+    "path_basis": "repository_root"
+  },
+  "build_script": "art_source/facilities/20261121_scholar_lisbon/build.py",
+  "alpha_cleanup": "只留 alpha≥235 的实体并内收 1 像素；核（内收 3）外全部像素 RGB 换成最近核颜色，防缩放时浅色晕渗入边缘",
+  "horizontal_flip_allowed": false,
+  "path_basis": "manifest_directory",
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "sha256": "af20aaa0a8f15c4c40a7633fedba66827acfd3f6525f3bffffd4714fb2cc0916",
+      "canvas": [
+        512,
+        512
+      ],
+      "format": "RGBA PNG",
+      "transform": {
+        "trimmed_source_box": [
+          260,
+          20,
+          756,
+          1023
+        ],
+        "uniform_scale_nominal": 0.625,
+        "cropped_to_baseline_size": [
+          310,
+          504
+        ],
+        "destination_offset": [
+          101,
+          4
+        ],
+        "resampling": "Pillow LANCZOS"
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "content_bottom_y": 508
+    },
+    "face": {
+      "alias_of": "original:portrait:6:face",
+      "file": "../portrait_6/face_156.png"
+    }
+  }
+}

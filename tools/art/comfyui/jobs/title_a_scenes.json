@@ -1,0 +1,153 @@
+{
+  "_comment": "开场 A 方向正式件：全景、船首、甲板、菜单背景、少女们、对手，各 2 个种子（20344–20355，#246）。由 art_source/ui/title/make_jobs_a.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "title_a_pano_1",
+      "params": {
+        "seed": 20344,
+        "refs": [
+          "art_source/ui/title/refs/op_pano.png"
+        ],
+        "width": 2560,
+        "height": 1440,
+        "prompt": "The image is a richly detailed high resolution hand-painted illustration in the style of a 16th century maritime oil painting crossed with modern JRPG key art: warm golden sunset light, deep blue sea, warm brown wooden ships with cream sails, soft painterly brushwork, cinematic. Recreate the composition of image 1 as a wide 16:9 frame: a proud fleet of early 16th century carracks and galleons under full cream sails on the open sea at golden sunset, the largest galleon right of centre, smaller ships spread towards the left horizon, dramatic warm clouds. Keep the upper third of the sky calm and open for a title logo. The whole frame is painted edge to edge with no black borders. No text, no letters, no logo."
+      }
+    },
+    {
+      "id": "title_a_pano_2",
+      "params": {
+        "seed": 20345,
+        "refs": [
+          "art_source/ui/title/refs/op_pano.png"
+        ],
+        "width": 2560,
+        "height": 1440,
+        "prompt": "The image is a richly detailed high resolution hand-painted illustration in the style of a 16th century maritime oil painting crossed with modern JRPG key art: warm golden sunset light, deep blue sea, warm brown wooden ships with cream sails, soft painterly brushwork, cinematic. Recreate the composition of image 1 as a wide 16:9 frame: a proud fleet of early 16th century carracks and galleons under full cream sails on the open sea at golden sunset, the largest galleon right of centre, smaller ships spread towards the left horizon, dramatic warm clouds. Keep the upper third of the sky calm and open for a title logo. The whole frame is painted edge to edge with no black borders. No text, no letters, no logo."
+      }
+    },
+    {
+      "id": "title_a_bow_1",
+      "params": {
+        "seed": 20346,
+        "refs": [
+          "art_source/ui/title/refs/op_key2_bow.png"
+        ],
+        "width": 2560,
+        "height": 1440,
+        "prompt": "The image is a richly detailed high resolution hand-painted illustration in the style of a 16th century maritime oil painting crossed with modern JRPG key art: warm golden sunset light, deep blue sea, warm brown wooden ships with cream sails, soft painterly brushwork, cinematic. Recreate the composition of image 1: a low dramatic close-up of the carved bow, bowsprit and gilded figurehead of a large galleon cutting through waves, anchor chain hanging, other ships under sail in the distance, sunset sky. The hull is dark weathered brown wood with gold carvings. The whole frame is painted edge to edge with no black borders. No text, no letters, no logo."
+      }
+    },
+    {
+      "id": "title_a_bow_2",
+      "params": {
+        "seed": 20347,
+        "refs": [
+          "art_source/ui/title/refs/op_key2_bow.png"
+        ],
+        "width": 2560,
+        "height": 1440,
+        "prompt": "The image is a richly detailed high resolution hand-painted illustration in the style of a 16th century maritime oil painting crossed with modern JRPG key art: warm golden sunset light, deep blue sea, warm brown wooden ships with cream sails, soft painterly brushwork, cinematic. Recreate the composition of image 1: a low dramatic close-up of the carved bow, bowsprit and gilded figurehead of a large galleon cutting through waves, anchor chain hanging, other ships under sail in the distance, sunset sky. The hull is dark weathered brown wood with gold carvings. The whole frame is painted edge to edge with no black borders. No text, no letters, no logo."
+      }
+    },
+    {
+      "id": "title_a_deck_1",
+      "params": {
+        "seed": 20348,
+        "refs": [
+          "art_source/ui/title/refs/op_deck.png"
+        ],
+        "width": 2560,
+        "height": 1440,
+        "prompt": "The image is a richly detailed high resolution hand-painted illustration in the style of a 16th century maritime oil painting crossed with modern JRPG key art: warm golden sunset light, deep blue sea, warm brown wooden ships with cream sails, soft painterly brushwork, cinematic. Recreate the composition of image 1 as a wide 16:9 frame: the long main deck of a large galleon seen from the side at sea, masts, rigging and billowing sails, a few sailors at work on deck, bright blue sea with distant ships, warm late afternoon light. The whole frame is painted edge to edge with no black borders. No text, no letters, no logo."
+      }
+    },
+    {
+      "id": "title_a_deck_2",
+      "params": {
+        "seed": 20349,
+        "refs": [
+          "art_source/ui/title/refs/op_deck.png"
+        ],
+        "width": 2560,
+        "height": 1440,
+        "prompt": "The image is a richly detailed high resolution hand-painted illustration in the style of a 16th century maritime oil painting crossed with modern JRPG key art: warm golden sunset light, deep blue sea, warm brown wooden ships with cream sails, soft painterly brushwork, cinematic. Recreate the composition of image 1 as a wide 16:9 frame: the long main deck of a large galleon seen from the side at sea, masts, rigging and billowing sails, a few sailors at work on deck, bright blue sea with distant ships, warm late afternoon light. The whole frame is painted edge to edge with no black borders. No text, no letters, no logo."
+      }
+    },
+    {
+      "id": "title_a_menu_1",
+      "params": {
+        "seed": 20350,
+        "refs": [
+          "art_source/ui/title/refs/op_pano.png"
+        ],
+        "width": 2560,
+        "height": 1440,
+        "prompt": "The image is a richly detailed high resolution hand-painted illustration in the style of a 16th century maritime oil painting crossed with modern JRPG key art: warm golden sunset light, deep blue sea, warm brown wooden ships with cream sails, soft painterly brushwork, cinematic. A calm title screen background in the mood of image 1: the same fleet of sailing ships at golden sunset on the open sea seen wide, gentle glittering waves; the upper third is open sky reserved for a title logo and the lower middle is calm sea reserved for a menu panel, so the ships stay near the left and right edges. No user interface. The whole frame is painted edge to edge with no black borders. No text, no letters, no logo."
+      }
+    },
+    {
+      "id": "title_a_menu_2",
+      "params": {
+        "seed": 20351,
+        "refs": [
+          "art_source/ui/title/refs/op_pano.png"
+        ],
+        "width": 2560,
+        "height": 1440,
+        "prompt": "The image is a richly detailed high resolution hand-painted illustration in the style of a 16th century maritime oil painting crossed with modern JRPG key art: warm golden sunset light, deep blue sea, warm brown wooden ships with cream sails, soft painterly brushwork, cinematic. A calm title screen background in the mood of image 1: the same fleet of sailing ships at golden sunset on the open sea seen wide, gentle glittering waves; the upper third is open sky reserved for a title logo and the lower middle is calm sea reserved for a menu panel, so the ships stay near the left and right edges. No user interface. The whole frame is painted edge to edge with no black borders. No text, no letters, no logo."
+      }
+    },
+    {
+      "id": "title_a_girls_1",
+      "params": {
+        "seed": 20352,
+        "refs": [
+          "art_source/ui/title/refs/op_girls.png"
+        ],
+        "width": 2560,
+        "height": 1440,
+        "prompt": "The image is a richly detailed high resolution hand-painted illustration in the style of a 16th century maritime oil painting crossed with modern JRPG key art: warm golden sunset light, deep blue sea, warm brown wooden ships with cream sails, soft painterly brushwork, cinematic. Recreate the group of image 1 as a full 16:9 frame: three young women of the age of discovery standing close together, a dark-haired girl in a white headscarf and lilac dress, a curly blonde girl in a pink off-shoulder dress in front, and a brown-haired girl in an ochre dress, gentle smiles, a sunny harbour behind them. They fill the right half; the left third continues the scene softly for a caption. The whole frame is painted edge to edge with no black borders. No text, no letters, no logo."
+      }
+    },
+    {
+      "id": "title_a_girls_2",
+      "params": {
+        "seed": 20353,
+        "refs": [
+          "art_source/ui/title/refs/op_girls.png"
+        ],
+        "width": 2560,
+        "height": 1440,
+        "prompt": "The image is a richly detailed high resolution hand-painted illustration in the style of a 16th century maritime oil painting crossed with modern JRPG key art: warm golden sunset light, deep blue sea, warm brown wooden ships with cream sails, soft painterly brushwork, cinematic. Recreate the group of image 1 as a full 16:9 frame: three young women of the age of discovery standing close together, a dark-haired girl in a white headscarf and lilac dress, a curly blonde girl in a pink off-shoulder dress in front, and a brown-haired girl in an ochre dress, gentle smiles, a sunny harbour behind them. They fill the right half; the left third continues the scene softly for a caption. The whole frame is painted edge to edge with no black borders. No text, no letters, no logo."
+      }
+    },
+    {
+      "id": "title_a_rivals_1",
+      "params": {
+        "seed": 20354,
+        "refs": [
+          "art_source/ui/title/refs/op_rivals.png"
+        ],
+        "width": 2560,
+        "height": 1440,
+        "prompt": "The image is a richly detailed high resolution hand-painted illustration in the style of a 16th century maritime oil painting crossed with modern JRPG key art: warm golden sunset light, deep blue sea, warm brown wooden ships with cream sails, soft painterly brushwork, cinematic. Recreate the two men of image 1 as a full 16:9 frame: behind, a tall stern naval commander with long brown hair in a dark navy coat and red cravat; in front, a cunning nobleman with a thin moustache and slicked hair in a brown coat, looking sideways. Dark dramatic candle light in a fortress hall. They fill the left half; the right third continues the scene in shadow for a caption. The whole frame is painted edge to edge with no black borders. No text, no letters, no logo."
+      }
+    },
+    {
+      "id": "title_a_rivals_2",
+      "params": {
+        "seed": 20355,
+        "refs": [
+          "art_source/ui/title/refs/op_rivals.png"
+        ],
+        "width": 2560,
+        "height": 1440,
+        "prompt": "The image is a richly detailed high resolution hand-painted illustration in the style of a 16th century maritime oil painting crossed with modern JRPG key art: warm golden sunset light, deep blue sea, warm brown wooden ships with cream sails, soft painterly brushwork, cinematic. Recreate the two men of image 1 as a full 16:9 frame: behind, a tall stern naval commander with long brown hair in a dark navy coat and red cravat; in front, a cunning nobleman with a thin moustache and slicked hair in a brown coat, looking sideways. Dark dramatic candle light in a fortress hall. They fill the left half; the right third continues the scene in shadow for a caption. The whole frame is painted edge to edge with no black borders. No text, no letters, no logo."
+      }
+    }
+  ]
+}

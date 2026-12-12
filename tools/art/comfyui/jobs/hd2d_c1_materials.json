@@ -1,0 +1,150 @@
+{
+  "_comment": "HD-2D C1 南欧城市材质（docs/art/hd2d-city.md 第 4.1 节）：10 键各 2 个种子，8500 段。整幅 = 2 米 × 2 米，后处理到 128×128（64 像素/米）、≤32 色、无缝。只用文字提示，不用原版图像。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "mat_ground_paving_a",
+      "params": {
+        "seed": 8500,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a Portuguese street of irregular hand-cut limestone and grey basalt cobblestones, each stone about 15 to 20 centimeters, light beige and grey with dark sandy joints. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_ground_paving_b",
+      "params": {
+        "seed": 8501,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a Portuguese street of irregular hand-cut limestone and grey basalt cobblestones, each stone about 15 to 20 centimeters, light beige and grey with dark sandy joints. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_ground_plaza_a",
+      "params": {
+        "seed": 8502,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a town plaza paved with square cream limestone flagstones about 50 centimeters wide laid in a grid, with thin bands of small dark basalt setts in a simple wave pattern. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_ground_plaza_b",
+      "params": {
+        "seed": 8503,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a town plaza paved with square cream limestone flagstones about 50 centimeters wide laid in a grid, with thin bands of small dark basalt setts in a simple wave pattern. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_ground_dirt_a",
+      "params": {
+        "seed": 8504,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of dry yellow-ochre packed earth of a back alley, fine grit, a few small pebbles and faint cart ruts. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_ground_dirt_b",
+      "params": {
+        "seed": 8505,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of dry yellow-ochre packed earth of a back alley, fine grit, a few small pebbles and faint cart ruts. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_ground_grass_a",
+      "params": {
+        "seed": 8506,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of dry Mediterranean grassland, sparse golden and olive-green grass tufts over sandy soil, a few tiny wildflowers. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_ground_grass_b",
+      "params": {
+        "seed": 8507,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of dry Mediterranean grassland, sparse golden and olive-green grass tufts over sandy soil, a few tiny wildflowers. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_wall_a_a",
+      "params": {
+        "seed": 8508,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a whitewashed lime plaster wall, slightly uneven, faint grey weathering and a few tiny cracks. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_wall_a_b",
+      "params": {
+        "seed": 8509,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a whitewashed lime plaster wall, slightly uneven, faint grey weathering and a few tiny cracks. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_wall_b_a",
+      "params": {
+        "seed": 8510,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of an ochre and warm yellow lime-washed plaster wall, slightly mottled, faint patches where older plaster shows. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_wall_b_b",
+      "params": {
+        "seed": 8511,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of an ochre and warm yellow lime-washed plaster wall, slightly mottled, faint patches where older plaster shows. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_roof_a_a",
+      "params": {
+        "seed": 8512,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of Mediterranean curved red terracotta barrel roof tiles in about eight vertical rows, each tile about 25 centimeters wide, warm orange-red with slight variation. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_roof_a_b",
+      "params": {
+        "seed": 8513,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of Mediterranean curved red terracotta barrel roof tiles in about eight vertical rows, each tile about 25 centimeters wide, warm orange-red with slight variation. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_roof_b_a",
+      "params": {
+        "seed": 8514,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of older weathered ochre and brown terracotta roof tiles in about eight vertical rows, mottled with faint lichen. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_roof_b_b",
+      "params": {
+        "seed": 8515,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of older weathered ochre and brown terracotta roof tiles in about eight vertical rows, mottled with faint lichen. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_timber_a",
+      "params": {
+        "seed": 8516,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of dark aged oak planks running horizontally, each plank about 20 centimeters wide, visible wood grain and iron nails. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_timber_b",
+      "params": {
+        "seed": 8517,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of dark aged oak planks running horizontally, each plank about 20 centimeters wide, visible wood grain and iron nails. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_quay_a",
+      "params": {
+        "seed": 8518,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a harbour quay wall of large rectangular dressed limestone blocks about 60 by 40 centimeters, grey-beige, slightly damp darker lower part. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "mat_quay_b",
+      "params": {
+        "seed": 8519,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a harbour quay wall of large rectangular dressed limestone blocks about 60 by 40 centimeters, grey-beige, slightly damp darker lower part. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    }
+  ]
+}

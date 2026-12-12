@@ -1,0 +1,96 @@
+{
+  "_comment": "设施第 2 批店员立绘（#224，facilities.md §4）：组 0 的旅馆老板娘、商会会长、银行家、道具店老板、神父、占卜师，各两个种子。规格与画风同第 1 批（RGBA 直出、半身到胯、视线朝画面左侧）。人设只用文字呼应 DOS 版设施画里的人物印象（用户 2026-10-18 希望能唤起童年记忆），没有把原版图像作为参考图输入。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "style": "This is an RGBA format image with transparency. Semi-realistic anime character portrait for a historical age-of-sail video game dialogue screen, half-body bust framed from the top of the head down to the hips, the whole head and hair inside the frame with a little margin. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric, leather and metal textures; warm soft lighting from the upper left. Early 16th-century Portuguese clothing. The character's body is turned slightly toward the left of the image and the eyes look toward the left of the image.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "clerk_lodge_0_a",
+      "params": {
+        "seed": 4900,
+        "prompt": "A warm, motherly Lisbon innkeeper woman in her late forties, olive skin, kind smile with laugh lines, brown hair tucked under a pale green linen headscarf, a cream blouse with rolled sleeves, a light blue bodice and a clean white apron, holding a ring of iron room keys in one hand. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_lodge_0_b",
+      "params": {
+        "seed": 4901,
+        "prompt": "A warm, motherly Lisbon innkeeper woman in her late forties, olive skin, kind smile with laugh lines, brown hair tucked under a pale green linen headscarf, a cream blouse with rolled sleeves, a light blue bodice and a clean white apron, holding a ring of iron room keys in one hand. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_guild_0_a",
+      "params": {
+        "seed": 4910,
+        "prompt": "An elderly, shrewd Lisbon merchant guild master in his sixties, round spectacles, grey stubble and a warm knowing smile, a dark red wool cap, a heavy brown fur-trimmed robe over a dark green doublet, a gold chain of office, holding a rolled contract with a hanging wax seal. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_guild_0_b",
+      "params": {
+        "seed": 4911,
+        "prompt": "An elderly, shrewd Lisbon merchant guild master in his sixties, round spectacles, grey stubble and a warm knowing smile, a dark red wool cap, a heavy brown fur-trimmed robe over a dark green doublet, a gold chain of office, holding a rolled contract with a hanging wax seal. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_bank_0_a",
+      "params": {
+        "seed": 4920,
+        "prompt": "A composed Lisbon banker in his thirties, neat shoulder-length brown hair, clean-shaven, calm intelligent eyes, a dark blue doublet with a wide flat white linen collar, a small gold ring, holding a quill and a slim ledger. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_bank_0_b",
+      "params": {
+        "seed": 4921,
+        "prompt": "A composed Lisbon banker in his thirties, neat shoulder-length brown hair, clean-shaven, calm intelligent eyes, a dark blue doublet with a wide flat white linen collar, a small gold ring, holding a quill and a slim ledger. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_item_shop_0_a",
+      "params": {
+        "seed": 4930,
+        "prompt": "A friendly young Lisbon shopkeeper of navigation instruments in his twenties, light blond hair, small round spectacles, a gentle smile, a green wool tunic with a leather belt and pouches, holding a small brass astrolabe out toward the viewer in one hand. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_item_shop_0_b",
+      "params": {
+        "seed": 4931,
+        "prompt": "A friendly young Lisbon shopkeeper of navigation instruments in his twenties, light blond hair, small round spectacles, a gentle smile, a green wool tunic with a leather belt and pouches, holding a small brass astrolabe out toward the viewer in one hand. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_church_0_a",
+      "params": {
+        "seed": 4940,
+        "prompt": "A gentle elderly Catholic priest in his seventies, long white beard and white hair, kind eyes, a black cassock with a simple silver cross pendant on his chest, hands holding a small worn prayer book. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_church_0_b",
+      "params": {
+        "seed": 4941,
+        "prompt": "A gentle elderly Catholic priest in his seventies, long white beard and white hair, kind eyes, a black cassock with a simple silver cross pendant on his chest, hands holding a small worn prayer book. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_fortune_0_a",
+      "params": {
+        "seed": 4950,
+        "prompt": "A mysterious young fortune teller woman in her twenties, long auburn hair, green eyes, a deep red hooded cloak with the hood up, a thin gold circlet with a small red jewel on her forehead, gold earrings, hands raised gracefully in front of her chest, soft warm candlelight on her face at night. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_fortune_0_b",
+      "params": {
+        "seed": 4951,
+        "prompt": "A mysterious young fortune teller woman in her twenties, long auburn hair, green eyes, a deep red hooded cloak with the hood up, a thin gold circlet with a small red jewel on her forehead, gold earrings, hands raised gracefully in front of her chest, soft warm candlelight on her face at night. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

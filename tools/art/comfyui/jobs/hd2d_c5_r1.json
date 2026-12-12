@@ -1,0 +1,658 @@
+{
+  "_comment": "HD-2D C5 中国、日本、印度第一轮：材质 10、门 2，每区每键 2 个种子（11000 起，城市 C5 段 11000–11299）。由 art_source/hd2d/c5/make_jobs_r1.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "china_mat_ground_paving_a",
+      "params": {
+        "seed": 11000,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a street paved with long rectangular blue-grey bluestone slabs in staggered rows, smooth worn surfaces, thin dark joints, cool grey tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_ground_paving_b",
+      "params": {
+        "seed": 11001,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a street paved with long rectangular blue-grey bluestone slabs in staggered rows, smooth worn surfaces, thin dark joints, cool grey tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_ground_plaza_a",
+      "params": {
+        "seed": 11002,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a courtyard paved with square grey fired clay bricks about 33 centimeters wide laid in a straight grid, worn edges, thin joints, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_ground_plaza_b",
+      "params": {
+        "seed": 11003,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a courtyard paved with square grey fired clay bricks about 33 centimeters wide laid in a straight grid, worn edges, thin joints, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_ground_dirt_a",
+      "params": {
+        "seed": 11004,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of packed yellow loess earth, dry, fine dust and a few small pebbles, faint footprints, pale ochre-yellow tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_ground_dirt_b",
+      "params": {
+        "seed": 11005,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of packed yellow loess earth, dry, fine dust and a few small pebbles, faint footprints, pale ochre-yellow tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_ground_grass_a",
+      "params": {
+        "seed": 11006,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of short soft green grass with a few clover leaves, muted medium green, soft variation, no bare soil. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_ground_grass_b",
+      "params": {
+        "seed": 11007,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of short soft green grass with a few clover leaves, muted medium green, soft variation, no bare soil. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_wall_a_a",
+      "params": {
+        "seed": 11008,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a wall of small grey fired bricks laid in running bond with thin pale lime mortar joints, a few darker and lighter bricks, cool blue-grey, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_wall_a_b",
+      "params": {
+        "seed": 11009,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a wall of small grey fired bricks laid in running bond with thin pale lime mortar joints, a few darker and lighter bricks, cool blue-grey, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_wall_b_a",
+      "params": {
+        "seed": 11010,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a smooth white lime-washed wall (fenqiang), slightly uneven, faint grey water stains and small patches of plaster loss, off-white, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_wall_b_b",
+      "params": {
+        "seed": 11011,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a smooth white lime-washed wall (fenqiang), slightly uneven, faint grey water stains and small patches of plaster loss, off-white, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_roof_a_a",
+      "params": {
+        "seed": 11012,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of rows of curved dark blue-grey clay tiles (Chinese pan and cover tiles) forming straight vertical channels, slightly irregular, cool dark grey tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_roof_a_b",
+      "params": {
+        "seed": 11013,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of rows of curved dark blue-grey clay tiles (Chinese pan and cover tiles) forming straight vertical channels, slightly irregular, cool dark grey tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_roof_b_a",
+      "params": {
+        "seed": 11014,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of glazed yellow-green ceramic tiles in straight vertical rows of round cover tiles, slightly glossy but no reflections, muted green tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_roof_b_b",
+      "params": {
+        "seed": 11015,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of glazed yellow-green ceramic tiles in straight vertical rows of round cover tiles, slightly glossy but no reflections, muted green tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_timber_a",
+      "params": {
+        "seed": 11016,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of vertical wooden boards painted dull vermilion red lacquer, slightly faded and worn, thin dark joints, faint grain showing through. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_timber_b",
+      "params": {
+        "seed": 11017,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of vertical wooden boards painted dull vermilion red lacquer, slightly faded and worn, thin dark joints, faint grain showing through. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_quay_a",
+      "params": {
+        "seed": 11018,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a harbour wall of long dressed grey granite blocks about 1 meter long laid in horizontal courses, worn edges, salt stains, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_mat_quay_b",
+      "params": {
+        "seed": 11019,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a harbour wall of long dressed grey granite blocks about 1 meter long laid in horizontal courses, worn edges, salt stains, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "china_decal_door_house_a",
+      "params": {
+        "seed": 11020,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Ming dynasty Chinese port town (grey brick houses with dark grey tile roofs): a house door: a dark vermilion red wooden double leaf door with a pair of round iron knocker rings, a stone threshold and a plain grey stone frame, set in a grey brick wall, about 1 meter wide and 2.2 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "china_decal_door_house_b",
+      "params": {
+        "seed": 11021,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Ming dynasty Chinese port town (grey brick houses with dark grey tile roofs): a house door: a dark vermilion red wooden double leaf door with a pair of round iron knocker rings, a stone threshold and a plain grey stone frame, set in a grey brick wall, about 1 meter wide and 2.2 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "china_decal_door_gate_a",
+      "params": {
+        "seed": 11022,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Ming dynasty Chinese port town (grey brick houses with dark grey tile roofs): a large main gate of a Chinese official building: a vermilion red double door with rows of golden round door nails, set under a small grey tiled eave with red painted wooden brackets, about 2.4 meters wide and 3 meters tall, square overall proportions. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "china_decal_door_gate_b",
+      "params": {
+        "seed": 11023,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Ming dynasty Chinese port town (grey brick houses with dark grey tile roofs): a large main gate of a Chinese official building: a vermilion red double door with rows of golden round door nails, set under a small grey tiled eave with red painted wooden brackets, about 2.4 meters wide and 3 meters tall, square overall proportions. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "japan_mat_ground_paving_a",
+      "params": {
+        "seed": 11024,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a town street of packed grey-brown earth mixed with small grey gravel, faint cart ruts, muted grey and brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_ground_paving_b",
+      "params": {
+        "seed": 11025,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a town street of packed grey-brown earth mixed with small grey gravel, faint cart ruts, muted grey and brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_ground_plaza_a",
+      "params": {
+        "seed": 11026,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of raked fine white sand gravel with faint parallel rake lines, pale grey-white, softly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_ground_plaza_b",
+      "params": {
+        "seed": 11027,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of raked fine white sand gravel with faint parallel rake lines, pale grey-white, softly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_ground_dirt_a",
+      "params": {
+        "seed": 11028,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of dark brown-black volcanic soil, moist, small pebbles and a few dry pine needles, deep brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_ground_dirt_b",
+      "params": {
+        "seed": 11029,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of dark brown-black volcanic soil, moist, small pebbles and a few dry pine needles, deep brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_ground_grass_a",
+      "params": {
+        "seed": 11030,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of short moss and low grass mixed, soft deep green and yellow-green patches, muted, no bare soil. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_ground_grass_b",
+      "params": {
+        "seed": 11031,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of short moss and low grass mixed, soft deep green and yellow-green patches, muted, no bare soil. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_wall_a_a",
+      "params": {
+        "seed": 11032,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a smooth white clay plaster wall (shikkui), slightly uneven, very faint grey stains, warm off-white, softly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_wall_a_b",
+      "params": {
+        "seed": 11033,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a smooth white clay plaster wall (shikkui), slightly uneven, very faint grey stains, warm off-white, softly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_wall_b_a",
+      "params": {
+        "seed": 11034,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a wall of horizontal overlapping dark weathered cedar boards (shitami-bari) with thin vertical battens, dark brown-grey, visible grain, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_wall_b_b",
+      "params": {
+        "seed": 11035,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a wall of horizontal overlapping dark weathered cedar boards (shitami-bari) with thin vertical battens, dark brown-grey, visible grain, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_roof_a_a",
+      "params": {
+        "seed": 11036,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of rows of interlocking dark charcoal-grey glazed clay tiles (kawara) forming straight vertical channels, slightly irregular, cool near-black tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_roof_a_b",
+      "params": {
+        "seed": 11037,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of rows of interlocking dark charcoal-grey glazed clay tiles (kawara) forming straight vertical channels, slightly irregular, cool near-black tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_roof_b_a",
+      "params": {
+        "seed": 11038,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of thick layered cypress bark shingles (hiwadabuki) in fine horizontal layers, warm reddish-brown, soft fibrous texture. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_roof_b_b",
+      "params": {
+        "seed": 11039,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of thick layered cypress bark shingles (hiwadabuki) in fine horizontal layers, warm reddish-brown, soft fibrous texture. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_timber_a",
+      "params": {
+        "seed": 11040,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of vertical planks of unpainted pale cedar wood, light warm tan, straight fine grain, thin joints. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_timber_b",
+      "params": {
+        "seed": 11041,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of vertical planks of unpainted pale cedar wood, light warm tan, straight fine grain, thin joints. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_quay_a",
+      "params": {
+        "seed": 11042,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a dry-laid castle stone wall (ishigaki) of large irregular grey granite stones fitted together with small wedge stones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_mat_quay_b",
+      "params": {
+        "seed": 11043,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a dry-laid castle stone wall (ishigaki) of large irregular grey granite stones fitted together with small wedge stones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "japan_decal_door_house_a",
+      "params": {
+        "seed": 11044,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Japanese port town of the Sengoku period (white clay walls, wooden machiya, black tile roofs): a house entrance: a wooden lattice sliding door (koshi-do) of thin vertical dark wood slats with a short indigo noren curtain hanging over the top, about 1 meter wide and 2.2 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "japan_decal_door_house_b",
+      "params": {
+        "seed": 11045,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Japanese port town of the Sengoku period (white clay walls, wooden machiya, black tile roofs): a house entrance: a wooden lattice sliding door (koshi-do) of thin vertical dark wood slats with a short indigo noren curtain hanging over the top, about 1 meter wide and 2.2 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "japan_decal_door_gate_a",
+      "params": {
+        "seed": 11046,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Japanese port town of the Sengoku period (white clay walls, wooden machiya, black tile roofs): a large wooden gate of a Japanese castle or temple: a heavy dark wooden double door with black iron strap hinges and studs, set in a thick wooden post-and-beam frame, about 2.4 meters wide and 3 meters tall, square overall proportions. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "japan_decal_door_gate_b",
+      "params": {
+        "seed": 11047,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Japanese port town of the Sengoku period (white clay walls, wooden machiya, black tile roofs): a large wooden gate of a Japanese castle or temple: a heavy dark wooden double door with black iron strap hinges and studs, set in a thick wooden post-and-beam frame, about 2.4 meters wide and 3 meters tall, square overall proportions. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "india_mat_ground_paving_a",
+      "params": {
+        "seed": 11048,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a compacted red laterite earth street with shallow ruts and small embedded pebbles, rust red and brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_ground_paving_b",
+      "params": {
+        "seed": 11049,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a compacted red laterite earth street with shallow ruts and small embedded pebbles, rust red and brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_ground_plaza_a",
+      "params": {
+        "seed": 11050,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a square paved with large pale grey-buff stone slabs in rows, worn edges, thin joints with red dust, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_ground_plaza_b",
+      "params": {
+        "seed": 11051,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a square paved with large pale grey-buff stone slabs in rows, worn edges, thin joints with red dust, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_ground_dirt_a",
+      "params": {
+        "seed": 11052,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of loose red-brown earth with small pebbles and dust, muted rust tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_ground_dirt_b",
+      "params": {
+        "seed": 11053,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of loose red-brown earth with small pebbles and dust, muted rust tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_ground_grass_a",
+      "params": {
+        "seed": 11054,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of lush short tropical grass with broad blades, medium green with a few yellowish patches, soft variation, no bare soil. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_ground_grass_b",
+      "params": {
+        "seed": 11055,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of lush short tropical grass with broad blades, medium green with a few yellowish patches, soft variation, no bare soil. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_wall_a_a",
+      "params": {
+        "seed": 11056,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a wall of dressed red sandstone blocks laid in horizontal courses, thin joints, warm pinkish-red and salmon tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_wall_a_b",
+      "params": {
+        "seed": 11057,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a wall of dressed red sandstone blocks laid in horizontal courses, thin joints, warm pinkish-red and salmon tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_wall_b_a",
+      "params": {
+        "seed": 11058,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a smooth white lime plaster wall (chunam), slightly uneven, faint ochre stains, warm off-white, softly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_wall_b_b",
+      "params": {
+        "seed": 11059,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a smooth white lime plaster wall (chunam), slightly uneven, faint ochre stains, warm off-white, softly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_roof_a_a",
+      "params": {
+        "seed": 11060,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of rows of overlapping half-round terracotta tiles (Mangalore style), slightly irregular, warm orange-red tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_roof_a_b",
+      "params": {
+        "seed": 11061,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of rows of overlapping half-round terracotta tiles (Mangalore style), slightly irregular, warm orange-red tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_roof_b_a",
+      "params": {
+        "seed": 11062,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of the surface of a white lime-plastered dome, smooth with faint concentric bands and a few grey stains, off-white, softly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_roof_b_b",
+      "params": {
+        "seed": 11063,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of the surface of a white lime-plastered dome, smooth with faint concentric bands and a few grey stains, off-white, softly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_timber_a",
+      "params": {
+        "seed": 11064,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of vertical planks of dark brown teak wood, oiled, visible straight grain, thin joints. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_timber_b",
+      "params": {
+        "seed": 11065,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of vertical planks of dark brown teak wood, oiled, visible straight grain, thin joints. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_quay_a",
+      "params": {
+        "seed": 11066,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a ghat of wide stone steps of grey-buff stone running horizontally, worn rounded edges, damp dark lower parts, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_mat_quay_b",
+      "params": {
+        "seed": 11067,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a ghat of wide stone steps of grey-buff stone running horizontally, worn rounded edges, damp dark lower parts, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "india_decal_door_house_a",
+      "params": {
+        "seed": 11068,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Indian port town on the Malabar or Gujarat coast (red sandstone and white lime plaster buildings with terracotta tile roofs): a house door: a carved teak double leaf door with brass studs and small carved floral panels in a carved stone frame, set in a red sandstone wall, about 1 meter wide and 2.2 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "india_decal_door_house_b",
+      "params": {
+        "seed": 11069,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Indian port town on the Malabar or Gujarat coast (red sandstone and white lime plaster buildings with terracotta tile roofs): a house door: a carved teak double leaf door with brass studs and small carved floral panels in a carved stone frame, set in a red sandstone wall, about 1 meter wide and 2.2 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "india_decal_door_gate_a",
+      "params": {
+        "seed": 11070,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Indian port town on the Malabar or Gujarat coast (red sandstone and white lime plaster buildings with terracotta tile roofs): a large main gate of an Indian palace or fort: a heavy teak double door with rows of iron spikes and brass bosses, set in a carved red sandstone pointed arch, about 2.4 meters wide and 3 meters tall, square overall proportions. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "india_decal_door_gate_b",
+      "params": {
+        "seed": 11071,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Indian port town on the Malabar or Gujarat coast (red sandstone and white lime plaster buildings with terracotta tile roofs): a large main gate of an Indian palace or fort: a heavy teak double door with rows of iron spikes and brass bosses, set in a carved red sandstone pointed arch, about 2.4 meters wide and 3 meters tall, square overall proportions. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

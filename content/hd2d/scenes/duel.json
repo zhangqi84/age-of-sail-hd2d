@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "note": "单挑场景描述（hd2d-battle.md §3、§4.3、§4.4）。侧视取景：低俯角、近距离。cast 定人物素材：主角用 original:person:{n}:duel，其余对手按海盗与所属港口图块组选对手原型；deck 是海战接舷单挑的甲板舞台（剧情单挑在港内时改用城市侧视取景）；桅杆与前景索具摆在两侧，按镜头投影不遮挡站在 ±1.2 米的两人。 post.antialias = fxaa：单挑子视口用 FXAA 代替 2× 多重采样（照 #507 海上，线 6 10-25 显存：每处约省 57 MiB）。 打磨第一档（用户 2026-10-26 选定）：camera.distance 9→8，人物占画高约 35%（对齐美术 B2 示意）；deck.front 为甲板向镜头一侧多铺的米数，画面下沿不再露出底色；deck.backdrop 为栏杆后的程序远景（海面色、天空自地平线到顶两色），可选的对面船舷 hd2d:duel:stage:far_ship 立在船舷墙后 far_ship_distance 米的海面上，按 far_ship_scale 缩放，没有图时不画。",
+  "cell_meters": 1.0,
+  "camera": {"projection": "perspective", "pitch_degrees": 12.0, "yaw_degrees": 0.0, "fov_degrees": 30.0, "distance": 8.0, "pixels_per_meter": 64.0},
+  "post": {"enabled": true, "antialias": "fxaa", "tilt_shift": false, "glow_intensity": 0.5, "native_dof": false},
+  "fog": {"enabled": false},
+  "cast": {
+    "heroes": [0, 1, 2, 3, 4, 5],
+    "pirate_nations": [6],
+    "pirate_rival": "pirate",
+    "rivals_by_tileset": ["rival_0", "rival_1", "rival_2", "rival_3", "rival_4", "rival_5", "rival_6"],
+    "fallback_rival": "rival_0"
+  },
+  "deck": {
+    "width": 10.0,
+    "depth": 5.0,
+    "bulwark_height": 1.0,
+    "texels_per_meter": 128.0, "front": 3.0, "backdrop": {"sea": "#3f6f8c", "sky_horizon": "#cfdde6", "sky_top": "#7fa5c2", "far_ship_distance": 9.0, "far_ship_scale": 1.0},
+    "mast": {"x": -4.2, "z": -1.9},
+    "rigging": {"x": 4.0, "z": 2.6},
+    "props": [
+      {"cell": 0, "x": -4.3, "z": -1.7},
+      {"cell": 1, "x": 3.9, "z": -1.8},
+      {"cell": 2, "x": 0.0, "z": -2.0},
+      {"cell": 3, "x": 4.4, "z": -0.9}
+    ]
+  }
+}

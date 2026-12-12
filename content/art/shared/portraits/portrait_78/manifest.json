@@ -1,0 +1,145 @@
+{
+  "spec": "docs/art/other-portraits.md",
+  "entity_key": "original:portrait:78",
+  "slug": "portrait_78",
+  "name": "文克特·拉塞尔",
+  "original_kao": 78,
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "user_visual_acceptance": "spot_check",
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "processing": "Only alpha<=4 normalized to 0; bust: whole alpha>32 bbox (source is waist-up, cut at mid-thigh); face: fixed square head box and proportional Lanczos contain; raw generation retained unchanged.",
+  "source": {
+    "file": "../../../../../art_source/characters/20261026_other/raw/portrait_78_a_s24234.png",
+    "sha256": "f9e16fd6e7433f18c11ce44af9438da4d7e0800038753d0608c192f7820921be",
+    "size": [
+      896,
+      1152
+    ],
+    "seed": 24234
+  },
+  "generator": {
+    "model": "qwen-image-2.1",
+    "seed": 24234,
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Full-colour illustration with saturation matching the other characters of the series: warm natural skin tones, clearly coloured clothes, no grey wash, no sepia. Vincent Russell, an English fleet admiral of London, about forty-two, wild swept-back greyish blond hair and a stern face; a white ruff, a black doublet with gold trim and a fur-collared gown. One distinct character, a close MEDIUM SHOT, WAIST-UP portrait that ends just below the hips, cropped at the MIDDLE OF THE THIGHS: the bottom edge of the image cuts through the mid-thighs, so the knees, lower legs, feet and shoes are outside the image and NOT visible. Large in frame: top of head near y=5percent, chin near y=25percent (the head takes about one quarter of the image height), waist near y=62percent, mid-thigh at the very bottom edge. Body turned slightly toward the viewer, face clearly visible, centred horizontally. Natural five-finger hands, understated film-anime shading matching Joao. No scenery, floor, ground shadow, letters, symbols with writing, watermark, border. The image has an alpha channel and a transparent background.",
+    "references": [],
+    "job_file": "tools/art/comfyui/jobs/portraits_other.json"
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "7bb862fa5032b1992c501beffb6e3620f9f628dea82b4dacf61038a2468a746d",
+      "alpha_bbox": [
+        80,
+        4,
+        431,
+        508
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          64,
+          66,
+          821,
+          1152
+        ],
+        "alpha_bbox_in_input_crop": [
+          0,
+          0,
+          757,
+          1086
+        ],
+        "scaled_size": [
+          351,
+          504
+        ],
+        "destination_offset": [
+          80,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "format": "RGBA PNG"
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "60f5b417188d446c9a8ce0bed34c3bc8b5f8b48250258a0aa37f3cc5dae42f0d",
+      "alpha_bbox": [
+        4,
+        17,
+        150,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          326,
+          40,
+          572,
+          285
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "format": "RGBA PNG",
+      "mouth_px": [
+        98.5,
+        105.6
+      ],
+      "nose_px": [
+        107.5,
+        92.4
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        101.2,
+        77.7
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "398f05b8e0c0ea96a02f2898fe417662577a93b0cfcc369e92a08182271f8178",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-10-26",
+    "decision": "主导转达用户：美术按规则代选，用户抽查总览图"
+  }
+}

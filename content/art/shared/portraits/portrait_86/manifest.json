@@ -1,0 +1,145 @@
+{
+  "spec": "docs/art/other-portraits.md",
+  "entity_key": "original:portrait:86",
+  "slug": "portrait_86",
+  "name": "杰克逊·勃卢姆",
+  "original_kao": 86,
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "user_visual_acceptance": "spot_check",
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "processing": "Only alpha<=4 normalized to 0; bust: whole alpha>32 bbox (source is waist-up, cut at mid-thigh); face: fixed square head box and proportional Lanczos contain; raw generation retained unchanged.",
+  "source": {
+    "file": "../../../../../art_source/characters/20261026_other/raw/portrait_86_a_s24240.png",
+    "sha256": "91f5e6fa6579e854a731810437f05d112cb59c6a769c06ee45412aeabe5a4b18",
+    "size": [
+      896,
+      1152
+    ],
+    "seed": 24240
+  },
+  "generator": {
+    "model": "qwen-image-2.1",
+    "seed": 24240,
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Full-colour illustration with saturation matching the other characters of the series: warm natural skin tones, clearly coloured clothes, no grey wash, no sepia. Jackson Bloom, a Dutch fleet admiral of Amsterdam, about twenty-six, receding dark hair and a stern narrow face; a high dark collar, a black doublet with pewter buttons and a steel gorget. One distinct character, a close MEDIUM SHOT, WAIST-UP portrait that ends just below the hips, cropped at the MIDDLE OF THE THIGHS: the bottom edge of the image cuts through the mid-thighs, so the knees, lower legs, feet and shoes are outside the image and NOT visible. Large in frame: top of head near y=5percent, chin near y=25percent (the head takes about one quarter of the image height), waist near y=62percent, mid-thigh at the very bottom edge. Body turned slightly toward the viewer, face clearly visible, centred horizontally. Natural five-finger hands, understated film-anime shading matching Joao. No scenery, floor, ground shadow, letters, symbols with writing, watermark, border. The image has an alpha channel and a transparent background.",
+    "references": [],
+    "job_file": "tools/art/comfyui/jobs/portraits_other.json"
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "4a015a2f857b20c043444df25ea8d5a427e5085d93b7602b734d7edc8d4b839b",
+      "alpha_bbox": [
+        119,
+        4,
+        393,
+        508
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          147,
+          34,
+          754,
+          1152
+        ],
+        "alpha_bbox_in_input_crop": [
+          0,
+          0,
+          607,
+          1118
+        ],
+        "scaled_size": [
+          274,
+          504
+        ],
+        "destination_offset": [
+          119,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "format": "RGBA PNG"
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "ae10978f7afb970780a040b5c3f6d5fc0e70d3c1b8b23b165e9625b105437b06",
+      "alpha_bbox": [
+        18,
+        15,
+        139,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          286,
+          8,
+          574,
+          296
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "format": "RGBA PNG",
+      "mouth_px": [
+        92.7,
+        107.1
+      ],
+      "nose_px": [
+        95.7,
+        92.8
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        90.4,
+        76.0
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "805c929ad36f9589071c517c51e3d5ea5ce6a70422f26975280fec9841ee430b",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-10-26",
+    "decision": "主导转达用户：美术按规则代选，用户抽查总览图"
+  }
+}

@@ -1,0 +1,479 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C01",
+      "notes": "全量范围：普通模式0..9中的港口类0/1/2/3/7/9；写objective/argument/目标坐标与航路复位。mode3/7不调用set_destination，停港位保持。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:assignment",
+      "status": "covered",
+      "title": "任务分配港口类：0/9→基准港、1/2→国家+04目的港、3/7保留selector参数与航路，均不取随机"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C02",
+      "notes": "边界：爵位2与3切换R4/R5；R最大值（R9=8→69）。argument最终写船长人物ID，不写舰队ID。策略0..2按原表不会产出5/6，不另造分支。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:assignment",
+      "status": "covered",
+      "title": "任务分配舰队类：4主角；8本国*10+1+R4；5/6按策略3/7主角、4/8爵位>2取R5否则1+R4、5取+5+R2、6取61+R9；目标国7替换为主角国"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "expect_source": "hand:docs/parallel/npc-context-mode9.md#mode9的普通生产者已闭合 策略表9行原u16逐列手算",
+      "id": "ACC-M08-NPC-C03",
+      "notes": "全量9策略×7个代表槽；另用本机生成数据核对已加载selectors原字等于研究表（无数据时pending，不提交原表）。越界策略9属损坏域，现代返回0。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:capital-sortie",
+      "status": "covered",
+      "title": "首都出击selector：仅argument==首都才取9策略×末位类别半字节（1..4取>>8，0/5/6取>>4，7..9取低4位），否则0；越界策略返回0"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C04",
+      "notes": "等价类：停港/在海调用者、他国同位置不计、inactive计入、槽0归5/6组。舰队helper的限流先于目标有效性检查（npc-world-handoffs.md#实际派发可能失败）。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:class-guard",
+      "status": "covered",
+      "title": "类别限流：1..4至多2、5..6与7..9各1；计入非停港的已败舰队与在海调用者；故事40与海盗绕过；港口helper豁免mode0；失败写0/基准港/等待5且保留航路"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C05",
+      "notes": "R8取0与7两端；分派组C1F8只在0/1/2/9刷新。等待按处理调用次数递减，不换算为固定日历天数。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:arrival-delay",
+      "status": "covered",
+      "title": "抵港：坐标对齐、写30位、R8+8后立即停港处理；0/1/2同次减为7..14，9保持8..15，3清停港位且不写分派组"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C06",
+      "notes": "REQ behavior“抵港等待可同日多消费”。模拟时间按calendar.tick与日槽，宿主计时不参与。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:arrival-delay",
+      "status": "covered",
+      "title": "抵港等待可同日多消费：海上tick0近循环先处理停港再做区域门，远处日槽再处理一次；玩家在港时近窗日槽单次；mode9不减"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C07",
+      "notes": "边界：行情0/1下限、负利润截断向零（-25→-2）、利润32767、无货不取行情随机、已占道具槽不取R20。随机顺序：行情×10→道具门→现金→selector参数。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:turnaround",
+      "status": "covered",
+      "title": "等待归零整备：有货时10行情各R3（货类再-2）下限0；10槽耐久复制上限；4道具槽R2/R4/R6/R8逐级门遇非0即停；现金trunc(s16利润/10)+1+R3；清货后选objective再取argument随机"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C08",
+      "notes": "宽度覆盖层 overlays/npc-widths/effective-port-width-contract.json：MUL后清DX，C=21846时6*10923低16位=2→增益0。完成后objective0再argument基准港，无取消。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:port-economy",
+      "status": "covered",
+      "title": "停港投资：floor(C/2)*100投入低发展账户（相等先工业）封50000、满额仍扣半；支持度增益min_u16(100-旧,floor(u16(6*余)/10))，他国按升序循环扣减至min(增益,总和)；海盗别名首个行情字节"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "oracle:tests/oracles/world/npc_business_vectors.json",
+      "id": "ACC-M08-NPC-C09",
+      "notes": "144条中文DOS合成向量覆盖负基价、0/50/100行情、现金边界；买不起只取R16。零价除法见C35。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:port-economy",
+      "status": "covered",
+      "title": "停港交易：货物10+R16，价格signed32 base*(rate+50)/100，预算u32 100*C，数量取商低WORD后min 1000，扣款按低32除-100取AX加到u16现金，行情+min(100-rate,3+R3)"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C10",
+      "notes": "C1F8只在0/1/2/9刷新（npc-context-mode9.md#49A154的真实契约）；离港当日继续导航。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:port-economy",
+      "status": "covered",
+      "title": "停港分派：先写共享分派组（含mode9裸RET）；首都参数或mode1现金<2直接返航不营业；缺写者服务边界不伪造随机"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C11",
+      "notes": "全量：模式5/6/7/8/10刷新；放弃仅模式4/5/6，mode7不进入；R结果0返航、非0保持。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:pursuit-validation",
+      "status": "covered",
+      "title": "追击验证与放弃：目标人物非active20或无舰队即返航；近处每次刷新、远处R4==0刷新（含mode10）；停港目标等待>0不取随机返航；每日放弃末位≤6取R15否则R30，人格20加倍"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C12",
+      "notes": "边界槽14/15、60/61、69。原槽号语义另见tests/unit/test_fleet_roles.gd（他族文件，报告中列出）。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:pursuit-validation",
+      "status": "covered",
+      "title": "反应资格：仅海盗槽>60或末位5..9反应；故事40整体跳过；槽60与末位1..4不反应"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C13",
+      "notes": "非12倍数tick不扫描；inactive与目标非本组候选跳过；扩展舰队不进原反应池。R(1)是否推进种子见C31。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:guard-reaction",
+      "status": "covered",
+      "title": "守卫反应：mode8/9在tick%12==0升序扫描全部70舰队中攻击本组的5..7追击者；人格80需R2==0；末位≤6改5否则6；不break，后续候选可覆盖或触发限流复位"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C14",
+      "notes": "随机顺序：放弃R15→门R2→R(count)。候选数0的R(0)陈旧首项属异常域，见C15。",
+      "source": "docs/parallel/npc-world-handoffs.md#ID>60且当前模式4的本地目标挑选",
+      "status": "blocked",
+      "title": "海盗本地目标：ID>60且mode4在近窗时R2/R3门，候选0..59中末位1..4或玩家舰队，爵位0时排除主角，R(count)选取后改mode5",
+      "reason": "本地目标挑选合同只见于 docs/parallel/npc-world-handoffs.md 的 Windows 地址研究，不在 exports/world-simulation/dos-v1/effective-contracts.json 的 17 条 DOS 合同内；DOS 中文版等价性未证（#152 M3 收尾汇总）。现有测试按 Windows 合同通过，仅作参考。"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C15",
+      "notes": "研究明言不据此声称正常世界可达；实现仅诊断world.npc_pirate_empty_pool不抽签。",
+      "reason": "原版R(0)+共享4703F0陈旧word属异常域且正常可达性未证（TODO(needs-research)，npc_reaction_rules.gd），共享列表另有人物菜单写者，无法构造原值；待#152研究缺口条目。",
+      "source": "docs/parallel/npc-world-handoffs.md#ID>60且当前模式4的本地目标挑选",
+      "status": "blocked",
+      "title": "海盗本地目标候选为空：原R(0)返回0并读取共享列表陈旧首项"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C16",
+      "notes": "窗口为3×3个24格块而非中心距离。远处日槽顺序：追击刷新→反应→远处接触→区域门→交换，否则停港动作与导航。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:near-far",
+      "status": "covered",
+      "title": "近远调度：逐tick 0..69跳过玩家与inactive，tick0停港先于区域门；近处mode4仅比玩家坐标→5，5..7需active且50清；日槽玩家在海且舰队在72×72窗内写路点位返回；遭遇路径当天不移动；目标在近窗不远程结算"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C17",
+      "notes": "边界：强度相等不算更弱；槽>=60不在候选域；不同24块、停港候选跳过。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:far-contact",
+      "status": "covered",
+      "title": "远处接触：mode4按0..59升序取首个active、50清、同24×24块且强度严格更低者，所有末位均可（原OR条件），只写mode5不写argument；5..7沿用既有目标不要求更弱，失活目标返航"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C18",
+      "notes": "tick 17/18/53/54四边界；R150取49与50。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:combat-gates",
+      "status": "covered",
+      "title": "交战门：入口快照双方u8强度//10后才判tick18..53；远处玩家目标退出；远处NPC目标R150<航海术逃走（相等不逃），非mode7返航；近处玩家爵位0且非故事40返航；非mode7在目标40/inactive/停港门之前先返航"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C19",
+      "notes": "玩家战斗本体属MOD10（MOD08:NPC:BOUNDARY:PLAYER）。战后返航抽签NAV-21，中文1FA50..1FA71。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:combat-gates",
+      "status": "covered",
+      "title": "近处玩家目标转MOD10玩家海战，战后存活普通攻击者R3==0返航"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C20",
+      "notes": "REQ behavior“入口强度预算；退场目标仍可反击”。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:combat-damage",
+      "status": "covered",
+      "title": "自动战伤害：双向使用入口预算，槽9..0倒序仅参与船；预算<耐久则扣后停，否则扣预算并清10（相等沉船、0预算0耐久也沉）；不清耐久/船员/实例；反向不掠夺；目标被毁不取消反击"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C21",
+      "notes": "三分支：通用人像短路R10、R10==0、R10!=0取R42。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:combat-retire",
+      "status": "covered",
+      "title": "退场：强度u8((和+4)//5)，和0清active；人物role0/fleetFF；通用人像或R10==0→portFF并清active20，否则port=R42保留active；最后舰队船长FF；不释放船实例"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "expect_source": "oracle:tests/oracles/world/npc_business_vectors.json",
+      "id": "ACC-M08-NPC-C22",
+      "notes": "196条中文DOS合成向量含-32768/32767/60000/65535。版本差异：旧Windows报告的signed min不适用DOS（JBE无符号）。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:combat-loot",
+      "status": "covered",
+      "title": "掠夺：每沉一目标船 q=trunc(s16货/5) 扣足、攻击方加min_u16(q,u16(1000-货))，货种无条件覆盖；钱u16/5扣足、加min_u16(钱,60000-钱)；溢出消失，重复沉船用扣后余额"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C23",
+      "notes": "下限0；海盗组b=6不复制；a=6且b>=6不取随机。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:combat-diplomacy",
+      "status": "covered",
+      "title": "外交：a取共享分派组、b退场后重读；a<6减N(a)[b] min(旧,R2+2)，b<6复制；a>=6且b<6独立减N(b)[a]；仅0或1次R2；退场b=25别名下一国+04"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C24",
+      "notes": "实现：last_dispatch_nation为WorldService运行时字段（初值-1）不进存档；越界时诊断不抽签。",
+      "reason": "原全局C1F8初值与读档后取值未核，且现代存档不含该字段（不改SAVE_VERSION）；b25别名产生无港号时缺原BYTE表示（TODO(needs-research)，npc_auto_battle.gd），待#152研究缺口条目。",
+      "source": "exports/world-simulation/dos-v1/remaining-and-exceptions.json#MOD08:NPC:BOUNDARY:CONTEXT",
+      "status": "blocked",
+      "title": "外交上下文异常：C1F8未初始化/读档后的值，以及b=25别名得到无港号"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C25",
+      "notes": "10,000港口对路由与研究转录SHA一致（需本机数据）。图资源绑定校验另见tools/tests/test_world.py（他组文件）。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:npc-navigation",
+      "status": "covered",
+      "title": "NPC导航图：nearest含622的倒序扫描、发现序成本标号图（非全局最短）、四节点缓存填充不推进游标、同最近节点捷径"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C26",
+      "notes": "原异常越窗扫描保守不提交；路点死锁属已解释原行为。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:npc-navigation",
+      "status": "covered",
+      "title": "NPC局部导航：72×72洪泛与临时路点（含原死锁/同点缺陷）、越窗移动保留无符号分数、远处边界插值、Y长轴步进种子"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C27",
+      "notes": "边界：0速度→2、封顶30/40、顺流至40、逆流至1。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:npc-speed",
+      "status": "covered",
+      "title": "NPC速度：风表×风帆×风速/150 s16积后字节截断，航海等级加成封30，×航海术/75封40，逆风3..5×操舵/100；船队最慢且下限2；顺流±45°加、逆流135°减；无风无桨船为0；不用玩家负载/船员"
+    },
+    {
+      "dimensions": [
+        4,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C28",
+      "notes": "扩展内容原则（extensibility.md §4）；原版固定70记录出处见A01。槽号分流另见tests/unit/test_fleet_roles.gd（他族）。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M08-NPC",
+      "status": "covered",
+      "title": "随机流：原70舰队用main，扩展舰队（槽>=70）全部走ext，不触碰main种子"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C29",
+      "notes": "仅覆盖存档内字段；共享分派组C1F8不在存档内，见C24。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M08-NPC",
+      "status": "covered",
+      "title": "存读档：停港等待、任务、航路缓存、道具与现金往返后继续处理结果逐字段一致"
+    },
+    {
+      "dimensions": [
+        2,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C30",
+      "notes": "需本机生成数据（NEWKOUKAI2_DATA），无数据pending；不提交原件派生初态。",
+      "source": "exports/world-simulation/dos-v1/npc/initial-chinese-fleets.json",
+      "status": "covered",
+      "title": "初态：中文70舰队记录槽0..69唯一、任务在0..10域、提督人物回链所属舰队"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C31",
+      "notes": "实现当前对R(1)也推进种子（GameRng.roll仅bound0不推进）。",
+      "reason": "DOS合同只写“else always”，未说明R(1)是否调用/推进种子；Windows研究npc-world-handoffs.md称R(1)不耗种子，不能跨版本套用（REQ版本边界），待#152研究缺口条目核DOS原指令。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:guard-reaction",
+      "status": "blocked",
+      "title": "守卫反应人格80清除时的R(1)是否推进main种子"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C32",
+      "notes": "mode10的追击刷新已在C11覆盖；此处仅指生产者。",
+      "reason": "场景对舰队和flag40的写入属外部producer接口（MOD08:NPC:BOUNDARY:SCRIPT，剧情MOD09），未重新研究；mode11只临时替换不写回，需剧情对话接入后验收（#152）。",
+      "source": "exports/world-simulation/dos-v1/remaining-and-exceptions.json#MOD08:NPC:BOUNDARY:SCRIPT",
+      "status": "blocked",
+      "title": "脚本追击mode10与对话替换mode11的生产者与写回"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C33",
+      "notes": "模拟时间维度已在C05/C06/C13/C16/C18核验。",
+      "reason": "time_semantics规定MOD04拥有模拟时序、MOD13宿主计时只属表现；NPC规则层无宿主计时入口，无可测项。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M08-NPC",
+      "status": "not_applicable",
+      "title": "宿主计时：NPC调度只由模拟tick/日槽驱动，不读宿主计时"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C34",
+      "notes": "资源外键（original:item/goods/port）已在C07/C09/C21覆盖。",
+      "reason": "本族规则不发出text_id或UI事件（npc_auto_battle.gd不构造玩家BattleSession、不发UI事件），文案外键维度不适用。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M08-NPC",
+      "status": "not_applicable",
+      "title": "文案外键：NPC任务/自动战/经营不产生文案"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C35",
+      "notes": "实现已选货后诊断world.npc_trade_zero_price并返航，不伪造购买。",
+      "reason": "原版除零行为不可定义（TODO(needs-research)，npc_business.gd），属MOD08:NPC:BOUNDARY:CORRUPT异常域，待#152研究缺口条目。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:NPC:RULE:port-economy",
+      "status": "blocked",
+      "title": "交易价格为0：原版signed除法除零"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NPC-C36",
+      "notes": "合法域内的宽度保留已在C08/C09/C22覆盖。",
+      "reason": "研究归为abnormal_or_platform，仅要求保留原宽度、无正常业务合同；现代对越界的诊断策略未经用户确认（#152）。",
+      "source": "exports/world-simulation/dos-v1/remaining-and-exceptions.json#MOD08:NPC:BOUNDARY:CORRUPT",
+      "status": "blocked",
+      "title": "损坏输入：越界ID/selector4..7/负现金或货量/资源分配失败"
+    }
+  ],
+  "family": "ACC-M08-NPC"
+}

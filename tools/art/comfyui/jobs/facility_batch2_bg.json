@@ -1,0 +1,166 @@
+{
+  "_comment": "设施第 2 批（#224，facilities.md §8）：组 0 的旅馆、商会、银行、道具店、教会（白天）与占卜所（夜晚），里斯本、塞维利亚、热那亚三座王宫（热那亚为总督座位），G-table、F-table 两张子画面；各两个种子。画风串同第 1 批；提示词写明无人、左 1/3 低细节、底部低细节；王宫为居中纵深透视。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "style": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "lodge_0_a",
+      "params": {
+        "seed": 4800,
+        "prompt": "Interior of a modest inn in Lisbon, warm daytime. In the center-right middle ground a dark wooden reception counter with a brass bell, a guest ledger, an oil lamp and a quill; behind it a wall board with hanging iron room keys and a narrow wooden staircase leading up to the guest rooms. A small stone fireplace with a copper kettle, whitewashed walls with blue azulejo trim, wooden ceiling beams, a window with sunlight. Behind the counter on the right there is an empty open area. The left third of the frame is a calm, softly lit plain wall, low in detail. The lower part of the frame is plain floor. Eye-level interior view, depth leading toward the center-right. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "lodge_0_b",
+      "params": {
+        "seed": 4801,
+        "prompt": "Interior of a modest inn in Lisbon, warm daytime. In the center-right middle ground a dark wooden reception counter with a brass bell, a guest ledger, an oil lamp and a quill; behind it a wall board with hanging iron room keys and a narrow wooden staircase leading up to the guest rooms. A small stone fireplace with a copper kettle, whitewashed walls with blue azulejo trim, wooden ceiling beams, a window with sunlight. Behind the counter on the right there is an empty open area. The left third of the frame is a calm, softly lit plain wall, low in detail. The lower part of the frame is plain floor. Eye-level interior view, depth leading toward the center-right. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "guild_0_a",
+      "params": {
+        "seed": 4810,
+        "prompt": "Interior of a merchants' guild hall in Lisbon, daytime. A large heavy oak table in the center-right middle ground covered with contract documents, wax seals, a brass seal press, an inkwell and quills; on the wall behind it a large hand-drawn sea chart of the Atlantic and Mediterranean coasts, shelves full of rolled scrolls and bound dossiers, a brass astrolabe on a stand. Tall window with warm light, dark wood paneling and a coffered ceiling. Behind the table on the right there is an empty open area. The left third of the frame is a calm, softly lit plain wall, low in detail. The lower part of the frame is plain floor. Eye-level interior view, depth leading toward the center-right. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "guild_0_b",
+      "params": {
+        "seed": 4811,
+        "prompt": "Interior of a merchants' guild hall in Lisbon, daytime. A large heavy oak table in the center-right middle ground covered with contract documents, wax seals, a brass seal press, an inkwell and quills; on the wall behind it a large hand-drawn sea chart of the Atlantic and Mediterranean coasts, shelves full of rolled scrolls and bound dossiers, a brass astrolabe on a stand. Tall window with warm light, dark wood paneling and a coffered ceiling. Behind the table on the right there is an empty open area. The left third of the frame is a calm, softly lit plain wall, low in detail. The lower part of the frame is plain floor. Eye-level interior view, depth leading toward the center-right. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "bank_0_a",
+      "params": {
+        "seed": 4820,
+        "prompt": "Interior of a banking house counting hall in Lisbon, daytime. A thick dark wooden counter across the center-right middle ground with a wrought iron grille teller window, brass balance scales, neat stacks of gold and silver coins, ledgers and an abacus; behind it iron-bound strongboxes and a large iron safe, shelves of account books, a stone archway. Muted warm light from a high window, polished stone floor. Behind the counter on the right there is an empty open area. The left third of the frame is a calm, softly lit plain wall, low in detail. The lower part of the frame is plain floor. Eye-level interior view, depth leading toward the center-right. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "bank_0_b",
+      "params": {
+        "seed": 4821,
+        "prompt": "Interior of a banking house counting hall in Lisbon, daytime. A thick dark wooden counter across the center-right middle ground with a wrought iron grille teller window, brass balance scales, neat stacks of gold and silver coins, ledgers and an abacus; behind it iron-bound strongboxes and a large iron safe, shelves of account books, a stone archway. Muted warm light from a high window, polished stone floor. Behind the counter on the right there is an empty open area. The left third of the frame is a calm, softly lit plain wall, low in detail. The lower part of the frame is plain floor. Eye-level interior view, depth leading toward the center-right. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "item_shop_0_a",
+      "params": {
+        "seed": 4830,
+        "prompt": "Interior of a small navigation instrument and curiosity shop in Lisbon, daytime. A glass-topped wooden display counter in the center-right middle ground holding a brass astrolabe, a quadrant, compasses, a cross-staff and a spyglass; on the walls behind it a large terrestrial globe, rolled maps, hanging swords and a round shield, amulets and small pouches, shelves with bottles and boxes. Warm light through a small leaded window. Behind the counter on the right there is an empty open area. The left third of the frame is a calm, softly lit plain wall, low in detail. The lower part of the frame is plain floor. Eye-level interior view, depth leading toward the center-right. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "item_shop_0_b",
+      "params": {
+        "seed": 4831,
+        "prompt": "Interior of a small navigation instrument and curiosity shop in Lisbon, daytime. A glass-topped wooden display counter in the center-right middle ground holding a brass astrolabe, a quadrant, compasses, a cross-staff and a spyglass; on the walls behind it a large terrestrial globe, rolled maps, hanging swords and a round shield, amulets and small pouches, shelves with bottles and boxes. Warm light through a small leaded window. Behind the counter on the right there is an empty open area. The left third of the frame is a calm, softly lit plain wall, low in detail. The lower part of the frame is plain floor. Eye-level interior view, depth leading toward the center-right. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "church_0_a",
+      "params": {
+        "seed": 4840,
+        "prompt": "Interior of a Catholic chapel in Lisbon, daytime. A nave with wooden pews leading toward the center-right, tall stained glass windows with colored light beams, a stone altar with candlesticks and a simple wooden cross, Manueline carved stone columns, a wooden lectern near the right side. Calm and solemn atmosphere, soft dust in the light. On the right beside the lectern there is an empty open area. The left third of the frame is a calm, softly lit plain wall, low in detail. The lower part of the frame is plain floor. Eye-level interior view, depth leading toward the center-right. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "church_0_b",
+      "params": {
+        "seed": 4841,
+        "prompt": "Interior of a Catholic chapel in Lisbon, daytime. A nave with wooden pews leading toward the center-right, tall stained glass windows with colored light beams, a stone altar with candlesticks and a simple wooden cross, Manueline carved stone columns, a wooden lectern near the right side. Calm and solemn atmosphere, soft dust in the light. On the right beside the lectern there is an empty open area. The left third of the frame is a calm, softly lit plain wall, low in detail. The lower part of the frame is plain floor. Eye-level interior view, depth leading toward the center-right. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "fortune_0_a",
+      "params": {
+        "seed": 4850,
+        "prompt": "Interior of a small dim fortune teller's room in Lisbon at night. A round table in the center-right middle ground covered with a dark velvet cloth, a glowing crystal ball on a brass stand, scattered blank tarot-style cards with plain patterned backs and no symbols, a brass astrolabe; heavy dark red and purple curtains, a star chart on the wall, bundles of dried herbs hanging from the ceiling, many candles giving warm orange light with soft glow, deep shadows. Behind the table on the right there is an empty open area. The left third of the frame is dark draped curtains, low in detail. The lower part of the frame is the dark floor and the edge of the tablecloth. Eye-level interior view. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "fortune_0_b",
+      "params": {
+        "seed": 4851,
+        "prompt": "Interior of a small dim fortune teller's room in Lisbon at night. A round table in the center-right middle ground covered with a dark velvet cloth, a glowing crystal ball on a brass stand, scattered blank tarot-style cards with plain patterned backs and no symbols, a brass astrolabe; heavy dark red and purple curtains, a star chart on the wall, bundles of dried herbs hanging from the ceiling, many candles giving warm orange light with soft glow, deep shadows. Behind the table on the right there is an empty open area. The left third of the frame is dark draped curtains, low in detail. The lower part of the frame is the dark floor and the edge of the tablecloth. Eye-level interior view. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "palace_lisbon_a",
+      "params": {
+        "seed": 4860,
+        "prompt": "The audience hall of the royal palace in Lisbon, daytime. Deep central perspective: a long red carpet runs from the foreground straight to an empty royal throne on a raised dais at the exact center of the frame, under a red and gold canopy with the Portuguese royal coat of arms shape but no readable text. Manueline carved stone columns line both sides, tall windows with sunlight, banners, polished stone floor. Symmetrical composition, the throne and its back in the middle band of the frame. The lower part of the frame is plain carpet and floor. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "palace_lisbon_b",
+      "params": {
+        "seed": 4861,
+        "prompt": "The audience hall of the royal palace in Lisbon, daytime. Deep central perspective: a long red carpet runs from the foreground straight to an empty royal throne on a raised dais at the exact center of the frame, under a red and gold canopy with the Portuguese royal coat of arms shape but no readable text. Manueline carved stone columns line both sides, tall windows with sunlight, banners, polished stone floor. Symmetrical composition, the throne and its back in the middle band of the frame. The lower part of the frame is plain carpet and floor. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "palace_seville_a",
+      "params": {
+        "seed": 4870,
+        "prompt": "The audience hall of the royal Alcazar palace in Seville, daytime. Deep central perspective: a long red carpet leads straight to an empty royal throne on a raised dais at the exact center of the frame. Mudejar style: horseshoe arches with intricate carved plaster, colorful geometric glazed tiles on the lower walls, a richly carved and painted wooden coffered ceiling, tall windows with warm sunlight, banners. Symmetrical composition, the throne in the middle band of the frame. The lower part of the frame is plain carpet and floor. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "palace_seville_b",
+      "params": {
+        "seed": 4871,
+        "prompt": "The audience hall of the royal Alcazar palace in Seville, daytime. Deep central perspective: a long red carpet leads straight to an empty royal throne on a raised dais at the exact center of the frame. Mudejar style: horseshoe arches with intricate carved plaster, colorful geometric glazed tiles on the lower walls, a richly carved and painted wooden coffered ceiling, tall windows with warm sunlight, banners. Symmetrical composition, the throne in the middle band of the frame. The lower part of the frame is plain carpet and floor. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "palace_genoa_a",
+      "params": {
+        "seed": 4880,
+        "prompt": "The council hall of the Doge's palace in Genoa, daytime. Deep central perspective: a long carpet leads to a raised dais at the exact center of the frame with the Doge's high-backed carved wooden chair of office behind a long table, not a royal throne, no crown. Italian Renaissance palazzo hall: frescoed ceiling, marble columns and pilasters, large paintings of ships and harbors on the walls, tall windows with sunlight. Symmetrical composition, the chair in the middle band of the frame. The lower part of the frame is plain marble floor. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "palace_genoa_b",
+      "params": {
+        "seed": 4881,
+        "prompt": "The council hall of the Doge's palace in Genoa, daytime. Deep central perspective: a long carpet leads to a raised dais at the exact center of the frame with the Doge's high-backed carved wooden chair of office behind a long table, not a royal throne, no crown. Italian Renaissance palazzo hall: frescoed ceiling, marble columns and pilasters, large paintings of ships and harbors on the walls, tall windows with sunlight. Symmetrical composition, the chair in the middle band of the frame. The lower part of the frame is plain marble floor. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "g_table_a",
+      "params": {
+        "seed": 4890,
+        "prompt": "Straight top-down view of a rough wooden tavern table at night, filling the whole frame. Around the edges: pewter mugs of ale, a clay wine jug, a candlestick with warm candlelight, a few scattered coins, a leather dice cup lying on its side. The large central area of the table is completely empty plain wood, left clear. No cards, no dice, no text. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "g_table_b",
+      "params": {
+        "seed": 4891,
+        "prompt": "Straight top-down view of a rough wooden tavern table at night, filling the whole frame. Around the edges: pewter mugs of ale, a clay wine jug, a candlestick with warm candlelight, a few scattered coins, a leather dice cup lying on its side. The large central area of the table is completely empty plain wood, left clear. No cards, no dice, no text. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "f_table_a",
+      "params": {
+        "seed": 4900,
+        "prompt": "Straight top-down view of a fortune teller's round table at night, covered with a dark purple velvet cloth, filling the whole frame. Around the edges: a glowing crystal ball on a brass stand, a brass astrolabe, candles, dried herbs, a few blank tarot-style cards face down showing plain ornamental backs. The large central area of the cloth is completely empty and plain, left clear. No symbols, no text. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "f_table_b",
+      "params": {
+        "seed": 4901,
+        "prompt": "Straight top-down view of a fortune teller's round table at night, covered with a dark purple velvet cloth, filling the whole frame. Around the edges: a glowing crystal ball on a brass stand, a brass astrolabe, candles, dried herbs, a few blank tarot-style cards face down showing plain ornamental backs. The large central area of the cloth is completely empty and plain, left clear. No symbols, no text. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    }
+  ]
+}

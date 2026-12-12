@@ -1,0 +1,89 @@
+{
+  "spec": "docs/art/hd2d-battle.md §4.1",
+  "format": "战场格子贴花，白色底稿由代码着色，硬边 Alpha。六边形类撑满 128×128（平顶，横向显示拉伸 4/3）；side_*、flagship 画在正方形面片上；wind、wind_needle 在界面层，指针朝上绕图心转",
+  "source": "art_source/hd2d/battle/b1.py",
+  "path_basis": "manifest_directory",
+  "assets": {
+    "cell": {
+      "id": "hd2d:battle:grid:cell",
+      "file": "cell.png",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "558d31630eca2ced450e7e089d6c14501eae8cbb0f05c1e13694b73be901614f"
+    },
+    "cursor": {
+      "id": "hd2d:battle:grid:cursor",
+      "file": "cursor.png",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "507feee13ca859c197266658949d5131fe26f8a1d2a7fd7b33a610ae34f00ce1"
+    },
+    "move_range": {
+      "id": "hd2d:battle:grid:move_range",
+      "file": "move_range.png",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "293005cb2bd9c89ada9d76773de9ab68011d72bc3370d4e4621713e5b5fe0a45"
+    },
+    "move_path": {
+      "id": "hd2d:battle:grid:move_path",
+      "file": "move_path.png",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "f8decd67e3011d7c3a9ca80ba746f8f5c456cab34cde746e8a767cb94992fd4d"
+    },
+    "fire_range": {
+      "id": "hd2d:battle:grid:fire_range",
+      "file": "fire_range.png",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "155031ddd167baee72a23feac1498dfe5faaad7b2654cd20564b1caa8add3f32"
+    },
+    "target": {
+      "id": "hd2d:battle:grid:target",
+      "file": "target.png",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "0a5c742fbc9b6b6e4675a3f9ede967df41309ebff5cdc6b14d147bcdb73b2fb7"
+    },
+    "flagship": {
+      "id": "hd2d:battle:grid:flagship",
+      "file": "flagship.png",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "a89b13359a18862a94f1c2d3df12a69007d2a95adaf9584b24c1c9dc20f2582c"
+    },
+    "side_ally": {
+      "id": "hd2d:battle:grid:side_ally",
+      "file": "side_ally.png",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "05af3404edae21a6d03ed0b757f5ad141cc89d3872cf6eae030bc6a377cd1186"
+    },
+    "side_enemy": {
+      "id": "hd2d:battle:grid:side_enemy",
+      "file": "side_enemy.png",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "2ec0a585f44ad89c8358a168666c96f72ab2981cd9bdaa0919fc60687183fad2"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+ "_comment": "城市设施标识图标第 2 轮：第 1 轮以旧 20 像素图标为参考，9 个照搬了模糊细节；改为统一底板与大符号的文生图；种子 9550 起。",
+ "defaults": {
+  "steps": 40,
+  "width": 1024,
+  "height": 1024
+ },
+ "jobs": [
+  {
+   "id": "sign2_bank",
+   "params": {
+    "seed": 9550,
+    "prompt": "This is an RGBA format image with transparency. A facility sign icon for a 16th century JRPG town, designed as a 48 by 48 pixel sprite scaled up with nearest-neighbour so every pixel is a crisp square block. A square plaque with slightly rounded corners: a 3-pixel warm brass frame with a 1-pixel dark brown outline, a deep navy blue inner field, and in the centre one big bold symbol: a plump money bag tied at the neck with a single gold coin in front, drawn in cream and gold with a dark brown outline, filling about 70 percent of the field, very simple chunky shapes that stay readable at tiny size, at most 12 colours, flat colours with one highlight tone, no text, no letters, no tiny details, no gradient. Nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign2_church",
+   "params": {
+    "seed": 9551,
+    "prompt": "This is an RGBA format image with transparency. A facility sign icon for a 16th century JRPG town, designed as a 48 by 48 pixel sprite scaled up with nearest-neighbour so every pixel is a crisp square block. A square plaque with slightly rounded corners: a 3-pixel warm brass frame with a 1-pixel dark brown outline, a deep navy blue inner field, and in the centre one big bold symbol: a simple Latin cross, drawn in cream and gold with a dark brown outline, filling about 70 percent of the field, very simple chunky shapes that stay readable at tiny size, at most 12 colours, flat colours with one highlight tone, no text, no letters, no tiny details, no gradient. Nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign2_church_islamic",
+   "params": {
+    "seed": 9552,
+    "prompt": "This is an RGBA format image with transparency. A facility sign icon for a 16th century JRPG town, designed as a 48 by 48 pixel sprite scaled up with nearest-neighbour so every pixel is a crisp square block. A square plaque with slightly rounded corners: a 3-pixel warm brass frame with a 1-pixel dark brown outline, a deep navy blue inner field, and in the centre one big bold symbol: a crescent moon with a small five-pointed star, drawn in cream and gold with a dark brown outline, filling about 70 percent of the field, very simple chunky shapes that stay readable at tiny size, at most 12 colours, flat colours with one highlight tone, no text, no letters, no tiny details, no gradient. Nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign2_fortune",
+   "params": {
+    "seed": 9553,
+    "prompt": "This is an RGBA format image with transparency. A facility sign icon for a 16th century JRPG town, designed as a 48 by 48 pixel sprite scaled up with nearest-neighbour so every pixel is a crisp square block. A square plaque with slightly rounded corners: a 3-pixel warm brass frame with a 1-pixel dark brown outline, a deep navy blue inner field, and in the centre one big bold symbol: a crystal ball on a small stand, drawn in cream and gold with a dark brown outline, filling about 70 percent of the field, very simple chunky shapes that stay readable at tiny size, at most 12 colours, flat colours with one highlight tone, no text, no letters, no tiny details, no gradient. Nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign2_guild",
+   "params": {
+    "seed": 9554,
+    "prompt": "This is an RGBA format image with transparency. A facility sign icon for a 16th century JRPG town, designed as a 48 by 48 pixel sprite scaled up with nearest-neighbour so every pixel is a crisp square block. A square plaque with slightly rounded corners: a 3-pixel warm brass frame with a 1-pixel dark brown outline, a deep navy blue inner field, and in the centre one big bold symbol: a rolled parchment scroll with a red wax seal, drawn in cream and gold with a dark brown outline, filling about 70 percent of the field, very simple chunky shapes that stay readable at tiny size, at most 12 colours, flat colours with one highlight tone, no text, no letters, no tiny details, no gradient. Nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign2_harbor",
+   "params": {
+    "seed": 9555,
+    "prompt": "This is an RGBA format image with transparency. A facility sign icon for a 16th century JRPG town, designed as a 48 by 48 pixel sprite scaled up with nearest-neighbour so every pixel is a crisp square block. A square plaque with slightly rounded corners: a 3-pixel warm brass frame with a 1-pixel dark brown outline, a deep navy blue inner field, and in the centre one big bold symbol: a ship's anchor with a ring at the top, drawn in cream and gold with a dark brown outline, filling about 70 percent of the field, very simple chunky shapes that stay readable at tiny size, at most 12 colours, flat colours with one highlight tone, no text, no letters, no tiny details, no gradient. Nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign2_item_shop",
+   "params": {
+    "seed": 9556,
+    "prompt": "This is an RGBA format image with transparency. A facility sign icon for a 16th century JRPG town, designed as a 48 by 48 pixel sprite scaled up with nearest-neighbour so every pixel is a crisp square block. A square plaque with slightly rounded corners: a 3-pixel warm brass frame with a 1-pixel dark brown outline, a deep navy blue inner field, and in the centre one big bold symbol: a brass astrolabe ring with a pointer, drawn in cream and gold with a dark brown outline, filling about 70 percent of the field, very simple chunky shapes that stay readable at tiny size, at most 12 colours, flat colours with one highlight tone, no text, no letters, no tiny details, no gradient. Nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign2_lodge",
+   "params": {
+    "seed": 9557,
+    "prompt": "This is an RGBA format image with transparency. A facility sign icon for a 16th century JRPG town, designed as a 48 by 48 pixel sprite scaled up with nearest-neighbour so every pixel is a crisp square block. A square plaque with slightly rounded corners: a 3-pixel warm brass frame with a 1-pixel dark brown outline, a deep navy blue inner field, and in the centre one big bold symbol: a simple bed with a pillow and blanket seen from the side, drawn in cream and gold with a dark brown outline, filling about 70 percent of the field, very simple chunky shapes that stay readable at tiny size, at most 12 colours, flat colours with one highlight tone, no text, no letters, no tiny details, no gradient. Nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign2_market",
+   "params": {
+    "seed": 9558,
+    "prompt": "This is an RGBA format image with transparency. A facility sign icon for a 16th century JRPG town, designed as a 48 by 48 pixel sprite scaled up with nearest-neighbour so every pixel is a crisp square block. A square plaque with slightly rounded corners: a 3-pixel warm brass frame with a 1-pixel dark brown outline, a deep navy blue inner field, and in the centre one big bold symbol: a balance scale with two pans, drawn in cream and gold with a dark brown outline, filling about 70 percent of the field, very simple chunky shapes that stay readable at tiny size, at most 12 colours, flat colours with one highlight tone, no text, no letters, no tiny details, no gradient. Nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign2_palace",
+   "params": {
+    "seed": 9559,
+    "prompt": "This is an RGBA format image with transparency. A facility sign icon for a 16th century JRPG town, designed as a 48 by 48 pixel sprite scaled up with nearest-neighbour so every pixel is a crisp square block. A square plaque with slightly rounded corners: a 3-pixel warm brass frame with a 1-pixel dark brown outline, a deep navy blue inner field, and in the centre one big bold symbol: a royal crown with three points, drawn in cream and gold with a dark brown outline, filling about 70 percent of the field, very simple chunky shapes that stay readable at tiny size, at most 12 colours, flat colours with one highlight tone, no text, no letters, no tiny details, no gradient. Nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign2_pub",
+   "params": {
+    "seed": 9560,
+    "prompt": "This is an RGBA format image with transparency. A facility sign icon for a 16th century JRPG town, designed as a 48 by 48 pixel sprite scaled up with nearest-neighbour so every pixel is a crisp square block. A square plaque with slightly rounded corners: a 3-pixel warm brass frame with a 1-pixel dark brown outline, a deep navy blue inner field, and in the centre one big bold symbol: a stemmed wine goblet, drawn in cream and gold with a dark brown outline, filling about 70 percent of the field, very simple chunky shapes that stay readable at tiny size, at most 12 colours, flat colours with one highlight tone, no text, no letters, no tiny details, no gradient. Nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sign2_shipyard",
+   "params": {
+    "seed": 9561,
+    "prompt": "This is an RGBA format image with transparency. A facility sign icon for a 16th century JRPG town, designed as a 48 by 48 pixel sprite scaled up with nearest-neighbour so every pixel is a crisp square block. A square plaque with slightly rounded corners: a 3-pixel warm brass frame with a 1-pixel dark brown outline, a deep navy blue inner field, and in the centre one big bold symbol: a carpenter's hammer crossed with a saw, drawn in cream and gold with a dark brown outline, filling about 70 percent of the field, very simple chunky shapes that stay readable at tiny size, at most 12 colours, flat colours with one highlight tone, no text, no letters, no tiny details, no gradient. Nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  }
+ ]
+}

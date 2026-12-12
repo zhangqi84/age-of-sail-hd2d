@@ -1,0 +1,80 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；室内HD-2D场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "公爵被带往审判会",
+      "speaker": {
+        "face": 19,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00003E3B"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa1_2",
+      "note": "刺客拦路",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 87,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00003F7C",
+      "transition": "crossfade"
+    },
+    {
+      "cue": "text",
+      "note": "洛克护住船长",
+      "speaker": {
+        "face": 31,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00003FEA"
+    },
+    {
+      "cue": "text",
+      "note": "洛克战后独白",
+      "speaker": {
+        "face": 31,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00004050"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "护送皇太子前往皇宫",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 0,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:000040CD"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR1:00000D8E",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

@@ -1,0 +1,244 @@
+{
+  "_comment": "#284 NPC 精灵试产：3D 渲染为姿势底图（图生图初始图 + 参考图 1），若昂左向精灵为画风参考（参考图 2），逐帧重绘左向待机 1 帧 + 行走 8 帧；去噪 0.6 / 0.8 两档，每档全帧同一种子（8700、8701），用于检查帧间一致性。只用项目自有素材。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_south_walker_a_left_idle_00_d60",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8700,
+        "denoise": 0.6,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/idle_00.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_00_d60",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8700,
+        "denoise": 0.6,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_00.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_01_d60",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8700,
+        "denoise": 0.6,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_01.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_02_d60",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8700,
+        "denoise": 0.6,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_02.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_03_d60",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8700,
+        "denoise": 0.6,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_03.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_04_d60",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8700,
+        "denoise": 0.6,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_04.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_05_d60",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8700,
+        "denoise": 0.6,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_05.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_06_d60",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8700,
+        "denoise": 0.6,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_06.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_07_d60",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8700,
+        "denoise": 0.6,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_07.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_idle_00_d80",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8701,
+        "denoise": 0.8,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/idle_00.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_00_d80",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8701,
+        "denoise": 0.8,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_00.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_01_d80",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8701,
+        "denoise": 0.8,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_01.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_02_d80",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8701,
+        "denoise": 0.8,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_02.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_03_d80",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8701,
+        "denoise": 0.8,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_03.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_04_d80",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8701,
+        "denoise": 0.8,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_04.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_05_d80",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8701,
+        "denoise": 0.8,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_05.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_06_d80",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8701,
+        "denoise": 0.8,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_06.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_left_walk_07_d80",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8701,
+        "denoise": 0.8,
+        "prompt": "Image 1 is a plain 3D mannequin showing the exact pose, body direction, size and position. Image 2 shows the target pixel-art style (a chibi hero sprite). Redraw the figure of image 1 as a single pixel-art game character sprite in the art style of image 2: chibi proportions with a large head, clean 1-pixel dark brown outline, soft cel shading with limited colours, small readable face. Keep exactly the same pose, the same facing direction (toward the left of the image), the same position, the same size and the same arm and leg positions as image 1. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Keep the plain flat blue-grey background of image 1. No text, no shadow on the ground, nothing else in the image.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_07.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    }
+  ]
+}

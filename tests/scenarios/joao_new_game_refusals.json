@@ -1,0 +1,62 @@
+{
+  "name": "joao_new_game_refusals",
+  "seed": 12345,
+  "hero": 0,
+  "answers": [
+    {
+      "expect": "app.title",
+      "choose": 1
+    },
+    {
+      "expect": "app.heroes",
+      "choose": 0
+    },
+    {
+      "expect": "confirm:ui:new_game.hero_confirm",
+      "choose": 0
+    },
+    {
+      "expect": "app.heroes",
+      "choose": 0
+    },
+    {
+      "expect": "confirm:ui:new_game.hero_confirm",
+      "choose": 1
+    },
+    {
+      "expect": "input_name:ui:new_game.name.0",
+      "text": "甲"
+    },
+    {
+      "expect": "input_name:ui:new_game.name.1",
+      "text": "乙"
+    },
+    {
+      "expect": "confirm:ui:new_game.name_confirm",
+      "choose": 0
+    },
+    {
+      "expect": "app.heroes",
+      "cancelled": true
+    },
+    {
+      "expect": "app.title",
+      "choose": 3
+    },
+    {
+      "expect": "confirm:ui:title.quit_confirm",
+      "choose": 1
+    }
+  ],
+  "checkpoints": [
+    {
+      "after": 8,
+      "digest": "a21dfc19d6e0ca35a51d0abf551d6ee78f5416d6a60ef7ae61a8739eac2c39da"
+    },
+    {
+      "after": 11,
+      "digest": "a21dfc19d6e0ca35a51d0abf551d6ee78f5416d6a60ef7ae61a8739eac2c39da"
+    }
+  ],
+  "data_version": "m2-957fb274e074ec9ad5361026"
+}

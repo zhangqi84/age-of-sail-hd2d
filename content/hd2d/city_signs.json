@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "note": "城市设施标识（用户 2026-10-19 选定方案 B 铁架挂牌；2026-10-20 用户要求改为 3D 低模，规格见 docs/art/sign-models.md），尺寸单位为米。挂点：门在立面上的水平中心（暂取人物站门位时两脚之间），墙面为挂牌那一列建筑的实际前沿；铁臂从挂点向右偏 side_offset_m，垂直伸出墙面，下面一根斜撑；离墙 out_from_wall_m 处铁臂下挂一根横条（crossbar），两段吊链从横条下垂，链下端吊环（rings，环面平行于牌面）套住牌板顶边；牌板是有厚度的木板（board，宽、高、厚），平行于墙、正面朝镜头（+z）。2026-10-20 用户验收时定“牌子放大”：牌板由 1.0×0.75 放大到 1.2×0.9（厚度不变），横条、吊链间距、吊环按 1.2 倍放大，板顶仍是 2.80、板底降到 1.90；挂点右偏由 1.25 加到 1.6，牌板内沿离门中心 1.0 米，不压门扇。设施门有石拱门框时（2026-10-27 用户：牌板压住门框右半边，门框看着偏一侧），挂点右偏加大到牌板内沿离门框外沿 frame_gap_m（门框半宽由城市几何给出）。牌面图 face.id（hd2d:city:sign_face:{key}，64×48）贴在正反两面，反面绕竖轴转 180° 所以不是镜像；牌板侧边用 materials.wood，铁件用 materials.iron，都按世界坐标平铺（一张 2 米）。缺牌面图时退回 icon.id、icon.fallback_id 的旧图标，缺材质时铁件用 arm.color、侧边用 board.edge_color。全部受光、投影，随主角与建筑一起半透明。",
+  "keys": ["market", "pub", "shipyard", "harbor", "lodge", "palace", "guild", "bank", "item_shop", "church", "church_islamic", "church_taoist", "fortune"],
+  "face": {"id": "hd2d:city:sign_face:{key}"},
+  "materials": {"wood": "hd2d:city:mat:sign_wood", "iron": "hd2d:city:mat:sign_iron"},
+  "icon": {"id": "hd2d:city:sign:{key}", "fallback_id": "ui:icon.facility.{key}", "size_px": 64, "pixels_per_meter": 64},
+  "hang": {
+    "side_offset_m": 1.6,
+    "frame_gap_m": 0.1,
+    "arm": {"height_m": 3.05, "length_m": 0.95, "thickness_m": 0.05, "color": "#2e2620"},
+    "brace": {"from_height_m": 2.55, "to_height_m": 3.05, "length_m": 0.75, "angle_rad": 0.6, "thickness_m": 0.035},
+    "chains": {"count": 2, "x_offsets_m": [-0.46, 0.46], "length_m": 0.18, "thickness_m": 0.02},
+    "crossbar": {"length_m": 1.2, "thickness_m": 0.04},
+    "rings": {"outer_diameter_m": 0.096, "section_m": 0.014},
+    "board": {"width_m": 1.2, "height_m": 0.9, "thickness_m": 0.05, "center_height_m": 2.35, "out_from_wall_m": 0.8, "cast_shadow": true, "edge_color": "#6b4a2c"}
+  }
+}

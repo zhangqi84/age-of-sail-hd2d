@@ -1,0 +1,117 @@
+{
+  "_comment": "单挑暗牌交锋界面新增件（铁盾、铜盾、力量、虚弱、破绽、先手旗），各 2 个种子，25700 起（#246）。由 art_source/ui/hd2d/duel_cards/make_jobs_clash.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "clash_shield_iron_a",
+      "params": {
+        "seed": 25700,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single small heater-shaped knight's shield badge for a high-end trading card game UI, seen straight from the front: dark forged iron with a cold grey sheen, a pointed bottom, a riveted rim and one horizontal iron band across the upper part, the large central area plain and empty for a number. isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "clash_shield_iron_b",
+      "params": {
+        "seed": 25701,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single small heater-shaped knight's shield badge for a high-end trading card game UI, seen straight from the front: dark forged iron with a cold grey sheen, a pointed bottom, a riveted rim and one horizontal iron band across the upper part, the large central area plain and empty for a number. isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "clash_shield_copper_a",
+      "params": {
+        "seed": 25702,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single small round buckler badge for a high-end trading card game UI, seen straight from the front: warm hammered copper with an orange sheen and a raised round central boss, a thin bronze rim, the area around the boss plain and empty for a number. isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "clash_shield_copper_b",
+      "params": {
+        "seed": 25703,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single small round buckler badge for a high-end trading card game UI, seen straight from the front: warm hammered copper with an orange sheen and a raised round central boss, a thin bronze rim, the area around the boss plain and empty for a number. isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "clash_strength_a",
+      "params": {
+        "seed": 25704,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single small round status emblem for a high-end trading card game UI: a dark smoky enamel disc framed by a thin polished bronze rim, with a clenched fist gripping a sword hilt embossed in raised aged brass relief in the center. isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "clash_strength_b",
+      "params": {
+        "seed": 25705,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single small round status emblem for a high-end trading card game UI: a dark smoky enamel disc framed by a thin polished bronze rim, with a clenched fist gripping a sword hilt embossed in raised aged brass relief in the center. isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "clash_weak_a",
+      "params": {
+        "seed": 25706,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single small round status emblem for a high-end trading card game UI: a dark smoky enamel disc framed by a thin polished bronze rim, with a sword blade broken in two embossed in raised aged brass relief in the center. isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "clash_weak_b",
+      "params": {
+        "seed": 25707,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single small round status emblem for a high-end trading card game UI: a dark smoky enamel disc framed by a thin polished bronze rim, with a sword blade broken in two embossed in raised aged brass relief in the center. isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "clash_vulnerable_a",
+      "params": {
+        "seed": 25708,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single small round status emblem for a high-end trading card game UI: a dark smoky enamel disc framed by a thin polished bronze rim, with a cracked breastplate with a jagged split embossed in raised aged brass relief in the center. isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "clash_vulnerable_b",
+      "params": {
+        "seed": 25709,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single small round status emblem for a high-end trading card game UI: a dark smoky enamel disc framed by a thin polished bronze rim, with a cracked breastplate with a jagged split embossed in raised aged brass relief in the center. isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "clash_priority_a",
+      "params": {
+        "seed": 25710,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single small red swallowtail pennant badge for a high-end trading card game UI, seen straight from the front: a short deep crimson cloth banner with a forked swallowtail bottom hanging from a small polished brass rod with round finials, the cloth face plain and empty for a single character. isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "clash_priority_b",
+      "params": {
+        "seed": 25711,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single small red swallowtail pennant badge for a high-end trading card game UI, seen straight from the front: a short deep crimson cloth banner with a forked swallowtail bottom hanging from a small polished brass rod with round finials, the cloth face plain and empty for a single character. isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    }
+  ]
+}

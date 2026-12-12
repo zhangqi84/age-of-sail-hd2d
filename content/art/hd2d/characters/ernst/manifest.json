@@ -1,0 +1,4268 @@
+{
+  "entity_key": "original:person:3",
+  "person_id": 3,
+  "slug": "ernst",
+  "art_set": "hd2d",
+  "canvas": [
+    66,
+    66
+  ],
+  "pixels_per_meter": 32,
+  "pixel_size": 0.03125,
+  "anchor": [
+    32.5,
+    57
+  ],
+  "anchor_convention": {
+    "x": "pixel-center coordinate; canvas geometric center32.5",
+    "y": "pixel-center baseline on grounded last opaque row57",
+    "grounded_last_opaque_y": 57,
+    "grounded_exclusive_bottom_edge_y": 58,
+    "airborne": "preserve source gaps; no paste to57"
+  },
+  "sprite_outline": {
+    "width": 1,
+    "rgb": [
+      66,
+      40,
+      21
+    ],
+    "mode": "inner8neighbor boundary"
+  },
+  "palette_file": "content/art/hd2d/characters/ernst/palette.json",
+  "palette_sha256": "d2d8acda46d9a4bdddc541bb7fbc37069f4da3d0b18f7e67f0d70a405396394c",
+  "palette_status": "joint_all68_shared_palette_verified",
+  "path_basis": "repository_root",
+  "states": {
+    "idle": {
+      "frames_per_direction": 1,
+      "frame_count": 8,
+      "hold": false,
+      "loop": "time",
+      "playback_driver": "time",
+      "timing_by_direction": {
+        "up": {
+          "frame_count": 1
+        },
+        "up_right": {
+          "frame_count": 1
+        },
+        "right": {
+          "frame_count": 1
+        },
+        "down_right": {
+          "frame_count": 1
+        },
+        "down": {
+          "frame_count": 1
+        },
+        "down_left": {
+          "frame_count": 1
+        },
+        "left": {
+          "frame_count": 1
+        },
+        "up_left": {
+          "frame_count": 1
+        }
+      },
+      "directions": [
+        {
+          "asset_key": "original:person:3:idle:up",
+          "file": "content/art/hd2d/characters/ernst/idle/up/frame_000.png",
+          "package_file": "idle/up/frame_000.png",
+          "sha256": "aea1c9b7e61d29f3fd18a449c82a5d892e3de8dabe9c2502a880181da4f2bdca",
+          "direction": "up",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:idle:up_right",
+          "file": "content/art/hd2d/characters/ernst/idle/up_right/frame_000.png",
+          "package_file": "idle/up_right/frame_000.png",
+          "sha256": "a8f4d98a4282f9a18c2d46bc14a98ea7a138c1ba261b846bf00471e3d1c6058e",
+          "direction": "up_right",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:idle:right",
+          "file": "content/art/hd2d/characters/ernst/idle/right/frame_000.png",
+          "package_file": "idle/right/frame_000.png",
+          "sha256": "9ab26718fa275df087f21759884d62d6a63af89b63ec47128ec440930a873d4a",
+          "direction": "right",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:idle:down_right",
+          "file": "content/art/hd2d/characters/ernst/idle/down_right/frame_000.png",
+          "package_file": "idle/down_right/frame_000.png",
+          "sha256": "b4029a3a0c48eb977375d979bd36c64ad43839f004d1377f8e4ca8d98b9d72af",
+          "direction": "down_right",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:idle:down",
+          "file": "content/art/hd2d/characters/ernst/idle/down/frame_000.png",
+          "package_file": "idle/down/frame_000.png",
+          "sha256": "871ca2c539cf67b44ffb9d5956f3de489998c0b5524c316800cc570217b0de56",
+          "direction": "down",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:idle:down_left",
+          "file": "content/art/hd2d/characters/ernst/idle/down_left/frame_000.png",
+          "package_file": "idle/down_left/frame_000.png",
+          "sha256": "7bb5da9da827ea5bd693490eed5d3cc70b376c8d2bba1bc09e8e0389e0f37ba4",
+          "direction": "down_left",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:idle:left",
+          "file": "content/art/hd2d/characters/ernst/idle/left/frame_000.png",
+          "package_file": "idle/left/frame_000.png",
+          "sha256": "929cfa379eb8c4ff71b69237c9468bf63bfef50b07acb554aef39d3815084548",
+          "direction": "left",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:idle:up_left",
+          "file": "content/art/hd2d/characters/ernst/idle/up_left/frame_000.png",
+          "package_file": "idle/up_left/frame_000.png",
+          "sha256": "2733cb4e7090cb725b9946e4af76d8887e3051a5eb09dae0ebff2458fa2b90b3",
+          "direction": "up_left",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        }
+      ]
+    },
+    "walk": {
+      "frames_per_direction": 12,
+      "frame_count": 96,
+      "hold": false,
+      "loop": "repeat",
+      "playback_driver": "distance (gait.motion_drive); fixed fps fallback; restart at frame 0 on turn",
+      "timing_by_direction": {
+        "up": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "up_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "down_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "down": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "down_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "up_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        }
+      },
+      "directions": [
+        {
+          "asset_key": "original:person:3:walk:up",
+          "file": "content/art/hd2d/characters/ernst/walk/up/frame_000.png",
+          "package_file": "walk/up/frame_000.png",
+          "sha256": "e8abcdd7651217f65bb4da8e99792705f29b8aed4d48beded09b03bc1d6aca6c",
+          "direction": "up",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up",
+          "file": "content/art/hd2d/characters/ernst/walk/up/frame_001.png",
+          "package_file": "walk/up/frame_001.png",
+          "sha256": "cbb2e31b3f7d1b15cf7db9d95e84de003145a0f3c4260bf558471da97c1d62c6",
+          "direction": "up",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up",
+          "file": "content/art/hd2d/characters/ernst/walk/up/frame_002.png",
+          "package_file": "walk/up/frame_002.png",
+          "sha256": "df9c55398d57d8fff84afd07c94ff9d078654e74475afdf1c51065b9ce3e71d9",
+          "direction": "up",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up",
+          "file": "content/art/hd2d/characters/ernst/walk/up/frame_003.png",
+          "package_file": "walk/up/frame_003.png",
+          "sha256": "7c5f3faa3defa34c1820402a255758d9c990c20ccede9a635a619fdf8d523d2c",
+          "direction": "up",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up",
+          "file": "content/art/hd2d/characters/ernst/walk/up/frame_004.png",
+          "package_file": "walk/up/frame_004.png",
+          "sha256": "e812103f9b9a2d0bd570d153972daecd73e082db2435a01ffe0e1bb32c5dc58d",
+          "direction": "up",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up",
+          "file": "content/art/hd2d/characters/ernst/walk/up/frame_005.png",
+          "package_file": "walk/up/frame_005.png",
+          "sha256": "ade6495314e0e081853d047f6edc40c04822d95f716b6b7df0de3eb592a31ae0",
+          "direction": "up",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up",
+          "file": "content/art/hd2d/characters/ernst/walk/up/frame_006.png",
+          "package_file": "walk/up/frame_006.png",
+          "sha256": "ca4e96d7d146b6d165a9684be2113b2023d393aa6d4b6e0d88fa8ca4677ba1c0",
+          "direction": "up",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up",
+          "file": "content/art/hd2d/characters/ernst/walk/up/frame_007.png",
+          "package_file": "walk/up/frame_007.png",
+          "sha256": "fc8ac9c587b30d1883e2983e6e9ccf49f9d796c4b267e863627e772a2ec61621",
+          "direction": "up",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up",
+          "file": "content/art/hd2d/characters/ernst/walk/up/frame_008.png",
+          "package_file": "walk/up/frame_008.png",
+          "sha256": "0169194b7bbcb832f113e2ca0d9c38a4bb9d979fed7d7e5c29e77a03438576b3",
+          "direction": "up",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up",
+          "file": "content/art/hd2d/characters/ernst/walk/up/frame_009.png",
+          "package_file": "walk/up/frame_009.png",
+          "sha256": "7480e7fb8ff67d659d2906abf68b7b83a5677ee048727725241a8b849e05a14a",
+          "direction": "up",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up",
+          "file": "content/art/hd2d/characters/ernst/walk/up/frame_010.png",
+          "package_file": "walk/up/frame_010.png",
+          "sha256": "aa03a89e3619b87c9c88272ee6facb0c5441ecbab8c6ef4166f71d5c1070ecb1",
+          "direction": "up",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up",
+          "file": "content/art/hd2d/characters/ernst/walk/up/frame_011.png",
+          "package_file": "walk/up/frame_011.png",
+          "sha256": "6e76633ef861e8a7919f07e7949811d56b30c71ac1d74a9f1426ee749dac6cdf",
+          "direction": "up",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_right",
+          "file": "content/art/hd2d/characters/ernst/walk/up_right/frame_000.png",
+          "package_file": "walk/up_right/frame_000.png",
+          "sha256": "5cd51ad6b905199c0e2f0d53ca960f6043e48b4ad73aed326fbd9ed24795c126",
+          "direction": "up_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_right",
+          "file": "content/art/hd2d/characters/ernst/walk/up_right/frame_001.png",
+          "package_file": "walk/up_right/frame_001.png",
+          "sha256": "31cb3bbf4c6f8af59371c9867867afaa58a01f8eeefd1495d26661a5cb76dc6e",
+          "direction": "up_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_right",
+          "file": "content/art/hd2d/characters/ernst/walk/up_right/frame_002.png",
+          "package_file": "walk/up_right/frame_002.png",
+          "sha256": "9ca0342ce2fdc8dea201b33ffff663f69b00b93873418827056c6ded7975d43f",
+          "direction": "up_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_right",
+          "file": "content/art/hd2d/characters/ernst/walk/up_right/frame_003.png",
+          "package_file": "walk/up_right/frame_003.png",
+          "sha256": "81ef81e95c19fcb0d375b86d6fb1fdfe10b88dbf8ee0fb5767e04c9cf7bbc758",
+          "direction": "up_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_right",
+          "file": "content/art/hd2d/characters/ernst/walk/up_right/frame_004.png",
+          "package_file": "walk/up_right/frame_004.png",
+          "sha256": "8a0fa294118b7d511eeefa7e989f9b3e16be357f51ea297da74282f5a8ef1466",
+          "direction": "up_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_right",
+          "file": "content/art/hd2d/characters/ernst/walk/up_right/frame_005.png",
+          "package_file": "walk/up_right/frame_005.png",
+          "sha256": "857db057c6c258e5fe7a729d7f2f6e957c51dbf49a99921c26e2b420bf3c0b2b",
+          "direction": "up_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_right",
+          "file": "content/art/hd2d/characters/ernst/walk/up_right/frame_006.png",
+          "package_file": "walk/up_right/frame_006.png",
+          "sha256": "bbaf8e5e79c7974db77eaa07317d33773c065b361d94d4ed1c802d3b05be80f3",
+          "direction": "up_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_right",
+          "file": "content/art/hd2d/characters/ernst/walk/up_right/frame_007.png",
+          "package_file": "walk/up_right/frame_007.png",
+          "sha256": "5fbf8948b8922f08ea94f229e9b4a32d474b60cb2dd7a2a59dd4d8ec81aab45b",
+          "direction": "up_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_right",
+          "file": "content/art/hd2d/characters/ernst/walk/up_right/frame_008.png",
+          "package_file": "walk/up_right/frame_008.png",
+          "sha256": "22f83adcb24d03c8ed39039348dd4add25c094bd2c1d561f9d0fd9a364f45798",
+          "direction": "up_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_right",
+          "file": "content/art/hd2d/characters/ernst/walk/up_right/frame_009.png",
+          "package_file": "walk/up_right/frame_009.png",
+          "sha256": "6604c2884a3338b39f07a09f6b9787db2bf62b87dbabc7ca1adecb93bfeeea91",
+          "direction": "up_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_right",
+          "file": "content/art/hd2d/characters/ernst/walk/up_right/frame_010.png",
+          "package_file": "walk/up_right/frame_010.png",
+          "sha256": "15b7de1dfba4dcc97e0aef666e75201ea926d71253154d9d319b5eee5be6c9a2",
+          "direction": "up_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_right",
+          "file": "content/art/hd2d/characters/ernst/walk/up_right/frame_011.png",
+          "package_file": "walk/up_right/frame_011.png",
+          "sha256": "6f4c47d6e9b9f59208444b363fd2a8a729a1d519c0dd19c62ca8ecbe17edb3ec",
+          "direction": "up_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:right",
+          "file": "content/art/hd2d/characters/ernst/walk/right/frame_000.png",
+          "package_file": "walk/right/frame_000.png",
+          "sha256": "c1812590bd1b425f51b0111d1755b9ae2ff50d71808508637723bbcf51da29a9",
+          "direction": "right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:right",
+          "file": "content/art/hd2d/characters/ernst/walk/right/frame_001.png",
+          "package_file": "walk/right/frame_001.png",
+          "sha256": "c0235989836cef03b546c3d3744ab7d600e0c9894cbc275bda27ad9c26463e12",
+          "direction": "right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:right",
+          "file": "content/art/hd2d/characters/ernst/walk/right/frame_002.png",
+          "package_file": "walk/right/frame_002.png",
+          "sha256": "1b74f0a9d08fc773c6816208053f51b8e8a7dfb65f173655abbb35bc493d99c0",
+          "direction": "right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:right",
+          "file": "content/art/hd2d/characters/ernst/walk/right/frame_003.png",
+          "package_file": "walk/right/frame_003.png",
+          "sha256": "735f4e9b896889a04696c6eb8013c0602b0457aef02d9a66d45708d042bd70a4",
+          "direction": "right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:right",
+          "file": "content/art/hd2d/characters/ernst/walk/right/frame_004.png",
+          "package_file": "walk/right/frame_004.png",
+          "sha256": "1895457eea318bc368888da58a1db31ddfac269d659657b4ea98543562afc3af",
+          "direction": "right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:right",
+          "file": "content/art/hd2d/characters/ernst/walk/right/frame_005.png",
+          "package_file": "walk/right/frame_005.png",
+          "sha256": "204873a99107d684aa9ffd7ab8a6db03e28133b89ddf39901409a8d2129a4824",
+          "direction": "right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:right",
+          "file": "content/art/hd2d/characters/ernst/walk/right/frame_006.png",
+          "package_file": "walk/right/frame_006.png",
+          "sha256": "5a3d2f5d86eb431a07791c1074e40fe005b32994191b94f7eab9a3b0107d17d4",
+          "direction": "right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:right",
+          "file": "content/art/hd2d/characters/ernst/walk/right/frame_007.png",
+          "package_file": "walk/right/frame_007.png",
+          "sha256": "b5f33a8a6cf928e60935d1bb944b741c00dae55e7124e79a2329c4ab410275f1",
+          "direction": "right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:right",
+          "file": "content/art/hd2d/characters/ernst/walk/right/frame_008.png",
+          "package_file": "walk/right/frame_008.png",
+          "sha256": "d32777013700f458b0c91839708b0b8efb9665157778189b1cb9e2ec6dc2c1b0",
+          "direction": "right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:right",
+          "file": "content/art/hd2d/characters/ernst/walk/right/frame_009.png",
+          "package_file": "walk/right/frame_009.png",
+          "sha256": "5ffe4e0b4c5265ccfef99f97064455124aff4d6297c7f5f90e6112b9ff994374",
+          "direction": "right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:right",
+          "file": "content/art/hd2d/characters/ernst/walk/right/frame_010.png",
+          "package_file": "walk/right/frame_010.png",
+          "sha256": "fd6c5babe0a6f932db145a7c0ddd7b777b81772e381b86f35ad537ca20c5159d",
+          "direction": "right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:right",
+          "file": "content/art/hd2d/characters/ernst/walk/right/frame_011.png",
+          "package_file": "walk/right/frame_011.png",
+          "sha256": "9c3184d771f85b84a722749cd7c1cb4679e7e65477ed98988568f8fbedc95108",
+          "direction": "right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_right",
+          "file": "content/art/hd2d/characters/ernst/walk/down_right/frame_000.png",
+          "package_file": "walk/down_right/frame_000.png",
+          "sha256": "da2eba6af37353f44e741be7b6ba5600eb60e11b6915b8b017ff34da0e1c505b",
+          "direction": "down_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_right",
+          "file": "content/art/hd2d/characters/ernst/walk/down_right/frame_001.png",
+          "package_file": "walk/down_right/frame_001.png",
+          "sha256": "dc7a264e0e1915c02b7fee4a59ba8e5c8d42c4958f6d41c28f91509e78cffa09",
+          "direction": "down_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_right",
+          "file": "content/art/hd2d/characters/ernst/walk/down_right/frame_002.png",
+          "package_file": "walk/down_right/frame_002.png",
+          "sha256": "cf756cba300ef21f5ea8fb134cdf12b9cb60cec7e2695f05b3fa1e1dc6a862e5",
+          "direction": "down_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_right",
+          "file": "content/art/hd2d/characters/ernst/walk/down_right/frame_003.png",
+          "package_file": "walk/down_right/frame_003.png",
+          "sha256": "d4cfbb3e0e56cfc4551d63d04b849b10f7b942b2e22ecaa8f6af326f01a700f4",
+          "direction": "down_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_right",
+          "file": "content/art/hd2d/characters/ernst/walk/down_right/frame_004.png",
+          "package_file": "walk/down_right/frame_004.png",
+          "sha256": "c4c494c5be530dc882335b2a16d760a8ab2207ac839a5551d5664d28180f1c6b",
+          "direction": "down_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_right",
+          "file": "content/art/hd2d/characters/ernst/walk/down_right/frame_005.png",
+          "package_file": "walk/down_right/frame_005.png",
+          "sha256": "a6bf9cdf34b689020851c47dd9ceca0645ed146c328731c2afe244a25b24bb34",
+          "direction": "down_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_right",
+          "file": "content/art/hd2d/characters/ernst/walk/down_right/frame_006.png",
+          "package_file": "walk/down_right/frame_006.png",
+          "sha256": "7104b09edcd2e6d5580dd5a1770359ef7b716cffd05bd5060f81b02fac7c56bc",
+          "direction": "down_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_right",
+          "file": "content/art/hd2d/characters/ernst/walk/down_right/frame_007.png",
+          "package_file": "walk/down_right/frame_007.png",
+          "sha256": "407e0cdd790244cf384b9ac51320ae2fbee2a483893fede9222b2db910fabbe0",
+          "direction": "down_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_right",
+          "file": "content/art/hd2d/characters/ernst/walk/down_right/frame_008.png",
+          "package_file": "walk/down_right/frame_008.png",
+          "sha256": "52530db4643248b172380aeff0ec5e64d461ba2202f67eccc90c5e3f615eeab9",
+          "direction": "down_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_right",
+          "file": "content/art/hd2d/characters/ernst/walk/down_right/frame_009.png",
+          "package_file": "walk/down_right/frame_009.png",
+          "sha256": "ceffd140421f05e4936dfe1791be527f9ebb47d757ba20d5869347657ac52226",
+          "direction": "down_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_right",
+          "file": "content/art/hd2d/characters/ernst/walk/down_right/frame_010.png",
+          "package_file": "walk/down_right/frame_010.png",
+          "sha256": "4fc913d3defb537f197a8bab31f45ca22210e7f717de2ffc7d000be0b682f6e6",
+          "direction": "down_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_right",
+          "file": "content/art/hd2d/characters/ernst/walk/down_right/frame_011.png",
+          "package_file": "walk/down_right/frame_011.png",
+          "sha256": "8bb3867eef70f14f1f927ed747d16146b11d045faed71fe82faad11cb2b8be98",
+          "direction": "down_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down",
+          "file": "content/art/hd2d/characters/ernst/walk/down/frame_000.png",
+          "package_file": "walk/down/frame_000.png",
+          "sha256": "1bb687c0ee0d6b5c191763819908d639790806d1b5c86e79e7486519de093d5b",
+          "direction": "down",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down",
+          "file": "content/art/hd2d/characters/ernst/walk/down/frame_001.png",
+          "package_file": "walk/down/frame_001.png",
+          "sha256": "6ad97655a551f7643206854f626dff27d9f0f5303ffd97ce2a1f8e8ddd7fea5d",
+          "direction": "down",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down",
+          "file": "content/art/hd2d/characters/ernst/walk/down/frame_002.png",
+          "package_file": "walk/down/frame_002.png",
+          "sha256": "3b4f28cc9db552b6162bfa254cde569d9fbc3f73217391a6200b5de6354bfe78",
+          "direction": "down",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down",
+          "file": "content/art/hd2d/characters/ernst/walk/down/frame_003.png",
+          "package_file": "walk/down/frame_003.png",
+          "sha256": "1c482197ee61419fe4d943cc5c0a0a1e857e8c955a9ffbe80111b722102d7a57",
+          "direction": "down",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down",
+          "file": "content/art/hd2d/characters/ernst/walk/down/frame_004.png",
+          "package_file": "walk/down/frame_004.png",
+          "sha256": "f5788f6fef664b47dce9416a0669bdf99e41e8d0c94f41338e3c5db3bbc777b4",
+          "direction": "down",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down",
+          "file": "content/art/hd2d/characters/ernst/walk/down/frame_005.png",
+          "package_file": "walk/down/frame_005.png",
+          "sha256": "dda38fd69c150489001e8c67badc54772ca61477fc2259564c86ce01a198f200",
+          "direction": "down",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down",
+          "file": "content/art/hd2d/characters/ernst/walk/down/frame_006.png",
+          "package_file": "walk/down/frame_006.png",
+          "sha256": "bb7f9bb21f9c03de63b91afc018c4f1ea6cbf6b4eca9bb6cedd0fefbd43703bb",
+          "direction": "down",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down",
+          "file": "content/art/hd2d/characters/ernst/walk/down/frame_007.png",
+          "package_file": "walk/down/frame_007.png",
+          "sha256": "d2723231c086feef775d86a5649eabcb4bd050fb926dae56df6bdbe18aee46f8",
+          "direction": "down",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down",
+          "file": "content/art/hd2d/characters/ernst/walk/down/frame_008.png",
+          "package_file": "walk/down/frame_008.png",
+          "sha256": "226cbfd3bc91e77887a6d81715a3298be9edf6c42cb78208150e88788da29e29",
+          "direction": "down",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down",
+          "file": "content/art/hd2d/characters/ernst/walk/down/frame_009.png",
+          "package_file": "walk/down/frame_009.png",
+          "sha256": "81c3200af52e34f97bb5853186ac25dd1dae6fc0d16ae5f49056ed2746fbf09a",
+          "direction": "down",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down",
+          "file": "content/art/hd2d/characters/ernst/walk/down/frame_010.png",
+          "package_file": "walk/down/frame_010.png",
+          "sha256": "d2b80effb44983ac7cf1c834dfe17bce237f3922a3fd4cf64a50cfa8d912acba",
+          "direction": "down",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down",
+          "file": "content/art/hd2d/characters/ernst/walk/down/frame_011.png",
+          "package_file": "walk/down/frame_011.png",
+          "sha256": "bd451d140766028d1caf70edbf34f2df9bc1d113fbfe466519b4ef4b85c11c4a",
+          "direction": "down",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_left",
+          "file": "content/art/hd2d/characters/ernst/walk/down_left/frame_000.png",
+          "package_file": "walk/down_left/frame_000.png",
+          "sha256": "1beef2dea17c105180d95232a860f4b55ca2e5c2c9420fbf4e202dd95e8a01a8",
+          "direction": "down_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_left",
+          "file": "content/art/hd2d/characters/ernst/walk/down_left/frame_001.png",
+          "package_file": "walk/down_left/frame_001.png",
+          "sha256": "941ac5f85dfd23cdd2cbefa35ea82aa7f4f7d8d06c057432d34cefd7c85841f0",
+          "direction": "down_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_left",
+          "file": "content/art/hd2d/characters/ernst/walk/down_left/frame_002.png",
+          "package_file": "walk/down_left/frame_002.png",
+          "sha256": "f9072d89fd70c3ac188cb2239d9badcda3cd1c8de8043c93d5de277a19411441",
+          "direction": "down_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_left",
+          "file": "content/art/hd2d/characters/ernst/walk/down_left/frame_003.png",
+          "package_file": "walk/down_left/frame_003.png",
+          "sha256": "b438a049ace7698c8ebc5a04469e8418f61d85a7865a28e38516782d509b13d9",
+          "direction": "down_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_left",
+          "file": "content/art/hd2d/characters/ernst/walk/down_left/frame_004.png",
+          "package_file": "walk/down_left/frame_004.png",
+          "sha256": "db6f6744b2725d6da81fc615eab40febc240f89bd23b238862551d065f19413b",
+          "direction": "down_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_left",
+          "file": "content/art/hd2d/characters/ernst/walk/down_left/frame_005.png",
+          "package_file": "walk/down_left/frame_005.png",
+          "sha256": "a8e2cec98371f391c4def37846548f026f58c472e95577dc3c80f083acc40045",
+          "direction": "down_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_left",
+          "file": "content/art/hd2d/characters/ernst/walk/down_left/frame_006.png",
+          "package_file": "walk/down_left/frame_006.png",
+          "sha256": "088a44502f9ba19909728b08289da6b174088bd0205d54e7c8f9b0e5b44c673d",
+          "direction": "down_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_left",
+          "file": "content/art/hd2d/characters/ernst/walk/down_left/frame_007.png",
+          "package_file": "walk/down_left/frame_007.png",
+          "sha256": "5a54bf980995608499241138aeb5bfdb466dc09a7e4e910d9f491b235276cab0",
+          "direction": "down_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_left",
+          "file": "content/art/hd2d/characters/ernst/walk/down_left/frame_008.png",
+          "package_file": "walk/down_left/frame_008.png",
+          "sha256": "b55312077098822d3a79072ef8062c1d5dab6107bb453606647989d92043bc1d",
+          "direction": "down_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_left",
+          "file": "content/art/hd2d/characters/ernst/walk/down_left/frame_009.png",
+          "package_file": "walk/down_left/frame_009.png",
+          "sha256": "e08f755cfe142a791d73aeada6b9e8fec3b32c13e7cf6cc79c9d33380edcde2f",
+          "direction": "down_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_left",
+          "file": "content/art/hd2d/characters/ernst/walk/down_left/frame_010.png",
+          "package_file": "walk/down_left/frame_010.png",
+          "sha256": "803a4b5d3b4fc2ab51cf181b4c3cff93454a1ec7bfaa5e81445aae0a7cf70be3",
+          "direction": "down_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:down_left",
+          "file": "content/art/hd2d/characters/ernst/walk/down_left/frame_011.png",
+          "package_file": "walk/down_left/frame_011.png",
+          "sha256": "712067f8e6feb6223a9aa8fda9311a22d37381403f26e450b21131b08bb115d2",
+          "direction": "down_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:left",
+          "file": "content/art/hd2d/characters/ernst/walk/left/frame_000.png",
+          "package_file": "walk/left/frame_000.png",
+          "sha256": "0eeefcf6c72c058ace7e8998496182ef536c6fb0dd8d8934f13507f21203c833",
+          "direction": "left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:left",
+          "file": "content/art/hd2d/characters/ernst/walk/left/frame_001.png",
+          "package_file": "walk/left/frame_001.png",
+          "sha256": "2ce43cc3040a2c43e43b3ff39c141487f94c6f8e07cd7a09140651716d4aeda2",
+          "direction": "left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:left",
+          "file": "content/art/hd2d/characters/ernst/walk/left/frame_002.png",
+          "package_file": "walk/left/frame_002.png",
+          "sha256": "fc8b2aab72b11cf5c61ad3513a8c0da7a43b7081547855b1a22ac3800b9b61ae",
+          "direction": "left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:left",
+          "file": "content/art/hd2d/characters/ernst/walk/left/frame_003.png",
+          "package_file": "walk/left/frame_003.png",
+          "sha256": "2099fa8cfb1256ef07096fce891ed66a6825d7fc4a414d652b5c78e90ec9514a",
+          "direction": "left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:left",
+          "file": "content/art/hd2d/characters/ernst/walk/left/frame_004.png",
+          "package_file": "walk/left/frame_004.png",
+          "sha256": "13ee37fc1fb5072b068c04c3f96c849f7972891c407adc263290bb46b3925205",
+          "direction": "left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:left",
+          "file": "content/art/hd2d/characters/ernst/walk/left/frame_005.png",
+          "package_file": "walk/left/frame_005.png",
+          "sha256": "2eee451170136922f61d81ca86a96cfcbfbe525b8d3d50dda0db29880909f061",
+          "direction": "left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:left",
+          "file": "content/art/hd2d/characters/ernst/walk/left/frame_006.png",
+          "package_file": "walk/left/frame_006.png",
+          "sha256": "2da4797835146d75c25067c77235257d2be5f524e1476e0ae7a16eef277ca736",
+          "direction": "left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:left",
+          "file": "content/art/hd2d/characters/ernst/walk/left/frame_007.png",
+          "package_file": "walk/left/frame_007.png",
+          "sha256": "c621a9eff25331f7f672da18f021ee5c0c26e9e3213848e4c6fb89fbc44201c8",
+          "direction": "left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:left",
+          "file": "content/art/hd2d/characters/ernst/walk/left/frame_008.png",
+          "package_file": "walk/left/frame_008.png",
+          "sha256": "281774bf8cd90495bedb9c966d0d1217a4fd5ca94e5c2315d905abbfb5f1e66e",
+          "direction": "left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:left",
+          "file": "content/art/hd2d/characters/ernst/walk/left/frame_009.png",
+          "package_file": "walk/left/frame_009.png",
+          "sha256": "f8315f78f3b6e80d3ffc675fc617675499106bb74bb8a0a65a24489a5a2a7bd3",
+          "direction": "left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:left",
+          "file": "content/art/hd2d/characters/ernst/walk/left/frame_010.png",
+          "package_file": "walk/left/frame_010.png",
+          "sha256": "aab2097d8bc08c9730d100abc13313c1d602ec871c0f8be853d899ca38d9eb85",
+          "direction": "left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:left",
+          "file": "content/art/hd2d/characters/ernst/walk/left/frame_011.png",
+          "package_file": "walk/left/frame_011.png",
+          "sha256": "44091db67866d47dfb86295054129158f25ed4172b3e39859ca42facf0f54e0e",
+          "direction": "left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_left",
+          "file": "content/art/hd2d/characters/ernst/walk/up_left/frame_000.png",
+          "package_file": "walk/up_left/frame_000.png",
+          "sha256": "3efad93caa90102c6905bc1afa917a8895cdd133db869a1eac6f104b2b53f59a",
+          "direction": "up_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_left",
+          "file": "content/art/hd2d/characters/ernst/walk/up_left/frame_001.png",
+          "package_file": "walk/up_left/frame_001.png",
+          "sha256": "c606e1a8a90679a6d29d517a307b0e4311f43313069c6c6dd9a4296689c7fca5",
+          "direction": "up_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_left",
+          "file": "content/art/hd2d/characters/ernst/walk/up_left/frame_002.png",
+          "package_file": "walk/up_left/frame_002.png",
+          "sha256": "666aa4eaba0c475f466f223db6ff52c1623d593f68ddf8ba960652036fbd42c7",
+          "direction": "up_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_left",
+          "file": "content/art/hd2d/characters/ernst/walk/up_left/frame_003.png",
+          "package_file": "walk/up_left/frame_003.png",
+          "sha256": "bf17dc60f4c34948cc6e8117eb87da762024c3d2092e829fd1579775b1c12132",
+          "direction": "up_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_left",
+          "file": "content/art/hd2d/characters/ernst/walk/up_left/frame_004.png",
+          "package_file": "walk/up_left/frame_004.png",
+          "sha256": "eef1291abd7e7b0b6e3ee641d812100e8b9cb38cb7257ce48ef4ac715aecb508",
+          "direction": "up_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_left",
+          "file": "content/art/hd2d/characters/ernst/walk/up_left/frame_005.png",
+          "package_file": "walk/up_left/frame_005.png",
+          "sha256": "db3bcf0e55e0cdc998f8631bcf02f23d36d0854e1ce8d00da8c793936cf80acd",
+          "direction": "up_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_left",
+          "file": "content/art/hd2d/characters/ernst/walk/up_left/frame_006.png",
+          "package_file": "walk/up_left/frame_006.png",
+          "sha256": "fc9c9d6a269007a35cb1578e9994959077d01bbe8c76aaf846c73388f92a1e65",
+          "direction": "up_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_left",
+          "file": "content/art/hd2d/characters/ernst/walk/up_left/frame_007.png",
+          "package_file": "walk/up_left/frame_007.png",
+          "sha256": "4b23e6d39baa10954bc8971e31c9f3b6e565005985219a77e49526245af4d65e",
+          "direction": "up_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_left",
+          "file": "content/art/hd2d/characters/ernst/walk/up_left/frame_008.png",
+          "package_file": "walk/up_left/frame_008.png",
+          "sha256": "c3f0cf7445c37fcb66ed91a90920951791f1da5b31659f361509528286961db4",
+          "direction": "up_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_left",
+          "file": "content/art/hd2d/characters/ernst/walk/up_left/frame_009.png",
+          "package_file": "walk/up_left/frame_009.png",
+          "sha256": "b78c91852a6e66648a8179070eed6240b51b8ffa2efe7146c9a2871070bad9b8",
+          "direction": "up_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_left",
+          "file": "content/art/hd2d/characters/ernst/walk/up_left/frame_010.png",
+          "package_file": "walk/up_left/frame_010.png",
+          "sha256": "6dd054a64b1bc8815e1c0afba6444c7d34299b403ec234346497cd648b1fcf38",
+          "direction": "up_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:walk:up_left",
+          "file": "content/art/hd2d/characters/ernst/walk/up_left/frame_011.png",
+          "package_file": "walk/up_left/frame_011.png",
+          "sha256": "281fee5e7b560025bc7587d779631cee97ea353a2933f83b00dfdb4717a1aa94",
+          "direction": "up_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        }
+      ]
+    },
+    "run": {
+      "frames_per_direction": 12,
+      "frame_count": 96,
+      "hold": false,
+      "loop": "repeat",
+      "playback_driver": "distance (gait.motion_drive); fixed fps fallback; restart at frame 0 on turn",
+      "timing_by_direction": {
+        "up": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "up_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "down_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "down": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "down_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "up_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        }
+      },
+      "directions": [
+        {
+          "asset_key": "original:person:3:run:up",
+          "file": "content/art/hd2d/characters/ernst/run/up/frame_000.png",
+          "package_file": "run/up/frame_000.png",
+          "sha256": "ff551579f52dd78a311f70f292646489b995a267c8b87136d78a55fc9b8be1be",
+          "direction": "up",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up",
+          "file": "content/art/hd2d/characters/ernst/run/up/frame_001.png",
+          "package_file": "run/up/frame_001.png",
+          "sha256": "26c479bc9e60b09e5eaff42216e4fc91efc81924ab6bf59d9861e1f2dbc109f0",
+          "direction": "up",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up",
+          "file": "content/art/hd2d/characters/ernst/run/up/frame_002.png",
+          "package_file": "run/up/frame_002.png",
+          "sha256": "24b56bb6ee964b9302424202aee5518ca95b950164650b2932cf589896b31ba7",
+          "direction": "up",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up",
+          "file": "content/art/hd2d/characters/ernst/run/up/frame_003.png",
+          "package_file": "run/up/frame_003.png",
+          "sha256": "f735af618bdff307551d7faa02e524226622b783ae165502081566b64a35df3c",
+          "direction": "up",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up",
+          "file": "content/art/hd2d/characters/ernst/run/up/frame_004.png",
+          "package_file": "run/up/frame_004.png",
+          "sha256": "8b5c8c3836b30bd36e159b440b90beb7b75d3a750c0ee2fbcd29d731e14693c4",
+          "direction": "up",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up",
+          "file": "content/art/hd2d/characters/ernst/run/up/frame_005.png",
+          "package_file": "run/up/frame_005.png",
+          "sha256": "2045a2b15be6f0e40d1a1b199e5a1f94ebb1b6733d2806dc25ad6207e8114f7e",
+          "direction": "up",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up",
+          "file": "content/art/hd2d/characters/ernst/run/up/frame_006.png",
+          "package_file": "run/up/frame_006.png",
+          "sha256": "846b84ef83412f5c1cd110f2e72e5d42f0fb2bf96156b931e6c85ebb16ff95d1",
+          "direction": "up",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up",
+          "file": "content/art/hd2d/characters/ernst/run/up/frame_007.png",
+          "package_file": "run/up/frame_007.png",
+          "sha256": "578762e434c6b6f774d006ade6b568a33973e63ce71933429426dd6b8c8b936f",
+          "direction": "up",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up",
+          "file": "content/art/hd2d/characters/ernst/run/up/frame_008.png",
+          "package_file": "run/up/frame_008.png",
+          "sha256": "b25b30b6b7d9eaadfbaf89ccae1a092e0dd0f90ca3ec99dcea31e858a358c125",
+          "direction": "up",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up",
+          "file": "content/art/hd2d/characters/ernst/run/up/frame_009.png",
+          "package_file": "run/up/frame_009.png",
+          "sha256": "fdff1557111e35f35025c08ec75942df29fb16026442f2cecf03d85b8e61a90f",
+          "direction": "up",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up",
+          "file": "content/art/hd2d/characters/ernst/run/up/frame_010.png",
+          "package_file": "run/up/frame_010.png",
+          "sha256": "185c922b0548cf45c9c5fd0bb553017b8f47e7350bfe8bb987f77309edaecc18",
+          "direction": "up",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up",
+          "file": "content/art/hd2d/characters/ernst/run/up/frame_011.png",
+          "package_file": "run/up/frame_011.png",
+          "sha256": "8ec331399c99022130f8bbab5d39e4bcb38f0360f0c14635ecedb9898f2e2d24",
+          "direction": "up",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_right",
+          "file": "content/art/hd2d/characters/ernst/run/up_right/frame_000.png",
+          "package_file": "run/up_right/frame_000.png",
+          "sha256": "7c31ff7073bbf0ad43939068add07bba40cfd06cd428ef71ec7a6ff31a63fa2d",
+          "direction": "up_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_right",
+          "file": "content/art/hd2d/characters/ernst/run/up_right/frame_001.png",
+          "package_file": "run/up_right/frame_001.png",
+          "sha256": "2ff3de61bba167a1d88f855f57984338e14a3a6059a97aee2d3f56b3376edaf4",
+          "direction": "up_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_right",
+          "file": "content/art/hd2d/characters/ernst/run/up_right/frame_002.png",
+          "package_file": "run/up_right/frame_002.png",
+          "sha256": "6ae51a3dddd2ed2936c5c241641020ffd5883e2f248c07071379e2ef406af3da",
+          "direction": "up_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_right",
+          "file": "content/art/hd2d/characters/ernst/run/up_right/frame_003.png",
+          "package_file": "run/up_right/frame_003.png",
+          "sha256": "56b6984103c7933e699864f4e3bbf508cc7f3753189a75dacf11d329d56b18cf",
+          "direction": "up_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_right",
+          "file": "content/art/hd2d/characters/ernst/run/up_right/frame_004.png",
+          "package_file": "run/up_right/frame_004.png",
+          "sha256": "6d5459f27fa113608208598b38840f375316af6ea48481b7782079c14dfa8edb",
+          "direction": "up_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_right",
+          "file": "content/art/hd2d/characters/ernst/run/up_right/frame_005.png",
+          "package_file": "run/up_right/frame_005.png",
+          "sha256": "4ef1fc411330d11d3722825089ebdafe8b14793b3836d6ee49c3624d74484b41",
+          "direction": "up_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_right",
+          "file": "content/art/hd2d/characters/ernst/run/up_right/frame_006.png",
+          "package_file": "run/up_right/frame_006.png",
+          "sha256": "49716c4ddb9a0cc4f7c8cc8f82799f80d3c399c49b0a0eb33e61a62c6008719e",
+          "direction": "up_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_right",
+          "file": "content/art/hd2d/characters/ernst/run/up_right/frame_007.png",
+          "package_file": "run/up_right/frame_007.png",
+          "sha256": "c8a7a62e898f4f2f053d4632d12f42b61b2e900824e1dead89e959b1ac022f88",
+          "direction": "up_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_right",
+          "file": "content/art/hd2d/characters/ernst/run/up_right/frame_008.png",
+          "package_file": "run/up_right/frame_008.png",
+          "sha256": "61a78dc58981ae644ac68f685e819aa7691cf15e01d4b196482700f7e4548060",
+          "direction": "up_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_right",
+          "file": "content/art/hd2d/characters/ernst/run/up_right/frame_009.png",
+          "package_file": "run/up_right/frame_009.png",
+          "sha256": "2fa39c70593445b0c9d08036ffd52b879f2a30b84734a26065e0cc23d11f17e6",
+          "direction": "up_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_right",
+          "file": "content/art/hd2d/characters/ernst/run/up_right/frame_010.png",
+          "package_file": "run/up_right/frame_010.png",
+          "sha256": "7d504988ebac185b74177d380d2b61177e143682fba150340a8a39924c451753",
+          "direction": "up_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_right",
+          "file": "content/art/hd2d/characters/ernst/run/up_right/frame_011.png",
+          "package_file": "run/up_right/frame_011.png",
+          "sha256": "5bb7c94eec1720360f75b2802a54d32a995dd94cdf71c65aa37646786cfc4cb9",
+          "direction": "up_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:right",
+          "file": "content/art/hd2d/characters/ernst/run/right/frame_000.png",
+          "package_file": "run/right/frame_000.png",
+          "sha256": "101d803935db5f381fcf2e3c616b05ff22b8536d79ef848483281e652b40a07d",
+          "direction": "right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:right",
+          "file": "content/art/hd2d/characters/ernst/run/right/frame_001.png",
+          "package_file": "run/right/frame_001.png",
+          "sha256": "1375e2def3f1ba921a73838f14dc739d0600d1a14eee4cd8dfdf4d7d720865f5",
+          "direction": "right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:right",
+          "file": "content/art/hd2d/characters/ernst/run/right/frame_002.png",
+          "package_file": "run/right/frame_002.png",
+          "sha256": "db9b9a6e17a34ccb3a047e5008aa1e64cb65edeca933be85d5d370fbc7da1cf1",
+          "direction": "right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:right",
+          "file": "content/art/hd2d/characters/ernst/run/right/frame_003.png",
+          "package_file": "run/right/frame_003.png",
+          "sha256": "48dfd0cb461885f71cdc5f4554f4584fa992c98a105ebd56d65fd94989aedbe2",
+          "direction": "right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:right",
+          "file": "content/art/hd2d/characters/ernst/run/right/frame_004.png",
+          "package_file": "run/right/frame_004.png",
+          "sha256": "7fdad0e752d50ff109a95dedd5eda3adc5d15459e31089428b2a1e51f32891d4",
+          "direction": "right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:right",
+          "file": "content/art/hd2d/characters/ernst/run/right/frame_005.png",
+          "package_file": "run/right/frame_005.png",
+          "sha256": "f2e745a7ef48541fd2160033bfa1f8664515907b1429bd2f69f51befd8dfb9ab",
+          "direction": "right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:right",
+          "file": "content/art/hd2d/characters/ernst/run/right/frame_006.png",
+          "package_file": "run/right/frame_006.png",
+          "sha256": "7cdbfd6f4187a30c2a35cdd1356453bce684e19f43c72d15abb1ece5262652dc",
+          "direction": "right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:right",
+          "file": "content/art/hd2d/characters/ernst/run/right/frame_007.png",
+          "package_file": "run/right/frame_007.png",
+          "sha256": "82dfb9312fd9be218d5a881b12f5e0c4fe71da03708ee034f208c69c53d9697f",
+          "direction": "right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:right",
+          "file": "content/art/hd2d/characters/ernst/run/right/frame_008.png",
+          "package_file": "run/right/frame_008.png",
+          "sha256": "c9dc874bdf65085456bdd9bdabca8b3f2dcd2f7f5e131cd80451f60534b060f6",
+          "direction": "right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:right",
+          "file": "content/art/hd2d/characters/ernst/run/right/frame_009.png",
+          "package_file": "run/right/frame_009.png",
+          "sha256": "b9109497b630f2423e52af6fe2c76ce8afe56fde040ae462b0519715c1764f14",
+          "direction": "right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:right",
+          "file": "content/art/hd2d/characters/ernst/run/right/frame_010.png",
+          "package_file": "run/right/frame_010.png",
+          "sha256": "e184319cce0ae0e3aaa60a1ef2402a61316f3a237bd4f77635647d8c7cb56133",
+          "direction": "right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:right",
+          "file": "content/art/hd2d/characters/ernst/run/right/frame_011.png",
+          "package_file": "run/right/frame_011.png",
+          "sha256": "a4a7a7c6f4fbe605cc2a0ffbfb5d899ed5836683c25fa87448d2993285b4961b",
+          "direction": "right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_right",
+          "file": "content/art/hd2d/characters/ernst/run/down_right/frame_000.png",
+          "package_file": "run/down_right/frame_000.png",
+          "sha256": "7b5b56d531acbb4ecbb3c41e88815c5a42811a9e1f0198549161ee16ca3f42be",
+          "direction": "down_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_right",
+          "file": "content/art/hd2d/characters/ernst/run/down_right/frame_001.png",
+          "package_file": "run/down_right/frame_001.png",
+          "sha256": "0d87e72c26cd20323392135b77b88fcbaf183f54c9432735b8d42bbaba2b574d",
+          "direction": "down_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_right",
+          "file": "content/art/hd2d/characters/ernst/run/down_right/frame_002.png",
+          "package_file": "run/down_right/frame_002.png",
+          "sha256": "59c9b619a4d406805012a0e50e4015dd5c60beb1693b8a80c3012942c033c29a",
+          "direction": "down_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_right",
+          "file": "content/art/hd2d/characters/ernst/run/down_right/frame_003.png",
+          "package_file": "run/down_right/frame_003.png",
+          "sha256": "b7bd8cee3d67242562723f3c63c2bb6e35983b30508ab4556ecd340773fa0767",
+          "direction": "down_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_right",
+          "file": "content/art/hd2d/characters/ernst/run/down_right/frame_004.png",
+          "package_file": "run/down_right/frame_004.png",
+          "sha256": "92f73df2b3cba5b461e45d320eab1900520d1f00d2cbccba2f51f902a534f34c",
+          "direction": "down_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_right",
+          "file": "content/art/hd2d/characters/ernst/run/down_right/frame_005.png",
+          "package_file": "run/down_right/frame_005.png",
+          "sha256": "579ef12d66b0861a920cea6e9c70db0e000ef435ad1699455a146bcf20d6760a",
+          "direction": "down_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_right",
+          "file": "content/art/hd2d/characters/ernst/run/down_right/frame_006.png",
+          "package_file": "run/down_right/frame_006.png",
+          "sha256": "add735de85d0a67dab0f521603d647e642b319aea56188de2c79c25b8df85ad5",
+          "direction": "down_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_right",
+          "file": "content/art/hd2d/characters/ernst/run/down_right/frame_007.png",
+          "package_file": "run/down_right/frame_007.png",
+          "sha256": "ff4de6a4bb5e5ceec54ec5e871e2acc1e18b363201bbd32aa961cff8526f748d",
+          "direction": "down_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_right",
+          "file": "content/art/hd2d/characters/ernst/run/down_right/frame_008.png",
+          "package_file": "run/down_right/frame_008.png",
+          "sha256": "462c2052faf0be9ae0166850384681c72664cece3c32ea0ff7bb55c62cff8acd",
+          "direction": "down_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_right",
+          "file": "content/art/hd2d/characters/ernst/run/down_right/frame_009.png",
+          "package_file": "run/down_right/frame_009.png",
+          "sha256": "d3f36e0e20464f8d5d27aef90f859c76159fb178d2baf118b5fe641ef137a3e5",
+          "direction": "down_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_right",
+          "file": "content/art/hd2d/characters/ernst/run/down_right/frame_010.png",
+          "package_file": "run/down_right/frame_010.png",
+          "sha256": "1abae6389d23d3b8a39763dd20d65b22bae5f5922ef2f61de2aacbbcf84533fa",
+          "direction": "down_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_right",
+          "file": "content/art/hd2d/characters/ernst/run/down_right/frame_011.png",
+          "package_file": "run/down_right/frame_011.png",
+          "sha256": "2bdd0626193a99df9432158c455537c4a092b33a5f7b14844254a6e96ac7cd67",
+          "direction": "down_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down",
+          "file": "content/art/hd2d/characters/ernst/run/down/frame_000.png",
+          "package_file": "run/down/frame_000.png",
+          "sha256": "33cd03780c40b8167a966f75770ac2bb2f37e133b8f80c0232247b04abbe576e",
+          "direction": "down",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down",
+          "file": "content/art/hd2d/characters/ernst/run/down/frame_001.png",
+          "package_file": "run/down/frame_001.png",
+          "sha256": "6b46267add9d21dcc5974acb723818ec787bb6d4c7d256c22072b88130086e8b",
+          "direction": "down",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down",
+          "file": "content/art/hd2d/characters/ernst/run/down/frame_002.png",
+          "package_file": "run/down/frame_002.png",
+          "sha256": "9f962002e03d887a6e5d849560d8ef54bcb8cafb34d91ae78726cb0165c04c02",
+          "direction": "down",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down",
+          "file": "content/art/hd2d/characters/ernst/run/down/frame_003.png",
+          "package_file": "run/down/frame_003.png",
+          "sha256": "e86fb4ec07d5bb960101281dfb621a4bb1012501de246b44ec725c3a206bdd70",
+          "direction": "down",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down",
+          "file": "content/art/hd2d/characters/ernst/run/down/frame_004.png",
+          "package_file": "run/down/frame_004.png",
+          "sha256": "1ce8f12f21b9579ed647b24a1a77638aca241009de09c141203cb03a548bca8d",
+          "direction": "down",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down",
+          "file": "content/art/hd2d/characters/ernst/run/down/frame_005.png",
+          "package_file": "run/down/frame_005.png",
+          "sha256": "28cab6307e16b3b90e85d9f9dab3d421a4be2eeb94b7d16fb11328db5715c9ac",
+          "direction": "down",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down",
+          "file": "content/art/hd2d/characters/ernst/run/down/frame_006.png",
+          "package_file": "run/down/frame_006.png",
+          "sha256": "7104a733b19d845db5ad245f4409ae00c878fbfb6aa1c54da391beecc4173320",
+          "direction": "down",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down",
+          "file": "content/art/hd2d/characters/ernst/run/down/frame_007.png",
+          "package_file": "run/down/frame_007.png",
+          "sha256": "de14993f9b75d391213a7524028074df2180fc55b3d4d0c2c3c6b761935ab593",
+          "direction": "down",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down",
+          "file": "content/art/hd2d/characters/ernst/run/down/frame_008.png",
+          "package_file": "run/down/frame_008.png",
+          "sha256": "0275cdeb63a5b65166281cfa9c04c7b17fa87e5432dd2defd1dd8b39d44c5f7a",
+          "direction": "down",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down",
+          "file": "content/art/hd2d/characters/ernst/run/down/frame_009.png",
+          "package_file": "run/down/frame_009.png",
+          "sha256": "7051c4565c6f069d0d1d5964bc559c977d2eb7531627cb0bd32d5798e979c1da",
+          "direction": "down",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down",
+          "file": "content/art/hd2d/characters/ernst/run/down/frame_010.png",
+          "package_file": "run/down/frame_010.png",
+          "sha256": "47e9557aced7759a025118cb9f3929f553ca0ec17561e8e5e52c11b9bcff1f03",
+          "direction": "down",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down",
+          "file": "content/art/hd2d/characters/ernst/run/down/frame_011.png",
+          "package_file": "run/down/frame_011.png",
+          "sha256": "fb5d82c17d0b49206c9222304c008a2eb22414bd820270ecd7fe8c094db42fbb",
+          "direction": "down",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_left",
+          "file": "content/art/hd2d/characters/ernst/run/down_left/frame_000.png",
+          "package_file": "run/down_left/frame_000.png",
+          "sha256": "3346b79a05e542085f6c61bcf2007f365d99a278ba62e3a21db7661aa3899bc3",
+          "direction": "down_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_left",
+          "file": "content/art/hd2d/characters/ernst/run/down_left/frame_001.png",
+          "package_file": "run/down_left/frame_001.png",
+          "sha256": "0a60d05c0c04a6574300488ca051dc79c29e951ae4d65717dcce18057d7da106",
+          "direction": "down_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_left",
+          "file": "content/art/hd2d/characters/ernst/run/down_left/frame_002.png",
+          "package_file": "run/down_left/frame_002.png",
+          "sha256": "0ac00f09d08d1880ac5d136b7ce21030776dd8bde972b2ab01705db5c617f5ad",
+          "direction": "down_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_left",
+          "file": "content/art/hd2d/characters/ernst/run/down_left/frame_003.png",
+          "package_file": "run/down_left/frame_003.png",
+          "sha256": "f6784bcf143b9a9067c3770c812eab7fd1c96fb9d10f85cbbcb41b60617c6862",
+          "direction": "down_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_left",
+          "file": "content/art/hd2d/characters/ernst/run/down_left/frame_004.png",
+          "package_file": "run/down_left/frame_004.png",
+          "sha256": "008d5aa4c60d40345f3ca450e9d416e2c89e8e042fce1949dd7b5d44e824996e",
+          "direction": "down_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_left",
+          "file": "content/art/hd2d/characters/ernst/run/down_left/frame_005.png",
+          "package_file": "run/down_left/frame_005.png",
+          "sha256": "d132f20410258db2d7e85ebf2b97cad0fd883d75c21279373ee510c76d1a18f2",
+          "direction": "down_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_left",
+          "file": "content/art/hd2d/characters/ernst/run/down_left/frame_006.png",
+          "package_file": "run/down_left/frame_006.png",
+          "sha256": "fe063988856023771c91844705ab716f61d5b6f36f3ccb5be243f289ccd9712f",
+          "direction": "down_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_left",
+          "file": "content/art/hd2d/characters/ernst/run/down_left/frame_007.png",
+          "package_file": "run/down_left/frame_007.png",
+          "sha256": "9907daf0511006f276e3e92fdcb2c35346202f6eb4f85c0ab66fd0dbd8d5bcad",
+          "direction": "down_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_left",
+          "file": "content/art/hd2d/characters/ernst/run/down_left/frame_008.png",
+          "package_file": "run/down_left/frame_008.png",
+          "sha256": "2ead227634dea108173ee208f8cd4521ce1d49cade871792986f2eb818f71925",
+          "direction": "down_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_left",
+          "file": "content/art/hd2d/characters/ernst/run/down_left/frame_009.png",
+          "package_file": "run/down_left/frame_009.png",
+          "sha256": "a97665f777e733ffe91a8ff929022211b6de40dc606f61cc6d26f8dbbebdc91f",
+          "direction": "down_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_left",
+          "file": "content/art/hd2d/characters/ernst/run/down_left/frame_010.png",
+          "package_file": "run/down_left/frame_010.png",
+          "sha256": "a9b813cd15172c2a23cbf2772a66cd45d6bbbe385bcd225df7e5dab2bc03379e",
+          "direction": "down_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:down_left",
+          "file": "content/art/hd2d/characters/ernst/run/down_left/frame_011.png",
+          "package_file": "run/down_left/frame_011.png",
+          "sha256": "f307781c002429091c75d5b961a2c4be4676d17668d82c4c1efca5c5117a4fd9",
+          "direction": "down_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:left",
+          "file": "content/art/hd2d/characters/ernst/run/left/frame_000.png",
+          "package_file": "run/left/frame_000.png",
+          "sha256": "d266c8353fe975aaf2a941f710803e82f1fb828a69553730348f45f66c4254a5",
+          "direction": "left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:left",
+          "file": "content/art/hd2d/characters/ernst/run/left/frame_001.png",
+          "package_file": "run/left/frame_001.png",
+          "sha256": "8b2ea0925eb215ca766d217d087d1e3036b0a0b455502b54392e22db18728e59",
+          "direction": "left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:left",
+          "file": "content/art/hd2d/characters/ernst/run/left/frame_002.png",
+          "package_file": "run/left/frame_002.png",
+          "sha256": "5cbd498d254b7a227f9d8007698ea8b839db1c5ffbbd8038c965bfe94346b01c",
+          "direction": "left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:left",
+          "file": "content/art/hd2d/characters/ernst/run/left/frame_003.png",
+          "package_file": "run/left/frame_003.png",
+          "sha256": "91e4045428240c87cc6bfd3846603a539d186729a31efd3ad0ebd95a7ebb6802",
+          "direction": "left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:left",
+          "file": "content/art/hd2d/characters/ernst/run/left/frame_004.png",
+          "package_file": "run/left/frame_004.png",
+          "sha256": "23d61507a5dee7b5c3934391c68b66a83eb3a9debe37d2e6491ec3d42d9d42ab",
+          "direction": "left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:left",
+          "file": "content/art/hd2d/characters/ernst/run/left/frame_005.png",
+          "package_file": "run/left/frame_005.png",
+          "sha256": "fe4a3f2c11f72a8321274d88f5ec58b912a987b02a3b62885f24afd2b84543fb",
+          "direction": "left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:left",
+          "file": "content/art/hd2d/characters/ernst/run/left/frame_006.png",
+          "package_file": "run/left/frame_006.png",
+          "sha256": "d81e077c608dbd6d2b87aaa6945b839716fc8a82bfa8167aa867fba9d26e8d16",
+          "direction": "left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:left",
+          "file": "content/art/hd2d/characters/ernst/run/left/frame_007.png",
+          "package_file": "run/left/frame_007.png",
+          "sha256": "ab95aaf4c7614c818e35e152cbba5349172081ba34b058926967cad747d13555",
+          "direction": "left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:left",
+          "file": "content/art/hd2d/characters/ernst/run/left/frame_008.png",
+          "package_file": "run/left/frame_008.png",
+          "sha256": "864faf5f98ae129627199109d8be66a4db83dd22aedac524bfa9a07d7a3ac28f",
+          "direction": "left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:left",
+          "file": "content/art/hd2d/characters/ernst/run/left/frame_009.png",
+          "package_file": "run/left/frame_009.png",
+          "sha256": "e1b6aa1c5ebed4dfa198f1e0490adaaa32179ffd4e63f5f11b57bc011364e21c",
+          "direction": "left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:left",
+          "file": "content/art/hd2d/characters/ernst/run/left/frame_010.png",
+          "package_file": "run/left/frame_010.png",
+          "sha256": "42cb8de5e51b022a326939ebc961f247e9ba5d4fbc01377c31140774fdb0bb04",
+          "direction": "left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:left",
+          "file": "content/art/hd2d/characters/ernst/run/left/frame_011.png",
+          "package_file": "run/left/frame_011.png",
+          "sha256": "51858473fc40483f147614780cf12055f101c21b3a5ada3008e88520f8bac951",
+          "direction": "left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_left",
+          "file": "content/art/hd2d/characters/ernst/run/up_left/frame_000.png",
+          "package_file": "run/up_left/frame_000.png",
+          "sha256": "af61edf4a06eaff9e0232ba59f474f837bcda88ed39c18da7da8c0b26a040129",
+          "direction": "up_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_left",
+          "file": "content/art/hd2d/characters/ernst/run/up_left/frame_001.png",
+          "package_file": "run/up_left/frame_001.png",
+          "sha256": "ea6bd3f92f3b5d073423e85786b17aa01e32c0cf9f942b6ea0ef93996aa19c53",
+          "direction": "up_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_left",
+          "file": "content/art/hd2d/characters/ernst/run/up_left/frame_002.png",
+          "package_file": "run/up_left/frame_002.png",
+          "sha256": "9540295684f57aabb406872d866a22a45b4f65278f6d9c9e06188376f690c537",
+          "direction": "up_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_left",
+          "file": "content/art/hd2d/characters/ernst/run/up_left/frame_003.png",
+          "package_file": "run/up_left/frame_003.png",
+          "sha256": "8d258b49b2e8f4c5c0f46e3c27dfae05dfea2dd85554f9f0e6a8de21a0b0f801",
+          "direction": "up_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_left",
+          "file": "content/art/hd2d/characters/ernst/run/up_left/frame_004.png",
+          "package_file": "run/up_left/frame_004.png",
+          "sha256": "91677c4f6eceaccd8144febfe42236c229d23341be61f76b167bfa267da95882",
+          "direction": "up_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_left",
+          "file": "content/art/hd2d/characters/ernst/run/up_left/frame_005.png",
+          "package_file": "run/up_left/frame_005.png",
+          "sha256": "6ada8541b9766d6f0dd58204852a7faf360b68ded238889ba27c32e3cabf031d",
+          "direction": "up_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_left",
+          "file": "content/art/hd2d/characters/ernst/run/up_left/frame_006.png",
+          "package_file": "run/up_left/frame_006.png",
+          "sha256": "0b566ccf53203a56990571a1328e40aa1f925da342731537baab9175b85241f9",
+          "direction": "up_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_left",
+          "file": "content/art/hd2d/characters/ernst/run/up_left/frame_007.png",
+          "package_file": "run/up_left/frame_007.png",
+          "sha256": "5c1ad5ee004bafcf777909364717245a3be6c83387c160e9b0a2229e9a9a85ed",
+          "direction": "up_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_left",
+          "file": "content/art/hd2d/characters/ernst/run/up_left/frame_008.png",
+          "package_file": "run/up_left/frame_008.png",
+          "sha256": "7ec1a8bbfa2364ab730ff65f4a263413f34e4c8caa9c146155f4c64b11ef80e8",
+          "direction": "up_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_left",
+          "file": "content/art/hd2d/characters/ernst/run/up_left/frame_009.png",
+          "package_file": "run/up_left/frame_009.png",
+          "sha256": "1d785a41dc3e4136a074e65004259c7dfd47deab808421880e3516f6b30f6444",
+          "direction": "up_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_left",
+          "file": "content/art/hd2d/characters/ernst/run/up_left/frame_010.png",
+          "package_file": "run/up_left/frame_010.png",
+          "sha256": "64b759ef532dcf3027dc918926d870f372107820503ec48af328fc291e1484cb",
+          "direction": "up_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:3:run:up_left",
+          "file": "content/art/hd2d/characters/ernst/run/up_left/frame_011.png",
+          "package_file": "run/up_left/frame_011.png",
+          "sha256": "56a90fe1deaa8eae21ca155ddee4d0624e457a121910da1b41f47391cf98dbb7",
+          "direction": "up_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        }
+      ]
+    }
+  },
+  "frame_count": 200,
+  "state_counts": {
+    "idle": 8,
+    "walk": 96,
+    "run": 96
+  },
+  "source_set_manifest": {
+    "file": "art_source/characters/20261016_revision/ernst_uniform_review/set_manifest.json",
+    "sha256": "fc4992b06e2d9cebf17462dd810a01aa59fcd21ba5106b4cd77523ec5d6e7f7d",
+    "schema": "idle_plus_clips"
+  },
+  "acceptance_status": "user_visually_accepted_with_scoped_exceptions",
+  "user_visual_acceptance": true,
+  "strict_contact_numeric_pass": false,
+  "exceptions": [
+    {
+      "clip": "walk_left",
+      "label": "用户批准的例外（2026-10-16）",
+      "source_cycle": [
+        22,
+        50
+      ],
+      "distance_per_cycle_px": 40,
+      "measured_integer_drift_px": [
+        2,
+        8
+      ],
+      "steps_px": [
+        23,
+        17
+      ],
+      "stance_identity": "unknown",
+      "contact_x": "原清单null保持不变"
+    },
+    {
+      "clip": "run_left",
+      "label": "用户批准的例外（2026-10-16）",
+      "source_cycle": [
+        13,
+        29
+      ],
+      "distance_per_cycle_px": 63,
+      "measured_integer_drift_px": [
+        4,
+        4
+      ],
+      "steps_px": [
+        32,
+        31
+      ],
+      "stance_identity": "unknown",
+      "contact_x": "原清单null保持不变"
+    }
+  ],
+  "source_acceptance_record": {
+    "file": "art_source/characters/20261016_revision/ernst_uniform_review/acceptance_20261016.json",
+    "sha256": "e8d1d33fa8ca039349332cf9ea11309c4a60216a68f7fc3c3a4d9103f49b708e",
+    "path_resolution_base": "art_source/characters/20261016_revision",
+    "record": {
+      "entity_key": "original:person:3",
+      "status": "user_visually_accepted_with_scoped_exceptions",
+      "accepted_date": "2026-10-16",
+      "accepted_commit": "b5bd9fedc8393770cdab1ca5e6ccdd0dd3b702c6",
+      "authority_comment_url": "https://github.com/zhangqi84/NewKoukai2/pull/69#issuecomment-6217952920",
+      "user_visual_acceptance": true,
+      "strict_contact_numeric_pass": false,
+      "unknowns_preserved": true,
+      "scope": "仅恩斯特当前68帧；不推广到其他角色，不将视觉接受写成严格数值通过。",
+      "exceptions": [
+        {
+          "clip": "walk_left",
+          "label": "用户批准的例外（2026-10-16）",
+          "source_cycle": [
+            22,
+            50
+          ],
+          "distance_per_cycle_px": 40,
+          "measured_integer_drift_px": [
+            2,
+            8
+          ],
+          "steps_px": [
+            23,
+            17
+          ],
+          "stance_identity": "unknown",
+          "contact_x": "原清单null保持不变"
+        },
+        {
+          "clip": "run_left",
+          "label": "用户批准的例外（2026-10-16）",
+          "source_cycle": [
+            13,
+            29
+          ],
+          "distance_per_cycle_px": 63,
+          "measured_integer_drift_px": [
+            4,
+            4
+          ],
+          "steps_px": [
+            32,
+            31
+          ],
+          "stance_identity": "unknown",
+          "contact_x": "原清单null保持不变"
+        }
+      ],
+      "clothing_decision": "紫色内衬和正反斜带保留。",
+      "runtime_export_status": "六主角整批整合前保持现有运行目录不变；本记录绑定源成品。",
+      "path_basis": "parent revision directory",
+      "accepted_frames": [
+        {
+          "direction": "down",
+          "file": "ernst_full_review/strap_variants/idle/down/frame_000.png",
+          "sha256": "e96d43c84410d79d8955911a93b8462b1c1dbf447052ad796cd009153eb110f0"
+        },
+        {
+          "direction": "left",
+          "file": "ernst_expansion/idle/left/frame_000.png",
+          "sha256": "d88f52b57f7b57382e07fb2a2aae3bacf8233ae0f086e55b6f70544504c9b2dd"
+        },
+        {
+          "direction": "right",
+          "file": "ernst_expansion/idle/right/frame_000.png",
+          "sha256": "119eb094dff9daeb5228b88564e547f9ae8b711aab42af8b8362706023e83fe1"
+        },
+        {
+          "direction": "up",
+          "file": "ernst_full_review/strap_variants/idle/up/frame_000.png",
+          "sha256": "b1eb8fa3307e1ffb2a26c30fc2fe99b68fd73b808154f652f500572b9a6ffa41"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_down/frames/frame_000.png",
+          "sha256": "7129bcbc4cc4d2ba34638893364894a406b930a841e6f44568c90a28e4fbf2cc"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_down/frames/frame_001.png",
+          "sha256": "4d0f4369e573a034c884802933da98e698882ab37d3cddcf7af6c05023f581e8"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_down/frames/frame_002.png",
+          "sha256": "e4df63cf2d6980093802646ef88b4bb82ec208c2082b91d590e5eba8aa394c90"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_down/frames/frame_003.png",
+          "sha256": "9bf20719d750c33da12485b4ba0367686efb30508ef28f977bf7cfcaf6fa6efb"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_down/frames/frame_004.png",
+          "sha256": "e834cddff2286133f228eb79f52da796143bc6fb61c7fd170c7acac0d758835d"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_down/frames/frame_005.png",
+          "sha256": "f9fc7ba3f5901ec0afdd838f1b1034df75055d87bc7c8a89f0d51ef8add84338"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_down/frames/frame_006.png",
+          "sha256": "9fe25980bbe9a33bf4870a205e799757eff49027fe193d05a2ddef44601f8639"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_down/frames/frame_007.png",
+          "sha256": "a70f2ab05d8dfb5f86025eff87bf16b7134d0174de70f2224347727b7cacc061"
+        },
+        {
+          "file": "ernst_left_reselection/walk_left/frames/frame_000.png",
+          "sha256": "7557ebb220dc9ee21aa76e56e7c73f8c14752ec34be4eeaac8ad56fc1bf3016a"
+        },
+        {
+          "file": "ernst_left_reselection/walk_left/frames/frame_001.png",
+          "sha256": "cb6dec49f48d85e583ab621798092b5fcd0fe9e66b642b9d7c5d362a5d7d6701"
+        },
+        {
+          "file": "ernst_left_reselection/walk_left/frames/frame_002.png",
+          "sha256": "aa368df5e849deed0b9a0db66c26d609705dc71b10368cc3a9e181617865add2"
+        },
+        {
+          "file": "ernst_left_reselection/walk_left/frames/frame_003.png",
+          "sha256": "efe6773b14d49371257d63ef23c9efe47f52f71148fb3b01b0182d919b1531bf"
+        },
+        {
+          "file": "ernst_left_reselection/walk_left/frames/frame_004.png",
+          "sha256": "56ebab3e9c4d6a723a822cc997443669b08723bdcbea47b33397a44016b44828"
+        },
+        {
+          "file": "ernst_left_reselection/walk_left/frames/frame_005.png",
+          "sha256": "2ce23120bbdc7c32539f9a34b4bfcbba5eec8217eb71ddf6f3c32053ccda9c8f"
+        },
+        {
+          "file": "ernst_left_reselection/walk_left/frames/frame_006.png",
+          "sha256": "9c7de3369e23a2660613965a093c0b4d34ead8337890295fd3a20e5b62433a6a"
+        },
+        {
+          "file": "ernst_left_reselection/walk_left/frames/frame_007.png",
+          "sha256": "f576cbfa573dcf4712892b3ecc989d43e83f29aca0ca254b50efb6f024382336"
+        },
+        {
+          "file": "ernst_right_contact_refresh/walk_right/frames/frame_000.png",
+          "sha256": "17744ac61520e8c7e3e5648db690fe3996106b44bb1aaa1a1a7ed41c8f8a2187"
+        },
+        {
+          "file": "ernst_right_contact_refresh/walk_right/frames/frame_001.png",
+          "sha256": "7c8d6d7cb6ed423bfce5e6fbbc08831fbc14048e4d2ba971a9f28dbead4ebac7"
+        },
+        {
+          "file": "ernst_right_contact_refresh/walk_right/frames/frame_002.png",
+          "sha256": "0c076dfda9744f1eb4ba0bd0bcdc56f55f37e8bfcd06b88699e3302178fe4b00"
+        },
+        {
+          "file": "ernst_right_contact_refresh/walk_right/frames/frame_003.png",
+          "sha256": "688b0b21e08fcc8f9213b733639464dfed3c538518e783f29c80cc58d346b37b"
+        },
+        {
+          "file": "ernst_right_contact_refresh/walk_right/frames/frame_004.png",
+          "sha256": "fea4d3bb7f02ded4bf91d0b333737b0f897f8ed7587c57e9a49974449a621665"
+        },
+        {
+          "file": "ernst_right_contact_refresh/walk_right/frames/frame_005.png",
+          "sha256": "acfca7bb44061121571783785805006cd28bd86c1c2bc87d43d29e49502a4b22"
+        },
+        {
+          "file": "ernst_right_contact_refresh/walk_right/frames/frame_006.png",
+          "sha256": "c3387e04d47ec8851de5f1ade4689c5c195de83847c2892df580fd35226bcb20"
+        },
+        {
+          "file": "ernst_right_contact_refresh/walk_right/frames/frame_007.png",
+          "sha256": "bb1251274ad11bd0882f7baff8ad7866c66bf0b8066d9775d49f4c9917dd77c9"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_up/frames/frame_000.png",
+          "sha256": "e5ee031f624371f30d99efbb9d63fc921e04c2d36dd93000a9eb9902cf304e2b"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_up/frames/frame_001.png",
+          "sha256": "fb1df5f52ede4d1306337041625cb8bb68763e71d2d818f24dfd91ec892ef792"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_up/frames/frame_002.png",
+          "sha256": "5d466a149e2f10f7b54a00c193b4fd2119e808e5fc22868a83b48c619ab51dd9"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_up/frames/frame_003.png",
+          "sha256": "e6a195ab89759cc10f96eb59d8d487e6306b948a8530cab80385b4999b57f229"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_up/frames/frame_004.png",
+          "sha256": "f3efb24d26b830d4a74959a92fd8aa03d5825ce0eb1b8d18ed7ca0e6d5697e39"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_up/frames/frame_005.png",
+          "sha256": "724ebe2cb847bc449813eb069fe46ad174fde6fc7fc93c1eac6785a54f772e31"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_up/frames/frame_006.png",
+          "sha256": "06435d86edeb89fb9716599e0e22f285f65b49e575f208c47bf1fbba1111c412"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/walk_up/frames/frame_007.png",
+          "sha256": "839c81eaae42cbfc23bc7822528a9f9040f84b785bff08bbc702ec143b71bff7"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_down/frames/frame_000.png",
+          "sha256": "4d80115f98fc6da64d6eded9a5dbd123df778499c83fb5e24aa8114f9cf05879"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_down/frames/frame_001.png",
+          "sha256": "ce19927cc96ab5372b79955ddc2491d52786e84bac4b58b82e537980038f0971"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_down/frames/frame_002.png",
+          "sha256": "d72327f3d227dc6d300576c9f71a19b83e680fd1e86bbaa4d758b109b4dee25f"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_down/frames/frame_003.png",
+          "sha256": "e001fa22adc86514b14b83ad6dd0cb768a2d2ea96438faa52fca6ba280823133"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_down/frames/frame_004.png",
+          "sha256": "cd066f5f385021919cc7c8f673acdd19f8b3a2b788052684e149ef62d728f518"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_down/frames/frame_005.png",
+          "sha256": "d7f3cac460b477ccbf5c39b12005436c06940d26a67d8d59d16d41475072d061"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_down/frames/frame_006.png",
+          "sha256": "8653c58e0629c87430a43e1f0f920bbc2065accaf6c73608270692e99a58fb95"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_down/frames/frame_007.png",
+          "sha256": "1a172c8bf080f7f661bd5992a68b657e100c81d79f88b5a27d7511e3b1609e9d"
+        },
+        {
+          "file": "ernst_left_reselection/run_left/frames/frame_000.png",
+          "sha256": "a0b3534c564ca620edf95a597e58af3903007f260c02f1e40fb41c55a286dde2"
+        },
+        {
+          "file": "ernst_left_reselection/run_left/frames/frame_001.png",
+          "sha256": "cbbe7e4ffb72fa5d452bafbbbb080af3ff67cd661635dc116f57215bb0f82f91"
+        },
+        {
+          "file": "ernst_left_reselection/run_left/frames/frame_002.png",
+          "sha256": "03e671d36093f855852764cd2a803d69abef462097d27db096934cd6392088e2"
+        },
+        {
+          "file": "ernst_left_reselection/run_left/frames/frame_003.png",
+          "sha256": "70f4f28ec8302de1bc828c2bc3e4500061ab1f215eaf98c69f7bab9c53c8b4bc"
+        },
+        {
+          "file": "ernst_left_reselection/run_left/frames/frame_004.png",
+          "sha256": "5388659f82232ac1586affeb8dca1febe6d91e3bd4ca8ec95cf4dacc2f89e4a9"
+        },
+        {
+          "file": "ernst_left_reselection/run_left/frames/frame_005.png",
+          "sha256": "e307e2e4c91ff859c93386ec76a4260b3fe6326edfcd5565f9bd4e6f27344042"
+        },
+        {
+          "file": "ernst_left_reselection/run_left/frames/frame_006.png",
+          "sha256": "7de5289c29501caa02aaef894bdf98bcf2f7e595708a5b9e302df059037584fb"
+        },
+        {
+          "file": "ernst_left_reselection/run_left/frames/frame_007.png",
+          "sha256": "226599493060d7b5e443dbd56b9bf07f7712739b87cd1395990fde9f5605d628"
+        },
+        {
+          "file": "ernst_right_contact_refresh/run_right/frames/frame_000.png",
+          "sha256": "d12beec30dd77498d5922bf7dc3e80d0443b9529ef31da406f9539ec5ed90cba"
+        },
+        {
+          "file": "ernst_right_contact_refresh/run_right/frames/frame_001.png",
+          "sha256": "e2045b89eac6e05a33c0037aa53f4406c00d198378f6c1bdffed8deeedfef45d"
+        },
+        {
+          "file": "ernst_right_contact_refresh/run_right/frames/frame_002.png",
+          "sha256": "ca9284edb9fe5d170c9482f47e6ea39a17574416d45ecf33ead2947f6b8433d8"
+        },
+        {
+          "file": "ernst_right_contact_refresh/run_right/frames/frame_003.png",
+          "sha256": "40b73b8739325f19aabfd660e02fff6a3d3f39eb56261982044527ec6d1f0ee7"
+        },
+        {
+          "file": "ernst_right_contact_refresh/run_right/frames/frame_004.png",
+          "sha256": "6babca7acc5a40b1f784b8fe9b1305a6502b3ed8b93aa6e96885882bc43e3822"
+        },
+        {
+          "file": "ernst_right_contact_refresh/run_right/frames/frame_005.png",
+          "sha256": "efdb67635207b3e379104486fb27c6c10e3a228b1fac1d951ec7e3826b252ca8"
+        },
+        {
+          "file": "ernst_right_contact_refresh/run_right/frames/frame_006.png",
+          "sha256": "75cd6286a82a380732a5ee9446d36776f35ebd706d35f623bf832c91bce7de9b"
+        },
+        {
+          "file": "ernst_right_contact_refresh/run_right/frames/frame_007.png",
+          "sha256": "c7ab6450687a3f641e22ed9a13621da7c9e16e3533c8b7db679fa9644b25e51d"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_up/frames/frame_000.png",
+          "sha256": "e1a5da076961a44598f1ec46feee1f865e5466d32cbbd80e43acea3a76fbbdc8"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_up/frames/frame_001.png",
+          "sha256": "7b9d66c794ddf84ccb8870d2bc25c48f8c2872c3464bab416a62833bd5415ac6"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_up/frames/frame_002.png",
+          "sha256": "a9b02d6891d1030a79d2f83bb8bfba7613fb89a85d0f3ea74ba145597c01a9c3"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_up/frames/frame_003.png",
+          "sha256": "3bf01abe5c61bfec5be5c2b3eb1865ff49904fc4f411b199522b28a29272ea32"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_up/frames/frame_004.png",
+          "sha256": "87cc69ec28ac39570cad01ea4a67c44c675509e73a8a18503973f3bea8996e67"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_up/frames/frame_005.png",
+          "sha256": "19b226a643132eb1491c466d7fc45960e137b280d6046d1f52ce42679efc880e"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_up/frames/frame_006.png",
+          "sha256": "f6af96f6c30db553d0c4cdece890b2872fae1656db976d32ef92bcaea74f9023"
+        },
+        {
+          "file": "ernst_vertical_contact_refresh/run_up/frames/frame_007.png",
+          "sha256": "20db8fbda841bdfb0a315aaa60bd0252b67cfd1d6d20f24730daf89c9d166514"
+        }
+      ],
+      "immutable_frame_sha_check": {
+        "checked": 68,
+        "mismatches": 0
+      },
+      "historical_audits": "既有审计保留原始数值与当时的false/unknown；本记录为后续视觉验收决定，不能逆向修改历史测量。"
+    }
+  },
+  "source_review_status": "user_visually_accepted_with_scoped_left_exceptions_20261016",
+  "source_readback_audit": null,
+  "source_final_visual_acceptance": true,
+  "generated_calls": 0,
+  "image_transformations": 0,
+  "engineering_defaults": {
+    "walk_pixels_per_second": 128,
+    "run_pixels_per_second": 256,
+    "changes_rules": false
+  },
+  "prior_runtime_snapshot": "art_source/characters/20261017_runtime_exports/snapshots/ernst/inventory.json",
+  "compatibility": "states.<state>.directions flattened frame records retained; idle asset_keys unchanged; movement key adds frame index",
+  "revision_44deg": {
+    "source": "art/npc-h3-walk bed505831 art_source/hd2d/npc/h3_walk/heroes/ernst/out",
+    "note": "idle 与 walk 换成 44° H3 新帧，四向各自生成不镜像；walk 的每循环像素与 frame_weights 取美术清单。run 未换（城市视图不用 run）。新帧不在 palette.json 共享色板内。"
+  },
+  "downscale": {
+    "from_pixels_per_meter": 64,
+    "from_canvas": [
+      128,
+      128
+    ],
+    "method": "2×2 预乘 alpha 面积平均（四格至少两格不透明）+ 量化回原帧颜色 + 按 outline 色重画 1 像素 8 邻域内描边 + 四周 1 像素透明边（tools/hd2d/halve_city_sprites.py）"
+  },
+  "gait": {
+    "facing_side_bias": 0.35,
+    "run_min_speed_mps": 3.0,
+    "settle_transition_s": 0.08,
+    "motion_drive": true,
+    "eight_directions": true
+  },
+  "run_d_route": {
+    "source": "nk2-art-packs/wip/walk_trial/deliver/D_skel/ernst",
+    "decision": "用户 2026-11-25 看实机录像“可以，定稿”",
+    "note": "run 12 帧 1.92 米/循环，transition_frames [2,8]；上身取待机原像素，臂与腿按共用步态表重画；11-25：正北正南摆臂加大（走 6、跑 9 像素）"
+  },
+  "walk_d_route": {
+    "source": "nk2-art-packs/wip/walk_trial/deliver/D_skel/ernst",
+    "decision": "用户 2026-11-25 看实机录像“可以，定稿”",
+    "note": "walk 12 帧 0.8 米/循环，transition_frames [3,9]；北向靴尖改形；11-25：正北正南摆臂加大（走 6、跑 9 像素）"
+  }
+}

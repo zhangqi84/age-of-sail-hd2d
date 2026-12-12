@@ -1,0 +1,27 @@
+{
+  "_comment": "HD-2D 海战岸崖贴图（docs/art/hd2d-battle-cliffs.md）：每套 cliff / cliff_top / cliff_foot 各 2 个种子；种子 20900 起每套占 6 个（limestone 20900、granite 20906、laterite 20912、sandstone 20918，#246）。由 art_source/hd2d/battle_land/make_jobs.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "cliff_granite_cliff_a_r4",
+      "params": {
+        "seed": 20932,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture, straight orthographic front view of a natural vertical sea cliff of massive granite, cool grey and blue-grey with pale feldspar speckles: huge irregular rounded blocks separated by a few deep jointing cracks running in different directions, mostly 3 to 5 big blocks across the image, NOT a wall, NO bricks, NO regular courses, NO horizontal layers, weathered rough surface, a few lichen spots. Uniform across the whole image, no sky, no ground, no edges, no borders. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_granite_cliff_b_r4",
+      "params": {
+        "seed": 20933,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture, straight orthographic front view of a natural vertical sea cliff of massive granite, cool grey and blue-grey with pale feldspar speckles: huge irregular rounded blocks separated by a few deep jointing cracks running in different directions, mostly 3 to 5 big blocks across the image, NOT a wall, NO bricks, NO regular courses, NO horizontal layers, weathered rough surface, a few lichen spots. Uniform across the whole image, no sky, no ground, no edges, no borders. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="sans-serif">
+<rect x="0" y="0" width="1280" height="720" fill="#3F6F8F"/>
+<text x="16" y="28" font-size="18" fill="#fff">HD-2D 海上画面（线框示意，16:9 1280×720 参考，俯角 30°，非成品）</text>
+<!-- 远景雾带 -->
+<rect x="0" y="40" width="1280" height="120" fill="#8FB0C4" opacity="0.7"/>
+<text x="640" y="100" font-size="15" fill="#fff" text-anchor="middle">远景：淡雾 + 景深虚化（移动端移轴）</text>
+<!-- 陆地 -->
+<path d="M0,160 L520,160 C560,230 500,300 430,330 C360,360 300,420 220,430 C140,440 60,480 0,500 Z" fill="#A9A36A" stroke="#3B2416" stroke-width="2"/>
+<path d="M0,500 C60,480 140,440 220,430 C300,420 360,360 430,330 C500,300 560,230 520,160" fill="none" stroke="#F4EED8" stroke-width="6" stroke-dasharray="10 6"/>
+<text x="200" y="250" font-size="15" fill="#3B2416">陆地：mediterranean 地表材质</text>
+<text x="200" y="270" font-size="13" fill="#3B2416">丘陵高度 = 离岸距离 + 平滑噪声</text>
+<text x="330" y="395" font-size="12" fill="#fff">海岸平滑（只在显示上）+ 浪花线</text>
+<circle cx="120" cy="320" r="10" fill="#5E8A4E"/><circle cx="150" cy="340" r="8" fill="#5E8A4E"/><circle cx="90" cy="360" r="9" fill="#5E8A4E"/>
+<text x="120" y="390" font-size="12" fill="#3B2416" text-anchor="middle">植被公告板</text>
+<!-- 港镇 -->
+<rect x="360" y="190" width="110" height="90" fill="#E6DCC6" stroke="#3B2416" stroke-width="2"/>
+<polygon points="360,190 415,160 470,190" fill="#A8553E" stroke="#3B2416" stroke-width="2"/>
+<text x="415" y="240" font-size="13" fill="#3B2416" text-anchor="middle">港镇微缩</text>
+<text x="415" y="258" font-size="11" fill="#3B2416" text-anchor="middle">port:south_europe:large（4×4 格）</text>
+<rect x="365" y="290" width="100" height="24" fill="#EAD9B0" stroke="#3B2416" stroke-width="2"/>
+<text x="415" y="307" font-size="12" fill="#3B2416" text-anchor="middle">港名（靠近/点选时）</text>
+<!-- 对岸 -->
+<path d="M820,720 C860,640 960,600 1060,610 C1160,620 1220,580 1280,560 L1280,720 Z" fill="#C9B07A" stroke="#3B2416" stroke-width="2"/>
+<text x="1080" y="680" font-size="14" fill="#3B2416" text-anchor="middle">对岸：desert / beach</text>
+<!-- 规则视窗 -->
+<rect x="400" y="200" width="480" height="480" fill="none" stroke="#FFD24A" stroke-width="3" stroke-dasharray="14 8"/>
+<text x="880" y="196" font-size="13" fill="#FFD24A" text-anchor="end">规则视窗 24×24 格：只在这里画可见舰队</text>
+<text x="404" y="676" font-size="12" fill="#FFD24A">视窗外：只画地形与港口，不画舰队</text>
+<!-- 玩家旗舰 -->
+<rect x="610" y="410" width="60" height="50" fill="#F4EED8" stroke="#2E3E50" stroke-width="3"/>
+<polygon points="670,435 690,435 670,420" fill="#C03030"/>
+<text x="640" y="480" font-size="14" fill="#fff" text-anchor="middle">玩家旗舰（中央，2×2 格）</text>
+<text x="640" y="498" font-size="12" fill="#fff" text-anchor="middle">航向 h → 方位 (6−3h) mod 24</text>
+<polygon points="600,450 560,500 600,470" fill="#fff" opacity="0.6"/>
+<text x="540" y="520" font-size="11" fill="#fff" text-anchor="middle">航迹 fx:wake</text>
+<!-- NPC 舰队 -->
+<rect x="760" y="300" width="44" height="38" fill="#D8CBA8" stroke="#2E3E50" stroke-width="2"/>
+<text x="782" y="356" font-size="12" fill="#fff" text-anchor="middle">NPC 旗舰（瞭望半径内）</text>
+<text x="782" y="372" font-size="11" fill="#fff" text-anchor="middle">旗帜遮罩 × 国别色</text>
+<!-- 天气层 -->
+<g stroke="#CFE3F0" stroke-width="2" opacity="0.7">
+<line x1="980" y1="80" x2="970" y2="110"/><line x1="1020" y1="90" x2="1010" y2="120"/><line x1="1060" y1="70" x2="1050" y2="100"/>
+<line x1="1100" y1="95" x2="1090" y2="125"/><line x1="1140" y1="75" x2="1130" y2="105"/>
+</g>
+<text x="1060" y="150" font-size="13" fill="#fff" text-anchor="middle">天气层：暴风 = 雨 + 闪电 + 白浪（不画舰队；镜头摇晃默认关）</text>
+<text x="1060" y="168" font-size="13" fill="#fff" text-anchor="middle">雾 = fog_noise + LUT fog（不画舰队）</text>
+<!-- 界面 -->
+<rect x="24" y="16" width="1232" height="688" fill="none" stroke="#9FE0FF" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="24" y="36" width="1232" height="40" fill="#EAD9B0" opacity="0.9" stroke="#3B2416" stroke-width="2"/>
+<text x="40" y="62" font-size="15" fill="#3B2416">状态条：日期 · 风向风速 · 食水 · 船员（界面层，ui-m4.md）</text>
+<rect x="40" y="590" width="150" height="110" fill="none" stroke="#9FE0FF" stroke-width="2"/>
+<text x="115" y="650" font-size="13" fill="#9FE0FF" text-anchor="middle">触屏方向 / 点选航行</text>
+<rect x="1090" y="590" width="150" height="110" fill="none" stroke="#9FE0FF" stroke-width="2"/>
+<text x="1165" y="650" font-size="13" fill="#9FE0FF" text-anchor="middle">海上菜单</text>
+<rect x="890" y="520" width="40" height="40" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<text x="910" y="580" font-size="11" fill="#fff" text-anchor="middle">目的地标记</text>
+</svg>

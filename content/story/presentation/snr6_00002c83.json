@@ -1,0 +1,73 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "终于买到房子",
+      "speaker": {
+        "face": 5,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00009269"
+    },
+    {
+      "cue": "text",
+      "note": "众人离去，只剩二人",
+      "speaker": {
+        "face": 99,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:000092EE"
+    },
+    {
+      "cue": "text",
+      "note": "笨拙的求婚",
+      "speaker": {
+        "face": 5,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00009325"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa6_4",
+      "note": "空宅大门敞开，众人走进去",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 99,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00009392"
+    },
+    {
+      "cue": "text",
+      "note": "我们家族的家，淡出接结局",
+      "speaker": {
+        "face": 5,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:000093BD"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR6:00002C83",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

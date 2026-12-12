@@ -1,0 +1,522 @@
+{
+  "family": "ACC-M08-EXPLORE",
+  "cases": [
+    {
+      "id": "ACC-M08-EXPLORE-C01",
+      "title": "宝图按随身20槽序选首个原版80..89（含端点），跳过空槽、非宝图79/90与扩展同号物品",
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:locate",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "全量：80..89逐一单独命中；空袋、相邻非宝图、扩展包同号（owner非original）均不命中；槽序优先而非物品号。缺失ItemState属非法状态，合同不定义，不展开。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C02",
+      "title": "无地图、地图目标地点缺失或经济服务缺失时早退：无UI、无随机、状态不变",
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:locate",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "无地图分支对应原版菜单禁用Locate（合同称无图时读越界为非法调用边界，正常UI不可达）；目标缺失与经济缺失为现代防御诊断 world.treasure_map_target_missing，不取R2。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C03",
+      "title": "定位先经度R2后纬度R2，二者发生在785确认之前；确认取消同样已消耗两次",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:locate",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "确认等待入口观察到序列随机源已取2次；标签 world.map.longitude 先于 world.map.latitude；取消与确认两支都为[2,2]。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C04",
+      "title": "确认取消、余额0/19999/20000/2^31与20001/6亿：signed32严格>20000门，成功扣20000，地图不消耗",
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:locate",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "拒绝分支显示239且余额不变；0x80000000按signed32为负，必须拒绝（本批据此修正TreasureMapFlow原无符号比较）；成功分支消息序列786/783/127/128/784；地图槽与rating_or_discovery不变。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C05",
+      "title": "定位坐标四象限、经度1080反射边界、南北符号边界与5度阶段截断，R2上下界独立向量",
+      "dimensions": [
+        2,
+        4,
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:locate",
+      "expect_source": "hand:按合同坐标换算逐步手算（见notes），不取自实现",
+      "status": "covered",
+      "notes": "手算向量覆盖经度余数0/179/821/1080/1081/29/30与纬度0/−1/640/−440，R2取0与1两端。；坐标换算依据 docs/parallel/dos-finite-message-producer-closeout.md 与 mod03-upstream-fields-reuse.md（x+1981 signed余数2160，>1080反射；640−y定南北；IDIV向零截断）。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C06",
+      "title": "确认或坐标文本等待中读档替换状态时，不向旧owner补写后续扣款或消息",
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:locate",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "确认中替换：旧档不扣款、不显示；扣款后首条文本中替换：已提交的扣款保留、不再续显；返回LOAD_REQUESTED；新状态不被写。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C07",
+      "title": "宝图确认与文本的宿主等待单位不推进模拟日历；只有是/否等待按单位追加R100",
+      "dimensions": [
+        4,
+        5
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:locate",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "模拟时间：日历to_dict前后一致；宿主计时：文本等待不取随机，是/否框按等待单位取R100（docs/research/input-wait-rng.md），规则仍只取两次R2。宝图流程本身无日历写入，时钟由MOD04父层持有。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C08",
+      "title": "宝图确认785、余额拒绝239与坐标消息786/783/126..129/784的真实简繁文案外键",
+      "dimensions": [
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:locate",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "中文32D6D..32EAE：785为原版是否框，239余额不足；付款后786等键，783、纬度126/127、经度128/129、784接成一框（ui:world.join4）。真实内容包下简繁格式化无缺键缺参。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C09",
+      "title": "海上允许边界存档读档：扣款后的余额、宝图槽与目标地点完整恢复，继续定位不重复扣款",
+      "dimensions": [
+        3,
+        7
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:locate",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "SaveStore内存后端保存resume=sea后读回，玩法状态（除测试随机源与meta.content_packs）逐字段一致；读档后再次定位需重新确认，余额1不足显示239。宝图流程内部无存档点，存档只能在海上菜单边界。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C10",
+      "title": "探索/发现/报告其余范围：100地点、初始化98域与中文类型1/5伤亡",
+      "dimensions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M08-EXPLORE",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "兜底大项已按20条MOD08:DOS:EXPLORE:RULE:*合同拆分为C11..C42逐项落实。",
+      "reason": "已拆分为 C11..C42，本编号保留不再承载语义。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C11",
+      "title": "真实内容包100个原版地点：键0..99齐全，类型0..7计数与难度样本符合研究",
+      "dimensions": [
+        2,
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/explore/types.json；explore/sites.json",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "类型计数11/11/31/7/18/10/9/3；难度样本0→10、26→30、49→55、50→20、97→100、98/99→0且类型0（初始化域外）。无真实数据时pending。名称/图片/描述字段不在地点表，见C12/C40。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C12",
+      "title": "地点026图片选择子132请求KAO成员260越界的显示边界",
+      "dimensions": [
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:records",
+      "expect_source": "contract",
+      "status": "blocked",
+      "notes": "picture_binding：100条中99条有效资源链接，026为原版选择子越出真实目录；正常探索标志与奖励不受影响。",
+      "reason": "研究将026图片越界留待PRD决定（REQ-M08-EXPLORE behavior“026图260越界留决策”），且DiscoveryDef尚无图片字段；产品决定前不实现。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C13",
+      "title": "初始化受控抽样：阶段1拒绝重复后清50个80位，阶段2需80置且content<90，十幅宝图链接80+k→地点",
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:init",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "期望取自explore/initialization-cases.json：阶段1抽[0,0,1..49]、阶段2抽[0,50,50,51..59]，共63次R98，拒绝也消耗；地点50..59 content=90..99，物品80+k指向50+k；保留其他标志位；无重试上限。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C14",
+      "title": "初始化只动ID0..97的80位与content，保留其他标志；98/99记录与图像整体不变",
+      "dimensions": [
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:init",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "种子样本下50个普通、10个宝图，所有绘制bound=98；rumor等无关位保留。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C15",
+      "title": "初始化域按原版序号而非注册表顺序；扩展地点不进R98池；已随机化模板或经济缺失拒绝且不取随机",
+      "dimensions": [
+        1,
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:init",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "注册表逆序时结果逐字节一致；content>=90或经济服务缺失时返回false、0次随机、状态不变（现代防御，避免原版无上限循环）。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C16",
+      "title": "瞭望判定：近框<=2绕过雾/视窗/随机，远处需<=max(2,半径)、非雾、在24格视窗内，R200<直觉；远候选失败结束整次扫描",
+      "dimensions": [
+        2,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:lookout",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "首个合格远候选才取R200，每次调用至多一次；望远镜缓存只认出港时的物品24。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C17",
+      "title": "瞭望扫描顺序与写入：港先于地点、跳过已知/排除；港发现OR10日志9、名声25×经济+1C（补给港50）、0奖励不显示；地点只置40、名声50",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:lookout",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "直觉取主角与随行人员最大值；名声上限50000；扩展记录使用扩展随机流（rng_for），不在本族原版向量内。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C18",
+      "title": "瞭望入口门：当前在港不扫描；同tick海上事件已消费则跳过瞭望",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:lookout",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "两支均不取随机、不写发现位。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C19",
+      "title": "登陆入口：村落先439后440，开放陆地仅440；拒绝无随机且地点置FF；接受/重开各取一次R100，泉水=luck×W>draw，重开清友好度",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:landing",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "W=0时泉水恒假但仍消费R100；sea_landing父层的选点/地形取消属MOD05，另见test_sea_menu（主agent加注）。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C20",
+      "title": "村落菜单5项/陆地菜单4项不可取消；离开417否回菜单、是清锚定；等待按村落/水源写landing_kind 3/1/2并交回海上父层，不推进时钟",
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:menus",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "原版AND7F OR38 / OR2800 / OR3000映射为现代landing_kind；模拟时钟由MOD04航行父层推进（父层tick见test_sea_menu）。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C21",
+      "title": "中文搜索：食粮门先于重复432，阈值floor(7智/20)+floor(3运/20)+u8友好度后u8截断且严格大于；1/5显示430，其他431，类型0宝箱事件先于公告",
+      "dimensions": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:search",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "阈值向量取arithmetic-cases.json thresholds（含205/206/255/256/65535回绕）；全部分支无随机（中文无英文R16与1404分支）；成功后置20并发卡片，无金钱/名声/食粮扣减。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C22",
+      "title": "伤亡算术：百分比与每船低16位有符号乘积/100，0损失仍显示427（中文无584区分、无至少1人）",
+      "dimensions": [
+        2,
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:crew-arithmetic",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "向量取exports/world-simulation/dos-v1/explore/arithmetic-cases.json crew（656人×50%回绕为−32736，船员增至983）；类型1/5与掠夺反击都走DX1模式。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C23",
+      "title": "赠礼：确认433，首个signed16食粮>=20的活动船扣20，友好度WORD+5回绕后显示434；无合适船435；取消无写入",
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:gift",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "不跨船凑数；32768按signed16为负被拒；65534+5回绕为3。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C24",
+      "title": "掠夺：确认436后R5→437（(R+2)×10桶）→R4==0时438与伤亡；魅力按u16 min减至多2后取u8、运气减min(2,运)；友好度清0",
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:plunder",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "魅力全256值按手算公式比对（0/1回绕254/255，2→0，51→50）；取消无随机；物资分配继承MOD07资源容量合同。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C25",
+      "title": "采水：W=0先确认424；无泉425；容量0显示422；数量取消不写；确认n（含0）存(trunc_s16(旧水)/10+n)×10丢弃零头",
+      "dimensions": [
+        1,
+        2
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:water",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "宝图门在采水之前（见C26）；泉水值复用至重开登陆；选船器重复直到取消；无随机。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C26",
+      "title": "宝物置换：地点(flags&F0)==A0时显示431并替换首个u8(袋物−宝物)==F6的地图；无图袋不变但仍置10",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:treasure",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "重复地图只换第一张；经济服务缺失时现代诊断world.treasure_economy_unwired（正常Services总有经济服务）。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C27",
+      "title": "修理：418全满、419木材总数0、420所选部件缺0；上限min_u16(总量,trunc_s16(缺+4)/5)，取消不写，确认q按船序扣木材，部件=min(目标,当前+5q)，最大耐久不变",
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:repair",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "退出选船器刷新载重与舰队强度（MOD07）；无随机。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C28",
+      "title": "收藏家报告：候选80清20置10清，空列表仅484；取消无写；金=(5−系数)×(q==100?4:1)×q×50，名声(q==100?15:8)×q；6亿与50000上限；消息486+floor(q/25)；现金→名声→置10",
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:report",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "奖励向量取exports/world-simulation/dos-v1/explore/arithmetic-cases.json collector（含q=0/24/25/…/100/101/255与系数0..3），上限组合取caps；对全部100地点公式一致。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C29",
+      "title": "收藏家契约与菜单：问候477/478，未签约只开Contract、已签约只开Discovery/Rumor；481否→482无写，是→清其他收藏家位、置当前、483；无费用无时钟",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:collector-contract",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "换收藏家不重置已报告地点位。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C30",
+      "title": "传闻：取首个ID0..49且80/40清；无则491；R80<=运气给真坐标（5度截断无噪声）只取1次；否则R72、R27并保留恒为南半球的原版缺陷；不改发现位",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:rumor",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "真坐标手算同C05换算（无R2）。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C31",
+      "title": "地图学者契约与菜单：需制图技能；确认447后清所有type1契约位、置当前、清未报告1194；拒绝499无写；Report选择后本次访问禁用；Locate可用性入场时一次判定",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:cartographer-contract",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "无技能显示496不写；已签约禁用Contract，未签约禁用Report；保留已制图位图与总数1192。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C32",
+      "title": "地图学者“学习”命令的价格、扣款与技能写入",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:cartographer-contract",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "#319：中文32B3A学费min(u16((5000/(魅力/5+1)+200)*100),60000)、三项≥75门槛、确认后扣费并写制图技能；tests/flows/world/test_skill_teaching.gd 经 PortFlow.default_facility 覆盖成功、不足、缺钱与拒绝。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C33",
+      "title": "制图报告：未报告0仅506；>=3300填满4050位并507；金20×(5−系数)×pending，名声+=min(50000−旧,低16位(5×pending))，未完成509；最后清1194",
+      "dimensions": [
+        1,
+        2
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:cartographer-report",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "向量取exports/world-simulation/dos-v1/explore/arithmetic-cases.json cartographer（pending 1/130/3299/13108/65535 × 系数0..3，13108名声低16位为4）。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C34",
+      "title": "海图位图：45行×12字节、列%90回绕、行0..44截断；初始化例程置130格且每次调用总数+130不动未报告；揭图只计新位并同时加总数与未报告；完成填充不改计数",
+      "dimensions": [
+        2,
+        3
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:chart",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "6位行尾填充保持不变；“72窗变化才揭图”见test_npc.gd::test_chart_reveal_waits_for_clamped_simulation_window_change（主agent加注）。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C35",
+      "title": "登陆中存档读档后经海上菜单重新上岸：恢复原登陆地点与水源并重抽泉水、清友好度",
+      "dimensions": [
+        7
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:save-interface",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "NAV-20：现代存档持久化登陆水域（中文DSB8DE在存档块外）；读档后经SeaLandingFlow重开登陆菜单并重抽泉水。旧档按landing_kind迁移补齐。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C36",
+      "title": "存档读档保留地点标志/内容、宝图目标、海图位图与两计数（含65535）及landing_kind",
+      "dimensions": [
+        7
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:save-interface",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "经SaveStore内存后端往返；存档只能在海上菜单Options边界，探索菜单本身无Save命令。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C37",
+      "title": "建筑7父层进入收藏家/地图学者（CollectorFlow/CartographerFlow）的城市入口",
+      "dimensions": [
+        1
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:collector-contract",
+      "expect_source": "contract",
+      "status": "blocked",
+      "notes": "流程本体由C28..C33覆盖；R5已接入类别0/1城市父层，本编号仍缺父层完整断言映射，函数/样本存在不代表全边界完成。",
+      "reason": "建筑7父层已接入 NotableFacilityFlow，类别0/1接收藏家/制图学者，tests/flows/test_city_entry_family.gd 已有生产入口组合回归，旧 app.building_seven_unwired 理由失效。居民类别2/3仍为 app.notable_category_unwired；父层全部类别、返回/切状态语义尚无本编号完整断言映射，不能以已有样本推广全族，保留 blocked。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C38",
+      "title": "登陆后的额外地点父层与航行结束态（LANDED）对世界服务的接线",
+      "dimensions": [
+        1
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:landing",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "中文261C4/3A2B7：登陆是MENU29指令，登陆菜单返回即回航海循环，无独立陆上阶段（docs/research/landing-parent.md）。SeaPhaseFlow收到LANDED后同一上下文继续航海，见tests/flows/app/test_sea_landing_parent.gd；VoyageService.accepted_landing死接缝已删除。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C39",
+      "title": "发现港口写航海日志类型9与发现卡片的持久记录",
+      "dimensions": [
+        3,
+        7
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:lookout",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "#321：入港0/出航1/发现港口9/购买12写入点按中文原址接入，满48条丢最旧；tests/flows/test_voyage_log.gd、tests/flows/world/test_explore_acceptance.gd 经生产入口覆盖。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C40",
+      "title": "探索消息427..509与地点名称/类别/描述的真实简繁文案外键",
+      "dimensions": [
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:records",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "427..509与933、441按中文记录号绑定（ui:world.message/confirm variants）；430/431取类别名表DS:0952，宝图处431取道具名，486..490与报告列表取COLONY发现物名，492取MENU.DAT方位串；说明与图片仍由发现物卡片显示（R7 #312）。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C41",
+      "title": "探索族宿主计时（动画/等待时长）语义",
+      "dimensions": [
+        5
+      ],
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS:EXPLORE:RULE:menus",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "宿主等待只在C07以wait_units核验不影响模拟。",
+      "reason": "探索合同全部为UI应答与规则写入，没有宿主计时或演出时长语义；模拟时间由MOD04父层持有（C20）。"
+    },
+    {
+      "id": "ACC-M08-EXPLORE-C42",
+      "title": "英文版对照差异（439/440互斥、搜索R16与1404分支、584/583/582附加消息、英文COLONY 293字节记录）",
+      "dimensions": [
+        6
+      ],
+      "source": "exports/world-simulation/dos-v1/explore/English-version-comparison.json",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "中文版差异已在C19/C21/C22/C33正向核验（无R16、0损失仍427、无583/582）。",
+      "reason": "本项目以DOS中文版为主合同；英文对照规则不实现，按REQ版本边界不得互相改标。"
+    }
+  ]
+}

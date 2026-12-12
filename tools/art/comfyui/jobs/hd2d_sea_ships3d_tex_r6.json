@@ -1,0 +1,30 @@
+{
+ "_comment": "HD-2D 海上船模贴图第 6 轮：13 号单桅快船换涂装（用户 2026-10-20：13 换个颜色，保持木质原色；原绿船身与 07、19 撞色），改为不上漆的原木色。先按奶白上舷、深红船底试出 10050–10051（未采用），定稿为侧视 10052、俯视 10053，提示词同第 5 轮。",
+ "defaults": {
+  "steps": 40,
+  "width": 2048,
+  "height": 1024
+ },
+ "jobs": [
+  {
+   "id": "ship_13_side",
+   "params": {
+    "seed": 10052,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_13/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic side elevation of a bare ship-model hull (bow on the right). Repaint ONLY this hull as a refined high-detail texture of an exquisite hand-crafted wooden ship model. Paint and materials: small sleek unpainted hull in natural warm varnished oak wood, visible plank seams and darker wales, no paint, long bowsprit, low freeboard. Armament: one full row of eight to ten square gun ports with black cannon muzzles along the side, lids open. The painted hull must fill the dark silhouette of Image 1 exactly, edge to edge, from the keel up to the very top edge of the silhouette: the top edge of the silhouette is the top of the bulwark rail, so the hull side, wales and painted bands continue all the way up to it; the castles in the outline are solid painted hull too, fill them completely; keep every gun port, castle wall and step in the outline exactly where it is in Image 1. Do not add anything outside the silhouette: no masts, no sails, no rigging, no flags, no deck cabins above the rail, no oars, no figures. Same straight side-on orthographic camera, same position and size in the frame. Fine wood grain, clean plank seams, crisp painted trim, carved and gilded details where fitting. Even soft studio lighting, no cast shadows, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_13_top",
+   "params": {
+    "seed": 10053,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_13/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic top-down plan view of the hull of a ship model (bow pointing right). Paint and materials: small sleek unpainted hull in natural warm varnished oak wood, visible plank seams and darker wales, no paint, long bowsprit, low freeboard. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model seen from above. Keep exactly the same silhouette, proportions and position in the frame, fill the whole silhouette, and keep every castle, deckhouse, railing and the bulwarks exactly where they are in Image 1; same straight top-down orthographic camera. Deck planks running lengthwise with fine grain, hatches with gratings, coiled ropes, capstan, the decks of the castles. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  }
+ ]
+}

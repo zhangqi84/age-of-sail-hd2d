@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" font-family="sans-serif" font-size="14">
+  <rect width="1200" height="520" fill="#f7f4ee"/>
+  <!-- A 海墙与栈桥（侧剖面，1 米 = 40 像素） -->
+  <text x="20" y="30" font-size="18" font-weight="bold">A 海墙与木栈桥（侧剖面，南为右）</text>
+  <rect x="20" y="200" width="200" height="140" fill="#d9c9a8" stroke="#555"/>
+  <text x="40" y="190">街面（铺石）</text>
+  <rect x="220" y="196" width="40" height="144" fill="#b9a98a" stroke="#555"/>
+  <text x="200" y="185">岸沿 0.4 米</text>
+  <rect x="260" y="196" width="40" height="164" fill="#8f8a7c" stroke="#333"/>
+  <text x="250" y="380">海墙 seawall</text>
+  <text x="250" y="398">竖向 2 米，下半浸水深色</text>
+  <rect x="300" y="280" width="260" height="90" fill="#6f9fc2" opacity="0.6"/>
+  <text x="430" y="355">水面</text>
+  <rect x="300" y="192" width="240" height="10" fill="#9b7b55" stroke="#333"/>
+  <text x="330" y="180">栈桥桥面 pier（横铺木板），伸出 3–6 格</text>
+  <rect x="340" y="202" width="8" height="140" fill="#6b4f33"/>
+  <rect x="430" y="202" width="8" height="140" fill="#6b4f33"/>
+  <rect x="520" y="202" width="8" height="140" fill="#6b4f33"/>
+  <text x="380" y="240">桥桩用现有 timber</text>
+  <text x="20" y="430">位置：金角湾沿岸码头岸沿外侧；避开港内船模与船台滑道，伊斯坦布尔先拍照定点。</text>
+
+  <!-- B 船台竖船（正视，1 格 = 40 像素） -->
+  <text x="620" y="30" font-size="18" font-weight="bold">B 伊斯兰船台 slipway（3 格宽 × 5 格高）</text>
+  <rect x="660" y="60" width="120" height="200" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+  <text x="790" y="80">画布 192×320 像素</text>
+  <path d="M672 240 Q720 90 768 240 Z" fill="none" stroke="#6b4f33" stroke-width="3"/>
+  <line x1="720" y1="100" x2="720" y2="240" stroke="#6b4f33" stroke-width="4"/>
+  <line x1="684" y1="200" x2="756" y2="200" stroke="#6b4f33" stroke-width="2"/>
+  <line x1="690" y1="170" x2="750" y2="170" stroke="#6b4f33" stroke-width="2"/>
+  <line x1="700" y1="140" x2="740" y2="140" stroke="#6b4f33" stroke-width="2"/>
+  <line x1="664" y1="120" x2="664" y2="250" stroke="#a08060" stroke-width="2"/>
+  <line x1="776" y1="120" x2="776" y2="250" stroke="#a08060" stroke-width="2"/>
+  <text x="790" y="130">龙骨、肋骨、少量船壳板</text>
+  <text x="790" y="150">两侧木杆脚手架，没有帆</text>
+  <rect x="650" y="250" width="140" height="14" fill="#9b7b55" stroke="#333"/>
+  <text x="800" y="262">木滑道（引擎搭，已有）</text>
+  <text x="620" y="300">底边中心锚点，四分之三俯视，与南欧 slipway 同画法，宽度只有南欧的一半左右。</text>
+
+  <!-- C 椰枣树比例 -->
+  <text x="620" y="350" font-size="18" font-weight="bold">C 椰枣树 date_palm 比例（1 米 = 14 像素）</text>
+  <rect x="660" y="447" width="100" height="63" fill="#efe8dc" stroke="#555"/>
+  <text x="664" y="484">一层平顶户 4.5 米</text>
+  <path d="M840 510 Q846 460 852 398" fill="none" stroke="#7a5a3a" stroke-width="5"/>
+  <path d="M852 398 q-40 10 -56 40 M852 398 q40 10 56 40 M852 398 q-20 20 -30 50 M852 398 q20 20 30 50 M852 398 q0 -10 -40 -10 M852 398 q0 -10 40 -10" fill="none" stroke="#4f6b3a" stroke-width="3"/>
+  <text x="920" y="420">约 8 米，叶下挂两三串果</text>
+  <text x="920" y="440">平顶白墙各港用，伊斯坦布尔不用</text>
+</svg>

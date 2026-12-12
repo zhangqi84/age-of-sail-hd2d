@@ -1,0 +1,134 @@
+{
+  "spec": "docs/art/other-portraits.md",
+  "entity_key": "modern:portrait:patron:islamic:1",
+  "slug": "patron_islamic_01",
+  "region": "islamic",
+  "pool_index": 1,
+  "description": "a plump Levantine spice merchant about fifty, a round friendly face, a full greying beard, a red fez wrapped with a white cloth, a rich green kaftan with gold trim over a white robe, a pouch of coins at the sash.",
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "user_visual_acceptance": "approved",
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "processing": "Only alpha<=4 normalized to 0; bust: whole alpha>32 bbox (source is waist-up, cut at mid-thigh); face: refit by tools/art/refit_faces.py from face landmarks; raw generation retained unchanged.",
+  "source": {
+    "file": "../../../../../art_source/characters/20261119_patron/raw/patron_islamic_01_b_s31603.png",
+    "sha256": "a878ca0ff5b25beee0b017678e4cd3bd53e6550e3d4a90ebc8017afb49c7f9a0",
+    "size": [
+      896,
+      1152
+    ],
+    "seed": 31603
+  },
+  "generator": {
+    "model": "qwen-image-2.1",
+    "seed": 31603,
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A plump Levantine spice merchant about fifty, a round friendly face, a full greying beard, a red fez wrapped with a white cloth, a rich green kaftan with gold trim over a white robe, a pouch of coins at the sash. One distinct character, a close MEDIUM SHOT, WAIST-UP portrait that ends just below the hips, cropped at the MIDDLE OF THE THIGHS: the bottom edge of the image cuts through the mid-thighs, so the knees, lower legs, feet and shoes are outside the image and NOT visible. Large in frame: top of head near y=5percent, chin near y=25percent (the head takes about one quarter of the image height), waist near y=62percent, mid-thigh at the very bottom edge. Body turned slightly toward the viewer, face clearly visible, centred horizontally. Natural five-finger hands, understated film-anime shading matching Joao. No scenery, floor, ground shadow, letters, symbols with writing, watermark, border. The image has an alpha channel and a transparent background. Full-colour illustration with natural saturation, no grey wash, no sepia.",
+    "job_file": "tools/art/comfyui/jobs/portraits_patron.json"
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "91893445273be3252e9cef92cde65f09377e465f53b79c3ecd63d7a1f8b42e34",
+      "alpha_bbox": [
+        89,
+        4,
+        423,
+        508
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          78,
+          52,
+          808,
+          1152
+        ],
+        "alpha_bbox_in_input_crop": [
+          0,
+          0,
+          730,
+          1100
+        ],
+        "scaled_size": [
+          334,
+          504
+        ],
+        "destination_offset": [
+          89,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "format": "RGBA PNG"
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "c8eca2f2d774a01d64326fe1679d16f74ee335e2c545eb927f6fe3fe1c869fc6",
+      "alpha_bbox": [
+        4,
+        7,
+        152,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          305,
+          40,
+          602,
+          338
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "format": "RGBA PNG",
+      "mouth_px": [
+        85.6,
+        112.4
+      ],
+      "nose_px": [
+        89.3,
+        99.4
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        86.1,
+        81.3
+      ]
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-11-19",
+    "decision": "主导转达用户：酒馆酒客换成新画的路人酒客（与通用池并排比较后定，欧洲 6 人用户看过）；其余各区由主导核联系表"
+  }
+}

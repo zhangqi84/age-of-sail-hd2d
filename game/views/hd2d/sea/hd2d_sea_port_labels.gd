@@ -1,0 +1,282 @@
+# NAV-17、world-map.md §4.6、DEC-HD2D-DETAILS 第 6 条：海上港名牌。
+# 港口进入规则视窗（sea_origin 起 24×24，东西向首尾相接）或被点选时，在港口徽标上方显示港名牌，离开时淡出；
+# 浓雾时只显示被点选的港口（实现约定）；暴风雨照平时规则（2026-11-21 对定稿 22 更正）；同屏最多 limit 个，按离旗舰远近取。
+# 未知港（PortLocation.known 为假）显示“？”；补给港改过名的显示 custom_name。
+# DEC-SEA-PORT-LABEL-NEAR（用户 12-06）：名牌只在旗舰接近时显示——离港口格不超过 show_cells 格才淡入，
+# 超过 hide_cells 格才淡出（回差，不在边界上闪）；当前航行目标港也不例外。选点光标指着的港仍显示（正在选目的地）。
+# 名牌是屏幕空间的 2D 控件（字清楚、用界面主题），每帧把锚点（港口格中心上方 lift 格）投到屏幕上。只画，不改规则状态。
+class_name Hd2dSeaPortLabels
+extends Control
+
+const UNKNOWN_TEXT: String = "？"
+var limit: int = 4
+var lift: float = 1.4
+var fade_seconds: float = 0.25
+var font_size: int = 18
+## 目标格离港口格不超过这么多格时，算作点选了这个港（任意点航行选到港口格时原版会偏移目标）。
+var pick_reach: int = 2
+## 旗舰离港口格（直线距离，格）不超过 show_cells 时名牌淡入，已显示的超过 hide_cells 才淡出；为负时不按距离限制。
+var show_cells: float = 8.0
+var hide_cells: float = 9.5
+## 被点选的港是选点光标指着的（正在选目的地）：不受接近距离限制；是航行目的地时照样要接近才显示。
+var cursor_pick: bool = false
+## 名牌文字：TextRef → 字符串（界面层 GameUi.label）；未给时显示文本 ID。
+var labeler: Callable
+var resolver: ArtResolver
+## 港口编号 → 名牌（PanelContainer，子节点 Label）。
+var plates: Dictionary = {}
+## 港口编号 → 锚点（世界坐标，已按旗舰就近换算东西向环绕）。
+var _anchors: Dictionary = {}
+var _shown: Dictionary = {}
+## 港口编号 → 名牌所指的世界格（已按旗舰就近折回经度）。
+var _cells: Dictionary = {}
+
+
+## 名牌不接点击：点港口徽标仍落到海面拾取。
+func _init() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+
+
+func configure(section: Dictionary, art: ArtResolver) -> void:
+	LoadingPulse.beat()
+	limit = maxi(0, int(Hd2dSceneDesc.number(section, "limit", limit)))
+	lift = Hd2dSceneDesc.number(section, "lift_cells", lift)
+	fade_seconds = maxf(0.0, Hd2dSceneDesc.number(section, "fade_seconds", fade_seconds))
+	font_size = int(Hd2dSceneDesc.number(section, "font_size", font_size))
+	pick_reach = int(Hd2dSceneDesc.number(section, "pick_reach", pick_reach))
+	show_cells = Hd2dSceneDesc.number(section, "show_cells", show_cells)
+	hide_cells = maxf(show_cells, Hd2dSceneDesc.number(section, "hide_cells", hide_cells))
+	resolver = art
+
+
+## 选出要显示名牌的港口编号（按离旗舰由近到远）。ports 每项 {id, cell: Vector2i}；
+## origin 为规则视窗左上格，width 为世界地图宽（东西向环绕，0 表示不环绕）；picked 为被点选的港口编号（没有为 -1）。
+## near_in ≥ 0 时视窗内的港还要离旗舰不超过 near_in 格；shown 里已显示的港放宽到 near_out 格（回差）。
+static func choose(
+	ports: Array[Dictionary],
+	origin: Vector2i,
+	window: int,
+	flagship: Vector2i,
+	width: int,
+	picked: int,
+	picked_only: bool,
+	count: int,
+	near_in: float = -1.0,
+	near_out: float = -1.0,
+	shown: Dictionary = {},
+	pick_exempt: bool = true
+) -> Array[int]:
+	var ranked: Array = []
+	for entry: Dictionary in ports:
+		var id: int = entry["id"]
+		var cell: Vector2i = entry["cell"]
+		var dx: int = _nearest(cell.x - flagship.x, width)
+		var dy: int = cell.y - flagship.y
+		var reach: float = maxf(near_in, near_out) if shown.get(id, false) else near_in
+		var near: bool = near_in < 0.0 or dx * dx + dy * dy <= reach * reach
+		var inside: bool = (
+			not picked_only
+			and _wrap_delta(cell.x - origin.x, width) >= 0
+			and _wrap_delta(cell.x - origin.x, width) < window
+			and cell.y >= origin.y
+			and cell.y < origin.y + window
+			and near
+		)
+		if not inside and not (id == picked and (pick_exempt or near)):
+			continue
+		# 被点选的港排在最前，不会被数量上限挤掉。
+		ranked.append([0 if id == picked else 1, dx * dx + dy * dy, id])
+	ranked.sort()
+	var result: Array[int] = []
+	for row: Array in ranked:
+		if result.size() >= count:
+			break
+		var id: int = row[2]
+		result.append(id)
+	return result
+
+
+## 东西向环绕下把 delta 换到 [0, width)；width 为 0 时不变。
+static func _wrap_delta(delta: int, width: int) -> int:
+	return posmod(delta, width) if width > 0 else delta
+
+
+## 东西向环绕下离得最近的差值（-width/2..width/2）；width 为 0 时不变。
+static func _nearest(delta: int, width: int) -> int:
+	if width <= 0:
+		return delta
+	var wrapped: int = posmod(delta, width)
+	return wrapped - width if wrapped * 2 > width else wrapped
+
+
+## 按港口表与港口状态更新名牌：window 为规则视窗（东西向环绕），flagship 为旗舰格；
+## has_focus 时取 focus 周围 pick_reach 格内最近的港作为被点选的港；锚点按旗舰就近换算环绕，挂在港口格中心上方。
+func update(
+	data: GameData,
+	locations: Array[PortLocation],
+	window: Rect2i,
+	flagship: Vector2i,
+	focus: Vector2i,
+	has_focus: bool,
+	picked_only: bool,
+	cell_size: float
+) -> void:
+	var map: WorldMapDef = data.world_map()
+	var width: int = map.width if map != null else 0
+	var by_id: Dictionary = {}
+	for location: PortLocation in locations:
+		by_id[location.id] = location
+	var entries: Array[Dictionary] = []
+	for row: Dictionary in data.table(&"ports"):
+		var port: PortDef = PortDef.new(row)
+		if port.world_x >= 0 and port.world_y >= 0:
+			entries.append({"id": port.id, "cell": Vector2i(port.world_x, port.world_y)})
+	var picked: int = nearest_port(entries, focus, width) if has_focus else -1
+	var chosen: Array[int] = choose(
+		entries,
+		window.position,
+		window.size.x,
+		flagship,
+		width,
+		picked,
+		picked_only,
+		limit,
+		show_cells,
+		hide_cells,
+		_shown,
+		cursor_pick
+	)
+	var texts: Dictionary = {}
+	var anchors: Dictionary = {}
+	_cells.clear()
+	for entry: Dictionary in entries:
+		var id: int = entry["id"]
+		if not id in chosen:
+			continue
+		var cell: Vector2i = entry["cell"]
+		cell.x = flagship.x + _nearest(cell.x - flagship.x, width)
+		var location: PortLocation = by_id.get(id, null)
+		texts[id] = text_of(location)
+		_cells[id] = cell
+		anchors[id] = Vector3(cell.x + 0.5, lift, cell.y + 0.5) * cell_size
+	show_ports(chosen, texts, anchors)
+
+
+## focus 周围 pick_reach 格内最近的港口编号；没有时为 -1。
+func nearest_port(entries: Array[Dictionary], focus: Vector2i, width: int) -> int:
+	var best: int = -1
+	var best_distance: int = pick_reach * pick_reach * 2 + 1
+	for entry: Dictionary in entries:
+		var cell: Vector2i = entry["cell"]
+		var dx: int = _nearest(cell.x - focus.x, width)
+		var dy: int = cell.y - focus.y
+		if maxi(absi(dx), absi(dy)) > pick_reach:
+			continue
+		if dx * dx + dy * dy < best_distance:
+			best = entry["id"]
+			best_distance = dx * dx + dy * dy
+	return best
+
+
+## 名牌文字：未知港为“？”，补给港改过名的用 custom_name，其余用港名文本。
+func text_of(location: PortLocation) -> String:
+	if location == null or not location.known:
+		return UNKNOWN_TEXT
+	if not location.custom_name.is_empty():
+		return location.custom_name
+	var ref: TextRef = TextRef.of(StringName(location.name_text_id))
+	return labeler.call(ref) if labeler.is_valid() else location.name_text_id
+
+
+## 按选中的港口更新名牌：新出现的淡入，离开的淡出后隐藏；anchors 为港口编号 → 世界坐标锚点。
+func show_ports(chosen: Array[int], texts: Dictionary, anchors: Dictionary) -> void:
+	_anchors = anchors
+	var keep: Dictionary = {}
+	for id: int in chosen:
+		keep[id] = true
+		var plate: PanelContainer = plates.get(id, null)
+		if plate == null:
+			plate = _plate(id)
+		var label: Label = plate.get_child(0)
+		label.text = texts.get(id, UNKNOWN_TEXT)
+		if not _shown.get(id, false):
+			_shown[id] = true
+			plate.visible = true
+			_fade(plate, 1.0)
+	for id: int in plates:
+		if not keep.has(id) and _shown.get(id, false):
+			_shown[id] = false
+			var leaving: PanelContainer = plates[id]
+			_fade(leaving, 0.0)
+
+
+## 每帧把锚点投到屏幕上（名牌底边中点对准锚点）；锚点在镜头背后时隐藏。
+func place(camera: Camera3D) -> void:
+	if camera == null:
+		return
+	for id: int in plates:
+		var plate: PanelContainer = plates[id]
+		if not plate.visible or not _anchors.has(id):
+			continue
+		var anchor: Vector3 = _anchors[id]
+		if camera.is_position_behind(anchor):
+			continue
+		var point: Vector2 = camera.unproject_position(anchor)
+		plate.reset_size()
+		plate.position = point - Vector2(plate.size.x / 2.0, plate.size.y)
+
+
+## 屏幕点落在哪块显示中的名牌上，返回那个港的世界格（鼠标点徽标驶往该港）；没点中为 (-1, -1)。
+func hit_cell(point: Vector2) -> Vector2i:
+	for id: int in plates:
+		var plate: PanelContainer = plates[id]
+		if not _shown.get(id, false) or not _cells.has(id) or not plate.visible:
+			continue
+		if Rect2(plate.position, plate.size).grow(4.0).has_point(point):
+			return _cells[id]
+	return Vector2i(-1, -1)
+
+
+func shown_ids() -> Array[int]:
+	var result: Array[int] = []
+	for id: int in _shown:
+		if _shown[id]:
+			result.append(id)
+	result.sort()
+	return result
+
+
+func _plate(id: int) -> PanelContainer:
+	var plate: PanelContainer = PanelContainer.new()
+	plate.name = "Port_%d" % id
+	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.modulate.a = 0.0
+	if resolver != null:
+		plate.add_theme_stylebox_override(&"panel", UiSkin.box(resolver, &"hd2d.nameplate"))
+	var label: Label = Label.new()
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_color_override(&"font_color", UiSkinHd.CREAM)
+	label.add_theme_font_size_override(&"font_size", ceili(font_size * UiScale.factor))
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	plate.add_child(label)
+	add_child(plate)
+	plates[id] = plate
+	return plate
+
+
+func _fade(plate: PanelContainer, alpha: float) -> void:
+	if plate.has_meta(&"fade"):
+		var running: Tween = plate.get_meta(&"fade")
+		if running != null and running.is_valid():
+			running.kill()
+	if fade_seconds <= 0.0 or not is_inside_tree():
+		plate.modulate.a = alpha
+		plate.visible = alpha > 0.0
+		return
+	var tween: Tween = create_tween()
+	tween.tween_property(plate, ^"modulate:a", alpha, fade_seconds)
+	if alpha <= 0.0:
+		tween.tween_callback(plate.hide)
+	plate.set_meta(&"fade", tween)

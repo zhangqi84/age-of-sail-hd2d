@@ -1,0 +1,66 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "海上：卡特琳娜的舰队靠近",
+      "speaker": {
+        "face": 36,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00003BDC"
+    },
+    {
+      "cue": "text",
+      "note": "她请奥托不要同艾泽格作战",
+      "speaker": {
+        "face": 1,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00003C72"
+    },
+    {
+      "cue": "text",
+      "note": "艾泽格与约翰已和她联手",
+      "speaker": {
+        "face": 1,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00003D25"
+    },
+    {
+      "cue": "text",
+      "note": "不该同已受伤的敌人作战",
+      "speaker": {
+        "face": 1,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00003DF1"
+    },
+    {
+      "cue": "text",
+      "note": "奥托下令撤退，舰队转向",
+      "speaker": {
+        "face": 2,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00003E41"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR3:000016DD",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

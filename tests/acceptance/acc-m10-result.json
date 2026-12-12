@@ -1,0 +1,493 @@
+{
+  "family": "ACC-M10-RESULT",
+  "cases": [
+    {
+      "id": "ACC-M10-RESULT-C01",
+      "title": "结果生产：A075非零保留；主队0先于1测旗舰；玩家方不可行动5/敌4，离脱减2为3/2；不要求全灭",
+      "dimensions": [
+        1,
+        2
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-OUTCOME-PRODUCER",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C02",
+      "title": "夜间（tick≥63）结束为结果1，由TM4追已耗时隙",
+      "dimensions": [
+        1,
+        5
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-OUTCOME-DISPATCH",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C03",
+      "title": "结果0..9逐码终局文案、剩弹回写与临时日志边界（0/4/6胜、1平、2仅名声、3/9败）",
+      "dimensions": [
+        1,
+        6
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-OUTCOME-DISPATCH",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C04",
+      "title": "结果8跳过终局显示/名声/战利品，但仍跑偶数码外交、舰队重算与两组A2",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-END-ORDER",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C05",
+      "title": "结果5/7：剩弹回写后G=1A终止，不失船释放、不外交、不A2、不抽随机",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-OUTCOME-DISPATCH（16101）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C06",
+      "title": "A075>9走默认分支、结果0走默认胜利分支",
+      "dimensions": [
+        2
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-OUTCOME-DISPATCH.limits",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "G组M3收尾：非covered不计入覆盖，原因见reason。",
+      "reason": "现代实现只由ResultRules/单挑/战前三个生产者给出0..9，没有能写出>9的自然路径；研究也声明默认分支不是正常生产路径，属MOD10:LIMIT:PLATFORM_BAD_STATE。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C07",
+      "title": "清算顺序：剩弹→失船/经验→终局→外交→重算解散→公共A2→个人A2→对手末尾台词（V63清时）",
+      "dimensions": [
+        1
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-END-ORDER（中文15DDF）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C08",
+      "title": "剩弹按有符号WORD回写",
+      "dimensions": [
+        2,
+        3
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-END-ORDER（shots writeback）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C09",
+      "title": "经验：偶数码对有效船长 s16(base)/5 向0截断（FFFF→0、8000→-6553）；奇数码无；不活动槽改为释放",
+      "dimensions": [
+        1,
+        2
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-END-ORDER.limits",
+      "expect_source": "hand:s16截断逐值手算",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C10",
+      "title": "G门：结算中读档/上下文替换立即停止，不向新状态提交",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-END-ORDER（G!=0 jumps 1624A）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C11",
+      "title": "名声：先回绕再封顶，两种等级上限；结果2只给名声",
+      "dimensions": [
+        2
+      ],
+      "source": "exports/combat/dos-v1/outcomes/inherited-source-lock.json（名声合同）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C12",
+      "title": "外交分类次序与许可证门",
+      "dimensions": [
+        1
+      ],
+      "source": "exports/combat/dos-v1/outcomes/inherited-source-lock.json（外交合同）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C13",
+      "title": "友好度整数比与同国双扣",
+      "dimensions": [
+        2
+      ],
+      "source": "exports/combat/dos-v1/outcomes/inherited-source-lock.json（外交合同）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C14",
+      "title": "外交随机按绑定顺序；奇数码无外交写入与随机",
+      "dimensions": [
+        4
+      ],
+      "source": "exports/combat/dos-v1/outcomes/inherited-source-lock.json（外交合同）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C15",
+      "title": "同国流放：改国籍不改亲密度，只重置公共剧情",
+      "dimensions": [
+        3
+      ],
+      "source": "exports/combat/dos-v1/outcomes/inherited-source-lock.json（外交合同）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C16",
+      "title": "非玩家解散：条件或结果6时只处理负责人、R42一次、不删人物/实例/节点",
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-FLEET-DISBAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C17",
+      "title": "结果9：world40清且目标非7才返港，返港失败诊断",
+      "dimensions": [
+        1
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-OUTCOME-DISPATCH（中文15A47/15A51）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C18",
+      "title": "战前路由：A1取消/读档置8，V63跳过遭遇对话，公共匹配换开场文案；初始化随机先于A1",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-PRE-ROUTES",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C19",
+      "title": "攻击方遭遇对话：非商船无随机；商船按1.5倍严格比较并可接受/拒绝；防守方开场嵌套姓名",
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-PRE-FLEE-SURRENDER",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C20",
+      "title": "防守方三选取消默认交战且不抽随机",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-PRE-FLEE-SURRENDER",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C21",
+      "title": "逃跑：一次R150，Luck+航海严格大于才置3",
+      "dimensions": [
+        2,
+        4
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-PRE-FLEE-SURRENDER",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C22",
+      "title": "投降：国家留2/3钱与货、海盗1000/10000门槛货清零，置9且无随机",
+      "dimensions": [
+        1,
+        2
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-PRE-FLEE-SURRENDER",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C23",
+      "title": "低忠诚离队：战前实力差门含等号、只扫非旗舰非主角且忠诚<40；文案787+偏移/791；R54+3港；实体保留",
+      "dimensions": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-END-ORDER（低忠诚包装13D3F）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C24",
+      "title": "俘获候选：只敌主队、耐久≠0且在逻辑视窗；无船员/命令门；货物总数按全部存活船",
+      "dimensions": [
+        1,
+        2
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-CAPTURE-CANDIDATES",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C25",
+      "title": "金币u16(F24+1)*100无符号加；物品袋<20且敌role80清取首件不清源；满袋不阻金币",
+      "dimensions": [
+        1,
+        2
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-GOLD-ITEM",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C26",
+      "title": "货物：已有货s16数量*E/T、余数丢弃；无货先R2再商船类别、R10稀有R7+26/普通R6+10、/4再/5",
+      "dimensions": [
+        2,
+        4
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-CARGO-GOODS",
+      "expect_source": "hand:1000/4/5=50、1000/5=200",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C27",
+      "title": "补给DOS宽度：free=u16(容量-弹-货份)，u16(系数*free)//100，非完整乘积",
+      "dimensions": [
+        2
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-CARGO-SUPPLIES-WIDTH",
+      "expect_source": "hand:34*39990→u16 48940→489",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C28",
+      "title": "货池累加按u16回绕",
+      "dimensions": [
+        2
+      ],
+      "source": "exports/combat/dos-v1/outcomes/arithmetic-width-cases.json",
+      "expect_source": "hand:80000→14464",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C29",
+      "title": "俘获名额K=min(E,空闲船长,10-活动)：无船长不开选择器、满配额仍抽货池、满实例池不消耗身份",
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-CAPTURE-CANDIDATES",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C30",
+      "title": "俘获提交：复制源船状态，crew=min(trunc(s16/10),s16舱位)，清补给、瞭望25/航行50、健康60；源船不移除",
+      "dimensions": [
+        2,
+        3
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-CAPTURE-COMMIT",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C31",
+      "title": "命名重试直到成功，命名前已提交不回滚",
+      "dimensions": [
+        1
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-CAPTURE-COMMIT（name until AL1）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C32",
+      "title": "俘获取消：559是退出/否返回；已提交的金钱、物品、船与货池随机不回滚",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-CAPTURE-CANCEL",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C33",
+      "title": "货物分配退出：九WORD按u16求和，0提示219否则211；否继续、是丢弃余货不写状态",
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-TRANSFER-FINISH（中文24EF7..24F9C）",
+      "expect_source": "hand:65535+1→u16 0",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C34",
+      "title": "允许边界的存档往返：俘获/重用实例新uid、写入边界、有符号货物与交货记录",
+      "dimensions": [
+        7
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-RESULT（persistence）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C35",
+      "title": "战斗写回入口逐字段校验，非法uid/字段整条拒绝不部分写",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-RESULT",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C36",
+      "title": "失船释放保留实体与名字，之后购买/剧本预约按同一实例回收并退役旧身份",
+      "dimensions": [
+        3,
+        7
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-RESULT",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C37",
+      "title": "持久航海日志写入（海战结果条目与模板）",
+      "dimensions": [
+        6,
+        7
+      ],
+      "source": "core/flows/combat/outcome_flow.gd（combat.persistent_log_unwired）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "#321：结果0/2/4/6、1、3/9分别在终局消息前写type2（对手舰队槽、结果0/1/2），8与5/7不写；结果9改为先返港再写日志再显示；tests/flows/test_voyage_log.gd。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C38",
+      "title": "海战计时：结束后经TM4 finish_battle追已耗时隙，读档替换不追旧状态",
+      "dimensions": [
+        5
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-RESULT（time_semantics）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C39",
+      "title": "接缝：缺economy只诊断一次不写；缺fleet保留已提交金币且不抽货池；缺world货池空、缺fleet俘获/分配拒绝",
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "source": "core/flows/combat/loot_flow.gd、capture_flow.gd、battle_cargo_flow.gd（*_unwired）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C40",
+      "title": "接缝：缺world时外交/名声/重算解散跳过且不抽随机；缺story仍完成清算；缺fleet不回写剩弹",
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "source": "core/flows/combat/diplomacy_flow.gd、battle_cleanup_flow.gd、outcome_flow.gd（*_unwired）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-RESULT-C41",
+      "title": "接缝：缺story时战前仍进遭遇对话；投降缺economy/fleet取消且不写",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "core/flows/combat/pre_battle_flow.gd（combat.story_unwired、surrender_service_unwired）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-DISPATCH-C01",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services-supplement/overlay.json#supply_port_variant；dk2-rebuild/exports/economy-facilities/dos-v2/command-contract-index.json#ordinary_commands",
+      "status": "covered",
+      "title": "11个普通父菜单与补给港：选择器FF/255退出、子命令返回零回环；码头/补给港非零AX交外层"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-DISPATCH-C02",
+      "notes": "原版固定：普通命令40个、补给港变体3个（menu_id 57）不计入分母；旅馆按中文菜单位置（0xDE/0xEB/0xF6），不套英文顺序。合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/command-contract-index.json#ordinary_commands、supply_port_variants",
+      "status": "covered",
+      "title": "40个普通命令+补给港3变体的分派表与研究索引逐项对应（中文菜单位置及MENU.DAT文案ID），12个设施根且建筑7空位"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-DISPATCH-C03",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/modules/economy.md#5 run_facility_command；dk2-rebuild/exports/economy-facilities/dos-v2/command-contract-index.json",
+      "status": "covered",
+      "title": "未知(设施,命令)诊断economy.command_not_implemented并CANCELLED，不写状态不抽随机"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-DISPATCH-C04",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#lodge.checkin；core/app/facility_menu_flow.gd 中文2DFB7",
+      "status": "covered",
+      "title": "中文旅馆第3项（就寝）退出父菜单，第1项回环（中文2DFB7 selector2，不套英文selector0）"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-DISPATCH-C05",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#price-negotiation refusal；dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#fortune.life payment",
+      "status": "covered",
+      "title": "船厂驱逐与占卜资金不足直接离开设施，不再显示父菜单"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-DISPATCH-C06",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.recruit day_gate；dk2-rebuild/exports/economy-facilities/dos-v2/command-contract-index.json",
+      "status": "covered",
+      "title": "无现役船时屏蔽买卖/招募/解雇/出航/补给；被屏蔽项不分派不抽随机"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-DISPATCH-C07",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#lodge.portinfo；dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#mooring",
+      "status": "covered",
+      "title": "首都锚泊与旅馆港口情报掩码互补；非法港口ID按非首都处理"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-DISPATCH-C08",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/docs/mod06-final-handoff.md#设施分派；core/app/port_flow.gd 中文209FC..20A8F",
+      "status": "covered",
+      "title": "设施营业时间边界与中文个人关系准入不抽随机"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-DISPATCH-C09",
+      "notes": "外层R(3)+2计时属K13 PortFlow（ACC-M05-CITY/ACC-M04-COST），本例只核父层与子命令不重复计时。合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/commands.csv#return",
+      "status": "covered",
+      "title": "父菜单与分派后的子命令不推进模拟日历；外层设施时长由K13每次入口计一次"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-DISPATCH-C10",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#price-negotiation refusal day bit2",
+      "status": "covered",
+      "title": "船厂驱逐当日旗标：存档读档后仍拒入且不分派，日结清除后恢复"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-DISPATCH-C11",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/modules/economy.md#M3-F；core/app/facility_menu_flow.gd LOAD卸栈",
+      "status": "covered",
+      "title": "子命令等待中读档：父层立即卸栈返回LOAD_REQUESTED，不再显示菜单"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-DISPATCH-C12",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#pub.waitress",
+      "status": "covered",
+      "title": "酒馆女侍命令的AEEE人物getter与父层掩码"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-DISPATCH-C13",
+      "notes": "#319：类别0/1分别接 CollectorFlow/CartographerFlow，类别2测量32FB6、类别3炮术330F5接 SkillTeachingFlow；tests/flows/world/test_skill_teaching.gd 与 tests/flows/test_city_entry_family.gd 经生产入口覆盖四类。合成夹具，不等于真实设备验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#residence.ordinary-types",
+      "status": "covered",
+      "title": "建筑7（学者/收藏家住处）父层分派到居民类型0..3"
+    },
+    {
+      "dimensions": [
+        1,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-DISPATCH-C14",
+      "notes": "当前证据 core/app/facility_menu_flow.gd::run、core/app/ending_flow.gd::run；#292 删除旧未接线描述。本次只静态核实，函数存在不等于父层全边界验收。",
+      "reason": "FacilityMenuFlow 已在王宫、爵位9、选项1开启时产生 GAME_OVER(15, reason=ending)，EndingFlow 已处理0F保存与生涯演出。tests/flows/app/test_ending_flow.gd::test_duke_masks_and_bound_extra_then_modern_career_card 覆盖0F后半链；尚缺从王宫父层准入条件组合到保存/取消/终止的完整本编号联动映射，保留 blocked。",
+      "source": "docs/architecture/modules/economy.md#6；#151 第2条",
+      "status": "blocked",
+      "title": "王宫爵位9且选项开启时中文2FE50 AX0F保存/终止"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-DISPATCH-C15",
+      "notes": "不适用维度单列。",
+      "reason": "设施/经济业务不读取宿主计时器；宿主计时只在K13呈现层（ACC-M13-INPUT/ACC-X-DEVICE）。模拟时间维度由同族其他用例核验。",
+      "source": "dk2-rebuild/docs/mod06-final-handoff.md#原版缺陷、前提和仍未承诺的部分 2",
+      "status": "not_applicable",
+      "title": "宿主计时器维度"
+    }
+  ],
+  "family": "ACC-M06-DISPATCH"
+}

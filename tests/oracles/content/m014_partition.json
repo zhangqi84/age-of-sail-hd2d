@@ -1,0 +1,1263 @@
+{
+  "blocks": [
+    {
+      "end": "0x0280",
+      "fmt": "mono",
+      "h": 40,
+      "len": 640,
+      "name": "solid_ff",
+      "note": "all 0xFF; XOR-highlight source (mode 0x107, colour 7). Readers start at 0 and read w*h; only rects <= 640 B stay inside the solid run",
+      "off": "0x0000",
+      "planes": 1,
+      "sha256": "19ec806316e644d8865311c13826f0e5ffe27b39af49471137b3fbae4103b44b",
+      "users": [
+        "1000:527A (grid of 1000:51A9: 3 cols x 24 rows = 72 B)",
+        "1000:9396 (3 x 80 = 240 B)",
+        "1FEA:33D8 (current hot-rect [A160]: w=(x1>>3)-(x0>>3), h=y1-y0)"
+      ],
+      "w": 128
+    },
+    {
+      "end": "0x0290",
+      "fmt": "mono",
+      "h": 16,
+      "len": 16,
+      "name": "0280",
+      "note": "AA/55 checker dither column",
+      "off": "0x0280",
+      "planes": 1,
+      "sha256": "46ed3e3336cb4c0f8fd1e601351e40bd9c36d94e9c5adbbaee9689752cdd70e2",
+      "users": [
+        "1000:6A67 (063E 1x16, mode [BP+6]|0x400, x advanced per loop)"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x0310",
+      "fmt": "planar",
+      "h": 16,
+      "len": 128,
+      "name": "0290",
+      "note": "no reader (no immediate 0x290, no computed path)",
+      "off": "0x0290",
+      "planes": 4,
+      "sha256": "ce50088c9584e39e67822fbc7d0170170b2dd2c5a7c47a2021feb29028b4f9bb",
+      "users": [],
+      "w": 16
+    },
+    {
+      "end": "0x0390",
+      "fmt": "planar",
+      "h": 16,
+      "len": 128,
+      "name": "0310",
+      "note": "no reader (2FD9:DF09 MOV AX,0x310 is a print arg, not [0C86])",
+      "off": "0x0310",
+      "planes": 4,
+      "sha256": "7c031c589ba6f8a848775869bb656b7d6a66cbff28107dc7f86b5b36f724c74c",
+      "users": [],
+      "w": 16
+    },
+    {
+      "end": "0x0410",
+      "fmt": "planar",
+      "h": 16,
+      "len": 128,
+      "name": "0390",
+      "note": "icon, paired with 0410",
+      "off": "0x0390",
+      "planes": 4,
+      "sha256": "f10b87a71844718e0e28c62885e52f03e3a96c273d3acbd06a6c67c3b0af8e91",
+      "users": [
+        "1FEA:F2A1",
+        "2FD9:094D",
+        "2FD9:14AA"
+      ],
+      "w": 16
+    },
+    {
+      "end": "0x0490",
+      "fmt": "planar",
+      "h": 16,
+      "len": 128,
+      "name": "0410",
+      "note": "icon, paired with 0390",
+      "off": "0x0410",
+      "planes": 4,
+      "sha256": "2266217bbb7ffe8fee1862eef0114d01323f01f0df9d843f3e0374f89be226a4",
+      "users": [
+        "1FEA:F2A1",
+        "2FD9:094D",
+        "2FD9:14AA"
+      ],
+      "w": 16
+    },
+    {
+      "end": "0x07B0",
+      "fmt": "planar",
+      "h": 40,
+      "len": 800,
+      "name": "0490",
+      "note": "dial frame n=0 (0x490+0x320n, n=0..8; 8F4F uses 0x1D90 for n=8)",
+      "off": "0x0490",
+      "planes": 4,
+      "sha256": "28ecbc7805af273b737caae718424c013444d4adc050f55bb8fc559c4df2f8b9",
+      "users": [
+        "1000:8F4F",
+        "1000:C581"
+      ],
+      "w": 40
+    },
+    {
+      "end": "0x0AD0",
+      "fmt": "planar",
+      "h": 40,
+      "len": 800,
+      "name": "07B0",
+      "note": "dial frame n=1 (0x490+0x320n, n=0..8; 8F4F uses 0x1D90 for n=8)",
+      "off": "0x07B0",
+      "planes": 4,
+      "sha256": "4a3f12f088ac1e9d25455632167c083dcfcdabbc2e87a5b0587d7d55690d0060",
+      "users": [
+        "1000:8F4F",
+        "1000:C581"
+      ],
+      "w": 40
+    },
+    {
+      "end": "0x0DF0",
+      "fmt": "planar",
+      "h": 40,
+      "len": 800,
+      "name": "0AD0",
+      "note": "dial frame n=2 (0x490+0x320n, n=0..8; 8F4F uses 0x1D90 for n=8)",
+      "off": "0x0AD0",
+      "planes": 4,
+      "sha256": "7d4c63bae64cf86b8117d196713bba6326f76ad4ae5d332e9f6980ffc8d58068",
+      "users": [
+        "1000:8F4F",
+        "1000:C581"
+      ],
+      "w": 40
+    },
+    {
+      "end": "0x1110",
+      "fmt": "planar",
+      "h": 40,
+      "len": 800,
+      "name": "0DF0",
+      "note": "dial frame n=3 (0x490+0x320n, n=0..8; 8F4F uses 0x1D90 for n=8)",
+      "off": "0x0DF0",
+      "planes": 4,
+      "sha256": "537101e4654a42b5cb9708c3d4051a1f8f55eeb4033fb5ef7f33bc11836e8c45",
+      "users": [
+        "1000:8F4F",
+        "1000:C581"
+      ],
+      "w": 40
+    },
+    {
+      "end": "0x1430",
+      "fmt": "planar",
+      "h": 40,
+      "len": 800,
+      "name": "1110",
+      "note": "dial frame n=4 (0x490+0x320n, n=0..8; 8F4F uses 0x1D90 for n=8)",
+      "off": "0x1110",
+      "planes": 4,
+      "sha256": "522fcd37de297d3d38b3642ee23e49605f308cccaedee823bcfce78c37581d55",
+      "users": [
+        "1000:8F4F",
+        "1000:C581"
+      ],
+      "w": 40
+    },
+    {
+      "end": "0x1750",
+      "fmt": "planar",
+      "h": 40,
+      "len": 800,
+      "name": "1430",
+      "note": "dial frame n=5 (0x490+0x320n, n=0..8; 8F4F uses 0x1D90 for n=8)",
+      "off": "0x1430",
+      "planes": 4,
+      "sha256": "b8825dcda8a72f3a0bd6309c17c6b08a124497b42098322b2c9f239dbf2831bc",
+      "users": [
+        "1000:8F4F",
+        "1000:C581"
+      ],
+      "w": 40
+    },
+    {
+      "end": "0x1A70",
+      "fmt": "planar",
+      "h": 40,
+      "len": 800,
+      "name": "1750",
+      "note": "dial frame n=6 (0x490+0x320n, n=0..8; 8F4F uses 0x1D90 for n=8)",
+      "off": "0x1750",
+      "planes": 4,
+      "sha256": "1d7f53f4d09da866eb0bd861672c7c7a76becd34f37e9d5cc82620e63342aa2d",
+      "users": [
+        "1000:8F4F",
+        "1000:C581"
+      ],
+      "w": 40
+    },
+    {
+      "end": "0x1D90",
+      "fmt": "planar",
+      "h": 40,
+      "len": 800,
+      "name": "1A70",
+      "note": "dial frame n=7 (0x490+0x320n, n=0..8; 8F4F uses 0x1D90 for n=8)",
+      "off": "0x1A70",
+      "planes": 4,
+      "sha256": "a634ed98438c032134904e026c9f10d50963c64a58e6f5b3370a6d712e09c338",
+      "users": [
+        "1000:8F4F",
+        "1000:C581"
+      ],
+      "w": 40
+    },
+    {
+      "end": "0x20B0",
+      "fmt": "planar",
+      "h": 40,
+      "len": 800,
+      "name": "1D90",
+      "note": "dial frame n=8 (0x490+0x320n, n=0..8; 8F4F uses 0x1D90 for n=8)",
+      "off": "0x1D90",
+      "planes": 4,
+      "sha256": "a336352f020b11e6a7d3ea5bb1cfda43ea05630b83e04eefdc331ffe669cbb0e",
+      "users": [
+        "1000:8F4F",
+        "1000:C581"
+      ],
+      "w": 40
+    },
+    {
+      "end": "0x20D0",
+      "fmt": "mono",
+      "h": 16,
+      "len": 32,
+      "name": "20B0",
+      "note": "V-shaped marker",
+      "off": "0x20B0",
+      "planes": 1,
+      "sha256": "184ab2933adfa4a33e027b3cddbe2f3d59092806d0db4cd44d0945cf490d5417",
+      "users": [
+        "1FEA:490B (063E 2x16, mode 0x402)"
+      ],
+      "w": 16
+    },
+    {
+      "end": "0x21D0",
+      "fmt": "planar",
+      "h": 32,
+      "len": 256,
+      "name": "20D0",
+      "note": "frame k=0, offset 0x20D0+((2a+b)<<8), a,b in {0,1}",
+      "off": "0x20D0",
+      "planes": 4,
+      "sha256": "20662a2de9a79fc667f46cabd4c7b974478ebef3cf1b6b283b01b029ec1a080b",
+      "users": [
+        "1FEA:C303"
+      ],
+      "w": 16
+    },
+    {
+      "end": "0x22D0",
+      "fmt": "planar",
+      "h": 32,
+      "len": 256,
+      "name": "21D0",
+      "note": "frame k=1, offset 0x20D0+((2a+b)<<8), a,b in {0,1}",
+      "off": "0x21D0",
+      "planes": 4,
+      "sha256": "f5066f2a8d97f85746b8d9188a83feccfbd400b9357112f2be99e76492162034",
+      "users": [
+        "1FEA:C303"
+      ],
+      "w": 16
+    },
+    {
+      "end": "0x23D0",
+      "fmt": "planar",
+      "h": 32,
+      "len": 256,
+      "name": "22D0",
+      "note": "frame k=2, offset 0x20D0+((2a+b)<<8), a,b in {0,1}",
+      "off": "0x22D0",
+      "planes": 4,
+      "sha256": "30bceb570a3a07afe51dacf26fee9e8f30d8fec50f29455cae631a2e65f6ee7f",
+      "users": [
+        "1FEA:C303"
+      ],
+      "w": 16
+    },
+    {
+      "end": "0x24D0",
+      "fmt": "planar",
+      "h": 32,
+      "len": 256,
+      "name": "23D0",
+      "note": "frame k=3, offset 0x20D0+((2a+b)<<8), a,b in {0,1}",
+      "off": "0x23D0",
+      "planes": 4,
+      "sha256": "03b11a550cbf50d97da936841f157010c94d76fcc7807a2a9277e764a788e7f4",
+      "users": [
+        "1FEA:C303"
+      ],
+      "w": 16
+    },
+    {
+      "end": "0x2570",
+      "fmt": "mono",
+      "h": 160,
+      "len": 160,
+      "name": "digits",
+      "note": "digits 0-9, 8x16 each; no reader (no 0x24D0 immediate or computed path)",
+      "off": "0x24D0",
+      "planes": 1,
+      "sha256": "c1a567a3f4d253a212fdc3a0477d345e2715e8b7af9194447488b11bd4d63c54",
+      "users": [],
+      "w": 8
+    },
+    {
+      "end": "0x2600",
+      "fmt": "cursor",
+      "h": 24,
+      "len": 144,
+      "name": "2570",
+      "note": "mouse cursor 0: +0 image 24x24 (3 B/row), +0x48 AND mask; 6CFC picks 0x2960+0x90*(r-3c)",
+      "off": "0x2570",
+      "planes": 1,
+      "sha256": "29c5312e74c32bdd330539ac2d020e48e1adee8b8dfbb6e2d0f64a8e93babf5d",
+      "users": [
+        "1000:FCF9",
+        "1FEA:2AF8",
+        "1FEA:39DA",
+        "1FEA:47FC",
+        "1FEA:B81A",
+        "2FD9:13C1",
+        "1FEA:BAC6[0]"
+      ],
+      "w": 24
+    },
+    {
+      "end": "0x2690",
+      "fmt": "cursor",
+      "h": 24,
+      "len": 144,
+      "name": "2600",
+      "note": "mouse cursor 1: +0 image 24x24 (3 B/row), +0x48 AND mask; 6CFC picks 0x2960+0x90*(r-3c)",
+      "off": "0x2600",
+      "planes": 1,
+      "sha256": "2a75178c3c0bcbf5e74a5e61689bbad1aec32ec7eb99bb2a5d3666fef52ef23d",
+      "users": [
+        "1000:6CFC (c=2,r=0)"
+      ],
+      "w": 24
+    },
+    {
+      "end": "0x2720",
+      "fmt": "cursor",
+      "h": 24,
+      "len": 144,
+      "name": "2690",
+      "note": "mouse cursor 2: +0 image 24x24 (3 B/row), +0x48 AND mask; 6CFC picks 0x2960+0x90*(r-3c)",
+      "off": "0x2690",
+      "planes": 1,
+      "sha256": "39e5e28275c56e075c0f945e9df235a81f538a7f0b63fb75039e9c033c2494e8",
+      "users": [
+        "1000:6CFC (c=2,r=1)",
+        "1FEA:BAC6[3]"
+      ],
+      "w": 24
+    },
+    {
+      "end": "0x27B0",
+      "fmt": "cursor",
+      "h": 24,
+      "len": 144,
+      "name": "2720",
+      "note": "mouse cursor 3: +0 image 24x24 (3 B/row), +0x48 AND mask; 6CFC picks 0x2960+0x90*(r-3c)",
+      "off": "0x2720",
+      "planes": 1,
+      "sha256": "835806aca442bba6b162b501bf938c3b2ccf8add7cf0a9625f324cc205ad7938",
+      "users": [
+        "1000:6CFC (c=2,r=2)"
+      ],
+      "w": 24
+    },
+    {
+      "end": "0x2840",
+      "fmt": "cursor",
+      "h": 24,
+      "len": 144,
+      "name": "27B0",
+      "note": "mouse cursor 4: +0 image 24x24 (3 B/row), +0x48 AND mask; 6CFC picks 0x2960+0x90*(r-3c)",
+      "off": "0x27B0",
+      "planes": 1,
+      "sha256": "4aced1fd44adfdd3a7cb5e867c7e5d37faccbef4d437348a5cfa9a7dd19de18d",
+      "users": [
+        "1000:6CFC (c=1,r=0)",
+        "1FEA:BAC6[4]"
+      ],
+      "w": 24
+    },
+    {
+      "end": "0x28D0",
+      "fmt": "cursor",
+      "h": 24,
+      "len": 144,
+      "name": "2840",
+      "note": "mouse cursor 5: +0 image 24x24 (3 B/row), +0x48 AND mask; 6CFC picks 0x2960+0x90*(r-3c)",
+      "off": "0x2840",
+      "planes": 1,
+      "sha256": "3af6410d0bda8b260c7aa6adf629421b0185743c7e91bc2404e43a2cab538455",
+      "users": [
+        "1000:6CFC (c=1,r=1)",
+        "3E09:310B (sets [8A92]=0x10)"
+      ],
+      "w": 24
+    },
+    {
+      "end": "0x2960",
+      "fmt": "cursor",
+      "h": 24,
+      "len": 144,
+      "name": "28D0",
+      "note": "mouse cursor 6: +0 image 24x24 (3 B/row), +0x48 AND mask; 6CFC picks 0x2960+0x90*(r-3c)",
+      "off": "0x28D0",
+      "planes": 1,
+      "sha256": "62a8a470767a9ac117d4a00894d88cb012516fd8bf6dfb354580865258029bb5",
+      "users": [
+        "1000:6CFC (c=1,r=2)",
+        "1FEA:BAC6[2]"
+      ],
+      "w": 24
+    },
+    {
+      "end": "0x29F0",
+      "fmt": "cursor",
+      "h": 24,
+      "len": 144,
+      "name": "2960",
+      "note": "mouse cursor 7: +0 image 24x24 (3 B/row), +0x48 AND mask; 6CFC picks 0x2960+0x90*(r-3c)",
+      "off": "0x2960",
+      "planes": 1,
+      "sha256": "96114502f6ebc54b11f6be507438f8799071477227a9e9bcf75d3e117bd57b4f",
+      "users": [
+        "1000:6CFC (c=0,r=0)"
+      ],
+      "w": 24
+    },
+    {
+      "end": "0x2A80",
+      "fmt": "cursor",
+      "h": 24,
+      "len": 144,
+      "name": "29F0",
+      "note": "mouse cursor 8: +0 image 24x24 (3 B/row), +0x48 AND mask; 6CFC picks 0x2960+0x90*(r-3c)",
+      "off": "0x29F0",
+      "planes": 1,
+      "sha256": "f42bcec553e71f607af90579b63a28b930ffaa0b576b0870307ecf5170af640e",
+      "users": [
+        "1000:6CFC (c=0,r=1)",
+        "1FEA:BAC6[1]"
+      ],
+      "w": 24
+    },
+    {
+      "end": "0x2B10",
+      "fmt": "cursor",
+      "h": 24,
+      "len": 144,
+      "name": "2A80",
+      "note": "mouse cursor 9: +0 image 24x24 (3 B/row), +0x48 AND mask; 6CFC picks 0x2960+0x90*(r-3c)",
+      "off": "0x2A80",
+      "planes": 1,
+      "sha256": "927d9ce59681b8c56f0a775d01a5e8b732dc003474128e801de5cbc80179e554",
+      "users": [
+        "1000:6CFC (c=0,r=2)"
+      ],
+      "w": 24
+    },
+    {
+      "end": "0x2BA0",
+      "fmt": "cursor",
+      "h": 24,
+      "len": 144,
+      "name": "2B10",
+      "note": "mouse cursor 10: +0 image 24x24 (3 B/row), +0x48 AND mask; 6CFC picks 0x2960+0x90*(r-3c)",
+      "off": "0x2B10",
+      "planes": 1,
+      "sha256": "3632862e700c1c11d6286e1721285d8cf3e0caca3cf4f2390321c47bd13378d0",
+      "users": [
+        "1000:6CFC (outside 3x3 grid)"
+      ],
+      "w": 24
+    },
+    {
+      "end": "0x2C20",
+      "fmt": "planar",
+      "h": 16,
+      "len": 128,
+      "name": "2BA0",
+      "note": "icon",
+      "off": "0x2BA0",
+      "planes": 4,
+      "sha256": "62b1d4b900b2cc9a434418e12fbd87403fb6e3f3efdf6fed58a09f6b1a58cf3e",
+      "users": [
+        "1FEA:D248"
+      ],
+      "w": 16
+    },
+    {
+      "end": "0x2C40",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2C20",
+      "note": "window corner TL",
+      "off": "0x2C20",
+      "planes": 4,
+      "sha256": "ebd4fc3de20e923f5d876682256ecb60542a7c93fa5b9fea028c30463127b59a",
+      "users": [
+        "1000:7358",
+        "1000:74F7"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x2C60",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2C40",
+      "note": "window corner TR",
+      "off": "0x2C40",
+      "planes": 4,
+      "sha256": "7c9ed62f8745d30764287349c20c3f085a3dcb52b81f89d6727b17186db6d5b2",
+      "users": [
+        "1000:7358",
+        "1000:74F7"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x2C80",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2C60",
+      "note": "window corner BL",
+      "off": "0x2C60",
+      "planes": 4,
+      "sha256": "f7370a09ee97588d47558b913d4ebcbb216826c6625a7eb0f519064a3cf53571",
+      "users": [
+        "1000:7358",
+        "1000:74F7"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x2CA0",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2C80",
+      "note": "window corner BR",
+      "off": "0x2C80",
+      "planes": 4,
+      "sha256": "445087d589b2e9061219efa9c6206471bf05c20a72461f54085f0421e3ea4466",
+      "users": [
+        "1000:7358",
+        "1000:74F7"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x2CC0",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2CA0",
+      "note": "window style s=0 edge top (style arg only 0/1/2 across all 79 call sites)",
+      "off": "0x2CA0",
+      "planes": 4,
+      "sha256": "e19181c627698775948aada6851a3c455f0ee7b220fc4e9687638b99211d41c7",
+      "users": [
+        "1000:7358 (08A6 tile fill)",
+        "1000:74F7 (03D2 per tile)"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x2CE0",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2CC0",
+      "note": "window style s=0 edge left (style arg only 0/1/2 across all 79 call sites)",
+      "off": "0x2CC0",
+      "planes": 4,
+      "sha256": "b743008a18a9add6cc28d4065bbcda45659e9d62ddbbe1725c1cf645d35f18c5",
+      "users": [
+        "1000:7358 (08A6 tile fill)",
+        "1000:74F7 (03D2 per tile)"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x2D00",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2CE0",
+      "note": "window style s=0 edge right (style arg only 0/1/2 across all 79 call sites)",
+      "off": "0x2CE0",
+      "planes": 4,
+      "sha256": "0f5fb57d7132dd347898f172fafee7382495236850db3be73c572049f65b19da",
+      "users": [
+        "1000:7358 (08A6 tile fill)",
+        "1000:74F7 (03D2 per tile)"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x2D20",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2D00",
+      "note": "window style s=0 edge bottom (style arg only 0/1/2 across all 79 call sites)",
+      "off": "0x2D00",
+      "planes": 4,
+      "sha256": "8f0aadc8493792c3832c80dd64b7685c27aaea00b974e8e97ba7cf9cbbb16a79",
+      "users": [
+        "1000:7358 (08A6 tile fill)",
+        "1000:74F7 (03D2 per tile)"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x2D40",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2D20",
+      "note": "window style s=1 edge top (style arg only 0/1/2 across all 79 call sites)",
+      "off": "0x2D20",
+      "planes": 4,
+      "sha256": "b02bf519278d7754dd5b19c9717c64157da5ed9a45609ebdda7ccf76c72d1134",
+      "users": [
+        "1000:7358 (08A6 tile fill)",
+        "1000:74F7 (03D2 per tile)"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x2D60",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2D40",
+      "note": "window style s=1 edge left (style arg only 0/1/2 across all 79 call sites)",
+      "off": "0x2D40",
+      "planes": 4,
+      "sha256": "5ded7b9b9d668cb65604eff9133545c6bcc5bad8cc57f0d01b3a94a09303c469",
+      "users": [
+        "1000:7358 (08A6 tile fill)",
+        "1000:74F7 (03D2 per tile)"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x2D80",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2D60",
+      "note": "window style s=1 edge right (style arg only 0/1/2 across all 79 call sites)",
+      "off": "0x2D60",
+      "planes": 4,
+      "sha256": "dec48b9607486f998bcf46505496d01bc97cb7fb24a104d336ae0ce65309cec3",
+      "users": [
+        "1000:7358 (08A6 tile fill)",
+        "1000:74F7 (03D2 per tile)"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x2DA0",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2D80",
+      "note": "window style s=1 edge bottom (style arg only 0/1/2 across all 79 call sites)",
+      "off": "0x2D80",
+      "planes": 4,
+      "sha256": "9defafd1cb3222593d19822d0d93f06d8e180274562625d1f3e56f63440c3ce5",
+      "users": [
+        "1000:7358 (08A6 tile fill)",
+        "1000:74F7 (03D2 per tile)"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x2DC0",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2DA0",
+      "note": "window style s=2 edge top (style arg only 0/1/2 across all 79 call sites)",
+      "off": "0x2DA0",
+      "planes": 4,
+      "sha256": "d75120f162d1c70deb88d7c4672cb337953b2cf4e8ad8b6267ce18a2c85095dc",
+      "users": [
+        "1000:7358 (08A6 tile fill)",
+        "1000:74F7 (03D2 per tile)"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x2DE0",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2DC0",
+      "note": "window style s=2 edge left (style arg only 0/1/2 across all 79 call sites)",
+      "off": "0x2DC0",
+      "planes": 4,
+      "sha256": "db297c175869dc35aa8c97db5f6ccec1aee0d1013922c0bae44f1f7dcbde472b",
+      "users": [
+        "1000:7358 (08A6 tile fill)",
+        "1000:74F7 (03D2 per tile)"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x2E00",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2DE0",
+      "note": "window style s=2 edge right (style arg only 0/1/2 across all 79 call sites)",
+      "off": "0x2DE0",
+      "planes": 4,
+      "sha256": "f5b6afab0d2bfd2985f088ffd60d5ec743e552ab1dbb5ac6a587bd40759e17bf",
+      "users": [
+        "1000:7358 (08A6 tile fill)",
+        "1000:74F7 (03D2 per tile)"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x2E20",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "2E00",
+      "note": "window style s=2 edge bottom (style arg only 0/1/2 across all 79 call sites)",
+      "off": "0x2E00",
+      "planes": 4,
+      "sha256": "c5615e3949b944ddc96c6ed58f06e91c88d222830a2ef5a65f7f1f960dfdf514",
+      "users": [
+        "1000:7358 (08A6 tile fill)",
+        "1000:74F7 (03D2 per tile)"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3020",
+      "fmt": "planar",
+      "h": 32,
+      "len": 512,
+      "name": "2E20",
+      "note": "sprite frame 0 image; frame order table 0,1,2,3,1,3,0,2",
+      "off": "0x2E20",
+      "planes": 4,
+      "sha256": "e178169cbc9ed8472d2142746a0fa5f2aec0bd52066031ef73cb1cf452ee5e82",
+      "users": [
+        "1000:D1EB (03D2 mode 3 = OR)"
+      ],
+      "w": 32
+    },
+    {
+      "end": "0x30A0",
+      "fmt": "mono",
+      "h": 32,
+      "len": 128,
+      "name": "3020",
+      "note": "sprite frame 0 mask (= image + 0x200)",
+      "off": "0x3020",
+      "planes": 1,
+      "sha256": "b5d31b75b7ce817a9a801d82a3c67a932a4fbc1af475370c7996b31bae66ac50",
+      "users": [
+        "1000:D1EB (063E mode 0x20F, AND mask)"
+      ],
+      "w": 32
+    },
+    {
+      "end": "0x32A0",
+      "fmt": "planar",
+      "h": 32,
+      "len": 512,
+      "name": "30A0",
+      "note": "sprite frame 1 image; frame order table 0,1,2,3,1,3,0,2",
+      "off": "0x30A0",
+      "planes": 4,
+      "sha256": "8531e555abceea6719ef3bd5494ceaafcb2b93d573dabd413df7aaac2fb6a870",
+      "users": [
+        "1000:D1EB (03D2 mode 3 = OR)"
+      ],
+      "w": 32
+    },
+    {
+      "end": "0x3320",
+      "fmt": "mono",
+      "h": 32,
+      "len": 128,
+      "name": "32A0",
+      "note": "sprite frame 1 mask (= image + 0x200)",
+      "off": "0x32A0",
+      "planes": 1,
+      "sha256": "10c997b206b62dc3bc6111ae7714a728b2779842558615b7400492d3efee9b7c",
+      "users": [
+        "1000:D1EB (063E mode 0x20F, AND mask)"
+      ],
+      "w": 32
+    },
+    {
+      "end": "0x3520",
+      "fmt": "planar",
+      "h": 32,
+      "len": 512,
+      "name": "3320",
+      "note": "sprite frame 2 image; frame order table 0,1,2,3,1,3,0,2",
+      "off": "0x3320",
+      "planes": 4,
+      "sha256": "90d7f63adccda19840a537faa2cb4d3af8a4ab55414d33733b350603b6bcc2f3",
+      "users": [
+        "1000:D1EB (03D2 mode 3 = OR)"
+      ],
+      "w": 32
+    },
+    {
+      "end": "0x35A0",
+      "fmt": "mono",
+      "h": 32,
+      "len": 128,
+      "name": "3520",
+      "note": "sprite frame 2 mask (= image + 0x200)",
+      "off": "0x3520",
+      "planes": 1,
+      "sha256": "43575840d3104089b18b2c353dd3fa6d784fdadf835bc9579fbf46ba52bfec71",
+      "users": [
+        "1000:D1EB (063E mode 0x20F, AND mask)"
+      ],
+      "w": 32
+    },
+    {
+      "end": "0x37A0",
+      "fmt": "planar",
+      "h": 32,
+      "len": 512,
+      "name": "35A0",
+      "note": "sprite frame 3 image; frame order table 0,1,2,3,1,3,0,2",
+      "off": "0x35A0",
+      "planes": 4,
+      "sha256": "af08dacd23f16596af9dafd5b7f295a966ebf279c2f00aa620e6f39d4c303519",
+      "users": [
+        "1000:D1EB (03D2 mode 3 = OR)"
+      ],
+      "w": 32
+    },
+    {
+      "end": "0x3820",
+      "fmt": "mono",
+      "h": 32,
+      "len": 128,
+      "name": "37A0",
+      "note": "sprite frame 3 mask (= image + 0x200)",
+      "off": "0x37A0",
+      "planes": 1,
+      "sha256": "c6311ef8aa0a3903b250be79fa9f20cd6c5fbc5bebac32c4ec429db02d14b8c3",
+      "users": [
+        "1000:D1EB (063E mode 0x20F, AND mask)"
+      ],
+      "w": 32
+    },
+    {
+      "end": "0x38A0",
+      "fmt": "mono",
+      "h": 32,
+      "len": 128,
+      "name": "3820",
+      "note": "map marker A",
+      "off": "0x3820",
+      "planes": 1,
+      "sha256": "ebef945954fd851ec8197f8b99b38e8218f8e0abf05a73ac6c3d96a5891fbb13",
+      "users": [
+        "1000:BD3F (BL=1,2)",
+        "1FEA:5CD1 (mode 0x407)"
+      ],
+      "w": 32
+    },
+    {
+      "end": "0x3920",
+      "fmt": "mono",
+      "h": 32,
+      "len": 128,
+      "name": "38A0",
+      "note": "map marker B",
+      "off": "0x38A0",
+      "planes": 1,
+      "sha256": "a866e68c874b52931bedf8d21f3439a0aaad5d82fdb09032eb6ce8fb2ec5a9d9",
+      "users": [
+        "1000:BD3F (BL=3, colour 6)"
+      ],
+      "w": 32
+    },
+    {
+      "end": "0x39A0",
+      "fmt": "mono",
+      "h": 32,
+      "len": 128,
+      "name": "3920",
+      "note": "map marker C",
+      "off": "0x3920",
+      "planes": 1,
+      "sha256": "dcf8540f9625a91d84fce951d8bec9cfbe5785e1f8e71c215e537015c942d1d3",
+      "users": [
+        "1000:BD3F (BL=4, colour 3)"
+      ],
+      "w": 32
+    },
+    {
+      "end": "0x39C0",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "39A0",
+      "note": "frame piece 0 (0x3A60 is drawn twice)",
+      "off": "0x39A0",
+      "planes": 4,
+      "sha256": "735bbc3912c83bcbaad579bad46da23809ecd83412ed3d004bb2b112579645e7",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x39E0",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "39C0",
+      "note": "frame piece 1 (0x3A60 is drawn twice)",
+      "off": "0x39C0",
+      "planes": 4,
+      "sha256": "f2dbbed079a35380abe23f5e0f5458370fa47edde1d75bb6932295ced584c47e",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3A00",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "39E0",
+      "note": "frame piece 2 (0x3A60 is drawn twice)",
+      "off": "0x39E0",
+      "planes": 4,
+      "sha256": "020ba6aacb45fdd8b6e273a854f27a06179ff2571c5d5303da5f4f11f20251d9",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3A20",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "3A00",
+      "note": "frame piece 3 (0x3A60 is drawn twice)",
+      "off": "0x3A00",
+      "planes": 4,
+      "sha256": "05b5aecabad01a919cd20e150e1540f4678463c8bd37f309390ac7353a93c940",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3A40",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "3A20",
+      "note": "frame piece 4 (0x3A60 is drawn twice)",
+      "off": "0x3A20",
+      "planes": 4,
+      "sha256": "a06d52199f58da8aef19d60c9c2fe8e089999e2b1829b868f8f9bf8fc09fe5ba",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3A60",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "3A40",
+      "note": "frame piece 5 (0x3A60 is drawn twice)",
+      "off": "0x3A40",
+      "planes": 4,
+      "sha256": "bd5b643e67d0680a97f80e31396fc24737cda186fe7dcb6ed83a112b68f9f483",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3A80",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "3A60",
+      "note": "frame piece 6 (0x3A60 is drawn twice)",
+      "off": "0x3A60",
+      "planes": 4,
+      "sha256": "5a40d78020704a4ba29d04bc2dceee69e99323608c3ec56bfe014183bd91ba5a",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3AA0",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "3A80",
+      "note": "frame piece 7 (0x3A60 is drawn twice)",
+      "off": "0x3A80",
+      "planes": 4,
+      "sha256": "cceb8416103ef3bad077349fe8c05d0060162e162b0ba90d8338c06a3fd00091",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3AC0",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "3AA0",
+      "note": "frame piece 8 (0x3A60 is drawn twice)",
+      "off": "0x3AA0",
+      "planes": 4,
+      "sha256": "948a70da9ad1f8153563d52c1ca988a77e1fcfafab350d4b09eaccdb77a39066",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3AE0",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "3AC0",
+      "note": "frame piece 9 (0x3A60 is drawn twice)",
+      "off": "0x3AC0",
+      "planes": 4,
+      "sha256": "27f142e41979a26a11585a8a6ab8943c8d61d9b24805e69a62f6e89882010dc7",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3B00",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "3AE0",
+      "note": "frame piece 10 (0x3A60 is drawn twice)",
+      "off": "0x3AE0",
+      "planes": 4,
+      "sha256": "62818da1d2ad7b52afe9ff0cdba123ecf1b5faeee576fc9fd3c6ad1c411c300d",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3B20",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "3B00",
+      "note": "frame piece 11 (0x3A60 is drawn twice)",
+      "off": "0x3B00",
+      "planes": 4,
+      "sha256": "370715ec90886c88285da1e4a263f31d26b84b04fc8ceb3c3b1dc5b81465e579",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3B40",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "3B20",
+      "note": "frame piece 12 (0x3A60 is drawn twice)",
+      "off": "0x3B20",
+      "planes": 4,
+      "sha256": "a5cf6d968544b23af1ac08140739a4d9d4179e7e48a1b865aa017d2d8bc443a9",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3B60",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "3B40",
+      "note": "frame piece 13 (0x3A60 is drawn twice)",
+      "off": "0x3B40",
+      "planes": 4,
+      "sha256": "10b43ab5eb49316ca29b8d0469f6bdc0406c019a46e1c2f923e6f545fbee44dc",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3B80",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "3B60",
+      "note": "frame piece 14 (0x3A60 is drawn twice)",
+      "off": "0x3B60",
+      "planes": 4,
+      "sha256": "13a769e7bdb721499f49df5fb6b3d61a4069b92191414d940ac3fdff5d96bed7",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3BA0",
+      "fmt": "planar",
+      "h": 8,
+      "len": 32,
+      "name": "3B80",
+      "note": "frame piece 15 (0x3A60 is drawn twice)",
+      "off": "0x3B80",
+      "planes": 4,
+      "sha256": "cab363bf9a04e92c42dcaa16be877f6ecea1352afaa99983ef01eb2653e37b31",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 8
+    },
+    {
+      "end": "0x3C20",
+      "fmt": "planar",
+      "h": 16,
+      "len": 128,
+      "name": "3BA0",
+      "note": "frame ornament L",
+      "off": "0x3BA0",
+      "planes": 4,
+      "sha256": "a910a17ee5a0389f0c0b14f88524a67b70b33b7e6f8d6f3d7be1203bdc147807",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 16
+    },
+    {
+      "end": "0x3CA0",
+      "fmt": "planar",
+      "h": 16,
+      "len": 128,
+      "name": "3C20",
+      "note": "frame ornament R",
+      "off": "0x3C20",
+      "planes": 4,
+      "sha256": "776f17572820cef7436f9c598ae52d642981561805c5ab98aecc950364a27923",
+      "users": [
+        "1FEA:4FFB"
+      ],
+      "w": 16
+    },
+    {
+      "end": "0x3EA0",
+      "fmt": "mono",
+      "h": 64,
+      "len": 512,
+      "name": "3CA0",
+      "note": "64x64 1bpp background",
+      "off": "0x3CA0",
+      "planes": 1,
+      "sha256": "a4c4c1aca8fd545cb97e68f61395807631ee2cec3604ca932fce928c65422dee",
+      "users": [
+        "1000:8DFD",
+        "1FEA:B5F6 (whole 0x3CA0, halves 0x3CA0/0x3DA0)"
+      ],
+      "w": 64
+    }
+  ],
+  "member_holes": 0,
+  "member_sha256": "ea344c06075324633a2c31c3eec147ad6021d98138844ee8dd3d819e1c2922ef",
+  "provenance": {
+    "note": "只含偏移、长度、格式、读者地址与各块原始字节的 SHA256，不含原版字节或像素",
+    "partition_json": "NewKoukai2-research/work/scan/m014-partition/partition.json",
+    "partition_json_sha256": "033248c4b850223db45644c36ad7afdc84ba881718430bdf2a3970aa48cfee8f",
+    "script": "docs/inputs/research-scripts/m014_partition.py（研究期脚本，原样保存，仅供参考）"
+  },
+  "regions": {
+    "REMAINDER0": {
+      "blocks": 6,
+      "holes": 0,
+      "range": [
+        0,
+        1168
+      ],
+      "unreferenced": [
+        "0290",
+        "0310"
+      ],
+      "unreferenced_bytes": 256
+    },
+    "REMAINDER1": {
+      "blocks": 63,
+      "holes": 0,
+      "range": [
+        8368,
+        15520
+      ],
+      "unreferenced": [
+        "digits"
+      ],
+      "unreferenced_bytes": 160
+    }
+  },
+  "source": "DATA1.LZW member 14 (16032 B)"
+}

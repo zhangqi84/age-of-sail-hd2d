@@ -1,0 +1,558 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M10-COMMAND-C01",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。（G组M3收尾补齐映射）",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "status": "covered",
+      "title": "情报MENU51七项全量分派与取消回命令，不结束行动"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M10-COMMAND-C02",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。（G组M3收尾补齐映射）",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "status": "covered",
+      "title": "MENU51第5/6项bit20/40可用位、拒绝及输入边界"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M10-COMMAND-C03",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。（G组M3收尾补齐映射）",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "status": "covered",
+      "title": "作戰一覽完整文字00046026..00046081及嵌套参数"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M10-COMMAND-C04",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。（G组M3收尾补齐映射）",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "status": "covered",
+      "title": "四类信息面板、作战标记与未研究诊断只读"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M10-COMMAND-C05",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。（G组M3收尾补齐映射）",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "status": "covered",
+      "title": "海战道具完整共用父流程，完成或取消均不结束行动"
+    },
+    {
+      "dimensions": [
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M10-COMMAND-C06",
+      "notes": "本批7维核对；固定数量注明原版范围，扩展内容单独检验。不从单样本推及全族。",
+      "reason": "原版情报面板/选择器等待的完整随机关系仍待研究（docs/architecture/modules/combat.md M5-A“仍未知”）；现行批准的计数策略由ACC-X-RNG-BOUND与ACC-M13-INPUT覆盖，不能据此宣称原版等价。见 #152。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "status": "blocked",
+      "title": "菜单/选择器choose等待、panel不耗随机并诊断"
+    },
+    {
+      "dimensions": [
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M10-COMMAND-C07",
+      "notes": "本批7维核对；固定数量注明原版范围，扩展内容单独检验。不从单样本推及全族。",
+      "reason": "本批海战情报/物品临时窗口不是合法存档入口；合法边界恢复由海上和持久化用例另核。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "status": "not_applicable",
+      "title": "战斗临时窗口无新增合法存档入口"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M10-COMMAND-C08",
+      "notes": "本批7维核对；固定数量注明原版范围，扩展内容单独检验。不从单样本推及全族。",
+      "reason": "原综合占位已拆分为C30..C45逐项展开（移动、几何、命令根、回合、信号、撤退、炮击、接舷、AI、重放、替换、引用、输入绑定），本编号不再承载语义。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "status": "not_applicable",
+      "title": "移动/攻击/AI/伤害等其他命令待后续完整展开"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C09",
+      "title": "历史空号保留（尚无独立验收语义）",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M10-COMMAND-C10",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T5：1091B/2EC4C",
+      "status": "covered",
+      "title": "海战选道具并取消后再次出现同船命令；最终等待不改变船命令/船员/耐久/弹药"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C11",
+      "title": "历史空号保留（尚无独立验收语义）",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C12",
+      "title": "历史空号保留（尚无独立验收语义）",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C13",
+      "title": "历史空号保留（尚无独立验收语义）",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C14",
+      "title": "历史空号保留（尚无独立验收语义）",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C15",
+      "title": "历史空号保留（尚无独立验收语义）",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C16",
+      "title": "历史空号保留（尚无独立验收语义）",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C17",
+      "title": "历史空号保留（尚无独立验收语义）",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C18",
+      "title": "历史空号保留（尚无独立验收语义）",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C19",
+      "title": "历史空号保留（尚无独立验收语义）",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M10-COMMAND-C20",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T6：1039C/10458/102BC",
+      "status": "covered",
+      "title": "情报第6项依赖后继船，第5项零船员禁用但选格目标仍包含该敌船"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M10-COMMAND-C21",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T6：1039C/10458/102BC",
+      "status": "covered",
+      "title": "视窗外敌船所在舰队仍包含在信息舰队列表"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M10-COMMAND-C22",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T6：1039C/10458/102BC",
+      "status": "covered",
+      "title": "七项脚本分派和子列表/选格取消耗尽；完整游戏状态、actor.orders、round_seq不变"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M10-COMMAND-C23",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T6：1039C/10458/102BC",
+      "status": "covered",
+      "title": "orders0x9f与敌role0x80混合向量：六状态文案顺序及目标侧序号文本"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M10-COMMAND-C24",
+      "notes": "流程测试已移除game层ListPanel实例，故这里只声明生产TableMenuSpec数据行；不再宣称buttons渲染数量。",
+      "source": "docs/validation/m5-a-research.md#T6 MENU51：102BC作战一览",
+      "status": "covered",
+      "title": "作战一览生产TableMenuSpec的cells非空且options行数与cells一致"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C25",
+      "title": "他船情报视窗外三边界禁用，原点内可选且过滤己船/离脱/零耐久",
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题和实际断言；covered是函数映射，不代表本次已运行或全族完成。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C26",
+      "title": "多敌舰队分支3/4先列舰队、取消回根菜单并绑定选中提督面板",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题和实际断言；covered是函数映射，不代表本次已运行或全族完成。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C27",
+      "title": "他船地图选择只保留合格敌船并打开五字段enemy_ship_panel",
+      "dimensions": [
+        1,
+        3,
+        6
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题和实际断言；covered是函数映射，不代表本次已运行或全族完成。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C28",
+      "title": "world缺失连续两次道具输入只报一次诊断，不改船命令或完整状态",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题和实际断言；covered是函数映射，不代表本次已运行或全族完成。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C29",
+      "title": "情报地图取消后的标记残留与分页截断",
+      "dimensions": [
+        1,
+        6
+      ],
+      "source": "docs/architecture/modules/combat.md#M5-A 补充（仍未知）",
+      "expect_source": "contract",
+      "status": "blocked",
+      "notes": "G组M3收尾：非covered不计入覆盖，原因见reason。",
+      "reason": "研究未发布原面板分页截断与地图取消标记残留；实现不扩大结论。见 #152。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C30",
+      "title": "路径：预算/风/转向费用、障碍与蓄力、撤销保留旧尾、执行以哨兵终止",
+      "dimensions": [
+        1,
+        2
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C31",
+      "title": "几何：六向邻格对称与立方距离；炮击舷侧射程且无视线",
+      "dimensions": [
+        2
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C32",
+      "title": "玩家移动：移动/转向取消不结束本船；提交移动后攻击取消仍结束并更新逻辑视窗",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C33",
+      "title": "命令根八项：取消、禁用撤退、拒绝等待回菜单；等待确认结束本船",
+      "dimensions": [
+        1,
+        6
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C34",
+      "title": "回合：40序位（船序外层四方内层）全交TM4后才加tick；缺日历服务取消且不推进",
+      "dimensions": [
+        1,
+        5
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C35",
+      "title": "信号/个别指令：旗舰信号在退出时传播；目标选择取消清锁",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C36",
+      "title": "撤退：只置离脱位与清对侧已启用锁、地图去占位；结果码随后为3",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C37",
+      "title": "攻击候选不按视窗过滤",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C38",
+      "title": "炮击：舍入与低字、R19全表、先钳当前再钳最大，视窗内命中动画随机也属原消费",
+      "dimensions": [
+        2,
+        4
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C39",
+      "title": "接舷：目标归零仍反击、无弹药消耗；乘积先回绕再除",
+      "dimensions": [
+        2,
+        4
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C40",
+      "title": "击沉/无船员：无船员仍为障碍、经验max×10；击沉清活动与已启用敌锁",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C41",
+      "title": "AI：目的地评分并列规则、撤退转置与越界候选、可达叶、离脱仍原地转向、锁定目标优先、AI16分派",
+      "dimensions": [
+        1,
+        2
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C42",
+      "title": "原版观察到的8条随机链与固定种子整回合确定性重放（不冒称DOS完整回放）",
+      "dimensions": [
+        4
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "oracle:tests/oracles/combat/rng_vectors.json",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C43",
+      "title": "夜间退出先于输入，主队0先于主队1判定",
+      "dimensions": [
+        1,
+        5
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C44",
+      "title": "读档/上下文替换：事件中替换停止经验与剩弹；开战监听替换不触新状态与UI",
+      "dimensions": [
+        3,
+        7
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-COMMAND-C45",
+      "title": "引用缺失与输入绑定：攻击船长缺失在随机前拒绝；输入spec绑定当前船uid且不耗随机",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-COMMAND",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    }
+  ],
+  "family": "ACC-M10-COMMAND"
+}

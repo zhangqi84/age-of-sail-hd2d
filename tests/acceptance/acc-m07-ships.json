@@ -1,0 +1,307 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C01",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B01:identity",
+      "status": "covered",
+      "title": "当前10/储备30/实例40容量常量；实例与槽身份分离，储备描述符用局部槽、库存用逻辑槽"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C02",
+      "notes": "维度单列说明，不静默省略。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B01:identity",
+      "status": "not_applicable",
+      "title": "英文DOS实例24字节/中文22字节等原内存布局与偏移",
+      "reason": "总体架构不复制原内存布局；宽度差异只作证据（docs/architecture/README.md）。"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C03",
+      "notes": "比例25/50初始化另有测试。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B02:allocation",
+      "status": "covered",
+      "title": "分配：扫描0..39取首个空实例，写型号、模板材质/船员容量、炮位，货舱=容量-船员-炮位；新增不附船员与船长"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C04",
+      "notes": "已批准的产品差异（DEC-DEFECTS）。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B02:allocation",
+      "status": "covered",
+      "title": "满40实例：原版覆盖实例0，按DEC-DEFECTS拒绝且不消耗身份"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C05",
+      "notes": "DEC-IDENTITY-REF。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B02:allocation",
+      "status": "covered",
+      "title": "空实例真正复用时结束旧uid、旧描述符悬空，新船取新uid"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C06",
+      "notes": "映射K08船厂流程中K09部分。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B03:used-acquisition",
+      "status": "covered",
+      "title": "二手取得：合格伙伴/满10换购选择、缓存紧缩保留原格、成功才写FF、资金不足239不写"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C07",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B03:payment-name-order",
+      "status": "covered",
+      "title": "付款先提交，再分配与命名；有预填名的命名页取消即沿用默认名放行、不回滚（DEC-SHIP-NAME-DEFAULT，产品差异）；命名后才给船长duty2；改舱取消保留已付订单"
+    },
+    {
+      "dimensions": [
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C08",
+      "notes": "原版已知异常按原行为保留。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B03:payment-name-order",
+      "status": "covered",
+      "title": "置换旧实例保留、复用非1/2描述符槽不叠加记录"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C09",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B04:new-order",
+      "status": "covered",
+      "title": "新订单：已有计时不进新列表，首格FF或工业门251，储备满377，全满进入换购"
+    },
+    {
+      "dimensions": [
+        2,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C10",
+      "notes": "日推进来自K10港口日结。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B04:new-order",
+      "status": "covered",
+      "title": "订单计时每日递减，0与FF不变，不自动激活"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C11",
+      "notes": "旧槽索引失效按DEC-DEFECTS改为uid引用（模块文档§8）。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B04:delivery",
+      "status": "covered",
+      "title": "交付：拒绝保留完成订单；接受激活、分船长、计时FF、满编换购与转移；旧索引失效按uid修正"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C12",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B05:gifts-inherited",
+      "status": "covered",
+      "title": "剧情F9/FA赠船：F9取首个空槽/实例并置建造中，FA激活首个建造中并分船长"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C13",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B06:transfer",
+      "status": "covered",
+      "title": "转移：船员与炮数取较小值，炮数0不复制炮型；载重不超新货舱时直接复制，否则转货池（水粮/10）"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C14",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B06:sale-remove",
+      "status": "covered",
+      "title": "卖出与共同移除：半价入账封顶、非主角船长改6、实例失效保留记录、副比例25后50的原版写序"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C15",
+      "notes": "父菜单取消仍整理。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B07:paired-swap-compact",
+      "status": "covered",
+      "title": "成对交换与整理：当前槽任何非1为孔，储备槽建造中2不动，仅活动船前移，身份不变"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C16",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B08:capture-loss-flagship-inherited",
+      "status": "covered",
+      "title": "俘获：命名前复制到独立玩家实例/槽，不删除敌方来源；满槽拒绝；无船长不开选择器"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C17",
+      "notes": "继承Windows已核叶命令。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B07:paired-swap-compact",
+      "status": "covered",
+      "title": "寄泊三项（寄存/取回/交换）保留船体与货舱身份"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C18",
+      "notes": "7格为#121裁定。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B03:payment-name-order",
+      "status": "covered",
+      "title": "船名中文7格上限，非法名重试，取消不回滚此前提交"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C19",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SHIPS",
+      "status": "covered",
+      "title": "取得、改名、装炮、交换、整理、释放均不消费随机"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C20",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B02:captain-consumer-interface",
+      "status": "covered",
+      "title": "船长消费者：交付/寄泊取回/FA读取自动候选首项，俘获命名前duty2，移除先降6再清船长字段"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C21",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SHIPS",
+      "status": "covered",
+      "title": "整理、交换、释放后合法存档读回逐字段一致，继续分配不复用旧uid"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C22",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B02:allocation",
+      "status": "covered",
+      "title": "扩展船型经同一分配路径取得，参数取自静态船型而非动态首船"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C23",
+      "notes": "K10调用，K09写入。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B01:identity",
+      "status": "covered",
+      "title": "NPC补船只填描述符并引用40..64模板，不分配玩家动态实例或货舱"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C24",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:B05:gifts-inherited",
+      "status": "covered",
+      "title": "赠船异常：活动满10拒绝531、无船长/同港待交付/无配额不分配"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SHIPS-C25",
+      "notes": "开局模板40个库存槽+1C均为100；槽数取自模板记录族容量（R9）。",
+      "source": "中文MAIN 2FD9:AF82（文件0x3003E..0x30085）建船初始化段不写+1C；DATA1.LZW第15段开局模板；docs/research/inventory-slot-health.md",
+      "status": "covered",
+      "title": "建船不初始化库存+1C：空槽沿用残留健康度（开局模板或释放时留下的值），交换船槽时随整条记录换位"
+    }
+  ],
+  "family": "ACC-M07-SHIPS"
+}

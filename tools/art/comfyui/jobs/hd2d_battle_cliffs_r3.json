@@ -1,0 +1,27 @@
+{
+  "_comment": "HD-2D 海战岸崖贴图（docs/art/hd2d-battle-cliffs.md）：每套 cliff / cliff_top / cliff_foot 各 2 个种子；种子 20900 起每套占 6 个（limestone 20900、granite 20906、laterite 20912、sandstone 20918，#246）。由 art_source/hd2d/battle_land/make_jobs.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "cliff_limestone_cliff_a_r3",
+      "params": {
+        "seed": 20930,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture, straight orthographic front view of a natural vertical sea cliff rock face of pale limestone: warm grey, ivory white and light ochre, clearly horizontal sedimentary strata, NOT a man-made wall, no bricks, no masonry: ONLY 6 TO 8 THICK horizontal rock strata stacked across the whole height of the image, each stratum about one eighth of the image height, each separated by a deep dark shadowed crevice, strata alternating clearly lighter and darker tones with strong contrast, rough weathered surface inside each stratum, a few irregular vertical fractures. Uniform across the whole image, no sky, no ground, no edges, no borders. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_limestone_cliff_b_r3",
+      "params": {
+        "seed": 20931,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture, straight orthographic front view of a natural vertical sea cliff rock face of pale limestone: warm grey, ivory white and light ochre, clearly horizontal sedimentary strata, NOT a man-made wall, no bricks, no masonry: ONLY 6 TO 8 THICK horizontal rock strata stacked across the whole height of the image, each stratum about one eighth of the image height, each separated by a deep dark shadowed crevice, strata alternating clearly lighter and darker tones with strong contrast, rough weathered surface inside each stratum, a few irregular vertical fractures. Uniform across the whole image, no sky, no ground, no edges, no borders. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    }
+  ]
+}

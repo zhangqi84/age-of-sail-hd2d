@@ -1,0 +1,89 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；室内HD-2D场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "路琪亚讲述遭遇",
+      "speaker": {
+        "face": 98,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00009DC7"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa1_7",
+      "note": "密林中的神圣王国",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 98,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00009EDF",
+      "transition": "crossfade"
+    },
+    {
+      "cue": "text",
+      "note": "伪装圣地与奴役的阴谋",
+      "speaker": {
+        "face": 98,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00009F24"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "路琪亚与老人逃离囚禁",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 98,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:0000A009"
+    },
+    {
+      "cue": "text",
+      "note": "卡特琳娜确认要塞位置",
+      "speaker": {
+        "face": 1,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:0000A2E0"
+    },
+    {
+      "cue": "text",
+      "note": "决定与祖国海军交涉",
+      "speaker": {
+        "face": 1,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:0000A475"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR1:00003382",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

@@ -1,0 +1,107 @@
+{
+  "entity_key": "modern:clerk:palace_minister:2",
+  "slug": "clerk_palace_minister_2",
+  "facility": "palace_minister",
+  "tileset_group": 2,
+  "spec": "docs/art/facilities.md",
+  "source": {
+    "file": "art_source/facilities/20261121_palace_minister/raw/palace_minister_ot_a_grand_vizier_1_s32044_clean.png",
+    "sha256": "8a2252861558064200e19b611f688ddfd30487c5f24f7cb0781635538f55db07",
+    "size": [
+      1024,
+      1024
+    ],
+    "path_basis": "repository_root",
+    "generation_record": "art_source/facilities/20261121_palace_minister/raw/palace_minister_ot_a_grand_vizier_1_s32044_clean.json"
+  },
+  "generator": {
+    "model": "qwen-image-2.1-UC-fp8.safetensors",
+    "seed": 32044,
+    "workflow": "qwen21_t2i.api.json",
+    "comfyui": "0.44.0"
+  },
+  "alpha_cleanup": "Alpha <8 置 0，≥192 置 255；实体内收 3 像素为核，核外像素颜色按最近核像素外扩（防缩放带出浅色虚线）",
+  "gaze": "image-left",
+  "source_flipped_horizontally": false,
+  "horizontal_flip_allowed": false,
+  "asymmetric_accessories": true,
+  "path_basis": "manifest_directory",
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "sha256": "1045a7ed9cca07e8153195d493be57fd7dbb39097109ea919702d43a96dafe89",
+      "canvas": [
+        512,
+        512
+      ],
+      "format": "RGBA PNG",
+      "transform": {
+        "uniform_scale_nominal": 0.6241,
+        "rule": "按眼嘴距对齐欧洲大臣、宽不超过 508、顶留 4、下沿裁到 508",
+        "resampling": "Pillow LANCZOS"
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "content_bottom_y": 508
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "format": "RGBA PNG",
+      "sha256": "7ae4e12b46ba4888d0dfd592963567cd99d9c7e43c8badbd6881e0e3936ba2c8",
+      "alpha_bbox": [
+        11,
+        8,
+        150,
+        152
+      ],
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          339,
+          22,
+          727,
+          410
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "eyes_px": [
+        52.4,
+        95.2
+      ],
+      "mouth_px": [
+        49.0,
+        121.5
+      ],
+      "nose_px": [
+        49.0,
+        110.8
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "人工标注（2026-11-21，2 倍网格图量取；本机 OpenCV 4.6 不支持 YuNet 2023mar）"
+      }
+    }
+  },
+  "build_script": "art_source/facilities/20261121_palace_minister/register_ot.py",
+  "note": "RC-351 奥斯曼大维齐尔（用户 2026-11-21 选 A）；脸按眼嘴距与欧洲大臣 modern:clerk:palace_minister:0 同大"
+}

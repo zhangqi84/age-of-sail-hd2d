@@ -1,0 +1,182 @@
+{
+  "spec": "docs/art/characters.md",
+  "entity_key": "original:portrait:27",
+  "slug": "portrait_27",
+  "name": "亨利 8 世",
+  "original_kao": 27,
+  "path_basis": "manifest_directory",
+  "source_batch": "20261018_batch2",
+  "status": "user_accepted",
+  "art_specification_pass": null,
+  "user_visual_acceptance": true,
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "source_modified": true,
+  "processing": "Only alpha<=4 normalized to0, recorded crop and proportional Lanczos contain; raw generation retained unchanged, no anatomical painting.",
+  "source": {
+    "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_27/source_1024.png",
+    "sha256": "fc9279b41ea2575258661653e2672bd69f621288397bf820ca1007f502f2db5a",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "raw_generation_source": {
+    "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_27/portrait_27_batch2a_native_a.png",
+    "sha256": "275fbdab38027a2f04c9961c88567af712e4b48364fd467c5f48f77c901ee396",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "generator": {
+    "model": "qwen-image-2.1-UC-fp8.safetensors",
+    "version": "Qwen-image-2.1 UC fp8",
+    "comfyui_version": "0.38.0",
+    "seed": 7627,
+    "steps": 40,
+    "cfg": 1,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "workflow": "qwen21_t2i.api.json",
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Henry VIII, the English king, a mature broad-faced adult monarch with a strong heavy jaw, fair warm complexion, light reddish-gold short moustache, pale brows and short light brown hair. Rich crimson-and-dark-gold earlyTudor square-neck doublet over an ivory shirt, dark fur-trimmed royal outergown, a soft dark velvet Tudor bonnet with a modest gold ornament, no readable heraldic lettering. Broad shoulders, solid build, dignified stern gaze. Both hands relaxed near waist, a simple signet ring only. Fully covered opaque legs. One distinct adult character in a1024square transparent image. Medium-distance THREE-QUARTER LENGTH from complete top of head to BOTH UPPER THIGHS; the entire waist and hips fully visible, opaque trousers covering all visible legs. Complete head near y=12percent, waist y=62percent, hips by y=85percent, silhouette inside x15-85percent and y6-94percent. Natural anatomically clear five-finger hands. Refined semi-realistic film-anime face volume and three-tone shading consistent with the accepted Joao portrait, not flat clipart. No scene, floor, ground shadow, letters, watermark or border. An alpha channel and a transparent background.",
+    "references": []
+  },
+  "generation_records": {
+    "intent": {
+      "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_27/portrait_27_batch2a_native_a.intent.json",
+      "sha256": "520b2ef9148ebc3f51e0d81030cb97a6542b7a55482e094cc5a2e0c004142987"
+    },
+    "result": {
+      "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_27/portrait_27_batch2a_native_a.result.json",
+      "sha256": "0f2310073154af9b60f40b72b7c4f84161d0fbd03c9df567eeeeb91b18e78f23"
+    }
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "da23e38a3fe18febfb98665a3c5fca32806aa49c7564a81a2c859742252e7e5d",
+      "alpha_bbox": [
+        9,
+        4,
+        502,
+        512
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          185,
+          4,
+          838,
+          653
+        ],
+        "scaled_size": [
+          512,
+          508
+        ],
+        "destination_offset": [
+          0,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "palace_bust.py：脸高缩放到 116 像素（两侧放不下时整体缩小到放下）、剪影顶端在 y=4、按剪影宽度横向居中，下沿裁在方框底边（王宫君主胸像对齐，主导 2026-11-12）"
+      },
+      "canvas": [
+        512,
+        512
+      ],
+      "format": "RGBA PNG",
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "face_center_px": [
+        253.20491803278688,
+        56.07661290322581
+      ],
+      "eyes_px": [
+        265.4016393442623,
+        42.358870967741936
+      ],
+      "face_in_upper_third": true
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "c1d7d17ffa45bdf3bd7ffede2056955b57c83fddd522337c0c8d65be305f5f21",
+      "alpha_bbox": [
+        4,
+        15,
+        152,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          395,
+          -16,
+          610,
+          200
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "format": "RGBA PNG",
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "mouth_px": [
+        105.1,
+        106.1
+      ],
+      "nose_px": [
+        116.2,
+        93.0
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        106.6,
+        74.4
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "539076862dbf4bed33133658ae16dc5a8dc2cbbaf00b51b274d4e9262830471e",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "visual_risks": [
+    "现代原创都铎王装，有额外短颏须，与原仅上唇须特征差异待审，未认定已接受"
+  ],
+  "user_acceptance": {
+    "date": "2026-10-20",
+    "source": "用户在剧情2a返工会话中通过选择题验收（2026-10-20），对照原版头像"
+  }
+}

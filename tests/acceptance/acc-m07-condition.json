@@ -1,0 +1,375 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C01",
+      "notes": "三种轮换各取边界向量。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:duty-percent",
+      "status": "covered",
+      "title": "比例箭头：选中<100加1，次项>0减1否则第三项；减少加到次项；显示floor分配余数归第三组"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C02",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:duty-percent",
+      "status": "covered",
+      "title": "比例每次箭头立即写入，退出保留"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C03",
+      "notes": "映射K08酒馆流程。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:recruit",
+      "status": "covered",
+      "title": "招募数量：E=魅力/3，available=min(E*经济/500,(爵位+1)*E)，单价经济/20+5，最大受空铺位与资金限制"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C04",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:recruit",
+      "status": "covered",
+      "title": "招募拒绝：无铺位29、资金<10为30；数量0或取消不购买、不置日标志、不取随机"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C05",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:recruit-refund",
+      "status": "covered",
+      "title": "招募退款与混合健康：池=池+旧-新，退款min(N,池)*单价，新增船员健康60加权，全额退款仍置日标志"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C06",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:reassign-health",
+      "status": "covered",
+      "title": "改派健康加权：增加取池健康、减少回池加权，空船/空池健康0"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C07",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:reassign-health",
+      "status": "covered",
+      "title": "改派数字取消不写、退出有剩余池需确认，拒绝继续"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C08",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:daily-health",
+      "status": "covered",
+      "title": "每日消耗min(库存, floor(crew*ration/(100或登陆200))+1)，零船员仍消耗"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C09",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:daily-health",
+      "status": "covered",
+      "title": "健康变化t=100-领导/5-ration，正值/5、非正/10，钳0..100"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C10",
+      "notes": "更正层 overlays/donor-width-cases.json。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:daily-health",
+      "status": "covered",
+      "title": "低健康损失IMUL低16/CWD/IDIV再无符号min（donor-width-cases五向量）"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C11",
+      "notes": "原版已知异常保留。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:daily-health",
+      "status": "covered",
+      "title": "跨船供给：取最低活动有库存船，供给船健康/船长与接收船人数交叉使用"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C12",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:daily-health",
+      "status": "covered",
+      "title": "全舰无库存：健康减min(H,16)，减后<20才计损失"
+    },
+    {
+      "dimensions": [
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C13",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:daily-health",
+      "status": "covered",
+      "title": "先食物后饮水，疾病钩子在两遍之后执行一次"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C14",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:crew-empty-end",
+      "status": "covered",
+      "title": "全空结束：无活动船577、有船无人442，结束状态0x19"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C15",
+      "notes": "映射K08港口补给流程。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:supply",
+      "status": "covered",
+      "title": "补给购买：价格低16位有符号截断、最大量受空舱与资金限制、0/取消不写、倾倒不付款"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C16",
+      "notes": "本批修正u16合计回绕（原为无界整数）。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:sail-guard",
+      "status": "covered",
+      "title": "出航预计天数：水/粮/人数u16合计，min/总人数，消息59/60/61/58分段；拒绝不出航"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C17",
+      "notes": "现实现按MOD06继承的三累加器分配判定。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:sail-guard",
+      "status": "blocked",
+      "title": "出航航海员判定：每船floor(crew*N/100)>0，否则57",
+      "reason": "研究冲突：MOD07 sail-guard写floor(crew*N/100)，而harbor_rules.gd注明PORT-DEPART-GATE继承Windows三累加器且“DOS同等链尚未独立补证”；需主导裁定采用哪一合同。"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C18",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:repair",
+      "status": "covered",
+      "title": "修理：单位=最大-当前-转向-推进+基准转向+基准推进，费用20*单位；0单位204、拒绝206、钱不足207"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C19",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:capacity",
+      "status": "covered",
+      "title": "改舱：货舱=型号容量-铺位-炮位，超载拒绝，两级输入取消回退，提交后才收费"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C20",
+      "notes": "更正层equipment-id-overlay-final。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:equipment",
+      "status": "covered",
+      "title": "炮与船首像：同型累加、异型替换、船首像500*n*n，取消/拒绝/不足不写不收费"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C21",
+      "notes": "门与顺序委托MOD07-A:harbor-departure：夜间（tick<=18或>=54）前段演员R3先于离队R(4-P)；时间/R3/控制国/封锁不是离队门。演员表初始化的消费者未发布，只保留随机消耗。战斗低忠诚离队由PEOPLE-C28覆盖。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:loyalty-consumer",
+      "status": "covered",
+      "title": "忠诚消费者：港口离队劝阻门与顺序委托MOD07-A:harbor-departure"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C22",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:fleet-summary",
+      "status": "covered",
+      "title": "健康显示加权floor(Σcrew*H/max(Σcrew,1))，零船员显示0"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C23",
+      "notes": "发生判定属K10（ACC-M08-WEATHER）；fleet.disease_generation_unwired为未装配世界服务时的防御分支，已有测试核对一次诊断。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:daily-health",
+      "status": "covered",
+      "title": "疾病施效（鼠害-10粮、坏血病R2与知识损失）及未装配世界服务时只诊断不施效"
+    },
+    {
+      "dimensions": [
+        1,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C24",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:daily-health",
+      "status": "covered",
+      "title": "耗尽提示：本日新耗尽才报146/147/148，次日已空不重复"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C25",
+      "notes": "现实现保守只报本轮新耗尽种类并诊断fleet.mixed_depletion_message_pending。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:daily-health",
+      "status": "blocked",
+      "title": "一种早已耗尽、今日另一种刚耗尽时的提示真值表",
+      "reason": "研究未发布该组合真值表（fleet_service.gd TODO(needs-research)；合同只列MESSAGE2:146..148）。"
+    },
+    {
+      "dimensions": [
+        5,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C26",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:daily-health",
+      "status": "covered",
+      "title": "港内跳过、海上每日一次；疾病回调读档或换日历后不继续旧状态"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C27",
+      "notes": "fleet.economy_unwired为防御分支，正常由Services.for_state装配。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:equipment",
+      "status": "covered",
+      "title": "装炮未装配经济服务只诊断并取消，存储炮型域外不写"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C28",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-CONDITION",
+      "status": "covered",
+      "title": "船员、健康、比例、库存经合法存档往返后次日消耗结果一致"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C29",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:daily-health",
+      "status": "covered",
+      "title": "食水消耗、招募、修理不消费业务随机"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C30",
+      "notes": "流程以ui:*占位引用传递原编号。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:recruit",
+      "status": "blocked",
+      "title": "MESSAGE1/2提示（29..33、57..61、146..148、204..207、442、577等）中文原文绑定",
+      "reason": "K15文案装配未做（#152 二、表现层）；现只能核对占位编号。"
+    },
+    {
+      "dimensions": [
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-CONDITION-C31",
+      "notes": "维度单列说明，不静默省略。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07:C:DOS-EN:RULE:fleet-summary",
+      "status": "not_applicable",
+      "title": "不新增独立疲劳字段",
+      "reason": "合同明确未发现独立疲劳状态，模型无此字段，无可测行为。"
+    }
+  ],
+  "family": "ACC-M07-CONDITION"
+}

@@ -1,0 +1,32 @@
+{
+  "name": "route_ernst",
+  "mode": "route",
+  "hero": 3,
+  "seed": 231,
+  "provenance": "路线推进器回归（#231），非自然通关、非原版 oracle；传送、日历推进与成长构造逐条登记在摘要 actions/constructs 中。",
+  "policy": {},
+  "steps": [
+    {"at": "town", "port": 33, "building": 7, "expect": ["SNR4:0000002E"], "stage_after": "0.1"},
+    {"at": "town", "port": 33, "building": 3, "expect": ["SNR4:000001FF"], "stage_after": "1.0"},
+    {"at": "town", "port": 33, "building": 3, "construct": [{"field": "hero_fame.adventure", "value": 1000, "reason": "1.0 推进要求冒险名声 >= 1000"}], "expect": ["SNR4:00000276"], "stage_after": "2.0"},
+    {"at": "town", "port": 50, "building": 3, "construct": [{"field": "hero_fame.adventure", "value": 5000, "reason": "2.0 推进要求冒险名声 >= 5000"}], "expect": ["SNR4:00000434"], "stage_after": "3.0"},
+    {"at": "town", "port": 50, "building": 3, "construct": [{"field": "hero_fame.adventure", "value": 20000, "reason": "3.0 推进要求冒险名声 >= 20000"}], "expect": ["SNR4:000005C7"], "stage_after": "4.0"},
+    {"at": "town", "port": 50, "building": 3, "construct": [{"field": "hero_fame.adventure", "value": 40000, "reason": "4.0 写 flag_0 要求冒险名声 >= 40000"}], "expect": ["SNR4:00000757"]},
+    {"at": "town", "port": 50, "building": 3, "expect": ["SNR4:00000757"], "stage_after": "4.1"},
+    {"at": "town", "port": 95, "building": 3, "expect": ["SNR4:0000092A"], "stage_after": "4.2"},
+    {"at": "town", "port": 98, "building": 3, "expect": ["SNR4:00000A55"]},
+    {"at": "town", "port": 98, "building": 1, "expect": ["SNR4:00000A59"], "stage_after": "4.3"},
+    {"at": "town", "port": 98, "building": 3, "repeat": {"ports": [98, 99], "max": 30, "until": {"stage": "4.4"}}, "expect": ["SNR4:00000C68"], "stage_after": "4.4"},
+    {"at": "town", "port": 97, "building": 7, "expect": ["SNR4:00000E4F"]}
+  ],
+  "expect": {
+    "status": "ending",
+    "final_phase": "4.4",
+    "entries": ["SNR0:0000005E", "SNR4:0000002E", "SNR0:0000005E", "SNR4:000001FF", "SNR0:0000005E", "SNR4:00000276", "SNR0:0000005E", "SNR4:00000434", "SNR0:0000005E", "SNR4:000005C7", "SNR0:0000005E", "SNR4:00000757", "SNR0:0000005E", "SNR4:00000757", "SNR0:0000005E", "SNR4:0000092A", "SNR0:0000005E", "SNR4:00000A55", "SNR0:0000005E", "SNR4:00000A59", "SNR0:0000005E", "SNR4:00000C68", "SNR0:0000005E", "SNR4:00000E4F"],
+    "constructs": [{"field": "hero_fame.adventure", "legal": "0..65535（HeroFame.adventure 字段值域）", "new": 1000, "old": 0, "reason": "1.0 推进要求冒险名声 >= 1000", "step": 2}, {"field": "hero_fame.adventure", "legal": "0..65535（HeroFame.adventure 字段值域）", "new": 5000, "old": 1000, "reason": "2.0 推进要求冒险名声 >= 5000", "step": 3}, {"field": "hero_fame.adventure", "legal": "0..65535（HeroFame.adventure 字段值域）", "new": 20000, "old": 5000, "reason": "3.0 推进要求冒险名声 >= 20000", "step": 4}, {"field": "hero_fame.adventure", "legal": "0..65535（HeroFame.adventure 字段值域）", "new": 40000, "old": 20000, "reason": "4.0 写 flag_0 要求冒险名声 >= 40000", "step": 5}],
+    "blocked": {},
+    "ending": {"kind": 3, "node": "00000F57", "returned_to_title": true, "save": {"dangling_admiral_fleets": [], "hero_ok": true, "invalid_ship_types": [], "load_reason": "", "loaded": true, "personal_story_off": true, "phase_ok": true, "save_error": 0, "save_kind": "ending", "slot": "slot_01", "written": true}, "stage": "4.4", "started": "main"},
+    "final_personal_flags": [],
+    "digest": "1897ba2aebac1a1e5d66b8e9a8854e73b839d8c37b0fb79473d622c43c74e531"
+  }
+}

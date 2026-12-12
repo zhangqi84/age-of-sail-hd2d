@@ -1,0 +1,195 @@
+{
+  "spec": "docs/art/characters.md",
+  "entity_key": "original:portrait:23",
+  "slug": "portrait_23",
+  "name": "马丁内斯侯爵",
+  "original_kao": 23,
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "art_specification_pass": true,
+  "user_visual_acceptance": true,
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "source_modified": true,
+  "processing": "Only alpha<=4 normalized to0, recorded crop and proportional Lanczos contain; raw generation retained unchanged, no anatomical painting.",
+  "source": {
+    "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v1/portrait_23/source_1024.png",
+    "sha256": "6db499951d3996e2b9fccce4bcbd8269051b8095e7a735d2c53c947b2c07be50",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "raw_generation_source": {
+    "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v1/portrait_23/portrait_23_trousers_a.png",
+    "sha256": "3139be54ff4e7609a2da90d7a2dbedc57aad8d13b2fc8247dbcf3b6489710817",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "generator": {
+    "model": "qwen-image-2.1-UC-fp8.safetensors",
+    "version": "Qwen-image-2.1 UC fp8",
+    "comfyui_version": "0.38.0",
+    "seed": 7223,
+    "steps": 40,
+    "cfg": 1,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "workflow": "qwen21_t2i.api.json",
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. COSTUME PRIORITY: The man wears OPAQUE FULL-LENGTH MIDNIGHT BLUE WOOL TROUSERS. His thighs and legs are COMPLETELY COVERED by fabric. No shorts, no trunks, no bare thighs, no skirt. One distinct character. A medium-distance three-quarter-length figure from complete head down to BOTH UPPER THIGHS. Martinez, a middle-aged Portuguese aristocrat and antagonist. Fair warm skin, black swept-back medium hair with clear sideburns and slight blue sheen, thin black drooping moustache, narrow angular elongated face, prominent cheekbones and squared jaw, narrow calculating eyes, no beard or hat. Rich midnight blue velvet doublet with pale folded inner collar and restrained burgundy mantle, subtle narrow brass clasp, no chest labels, no crown or medals. Upright guarded stance, one hand holding a plain closed glove at his side. Three-quarter toward viewer left.  The entire waist, full hips, hands and upper thighs must be visible, with empty transparent margin around head, shoulders and hips. Not a chest close-up. Keep head near y=12%, belt around y=62%, full hips by y=85%; silhouette inside x=15%-85% y=6%-94%. No scenery or ground shadow, no text or modern logos. The image has an alpha channel and a transparent background. Full upper-thigh trouser fabric must be visible below the doublet hem. This is a standing nobleman, fully clothed.",
+    "references": []
+  },
+  "generation_records": {
+    "intent": {
+      "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v1/portrait_23/portrait_23_trousers_a.intent.json",
+      "sha256": "0f8f53354a175f8a51fa756f3f4e5d4db10768e41ef49b8c5db89b3b99b407f2"
+    },
+    "result": {
+      "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v1/portrait_23/portrait_23_trousers_a.result.json",
+      "sha256": "efa9fad6973eb122c9d6caaece3f325d658d793451b867f2d9267fc5a0da6923"
+    }
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "ea42268c92941b998f0af33328790de67c57f05bd3d2322e384a8ee426350ae7",
+      "alpha_bbox": [
+        112,
+        4,
+        400,
+        508
+      ],
+      "transform": {
+        "alpha_bbox_in_input_crop": [
+          10,
+          8,
+          485,
+          838
+        ],
+        "scaled_size": [
+          288,
+          504
+        ],
+        "scale_x_ratio": [
+          288,
+          475
+        ],
+        "scale_y_ratio": [
+          504,
+          830
+        ],
+        "destination_offset": [
+          112,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "input_crop_box_original_pixels": [
+          270,
+          8,
+          766,
+          846
+        ]
+      },
+      "canvas": [
+        512,
+        512
+      ],
+      "format": "RGBA PNG",
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "face_in_upper_third": true,
+      "face_center_px": [
+        248.7242105263158,
+        63.50843373493976
+      ],
+      "eyes_px": [
+        225.68421052631578,
+        53.48915662650602
+      ]
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "16e1de7797a2278ecea7d4f7ed0b9bfc5f02c2a67a1372321505c9e98399c98c",
+      "alpha_bbox": [
+        30,
+        26,
+        146,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          343,
+          -44,
+          637,
+          249
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "format": "RGBA PNG",
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "mouth_px": [
+        55.6,
+        108.8
+      ],
+      "nose_px": [
+        44.7,
+        92.4
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        52.9,
+        76.9
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "20869dcee0dacfe60ef3da8e7918dec5d326684344665e684e207c73879aa4d7",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-10-18",
+    "specification_comment": 6248600024,
+    "user_decision_comment": 6248611458,
+    "pr": 257,
+    "approved_revision": "4abdaec5",
+    "merge_commit": "ca1f607130fb1b92e7e404d5e1b407255723e25f"
+  }
+}

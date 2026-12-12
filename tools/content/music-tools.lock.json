@@ -1,0 +1,20 @@
+{
+  "nuked_opl3": {
+    "url": "https://github.com/nukeykt/Nuked-OPL3",
+    "commit": "765ec962e473aeb767e4cba74ffdc8f588ffbfe8",
+    "license": "LGPL-2.1-or-later",
+    "files": {
+      "opl3.c": "59eb873fdb6d52bc7977a0fcbb97c1bae03dd71cc88e3acddbcc01b7121bfe03",
+      "opl3.h": "a84266b8d71a4929f15f573afbe407fd24310b77757d855835dacabf68763679"
+    }
+  },
+  "libvorbis": {"version": "1.3.7", "license": "BSD-3-Clause"},
+  "libogg": {"version": "1.3.5", "license": "BSD-3-Clause"},
+  "sample_rate": 48000,
+  "channels": 1,
+  "gain_numerator": 1,
+  "gain_denominator": 2,
+  "pit_input_hz": 1193182,
+  "pit_note": "显式离线硬件集成参数，不声称来自原二进制常量",
+  "vorbis_quality": 0.4
+}

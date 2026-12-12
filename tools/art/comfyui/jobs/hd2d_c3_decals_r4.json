@@ -1,0 +1,37 @@
+{
+  "_comment": "HD-2D C3 贴花第四轮：伊斯兰大窗重画成关着的木格栅窗（用户验收 #367），3 个种子 8428–8430。由 art_source/hd2d/c3/make_decal_jobs_r4.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "islamic_decal_window_large_e",
+      "params": {
+        "seed": 8428,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): a large ground-floor window that is fully closed: a flat screen of fine dark cedar wooden lattice (mashrabiya) of small turned wooden beads filling the whole opening, set in a pale limestone frame with a pointed arch top and a plain stone sill; the lattice covers everything, no open shutters, no dark hole, no glass. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_window_large_f",
+      "params": {
+        "seed": 8429,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): a large ground-floor window that is fully closed: a flat screen of fine dark cedar wooden lattice (mashrabiya) of small turned wooden beads filling the whole opening, set in a pale limestone frame with a pointed arch top and a plain stone sill; the lattice covers everything, no open shutters, no dark hole, no glass. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "islamic_decal_window_large_g",
+      "params": {
+        "seed": 8430,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Mamluk or Ottoman Egyptian port town such as Alexandria (whitewashed lime plaster and limestone houses): a large ground-floor window that is fully closed: a flat screen of fine dark cedar wooden lattice (mashrabiya) of small turned wooden beads filling the whole opening, set in a pale limestone frame with a pointed arch top and a plain stone sill; the lattice covers everything, no open shutters, no dark hole, no glass. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

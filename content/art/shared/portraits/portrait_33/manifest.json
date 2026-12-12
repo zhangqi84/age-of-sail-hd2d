@@ -1,0 +1,162 @@
+{
+  "spec": "docs/art/characters.md",
+  "entity_key": "original:portrait:33",
+  "slug": "portrait_33",
+  "name": "多明戈",
+  "original_kao": 33,
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "user_visual_acceptance": true,
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "processing": "Only alpha<=4 normalized to 0; bust: automatic crop from alpha>32 bbox; face: fixed square head box and proportional Lanczos contain; raw generation retained unchanged.",
+  "source": {
+    "file": "../../../../../art_source/story/20261024_kao/raw/portrait_33_e_s20588.png",
+    "sha256": "878d72f1a87760b791359d7b6894ec273528a696df31a631b10eb9c6092d5d70",
+    "size": [
+      1024,
+      1024
+    ],
+    "seed": 20588
+  },
+  "generator": {
+    "model": "qwen-image-2.1",
+    "seed": 20588,
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Domingo, the SAME young man as in image 1 (Crown Prince Albert in disguise): keep exactly his face, age, short dark hair and clean-shaven look, but dressed as a commoner sailor in FULL COLOUR: an ochre-red wool vest over a cream linen shirt with an open collar, an indigo blue cloth sash belt, dark brown trousers, no gold, no jewels, no cape, a relaxed friendly expression. Saturation matching the other characters of the series, no grey wash, no sepia. One distinct character in a 1024 square transparent image. Medium-distance THREE-QUARTER LENGTH from complete top of head to BOTH UPPER THIGHS, full waist and hips visible. Head near y=12percent, waist y=62percent, hips by y=85percent, silhouette within x15-85percent y6-94percent. Body turned slightly toward the viewer, face clearly visible. Natural five-finger hands, understated film-anime shading matching Joao. No scenery, floor, ground shadow, letters, symbols with writing, watermark, border. The image has an alpha channel and a transparent background.",
+    "job_file": "tools/art/comfyui/jobs/story_kao_batch2_r4.json"
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "4f788f964944f2ea7f982660000e0eec535aa16ec0b3a9b089524113820cc617",
+      "alpha_bbox": [
+        72,
+        4,
+        440,
+        508
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          295,
+          13,
+          738,
+          619
+        ],
+        "alpha_bbox_in_input_crop": [
+          0,
+          0,
+          443,
+          606
+        ],
+        "scaled_size": [
+          368,
+          504
+        ],
+        "destination_offset": [
+          72,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "format": "RGBA PNG"
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "e22de47b052764c2c48a1871d1eeeda93d8ac599e61e8f85b2a7b66f1658c2cd",
+      "alpha_bbox": [
+        21,
+        8,
+        152,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          356,
+          3,
+          595,
+          243
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "format": "RGBA PNG",
+      "mouth_px": [
+        85.9,
+        112.8
+      ],
+      "nose_px": [
+        85.6,
+        100.4
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        83.3,
+        82.0
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "31e763de21f6572209b393354ba38217a6750e7d761d1061b0dfdf9b1cd40eb7",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    },
+    "bust_tall": {
+      "file": "bust_tall.png",
+      "sha256": "2267b22688d650ad06be9ed2f7cfdd2e1a99b79a07caaa9f30011f94369e7999",
+      "canvas": [
+        512,
+        720
+      ],
+      "format": "RGBA PNG",
+      "derived_from": "bust_512.png",
+      "rows_0_507": "与 bust_512.png 逐像素相同（原像素原位不动）",
+      "transform": {
+        "method": "下方外扩补画：Qwen-image-2.1 outpaint（qwen21_outpaint，40 步，cfg 1），画布 2 倍后缩回 512 宽，绿底抠透明，接缝 496–507 行按列校色",
+        "seed": 31173,
+        "workflow": "qwen21_outpaint.api.json",
+        "scripts": "nk2-art-packs/wip/bust_ext（mk.py、compose.py）"
+      },
+      "usage": "单挑卡等需要补到腿部的画面；其余画面仍用 bust（RC-379，主导与用户 11-26 批准）"
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-10-24",
+    "decision": "用户经主导转达：第一轮选 ①（97 选 ②、127 选 ③）；饱和度低于 0.40 的 20 人按第四轮去灰重出另选 ⑤/⑥（见 RECOLOUR_PICK）"
+  }
+}

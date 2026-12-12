@@ -1,0 +1,236 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "oracle:tests/oracles/rng_main.json",
+      "id": "ACC-M03-RNG-C01",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/rng/rng-contract.json#algorithm_families[0]；math-reference-vectors.json#sequences",
+      "status": "covered",
+      "title": "一般域LCG41C64E6D：1200次参考序列与研究8步序列逐次输出和后继一致"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "oracle:tests/oracles/rng_story.json",
+      "id": "ACC-M03-RNG-C02",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/rng/rng-contract.json#algorithm_families[1]",
+      "status": "covered",
+      "title": "剧情域LCG5D588B65：取bits8..22，参考序列与研究序列一致"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C03",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/rng/rng-contract.json#bound；version_differences",
+      "status": "covered",
+      "title": "上界0返回0不推进，上界1推进一次返回0，65536按u16为0"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C04",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/rng/math-reference-vectors.json#vectors；rng-contract.json#range/sign",
+      "status": "covered",
+      "title": "上界>32767结果仍为0..32767；负AX位型按u16（-1即65535）"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C05",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/rng/rng-state-domains.json",
+      "status": "covered",
+      "title": "main/story/ext各自状态独立，一个域调用不推进其他域"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C06",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/core-contracts.md §2；DEC-RNG-INPUT",
+      "status": "covered",
+      "title": "百分比判定0与100也各消费一次R100"
+    },
+    {
+      "dimensions": [
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C07",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/rng/rng-contract.json#seed_interfaces；seed-interface-reference-vectors.json",
+      "status": "covered",
+      "title": "ED保存u16(state>>8)不推进，EC恢复s16<<8；8条研究往返向量"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C08",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/rng/rng-contract.json#algorithm_families[1].bound",
+      "status": "covered",
+      "title": "剧情EB用剧情域：上界0写0且不推进，上界1/2各推进一次，一般域不变"
+    },
+    {
+      "dimensions": [
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C09",
+      "notes": "研究向量算术与现行公式在低32位上相同，但字段绑定未证；不改现行实现。",
+      "reason": "core/flows/story/story_service.gd::_seed 标 TODO(needs-research)：DOS 38680/387D6 播种与 Windows 43F830 未证等价，DS0532..0535 与 hero+24/+26 的DOS字段绑定未核；在绑定确认前不能宣称按DOS公式实现。",
+      "source": "exports/state-catalog/dos-v1/rng/rng-contract.json#seed_interfaces.scenario_protagonist/shared；seed-interface-reference-vectors.json#dispatch_seed",
+      "status": "blocked",
+      "title": "剧情派发播种（主角/共享两公式）"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C10",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/rng/rng-state-domains.json#initial、file_initial_state",
+      "status": "covered",
+      "title": "初值：一般域BSS清零为0，剧情域文件初值1；会话与真实模板一致"
+    },
+    {
+      "dimensions": [
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C11",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/product-decisions.md 第111行（存档里的随机状态，批准的产品差异）",
+      "status": "covered",
+      "title": "存档保存并恢复三域种子，读档后序列与不读档逐次一致"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "oracle:tests/oracles/app/new_game.json",
+      "id": "ACC-M03-RNG-C12",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/lifecycle/shared-initialization-loops.json；normal-newgame-and-reset-order.json",
+      "status": "covered",
+      "title": "新游戏初始化：R101运气、98条发现物50/10成功的拒绝抽样次数不固定"
+    },
+    {
+      "dimensions": [
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C13",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/modules/foundation.md §4/§8",
+      "status": "covered",
+      "title": "追踪记录来源、标签、前后状态和值；关闭追踪不改变消费；种子u32回绕"
+    },
+    {
+      "dimensions": [
+        3,
+        6,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C14",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/extensibility.md §4；#119",
+      "status": "covered",
+      "title": "扩展域ext沿用main算法、独立状态；旧档缺ext时派生并在推进后持久"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C15",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/rng/rng-contract.json#version_differences",
+      "status": "covered",
+      "title": "DOS版本差异：R1推进（Windows一般随机R1不推进），二手船单候选仍消费"
+    },
+    {
+      "dimensions": [
+        4,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C16",
+      "notes": "不适用于规则层；表现层不对随机序列做还原承诺。",
+      "reason": "core-contracts §2规定只影响画面和音效的域在表现层用引擎随机，不进规则层；OPEN的外部消费者研究未证。",
+      "source": "exports/state-catalog/dos-v1/rng/rng-state-domains.json#OPEN、FMDRV",
+      "status": "not_applicable",
+      "title": "OPEN库域与FMDRV音频噪声域"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C17",
+      "notes": "不影响已核算法与状态域。",
+      "reason": "研究明确142候选的随机关联未证，没有可用合同；按需在具体业务调用点追回调生产者。",
+      "source": "docs/mod03-gap-closure-handoff.md#随机调用候选；docs/mod03-cross-module-reuse-handoff.md 第5条",
+      "status": "blocked",
+      "title": "142个计算型随机调用候选与业务的关联"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C18",
+      "notes": "不适用维度单列。",
+      "reason": "算法无时间输入，工厂只接收持久化种子；宿主轮询换算是否改变等待次数归ACC-X-RNG-BOUND-C19。",
+      "source": "docs/architecture/modules/foundation.md §4",
+      "status": "not_applicable",
+      "title": "随机与模拟时间、宿主计时"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-RNG-C19",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/rng/rng-contract.json#choice_loop",
+      "status": "covered",
+      "title": "选择界面外层轮询每单位丢弃一次R100，等价于n次roll(100)"
+    }
+  ],
+  "family": "ACC-M03-RNG"
+}

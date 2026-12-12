@@ -1,0 +1,319 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C01",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#MOD06:SHIPYARD:DOS-EN:stock",
+      "status": "covered",
+      "title": "二手库存缓存：命中零抽；未命中R(localCount)×3再R(sharedCount)×2；单一本地候选仍三抽"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "hand:合同公式独立算术向量",
+      "id": "ACC-M06-SHIPYARD-C02",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#MOD06:SHIPYARD:DOS-EN:price-negotiation",
+      "status": "covered",
+      "title": "报价/材质/换购信用/最低还价公式与u16报价输入截断"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C03",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/docs/mod06-final-handoff.md#特殊船材质",
+      "status": "covered",
+      "title": "特殊船型22开放6行材质（Steel索引5、耐久参数13），零日订单与二手耐久"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C04",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#price-negotiation refusal",
+      "status": "covered",
+      "title": "低价拒绝：R5==0驱逐并设当日位2，否则普通拒绝；入口拒绝249"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C05",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/docs/mod06-final-handoff.md#议价取消",
+      "status": "covered",
+      "title": "船价数字输入取消恢复原报价（取消值非零亦然），报价函数本身不付款"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C06",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#price-negotiation cancel",
+      "status": "covered",
+      "title": "二手购买议价取消后照常查资金、付款、命名，结果与直接接受一致，不抽R5、不另计时间"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C07",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#MOD06:SHIPYARD:DOS-EN:new-order",
+      "status": "covered",
+      "title": "新造：材质取消回选，付款后有预填名的命名页取消即沿用默认名放行（DEC-SHIP-NAME-DEFAULT，产品差异），舱容取消仍保留已付待交船，不提前占用空闲船长"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C08",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#new-order eligibility",
+      "status": "covered",
+      "title": "新造门：首行FF/工业门251先于377；预留满377；全部逻辑槽满进入换购"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C09",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#MOD06:SHIPYARD:DOS-EN:used-purchase",
+      "status": "covered",
+      "title": "二手换购保留旧实例，清精确稀疏库存槽；满现役用空闲大副换购"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C10",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#price-negotiation refusal raw239",
+      "status": "covered",
+      "title": "二手现金不足239：不改库存、人员和现金"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C11",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#MOD06:SHIPYARD:DOS-EN:delivery",
+      "status": "covered",
+      "title": "交船：拒绝保留计时；接受时以空闲大副任船长、计时置FF"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C12",
+      "notes": "原版旧槽索引失效属已批准缺陷修复（DEC-DEFECTS），不宣称复现原坏槽分支。合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#delivery；known_original_exception",
+      "status": "covered",
+      "title": "满舰交船换购：信用、货物与补给转移，按UID释放旧实例（DEC-DEFECTS修复saved-slot缺陷）"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C13",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#new-order；#delivery",
+      "status": "covered",
+      "title": "未交付订单存档读档后从读档状态交船，船名保留且不二次收费"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C14",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#MOD06:SHIPYARD:DOS-EN:sell",
+      "status": "covered",
+      "title": "出售：旗舰替换取消前不改船长；V/2信用、现金封顶600000000、释放实例"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C15",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#MOD06:SHIPYARD:DOS-EN:repair",
+      "status": "covered",
+      "title": "修理：费用20·units（s16），按当前损伤；提交后选船取消保留付款；拒绝/资金不足不改船"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C16",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/docs/mod06-final-handoff.md#改舱超载；dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#capacity",
+      "status": "covered",
+      "title": "改舱：确认超载返回0不扣费不部分写；炮数取消回船员数输入，全程无写入"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C17",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#figurehead、guns、rename",
+      "status": "covered",
+      "title": "改造船首像/炮/改名逐项提交，退出改造菜单不回滚"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "hand:合同门槛800/80与R20、R(Luck)>=90的独立边界向量",
+      "id": "ACC-M06-SHIPYARD-C18",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#MOD06:SHIPYARD:DOS-EN:figurehead rng",
+      "status": "covered",
+      "title": "稀有船首像：Industry、Economy>800且Luck>80才抽R20，0再抽R(Luck)≥90；门外零抽"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "hand:合同门槛900/90与R20的独立边界向量",
+      "id": "ACC-M06-SHIPYARD-C19",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#MOD06:SHIPYARD:DOS-EN:guns rng",
+      "status": "covered",
+      "title": "稀有炮：两者>900且Luck>90才抽一次R20；种类数min((I+E)//200+1,6)"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C20",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/docs/mod06-final-handoff.md#王室赠船；dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#royal-claim",
+      "status": "covered",
+      "title": "王室赠船：先建待领船与零日订单再扣次数；命名框预填船型名，取消或空提交即沿用默认名放行（RC-353，DEC-SHIP-NAME-DEFAULT），不二次赠船"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C21",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#royal-claim refusal",
+      "status": "covered",
+      "title": "王室赠船拒绝：无次数/同港待领461、空间531、船长532，均不预留"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C22",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#royal-claim sequence",
+      "status": "covered",
+      "title": "王室赠船等待中读档：464等待先于全部分配与次数写入；获得事件中读档不改新状态"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C23",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#mooring（继承 docs/parallel/mooring-command-contract.md）",
+      "status": "covered",
+      "title": "寄泊三态：存放清两侧船员保留船体货物；取出可换待领当前船并用首个船长；交换保留现役船长"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C24",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#mooring postcancel compaction",
+      "status": "covered",
+      "title": "寄泊取消：父取消仍整理不收费；第二列表取消不交换；各命令首选/确认取消保持；满5泊位先于选择拒存"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C25",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#mooring",
+      "status": "covered",
+      "title": "寄泊三命令经交互完整提交且免费"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-SHIPYARD-C26",
+      "notes": "不适用维度单列。",
+      "reason": "设施/经济业务不读取宿主计时器；宿主计时只在K13呈现层（ACC-M13-INPUT/ACC-X-DEVICE）。模拟时间维度由同族其他用例核验。",
+      "source": "dk2-rebuild/docs/mod06-final-handoff.md",
+      "status": "not_applicable",
+      "title": "宿主计时器维度"
+    }
+  ],
+  "family": "ACC-M06-SHIPYARD"
+}

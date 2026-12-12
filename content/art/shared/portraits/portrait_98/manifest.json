@@ -1,0 +1,195 @@
+{
+  "spec": "docs/art/characters.md",
+  "entity_key": "original:portrait:98",
+  "slug": "portrait_98",
+  "name": "路琪亚",
+  "original_kao": 98,
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "art_specification_pass": true,
+  "user_visual_acceptance": true,
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "source_modified": true,
+  "processing": "Only alpha<=4 normalized to0, recorded crop and proportional Lanczos contain; raw generation retained unchanged, no anatomical painting.",
+  "source": {
+    "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v1/portrait_98/source_1024.png",
+    "sha256": "81adce15b1195b36ab259611354640d8213263e524603b97ef80a3f9ff40249f",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "raw_generation_source": {
+    "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v1/portrait_98/portrait_98_closed_skirt_b.png",
+    "sha256": "4d46e444ad576c8b07b9ce4fac2a054ca5953ac43bb947b93589b43a217eb7b9",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "generator": {
+    "model": "qwen-image-2.1-UC-fp8.safetensors",
+    "version": "Qwen-image-2.1 UC fp8",
+    "comfyui_version": "0.38.0",
+    "seed": 7398,
+    "steps": 40,
+    "cfg": 1,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "workflow": "qwen21_t2i.api.json",
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. COSTUME PRIORITY: a modest early-sixteenth-century tavern singers everyday dress, with a FULLY CLOSED OPAQUE FLOOR-LENGTH BLUE SKIRT and PLAIN EVEN HEM. Both legs and thighs are completely covered in fabric, no slit, no wrap-skirt gap, no high cut, no exposed upper leg. One distinct character. A medium-distance three-quarter-length figure from complete head down to BOTH UPPER THIGHS. Lucia, a beautiful young adult Lisbon tavern singer, age about 22. Fair warm peach skin, long pale golden blond wavy curls parted near center, curled locks framing forehead then falling past shoulders, soft small oval face and narrow rounded chin, blue eyes, subtle warm smile. No hat or crown. Ivory linen chemise with modest natural neckline, pale cream sleeves, soft dusty-rose fitted bodice and a plain muted blue full-length closed skirt, understated small amber bead earrings. Not aristocratic, no fur collar, no tiara, no corset lacing fetish. Gentle poised stance, relaxed separated hands. Full waist and hips included.  The entire waist, full hips, hands and upper thighs must be visible, with empty transparent margin around head, shoulders and hips. Not a chest close-up. Keep head near y=12%, belt around y=62%, full hips by y=85%; silhouette inside x=15%-85% y=6%-94%. No scenery or ground shadow, no text or modern logos. The image has an alpha channel and a transparent background. The lower image contains only continuous full blue skirt fabric, no bare leg. No tiara or fur collar.",
+    "references": []
+  },
+  "generation_records": {
+    "intent": {
+      "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v1/portrait_98/portrait_98_closed_skirt_b.intent.json",
+      "sha256": "f4ef88da1b99ab676c6f0fa343301acc6d22a8a256a60b780d2072977fca7271"
+    },
+    "result": {
+      "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v1/portrait_98/portrait_98_closed_skirt_b.result.json",
+      "sha256": "f8754e7f161cddbd91ffed6e2b1ae95f8fa214cb6b7da334dccffb59f4b63a7b"
+    }
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "a47c23b9deba4aca7305abe7f6d48dbc22282b4412712ba04ed852252234074f",
+      "alpha_bbox": [
+        135,
+        4,
+        376,
+        508
+      ],
+      "transform": {
+        "alpha_bbox_in_input_crop": [
+          16,
+          8,
+          307,
+          616
+        ],
+        "scaled_size": [
+          241,
+          504
+        ],
+        "scale_x_ratio": [
+          241,
+          291
+        ],
+        "scale_y_ratio": [
+          504,
+          608
+        ],
+        "destination_offset": [
+          135,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "input_crop_box_original_pixels": [
+          352,
+          4,
+          669,
+          620
+        ]
+      },
+      "canvas": [
+        512,
+        512
+      ],
+      "format": "RGBA PNG",
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "face_in_upper_third": true,
+      "face_center_px": [
+        262.9536082474227,
+        92.28289473684211
+      ],
+      "eyes_px": [
+        257.9845360824742,
+        74.875
+      ]
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "eb8afeb007330c4a49692de2a447d7af45f37b21206f9a116919d74bc17827b4",
+      "alpha_bbox": [
+        6,
+        7,
+        152,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          372,
+          -7,
+          671,
+          292
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "format": "RGBA PNG",
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "mouth_px": [
+        73.0,
+        108.4
+      ],
+      "nose_px": [
+        74.1,
+        97.4
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        73.5,
+        80.5
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "3b62cba7905ce5f74ea10b3141a0e04b99eba0910a7fad258e24be0c09a2e0b0",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-10-18",
+    "specification_comment": 6248600024,
+    "user_decision_comment": 6248611458,
+    "pr": 257,
+    "approved_revision": "4abdaec5",
+    "merge_commit": "ca1f607130fb1b92e7e404d5e1b407255723e25f"
+  }
+}

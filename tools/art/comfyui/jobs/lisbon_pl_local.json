@@ -1,0 +1,64 @@
+{
+ "_comment": "里斯本立面本地模型对照（用户 2026-10-19 问本地能否做到 PixelLab 的效果）：与 PixelLab 版同一草图与描述；t2i 草图作参考、i2i 草图作底图（去噪 0.82）；种子 8960–8963。",
+ "defaults": {
+  "steps": 40
+ },
+ "jobs": [
+  {
+   "id": "lispl_house1f_t2i",
+   "params": {
+    "seed": 8960,
+    "width": 1152,
+    "height": 896,
+    "style": "Detailed 2D pixel art for an HD-2D style JRPG town, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up 4x with nearest-neighbour), limited palette of about 40 colours, dark brown 1-pixel outlines, hand-placed pixel shading and light dithering. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/lisbon/pixellab_trial/facades/house1f_sketch4x.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, window and opening at exactly the same position and size. Paint it as front elevation of a single-story whitewashed fisherman house in 16th century Lisbon, Portugal, weathered white lime plaster walls with subtle stains, carved light limestone frames around the doors and windows, green wooden shutters, dark wooden doors with iron studs, ochre stone plinth along the bottom, terracotta roof tile eave along the top edge, small details like a potted plant, an iron lantern bracket and a little blue and white tile panel, the wall fills the whole image edge to edge, orthographic straight-on view, rich detailed pixel art"
+   }
+  },
+  {
+   "id": "lispl_house1f_i2i",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 8962,
+    "width": 1152,
+    "height": 896,
+    "denoise": 0.82,
+    "style": "Detailed 2D pixel art for an HD-2D style JRPG town, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up 4x with nearest-neighbour), limited palette of about 40 colours, dark brown 1-pixel outlines, hand-placed pixel shading and light dithering. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/lisbon/pixellab_trial/facades/house1f_sketch4x.png"
+    ],
+    "prompt": "Repaint image 1 as a finished, richly detailed pixel-art facade keeping the exact layout: front elevation of a single-story whitewashed fisherman house in 16th century Lisbon, Portugal, weathered white lime plaster walls with subtle stains, carved light limestone frames around the doors and windows, green wooden shutters, dark wooden doors with iron studs, ochre stone plinth along the bottom, terracotta roof tile eave along the top edge, small details like a potted plant, an iron lantern bracket and a little blue and white tile panel, the wall fills the whole image edge to edge, orthographic straight-on view, rich detailed pixel art"
+   }
+  },
+  {
+   "id": "lispl_bank_t2i",
+   "params": {
+    "seed": 8961,
+    "width": 1920,
+    "height": 1312,
+    "style": "Detailed 2D pixel art for an HD-2D style JRPG town, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up 4x with nearest-neighbour), limited palette of about 40 colours, dark brown 1-pixel outlines, hand-placed pixel shading and light dithering. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/lisbon/pixellab_trial/facades/bank_sketch4x.png"
+    ],
+    "prompt": "Use image 1 only as the layout guide: keep every door, window and opening at exactly the same position and size. Paint it as front elevation of a two-story merchant counting house with a carved stone coat of arms plaque, arched stone doorway in 16th century Lisbon, Portugal, weathered white lime plaster walls with subtle stains, carved light limestone frames around the doors and windows, green wooden shutters, dark wooden doors with iron studs, ochre stone plinth along the bottom, terracotta roof tile eave along the top edge, small details like a potted plant, an iron lantern bracket and a little blue and white tile panel, the wall fills the whole image edge to edge, orthographic straight-on view, rich detailed pixel art"
+   }
+  },
+  {
+   "id": "lispl_bank_i2i",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 8963,
+    "width": 1920,
+    "height": 1312,
+    "denoise": 0.82,
+    "style": "Detailed 2D pixel art for an HD-2D style JRPG town, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite scaled up 4x with nearest-neighbour), limited palette of about 40 colours, dark brown 1-pixel outlines, hand-placed pixel shading and light dithering. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof slope, no ground plane; the facade wall fills the entire image edge to edge. ",
+    "refs": [
+     "art_source/hd2d/lisbon/pixellab_trial/facades/bank_sketch4x.png"
+    ],
+    "prompt": "Repaint image 1 as a finished, richly detailed pixel-art facade keeping the exact layout: front elevation of a two-story merchant counting house with a carved stone coat of arms plaque, arched stone doorway in 16th century Lisbon, Portugal, weathered white lime plaster walls with subtle stains, carved light limestone frames around the doors and windows, green wooden shutters, dark wooden doors with iron studs, ochre stone plinth along the bottom, terracotta roof tile eave along the top edge, small details like a potted plant, an iron lantern bracket and a little blue and white tile panel, the wall fills the whole image edge to edge, orthographic straight-on view, rich detailed pixel art"
+   }
+  }
+ ]
+}

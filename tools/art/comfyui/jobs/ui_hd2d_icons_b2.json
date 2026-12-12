@@ -1,0 +1,1188 @@
+{
+  "_comment": "HD-2D 界面图标第二批：商品 46、battle、duel、facility、verb 与 status 余下的键，每个 2 个种子，11700 起（#246 登记 11700–11899）。由 art_source/ui/hd2d/icons/make_jobs.py --b2 生成。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "style": "This is an RGBA format image with transparency. A single small game UI icon for a historical Age of Sail JRPG in the style of Octopath Traveler menus: one object cast in polished brass, embossed relief with strong volume, light from the upper left, bright gold highlights and deep brown shadows in the recesses, a clean dark brown outline, bold simple silhouette that stays readable when shrunk to 48 pixels, centered, filling most of the canvas. No round medallion or coin base unless asked, no frame, no text, no letters, no numbers, no background, no ground, no shadow. The image has an alpha channel and a transparent background.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "icon_status_wind_a",
+      "params": {
+        "seed": 11700,
+        "prompt": "The icon shows a compass rose with a wind direction arrow."
+      }
+    },
+    {
+      "id": "icon_status_wind_b",
+      "params": {
+        "seed": 11701,
+        "prompt": "The icon shows a compass rose with a wind direction arrow."
+      }
+    },
+    {
+      "id": "icon_status_crew_a",
+      "params": {
+        "seed": 11702,
+        "prompt": "The icon shows a sailor's head wearing a knit cap and neckerchief, front view."
+      }
+    },
+    {
+      "id": "icon_status_crew_b",
+      "params": {
+        "seed": 11703,
+        "prompt": "The icon shows a sailor's head wearing a knit cap and neckerchief, front view."
+      }
+    },
+    {
+      "id": "icon_status_durability_a",
+      "params": {
+        "seed": 11704,
+        "prompt": "The icon shows a ship's hull plank with a hammer."
+      }
+    },
+    {
+      "id": "icon_status_durability_b",
+      "params": {
+        "seed": 11705,
+        "prompt": "The icon shows a ship's hull plank with a hammer."
+      }
+    },
+    {
+      "id": "icon_status_cannon_a",
+      "params": {
+        "seed": 11706,
+        "prompt": "The icon shows a round cannon muzzle seen from the front, with a cannonball."
+      }
+    },
+    {
+      "id": "icon_status_cannon_b",
+      "params": {
+        "seed": 11707,
+        "prompt": "The icon shows a round cannon muzzle seen from the front, with a cannonball."
+      }
+    },
+    {
+      "id": "icon_status_fatigue_a",
+      "params": {
+        "seed": 11708,
+        "prompt": "The icon shows a drooping candle melted low."
+      }
+    },
+    {
+      "id": "icon_status_fatigue_b",
+      "params": {
+        "seed": 11709,
+        "prompt": "The icon shows a drooping candle melted low."
+      }
+    },
+    {
+      "id": "icon_status_fame_a",
+      "params": {
+        "seed": 11710,
+        "prompt": "The icon shows a laurel wreath."
+      }
+    },
+    {
+      "id": "icon_status_fame_b",
+      "params": {
+        "seed": 11711,
+        "prompt": "The icon shows a laurel wreath."
+      }
+    },
+    {
+      "id": "icon_battle_move_a",
+      "params": {
+        "seed": 11712,
+        "prompt": "The icon shows a ship's rudder with an arrow."
+      }
+    },
+    {
+      "id": "icon_battle_move_b",
+      "params": {
+        "seed": 11713,
+        "prompt": "The icon shows a ship's rudder with an arrow."
+      }
+    },
+    {
+      "id": "icon_battle_fire_a",
+      "params": {
+        "seed": 11714,
+        "prompt": "The icon shows a cannon firing with a burst of smoke."
+      }
+    },
+    {
+      "id": "icon_battle_fire_b",
+      "params": {
+        "seed": 11715,
+        "prompt": "The icon shows a cannon firing with a burst of smoke."
+      }
+    },
+    {
+      "id": "icon_battle_board_a",
+      "params": {
+        "seed": 11716,
+        "prompt": "The icon shows a grappling hook on a rope."
+      }
+    },
+    {
+      "id": "icon_battle_board_b",
+      "params": {
+        "seed": 11717,
+        "prompt": "The icon shows a grappling hook on a rope."
+      }
+    },
+    {
+      "id": "icon_battle_wait_a",
+      "params": {
+        "seed": 11718,
+        "prompt": "The icon shows a closed pocket watch."
+      }
+    },
+    {
+      "id": "icon_battle_wait_b",
+      "params": {
+        "seed": 11719,
+        "prompt": "The icon shows a closed pocket watch."
+      }
+    },
+    {
+      "id": "icon_battle_retreat_a",
+      "params": {
+        "seed": 11720,
+        "prompt": "The icon shows a white flag on a short pole."
+      }
+    },
+    {
+      "id": "icon_battle_retreat_b",
+      "params": {
+        "seed": 11721,
+        "prompt": "The icon shows a white flag on a short pole."
+      }
+    },
+    {
+      "id": "icon_duel_attack_a",
+      "params": {
+        "seed": 11722,
+        "prompt": "The icon shows a rapier thrusting forward diagonally."
+      }
+    },
+    {
+      "id": "icon_duel_attack_b",
+      "params": {
+        "seed": 11723,
+        "prompt": "The icon shows a rapier thrusting forward diagonally."
+      }
+    },
+    {
+      "id": "icon_duel_defend_a",
+      "params": {
+        "seed": 11724,
+        "prompt": "The icon shows a round buckler shield."
+      }
+    },
+    {
+      "id": "icon_duel_defend_b",
+      "params": {
+        "seed": 11725,
+        "prompt": "The icon shows a round buckler shield."
+      }
+    },
+    {
+      "id": "icon_duel_charge_a",
+      "params": {
+        "seed": 11726,
+        "prompt": "The icon shows a rapier with a forward-pointing speed arrow."
+      }
+    },
+    {
+      "id": "icon_duel_charge_b",
+      "params": {
+        "seed": 11727,
+        "prompt": "The icon shows a rapier with a forward-pointing speed arrow."
+      }
+    },
+    {
+      "id": "icon_duel_retreat_a",
+      "params": {
+        "seed": 11728,
+        "prompt": "The icon shows a boot stepping back with a backward arrow."
+      }
+    },
+    {
+      "id": "icon_duel_retreat_b",
+      "params": {
+        "seed": 11729,
+        "prompt": "The icon shows a boot stepping back with a backward arrow."
+      }
+    },
+    {
+      "id": "icon_facility_market_a",
+      "params": {
+        "seed": 11730,
+        "prompt": "The icon shows a merchant's balance scale."
+      }
+    },
+    {
+      "id": "icon_facility_market_b",
+      "params": {
+        "seed": 11731,
+        "prompt": "The icon shows a merchant's balance scale."
+      }
+    },
+    {
+      "id": "icon_facility_pub_a",
+      "params": {
+        "seed": 11732,
+        "prompt": "The icon shows a tankard and a bottle."
+      }
+    },
+    {
+      "id": "icon_facility_pub_b",
+      "params": {
+        "seed": 11733,
+        "prompt": "The icon shows a tankard and a bottle."
+      }
+    },
+    {
+      "id": "icon_facility_shipyard_a",
+      "params": {
+        "seed": 11734,
+        "prompt": "The icon shows a ship's hull on a slipway with a mallet."
+      }
+    },
+    {
+      "id": "icon_facility_shipyard_b",
+      "params": {
+        "seed": 11735,
+        "prompt": "The icon shows a ship's hull on a slipway with a mallet."
+      }
+    },
+    {
+      "id": "icon_facility_harbor_a",
+      "params": {
+        "seed": 11736,
+        "prompt": "The icon shows a mooring bollard with a rope coiled around it."
+      }
+    },
+    {
+      "id": "icon_facility_harbor_b",
+      "params": {
+        "seed": 11737,
+        "prompt": "The icon shows a mooring bollard with a rope coiled around it."
+      }
+    },
+    {
+      "id": "icon_facility_lodge_a",
+      "params": {
+        "seed": 11738,
+        "prompt": "The icon shows a bed with a pillow."
+      }
+    },
+    {
+      "id": "icon_facility_lodge_b",
+      "params": {
+        "seed": 11739,
+        "prompt": "The icon shows a bed with a pillow."
+      }
+    },
+    {
+      "id": "icon_facility_palace_a",
+      "params": {
+        "seed": 11740,
+        "prompt": "The icon shows a royal crown."
+      }
+    },
+    {
+      "id": "icon_facility_palace_b",
+      "params": {
+        "seed": 11741,
+        "prompt": "The icon shows a royal crown."
+      }
+    },
+    {
+      "id": "icon_facility_guild_a",
+      "params": {
+        "seed": 11742,
+        "prompt": "The icon shows a guild seal stamp with a handle."
+      }
+    },
+    {
+      "id": "icon_facility_guild_b",
+      "params": {
+        "seed": 11743,
+        "prompt": "The icon shows a guild seal stamp with a handle."
+      }
+    },
+    {
+      "id": "icon_facility_bank_a",
+      "params": {
+        "seed": 11744,
+        "prompt": "The icon shows a strongbox chest with a lock."
+      }
+    },
+    {
+      "id": "icon_facility_bank_b",
+      "params": {
+        "seed": 11745,
+        "prompt": "The icon shows a strongbox chest with a lock."
+      }
+    },
+    {
+      "id": "icon_facility_church_a",
+      "params": {
+        "seed": 11746,
+        "prompt": "The icon shows a church bell."
+      }
+    },
+    {
+      "id": "icon_facility_church_b",
+      "params": {
+        "seed": 11747,
+        "prompt": "The icon shows a church bell."
+      }
+    },
+    {
+      "id": "icon_facility_church_islamic_a",
+      "params": {
+        "seed": 11748,
+        "prompt": "The icon shows a crescent moon above a small dome."
+      }
+    },
+    {
+      "id": "icon_facility_church_islamic_b",
+      "params": {
+        "seed": 11749,
+        "prompt": "The icon shows a crescent moon above a small dome."
+      }
+    },
+    {
+      "id": "icon_facility_item_shop_a",
+      "params": {
+        "seed": 11750,
+        "prompt": "The icon shows a sword and a shield."
+      }
+    },
+    {
+      "id": "icon_facility_item_shop_b",
+      "params": {
+        "seed": 11751,
+        "prompt": "The icon shows a sword and a shield."
+      }
+    },
+    {
+      "id": "icon_facility_fortune_a",
+      "params": {
+        "seed": 11752,
+        "prompt": "The icon shows a crystal ball on a stand."
+      }
+    },
+    {
+      "id": "icon_facility_fortune_b",
+      "params": {
+        "seed": 11753,
+        "prompt": "The icon shows a crystal ball on a stand."
+      }
+    },
+    {
+      "id": "icon_verb_buy_ship_a",
+      "params": {
+        "seed": 11754,
+        "prompt": "The icon shows a sailing ship with a gold coin."
+      }
+    },
+    {
+      "id": "icon_verb_buy_ship_b",
+      "params": {
+        "seed": 11755,
+        "prompt": "The icon shows a sailing ship with a gold coin."
+      }
+    },
+    {
+      "id": "icon_verb_buy_used_ship_a",
+      "params": {
+        "seed": 11756,
+        "prompt": "The icon shows a weathered patched sailing ship with a gold coin."
+      }
+    },
+    {
+      "id": "icon_verb_buy_used_ship_b",
+      "params": {
+        "seed": 11757,
+        "prompt": "The icon shows a weathered patched sailing ship with a gold coin."
+      }
+    },
+    {
+      "id": "icon_verb_sell_ship_a",
+      "params": {
+        "seed": 11758,
+        "prompt": "The icon shows a sailing ship with an upward arrow."
+      }
+    },
+    {
+      "id": "icon_verb_sell_ship_b",
+      "params": {
+        "seed": 11759,
+        "prompt": "The icon shows a sailing ship with an upward arrow."
+      }
+    },
+    {
+      "id": "icon_verb_repair_a",
+      "params": {
+        "seed": 11760,
+        "prompt": "The icon shows a hammer and a wrench crossed."
+      }
+    },
+    {
+      "id": "icon_verb_repair_b",
+      "params": {
+        "seed": 11761,
+        "prompt": "The icon shows a hammer and a wrench crossed."
+      }
+    },
+    {
+      "id": "icon_verb_refit_a",
+      "params": {
+        "seed": 11762,
+        "prompt": "The icon shows a saw and a carpenter's square crossed."
+      }
+    },
+    {
+      "id": "icon_verb_refit_b",
+      "params": {
+        "seed": 11763,
+        "prompt": "The icon shows a saw and a carpenter's square crossed."
+      }
+    },
+    {
+      "id": "icon_verb_rename_a",
+      "params": {
+        "seed": 11764,
+        "prompt": "The icon shows a quill pen writing on a ship's nameboard."
+      }
+    },
+    {
+      "id": "icon_verb_rename_b",
+      "params": {
+        "seed": 11765,
+        "prompt": "The icon shows a quill pen writing on a ship's nameboard."
+      }
+    },
+    {
+      "id": "icon_verb_rest_a",
+      "params": {
+        "seed": 11766,
+        "prompt": "The icon shows a bed with a crescent moon above."
+      }
+    },
+    {
+      "id": "icon_verb_rest_b",
+      "params": {
+        "seed": 11767,
+        "prompt": "The icon shows a bed with a crescent moon above."
+      }
+    },
+    {
+      "id": "icon_verb_save_a",
+      "params": {
+        "seed": 11768,
+        "prompt": "The icon shows an open logbook with a quill."
+      }
+    },
+    {
+      "id": "icon_verb_save_b",
+      "params": {
+        "seed": 11769,
+        "prompt": "The icon shows an open logbook with a quill."
+      }
+    },
+    {
+      "id": "icon_verb_load_a",
+      "params": {
+        "seed": 11770,
+        "prompt": "The icon shows a closed logbook with a bookmark ribbon."
+      }
+    },
+    {
+      "id": "icon_verb_load_b",
+      "params": {
+        "seed": 11771,
+        "prompt": "The icon shows a closed logbook with a bookmark ribbon."
+      }
+    },
+    {
+      "id": "icon_verb_settings_a",
+      "params": {
+        "seed": 11772,
+        "prompt": "The icon shows a set of brass gears."
+      }
+    },
+    {
+      "id": "icon_verb_settings_b",
+      "params": {
+        "seed": 11773,
+        "prompt": "The icon shows a set of brass gears."
+      }
+    },
+    {
+      "id": "icon_verb_quit_a",
+      "params": {
+        "seed": 11774,
+        "prompt": "The icon shows an open door."
+      }
+    },
+    {
+      "id": "icon_verb_quit_b",
+      "params": {
+        "seed": 11775,
+        "prompt": "The icon shows an open door."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_0_a",
+      "params": {
+        "seed": 11776,
+        "prompt": "The icon shows clove buds (丁香)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_0_b",
+      "params": {
+        "seed": 11777,
+        "prompt": "The icon shows clove buds (丁香)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_1_a",
+      "params": {
+        "seed": 11778,
+        "prompt": "The icon shows rolled cinnamon sticks (桂皮)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_1_b",
+      "params": {
+        "seed": 11779,
+        "prompt": "The icon shows rolled cinnamon sticks (桂皮)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_2_a",
+      "params": {
+        "seed": 11780,
+        "prompt": "The icon shows a pile of black peppercorns (胡椒)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_2_b",
+      "params": {
+        "seed": 11781,
+        "prompt": "The icon shows a pile of black peppercorns (胡椒)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_3_a",
+      "params": {
+        "seed": 11782,
+        "prompt": "The icon shows a whole nutmeg seed with mace (肉豆蔻)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_3_b",
+      "params": {
+        "seed": 11783,
+        "prompt": "The icon shows a whole nutmeg seed with mace (肉豆蔻)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_4_a",
+      "params": {
+        "seed": 11784,
+        "prompt": "The icon shows allspice berries on a sprig (甘椒)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_4_b",
+      "params": {
+        "seed": 11785,
+        "prompt": "The icon shows allspice berries on a sprig (甘椒)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_5_a",
+      "params": {
+        "seed": 11786,
+        "prompt": "The icon shows a knobby ginger root (生姜)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_5_b",
+      "params": {
+        "seed": 11787,
+        "prompt": "The icon shows a knobby ginger root (生姜)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_6_a",
+      "params": {
+        "seed": 11788,
+        "prompt": "The icon shows bundled dried tobacco leaves (烟草)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_6_b",
+      "params": {
+        "seed": 11789,
+        "prompt": "The icon shows bundled dried tobacco leaves (烟草)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_7_a",
+      "params": {
+        "seed": 11790,
+        "prompt": "The icon shows a small teapot with tea leaves (茶叶)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_7_b",
+      "params": {
+        "seed": 11791,
+        "prompt": "The icon shows a small teapot with tea leaves (茶叶)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_8_a",
+      "params": {
+        "seed": 11792,
+        "prompt": "The icon shows a sack of coffee beans (咖啡)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_8_b",
+      "params": {
+        "seed": 11793,
+        "prompt": "The icon shows a sack of coffee beans (咖啡)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_9_a",
+      "params": {
+        "seed": 11794,
+        "prompt": "The icon shows an open cacao pod with beans (可可子)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_9_b",
+      "params": {
+        "seed": 11795,
+        "prompt": "The icon shows an open cacao pod with beans (可可子)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_10_a",
+      "params": {
+        "seed": 11796,
+        "prompt": "The icon shows a cone-shaped sugarloaf (砂糖)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_10_b",
+      "params": {
+        "seed": 11797,
+        "prompt": "The icon shows a cone-shaped sugarloaf (砂糖)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_11_a",
+      "params": {
+        "seed": 11798,
+        "prompt": "The icon shows a round wheel of cheese with a wedge cut (乳制品)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_11_b",
+      "params": {
+        "seed": 11799,
+        "prompt": "The icon shows a round wheel of cheese with a wedge cut (乳制品)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_12_a",
+      "params": {
+        "seed": 11800,
+        "prompt": "The icon shows a fish (鱼肉)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_12_b",
+      "params": {
+        "seed": 11801,
+        "prompt": "The icon shows a fish (鱼肉)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_13_a",
+      "params": {
+        "seed": 11802,
+        "prompt": "The icon shows a bundle of wheat ears (谷类)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_13_b",
+      "params": {
+        "seed": 11803,
+        "prompt": "The icon shows a bundle of wheat ears (谷类)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_14_a",
+      "params": {
+        "seed": 11804,
+        "prompt": "The icon shows a clay amphora jar of olive oil with an olive branch (橄榄油)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_14_b",
+      "params": {
+        "seed": 11805,
+        "prompt": "The icon shows a clay amphora jar of olive oil with an olive branch (橄榄油)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_15_a",
+      "params": {
+        "seed": 11806,
+        "prompt": "The icon shows a wine bottle and a bunch of grapes (葡萄酒)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_15_b",
+      "params": {
+        "seed": 11807,
+        "prompt": "The icon shows a wine bottle and a bunch of grapes (葡萄酒)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_16_a",
+      "params": {
+        "seed": 11808,
+        "prompt": "The icon shows a block of rock salt crystals (岩盐)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_16_b",
+      "params": {
+        "seed": 11809,
+        "prompt": "The icon shows a block of rock salt crystals (岩盐)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_17_a",
+      "params": {
+        "seed": 11810,
+        "prompt": "The icon shows a silkworm cocoon with silk thread (丝绸)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_17_b",
+      "params": {
+        "seed": 11811,
+        "prompt": "The icon shows a silkworm cocoon with silk thread (丝绸)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_18_a",
+      "params": {
+        "seed": 11812,
+        "prompt": "The icon shows an open cotton boll (木棉)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_18_b",
+      "params": {
+        "seed": 11813,
+        "prompt": "The icon shows an open cotton boll (木棉)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_19_a",
+      "params": {
+        "seed": 11814,
+        "prompt": "The icon shows a ball of raw wool fleece (羊毛)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_19_b",
+      "params": {
+        "seed": 11815,
+        "prompt": "The icon shows a ball of raw wool fleece (羊毛)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_20_a",
+      "params": {
+        "seed": 11816,
+        "prompt": "The icon shows a bundle of jute fiber stalks (黄麻)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_20_b",
+      "params": {
+        "seed": 11817,
+        "prompt": "The icon shows a bundle of jute fiber stalks (黄麻)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_21_a",
+      "params": {
+        "seed": 11818,
+        "prompt": "The icon shows a folded stack of plain cotton cloth (棉织品)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_21_b",
+      "params": {
+        "seed": 11819,
+        "prompt": "The icon shows a folded stack of plain cotton cloth (棉织品)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_22_a",
+      "params": {
+        "seed": 11820,
+        "prompt": "The icon shows a draped bolt of shiny silk fabric with a pattern (丝织品)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_22_b",
+      "params": {
+        "seed": 11821,
+        "prompt": "The icon shows a draped bolt of shiny silk fabric with a pattern (丝织品)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_23_a",
+      "params": {
+        "seed": 11822,
+        "prompt": "The icon shows a folded wool blanket with a striped edge (毛织品)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_23_b",
+      "params": {
+        "seed": 11823,
+        "prompt": "The icon shows a folded wool blanket with a striped edge (毛织品)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_24_a",
+      "params": {
+        "seed": 11824,
+        "prompt": "The icon shows a soft draped roll of velvet with a tassel (天鹅绒)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_24_b",
+      "params": {
+        "seed": 11825,
+        "prompt": "The icon shows a soft draped roll of velvet with a tassel (天鹅绒)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_25_a",
+      "params": {
+        "seed": 11826,
+        "prompt": "The icon shows a roll of coarse linen cloth tied with string (麻布)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_25_b",
+      "params": {
+        "seed": 11827,
+        "prompt": "The icon shows a roll of coarse linen cloth tied with string (麻布)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_26_a",
+      "params": {
+        "seed": 11828,
+        "prompt": "The icon shows a branching piece of coral (珊瑚)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_26_b",
+      "params": {
+        "seed": 11829,
+        "prompt": "The icon shows a branching piece of coral (珊瑚)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_27_a",
+      "params": {
+        "seed": 11830,
+        "prompt": "The icon shows a chunk of amber with an insect inside (琥珀)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_27_b",
+      "params": {
+        "seed": 11831,
+        "prompt": "The icon shows a chunk of amber with an insect inside (琥珀)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_28_a",
+      "params": {
+        "seed": 11832,
+        "prompt": "The icon shows a curved elephant tusk (象牙)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_28_b",
+      "params": {
+        "seed": 11833,
+        "prompt": "The icon shows a curved elephant tusk (象牙)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_29_a",
+      "params": {
+        "seed": 11834,
+        "prompt": "The icon shows an open oyster shell with a pearl (珍珠)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_29_b",
+      "params": {
+        "seed": 11835,
+        "prompt": "The icon shows an open oyster shell with a pearl (珍珠)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_30_a",
+      "params": {
+        "seed": 11836,
+        "prompt": "The icon shows a hawksbill turtle shell (玳瑁甲)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_30_b",
+      "params": {
+        "seed": 11837,
+        "prompt": "The icon shows a hawksbill turtle shell (玳瑁甲)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_31_a",
+      "params": {
+        "seed": 11838,
+        "prompt": "The icon shows a gold bar ingot with a crown stamp (黄金)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_31_b",
+      "params": {
+        "seed": 11839,
+        "prompt": "The icon shows a gold bar ingot with a crown stamp (黄金)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_32_a",
+      "params": {
+        "seed": 11840,
+        "prompt": "The icon shows a stack of silver coins (白银)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_32_b",
+      "params": {
+        "seed": 11841,
+        "prompt": "The icon shows a stack of silver coins (白银)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_33_a",
+      "params": {
+        "seed": 11842,
+        "prompt": "The icon shows a chunk of copper ore (铜矿石)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_33_b",
+      "params": {
+        "seed": 11843,
+        "prompt": "The icon shows a chunk of copper ore (铜矿石)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_34_a",
+      "params": {
+        "seed": 11844,
+        "prompt": "The icon shows a chunk of tin ore with crystals (锡矿石)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_34_b",
+      "params": {
+        "seed": 11845,
+        "prompt": "The icon shows a chunk of tin ore with crystals (锡矿石)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_35_a",
+      "params": {
+        "seed": 11846,
+        "prompt": "The icon shows a chunk of iron ore (铁矿石)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_35_b",
+      "params": {
+        "seed": 11847,
+        "prompt": "The icon shows a chunk of iron ore (铁矿石)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_36_a",
+      "params": {
+        "seed": 11848,
+        "prompt": "The icon shows a framed painting on a small easel (美术品)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_36_b",
+      "params": {
+        "seed": 11849,
+        "prompt": "The icon shows a framed painting on a small easel (美术品)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_37_a",
+      "params": {
+        "seed": 11850,
+        "prompt": "The icon shows a rolled oriental carpet with fringe (绒毯)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_37_b",
+      "params": {
+        "seed": 11851,
+        "prompt": "The icon shows a rolled oriental carpet with fringe (绒毯)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_38_a",
+      "params": {
+        "seed": 11852,
+        "prompt": "The icon shows a musk pod gland pouch on a cord (麝香)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_38_b",
+      "params": {
+        "seed": 11853,
+        "prompt": "The icon shows a musk pod gland pouch on a cord (麝香)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_39_a",
+      "params": {
+        "seed": 11854,
+        "prompt": "The icon shows an elegant perfume bottle with an atomizer bulb (香水)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_39_b",
+      "params": {
+        "seed": 11855,
+        "prompt": "The icon shows an elegant perfume bottle with an atomizer bulb (香水)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_40_a",
+      "params": {
+        "seed": 11856,
+        "prompt": "The icon shows a handful of round glass beads on a string (玻璃球)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_40_b",
+      "params": {
+        "seed": 11857,
+        "prompt": "The icon shows a handful of round glass beads on a string (玻璃球)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_41_a",
+      "params": {
+        "seed": 11858,
+        "prompt": "The icon shows a pot of dye with cloth dipped in it (染料)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_41_b",
+      "params": {
+        "seed": 11859,
+        "prompt": "The icon shows a pot of dye with cloth dipped in it (染料)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_42_a",
+      "params": {
+        "seed": 11860,
+        "prompt": "The icon shows a porcelain vase (陶瓷器)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_42_b",
+      "params": {
+        "seed": 11861,
+        "prompt": "The icon shows a porcelain vase (陶瓷器)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_43_a",
+      "params": {
+        "seed": 11862,
+        "prompt": "The icon shows a glass goblet and a decanter (玻璃器皿)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_43_b",
+      "params": {
+        "seed": 11863,
+        "prompt": "The icon shows a glass goblet and a decanter (玻璃器皿)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_44_a",
+      "params": {
+        "seed": 11864,
+        "prompt": "The icon shows a sword and a musket crossed (武器)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_44_b",
+      "params": {
+        "seed": 11865,
+        "prompt": "The icon shows a sword and a musket crossed (武器)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_45_a",
+      "params": {
+        "seed": 11866,
+        "prompt": "The icon shows a stack of cut timber logs (木材)."
+      }
+    },
+    {
+      "id": "icon_goods_original_goods_45_b",
+      "params": {
+        "seed": 11867,
+        "prompt": "The icon shows a stack of cut timber logs (木材)."
+      }
+    }
+  ]
+}

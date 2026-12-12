@@ -1,0 +1,88 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "亚力山卓街头，奥托从人群中现身",
+      "speaker": {
+        "face": 2,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00005674"
+    },
+    {
+      "cue": "text",
+      "note": "揭穿佩罗是马丁内斯侯爵的爪牙",
+      "speaker": {
+        "face": 2,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:0000571A"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa2_3",
+      "note": "马修讲述热那亚酒馆的密谈（回忆）",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 36,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00005932"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "卡特琳娜脸色变化",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000059ED"
+    },
+    {
+      "cue": "text",
+      "note": "醒悟路琪亚有危险",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00005A38"
+    },
+    {
+      "cue": "text",
+      "note": "决心自己追击佩罗，转身奔向港口",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00005A61"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR2:00001B3B",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

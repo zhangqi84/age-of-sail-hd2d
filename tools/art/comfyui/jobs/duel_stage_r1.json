@@ -1,0 +1,171 @@
+{
+  "_comment": "单挑甲板舞台六件 B2 第一轮：每件 2 个种子（20000 起）。由 art_source/hd2d/duel_stage/make_jobs.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "duel_stage_deck_a",
+      "params": {
+        "seed": 20000,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a weathered ship deck made of long oak planks running horizontally from left to right, each plank about 25 centimeters wide, dark tarred caulking lines between planks, staggered butt joints, a few round wooden treenail pegs and iron nail heads, salt-bleached warm grey brown wood with subtle grain and scuffs. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style for an HD-2D JRPG like Octopath Traveler, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "duel_stage_deck_b",
+      "params": {
+        "seed": 20001,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a weathered ship deck made of long oak planks running horizontally from left to right, each plank about 25 centimeters wide, dark tarred caulking lines between planks, staggered butt joints, a few round wooden treenail pegs and iron nail heads, salt-bleached warm grey brown wood with subtle grain and scuffs. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style for an HD-2D JRPG like Octopath Traveler, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "duel_stage_hull_a",
+      "params": {
+        "seed": 20002,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of the inner side of a wooden ship bulwark: thick horizontal oak hull planks about 20 centimeters high with dark tarred seams, vertical timber frames every 60 centimeters, iron bolts, dark weathered brown wood with a little green damp near the bottom. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style for an HD-2D JRPG like Octopath Traveler, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "duel_stage_hull_b",
+      "params": {
+        "seed": 20003,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of the inner side of a wooden ship bulwark: thick horizontal oak hull planks about 20 centimeters high with dark tarred seams, vertical timber frames every 60 centimeters, iron bolts, dark weathered brown wood with a little green damp near the bottom. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style for an HD-2D JRPG like Octopath Traveler, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "duel_stage_rail_a",
+      "params": {
+        "seed": 20004,
+        "width": 2048,
+        "height": 512,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for an HD-2D JRPG like Octopath Traveler, seen straight from the side at eye level with a slight 12 degree downward tilt, soft light from the upper left, crisp clean pixels, 1-pixel dark brown outline, three to four tone shading, limited palette, slightly desaturated natural colours, on the deck of an early sixteenth century carrack: a long straight horizontal wooden ship rail seen from the side running across the whole width of the image from the left edge to the right edge: a thick dark oak top rail beam on short turned wooden balusters spaced evenly, with iron belaying pins and a few coiled rope ends hanging, the rail continues past both edges so it can repeat horizontally. Single isolated subject, whole subject visible, nothing else in the image, no ground, no cast shadow, no sky, no sea, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "duel_stage_rail_b",
+      "params": {
+        "seed": 20005,
+        "width": 2048,
+        "height": 512,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for an HD-2D JRPG like Octopath Traveler, seen straight from the side at eye level with a slight 12 degree downward tilt, soft light from the upper left, crisp clean pixels, 1-pixel dark brown outline, three to four tone shading, limited palette, slightly desaturated natural colours, on the deck of an early sixteenth century carrack: a long straight horizontal wooden ship rail seen from the side running across the whole width of the image from the left edge to the right edge: a thick dark oak top rail beam on short turned wooden balusters spaced evenly, with iron belaying pins and a few coiled rope ends hanging, the rail continues past both edges so it can repeat horizontally. Single isolated subject, whole subject visible, nothing else in the image, no ground, no cast shadow, no sky, no sea, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "duel_stage_mast_a",
+      "params": {
+        "seed": 20006,
+        "width": 1024,
+        "height": 2048,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for an HD-2D JRPG like Octopath Traveler, seen straight from the side at eye level with a slight 12 degree downward tilt, soft light from the upper left, crisp clean pixels, 1-pixel dark brown outline, three to four tone shading, limited palette, slightly desaturated natural colours, on the deck of an early sixteenth century carrack: the lower part of a thick round wooden ship mast rising vertically out of the deck, about 60 centimeters wide, with iron hoops, a square wooden fife rail around its foot with belaying pins and neatly coiled ropes, two thick ropes going up out of the top of the image. Single isolated subject, whole subject visible, nothing else in the image, no ground, no cast shadow, no sky, no sea, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "duel_stage_mast_b",
+      "params": {
+        "seed": 20007,
+        "width": 1024,
+        "height": 2048,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for an HD-2D JRPG like Octopath Traveler, seen straight from the side at eye level with a slight 12 degree downward tilt, soft light from the upper left, crisp clean pixels, 1-pixel dark brown outline, three to four tone shading, limited palette, slightly desaturated natural colours, on the deck of an early sixteenth century carrack: the lower part of a thick round wooden ship mast rising vertically out of the deck, about 60 centimeters wide, with iron hoops, a square wooden fife rail around its foot with belaying pins and neatly coiled ropes, two thick ropes going up out of the top of the image. Single isolated subject, whole subject visible, nothing else in the image, no ground, no cast shadow, no sky, no sea, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "duel_stage_rigging_a",
+      "params": {
+        "seed": 20008,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for an HD-2D JRPG like Octopath Traveler, seen straight from the side at eye level with a slight 12 degree downward tilt, soft light from the upper left, crisp clean pixels, 1-pixel dark brown outline, three to four tone shading, limited palette, slightly desaturated natural colours, on the deck of an early sixteenth century carrack: close foreground ship rigging: diagonal shroud ropes with wooden ratlines forming a rope ladder net, a large wooden deadeye block with lanyards at the bottom, tarred dark brown hemp ropes, filling the image from the bottom left corner. Single isolated subject, whole subject visible, nothing else in the image, no ground, no cast shadow, no sky, no sea, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "duel_stage_rigging_b",
+      "params": {
+        "seed": 20009,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for an HD-2D JRPG like Octopath Traveler, seen straight from the side at eye level with a slight 12 degree downward tilt, soft light from the upper left, crisp clean pixels, 1-pixel dark brown outline, three to four tone shading, limited palette, slightly desaturated natural colours, on the deck of an early sixteenth century carrack: close foreground ship rigging: diagonal shroud ropes with wooden ratlines forming a rope ladder net, a large wooden deadeye block with lanyards at the bottom, tarred dark brown hemp ropes, filling the image from the bottom left corner. Single isolated subject, whole subject visible, nothing else in the image, no ground, no cast shadow, no sky, no sea, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "duel_stage_props_barrel_a",
+      "params": {
+        "seed": 20010,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for an HD-2D JRPG like Octopath Traveler, seen straight from the side at eye level with a slight 12 degree downward tilt, soft light from the upper left, crisp clean pixels, 1-pixel dark brown outline, three to four tone shading, limited palette, slightly desaturated natural colours, on the deck of an early sixteenth century carrack: a single upright oak cask barrel with iron hoops, about 90 centimeters tall. Single isolated subject, whole subject visible, nothing else in the image, no ground, no cast shadow, no sky, no sea, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "duel_stage_props_barrel_b",
+      "params": {
+        "seed": 20011,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for an HD-2D JRPG like Octopath Traveler, seen straight from the side at eye level with a slight 12 degree downward tilt, soft light from the upper left, crisp clean pixels, 1-pixel dark brown outline, three to four tone shading, limited palette, slightly desaturated natural colours, on the deck of an early sixteenth century carrack: a single upright oak cask barrel with iron hoops, about 90 centimeters tall. Single isolated subject, whole subject visible, nothing else in the image, no ground, no cast shadow, no sky, no sea, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "duel_stage_props_rope_a",
+      "params": {
+        "seed": 20012,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for an HD-2D JRPG like Octopath Traveler, seen straight from the side at eye level with a slight 12 degree downward tilt, soft light from the upper left, crisp clean pixels, 1-pixel dark brown outline, three to four tone shading, limited palette, slightly desaturated natural colours, on the deck of an early sixteenth century carrack: a single flat neatly coiled pile of thick hemp mooring rope lying on its side, about 70 centimeters across. Single isolated subject, whole subject visible, nothing else in the image, no ground, no cast shadow, no sky, no sea, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "duel_stage_props_rope_b",
+      "params": {
+        "seed": 20013,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for an HD-2D JRPG like Octopath Traveler, seen straight from the side at eye level with a slight 12 degree downward tilt, soft light from the upper left, crisp clean pixels, 1-pixel dark brown outline, three to four tone shading, limited palette, slightly desaturated natural colours, on the deck of an early sixteenth century carrack: a single flat neatly coiled pile of thick hemp mooring rope lying on its side, about 70 centimeters across. Single isolated subject, whole subject visible, nothing else in the image, no ground, no cast shadow, no sky, no sea, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "duel_stage_props_cannon_a",
+      "params": {
+        "seed": 20014,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for an HD-2D JRPG like Octopath Traveler, seen straight from the side at eye level with a slight 12 degree downward tilt, soft light from the upper left, crisp clean pixels, 1-pixel dark brown outline, three to four tone shading, limited palette, slightly desaturated natural colours, on the deck of an early sixteenth century carrack: a single small bronze swivel deck gun on a wooden four-wheeled carriage, barrel pointing left, about 1 meter long. Single isolated subject, whole subject visible, nothing else in the image, no ground, no cast shadow, no sky, no sea, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "duel_stage_props_cannon_b",
+      "params": {
+        "seed": 20015,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for an HD-2D JRPG like Octopath Traveler, seen straight from the side at eye level with a slight 12 degree downward tilt, soft light from the upper left, crisp clean pixels, 1-pixel dark brown outline, three to four tone shading, limited palette, slightly desaturated natural colours, on the deck of an early sixteenth century carrack: a single small bronze swivel deck gun on a wooden four-wheeled carriage, barrel pointing left, about 1 meter long. Single isolated subject, whole subject visible, nothing else in the image, no ground, no cast shadow, no sky, no sea, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "duel_stage_props_crate_a",
+      "params": {
+        "seed": 20016,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for an HD-2D JRPG like Octopath Traveler, seen straight from the side at eye level with a slight 12 degree downward tilt, soft light from the upper left, crisp clean pixels, 1-pixel dark brown outline, three to four tone shading, limited palette, slightly desaturated natural colours, on the deck of an early sixteenth century carrack: a single sturdy wooden cargo crate with rope handles and iron corner brackets, about 70 centimeters tall. Single isolated subject, whole subject visible, nothing else in the image, no ground, no cast shadow, no sky, no sea, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "duel_stage_props_crate_b",
+      "params": {
+        "seed": 20017,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for an HD-2D JRPG like Octopath Traveler, seen straight from the side at eye level with a slight 12 degree downward tilt, soft light from the upper left, crisp clean pixels, 1-pixel dark brown outline, three to four tone shading, limited palette, slightly desaturated natural colours, on the deck of an early sixteenth century carrack: a single sturdy wooden cargo crate with rope handles and iron corner brackets, about 70 centimeters tall. Single isolated subject, whole subject visible, nothing else in the image, no ground, no cast shadow, no sky, no sea, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

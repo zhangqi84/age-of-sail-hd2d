@@ -1,0 +1,204 @@
+{
+  "_comment": "单挑 B3 五位主角侧视 idle 母版，各 2 个种子（20140 起，#246）；奥托、皮耶特、阿兰补武器 2 个种子（20150–20155）。由 art_source/hd2d/duel_px/make_jobs_heroes.py 生成。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "style": "This is an RGBA format image with transparency. A single full-body character sprite for a modern HD-2D JRPG in the style of Octopath Traveler and Triangle Strategy: refined high-resolution pixel art, crisp clean dark brown outline, three to four tone shading with clear light from the upper left, small highlights, carefully placed detail pixels on the face, buttons, fabric folds and the sword. Not a 3D render, not a plush toy, not chibi unless asked. The image has an alpha channel and a transparent background, no ground, no shadow, no text.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "duel_px_catalina_idle_a",
+      "params": {
+        "seed": 20140,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/catalina/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_catalina.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a fierce Spanish noblewoman fencer in her early twenties with wavy bright red shoulder-length hair, a dark red sleeveless bodice vest over a white blouse with long sleeves, a navy underdress, a brown leather belt with a pouch, dark trousers and brown boots, holding a slim Spanish rapier with a swept silver hilt."
+      }
+    },
+    {
+      "id": "duel_px_catalina_idle_b",
+      "params": {
+        "seed": 20141,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/catalina/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_catalina.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a fierce Spanish noblewoman fencer in her early twenties with wavy bright red shoulder-length hair, a dark red sleeveless bodice vest over a white blouse with long sleeves, a navy underdress, a brown leather belt with a pouch, dark trousers and brown boots, holding a slim Spanish rapier with a swept silver hilt."
+      }
+    },
+    {
+      "id": "duel_px_otto_idle_a",
+      "params": {
+        "seed": 20142,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/otto/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_otto.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a stern veteran northern European sea captain in his fifties with short swept silver-grey hair and a clean-shaven strong jaw, a long dark navy wool coat buttoned up, a red sash, a brown leather belt with a pouch, dark trousers and black boots, holding a heavy straight broadsword with a brass basket hilt."
+      }
+    },
+    {
+      "id": "duel_px_otto_idle_b",
+      "params": {
+        "seed": 20143,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/otto/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_otto.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a stern veteran northern European sea captain in his fifties with short swept silver-grey hair and a clean-shaven strong jaw, a long dark navy wool coat buttoned up, a red sash, a brown leather belt with a pouch, dark trousers and black boots, holding a heavy straight broadsword with a brass basket hilt."
+      }
+    },
+    {
+      "id": "duel_px_ernst_idle_a",
+      "params": {
+        "seed": 20144,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/ernst/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_ernst.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a calm young Dutch scholar navigator with long straight pale blond hair, an ochre long coat over a navy waistcoat and white shirt, a leather map case and satchel at the belt, grey trousers and brown boots, holding a light smallsword with a simple steel hilt."
+      }
+    },
+    {
+      "id": "duel_px_ernst_idle_b",
+      "params": {
+        "seed": 20145,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/ernst/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_ernst.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a calm young Dutch scholar navigator with long straight pale blond hair, an ochre long coat over a navy waistcoat and white shirt, a leather map case and satchel at the belt, grey trousers and brown boots, holding a light smallsword with a simple steel hilt."
+      }
+    },
+    {
+      "id": "duel_px_pietro_idle_a",
+      "params": {
+        "seed": 20146,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/pietro/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_pietro.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a cheerful rugged Italian adventurer in his late twenties with curly dark auburn hair and stubble, a rust red laced leather jerkin over a loose white shirt with rolled sleeves, a shoulder strap and satchel, olive trousers and brown boots, holding a broad cutlass with a brass guard."
+      }
+    },
+    {
+      "id": "duel_px_pietro_idle_b",
+      "params": {
+        "seed": 20147,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/pietro/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_pietro.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a cheerful rugged Italian adventurer in his late twenties with curly dark auburn hair and stubble, a rust red laced leather jerkin over a loose white shirt with rolled sleeves, a shoulder strap and satchel, olive trousers and brown boots, holding a broad cutlass with a brass guard."
+      }
+    },
+    {
+      "id": "duel_px_ali_idle_a",
+      "params": {
+        "seed": 20148,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/ali/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_ali.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a lively young Ottoman sailor around eighteen with short black hair under a red patterned turban cap, a teal sleeveless vest over a long mustard robe and white shirt, a red sash, a leather pouch, dark baggy trousers and soft boots, holding a curved Turkish kilij scimitar."
+      }
+    },
+    {
+      "id": "duel_px_ali_idle_b",
+      "params": {
+        "seed": 20149,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/ali/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_ali.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a lively young Ottoman sailor around eighteen with short black hair under a red patterned turban cap, a teal sleeveless vest over a long mustard robe and white shirt, a red sash, a leather pouch, dark baggy trousers and soft boots, holding a curved Turkish kilij scimitar."
+      }
+    },
+    {
+      "id": "duel_px_otto_idle_c",
+      "params": {
+        "seed": 20150,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/otto/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_otto.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a stern veteran northern European sea captain in his fifties with short swept silver-grey hair and a clean-shaven strong jaw, a long dark navy wool coat buttoned up, a red sash, a brown leather belt with a pouch, dark trousers and black boots, holding a heavy wide double-edged broadsword with a large enclosed brass basket hilt around the hand. The weapon is different from the thin rapier in image 1."
+      }
+    },
+    {
+      "id": "duel_px_otto_idle_d",
+      "params": {
+        "seed": 20151,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/otto/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_otto.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a stern veteran northern European sea captain in his fifties with short swept silver-grey hair and a clean-shaven strong jaw, a long dark navy wool coat buttoned up, a red sash, a brown leather belt with a pouch, dark trousers and black boots, holding a heavy wide double-edged broadsword with a large enclosed brass basket hilt around the hand. The weapon is different from the thin rapier in image 1."
+      }
+    },
+    {
+      "id": "duel_px_pietro_idle_c",
+      "params": {
+        "seed": 20152,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/pietro/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_pietro.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a cheerful rugged Italian adventurer in his late twenties with curly dark auburn hair and stubble, a rust red laced leather jerkin over a loose white shirt with rolled sleeves, a shoulder strap and satchel, olive trousers and brown boots, holding a short heavy cutlass with a clearly curved wide single-edged blade and a brass shell guard. The weapon is different from the thin rapier in image 1."
+      }
+    },
+    {
+      "id": "duel_px_pietro_idle_d",
+      "params": {
+        "seed": 20153,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/pietro/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_pietro.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a cheerful rugged Italian adventurer in his late twenties with curly dark auburn hair and stubble, a rust red laced leather jerkin over a loose white shirt with rolled sleeves, a shoulder strap and satchel, olive trousers and brown boots, holding a short heavy cutlass with a clearly curved wide single-edged blade and a brass shell guard. The weapon is different from the thin rapier in image 1."
+      }
+    },
+    {
+      "id": "duel_px_ali_idle_c",
+      "params": {
+        "seed": 20154,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/ali/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_ali.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a lively young Ottoman sailor around eighteen with short black hair under a red patterned turban cap, a teal sleeveless vest over a long mustard robe and white shirt, a red sash, a leather pouch, dark baggy trousers and soft boots, holding a Turkish kilij scimitar with a strongly curved blade that widens near the tip and a simple cross guard. The weapon is different from the thin rapier in image 1."
+      }
+    },
+    {
+      "id": "duel_px_ali_idle_d",
+      "params": {
+        "seed": 20155,
+        "refs": [
+          "art_source/hd2d/duel_px/raw/duel_px_joao_idle_b_a_s11503.png",
+          "content/art/shared/portraits/ali/bust_512.png",
+          "art_source/hd2d/duel_px/refs/map_sprite_right_ali.png"
+        ],
+        "prompt": "Image 1 is only a reference for the art style, the pixel density, the outline, the shading, the camera angle, the body proportions of about 4 heads tall, the sword ready stance and the size on the canvas. Draw the person from image 2 instead of the blond boy of image 1: same face, hair and clothes as image 2, colours as in image 3, in exactly the same pose as image 1: body facing right and turned about 25 degrees toward the viewer so the face is visible, weapon held forward and low pointing to the right, free hand relaxed back, feet apart, knees slightly bent. The character is a lively young Ottoman sailor around eighteen with short black hair under a red patterned turban cap, a teal sleeveless vest over a long mustard robe and white shirt, a red sash, a leather pouch, dark baggy trousers and soft boots, holding a Turkish kilij scimitar with a strongly curved blade that widens near the tip and a simple cross guard. The weapon is different from the thin rapier in image 1."
+      }
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "family": "ACC-M11-PERSIST",
+  "cases": [
+    {
+      "id": "ACC-M11-PERSIST-C01",
+      "title": "开始菜单Load：四入口资格与失败/取消后继续",
+      "dimensions": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "source": "docs/validation/m5-b-research.md#结局与终止共用链",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "合成存档脚本驱动TitleFlow父链：空槽/损坏档失败提示、有效档否认、取消回标题菜单、确认采用；未接后端不崩溃。仅覆盖标题阶段，不含真机文件系统。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C02",
+      "title": "Options Save：许可保存点、取消与已提交状态边界",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        7
+      ],
+      "source": "docs/validation/m5-b-research.md#结局与终止共用链",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "SeaOptionsFlow父链：取消/否认不写档、确认写入后状态不变且读回逐字段一致、写失败提示后留在列表；DEC-SAVE-POINT准入拒绝单列断言。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C03",
+      "title": "Options Load：失败保留与采用后日期/资源恢复",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        7
+      ],
+      "source": "docs/validation/m5-b-research.md#结局与终止共用链",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "SeaOptionsFlow读档父链：空槽失败、确认否认、取消均保留旧状态对象；采用后日期、金钱与三随机源由存档恢复，保存点关闭。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C04",
+      "title": "中文六F4：746后取消保存仍按原参数演出",
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "source": "docs/validation/m5-b-research.md#结局与终止共用链",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅合成六参数0..5及零菜单等待：取消保存仍播放对应路线及历史，三随机流不变；不是自然剧情到达证明。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C05",
+      "title": "结局保存No重选/Yes写入、读回状态与港口继续点",
+      "dimensions": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "source": "docs/validation/m5-b-research.md#结局与终止共用链",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "No重选后Yes写ending；零菜单等待时写档状态逐字段等于结局快照，采用后保留清掩码及port继续点。非零choose等待须合法推进RNG，不能套用严格F4时种子相等。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C06",
+      "title": "结局保存写入失败：提示一次后继续演出",
+      "dimensions": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "source": "docs/validation/m5-b-research.md#结局与终止共用链",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "内存后端注入写失败，只显示失败一次且继续路线/历史，不重选；现代失败继续策略按工作包，原CF写错本体自循环并非正常返回。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C07",
+      "title": "F4展开与重复战后/战略时隙上抛不再写状态",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "source": "docs/validation/m5-b-research.md#结局与终止共用链",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "覆盖finish_battle连续两次透传同结果，以及DaySchedule首次F4即停止后续时隙；合成全GameState逐字段不变。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C08",
+      "title": "0F保存机会、只清02保留40、原籍175D与现代收尾",
+      "dimensions": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "source": "docs/validation/m5-b-research.md#结局与终止共用链",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "合成原籍输入取消保存后播放175D引用及现代生涯卡，断言只清02保留40；mode3调用及原标签差异来自原码合同，本函数未冒称mode3真实写盘全分支覆盖。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C09",
+      "title": "0F改国籍主角：保存后照样显示175D授爵五句再现代收尾",
+      "dimensions": [
+        1,
+        3,
+        6
+      ],
+      "source": "docs/validation/m5-b-research.md#结局与终止共用链",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "原END只对六个兼容校验组合调175D；RC-200现代化改动按结局设计稿对任一主角显示，君主头像按现属国。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C10",
+      "title": "现代进港自动存档独占自动槽并保持十手动槽及GameState不变",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/validation/m5-b.md",
+      "expect_source": "hand:M5-B-159现代自动存档工作包",
+      "status": "covered",
+      "notes": "现代补充，与原版开始Load/Options Save/Options Load/中文F4 Save四入口分开；只覆盖固定合成向量。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C11",
+      "title": "三类无效自动槽的状态、菜单标签与轮换一致",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/validation/m5-b.md",
+      "expect_source": "hand:M5-B-159现代自动存档工作包",
+      "status": "covered",
+      "notes": "现代补充，与原版开始Load/Options Save/Options Load/中文F4 Save四入口分开；只覆盖固定合成向量。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C12",
+      "title": "无效旧auto原件和备份保留且不出现在列表",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/validation/m5-b.md",
+      "expect_source": "hand:M5-B-159现代自动存档工作包",
+      "status": "covered",
+      "notes": "现代补充，与原版开始Load/Options Save/Options Load/中文F4 Save四入口分开；只覆盖固定合成向量。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C13",
+      "title": "auto1已存在时原件、备份和目标都保持",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/validation/m5-b.md",
+      "expect_source": "hand:M5-B-159现代自动存档工作包",
+      "status": "covered",
+      "notes": "现代补充，与原版开始Load/Options Save/Options Load/中文F4 Save四入口分开；只覆盖固定合成向量。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C14",
+      "title": "迁移写入/读回/删auto失败保留原件与备份",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/validation/m5-b.md",
+      "expect_source": "hand:M5-B-159现代自动存档工作包",
+      "status": "covered",
+      "notes": "原严格删除两文件合同RED已保留；批准6230864539后只删除auto，auto.bak永久保留；失败阶段不再包含禁止执行的删bak。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C15",
+      "title": "时间并列取前槽且手动槽不影响自动轮换",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/validation/m5-b.md",
+      "expect_source": "hand:M5-B-159现代自动存档工作包",
+      "status": "covered",
+      "notes": "现代补充，与原版开始Load/Options Save/Options Load/中文F4 Save四入口分开；只覆盖固定合成向量。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C16",
+      "title": "成功迁移保留孤立auto.bak，列表隐藏且不从孤立bak恢复",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/validation/m5-b.md",
+      "expect_source": "hand:Issue159批准6230864539",
+      "status": "covered",
+      "notes": "内存故障注入与隔离user目录向量；不增加后端方法，目标相同还必须完整_decode通过才能删原auto。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C17",
+      "title": "删除auto失败后重启仅重试删除，不再次写已校验auto1",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/validation/m5-b.md",
+      "expect_source": "hand:Issue159批准6230864539",
+      "status": "covered",
+      "notes": "内存故障注入与隔离user目录向量；不增加后端方法，目标相同还必须完整_decode通过才能删原auto。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C18",
+      "title": "相同无效auto/auto1不能证明已迁移，原件继续保留",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/validation/m5-b.md",
+      "expect_source": "hand:Issue159批准6230864539",
+      "status": "covered",
+      "notes": "内存故障注入与隔离user目录向量；不增加后端方法，目标相同还必须完整_decode通过才能删原auto。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C20",
+      "title": "退休1016保留并新增一次保存机会，取消后仍进入只读生涯统计",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        7
+      ],
+      "source": "docs/validation/m5-b-contract-request.md",
+      "expect_source": "hand:Issue164批准6230592924",
+      "status": "covered",
+      "notes": "合成退休日期与菜单取消；真实UI另行验收，不声称自然退休。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C21",
+      "title": "统一presenter中采用新state后true或false都上抛LOAD，不重置新读档",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": "docs/validation/m5-b-contract-request.md",
+      "expect_source": "hand:Issue164批准6230969507",
+      "status": "covered",
+      "notes": "主线/生涯绑定true/false采用新state及无绑定show_text中采用新state；逐字段校验。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C22",
+      "title": "真实文件系统后端上四个存档入口的读写与中断",
+      "dimensions": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "source": "docs/validation/m5-b-research.md#结局与终止共用链",
+      "expect_source": "contract",
+      "status": "blocked",
+      "reason": "需要桌面与移动真机的user目录文件系统后端实测（写入中途断电、存储满、权限拒绝）；无头测试只有内存后端故障注入，见真机清单。",
+      "notes": "C01到C03只证明父链与内存后端语义，不冒称真实存储验收。"
+    },
+    {
+      "id": "ACC-M11-PERSIST-C23",
+      "title": "港内漫步手动存读档：写站位、照完整进港流程读回并放回原处，旧档从入口开始",
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "source": "docs/product-decisions.md#DEC-CITY-SAVE",
+      "expect_source": "hand:主导10-30转达用户选C（RC-133）",
+      "status": "covered",
+      "notes": "功能菜单存读开放、resume_point=city与站位成对校验、进港自动档照写、路人按初态、站位不合法留在入口、城市挂起档记站位、设施中途拒绝存档。"
+    }
+  ]
+}

@@ -1,0 +1,592 @@
+{
+  "_comment": "HD-2D C1 道具 20（共用 16 + 南欧地域 4）、南欧植被 3、设施招牌 12（hd2d-city.md 第 4.3–4.5 节）：各 2 个种子，8580 段。道具与植被为四分之三俯视，招牌为正视；后处理按 64 像素/米缩放、硬边 Alpha、≤32 色、1 像素描边。只用文字提示。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "prop_barrel_a",
+      "params": {
+        "seed": 8580,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a single wooden barrel standing upright with iron hoops. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_barrel_b",
+      "params": {
+        "seed": 8581,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a single wooden barrel standing upright with iron hoops. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_barrel_stack_a",
+      "params": {
+        "seed": 8582,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a small pyramid stack of three wooden barrels lying on their sides. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_barrel_stack_b",
+      "params": {
+        "seed": 8583,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a small pyramid stack of three wooden barrels lying on their sides. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_crate_a",
+      "params": {
+        "seed": 8584,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a single wooden cargo crate with rope handles. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_crate_b",
+      "params": {
+        "seed": 8585,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a single wooden cargo crate with rope handles. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_crate_stack_a",
+      "params": {
+        "seed": 8586,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a stack of three wooden cargo crates of different sizes. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_crate_stack_b",
+      "params": {
+        "seed": 8587,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a stack of three wooden cargo crates of different sizes. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_sacks_a",
+      "params": {
+        "seed": 8588,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a pile of four burlap grain sacks. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_sacks_b",
+      "params": {
+        "seed": 8589,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a pile of four burlap grain sacks. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_cart_a",
+      "params": {
+        "seed": 8590,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a small two-wheeled wooden hand cart, empty. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_cart_b",
+      "params": {
+        "seed": 8591,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a small two-wheeled wooden hand cart, empty. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_well_a",
+      "params": {
+        "seed": 8592,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a round stone town well with a wooden roof frame, rope and bucket. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_well_b",
+      "params": {
+        "seed": 8593,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a round stone town well with a wooden roof frame, rope and bucket. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_lantern_post_a",
+      "params": {
+        "seed": 8594,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a 16th-century wooden post with an iron oil lantern hanging from a bracket (not a modern street lamp). Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_lantern_post_b",
+      "params": {
+        "seed": 8595,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a 16th-century wooden post with an iron oil lantern hanging from a bracket (not a modern street lamp). Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_bench_a",
+      "params": {
+        "seed": 8596,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a simple wooden bench. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_bench_b",
+      "params": {
+        "seed": 8597,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a simple wooden bench. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_stall_a",
+      "params": {
+        "seed": 8598,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a small open-air market stall with a wooden counter, cloth canopy and baskets of fruit. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_stall_b",
+      "params": {
+        "seed": 8599,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a small open-air market stall with a wooden counter, cloth canopy and baskets of fruit. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_fishing_net_a",
+      "params": {
+        "seed": 8600,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a fishing net hung to dry on a wooden frame. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_fishing_net_b",
+      "params": {
+        "seed": 8601,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a fishing net hung to dry on a wooden frame. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_anchor_a",
+      "params": {
+        "seed": 8602,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a large iron ship anchor leaning on its side. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_anchor_b",
+      "params": {
+        "seed": 8603,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a large iron ship anchor leaning on its side. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_bollard_a",
+      "params": {
+        "seed": 8604,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a short stone mooring bollard with an iron cap. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_bollard_b",
+      "params": {
+        "seed": 8605,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a short stone mooring bollard with an iron cap. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_rope_coil_a",
+      "params": {
+        "seed": 8606,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a coil of thick ship rope on the ground. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_rope_coil_b",
+      "params": {
+        "seed": 8607,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a coil of thick ship rope on the ground. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_flower_pot_a",
+      "params": {
+        "seed": 8608,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a terracotta flower pot with red geraniums. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_flower_pot_b",
+      "params": {
+        "seed": 8609,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a terracotta flower pot with red geraniums. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_water_trough_a",
+      "params": {
+        "seed": 8610,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a long stone water trough for horses, filled with water. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_water_trough_b",
+      "params": {
+        "seed": 8611,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a long stone water trough for horses, filled with water. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_local_1_a",
+      "params": {
+        "seed": 8612,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a wooden rack holding several wine barrels. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_local_1_b",
+      "params": {
+        "seed": 8613,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a wooden rack holding several wine barrels. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_local_2_a",
+      "params": {
+        "seed": 8614,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a group of three large terracotta storage jars (amphorae). Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_local_2_b",
+      "params": {
+        "seed": 8615,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a group of three large terracotta storage jars (amphorae). Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_local_3_a",
+      "params": {
+        "seed": 8616,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a small round stone fountain with a basin and a central spout. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_local_3_b",
+      "params": {
+        "seed": 8617,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a small round stone fountain with a basin and a central spout. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_local_4_a",
+      "params": {
+        "seed": 8618,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a small wall shrine niche with a painted saint icon, a candle and flowers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_local_4_b",
+      "params": {
+        "seed": 8619,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a small wall shrine niche with a painted saint icon, a candle and flowers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_tree_a_a",
+      "params": {
+        "seed": 8620,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): an old olive tree with a twisted grey trunk and silvery-green leaves. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_tree_a_b",
+      "params": {
+        "seed": 8621,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): an old olive tree with a twisted grey trunk and silvery-green leaves. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_tree_b_a",
+      "params": {
+        "seed": 8622,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a tall slender Mediterranean cypress tree. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_tree_b_b",
+      "params": {
+        "seed": 8623,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a tall slender Mediterranean cypress tree. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_shrub_a",
+      "params": {
+        "seed": 8624,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a low rounded bush of rosemary and oleander with pink flowers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "prop_shrub_b",
+      "params": {
+        "seed": 8625,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century southern European port town such as Lisbon, Seville or Ceuta (Portuguese and Andalusian style): a low rounded bush of rosemary and oleander with pink flowers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_market_a",
+      "params": {
+        "seed": 8626,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a balance scale above a small cloth goods sack. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_market_b",
+      "params": {
+        "seed": 8627,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a balance scale above a small cloth goods sack. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_pub_a",
+      "params": {
+        "seed": 8628,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a wine goblet beside a small wine jug. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_pub_b",
+      "params": {
+        "seed": 8629,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a wine goblet beside a small wine jug. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_shipyard_a",
+      "params": {
+        "seed": 8630,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a hammer crossed over a curved ship rib. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_shipyard_b",
+      "params": {
+        "seed": 8631,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a hammer crossed over a curved ship rib. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_harbor_a",
+      "params": {
+        "seed": 8632,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a ship anchor. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_harbor_b",
+      "params": {
+        "seed": 8633,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a ship anchor. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_lodge_a",
+      "params": {
+        "seed": 8634,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a bed with a pillow. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_lodge_b",
+      "params": {
+        "seed": 8635,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a bed with a pillow. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_palace_a",
+      "params": {
+        "seed": 8636,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a royal crown. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_palace_b",
+      "params": {
+        "seed": 8637,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a royal crown. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_guild_a",
+      "params": {
+        "seed": 8638,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a rolled scroll with a red wax seal. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_guild_b",
+      "params": {
+        "seed": 8639,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a rolled scroll with a red wax seal. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_bank_a",
+      "params": {
+        "seed": 8640,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a full coin purse. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_bank_b",
+      "params": {
+        "seed": 8641,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a full coin purse. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_item_shop_a",
+      "params": {
+        "seed": 8642,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a brass astrolabe. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_item_shop_b",
+      "params": {
+        "seed": 8643,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a brass astrolabe. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_church_a",
+      "params": {
+        "seed": 8644,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a simple cross. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_church_b",
+      "params": {
+        "seed": 8645,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a simple cross. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_church_islamic_a",
+      "params": {
+        "seed": 8646,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a crescent moon above a pointed arch window shape (no cross). No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_church_islamic_b",
+      "params": {
+        "seed": 8647,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a crescent moon above a pointed arch window shape (no cross). No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_fortune_a",
+      "params": {
+        "seed": 8648,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a crystal ball on a small stand. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "sign_fortune_b",
+      "params": {
+        "seed": 8649,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset: a hanging shop sign seen straight from the front, a wrought-iron bracket holding a flat painted wooden signboard or cut-out iron emblem, flat even lighting, clean bold shapes, 1-pixel dark brown outline, limited palette, 16th-century European style. The emblem is: a crystal ball on a small stand. No text, no letters, no numbers. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

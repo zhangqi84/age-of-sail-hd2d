@@ -1,0 +1,51 @@
+{
+  "_comment": "单挑整屏背景整张生成（去人物、桅杆到顶、甲板到底边），种子 25615 起（#246）。由 art_source/ui/hd2d/duel_cards/make_jobs_bg.py 生成。",
+  "defaults": {
+    "width": 1920,
+    "height": 1088,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "duel_bg_edit_a",
+      "params": {
+        "seed": 25615,
+        "prompt": "Edit image 1 into one complete, seamless background painting of the same empty stage: remove the two sword fighters entirely and fill in the deck behind them. On the left, the wooden mast is one continuous straight tall pole with rope bands from the deck all the way up past the top edge, with no breaks, seams or offsets. The wooden deck planks continue smoothly down to the very bottom edge of the image, getting slightly larger and darker toward the viewer. Keep the railing with turned balusters, the barrel, the small cannon, the coiled rope and the rope ladder on the right, the camera angle and the colors. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_ref.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_bg_edit_b",
+      "params": {
+        "seed": 25616,
+        "prompt": "Edit image 1 into one complete, seamless background painting of the same empty stage: remove the two sword fighters entirely and fill in the deck behind them. On the left, the wooden mast is one continuous straight tall pole with rope bands from the deck all the way up past the top edge, with no breaks, seams or offsets. The wooden deck planks continue smoothly down to the very bottom edge of the image, getting slightly larger and darker toward the viewer. Keep the railing with turned balusters, the barrel, the small cannon, the coiled rope and the rope ladder on the right, the camera angle and the colors. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_ref.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_bg_redraw_a",
+      "params": {
+        "seed": 25617,
+        "prompt": "Using image 1 only as a layout reference, paint a fresh, complete background of the main deck of a 16th-century carrack for a side-view duel scene: a wide empty wooden deck in the lower half reaching the bottom edge of the image, a long rail with turned balusters across the middle, the sea and sky above it, a tall wooden mast with rope bands rising from the deck on the left all the way past the top edge, a barrel at its foot, a small bronze cannon near the rail in the center, a coiled rope and the shrouds with wooden ratlines rising on the right. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_ref.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_bg_redraw_b",
+      "params": {
+        "seed": 25618,
+        "prompt": "Using image 1 only as a layout reference, paint a fresh, complete background of the main deck of a 16th-century carrack for a side-view duel scene: a wide empty wooden deck in the lower half reaching the bottom edge of the image, a long rail with turned balusters across the middle, the sea and sky above it, a tall wooden mast with rope bands rising from the deck on the left all the way past the top edge, a barrel at its foot, a small bronze cannon near the rail in the center, a coiled rope and the shrouds with wooden ratlines rising on the right. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_ref.png"
+        ]
+      }
+    }
+  ]
+}

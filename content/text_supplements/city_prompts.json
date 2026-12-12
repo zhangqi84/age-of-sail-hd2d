@@ -1,0 +1,38 @@
+{
+  "source": "MAIN.EXE",
+  "source_sha256": "5854c3fc79c53e7cdb7c6ed70ed5eb01d251786a886060c6846d468453a499bc",
+  "entries": [
+    {
+      "offset": 286300,
+      "length": 6,
+      "span_sha256": "c5ab712f73be0095a80fe90a7afa054ebfe37763e044cc0b44ba8473e69d96c6",
+      "characters": [
+        {
+          "text_id": "dos-zh:MESSAGE.DAT:byte:00004F2E",
+          "byte_offset": 32,
+          "character_index": 16,
+          "span_sha256": "420a5308cab014a82d43c5b33ebb1432986aee7b6009bc43553d11ee661e453d"
+        },
+        {
+          "text_id": "dos-zh:ITEM.MES:byte:000007EE",
+          "byte_offset": 12,
+          "character_index": 6,
+          "span_sha256": "b6b85cab6aba1d9522742cec0f9e606a471b82d48b7c790993cbec44be604c65"
+        },
+        {
+          "text_id": "dos-zh:ITEM.MES:byte:000007EE",
+          "byte_offset": 10,
+          "character_index": 5,
+          "span_sha256": "b6b85cab6aba1d9522742cec0f9e606a471b82d48b7c790993cbec44be604c65"
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    {
+      "offset": 286307,
+      "text_id": "dos-zh:MAIN.EXE:byte:00048403",
+      "span_sha256": "4042da7449ceb7dbf5e12aa63b31b4d3eba41d36c88c7758a2539bf55ce9354f"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "_comment": "结局“终”卡海图 h4 按现代准确世界地图重画（用户 2026-11-30）：Natural Earth 50m 海岸线等距圆柱底图（render_base.py）为图 1，按编辑写法只换画风；c 以旧 h4 为图 2 取画风。种子 45101 起。第二轮（45104 起）：a、b 的罗盘带字母，改写为不带字的罗盘再出 d、e；c 的画风补一个种子 f。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "h4m_a",
+      "params": {
+        "seed": 45101,
+        "refs": [
+          "art_source/endings/20261130_h4_modern/refs/world_ne50m_2560.png"
+        ],
+        "prompt": "Edit image 1. Keep the map geography EXACTLY as it is: every coastline, island, lake and the rectangular map frame stay in exactly the same place, size and shape; do not move, add or remove any land. Only change the painting style: turn it into a warm hand-painted 16th century parchment world chart. Aged cream parchment with soft stains; land in soft ochre and pale green washes with tiny painted mountain ranges and forests and a fine dark brown ink coastline; seas in muted blue-green with fine engraved wave hatching; a few tiny sailing ships and two small compass roses in the open oceans. Fill the parchment margins above and below the map with soft painted cream clouds, and keep a thin double ornamental border around the whole picture. No text, no letters, no labels, no names, no numbers."
+      }
+    },
+    {
+      "id": "h4m_b",
+      "params": {
+        "seed": 45102,
+        "refs": [
+          "art_source/endings/20261130_h4_modern/refs/world_ne50m_2560.png"
+        ],
+        "prompt": "Edit image 1. Keep the map geography EXACTLY as it is: every coastline, island, lake and the rectangular map frame stay in exactly the same place, size and shape; do not move, add or remove any land. Only change the painting style: turn it into a warm hand-painted 16th century parchment world chart. Aged cream parchment with soft stains; land in soft ochre and pale green washes with tiny painted mountain ranges and forests and a fine dark brown ink coastline; seas in muted blue-green with fine engraved wave hatching; a few tiny sailing ships and two small compass roses in the open oceans. Fill the parchment margins above and below the map with soft painted cream clouds, and keep a thin double ornamental border around the whole picture. No text, no letters, no labels, no names, no numbers."
+      }
+    },
+    {
+      "id": "h4m_c",
+      "params": {
+        "seed": 45103,
+        "refs": [
+          "art_source/endings/20261130_h4_modern/refs/world_ne50m_2560.png",
+          "art_source/endings/20261130_h4_modern/refs/h4_old_1920.png"
+        ],
+        "prompt": "Edit image 1. Keep the map geography of image 1 EXACTLY as it is: every coastline, island, lake and the rectangular map frame stay in exactly the same place, size and shape; do not move, add or remove any land. Repaint it in the painting style of image 2: the same aged parchment colours, ochre and green land with tiny drawn mountains and forests, blue-green sea with fine wave hatching, soft cream clouds filling the margins above and below the map, thin double border. Do NOT copy the shapes of the continents from image 2. No text, no letters, no labels, no names."
+      }
+    },
+    {
+      "id": "h4m_d",
+      "params": {
+        "seed": 45104,
+        "refs": [
+          "art_source/endings/20261130_h4_modern/refs/world_ne50m_2560.png"
+        ],
+        "prompt": "Edit image 1. Keep the map geography EXACTLY as it is: every coastline, island, lake and the rectangular map frame stay in exactly the same place, size and shape; do not move, add or remove any land. Only change the painting style: turn it into a warm hand-painted 16th century parchment world chart. Aged cream parchment with soft stains; land in soft ochre and pale green washes with tiny painted mountain ranges and forests and a fine dark brown ink coastline; seas in muted blue-green with fine engraved wave hatching; a few tiny sailing ships and two small plain compass roses made only of star points, with NO letters on them. Fill the parchment margins above and below the map with soft painted cream clouds, and keep a thin double ornamental border around the whole picture. No text, no letters, no labels, no names, no numbers."
+      }
+    },
+    {
+      "id": "h4m_e",
+      "params": {
+        "seed": 45105,
+        "refs": [
+          "art_source/endings/20261130_h4_modern/refs/world_ne50m_2560.png"
+        ],
+        "prompt": "Edit image 1. Keep the map geography EXACTLY as it is: every coastline, island, lake and the rectangular map frame stay in exactly the same place, size and shape; do not move, add or remove any land. Only change the painting style: turn it into a warm hand-painted 16th century parchment world chart. Aged cream parchment with soft stains; land in soft ochre and pale green washes with tiny painted mountain ranges and forests and a fine dark brown ink coastline; seas in muted blue-green with fine engraved wave hatching; a few tiny sailing ships and two small plain compass roses made only of star points, with NO letters on them. Fill the parchment margins above and below the map with soft painted cream clouds, and keep a thin double ornamental border around the whole picture. No text, no letters, no labels, no names, no numbers."
+      }
+    },
+    {
+      "id": "h4m_f",
+      "params": {
+        "seed": 45106,
+        "refs": [
+          "art_source/endings/20261130_h4_modern/refs/world_ne50m_2560.png",
+          "art_source/endings/20261130_h4_modern/refs/h4_old_1920.png"
+        ],
+        "prompt": "Edit image 1. Keep the map geography of image 1 EXACTLY as it is: every coastline, island, lake and the rectangular map frame stay in exactly the same place, size and shape; do not move, add or remove any land. Repaint it in the painting style of image 2: the same aged parchment colours, ochre and green land with tiny drawn mountains and forests, blue-green sea with fine wave hatching, soft cream clouds filling the margins above and below the map, thin double border. Do NOT copy the shapes of the continents from image 2. No text, no letters, no labels, no names."
+      }
+    }
+  ]
+}

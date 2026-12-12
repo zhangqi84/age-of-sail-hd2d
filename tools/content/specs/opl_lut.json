@@ -1,0 +1,85 @@
+{
+  "tables": {
+    "note_FNUM12": [
+      343,
+      363,
+      385,
+      408,
+      432,
+      458,
+      485,
+      514,
+      544,
+      577,
+      611,
+      647
+    ],
+    "pitch_range16": [
+      76,
+      114,
+      190,
+      266,
+      381,
+      766,
+      1948,
+      4013,
+      8517,
+      10972,
+      16328,
+      19247,
+      22340,
+      32767,
+      40792,
+      59912
+    ],
+    "sequence_F7_range13": [
+      0,
+      1948,
+      4013,
+      6200,
+      8517,
+      10972,
+      13573,
+      16328,
+      19247,
+      22340,
+      25617,
+      29089,
+      32767
+    ],
+    "waveform_targets5": [
+      3967,
+      4033,
+      3976,
+      4066,
+      4012
+    ]
+  },
+  "waveform_contracts": [
+    {
+      "contract": "phase += low16(step*direction); signedboundary restores oldphase then negatesphase; signedoutput",
+      "index": 0,
+      "target": 3967
+    },
+    {
+      "contract": "period=floor7FFF/step;counter/period parity ->7FFF or8000;1016 maps8000->8001",
+      "index": 1,
+      "target": 4033
+    },
+    {
+      "contract": "phase += low16(2*step*direction); boundary+direction sign test restoresoldphase and negatesdirection",
+      "index": 2,
+      "target": 3976
+    },
+    {
+      "contract": "period=(floor7FFF/step)|1; signedcounter remainder0 -> seed=(signedseed*899) remainder32767; otherwisehold",
+      "index": 3,
+      "target": 4066
+    },
+    {
+      "contract": "saturating phase accumulation; stop at7FFF after signboundary",
+      "index": 4,
+      "target": 4012
+    }
+  ]
+}

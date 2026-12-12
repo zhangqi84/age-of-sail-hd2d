@@ -1,0 +1,32 @@
+{
+  "_comment": "结局插画第二批第七轮：e3_epilogue 以 h4_k 地图为图 1 摊到海图桌上（20454 起，#246）。由 make_jobs.py r7 生成。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "style": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "e3_epilogue_g",
+      "params": {
+        "seed": 20454,
+        "refs": [
+          "art_source/endings/20261024_batch2/refs/h4_map_k.png"
+        ],
+        "prompt": "Image 1 is an old hand-coloured world map. Show this exact same map, with exactly the same coastlines, as a large unfinished parchment chart spread out flat on a wooden chart table inside a 16th century ship's cabin, seen from a standing viewpoint at a slight angle; some areas near the edges still blank. Around it: a hanging brass lantern with warm light, dividers, a compass, an ink pot, a slender writing brush and a small closed notebook. A stern window shows the sea. No people, no text. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "e3_epilogue_h",
+      "params": {
+        "seed": 20455,
+        "refs": [
+          "art_source/endings/20261024_batch2/refs/h4_map_k.png"
+        ],
+        "prompt": "Image 1 is an old hand-coloured world map. Show this exact same map, with exactly the same coastlines, as a large unfinished parchment chart spread out flat on a wooden chart table inside a 16th century ship's cabin, seen from a standing viewpoint at a slight angle; some areas near the edges still blank. Around it: a hanging brass lantern with warm light, dividers, a compass, an ink pot, a slender writing brush and a small closed notebook. A stern window shows the sea. No people, no text. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    }
+  ]
+}

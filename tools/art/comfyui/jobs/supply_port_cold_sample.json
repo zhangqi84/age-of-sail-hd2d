@@ -1,0 +1,41 @@
+{
+  "_comment": "补给港码头寒带版白天样张，3 个种子（25300–25302）。由 art_source/facilities/20261031_cold_supply/make_jobs.py 生成。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "supply_port_3_cold_a",
+      "params": {
+        "seed": 25300,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/supply_port_3_a_s12180.png"
+        ],
+        "prompt": "Repaint image 1 as the same small supply landing moved to a cold northern coast, like Newfoundland or northern Norway in the early 16th century, bright overcast daytime. Keep the composition, camera angle, framing, horizon height, the jetty, the shed, the moored ship and the position of every object exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Change only the landscape and materials: the palm trees become dark green spruce and fir forest on the hills, the sand becomes a grey shingle beach of rounded pebbles and rocks with patches of tough grass and a few remnants of snow, the jetty is a weathered grey timber pier on stout log piles, the thatched hut becomes a small fishing shed of rough vertical planks with a turf-covered roof, with cod drying on a wooden rack, lobster pots, barrels, nets and coiled rope beside it; the sea is a cooler dark blue-green with small whitecaps, the distant hills are rocky and wooded, the sky is pale blue with soft grey clouds. Keep the right-hand empty area at the end of the jetty (now pebbles) and the open sky and water on the left third of the frame. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "supply_port_3_cold_b",
+      "params": {
+        "seed": 25301,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/supply_port_3_a_s12180.png"
+        ],
+        "prompt": "Repaint image 1 as the same small supply landing moved to a cold northern coast, like Newfoundland or northern Norway in the early 16th century, bright overcast daytime. Keep the composition, camera angle, framing, horizon height, the jetty, the shed, the moored ship and the position of every object exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Change only the landscape and materials: the palm trees become dark green spruce and fir forest on the hills, the sand becomes a grey shingle beach of rounded pebbles and rocks with patches of tough grass and a few remnants of snow, the jetty is a weathered grey timber pier on stout log piles, the thatched hut becomes a small fishing shed of rough vertical planks with a turf-covered roof, with cod drying on a wooden rack, lobster pots, barrels, nets and coiled rope beside it; the sea is a cooler dark blue-green with small whitecaps, the distant hills are rocky and wooded, the sky is pale blue with soft grey clouds. Keep the right-hand empty area at the end of the jetty (now pebbles) and the open sky and water on the left third of the frame. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "supply_port_3_cold_c",
+      "params": {
+        "seed": 25302,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/supply_port_3_a_s12180.png"
+        ],
+        "prompt": "Repaint image 1 as the same small supply landing moved to a cold northern coast, like Newfoundland or northern Norway in the early 16th century, bright overcast daytime. Keep the composition, camera angle, framing, horizon height, the jetty, the shed, the moored ship and the position of every object exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Change only the landscape and materials: the palm trees become dark green spruce and fir forest on the hills, the sand becomes a grey shingle beach of rounded pebbles and rocks with patches of tough grass and a few remnants of snow, the jetty is a weathered grey timber pier on stout log piles, the thatched hut becomes a small fishing shed of rough vertical planks with a turf-covered roof, with cod drying on a wooden rack, lobster pots, barrels, nets and coiled rope beside it; the sea is a cooler dark blue-green with small whitecaps, the distant hills are rocky and wooded, the sky is pale blue with soft grey clouds. Keep the right-hand empty area at the end of the jetty (now pebbles) and the open sky and water on the left third of the frame. No people, no text, no letters, no borders."
+      }
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "oracle:tests/oracles/navigation/vectors.json",
+      "id": "ACC-M05-NAV-C01",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/effective/effective-rules.json#MOD-05:EFFECTIVE:R04",
+      "status": "covered",
+      "title": "实际速度冻结极值向量与单次分数跨格"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "oracle:tests/oracles/navigation/panel.json",
+      "id": "ACC-M05-NAV-C02",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/effective/effective-rules.json#MOD-07:EFFECTIVE:R05",
+      "status": "covered",
+      "title": "面板估速两组低字阶段算例，与实际速度分离"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C03",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m3-b.md#决策4",
+      "status": "covered",
+      "title": "中文面板表版本尾差（82/84/86/88）与扩展索引拒绝"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C04",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:MANUAL-AUTO-WAYPOINT",
+      "status": "covered",
+      "title": "2×2四格阻挡、停船与方向回退"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C05",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/mechanisms.json#MOD05:DOS-EN:MECHANISM:outside",
+      "status": "covered",
+      "title": "局部贴边/切区失败按原值提交分数，不事务回滚"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C06",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/controls/contracts.json",
+      "status": "covered",
+      "title": "控制操作保留opaque位、view_reset只保留0100并置4000、合法游标0..3"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C07",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/resource-aliases.json",
+      "status": "covered",
+      "title": "生成世界网格运行时读回与版本特定风表"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C08",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/resource-aliases.json",
+      "status": "covered",
+      "title": "世界地图三分区拼接、篡改/尺寸拒绝与越界阻挡"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C09",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/mechanisms.json#MOD05:DOS-EN:MECHANISM:manual",
+      "status": "covered",
+      "title": "手动航向只接受0..7，清锚与自动位；越界拒绝不写"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C10",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/mechanisms.json#MOD05:DOS-EN:MECHANISM:anchor",
+      "status": "covered",
+      "title": "停船切换锚位并保留原航向"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C11",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/mechanisms.json#MOD05:DOS-EN:MECHANISM:graph",
+      "status": "covered",
+      "title": "玩家图只含已探索节点，不拒绝目的地"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C12",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/mechanisms.json#MOD05:DOS-EN:MECHANISM:destination",
+      "status": "covered",
+      "title": "目标整字写入、取消免费、stop只清auto；选点取消保留锚但不改旧目标"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "oracle:tests/oracles/navigation/auto.json",
+      "id": "ACC-M05-NAV-C13",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/mechanisms.json#MOD05:DOS-EN:MECHANISM:part-edge",
+      "status": "covered",
+      "title": "part_edge全部源边界向量；写回等于原目标仍算命中"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C14",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/mechanisms.json#MOD05:DOS-EN:MECHANISM:cache",
+      "status": "covered",
+      "title": "fill失败不检查返回，继续旧缓存；局部失败才停船"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C15",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/mechanisms.json#MOD05:DOS-EN:MECHANISM:retry",
+      "status": "covered",
+      "title": "retry只做flood+waypoint，成功只改航点，失败保留auto"
+    },
+    {
+      "dimensions": [
+        1,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C16",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/mechanisms.json#MOD05:DOS-EN:MECHANISM:resolve",
+      "status": "covered",
+      "title": "多步路线经缓存节点到达目标（复用NPC FIFO，不用A*）"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C17",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/mechanisms.json#MOD05:DOS-EN:MECHANISM:auto-port",
+      "status": "covered",
+      "title": "自动到港菜单：已知港ID升序、取消、整字提交并存档往返；无大副不写不抽"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C18",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/mechanisms.json#MOD05:DOS-EN:MECHANISM:destination",
+      "status": "covered",
+      "title": "任意点选择步幅24、objective保留、首个大副资格"
+    },
+    {
+      "dimensions": [
+        1,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C19",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/mechanisms.json#MOD05:DOS-EN:MECHANISM:auto-port",
+      "status": "covered",
+      "title": "到达目标后拒绝靠港即重开选点；取消仍走父步"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C20",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/mechanisms.json#MOD05:DOS-EN:MECHANISM:anchor",
+      "status": "covered",
+      "title": "自动位优先于取消选点留下的锚位"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C21",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/state-ownership.json",
+      "status": "covered",
+      "title": "选点/到达期间服务替换，旧流程不写新状态"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C22",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/transitions/port-neighbors.json",
+      "status": "covered",
+      "title": "靠港12邻港候选：接受后继续、拒绝立即退出、未知标记不可见"
+    },
+    {
+      "dimensions": [
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C23",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/transitions/rules.json#MOD05:DOS-EN:RULE:port-call",
+      "status": "covered",
+      "title": "接受靠港清疾病与天气，保留公告位"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C24",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/transitions/rules.json#MOD05:DOS-EN:RULE:ashore-entry",
+      "status": "covered",
+      "title": "登陆判定使用运行时地点，不移动舰队；开放陆地不伪造村落ID"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C25",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/transitions/rules.json#MOD05:DOS-CH:RULE:sea-menu",
+      "status": "covered",
+      "title": "中文海上菜单6项与登陆/在港门控、锚位切换零tick"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C26",
+      "notes": "保留稳定编号；状态说明见 reason。",
+      "reason": "版本差异：中文版6项（MAIN 2612E..261EC），英文同索引不能直接对应；不实现英文独有入口。",
+      "source": "exports/city-navigation/dos-v1/transitions/sea-dispatch.json",
+      "status": "not_applicable",
+      "title": "英文DOS海上菜单8项（Gossip按unsigned AX<1退出等）"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C27",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m3-b.md#决策5",
+      "status": "covered",
+      "title": "航速投影随实际货物/船员变化后真实移动"
+    },
+    {
+      "dimensions": [
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C28",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/mechanisms.json#MOD05:DOS-EN:MECHANISM:manual",
+      "status": "covered",
+      "title": "moved事件报告分数步成功与真实碰撞失败，不推进日历"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C29",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/controls/consumer-projections.json",
+      "status": "covered",
+      "title": "海上视区初始化、严格单格滚动与望远镜半径上限"
+    },
+    {
+      "dimensions": [
+        1,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C30",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v1/clock/transitions.json#mod04-clock:sea.tick",
+      "status": "covered",
+      "title": "未接NPC阶段只诊断一次，仍完成父步"
+    },
+    {
+      "dimensions": [
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C31",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/navigation/mechanisms.json#MOD05:DOS-EN:MECHANISM:manual",
+      "status": "covered",
+      "title": "点击/触屏输入回放与方向输入得到同一核心状态与随机"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C32",
+      "notes": "保留稳定编号；状态说明见 reason。",
+      "reason": "这些是NPC与玩家共用路径实现的内部边界，由ACC-M08-NPC族逐项覆盖（tests/unit/test_npc.gd、test_npc_oracle.gd）；本族只验玩家图过滤与自动航行接入（C11..C16）。",
+      "source": "exports/city-navigation/dos-v1/navigation/finite-boundary-witnesses.json",
+      "status": "not_applicable",
+      "title": "共享路径有限边界见证：最近节点扫描623项、同格写窗口原点、不可达8000无超时"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C33",
+      "notes": "中文367DE..367F2逐指令：100×载重取低16、IDIV容量、180减商、unsigned min150；8192边界锁定180减商次序。",
+      "source": "docs/validation/m3-b.md#NR-M3B-NAV-01",
+      "status": "covered",
+      "title": "DOS实际载重负乘后的完整DX/除法链"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C34",
+      "notes": "中文DS1005 bit80只有261F0/368E4/3691E/39F3A/3A044五处清除；遇敌、暴风、缺粮不停。",
+      "source": "docs/architecture/modules/navigation.md#M3-F NV-3",
+      "status": "covered",
+      "title": "遭遇/暴风/缺粮与自动航行的组合停止门"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-NAV-C35",
+      "notes": "RC-200 核实：中文368B4只在自动航行位（DS1005&C0）时走368CC到达扫描；靠港扫描1FEA:C0D9只有3E09:3623（自动到达）与3E09:6E37（登陆选点）两个调用方，手动航行原版不提示。",
+      "source": "docs/validation/m3-b.md#决策6",
+      "status": "covered",
+      "title": "手动航行每步靠近港口不自动提示靠港（与原版一致）"
+    }
+  ],
+  "family": "ACC-M05-NAV"
+}

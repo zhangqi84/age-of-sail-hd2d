@@ -1,0 +1,135 @@
+{
+  "spec": "docs/art/other-portraits.md",
+  "entity_key": "modern:portrait:generic:0:0",
+  "slug": "generic_0_00",
+  "nation": 0,
+  "nation_name": "portugal",
+  "pool_index": 0,
+  "description": "a young Portuguese naval officer about twenty-two, a lean oval face, short curly black hair, a thin moustache, a crimson doublet with gold buttons under a black sleeveless jerkin, a white shirt collar, a rapier at his hip.",
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "user_visual_acceptance": "spot_check",
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "processing": "Only alpha<=4 normalized to 0; bust: whole alpha>32 bbox (source is waist-up, cut at mid-thigh); face: fixed square head box and proportional Lanczos contain; raw generation retained unchanged.",
+  "source": {
+    "file": "../../../../../art_source/characters/20261026_generic/raw/generic_0_00_a_s24000.png",
+    "sha256": "b49f6ba1f9a268e1438ffb3158d0c414f2054f1555388c8b8eca6a0dfbc6aa69",
+    "size": [
+      896,
+      1152
+    ],
+    "seed": 24000
+  },
+  "generator": {
+    "model": "qwen-image-2.1",
+    "seed": 24000,
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A young Portuguese naval officer about twenty-two, a lean oval face, short curly black hair, a thin moustache, a crimson doublet with gold buttons under a black sleeveless jerkin, a white shirt collar, a rapier at his hip. One distinct character, a close MEDIUM SHOT, WAIST-UP portrait that ends just below the hips, cropped at the MIDDLE OF THE THIGHS: the bottom edge of the image cuts through the mid-thighs, so the knees, lower legs, feet and shoes are outside the image and NOT visible. Large in frame: top of head near y=5percent, chin near y=25percent (the head takes about one quarter of the image height), waist near y=62percent, mid-thigh at the very bottom edge. Body turned slightly toward the viewer, face clearly visible, centred horizontally. Natural five-finger hands, understated film-anime shading matching Joao. No scenery, floor, ground shadow, letters, symbols with writing, watermark, border. The image has an alpha channel and a transparent background. Full-colour illustration with natural saturation, no grey wash, no sepia.",
+    "job_file": "tools/art/comfyui/jobs/portraits_generic.json"
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "40f84d53415daa56a5cf219002a3bff8a615c46d8c15505f0adc5020e80185cd",
+      "alpha_bbox": [
+        119,
+        4,
+        392,
+        508
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          151,
+          44,
+          752,
+          1152
+        ],
+        "alpha_bbox_in_input_crop": [
+          0,
+          0,
+          601,
+          1108
+        ],
+        "scaled_size": [
+          273,
+          504
+        ],
+        "destination_offset": [
+          119,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "format": "RGBA PNG"
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "e81d57ba1608955430f59a28c2716d210f65fab0f96b899f4578091b6ca9533b",
+      "alpha_bbox": [
+        11,
+        8,
+        138,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          301,
+          33,
+          576,
+          308
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "format": "RGBA PNG",
+      "mouth_px": [
+        94.3,
+        108.9
+      ],
+      "nose_px": [
+        100.4,
+        93.9
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        93.3,
+        76.9
+      ]
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-10-26",
+    "decision": "主导转达用户：美术按规则代选（两张差不多取 ①，英国 2 用 ①），用户抽查总览图；葡萄牙 3、海盗 3 取 ②"
+  }
+}

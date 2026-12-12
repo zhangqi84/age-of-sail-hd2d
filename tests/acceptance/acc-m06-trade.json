@@ -1,0 +1,624 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C01",
+      "notes": "原版背包固定20槽（PartyState.item_ids Schema 20..20），扩展>20槽为不可能组合，扩展内容只新增物品ID。合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M06-TRADE",
+      "status": "covered",
+      "title": "空物品袋、原版20槽及扩展槽选择、重复ID稳定键映射"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C02",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M06-TRADE",
+      "status": "covered",
+      "title": "类别<7佩戴、三组各一件、已装备与拒绝均守字段边界"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C03",
+      "notes": "类别8的ID23..43逐项见C21；本例核类别7..15佩戴拒绝与0..6、10、11、13..15使用拒绝。合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M06-TRADE",
+      "status": "covered",
+      "title": "类别8只显示原文；未知或其他类别拒绝不写状态"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C04",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M06-TRADE",
+      "status": "covered",
+      "title": "类别9调用apply_cure后删除第一个同ID槽（成功和失败）"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C05",
+      "notes": "保留稳定编号，不删除、不重排；不是宣称测量/地图业务本身不适用。",
+      "reason": "与C15映射同一测试函数且没有独立断言，合并至C15；本号不再声明独立业务覆盖。",
+      "source": "docs/validation/m5-a-research.md#Use类别7/0Ch",
+      "status": "not_applicable",
+      "title": "历史重复编号保留：测量/地图占位语义并入C15"
+    },
+    {
+      "dimensions": [
+        1,
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C06",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M06-TRADE",
+      "status": "covered",
+      "title": "海上与海战父流程复用，菜单取消不加行动时间"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C07",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M06-TRADE",
+      "status": "covered",
+      "title": "合法海上边界存档读回佩戴/删除并继续流程"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C08",
+      "notes": "本批7维核对；固定数量注明原版范围，扩展内容单独检验。不从单样本推及全族。",
+      "reason": "原“贸易/投资其余等价类”占位已按合同拆分为C23..C49逐项展开，本号保留稳定编号不再承载独立语义。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M06-TRADE",
+      "status": "not_applicable",
+      "title": "贸易/投资既有业务其余等价类待后续逐合同展开"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C09",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。",
+      "source": "docs/validation/m5-a-review-acc.md",
+      "status": "not_applicable",
+      "title": "历史空号保留（尚无独立验收语义）"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C10",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T5：2E540..2ED47",
+      "status": "covered",
+      "title": "物品类别0..15全分派表、原ID23..28/41..43及扩展同号拒绝"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C11",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T5：2E540..2ED47",
+      "status": "covered",
+      "title": "怀表tick0/1/2/3/71为0:00/0:20/0:40/1:00/23:40及具名等级边界向量"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C12",
+      "notes": "对应真实remove_first_carried_item的bool及三槽向量；不再映射已删除的ItemUseRules.first_slot死helper。",
+      "source": "docs/architecture/modules/economy.md#EconomyService",
+      "status": "covered",
+      "title": "真实EconomyService首同ID删除返回值：重复ID、末槽命中、缺失三向量"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C13",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T5：2E540..2ED47",
+      "status": "covered",
+      "title": "未知类别9物品44选中后重复槽，仍删除第一个同ID槽"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C14",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T5：2E540..2ED47",
+      "status": "covered",
+      "title": "毒药/柠檬汁依次清鼠疫/坏血标志并删物品，不取业务随机"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C15",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T5：2E540..2ED47",
+      "status": "covered",
+      "title": "类别7/8/12完整状态不变，测量/地图占位诊断各一次"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C16",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T5：2E540..2ED47",
+      "status": "covered",
+      "title": "七类别装备三组重建，保留未知位、非随身装备和原槽序"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C17",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T5：2E540..2ED47",
+      "status": "covered",
+      "title": "取下只清目标装备，类别7佩戴拒绝且完整状态不变"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C18",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T5：2E540..2ED47",
+      "status": "covered",
+      "title": "海上物品取消回父菜单不加日历成本，空袋海上/海战入口禁用"
+    },
+    {
+      "dimensions": [
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C19",
+      "notes": "与C12区分：C12核返回值和首槽分支，本例核完整state差量（含RNG种子）；未断言trace次数，不宣称随机调用计数证明。",
+      "source": "docs/validation/m5-a-research.md#T5：2E540..2ED47",
+      "status": "covered",
+      "title": "真实物品删除写入边界：完整状态含RNG种子除目标物品槽外保持一致"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C20",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#2E781与类别8/9原ID全分派",
+      "status": "covered",
+      "title": "重复装备ID只首次读装备位，选另一组保留最后不同ID；选择器保留重复槽"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C21",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#2E781与类别8/9原ID全分派",
+      "status": "covered",
+      "title": "类别8的ID23..43逐项脚本：23..28文本分派，其余拒绝且完整状态与业务随机不变"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C22",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#2E781与类别8/9原ID全分派",
+      "status": "covered",
+      "title": "类别9具名14个原ID向量仅删首槽；42仅一次R6且10天，其余零业务随机"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C23",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#MOD06:DOS-EN:FACILITY:00:COMMAND:00/01",
+      "status": "covered",
+      "title": "买卖正常提交，已提交买入在后续取消后保留"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C24",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:00 branches",
+      "status": "covered",
+      "title": "买入各取消点（外层/报价/选船/数量/零报价/零数量）不改现金、货物、行情和日历"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C25",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:00 precheck",
+      "status": "covered",
+      "title": "无钱/无舱位/无空槽在选择前拒绝；买后预检退出；同货满槽仍不通过空槽预检"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C26",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:00 cash<price/2",
+      "status": "covered",
+      "title": "现金<价/2预检与数量0界"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C27",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:00 choose ship",
+      "status": "covered",
+      "title": "不合格船静默重选；待交付船不参与买卖；无船直接返回"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C28",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:01",
+      "status": "covered",
+      "title": "卖出取消与零数量（零数量仍走原更新链）"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C29",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:00 bargain",
+      "status": "covered",
+      "title": "议价：无技能低于T重复后按阈值接受；会计仅交涉技能时第二次低报价成功"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C30",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:00 goods list",
+      "status": "covered",
+      "title": "许可证/无控制者/特产阈值；特产提示先阈值后行情，消息参数按原顺序含货名"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C31",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:00/01 arithmetic",
+      "status": "covered",
+      "title": "价格宽度：(rate+50)·s16(base)/100、税率低16位、卖出重报价；现金回绕与部分装载"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C32",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:00",
+      "status": "covered",
+      "title": "无特产与零货物为真实条目；零报价不杜撰不可用消息；确认参数先货物ID后价格"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C33",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#region；economy.md#M1-A",
+      "status": "covered",
+      "title": "货槽与补给分离、补给除法、空ID；月行情按港口与类别顺序抽R5并处理跨50"
+    },
+    {
+      "dimensions": [
+        3,
+        5,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C34",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:00/01 writes",
+      "status": "covered",
+      "title": "买入后存档，读档续卖与连续执行结果一致，交易不推进日历"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C35",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#MOD06:DOS-EN:FACILITY:00:COMMAND:02",
+      "status": "covered",
+      "title": "商业投资：累计≥50000拒、上限min(cash,50000-累计)、超限整笔拒绝不部分提交"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C36",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:02 writes",
+      "status": "covered",
+      "title": "投资提交：累计、支持度、控制者、奖励与关系按版本写序；已是本国控制无二次奖励"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C37",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:02 messages",
+      "status": "covered",
+      "title": "投资取消/零→13，1..499/500..9999/≥10000分别14/15/16"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C38",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:02 refuse",
+      "status": "covered",
+      "title": "取消投资与首都拒绝不提交；世界写入器拒绝时诊断"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C39",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:02 / FACILITY:02:COMMAND:05",
+      "status": "covered",
+      "title": "投资等待中替换会话：工业不提交旧输入；商业保留已提交状态"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C40",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#MOD06:DOS-EN:FACILITY:02:COMMAND:05",
+      "status": "covered",
+      "title": "船厂工业投资：先支持度/控制者后扣现金；取消或不可用不写"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C41",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:02 support",
+      "status": "covered",
+      "title": "支持度增益：海盗只减不增，其他非零份额均减后按国家ID升序去余数"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C42",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:02 arithmetic month end",
+      "status": "covered",
+      "title": "月末发展min(1000,old+accum//300)并清空两项累计（含余数）"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C43",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#MOD06:DOS-EN:FACILITY:00:COMMAND:03",
+      "status": "covered",
+      "title": "行情：列出未售商品不写状态；五行分页后回类别，无额外等待"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C44",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "reason": "投资半已核：中文2A2B6（商业）/31AD0（工业）按原字节核对，MESSAGE2/7/8/13..16分支已接（test_market_invest_rate、test_shipyard_flow）。行情半待做：中文2A4CF/2A3A2为MESSAGE151加整类两栏一屏、无翻页等待，需改文本键，转线3。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#COMMAND:02/03 中文入口",
+      "status": "blocked",
+      "title": "投资/行情的中文命令入口锚点与类别名文案"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C45",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v2/effective-shipyard-contracts.json#boundaries cargo allocator",
+      "status": "covered",
+      "title": "货池：提取保留零货、只丢补给余数；数量为新总量，匹配项优先于空槽；满池无匹配拒转"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C46",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#MOD06:DOS-EN:FACILITY:09:COMMAND:00",
+      "status": "covered",
+      "title": "道具店买：空钱/满袋/同ID低类别/确认否不提交；成功写首空槽不减库存；确认后才查价格"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C47",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#MOD06:DOS-EN:FACILITY:09:COMMAND:01；economy.md M3E-VERSION-ZERO-SALE",
+      "status": "covered",
+      "title": "道具店卖：中文零价可确认并删首个同ID；拒绝还价恰一次R100、Luck等号成功、第二次否保留；空袋/已装备/零评价不报价"
+    },
+    {
+      "dimensions": [
+        2,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C48",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#FACILITY:09:COMMAND:00 shop list",
+      "status": "covered",
+      "title": "道具店秘密品时段（tick 6..11）与类别7重复ID边界"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-TRADE-C49",
+      "notes": "不适用维度单列。",
+      "reason": "设施/经济业务不读取宿主计时器；宿主计时只在K13呈现层（ACC-M13-INPUT/ACC-X-DEVICE）。模拟时间维度由同族其他用例核验。",
+      "source": "dk2-rebuild/docs/mod06-final-handoff.md",
+      "status": "not_applicable",
+      "title": "宿主计时器维度"
+    }
+  ],
+  "family": "ACC-M06-TRADE"
+}

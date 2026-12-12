@@ -1,0 +1,516 @@
+{
+  "_comment": "C1 南欧 NPC 精灵（用户 2026-10-19：3D 加重绘流程，左右镜像）：Blender 姿势底图为参考图 1、若昂同方向待机帧为画风参考图 2，纯参考条件、去噪 1.0（写法 A）；每角色全部帧同一种子（walker_a 8710、walker_b 8711、guard 8712）。右向由左向镜像，不出；待机只重绘第 0 帧。只用项目自有素材。 姿势底图已移至 art_source/hd2d/npc/pose/south_europe/（生成时路径为 npc_c1/pose/south_*，内容相同）。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_south_walker_a_idle_down_00",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_idle_up_00",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/idle/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_down_00",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_down_01",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/down/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_down_02",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/down/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_down_03",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/down/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_down_04",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/down/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_down_05",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/down/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_down_06",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/down/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_down_07",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/down/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_up_00",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_up_01",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/up/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_up_02",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/up/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_up_03",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/up/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_up_04",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/up/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_up_05",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/up/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_up_06",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/up/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_a_walk_up_07",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_a/walk/up/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_idle_down_00",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_idle_left_00",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/idle/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_idle_up_00",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/idle/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_down_00",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_down_01",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/down/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_down_02",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/down/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_down_03",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/down/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_down_04",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/down/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_down_05",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/down/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_down_06",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/down/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_down_07",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/down/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_left_00",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_left_01",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/left/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_left_02",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/left/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_left_03",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/left/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_left_04",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/left/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_left_05",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/left/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_left_06",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/left/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_left_07",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/left/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_up_00",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_up_01",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/up/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_up_02",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/up/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_up_03",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/up/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_up_04",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/up/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_up_05",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/up/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_up_06",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/up/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_walker_b_walk_up_07",
+      "params": {
+        "seed": 8711,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view, we see the back of the head and body), and its overall size and position. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/walker_b/walk/up/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_guard_idle_down_00",
+      "params": {
+        "seed": 8712,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view), and its overall size and position. The character is a 16th-century Lisbon harbour guard: a polished steel morion helmet with a curved brim and crest, a steel breastplate, dark red sleeves and dark red breeches, brown boots, holding a tall wooden halberd upright at his side, a calm stern face. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/south_europe/guard/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    }
+  ]
+}

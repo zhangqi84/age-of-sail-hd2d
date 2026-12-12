@@ -1,0 +1,319 @@
+{
+  "spec": "docs/art/hd2d-battle-coast-paintings.md",
+  "path_basis": "manifest_directory",
+  "biome": "africa",
+  "assets": {
+    "east_v1": {
+      "id": "hd2d:battle:coast:africa:east:v1",
+      "direction": "east",
+      "variant": "v1",
+      "file": "east_v1.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "191a33577b46d1ecffd0259c5944b8690aacf6d1fec39e97b7d2826f9127a8fb",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_africa_east_bv1_a_s22548.png",
+        "sha256": "c8e124149d98f115fa366a97d3b444be15a156b82888ed668eab85333b18297a",
+        "seed": 22548,
+        "guide": "art_source/hd2d/battle_coast/guides/africa_east_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "east_v2": {
+      "id": "hd2d:battle:coast:africa:east:v2",
+      "direction": "east",
+      "variant": "v2",
+      "file": "east_v2.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "790c8e2190b049ff89247cc4c0640005d471fdeb137f631131913e34efb1d173",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_africa_east_bv2_a_s22550.png",
+        "sha256": "a6badc4b4d297bea39880e0061df243a7cfad78e9032db63df45b57a7ad525ca",
+        "seed": 22550,
+        "guide": "art_source/hd2d/battle_coast/guides/africa_east_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "east_v3": {
+      "id": "hd2d:battle:coast:africa:east:v3",
+      "direction": "east",
+      "variant": "v3",
+      "file": "east_v3.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "2706788bf43da10c7efb37f7762b4ee9dc24d60b89a9496e4d5d665aea360cbc",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_africa_east_bv3_a_s22552.png",
+        "sha256": "3b7dda8124d1bee804670f25cd23506dc5b074b756a7f431663d6a198faea7b4",
+        "seed": 22552,
+        "guide": "art_source/hd2d/battle_coast/guides/africa_east_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "north_v1": {
+      "id": "hd2d:battle:coast:africa:north:v1",
+      "direction": "north",
+      "variant": "v1",
+      "file": "north_v1.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "46a9e87b8d061bfa6282df0881e82d5a62358e3e53a9c88d334a5ed0bc8ab43c",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_africa_north_bv1_a_s22560.png",
+        "sha256": "89dff96b2a54ba2ed77ace5ad255902addb3d1c6ed1b5fa7eee1ca95f1bd7594",
+        "seed": 22560,
+        "guide": "art_source/hd2d/battle_coast/guides/africa_north_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "north_v2": {
+      "id": "hd2d:battle:coast:africa:north:v2",
+      "direction": "north",
+      "variant": "v2",
+      "file": "north_v2.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "ebf063919244c7601e64bfce2ffddc98b81e7d1e15433789a73f0cd29938562c",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_africa_north_bv2_a_s22562.png",
+        "sha256": "49f13767f056b1459d404c5d575de944338734d73839e9cc2dda585e478260d7",
+        "seed": 22562,
+        "guide": "art_source/hd2d/battle_coast/guides/africa_north_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "north_v3": {
+      "id": "hd2d:battle:coast:africa:north:v3",
+      "direction": "north",
+      "variant": "v3",
+      "file": "north_v3.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "4cee32a1a466443cc633c3d362d6a234fd4f4c03fd486f41d76d8121338e366c",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_africa_north_bv3_b_s22565.png",
+        "sha256": "8c507b3d5f4a9f92129946fb5a4eaa23863500202106d6339e32ff2dff7be1ee",
+        "seed": 22565,
+        "guide": "art_source/hd2d/battle_coast/guides/africa_north_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v1": {
+      "id": "hd2d:battle:coast:africa:south:v1",
+      "direction": "south",
+      "variant": "v1",
+      "file": "south_v1.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "fd6f83be6418f10092f0ff710fe1227e9e5d58a0140d50d3d84d9c7def7e074c",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_africa_south_bv1_a_s22566.png",
+        "sha256": "faf4204ef4ccb1fbad8f833f26f233e4472042a93e0d87a391672697f13372cd",
+        "seed": 22566,
+        "guide": "art_source/hd2d/battle_coast/guides/africa_south_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v2": {
+      "id": "hd2d:battle:coast:africa:south:v2",
+      "direction": "south",
+      "variant": "v2",
+      "file": "south_v2.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "1f6dc78eab674d80b3dc1ff73458cca295148dc5496154728e182906eb64be2a",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_africa_south_bv2_a_s22568.png",
+        "sha256": "763914a9fca9d3c93dff095e3814daa72757c35ba5e6e03055da6a3d97870711",
+        "seed": 22568,
+        "guide": "art_source/hd2d/battle_coast/guides/africa_south_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v3": {
+      "id": "hd2d:battle:coast:africa:south:v3",
+      "direction": "south",
+      "variant": "v3",
+      "file": "south_v3.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "ba00ce23a2c941f57efb409582a5a2e46ba1df1865dafe189dd976a451a2c707",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_africa_south_bv3_b_s22571.png",
+        "sha256": "408db3f455c935e60982391f92334d9ff81a3882e7ce5a47b3e851569836d94b",
+        "seed": 22571,
+        "guide": "art_source/hd2d/battle_coast/guides/africa_south_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "west_v1": {
+      "id": "hd2d:battle:coast:africa:west:v1",
+      "direction": "west",
+      "variant": "v1",
+      "file": "west_v1.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "cf7379717e94df9da2946168fd329c69ddd254876689eafe47da7f2470067536",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_africa_west_bv1_a_s22554.png",
+        "sha256": "6bfd44f8d2d8cfbefef781651db8f8a7ea044d29f8c5179a4739daa468003fc3",
+        "seed": 22554,
+        "guide": "art_source/hd2d/battle_coast/guides/africa_west_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "west_v2": {
+      "id": "hd2d:battle:coast:africa:west:v2",
+      "direction": "west",
+      "variant": "v2",
+      "file": "west_v2.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "1b1d3cfbea19b62cd92e895f11ec425d0967512097111da7044b6a07dcaf1291",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_africa_west_bv2_a_s22556.png",
+        "sha256": "3605271a9858fa9a520b453ac368bec0983f553a4dbabdf90673c9a6d5379d7c",
+        "seed": 22556,
+        "guide": "art_source/hd2d/battle_coast/guides/africa_west_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "west_v3": {
+      "id": "hd2d:battle:coast:africa:west:v3",
+      "direction": "west",
+      "variant": "v3",
+      "file": "west_v3.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "ccdcd21cd3c49fe1c5fc676d8e96d1cc2841e5c897ee76c2b48e1741911f3c12",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_africa_west_bv3_a_s22558.png",
+        "sha256": "38ab2c664e8306b4f9ff1a9f1cb1ce80fbe6da8373cc615e4f45a76d07da31af",
+        "seed": 22558,
+        "guide": "art_source/hd2d/battle_coast/guides/africa_west_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    }
+  }
+}

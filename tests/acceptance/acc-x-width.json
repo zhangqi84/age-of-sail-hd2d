@@ -1,0 +1,217 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "hand:二进制补码边界手写",
+      "id": "ACC-X-WIDTH-C01",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/最终文档/模块接口与数据规格.md 第37行",
+      "status": "covered",
+      "title": "u8/u16/u32在0、最大、最大+1、负数处回绕"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "hand:二进制补码边界手写",
+      "id": "ACC-X-WIDTH-C02",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/最终文档/模块接口与数据规格.md 第37行",
+      "status": "covered",
+      "title": "s8/s16/s32在符号边界处按二进制补码解释"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "hand:IDIV向零手算",
+      "id": "ACC-X-WIDTH-C03",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/最终文档/模块接口与数据规格.md 第37行",
+      "status": "covered",
+      "title": "有符号除法向零，余数符号随被除数，四种符号组合"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-WIDTH-C04",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/最终文档/模块接口与数据规格.md 第37行；docs/architecture/core-contracts.md §1",
+      "status": "covered",
+      "title": "研究写明低16位乘积再除时先截断再除，不能交换"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-WIDTH-C05",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/最终文档/验收与实施顺序.md#ACC-X-WIDTH；上游 game-details/buildings.md Market",
+      "status": "covered",
+      "title": "溢出输入与正常容量输入分开：买入额723×363低字305、补给3000×30低字244"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-WIDTH-C06",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/最终文档/模块接口与数据规格.md 第37行",
+      "status": "covered",
+      "title": "s16解释负价与负数量：卖价-101→65435，货物65530×2/3→-4"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-WIDTH-C07",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/mod03-gap-closure-handoff.md#审核修正（舰队资金投资）；中文38FBF..39148",
+      "status": "covered",
+      "title": "奇数半价：NPC投资扣floor(半)余ceil(半)，议价阈值中间项向零截断"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-WIDTH-C08",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/modules/economy.md（ACC-X-WIDTH奇数半价）",
+      "status": "covered",
+      "title": "市场半价预检：资金低于价格一半拒绝，边界59/60"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-WIDTH-C09",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/最终文档/最终重构规格.md#REQ-M09-TASKS",
+      "status": "covered",
+      "title": "任务奖惩：E6有符号WORD乘额度封顶，E7扣款不低于0"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-WIDTH-C10",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY；面板估速不是实际航速",
+      "status": "covered",
+      "title": "面板：汇总有符号乘积与无符号最小值、独立向量与中文炮表"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-WIDTH-C11",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "#74 MOD10 M10-B-LOOT；中文154D8",
+      "status": "covered",
+      "title": "战利品：金额u16(百+1)×100、货物分配丢余数、DOS补给MUL后清DX再DIV"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "hand:闭区间手算",
+      "id": "ACC-X-WIDTH-C12",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/core-contracts.md §1",
+      "status": "covered",
+      "title": "clamp闭区间两端与区间内"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "hand:大整数手算",
+      "id": "ACC-X-WIDTH-C13",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/core-contracts.md §1",
+      "status": "covered",
+      "title": "超过浮点精确范围的整数除法不经过float"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "hand:逐阶段手算",
+      "id": "ACC-X-WIDTH-C14",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/最终文档/模块接口与数据规格.md 第37行",
+      "status": "covered",
+      "title": "阶段向量：s16乘积越界后除、u16低字后除与先除后截断结果不同、奇数折半"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-WIDTH-C15",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M06-TRADE",
+      "status": "covered",
+      "title": "玩家资金u32加减回绕"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-WIDTH-C16",
+      "notes": "实现后按研究阶段向量补用例。",
+      "reason": "窗口未实现：诊断 fleet.info_window_unwired（#152 第一节，待M5-A研究落地），无调用点可验证。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "blocked",
+      "title": "情報菜单剩余窗口（MENU26第5–9项）的面板数值宽度"
+    },
+    {
+      "dimensions": [
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-WIDTH-C17",
+      "notes": "不适用维度单列。",
+      "reason": "IntOps只做定宽运算，不调用随机、不读时间；各调用点随机次序和时间由各领域族验收。",
+      "source": "docs/research/最终文档/模块接口与数据规格.md 第37行",
+      "status": "not_applicable",
+      "title": "共享算术与随机、时间"
+    },
+    {
+      "dimensions": [
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-WIDTH-C18",
+      "notes": "不适用维度单列。",
+      "reason": "纯算术没有存档/读档边界；字段宽度往返由ACC-M03-STATE-C08/C16覆盖。",
+      "source": "docs/research/最终文档/模块接口与数据规格.md 第37行",
+      "status": "not_applicable",
+      "title": "共享算术的存档边界"
+    }
+  ],
+  "family": "ACC-X-WIDTH"
+}

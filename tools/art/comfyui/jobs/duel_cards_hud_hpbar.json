@@ -1,0 +1,36 @@
+{
+  "_comment": "单挑卡牌界面件（气宝珠、推进数圆章、余额条），与整卡生成同一套渲染，种子 25600 起（#246）。由 art_source/ui/hd2d/duel_cards/make_jobs_hud.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "hud_hpbar_a",
+      "params": {
+        "seed": 25609,
+        "width": 1792,
+        "height": 256,
+        "prompt": "A single long thin flat horizontal health bar frame for a fighting game HUD like Street Fighter, the same ornate metal craftsmanship as a Hearthstone-like card frame: a slim polished brass frame with engraved filigree and tiny rivets, a rounded cap at the left end and a pointed angled tip at the right end, the long inner channel is completely empty, plain flat dark charcoal inside with a subtle inner bevel, isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "hud_hpbar_b",
+      "params": {
+        "seed": 25610,
+        "width": 1792,
+        "height": 256,
+        "prompt": "A single long thin flat horizontal health bar frame for a fighting game HUD like Street Fighter, the same ornate metal craftsmanship as a Hearthstone-like card frame: a slim polished brass frame with engraved filigree and tiny rivets, a rounded cap at the left end and a pointed angled tip at the right end, the long inner channel is completely empty, plain flat dark charcoal inside with a subtle inner bevel, isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "hud_hpbar_c",
+      "params": {
+        "seed": 25611,
+        "width": 1792,
+        "height": 256,
+        "prompt": "A single long thin flat horizontal health bar frame for a fighting game HUD like Street Fighter, the same ornate metal craftsmanship as a Hearthstone-like card frame: a slim polished brass frame with engraved filigree and tiny rivets, a rounded cap at the left end and a pointed angled tip at the right end, the long inner channel is completely empty, plain flat dark charcoal inside with a subtle inner bevel, isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+{
+  "spec": "docs/art/ui-hd2d.md §6.6.1",
+  "path_basis": "manifest_directory",
+  "decision": "用户 2026-11-19 定：小显示框（1280 档约 137×77）的船图另画简化线稿，未入库时界面退回 :lineart",
+  "generator": "art_source/ui/ship_cards/lineart_small/build.py",
+  "assets": {
+    "0": {
+      "file": "0.png",
+      "id": "original:ship_type:0:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "003f0bdbd5f5a698be6ebd540035a0b36ff77a052cf6d7b17525eb386e452eac",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s00_3_s31452.png",
+        "sha256": "4f63fa5c168cf94f1b0178b0af79ace3d6e37d7d6e6713b32304b355d3f524ce",
+        "seed": 31452,
+        "oars_added": false
+      }
+    },
+    "1": {
+      "file": "1.png",
+      "id": "original:ship_type:1:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "c3677a7ec989a774b0419463f0d67263d48c5d312c88b993cec31f8895cbbe19",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s01_1_s31501.png",
+        "sha256": "91738dd741bed18f578978497ff527b2a4e6d1a56d58aef7e52de5fd01a26cac",
+        "seed": 31501,
+        "oars_added": false
+      }
+    },
+    "2": {
+      "file": "2.png",
+      "id": "original:ship_type:2:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "7c6bb9de652dac6fb90efcd7e0f413731e48f4922411baa0a44d06a4ffa5e247",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s02_0_s31504.png",
+        "sha256": "109ba45e7e821687602533ad8e403faccae52707e85b0eb1af02e35f03acd2f6",
+        "seed": 31504,
+        "oars_added": false
+      }
+    },
+    "3": {
+      "file": "3.png",
+      "id": "original:ship_type:3:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "8b5f1c69672db1f061ba5f5533e250b441e0f65d8f3dd2a5ce3bc35d403809e5",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s03_2_s31510.png",
+        "sha256": "8ced839ff34c2dadf3cda1984a36d2fc465bd240a973016e9c13e4dd1f0969f7",
+        "seed": 31510,
+        "oars_added": false
+      }
+    },
+    "4": {
+      "file": "4.png",
+      "id": "original:ship_type:4:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "bfe01adddb138117dd0442a0833d1ff4dea553b05e8fcfb424fb978398c252b2",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s04_1_s31513.png",
+        "sha256": "622f1f0d47fd74debf0ded01fe8e01d454d323aa12542cb456d2a5d2295bbb7b",
+        "seed": 31513,
+        "oars_added": false
+      }
+    },
+    "5": {
+      "file": "5.png",
+      "id": "original:ship_type:5:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "9c98cdc4ed65629f24c3d40fe1decd537d5abfc9566929586ea8f243c1efd668",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s05_0_s31516.png",
+        "sha256": "151a3483975c708d737311198b087de531ddd96dd4c4ff18497460bb20854189",
+        "seed": 31516,
+        "oars_added": false
+      }
+    },
+    "6": {
+      "file": "6.png",
+      "id": "original:ship_type:6:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "86d5226a6fd879619646d4bd94349ee9d5029e26e4c220836293356b38dee6cb",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s06_3_s31523.png",
+        "sha256": "bd4f73adc2a7797327538f21d05cbb1b168a2e5e3edbe153f0f681d1d98e4a39",
+        "seed": 31523,
+        "oars_added": false
+      }
+    },
+    "7": {
+      "file": "7.png",
+      "id": "original:ship_type:7:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "836a19b8ff071dd98c906a3f0d867bf2fdbf5500321589b2b37138567b41ff2b",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s07_2_s31526.png",
+        "sha256": "cf1ddecdd118d1436b37d03931d77a90d909620a9683c0f14147496b4b2fac29",
+        "seed": 31526,
+        "oars_added": false
+      }
+    },
+    "8": {
+      "file": "8.png",
+      "id": "original:ship_type:8:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "09e5cf8b6329b5f00c86b3165ba7ce60eccf204bc3eb391cbf176265264bc335",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s08_0_s31461.png",
+        "sha256": "b2b7943e5feb2d89ad91be9c3affd551cad8f78ced2bca8114f84651b614939e",
+        "seed": 31461,
+        "oars_added": false
+      }
+    },
+    "9": {
+      "file": "9.png",
+      "id": "original:ship_type:9:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "b5bb1893f531e71f5bd247dea582cdbe6e90f9f4c6c0150af32d7e47e33922ef",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s09_3r_s31559.png",
+        "sha256": "92bac015dd297c2fcd5179b785ca67789faa514eab7963071d3550a8172f3fcc",
+        "seed": 31559,
+        "oars_added": false
+      }
+    },
+    "10": {
+      "file": "10.png",
+      "id": "original:ship_type:10:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "d488926ac06ca6c22bbad3432ff5a5740b9b1631bc9ec429bf240a6de8bba9f6",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s10_3_s31472.png",
+        "sha256": "f0b6eeea8b5f03f3d9e6ef73bf3334ecaca4ab2e0d5dd0b7d2b952e8d0a7075f",
+        "seed": 31472,
+        "oars_added": false
+      }
+    },
+    "11": {
+      "file": "11.png",
+      "id": "original:ship_type:11:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "54695da8116462b3f9309035e08609188fcc0760b37ba85e6f13a1dacbd270f0",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s11_0n_s31584.png",
+        "sha256": "d14ec5f7910f7f5fe75400136bd2ac739d4b0bbcc460e03363f2169f37f7b750",
+        "seed": 31584,
+        "oars_added": true
+      }
+    },
+    "12": {
+      "file": "12.png",
+      "id": "original:ship_type:12:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "0c79a37ff47e4b7ee114c9b727be52c162036b7e17a114795ba98b46a2950107",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s12_1_s31529.png",
+        "sha256": "f80cdb9a78947329b35b91430eb51ce07f43d5a4f84de6ed43b5bffa4e6100cc",
+        "seed": 31529,
+        "oars_added": false
+      }
+    },
+    "13": {
+      "file": "13.png",
+      "id": "original:ship_type:13:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "436ff21a8663ab7f1bc4b2aced5f70b2e28cd287ea904b9574f6d9a558c07f3f",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s13_2_s31534.png",
+        "sha256": "72c2ad587f335500cbb45d07eb5ce10d3a7f62b62532678322d63eb1632d666b",
+        "seed": 31534,
+        "oars_added": false
+      }
+    },
+    "14": {
+      "file": "14.png",
+      "id": "original:ship_type:14:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "f116d0b3da1e6aa560f08c68603c5b13ce6c18505ca1e1b3aba80549f74810fd",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s14_1r_s31561.png",
+        "sha256": "c49084bc8d3ed727a03020495894ef6714dbf235b2fd017855ab84f4e1b9ccbe",
+        "seed": 31561,
+        "oars_added": false
+      }
+    },
+    "15": {
+      "file": "15.png",
+      "id": "original:ship_type:15:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "c11fc4fafeb03bf1ec2b26be5e2add9066b7baa01c2570411ea5b0c3a7a1263d",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s15_1r_s31565.png",
+        "sha256": "c2aa0d7fa85f9939fbdb83715aa386f69c757db2341ef5f25b88e7a2d9360d9f",
+        "seed": 31565,
+        "oars_added": false
+      }
+    },
+    "16": {
+      "file": "16.png",
+      "id": "original:ship_type:16:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "573af194ac487b3b2db3c8c1d7d8e0608b8c36334712320d677d7ebbbf207ff4",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s16_1_s31454.png",
+        "sha256": "70fd4e730183c2089b95b226c577071fb83cf79bd1d44c46a9618db8b463b988",
+        "seed": 31454,
+        "oars_added": false
+      }
+    },
+    "17": {
+      "file": "17.png",
+      "id": "original:ship_type:17:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "aac60aaff0275d617d360dad1234fcb36da63c29380cf9722d1e20aa7f5b3981",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s17_2_s31538.png",
+        "sha256": "9b7cc855cef695cf0080305ed828bd12f2f9e929dc0fecf7a2888deb1c6d2452",
+        "seed": 31538,
+        "oars_added": false
+      }
+    },
+    "18": {
+      "file": "18.png",
+      "id": "original:ship_type:18:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "7c58c44b05878027237075bc26b5c70ef20e890bcfb6cf7ac977544724407ef4",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s18_3_s31543.png",
+        "sha256": "cc044f0c086c997bfce7d4e8b239331901d858cd857c4b82593b1a48acb6e290",
+        "seed": 31543,
+        "oars_added": false
+      }
+    },
+    "19": {
+      "file": "19.png",
+      "id": "original:ship_type:19:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "d1c2a1c72c4f04fe54c2beb64783605df25fc80f5d359849406ce80c99c542e6",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s19_3_s31484.png",
+        "sha256": "3de767b8940b75b02cf2834d4e52365ac674d7cef9fe90bffaa2fb86c1d18f2b",
+        "seed": 31484,
+        "oars_added": false
+      }
+    },
+    "20": {
+      "file": "20.png",
+      "id": "original:ship_type:20:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "7b493459f4aa95607c231c26d810cc22b28245ed4604a122120ab0024a8531c4",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s20_0n_s31576.png",
+        "sha256": "47f82996fbb59ac672e2e1a093f697a0eb6c1a7258a7c6a47d9a063433e0b7b6",
+        "seed": 31576,
+        "oars_added": true
+      }
+    },
+    "21": {
+      "file": "21.png",
+      "id": "original:ship_type:21:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "df4190ee558428ce733352306c7b9a4c5e73832f5505f4027382011f1d66d2b0",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s21_3n_s31583.png",
+        "sha256": "ac22129a50373f085df0e5d5b0f4324901d7f5eb18eac9ee69b13fc7cad42355",
+        "seed": 31583,
+        "oars_added": true
+      }
+    },
+    "22": {
+      "file": "22.png",
+      "id": "original:ship_type:22:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "f0343b77fe7e1c004ea499d87b7d0e512df1feefaec19d1eda2af05177186514",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s22_3_s31496.png",
+        "sha256": "e60cd59d5ffa42e59e86cfb1a989b48887128f31f7df78f41d0d5922815027b2",
+        "seed": 31496,
+        "oars_added": false
+      }
+    },
+    "23": {
+      "file": "23.png",
+      "id": "original:ship_type:23:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "351229f4f7e6219750ce0083bb8dbb536f5d0236d4c2ffab6a80b3a93e91adeb",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s23_1_s31549.png",
+        "sha256": "a7864946470d20e971cff1dc7b03fba8f800407075ae8455cd777be141c8a5a7",
+        "seed": 31549,
+        "oars_added": false
+      }
+    },
+    "24": {
+      "file": "24.png",
+      "id": "original:ship_type:24:lineart_small",
+      "size": [
+        412,
+        232
+      ],
+      "mode": "RGBA",
+      "sha256": "964e0811f8b0c8b1aa5f70b684d5943f7d182e27a38348e7f159a6671b0c5b56",
+      "source": {
+        "file": "art_source/ui/ship_cards/lineart_small/raw/s24_1_s31553.png",
+        "sha256": "7c46718e77acfa7053ed4977a34412b2d386a9f6f23755096dca32d1680df450",
+        "seed": 31553,
+        "oars_added": false
+      }
+    }
+  }
+}

@@ -1,0 +1,503 @@
+{
+ "name": "sail_al",
+ "mode": "route",
+ "hero": 5,
+ "seed": 231,
+ "travel": "sail",
+ "provenance": "航行自然通关（口径 B，#322 第 9 项）：港口之间全部真实航海（港务所补给出港、海上逐步航行、靠港），不传送。推进器只做玩家能做的操作：酒馆招募、港务所补给、造船厂修船/买卖二手船/换乘/装船首像（第 27 步）、海战撤退。成长构造只用已登记字段，逐条写在步骤 construct 的 reason 里。与传送版差异：同盟港构造改为抵港后施加（construct_at=arrival），第 35 步因原版每日按支持度重算港口归属再构造一次。",
+ "policy": {
+  "combat.cargo.ship": -1,
+  "confirm:dos-zh:MESSAGE.DAT:byte:00005BB7": 0,
+  "shipyard.cargo.ship": -1
+ },
+ "expect": {},
+ "steps": [
+  {
+   "at": "town",
+   "port": 2,
+   "building": 2,
+   "expect": [
+    "SNR6:00000044"
+   ],
+   "stage_after": "0.1"
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 8,
+   "expect": [
+    "SNR6:00000234"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 3,
+   "expect": [
+    "SNR6:00000230"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 1,
+   "calendar": {
+    "tick": [
+     24,
+     60
+    ]
+   },
+   "expect": [
+    "SNR6:0000022C"
+   ],
+   "stage_after": "0.2"
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 2,
+   "expect": [
+    "SNR6:00000532"
+   ]
+  },
+  {
+   "at": "sea",
+   "day": 1,
+   "expect": [
+    "SNR6:0000054E"
+   ],
+   "stage_after": "1.0"
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 1,
+   "calendar": {
+    "tick": [
+     24,
+     60
+    ]
+   },
+   "construct": [
+    {
+     "field": "money",
+     "value": 60000,
+     "reason": "1.0 归还投资：酒馆要求现金 >= 1 万、港口与银行要求 >= 2 万，四处共还约 4 万"
+    }
+   ],
+   "expect": [
+    "SNR6:00000664"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 3,
+   "expect": [
+    "SNR6:00000668"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 8,
+   "calendar": {
+    "tick": [
+     24,
+     59
+    ]
+   },
+   "expect": [
+    "SNR6:0000066C"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 2,
+   "calendar": {
+    "tick": [
+     24,
+     59
+    ]
+   },
+   "expect": [
+    "SNR6:00000670"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 0,
+   "expect": [
+    "SNR0:0000005E"
+   ]
+  },
+  {
+   "at": "visit",
+   "port": 2,
+   "building": 1,
+   "answers": {
+    "facility.pub": [
+     2,
+     -1
+    ],
+    "input_number:ui:facility.say.pub.treat_ask": 1
+   }
+  },
+  {
+   "at": "visit",
+   "port": 2,
+   "building": 5,
+   "answers": {
+    "facility.palace": [
+     0,
+     -1
+    ]
+   },
+   "expect": [
+    "SNR0:00001FBF"
+   ],
+   "reroll": 12,
+   "note": "王宫分派委托（SNR0:005A）随机抽种类，本路线后续步骤按 9 号委托（结成同盟港）写，抽到别的就读档隔几天再来（玩家存读档；RC-215：原来这一天抽到 6 号采购献王）",
+   "reroll_via": {
+    "at": "town",
+    "port": 2,
+    "building": 1
+   }
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 0,
+   "construct": [
+    {
+     "field": "world.allied_ports",
+     "value": 15,
+     "reason": "王宫任务 SNR0 9.1（SNR0:00001FBF）要求同盟港比接任务时多 2 个：接任务时 13 个，目标 15 个"
+    }
+   ]
+  },
+  {
+   "at": "visit",
+   "port": 2,
+   "building": 5,
+   "answers": {
+    "facility.palace": [
+     0,
+     -1
+    ]
+   },
+   "expect": [
+    "SNR0:0000213E"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 4,
+   "expect": [
+    "SNR6:00000688"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 0,
+   "expect": [
+    "SNR6:0000068C"
+   ],
+   "stage_after": "1.1"
+  },
+  {
+   "at": "visit",
+   "port": 2,
+   "building": 5,
+   "answers": {
+    "facility.palace": [
+     0,
+     -1
+    ]
+   },
+   "expect": [
+    "SNR6:00000DBA"
+   ],
+   "stage_after": "2.0"
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 0,
+   "construct": [
+    {
+     "field": "money",
+     "value": 1000000,
+     "reason": "2.0 写 flag_0（SNR6:00000F8E）要求现金 >= 100 万（ea 取现金/1 万 >= 100）"
+    }
+   ],
+   "expect": [
+    "SNR6:00000F8E"
+   ]
+  },
+  {
+   "at": "wait",
+   "days": 60
+  },
+  {
+   "at": "sea",
+   "day": 1,
+   "expect": [
+    "SNR6:00000F96"
+   ],
+   "stage_after": "2.1"
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 1,
+   "expect": [
+    "SNR6:000010D5"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 3,
+   "expect": [
+    "SNR6:000010D9"
+   ],
+   "stage_after": "2.2"
+  },
+  {
+   "at": "battle",
+   "fleet_slot": 10,
+   "initiator": "enemy",
+   "tactic": "retreat",
+   "expect": [
+    "SNR6:0000138E"
+   ],
+   "stage_after": "2.3"
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 1,
+   "expect": [
+    "SNR6:00001433"
+   ]
+  },
+  {
+   "at": "sea",
+   "day": 5,
+   "expect": [
+    "SNR6:0000145F"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 1,
+   "expect": [
+    "SNR6:00001433"
+   ],
+   "stage_after": "2.4"
+  },
+  {
+   "at": "visit",
+   "port": 2,
+   "building": 2,
+   "answers": {
+    "facility.shipyard": [
+     1,
+     3,
+     1,
+     4,
+     -1
+    ],
+    "shipyard.used": [
+     "stock_best",
+     "stock_best",
+     -1
+    ],
+    "input_name:ui:fleet.ship_name": "Maria",
+    "shipyard.sell.ship": [
+     4696,
+     -1
+    ],
+    "shipyard.sell.flagship": [
+     "ship_best"
+    ],
+    "shipyard.remodel": [
+     0,
+     -1
+    ],
+    "shipyard.remodel.ship": [
+     "ship_best",
+     -1
+    ],
+    "shipyard.figurehead": [
+     8,
+     -1
+    ]
+   },
+   "note": "推进器策略（主导 A）：2 号港（伊斯坦布尔）造船厂买二手 11 型（载重 600、耐久 70、防暴风），卖掉开局 5 型小旗舰并让主角改乘 11 型；副官空出后再买 20 型（载重 950、耐久 90）；旗舰装 8 级船首像（500×64=32000）压低暴风准入。单船 70 空舱的食水只够约 11 天，去 76 号港要跨好望角。二手船改为按库存现货选最结实的（stock_best：耐久最高、同耐久取载重大），主角改乘与改装都选载重最大的船（ship_best）：原写死槽号 0、1 在 RC-435（bcf24cd7e，近窗 NPC 航速改用提督数值）后随机取用顺序变了、选到别的船型；RC-326（#1802）起普通港进港时按三港 LRU 维护二手库存（命中沿用、未命中才重新生成），库存随前面的航程而变；本次运行 2 号港（伊斯坦布尔）现货为 5、9、9、12、12 型，没有 11、20 型，按型号也买不到"
+  },
+  {
+   "at": "town",
+   "port": 76,
+   "building": 1,
+   "expect": [
+    "SNR6:000015C4"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 1,
+   "expect": [
+    "SNR6:00001598"
+   ],
+   "stage_after": "3.0"
+  },
+  {
+   "at": "town",
+   "port": 13,
+   "building": 3,
+   "construct": [
+    {
+     "field": "world.allied_ports",
+     "value": 30,
+     "reason": "3.0 SNR6:193E（1AB4..1AE3）要求国籍2的港口数 >= 30；原版每日按支持度重算港口归属（daily.support），航行途中构造的归属当晚即被改回，故抵港后再构造（construct_at=arrival）"
+    }
+   ],
+   "expect": [
+    "SNR6:0000193E"
+   ],
+   "construct_at": "arrival"
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 8,
+   "expect": [
+    "SNR6:0000191A"
+   ],
+   "stage_after": "3.1"
+  },
+  {
+   "at": "town",
+   "port": 13,
+   "building": 8,
+   "answers": {
+    "confirm:dos-zh:SNR6.MES:byte:00006897": 0
+   },
+   "expect": [
+    "SNR6:00001B13"
+   ],
+   "stage_after": "4.0"
+  },
+  {
+   "at": "visit",
+   "port": 2,
+   "building": 5,
+   "answers": {
+    "facility.palace": [
+     0,
+     -1
+    ]
+   },
+   "expect": [
+    "SNR6:000022D9"
+   ],
+   "stage_after": "5.0"
+  },
+  {
+   "at": "town",
+   "port": 3,
+   "building": 3,
+   "construct": [
+    {
+     "field": "hero_fame.trade",
+     "value": 40000,
+     "reason": "5.0 SNR6:2545（26A2..26A9）与 2541（2627..262E）都要求贸易名声 >= 40000；2545 先置 flag_0，2541 再要求所在港国籍为 2"
+    }
+   ],
+   "expect": [
+    "SNR6:00002545"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 3,
+   "building": 1,
+   "expect": [
+    "SNR6:00002541"
+   ],
+   "stage_after": "5.1",
+   "construct_at": "arrival",
+   "construct": [
+    {
+     "field": "world.allied_ports",
+     "value": 30,
+     "reason": "5.0 SNR6:2541（2627..262E）要求所在港 3 号国籍为 2；原版每日按支持度重算港口归属（daily.support），步骤 30 构造的同盟港在航行中已被改回，故抵港后再构造（按港口序号改归属，3 号港居首）"
+    }
+   ]
+  },
+  {
+   "at": "town",
+   "port": 76,
+   "building": 1,
+   "expect": [
+    "SNR6:0000272A"
+   ],
+   "stage_after": "5.2"
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 1,
+   "expect": [
+    "SNR6:000028D9"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 13,
+   "building": 8,
+   "construct": [
+    {
+     "field": "money",
+     "value": 10000000,
+     "reason": "5.2 SNR6:2901 首次（2AF3..2B45）：EA=现金/10000 记为v0，目标v21=min(v0+500,10000)并置flag_1；先定为1000万使目标=1500"
+    }
+   ],
+   "expect": [
+    "SNR6:00002901"
+   ]
+  },
+  {
+   "at": "town",
+   "port": 13,
+   "building": 8,
+   "construct": [
+    {
+     "field": "money",
+     "value": 15000000,
+     "reason": "5.2 SNR6:2901 再次（2B64..2B68）：要求现金/10000 >= v21=1500，即比首次多500万"
+    }
+   ],
+   "expect": [
+    "SNR6:00002901"
+   ],
+   "stage_after": "5.3"
+  },
+  {
+   "at": "town",
+   "port": 2,
+   "building": 1,
+   "expect": [
+    "SNR6:00002C83"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,354 @@
+{
+  "source_sha256": "5854c3fc79c53e7cdb7c6ed70ed5eb01d251786a886060c6846d468453a499bc",
+  "ranges": [
+    0,
+    3,
+    2,
+    2,
+    5,
+    5,
+    2,
+    5
+  ],
+  "strengths": [
+    0,
+    20,
+    14,
+    10,
+    10,
+    4,
+    4,
+    20
+  ],
+  "kind": "static_numeric_tables_except_explicitly_derived_fields",
+  "neighbors": [
+    [
+      0,
+      -1,
+      -1
+    ],
+    [
+      1,
+      -1,
+      0
+    ],
+    [
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      -1,
+      0,
+      1
+    ],
+    [
+      -1,
+      -1,
+      0
+    ]
+  ],
+  "neighbors_offset": 290646,
+  "r19": {
+    "table_offset": 80258,
+    "targets": [
+      80296,
+      80296,
+      80296,
+      80296,
+      80302,
+      80302,
+      80302,
+      80302,
+      80308,
+      80308,
+      80308,
+      80308,
+      80314,
+      80314,
+      80320,
+      80320,
+      80326,
+      80326,
+      80332
+    ],
+    "masks": [
+      1,
+      1,
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      5,
+      5,
+      6,
+      6,
+      7
+    ]
+  },
+  "r7": {
+    "table_offset": 80362,
+    "targets": [
+      80376,
+      80376,
+      80382,
+      80382,
+      80388,
+      80388,
+      80394
+    ],
+    "masks": [
+      3,
+      3,
+      5,
+      5,
+      6,
+      6,
+      7
+    ]
+  },
+  "ai16": {
+    "table_offset": 286694,
+    "pointer_kind": "far16_offset_segment",
+    "targets": [
+      62334,
+      62334,
+      62277,
+      62277,
+      61960,
+      61960,
+      61927,
+      61927,
+      61385,
+      61385,
+      61385,
+      61385,
+      61385,
+      61385,
+      61385,
+      61385
+    ]
+  },
+  "wind": {
+    "kind": "formula_derived_not_static_table",
+    "weights": [
+      1,
+      2,
+      3,
+      4,
+      3,
+      2
+    ],
+    "function_start": 82466,
+    "function_end_exclusive": 82570,
+    "strength_roll": 82473,
+    "strength_write": 82478,
+    "direction_roll": 82486,
+    "direction_multiply": 82492,
+    "direction_divide": 82499,
+    "direction_write": 82503,
+    "weights_write": 82555,
+    "function_sha256": "9839e33bdbe9493786b6fc5760e6ea061ac22be1f8e39e6926c63f4f6a238275",
+    "formula": "strength=1+R8; direction=(R8*5)//7; weights[(direction+i)%6]=i+1 if i<=3 else 7-i"
+  },
+  "cannon_subpaths": {
+    "kind": "observed_rng_segment_with_explicit_synthetic_damage_inputs",
+    "requested_25_10_5_3": "absent_from_all_eight_retained_chains",
+    "inputs": {
+      "crew": 2,
+      "combat_share": 100,
+      "cannons": 2,
+      "firepower": 1,
+      "leadership": 100,
+      "battle_level": 100,
+      "swordplay": 70,
+      "own_battle_level": 10,
+      "gunnery": true
+    },
+    "cases": [
+      {
+        "source_case": "WIN:multiround:8:42",
+        "draw_index": 21,
+        "draws": [
+          {
+            "bound": 35,
+            "before": 2522080203,
+            "after": 1260521384,
+            "value": 19
+          },
+          {
+            "bound": 5,
+            "before": 1260521384,
+            "after": 4022510273,
+            "value": 0
+          },
+          {
+            "bound": 5,
+            "before": 4022510273,
+            "after": 1169967718,
+            "value": 2
+          },
+          {
+            "bound": 3,
+            "before": 1169967718,
+            "after": 2159735207,
+            "value": 0
+          }
+        ],
+        "initial_seed": 2522080203,
+        "final_seed": 2159735207,
+        "damage": 1,
+        "target_crew": 100
+      },
+      {
+        "source_case": "WIN:multiround:8:7",
+        "draw_index": 26,
+        "draws": [
+          {
+            "bound": 35,
+            "before": 2020103049,
+            "after": 1926594446,
+            "value": 32
+          },
+          {
+            "bound": 5,
+            "before": 1926594446,
+            "after": 2811806639,
+            "value": 1
+          },
+          {
+            "bound": 5,
+            "before": 2811806639,
+            "after": 2953106364,
+            "value": 2
+          },
+          {
+            "bound": 3,
+            "before": 2953106364,
+            "after": 3925450565,
+            "value": 0
+          }
+        ],
+        "initial_seed": 2020103049,
+        "final_seed": 3925450565,
+        "damage": 1,
+        "target_crew": 100
+      },
+      {
+        "source_case": "WIN:multiround:9:42",
+        "draw_index": 74,
+        "draws": [
+          {
+            "bound": 35,
+            "before": 3523406153,
+            "after": 1170719310,
+            "value": 13
+          },
+          {
+            "bound": 5,
+            "before": 1170719310,
+            "after": 2845159279,
+            "value": 0
+          },
+          {
+            "bound": 5,
+            "before": 2845159279,
+            "after": 2936648828,
+            "value": 1
+          },
+          {
+            "bound": 3,
+            "before": 2936648828,
+            "after": 2416431365,
+            "value": 2
+          }
+        ],
+        "initial_seed": 3523406153,
+        "final_seed": 2416431365,
+        "damage": 1,
+        "target_crew": 98
+      },
+      {
+        "source_case": "WIN:multiround:9:7",
+        "draw_index": 24,
+        "draws": [
+          {
+            "bound": 35,
+            "before": 2953106364,
+            "after": 3925450565,
+            "value": 4
+          },
+          {
+            "bound": 5,
+            "before": 3925450565,
+            "after": 1647183514,
+            "value": 4
+          },
+          {
+            "bound": 5,
+            "before": 1647183514,
+            "after": 146271179,
+            "value": 1
+          },
+          {
+            "bound": 3,
+            "before": 146271179,
+            "after": 2854842280,
+            "value": 2
+          }
+        ],
+        "initial_seed": 2953106364,
+        "final_seed": 2854842280,
+        "damage": 1,
+        "target_crew": 98
+      },
+      {
+        "source_case": "WIN:multiround:9:7",
+        "draw_index": 38,
+        "draws": [
+          {
+            "bound": 35,
+            "before": 1986455614,
+            "after": 579335839,
+            "value": 19
+          },
+          {
+            "bound": 5,
+            "before": 579335839,
+            "after": 1057137644,
+            "value": 0
+          },
+          {
+            "bound": 5,
+            "before": 1057137644,
+            "after": 1452925877,
+            "value": 4
+          },
+          {
+            "bound": 3,
+            "before": 1452925877,
+            "after": 3588573770,
+            "value": 2
+          }
+        ],
+        "initial_seed": 1986455614,
+        "final_seed": 3588573770,
+        "damage": 1,
+        "target_crew": 98
+      }
+    ]
+  }
+}

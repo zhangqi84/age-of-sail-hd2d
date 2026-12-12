@@ -1,0 +1,383 @@
+{
+  "spec": "docs/art/ui-hd2d.md §6.6.1",
+  "path_basis": "manifest_directory",
+  "decision": "用户 2026-11-16 定：造船厂等羊皮纸界面的船图改用墨线稿（透明底，未入库时退回横版彩图 :card）",
+  "generator": "art_source/ui/ship_cards/lineart.py",
+  "assets": {
+    "0": {
+      "file": "0.png",
+      "id": "original:ship_type:0:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "3d859681adbb324e6dc9fdfea0e74f47127ca62fd0dcb2429dc722d6775e6d82",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship0_lineart_a_s30300.png",
+        "sha256": "2cda83582a1127d6949e1bb60a600d79001c945b12bad5c69db0624445759d43",
+        "seed": 30300
+      }
+    },
+    "1": {
+      "file": "1.png",
+      "id": "original:ship_type:1:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "e24623d90b179f7140ca365660a058896710d8b66660b84e19bfa341d8502411",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship1_lineart_a_s30310.png",
+        "sha256": "878b81b9b8cd9e99d191c2e70c9d4b4f590629486cfcd414b91f419fc8958fe7",
+        "seed": 30310
+      }
+    },
+    "2": {
+      "file": "2.png",
+      "id": "original:ship_type:2:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "c0bfdafb18f08c29ccbe0024625268461394d9e2b67b4844659bf8299127c641",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship2_lineart_a_s30320.png",
+        "sha256": "1547819ad47017d79a1e355a9965b9d5d1e0cae2b78a271466dbec74fcb562dd",
+        "seed": 30320
+      }
+    },
+    "3": {
+      "file": "3.png",
+      "id": "original:ship_type:3:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "866b657e782bc9d07e5c5985123cb721c085eee4835f5410221f10d99b287d4a",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship3_lineart_a_s30330.png",
+        "sha256": "af68906af0c492a6e6ea8465a12ca521007645e6a9474301ace7c8a3e75ff57b",
+        "seed": 30330
+      }
+    },
+    "4": {
+      "file": "4.png",
+      "id": "original:ship_type:4:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "aa6f96e78521e59c2b0415b6aa8971ca99e473a45ad9df5f0e486aaec8ab6f11",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship4_lineart_a_s30340.png",
+        "sha256": "20df13b71d3a14b52949c8175fd35e26398195147a1863346b3f22d4526ffcb4",
+        "seed": 30340
+      }
+    },
+    "5": {
+      "file": "5.png",
+      "id": "original:ship_type:5:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "37950937e4e1dda427f0fb803aec916265b04f963a99415106836d86701f4ae6",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship5_lineart_a_s30350.png",
+        "sha256": "3206a0aaecc0dc0281875be56dadcb613f8f5be96f91ae81a024ce804d9a8083",
+        "seed": 30350
+      }
+    },
+    "6": {
+      "file": "6.png",
+      "id": "original:ship_type:6:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "48201b9051d390a2fb0330c6575fee0ba251f3c61bb3e566f1b67c84cee82e2d",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship6_lineart_a_s30360.png",
+        "sha256": "361c9daa4d593582b4bd51cb283161cb79ff0cf46d62d2f1e0c6d5e7feb43578",
+        "seed": 30360
+      }
+    },
+    "7": {
+      "file": "7.png",
+      "id": "original:ship_type:7:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "f677e7a9f417b3383f8cb3bb7fa3d9ac7a8d57391f50e33557864bce60abe3a2",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship7_lineart_a_s30370.png",
+        "sha256": "e25c8687526ba3e64b7e2e8898f89eba825b0d553286b9c00314452b43e42f50",
+        "seed": 30370
+      }
+    },
+    "8": {
+      "file": "8.png",
+      "id": "original:ship_type:8:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "6df3ffb218b548a822370c1fa361b6d19a7688a97335adcaf602ba70402eca69",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship8_lineart_a_s30380.png",
+        "sha256": "df0374f0bcffa8fc071543ddc00d3d77261e2d117c78c09c01791635175af0ad",
+        "seed": 30380
+      }
+    },
+    "9": {
+      "file": "9.png",
+      "id": "original:ship_type:9:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "1b9ff8f0d34a5fba1ed412af4c3fb4dd41a27e8c4263d295f5ea812142369203",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship9_lineart_a_s30390.png",
+        "sha256": "269afedd30829459dd4cc7644b32de6f754e051eca5afbc77743c5561c5cd2b9",
+        "seed": 30390
+      }
+    },
+    "10": {
+      "file": "10.png",
+      "id": "original:ship_type:10:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "a67c659ea49f7be251f12f9d9c7e67cdf953fed57318f3d89182295791222410",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship10_lineart_a_s30400.png",
+        "sha256": "d0cf3bd554da5df2b8551a4da73bb415e01e778420658add2f92b272118d4dbd",
+        "seed": 30400
+      }
+    },
+    "11": {
+      "file": "11.png",
+      "id": "original:ship_type:11:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "b952519277898fef571ebe2be01e9ab4e6fed2452e4af3e903aca7baa3ce1cee",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship11_lineart_a_s30410.png",
+        "sha256": "5b8c019b36f82ef23fcd72c3e8eda61da4957f4ebaa2edc697641cd4cd45eccb",
+        "seed": 30410
+      }
+    },
+    "12": {
+      "file": "12.png",
+      "id": "original:ship_type:12:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "7f04c5025e1328ae9dcbd33493b7e5271af3df89f7827db9cb742ea5f13befb9",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship12_lineart_a_s30420.png",
+        "sha256": "49d0302aeca1b83647c4bcd7c81a68b39ad46050929bef07146657660d7e3427",
+        "seed": 30420
+      }
+    },
+    "13": {
+      "file": "13.png",
+      "id": "original:ship_type:13:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "2b827980f73319f7fa15fd6b5e39914318867064aaf679b2b91525189746be73",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship13_lineart_a_s30430.png",
+        "sha256": "f5ca1ce3cc54c6389587319f94272ad57901e34a2d8121b07e9dd99820b20e77",
+        "seed": 30430
+      }
+    },
+    "14": {
+      "file": "14.png",
+      "id": "original:ship_type:14:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "e5b980d0210bd54bb592d7e21f4a25d800e9a7f13fa01a066a010537254e235a",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship14_lineart_a_s30440.png",
+        "sha256": "8a8d6ac44514405d145f37214d3f24872a8a7d7db59ed165ba52678d2e268d6f",
+        "seed": 30440
+      }
+    },
+    "15": {
+      "file": "15.png",
+      "id": "original:ship_type:15:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "2ed6a46faec8c35aeac3e443846d5ae8b3051c788785b6bd0d04e55df2f846c0",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship15_lineart_a_s30450.png",
+        "sha256": "fe79a3aea069ef6e7d35bbb4e6e9795f9d45f28e6cb8429b9ca5c94c24c41432",
+        "seed": 30450
+      }
+    },
+    "16": {
+      "file": "16.png",
+      "id": "original:ship_type:16:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "a244a2c832a8d00ea25924360a230706047efaed4d2db37bf7ac30bde2d3cde9",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship16_lineart_a_s30460.png",
+        "sha256": "620548e5ebdeb6405feab697b991de369fe78b87667b87112142a393fdf3ae6a",
+        "seed": 30460
+      }
+    },
+    "17": {
+      "file": "17.png",
+      "id": "original:ship_type:17:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "c5f0dcc03fa826a38083c1ab8faa99c68f1e1c5a4fd2b05ae9ae048a8c87a2e1",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship17_lineart_a_s30470.png",
+        "sha256": "22f57aa644806fd64fea4a65b8e14d85829e6506729000d0addbecdfc803dd39",
+        "seed": 30470
+      }
+    },
+    "18": {
+      "file": "18.png",
+      "id": "original:ship_type:18:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "4aa8cfafee1fde77d53aaa24a56d4aeffe97e76c8e417e63bb39c170d6566c9b",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship18_lineart_a_s30480.png",
+        "sha256": "6c6e767475bd5ec3fd100805e28150b7ad357ff19bd71354a030f242632cc3c5",
+        "seed": 30480
+      }
+    },
+    "19": {
+      "file": "19.png",
+      "id": "original:ship_type:19:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "8108f9f13604e97f21a33bbb2d67b98b9df098fed7abf4cdbe67b6a2ee9f6792",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship19_lineart_a_s30490.png",
+        "sha256": "a15c232d265f4d14ca170e40a271b5b944dfe2f837d967224597e4b16c37d0fd",
+        "seed": 30490
+      }
+    },
+    "20": {
+      "file": "20.png",
+      "id": "original:ship_type:20:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "8f0b5b728cd0828e46b01f581060ad629ec949cbae8670a2ea07a3665cc2cf68",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship20_lineart_a_s30500.png",
+        "sha256": "01e2cb9259eb9344347e976e62feb4030b0f7421d0cf2cadd17346868b73405e",
+        "seed": 30500
+      }
+    },
+    "21": {
+      "file": "21.png",
+      "id": "original:ship_type:21:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "2cb6c18ce91b77e0eca3c5e4f54969431095a06a62546fe4e37bd7d6e34462aa",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship21_lineart_a_s30510.png",
+        "sha256": "572d926387a6e4a624a905842f81df5864428997c74c035342edd24739f1e270",
+        "seed": 30510
+      }
+    },
+    "22": {
+      "file": "22.png",
+      "id": "original:ship_type:22:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "56745dbca8bb10fb4e31ad0d979531bc87284e2094d77add7a4c00dfda4b19eb",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship22_lineart_a_s30520.png",
+        "sha256": "ca2c382192d022ecefeafaae1192013995b4f3b5824a481b76b86157947a48f8",
+        "seed": 30520
+      }
+    },
+    "23": {
+      "file": "23.png",
+      "id": "original:ship_type:23:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "b42b940a75607f4a4ff729d826be696da496983372d06551a5bd4bb1155c12cf",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship23_lineart_a_s30530.png",
+        "sha256": "d6f9a2fe7946cab1c26159d504abdba83e66023a54b6630b8d378fc7d860cb50",
+        "seed": 30530
+      }
+    },
+    "24": {
+      "file": "24.png",
+      "id": "original:ship_type:24:lineart",
+      "size": [
+        768,
+        432
+      ],
+      "mode": "RGBA",
+      "sha256": "a0e88d1830c3c5b06cb771b8d2a51704759a976a30df472678c2ef9d4ac5f737",
+      "source": {
+        "file": "art_source/ui/ship_cards/raw/ship24_lineart_a_s30540.png",
+        "sha256": "adaa19467c3a54011744a3300d6abeb5751ef4875f79372a64e7e635b8c5978b",
+        "seed": 30540
+      }
+    }
+  }
+}

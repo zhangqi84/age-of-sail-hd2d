@@ -1,0 +1,180 @@
+{
+  "_comment": "海上 C 版侧栏四个大图标（icon_lg.command.*）按定稿 sea_c.png 重画：a、b 黄铜，c、d 保留定稿配色，12420 起。由 art_source/ui/hd2d/icons/make_jobs.py --lgc 生成。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "style": "This is an RGBA format image with transparency. A single small game UI icon for a historical Age of Sail JRPG in the style of Octopath Traveler menus: one object cast in polished brass, embossed relief with strong volume, light from the upper left, bright gold highlights and deep brown shadows in the recesses, a clean dark brown outline, bold simple silhouette that stays readable when shrunk to 48 pixels, centered, filling most of the canvas. No round medallion or coin base unless asked, no frame, no text, no letters, no numbers, no background, no ground, no shadow. The image has an alpha channel and a transparent background.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "icon_command_lg_info_a",
+      "params": {
+        "seed": 12420,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_info.png"
+        ],
+        "prompt": "The icon shows an open book lying flat, with cream pages and a leather cover, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object."
+      }
+    },
+    {
+      "id": "icon_command_lg_info_b",
+      "params": {
+        "seed": 12421,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_info.png"
+        ],
+        "prompt": "The icon shows an open book lying flat, with cream pages and a leather cover, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object."
+      }
+    },
+    {
+      "id": "icon_command_lg_info_c",
+      "params": {
+        "seed": 12422,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_info.png"
+        ],
+        "prompt": "The icon shows an open book lying flat, with cream pages and a leather cover, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object.",
+        "style": "This is an RGBA format image with transparency. A single small game UI icon for a historical Age of Sail JRPG in the style of Octopath Traveler menus: one object painted in rich natural colors like image 1, with strong volume, light from the upper left, a clean dark brown outline, bold simple silhouette that stays readable when shrunk to 48 pixels, centered, filling most of the canvas. No round medallion or coin base unless asked, no frame, no text, no letters, no numbers, no background, no ground, no shadow. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "icon_command_lg_info_d",
+      "params": {
+        "seed": 12423,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_info.png"
+        ],
+        "prompt": "The icon shows an open book lying flat, with cream pages and a leather cover, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object.",
+        "style": "This is an RGBA format image with transparency. A single small game UI icon for a historical Age of Sail JRPG in the style of Octopath Traveler menus: one object painted in rich natural colors like image 1, with strong volume, light from the upper left, a clean dark brown outline, bold simple silhouette that stays readable when shrunk to 48 pixels, centered, filling most of the canvas. No round medallion or coin base unless asked, no frame, no text, no letters, no numbers, no background, no ground, no shadow. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "icon_command_lg_personnel_a",
+      "params": {
+        "seed": 12424,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_personnel.png"
+        ],
+        "prompt": "The icon shows two young sailors side by side, head and shoulders, wearing flat caps, three-quarter view, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object."
+      }
+    },
+    {
+      "id": "icon_command_lg_personnel_b",
+      "params": {
+        "seed": 12425,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_personnel.png"
+        ],
+        "prompt": "The icon shows two young sailors side by side, head and shoulders, wearing flat caps, three-quarter view, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object."
+      }
+    },
+    {
+      "id": "icon_command_lg_personnel_c",
+      "params": {
+        "seed": 12426,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_personnel.png"
+        ],
+        "prompt": "The icon shows two young sailors side by side, head and shoulders, wearing flat caps, three-quarter view, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object.",
+        "style": "This is an RGBA format image with transparency. A single small game UI icon for a historical Age of Sail JRPG in the style of Octopath Traveler menus: one object painted in rich natural colors like image 1, with strong volume, light from the upper left, a clean dark brown outline, bold simple silhouette that stays readable when shrunk to 48 pixels, centered, filling most of the canvas. No round medallion or coin base unless asked, no frame, no text, no letters, no numbers, no background, no ground, no shadow. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "icon_command_lg_personnel_d",
+      "params": {
+        "seed": 12427,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_personnel.png"
+        ],
+        "prompt": "The icon shows two young sailors side by side, head and shoulders, wearing flat caps, three-quarter view, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object.",
+        "style": "This is an RGBA format image with transparency. A single small game UI icon for a historical Age of Sail JRPG in the style of Octopath Traveler menus: one object painted in rich natural colors like image 1, with strong volume, light from the upper left, a clean dark brown outline, bold simple silhouette that stays readable when shrunk to 48 pixels, centered, filling most of the canvas. No round medallion or coin base unless asked, no frame, no text, no letters, no numbers, no background, no ground, no shadow. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "icon_command_lg_order_a",
+      "params": {
+        "seed": 12428,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_order.png"
+        ],
+        "prompt": "The icon shows a ship's bell hanging from a small loop on top, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object."
+      }
+    },
+    {
+      "id": "icon_command_lg_order_b",
+      "params": {
+        "seed": 12429,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_order.png"
+        ],
+        "prompt": "The icon shows a ship's bell hanging from a small loop on top, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object."
+      }
+    },
+    {
+      "id": "icon_command_lg_order_c",
+      "params": {
+        "seed": 12430,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_order.png"
+        ],
+        "prompt": "The icon shows a ship's bell hanging from a small loop on top, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object.",
+        "style": "This is an RGBA format image with transparency. A single small game UI icon for a historical Age of Sail JRPG in the style of Octopath Traveler menus: one object painted in rich natural colors like image 1, with strong volume, light from the upper left, a clean dark brown outline, bold simple silhouette that stays readable when shrunk to 48 pixels, centered, filling most of the canvas. No round medallion or coin base unless asked, no frame, no text, no letters, no numbers, no background, no ground, no shadow. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "icon_command_lg_order_d",
+      "params": {
+        "seed": 12431,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_order.png"
+        ],
+        "prompt": "The icon shows a ship's bell hanging from a small loop on top, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object.",
+        "style": "This is an RGBA format image with transparency. A single small game UI icon for a historical Age of Sail JRPG in the style of Octopath Traveler menus: one object painted in rich natural colors like image 1, with strong volume, light from the upper left, a clean dark brown outline, bold simple silhouette that stays readable when shrunk to 48 pixels, centered, filling most of the canvas. No round medallion or coin base unless asked, no frame, no text, no letters, no numbers, no background, no ground, no shadow. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "icon_command_lg_sail_a",
+      "params": {
+        "seed": 12432,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_sail.png"
+        ],
+        "prompt": "The icon shows a ship's steering wheel with eight spoke handles, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object."
+      }
+    },
+    {
+      "id": "icon_command_lg_sail_b",
+      "params": {
+        "seed": 12433,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_sail.png"
+        ],
+        "prompt": "The icon shows a ship's steering wheel with eight spoke handles, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object."
+      }
+    },
+    {
+      "id": "icon_command_lg_sail_c",
+      "params": {
+        "seed": 12434,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_sail.png"
+        ],
+        "prompt": "The icon shows a ship's steering wheel with eight spoke handles, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object.",
+        "style": "This is an RGBA format image with transparency. A single small game UI icon for a historical Age of Sail JRPG in the style of Octopath Traveler menus: one object painted in rich natural colors like image 1, with strong volume, light from the upper left, a clean dark brown outline, bold simple silhouette that stays readable when shrunk to 48 pixels, centered, filling most of the canvas. No round medallion or coin base unless asked, no frame, no text, no letters, no numbers, no background, no ground, no shadow. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "icon_command_lg_sail_d",
+      "params": {
+        "seed": 12435,
+        "refs": [
+          "art_source/ui/hd2d/icons/ref/sea_c_command_sail.png"
+        ],
+        "prompt": "The icon shows a ship's steering wheel with eight spoke handles, following the design of the object in image 1. The object floats on its own: absolutely no circular plate, coin, medallion or badge behind it, no letters. Absolutely no round disc, plate, coin, medallion, badge or frame behind or around the object.",
+        "style": "This is an RGBA format image with transparency. A single small game UI icon for a historical Age of Sail JRPG in the style of Octopath Traveler menus: one object painted in rich natural colors like image 1, with strong volume, light from the upper left, a clean dark brown outline, bold simple silhouette that stays readable when shrunk to 48 pixels, centered, filling most of the canvas. No round medallion or coin base unless asked, no frame, no text, no letters, no numbers, no background, no ground, no shadow. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

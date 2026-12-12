@@ -1,0 +1,560 @@
+{
+ "_comment": "HD-2D 海上全球推广效果图（用户 2026-10-20：每类地貌先出效果图，再在引擎里逐块追平）。图 1 为该海域原版海上截图，图 2 为 S1 选定效果图 A0 作画风锚点。由 art_source/hd2d/sea/world/mock_jobs.py 生成；种子段 9600–9799（主导分配）。",
+ "defaults": {
+  "steps": 40,
+  "width": 1920,
+  "height": 1088
+ },
+ "jobs": [
+  {
+   "id": "world_lay_boreal_0",
+   "params": {
+    "seed": 9680,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/boreal_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as a Norwegian fjord coast: steep dark rocky cliffs and narrow deep-blue fjords, dense dark green conifer forest (spruce and pine, pointed tree crowns) on the slopes, snow-capped grey granite mountain peaks, small rocky skerries, a cooler and slightly desaturated northern light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_boreal_1",
+   "params": {
+    "seed": 9681,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/boreal_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as a Norwegian fjord coast: steep dark rocky cliffs and narrow deep-blue fjords, dense dark green conifer forest (spruce and pine, pointed tree crowns) on the slopes, snow-capped grey granite mountain peaks, small rocky skerries, a cooler and slightly desaturated northern light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_boreal_2",
+   "params": {
+    "seed": 9682,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/boreal_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as a Norwegian fjord coast: steep dark rocky cliffs and narrow deep-blue fjords, dense dark green conifer forest (spruce and pine, pointed tree crowns) on the slopes, snow-capped grey granite mountain peaks, small rocky skerries, a cooler and slightly desaturated northern light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_boreal_4",
+   "params": {
+    "seed": 9683,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/boreal_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as a Norwegian fjord coast: steep dark rocky cliffs and narrow deep-blue fjords, dense dark green conifer forest (spruce and pine, pointed tree crowns) on the slopes, snow-capped grey granite mountain peaks, small rocky skerries, a cooler and slightly desaturated northern light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_lay_boreal_5",
+   "params": {
+    "seed": 9684,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/boreal_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as a Norwegian fjord coast: steep dark rocky cliffs and narrow deep-blue fjords, dense dark green conifer forest (spruce and pine, pointed tree crowns) on the slopes, snow-capped grey granite mountain peaks, small rocky skerries, a cooler and slightly desaturated northern light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Slightly more stylised and toy-like, chunky hand-crafted diorama pieces."
+   }
+  },
+  {
+   "id": "world_lay_arctic_0",
+   "params": {
+    "seed": 9685,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/arctic_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Arctic Ocean edge: a dark steel-blue polar sea, a broken white pack-ice shelf with cracked ice floes and small icebergs drifting in the water, snow-covered tundra coast with grey rocks, pale cold sunlight and a faint mist. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_arctic_1",
+   "params": {
+    "seed": 9686,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/arctic_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Arctic Ocean edge: a dark steel-blue polar sea, a broken white pack-ice shelf with cracked ice floes and small icebergs drifting in the water, snow-covered tundra coast with grey rocks, pale cold sunlight and a faint mist. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_arctic_2",
+   "params": {
+    "seed": 9687,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/arctic_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Arctic Ocean edge: a dark steel-blue polar sea, a broken white pack-ice shelf with cracked ice floes and small icebergs drifting in the water, snow-covered tundra coast with grey rocks, pale cold sunlight and a faint mist. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_arctic_4",
+   "params": {
+    "seed": 9688,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/arctic_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Arctic Ocean edge: a dark steel-blue polar sea, a broken white pack-ice shelf with cracked ice floes and small icebergs drifting in the water, snow-covered tundra coast with grey rocks, pale cold sunlight and a faint mist. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_lay_arctic_5",
+   "params": {
+    "seed": 9689,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/arctic_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Arctic Ocean edge: a dark steel-blue polar sea, a broken white pack-ice shelf with cracked ice floes and small icebergs drifting in the water, snow-covered tundra coast with grey rocks, pale cold sunlight and a faint mist. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Slightly more stylised and toy-like, chunky hand-crafted diorama pieces."
+   }
+  },
+  {
+   "id": "world_lay_desert_0",
+   "params": {
+    "seed": 9690,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/desert_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Persian Gulf desert coast: warm golden sand dunes with soft ripples, rocky ochre plateaus and low eroded mesas, a few clusters of date palms at small oases, bright turquoise shallow water along the sandy shore, hot bright sunlight. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_desert_1",
+   "params": {
+    "seed": 9691,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/desert_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Persian Gulf desert coast: warm golden sand dunes with soft ripples, rocky ochre plateaus and low eroded mesas, a few clusters of date palms at small oases, bright turquoise shallow water along the sandy shore, hot bright sunlight. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_desert_2",
+   "params": {
+    "seed": 9692,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/desert_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Persian Gulf desert coast: warm golden sand dunes with soft ripples, rocky ochre plateaus and low eroded mesas, a few clusters of date palms at small oases, bright turquoise shallow water along the sandy shore, hot bright sunlight. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_desert_4",
+   "params": {
+    "seed": 9693,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/desert_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Persian Gulf desert coast: warm golden sand dunes with soft ripples, rocky ochre plateaus and low eroded mesas, a few clusters of date palms at small oases, bright turquoise shallow water along the sandy shore, hot bright sunlight. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_lay_desert_5",
+   "params": {
+    "seed": 9694,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/desert_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Persian Gulf desert coast: warm golden sand dunes with soft ripples, rocky ochre plateaus and low eroded mesas, a few clusters of date palms at small oases, bright turquoise shallow water along the sandy shore, hot bright sunlight. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Slightly more stylised and toy-like, chunky hand-crafted diorama pieces."
+   }
+  },
+  {
+   "id": "world_lay_w_africa_0",
+   "params": {
+    "seed": 9695,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/w_africa_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Gulf of Guinea tropical coast: very dense lush rainforest with huge round broadleaf tree crowns in many shades of green, tall palms along a golden sandy beach, mangroves at a muddy river mouth, warm humid light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_w_africa_1",
+   "params": {
+    "seed": 9696,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/w_africa_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Gulf of Guinea tropical coast: very dense lush rainforest with huge round broadleaf tree crowns in many shades of green, tall palms along a golden sandy beach, mangroves at a muddy river mouth, warm humid light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_w_africa_2",
+   "params": {
+    "seed": 9697,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/w_africa_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Gulf of Guinea tropical coast: very dense lush rainforest with huge round broadleaf tree crowns in many shades of green, tall palms along a golden sandy beach, mangroves at a muddy river mouth, warm humid light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_w_africa_4",
+   "params": {
+    "seed": 9698,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/w_africa_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Gulf of Guinea tropical coast: very dense lush rainforest with huge round broadleaf tree crowns in many shades of green, tall palms along a golden sandy beach, mangroves at a muddy river mouth, warm humid light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_lay_w_africa_5",
+   "params": {
+    "seed": 9699,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/w_africa_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Gulf of Guinea tropical coast: very dense lush rainforest with huge round broadleaf tree crowns in many shades of green, tall palms along a golden sandy beach, mangroves at a muddy river mouth, warm humid light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Slightly more stylised and toy-like, chunky hand-crafted diorama pieces."
+   }
+  },
+  {
+   "id": "world_lay_savanna_0",
+   "params": {
+    "seed": 9700,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/savanna_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the East African Swahili coast: golden-green savanna grassland with scattered flat-topped acacia trees and baobabs, coconut palms along white sand beaches, turquoise lagoons behind coral reefs, warm dry light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_savanna_1",
+   "params": {
+    "seed": 9701,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/savanna_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the East African Swahili coast: golden-green savanna grassland with scattered flat-topped acacia trees and baobabs, coconut palms along white sand beaches, turquoise lagoons behind coral reefs, warm dry light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_savanna_2",
+   "params": {
+    "seed": 9702,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/savanna_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the East African Swahili coast: golden-green savanna grassland with scattered flat-topped acacia trees and baobabs, coconut palms along white sand beaches, turquoise lagoons behind coral reefs, warm dry light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_savanna_4",
+   "params": {
+    "seed": 9703,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/savanna_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the East African Swahili coast: golden-green savanna grassland with scattered flat-topped acacia trees and baobabs, coconut palms along white sand beaches, turquoise lagoons behind coral reefs, warm dry light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_lay_savanna_5",
+   "params": {
+    "seed": 9704,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/savanna_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the East African Swahili coast: golden-green savanna grassland with scattered flat-topped acacia trees and baobabs, coconut palms along white sand beaches, turquoise lagoons behind coral reefs, warm dry light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Slightly more stylised and toy-like, chunky hand-crafted diorama pieces."
+   }
+  },
+  {
+   "id": "world_lay_india_0",
+   "params": {
+    "seed": 9705,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/india_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Malabar coast of India: rows of tall coconut palms along a long golden beach, lush green paddy-field lowlands and backwater lagoons, the forested Western Ghats hills rising inland, warm tropical light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_india_1",
+   "params": {
+    "seed": 9706,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/india_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Malabar coast of India: rows of tall coconut palms along a long golden beach, lush green paddy-field lowlands and backwater lagoons, the forested Western Ghats hills rising inland, warm tropical light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_india_2",
+   "params": {
+    "seed": 9707,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/india_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Malabar coast of India: rows of tall coconut palms along a long golden beach, lush green paddy-field lowlands and backwater lagoons, the forested Western Ghats hills rising inland, warm tropical light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_india_4",
+   "params": {
+    "seed": 9708,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/india_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Malabar coast of India: rows of tall coconut palms along a long golden beach, lush green paddy-field lowlands and backwater lagoons, the forested Western Ghats hills rising inland, warm tropical light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_lay_india_5",
+   "params": {
+    "seed": 9709,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/india_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Malabar coast of India: rows of tall coconut palms along a long golden beach, lush green paddy-field lowlands and backwater lagoons, the forested Western Ghats hills rising inland, warm tropical light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Slightly more stylised and toy-like, chunky hand-crafted diorama pieces."
+   }
+  },
+  {
+   "id": "world_lay_se_asia_0",
+   "params": {
+    "seed": 9710,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/se_asia_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Strait of Malacca: dense tropical rainforest with round broadleaf tree crowns, coconut palms and mangrove fringes, many small jungle islets in emerald-green shallow water, warm humid light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_se_asia_1",
+   "params": {
+    "seed": 9711,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/se_asia_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Strait of Malacca: dense tropical rainforest with round broadleaf tree crowns, coconut palms and mangrove fringes, many small jungle islets in emerald-green shallow water, warm humid light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_se_asia_2",
+   "params": {
+    "seed": 9712,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/se_asia_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Strait of Malacca: dense tropical rainforest with round broadleaf tree crowns, coconut palms and mangrove fringes, many small jungle islets in emerald-green shallow water, warm humid light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_se_asia_4",
+   "params": {
+    "seed": 9713,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/se_asia_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Strait of Malacca: dense tropical rainforest with round broadleaf tree crowns, coconut palms and mangrove fringes, many small jungle islets in emerald-green shallow water, warm humid light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_lay_se_asia_5",
+   "params": {
+    "seed": 9714,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/se_asia_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Strait of Malacca: dense tropical rainforest with round broadleaf tree crowns, coconut palms and mangrove fringes, many small jungle islets in emerald-green shallow water, warm humid light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Slightly more stylised and toy-like, chunky hand-crafted diorama pieces."
+   }
+  },
+  {
+   "id": "world_lay_east_asia_0",
+   "params": {
+    "seed": 9715,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/east_asia_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the coast of Kyushu, Japan: green hills covered with Japanese black pine and broadleaf forest, terraced fields on the slopes, small pine-topped rocky islets in a calm deep-blue bay, soft clear light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_east_asia_1",
+   "params": {
+    "seed": 9716,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/east_asia_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the coast of Kyushu, Japan: green hills covered with Japanese black pine and broadleaf forest, terraced fields on the slopes, small pine-topped rocky islets in a calm deep-blue bay, soft clear light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_east_asia_2",
+   "params": {
+    "seed": 9717,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/east_asia_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the coast of Kyushu, Japan: green hills covered with Japanese black pine and broadleaf forest, terraced fields on the slopes, small pine-topped rocky islets in a calm deep-blue bay, soft clear light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_east_asia_4",
+   "params": {
+    "seed": 9718,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/east_asia_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the coast of Kyushu, Japan: green hills covered with Japanese black pine and broadleaf forest, terraced fields on the slopes, small pine-topped rocky islets in a calm deep-blue bay, soft clear light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_lay_east_asia_5",
+   "params": {
+    "seed": 9719,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/east_asia_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the coast of Kyushu, Japan: green hills covered with Japanese black pine and broadleaf forest, terraced fields on the slopes, small pine-topped rocky islets in a calm deep-blue bay, soft clear light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Slightly more stylised and toy-like, chunky hand-crafted diorama pieces."
+   }
+  },
+  {
+   "id": "world_lay_caribbean_0",
+   "params": {
+    "seed": 9720,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/caribbean_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as a Caribbean island: lush green tropical forest and coconut palms on rolling hills, white sand beaches, vivid turquoise and aquamarine shallow water and coral reefs fading into deep sapphire sea, bright sunny light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_caribbean_1",
+   "params": {
+    "seed": 9721,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/caribbean_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as a Caribbean island: lush green tropical forest and coconut palms on rolling hills, white sand beaches, vivid turquoise and aquamarine shallow water and coral reefs fading into deep sapphire sea, bright sunny light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_caribbean_2",
+   "params": {
+    "seed": 9722,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/caribbean_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as a Caribbean island: lush green tropical forest and coconut palms on rolling hills, white sand beaches, vivid turquoise and aquamarine shallow water and coral reefs fading into deep sapphire sea, bright sunny light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_caribbean_4",
+   "params": {
+    "seed": 9723,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/caribbean_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as a Caribbean island: lush green tropical forest and coconut palms on rolling hills, white sand beaches, vivid turquoise and aquamarine shallow water and coral reefs fading into deep sapphire sea, bright sunny light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_lay_caribbean_5",
+   "params": {
+    "seed": 9724,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/caribbean_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as a Caribbean island: lush green tropical forest and coconut palms on rolling hills, white sand beaches, vivid turquoise and aquamarine shallow water and coral reefs fading into deep sapphire sea, bright sunny light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Slightly more stylised and toy-like, chunky hand-crafted diorama pieces."
+   }
+  },
+  {
+   "id": "world_lay_s_america_0",
+   "params": {
+    "seed": 9725,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/s_america_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Guiana coast of South America: endless dense Amazonian rainforest with huge round tree crowns, mangroves and brown muddy river mouths, a narrow golden beach, slightly brownish green coastal water, warm humid light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_s_america_1",
+   "params": {
+    "seed": 9726,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/s_america_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Guiana coast of South America: endless dense Amazonian rainforest with huge round tree crowns, mangroves and brown muddy river mouths, a narrow golden beach, slightly brownish green coastal water, warm humid light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_s_america_2",
+   "params": {
+    "seed": 9727,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/s_america_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Guiana coast of South America: endless dense Amazonian rainforest with huge round tree crowns, mangroves and brown muddy river mouths, a narrow golden beach, slightly brownish green coastal water, warm humid light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_s_america_4",
+   "params": {
+    "seed": 9728,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/s_america_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Guiana coast of South America: endless dense Amazonian rainforest with huge round tree crowns, mangroves and brown muddy river mouths, a narrow golden beach, slightly brownish green coastal water, warm humid light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_lay_s_america_5",
+   "params": {
+    "seed": 9729,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/s_america_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as the Guiana coast of South America: endless dense Amazonian rainforest with huge round tree crowns, mangroves and brown muddy river mouths, a narrow golden beach, slightly brownish green coastal water, warm humid light. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Slightly more stylised and toy-like, chunky hand-crafted diorama pieces."
+   }
+  },
+  {
+   "id": "world_lay_atoll_0",
+   "params": {
+    "seed": 9730,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/atoll_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as South Pacific coral atolls: small ring-shaped coral islands with white sand and coconut palms around bright turquoise lagoons, coral reefs in shallow cyan water, the deep open ocean around them in rich sapphire blue, bright tropical sunlight. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_atoll_1",
+   "params": {
+    "seed": 9731,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/atoll_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as South Pacific coral atolls: small ring-shaped coral islands with white sand and coconut palms around bright turquoise lagoons, coral reefs in shallow cyan water, the deep open ocean around them in rich sapphire blue, bright tropical sunlight. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_atoll_2",
+   "params": {
+    "seed": 9732,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/atoll_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as South Pacific coral atolls: small ring-shaped coral islands with white sand and coconut palms around bright turquoise lagoons, coral reefs in shallow cyan water, the deep open ocean around them in rich sapphire blue, bright tropical sunlight. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_lay_atoll_4",
+   "params": {
+    "seed": 9733,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/atoll_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as South Pacific coral atolls: small ring-shaped coral islands with white sand and coconut palms around bright turquoise lagoons, coral reefs in shallow cyan water, the deep open ocean around them in rich sapphire blue, bright tropical sunlight. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_lay_atoll_5",
+   "params": {
+    "seed": 9734,
+    "refs": [
+     "art_source/hd2d/sea/world/preview/shots/atoll_day.jpg"
+    ],
+    "prompt": "Image 1 is a rough 3D blockout render of one area of the sea world map in our HD-2D remake of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II). Turn it into a finished, polished screenshot of the remake with exactly the same composition: keep exactly the coastline shape, the islands, the layout of sea and land, the position of the red anchor port plaque, the position of the ship and the camera angle of image 1; where image 1 is open sea, keep open sea. Art style: a handcrafted miniature diorama photographed with a tilt-shift lens, high-definition pixel-art textures, rich saturated but natural colours, deep sapphire ocean with fine ripples and sparkling sunlight glints, turquoise shallows along the shore, warm low sun from the upper left, soft shadows. Render the land as South Pacific coral atolls: small ring-shaped coral islands with white sand and coconut palms around bright turquoise lagoons, coral reefs in shallow cyan water, the deep open ocean around them in rich sapphire blue, bright tropical sunlight. The port stays a small flat red wooden anchor plaque and the ship a small wooden toy carrack with white sails. No text, no user interface, no borders. Slightly more stylised and toy-like, chunky hand-crafted diorama pieces."
+   }
+  }
+ ]
+}

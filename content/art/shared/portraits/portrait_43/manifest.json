@@ -1,0 +1,145 @@
+{
+  "spec": "docs/art/other-portraits.md",
+  "entity_key": "original:portrait:43",
+  "slug": "portrait_43",
+  "name": "格尔蒂·佩雷拉",
+  "original_kao": 43,
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "user_visual_acceptance": "spot_check",
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "processing": "Only alpha<=4 normalized to 0; bust: whole alpha>32 bbox (source is waist-up, cut at mid-thigh); face: fixed square head box and proportional Lanczos contain; raw generation retained unchanged.",
+  "source": {
+    "file": "../../../../../art_source/characters/20261026_other/raw/portrait_43_a_s24160.png",
+    "sha256": "29cff3454d27973098b01d02b5855bf6581e6296bac06a3b4cf032960909563e",
+    "size": [
+      896,
+      1152
+    ],
+    "seed": 24160
+  },
+  "generator": {
+    "model": "qwen-image-2.1",
+    "seed": 24160,
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Full-colour illustration with saturation matching the other characters of the series: warm natural skin tones, clearly coloured clothes, no grey wash, no sepia. Gerti Pereira, a Portuguese sailing master for hire in Naples, about thirty-nine, a balding head with a full dark beard, a stern hard look; a dark blue wool coat over a red shirt. One distinct character, a close MEDIUM SHOT, WAIST-UP portrait that ends just below the hips, cropped at the MIDDLE OF THE THIGHS: the bottom edge of the image cuts through the mid-thighs, so the knees, lower legs, feet and shoes are outside the image and NOT visible. Large in frame: top of head near y=5percent, chin near y=25percent (the head takes about one quarter of the image height), waist near y=62percent, mid-thigh at the very bottom edge. Body turned slightly toward the viewer, face clearly visible, centred horizontally. Natural five-finger hands, understated film-anime shading matching Joao. No scenery, floor, ground shadow, letters, symbols with writing, watermark, border. The image has an alpha channel and a transparent background.",
+    "references": [],
+    "job_file": "tools/art/comfyui/jobs/portraits_other.json"
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "c58cca925cd38d5cef615378c1619ab8226766ee19a7dfef73493cb94f853d68",
+      "alpha_bbox": [
+        117,
+        4,
+        394,
+        508
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          160,
+          42,
+          769,
+          1152
+        ],
+        "alpha_bbox_in_input_crop": [
+          0,
+          0,
+          609,
+          1110
+        ],
+        "scaled_size": [
+          277,
+          504
+        ],
+        "destination_offset": [
+          117,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "format": "RGBA PNG"
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "f21c9ac443d6648b4d50448b320e9d1bb678eee165cabc2ce66a5c3ee5d857a5",
+      "alpha_bbox": [
+        34,
+        28,
+        152,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          303,
+          -8,
+          585,
+          274
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "format": "RGBA PNG",
+      "mouth_px": [
+        79.3,
+        104.8
+      ],
+      "nose_px": [
+        77.4,
+        92.7
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        76.7,
+        74.2
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "b05b71b984d4b1f54e7894bb15d309ab6280f73ceb7795c20ae42c7e1154c588",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-10-26",
+    "decision": "主导转达用户：美术按规则代选，用户抽查总览图"
+  }
+}

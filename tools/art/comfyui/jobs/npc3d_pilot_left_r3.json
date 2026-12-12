@@ -1,0 +1,98 @@
+{
+  "_comment": "#284 NPC 重绘试产第 3 轮：采用写法 A（3D 姿势为参考图 1、若昂为画风参考图 2，纯参考条件、去噪 1.0），左向行走 8 帧同一种子 8710，检查帧间一致性。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_left_walk_00_A",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_00.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_left_walk_01_A",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_01.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_left_walk_02_A",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_02.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_left_walk_03_A",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_03.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_left_walk_04_A",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_04.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_left_walk_05_A",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_05.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_left_walk_06_A",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_06.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_left_walk_07_A",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_07.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    }
+  ]
+}

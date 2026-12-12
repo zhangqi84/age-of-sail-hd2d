@@ -1,0 +1,231 @@
+{
+  "spec": "docs/art/hd2d-sea.md §4.6",
+  "format": "海上特效。帧序列横排：frames 为帧数、frame_w 为单帧宽（像素）；灰度图（fog_noise、cloud_shadow）为可平铺噪声；海战特效（B1）另记 fps、loop、anchor（bottom_center 内容贴底边，center_flat 平放水面俯视居中）；水花另记 height_ship（水柱高占被瞄准船船高的比例）、lift_cells（离落点上移，格）、width_cells（落水圈宽，格）",
+  "source": "art_source/hd2d/sea/s1/fx（S1，用户 2026-10-19 验收；生成与后处理见 art_source/hd2d/sea/README.md）",
+  "path_basis": "manifest_directory",
+  "assets": {
+    "wake": {
+      "id": "hd2d:fx:wake",
+      "file": "wake.png",
+      "size": [
+        128,
+        256
+      ],
+      "sha256": "760c656630a7d7e033768b0485ccfe4e14ef016cda57286f4e9bac8925d1b5c6"
+    },
+    "bow_spray": {
+      "id": "hd2d:fx:bow_spray",
+      "file": "bow_spray.png",
+      "size": [
+        384,
+        64
+      ],
+      "sha256": "8d9ad1c5c86ee3b0352fc09c2bd4a45b11043973f1bf959371734ec5f902f694",
+      "frame_w": 64,
+      "frames": 6
+    },
+    "rain": {
+      "id": "hd2d:fx:rain",
+      "file": "rain.png",
+      "size": [
+        8,
+        32
+      ],
+      "sha256": "5d3196425618c230363efb0b782965ddef43ddcac80327977aa34ede535dc1f8"
+    },
+    "lightning": {
+      "id": "hd2d:fx:lightning",
+      "file": "lightning.png",
+      "size": [
+        384,
+        512
+      ],
+      "sha256": "9f1d6b815ce21ca1fdf0481e52b4552c23b15743144ed230c157462839a459e9",
+      "frame_w": 128,
+      "frames": 3
+    },
+    "fog_noise": {
+      "id": "hd2d:fx:fog_noise",
+      "file": "fog_noise.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "c877e931c030947afba87c0983a9e341945eccf0255e60ec6b30d1458aae577d"
+    },
+    "storm_crest": {
+      "id": "hd2d:fx:storm_crest",
+      "file": "storm_crest.png",
+      "size": [
+        512,
+        64
+      ],
+      "sha256": "f8eadf406f90af92788fe6af01d06da856b2a7e9f3b1d7d2b5f73d42aa18afd7",
+      "frame_w": 128,
+      "frames": 4
+    },
+    "cloud_shadow": {
+      "id": "hd2d:fx:cloud_shadow",
+      "file": "cloud_shadow.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "cbed8da413c0c5fef03359bcf0f62ff2422f874485c1e3772d040d4d1ea7a37b"
+    },
+    "muzzle_flash": {
+      "id": "hd2d:fx:muzzle_flash",
+      "file": "muzzle_flash.png",
+      "size": [
+        256,
+        64
+      ],
+      "sha256": "4095ae354a7efc75fdd0cb4370e68d50b02cccec91d3e525f98918143d73149f",
+      "frame_w": 64,
+      "frames": 4,
+      "fps": 16,
+      "loop": false,
+      "anchor": "center",
+      "source": "art_source/hd2d/battle/b1.py（海战 B1，用户 2026-10-22 验收；docs/art/hd2d-battle.md §4.2）"
+    },
+    "cannon_smoke": {
+      "id": "hd2d:fx:cannon_smoke",
+      "file": "cannon_smoke.png",
+      "size": [
+        1024,
+        128
+      ],
+      "sha256": "c27a6235a18b727c08e333d03092db96e803358974d81e3030919cd27615868d",
+      "frame_w": 128,
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "anchor": "center",
+      "source": "art_source/hd2d/battle/b1.py（海战 B1，用户 2026-10-22 验收；docs/art/hd2d-battle.md §4.2）"
+    },
+    "cannonball": {
+      "id": "hd2d:fx:cannonball",
+      "file": "cannonball.png",
+      "size": [
+        32,
+        16
+      ],
+      "sha256": "05cc2df7b02896812058dfdb673171ef2a007a870426879fdd880113cfe877c8",
+      "frame_w": 16,
+      "frames": 2,
+      "fps": 12,
+      "loop": true,
+      "anchor": "center",
+      "source": "art_source/hd2d/battle/b1.py（海战 B1，用户 2026-10-22 验收；docs/art/hd2d-battle.md §4.2）"
+    },
+    "splash": {
+      "id": "hd2d:fx:splash",
+      "file": "splash.png",
+      "size": [
+        1280,
+        128
+      ],
+      "sha256": "a4073b14998e5377f7310e4825c471d1815a76ccbfec5a1fc511da750913a715",
+      "frame_w": 128,
+      "frames": 10,
+      "fps": 12,
+      "loop": false,
+      "anchor": "bottom_center",
+      "source": "art_source/hd2d/battle/fx_splash/h3_splash.py（本地 MiniMax H3 黑底视频 splash_real_b，种子 22421）+ h3_post.py 抽 10 帧、亮度当 alpha；主导 2026-10-25 要求真实水柱结构；docs/art/hd2d-battle-fx-splash.md",
+      "height_ship": 0.7,
+      "lift_cells": 0.0,
+      "fade_frames": 2
+    },
+    "splash_ring": {
+      "id": "hd2d:fx:splash_ring",
+      "file": "splash_ring.png",
+      "size": [
+        1280,
+        128
+      ],
+      "sha256": "711e12f3d8cd8153886099854fb8d9b03ee81c15d202a9c29e4ed770bd150505",
+      "frame_w": 128,
+      "frames": 10,
+      "fps": 12,
+      "loop": false,
+      "anchor": "center_flat",
+      "width_cells": 0.6,
+      "source": "art_source/hd2d/battle/fx_splash/make_ring.py（俯视落水圈，与水柱 splash 同时起播、帧号对齐；docs/art/hd2d-battle-fx-splash.md）"
+    },
+    "hit_debris": {
+      "id": "hd2d:fx:hit_debris",
+      "file": "hit_debris.png",
+      "size": [
+        384,
+        64
+      ],
+      "sha256": "39d8b3b59df0a8bba1c7517a9f0dc3613c60670d2a587efc3f2933354978d20f",
+      "frame_w": 64,
+      "frames": 6,
+      "fps": 14,
+      "loop": false,
+      "anchor": "center",
+      "source": "art_source/hd2d/battle/b1.py（海战 B1，用户 2026-10-22 验收；docs/art/hd2d-battle.md §4.2）"
+    },
+    "damage_smoke": {
+      "id": "hd2d:fx:damage_smoke",
+      "file": "damage_smoke.png",
+      "size": [
+        512,
+        128
+      ],
+      "sha256": "643e45e27ff6b1436261dfb4c977998fca37a2c3d83bd14b4e8948334e143eba",
+      "frame_w": 64,
+      "frames": 8,
+      "fps": 8,
+      "loop": true,
+      "anchor": "bottom_center",
+      "source": "art_source/hd2d/battle/b1.py（海战 B1，用户 2026-10-22 验收；docs/art/hd2d-battle.md §4.2）"
+    },
+    "fire": {
+      "id": "hd2d:fx:fire",
+      "file": "fire.png",
+      "size": [
+        384,
+        96
+      ],
+      "sha256": "c460cd8d4487f1d665eeab2968ad01eb9722dbbc381c59be3313d41317f7c97c",
+      "frame_w": 64,
+      "frames": 6,
+      "fps": 10,
+      "loop": true,
+      "anchor": "bottom_center",
+      "source": "art_source/hd2d/battle/b1.py（海战 B1，用户 2026-10-22 验收；docs/art/hd2d-battle.md §4.2）"
+    },
+    "sink": {
+      "id": "hd2d:fx:sink",
+      "file": "sink.png",
+      "size": [
+        2048,
+        128
+      ],
+      "sha256": "94ec5a38413e834e8f9f7d4950f69494975aa888dd1d062183a56589e726a90e",
+      "frame_w": 256,
+      "frames": 8,
+      "fps": 8,
+      "loop": false,
+      "anchor": "center_flat",
+      "source": "art_source/hd2d/battle/b1.py（海战 B1，用户 2026-10-22 验收；docs/art/hd2d-battle.md §4.2）"
+    },
+    "boarding": {
+      "id": "hd2d:fx:boarding",
+      "file": "boarding.png",
+      "size": [
+        768,
+        128
+      ],
+      "sha256": "1f559cba1a42b82de31fb219f420cbe9ee6149bbd76d82cbf4b1a34c953e418d",
+      "frame_w": 128,
+      "frames": 6,
+      "fps": 10,
+      "loop": true,
+      "anchor": "center",
+      "source": "art_source/hd2d/battle/b1.py（海战 B1，用户 2026-10-22 验收；docs/art/hd2d-battle.md §4.2）"
+    }
+  }
+}

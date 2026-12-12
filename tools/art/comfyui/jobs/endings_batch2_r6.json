@@ -1,0 +1,35 @@
+{
+  "_comment": "结局插画第二批第六轮：h4 以 1507 年地图为图 1 按编辑写法去字、拼缝、上色（20452 起，#246）。由 make_jobs.py r6 生成。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "h4_k",
+      "params": {
+        "seed": 20452,
+        "width": 2560,
+        "height": 1440,
+        "refs": [
+          "art_source/endings/20261024_batch2/refs/waldseemuller_1507_2560.png"
+        ],
+        "prompt": "Edit image 1. Keep the map geography exactly as it is, every coastline and island in place. Remove all text, lettering, labels, the two portraits with their small globes at the top and the text boxes, and fill those places with sea or decorative clouds. Remove the white gaps between the twelve printed sheets so it becomes one continuous map. Turn the black-and-white woodcut into a warm hand-coloured painting: parchment ground, land in soft ochre and green, sea in muted blue-green."
+      }
+    },
+    {
+      "id": "h4_l",
+      "params": {
+        "seed": 20453,
+        "width": 2560,
+        "height": 1440,
+        "refs": [
+          "art_source/endings/20261024_batch2/refs/waldseemuller_1507_2560.png"
+        ],
+        "prompt": "Edit image 1. Keep the map geography exactly as it is, every coastline and island in place. Remove all text, lettering, labels, the two portraits with their small globes at the top and the text boxes, and fill those places with sea or decorative clouds. Remove the white gaps between the twelve printed sheets so it becomes one continuous map. Turn the black-and-white woodcut into a warm hand-coloured painting: parchment ground, land in soft ochre and green, sea in muted blue-green."
+      }
+    }
+  ]
+}

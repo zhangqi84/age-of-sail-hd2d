@@ -1,0 +1,70 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:ev5_1",
+      "note": "金质奖章特写",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 38,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:00001900"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "这光泽",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 38,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:0000194E"
+    },
+    {
+      "cue": "text",
+      "note": "卡梅伦提议去追寻黄金之国",
+      "speaker": {
+        "face": 38,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:00001996"
+    },
+    {
+      "cue": "text",
+      "note": "镜头拉远到大海",
+      "speaker": {
+        "face": 4,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:000019BB"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR5:00000685",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

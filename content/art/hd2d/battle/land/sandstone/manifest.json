@@ -1,0 +1,55 @@
+{
+  "spec": "docs/art/hd2d-battle-cliffs.md",
+  "path_basis": "manifest_directory",
+  "set": "sandstone",
+  "assets": {
+    "cliff": {
+      "id": "hd2d:battle:land:sandstone:mat:cliff",
+      "file": "cliff.png",
+      "size": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "colors": 32,
+      "sha256": "6b7b036900c42401a34f63feb73d98b05069f89ad7acaf6361c72c638da370ff",
+      "source": {
+        "file": "art_source/hd2d/battle_land/raw/cliff_sandstone_cliff_a_s20918.png",
+        "sha256": "c12a5921cc01e5541064da5661fea93b2cfe543d2ba8418f2b35bcd0b4416127",
+        "seed": 20918
+      }
+    },
+    "cliff_top": {
+      "id": "hd2d:battle:land:sandstone:mat:cliff_top",
+      "file": "cliff_top.png",
+      "size": [
+        256,
+        64
+      ],
+      "mode": "RGBA",
+      "colors": 32,
+      "sha256": "74be2c01b2800fb85a8b47f4add6e0012e2511542001473f7b35a6bc7902c36b",
+      "source": {
+        "file": "art_source/hd2d/battle_land/raw/cliff_sandstone_cliff_top_a_s20920.png",
+        "sha256": "e56e2d9401e25a9833b32ebf8409e7dfb8e22402702120e9ffe81e425eafc8af",
+        "seed": 20920
+      }
+    },
+    "cliff_foot": {
+      "id": "hd2d:battle:land:sandstone:mat:cliff_foot",
+      "file": "cliff_foot.png",
+      "size": [
+        256,
+        64
+      ],
+      "mode": "RGBA",
+      "colors": 32,
+      "sha256": "e4974f9eac93511d6997999022f10ae57e99561133754a4491354fbf9eab5c33",
+      "source": {
+        "file": "art_source/hd2d/battle_land/raw/cliff_sandstone_cliff_foot_a_s20922.png",
+        "sha256": "512da8b318c91ae41f29f592d7400b229241a1af80b6f1fc8660c73a901d48f0",
+        "seed": 20922
+      }
+    }
+  }
+}

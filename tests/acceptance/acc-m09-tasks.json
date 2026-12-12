@@ -1,0 +1,432 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C01",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/shared-mechanisms.json#SH-PUB-ENTRY",
+      "status": "covered",
+      "title": "候选查询：公共章须为 0、B16 与 B17 同时置位拦截、行 type 只取原版 0..4"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "hand:9²×500=40500 边界",
+      "id": "ACC-M09-TASKS-C02",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/contracts.json#public-flag16-script-gate；SNR0.DAT:instruction:000000CF..000001E8",
+      "status": "covered",
+      "title": "公会入口生成三行候选与 B16 邀请资格：rank≤8、最大名声≥u16((rank+1)²×500)、国籍≠6"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C03",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/shared-mechanisms.json#SH-PUB-ENTRY",
+      "status": "covered",
+      "title": "公会接受：恢复当时 V3+行到 V8，所选节执行后 V6 低字节为模式；取消不改"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C04",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/shared-mechanisms.json#SH-PUB-ENTRY/SH-PUB-RESET",
+      "status": "covered",
+      "title": "公会拒绝 F8 后再次选择不重新生成本地 type"
+    },
+    {
+      "dimensions": [
+        1,
+        4,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C05",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/world-inputs.json；exports/story-code-contract/dos-v1/families/tasks/native-evidence.json",
+      "status": "covered",
+      "title": "进行中任务时公会只给提示：本港/外港、宝物已持有图；双邀请时本国文案后接 0x3A4"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/story/tasks.json",
+      "id": "ACC-M09-TASKS-C06",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/contracts.json#CT-PUB-M01；exports/story-code-contract/dos-v1/families/tasks/ordered-branches.json",
+      "status": "covered",
+      "title": "M01 运输：报价接受/拒绝、起点交付/未交付（放弃/逾期）、目的地全量/部分/零货放弃/逾期"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/story/tasks.json",
+      "id": "ACC-M09-TASKS-C07",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/contracts.json#CT-PUB-M02；exports/story-code-contract/dos-v1/families/tasks/ordered-branches.json",
+      "status": "covered",
+      "title": "M02 采购：报价（V19 封 250、预付款）、逾期、全量/部分交付、零货放弃退预付"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/story/tasks.json",
+      "id": "ACC-M09-TASKS-C08",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/contracts.json#CT-PUB-M03；exports/story-code-contract/dos-v1/families/tasks/ordered-branches.json",
+      "status": "covered",
+      "title": "M03 送信：接受、按期/迟交回报、未送达放弃/逾期、送达首次判期"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/story/tasks.json",
+      "id": "ACC-M09-TASKS-C09",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/contracts.json#CT-PUB-M04；exports/story-code-contract/dos-v1/families/tasks/ordered-branches.json",
+      "status": "covered",
+      "title": "M04 护航：三档接受、战前 B3、战后消费 B3 与期限 B2、完成全额/半额、未完成放弃/逾期"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/story/tasks.json",
+      "id": "ACC-M09-TASKS-C10",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/contracts.json#CT-PUB-M05；exports/story-code-contract/dos-v1/families/tasks/ordered-branches.json",
+      "status": "covered",
+      "title": "M05 讨债：银行报价低/高档与重抽、拒绝、收回按期/迟交/现金不足、未收回继续/放弃/逾期"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/story/tasks.json",
+      "id": "ACC-M09-TASKS-C11",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/contracts.json#CT-PUB-M06；exports/story-code-contract/dos-v1/families/tasks/ordered-branches.json",
+      "status": "covered",
+      "title": "M06 王宫货物：首次拒绝三名声/2、交货升爵、零货放弃、本港市场提示"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/story/tasks.json",
+      "id": "ACC-M09-TASKS-C12",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/contracts.json#CT-PUB-M07；exports/story-code-contract/dos-v1/families/tasks/ordered-branches.json",
+      "status": "covered",
+      "title": "M07/M08 外交访问：首都访问关系 +5/+10 封 100、回本港升爵"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/story/tasks.json",
+      "id": "ACC-M09-TASKS-C13",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/contracts.json#CT-PUB-M09；exports/story-code-contract/dos-v1/families/tasks/ordered-branches.json",
+      "status": "covered",
+      "title": "M09 同盟港：目标数=基线本国港+N（V19 不夹紧）、达标升爵"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/story/tasks.json",
+      "id": "ACC-M09-TASKS-C14",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/contracts.json#CT-PUB-M10；exports/story-code-contract/dos-v1/families/tasks/ordered-branches.json",
+      "status": "covered",
+      "title": "M10 发现物：首个 flags&B0==20 标记 10 后按难度比较升爵"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/story/tasks.json",
+      "id": "ACC-M09-TASKS-C15",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/contracts.json#CT-PUB-M11；exports/story-code-contract/dos-v1/families/tasks/ordered-branches.json",
+      "status": "covered",
+      "title": "M11 宝物：交付首个匹配宝物、五次 E6(20000)、V40++、BYTE 爵位回绕、发现物标记"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/story/tasks.json",
+      "id": "ACC-M09-TASKS-C16",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/contracts.json#CT-PUB-M12；exports/story-code-contract/dos-v1/families/tasks/ordered-branches.json",
+      "status": "covered",
+      "title": "M12 战略：接受（目标国可为 7）、战前 B3、战后 B2、放弃三名声/2、完成只升爵"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "oracle:tests/oracles/story/tasks.json",
+      "id": "ACC-M09-TASKS-C17",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/contracts.json；exports/story-code-contract/dos-v1/families/dispatch/endings.json",
+      "status": "covered",
+      "title": "12 模式 47 分支节点与 6 个真实 F4 节点在转换内容中存在且 F4 终止"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C18",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/shared-mechanisms.json#SH-PUB-ENTRY（palace V30 under home/B17 guard）",
+      "status": "covered",
+      "title": "王宫：本国且 B17 时 V30 低字节为模式先跑 selector5，再个人 21 后公共 21；个人 F8 阻止公共"
+    },
+    {
+      "dimensions": [
+        2,
+        5
+      ],
+      "expect_source": "hand:((255*12+12)*30+30) mod 65536=26654",
+      "id": "ACC-M09-TASKS-C19",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/arithmetic.json#formulas.deadline",
+      "status": "covered",
+      "title": "期限 u16 逐步回绕、含当日按期"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "oracle:tests/oracles/story/tasks.json",
+      "id": "ACC-M09-TASKS-C20",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/arithmetic.json#formulas.fame_add",
+      "status": "covered",
+      "title": "名声奖励 u16 回绕后再封顶 50000"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "oracle:tests/oracles/story/tasks.json",
+      "id": "ACC-M09-TASKS-C21",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/arithmetic.json#formulas.penalty80/penalty90",
+      "status": "covered",
+      "title": "罚则 80%/90% 嵌套取整，每条 VM 指令截断"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C22",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/arithmetic.json#debt.collection_native",
+      "status": "covered",
+      "title": "讨债本金 i16(V19)×50000 不受 E6 封顶；运气相等不逃；收回后不重复收"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C23",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/arithmetic.json#debt.collection_native.escape",
+      "status": "covered",
+      "title": "讨债逃跑：R100>运气且 R3==0，同半区 R42/R58 换港，V18 与本金保留"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C24",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/world-inputs.json；exports/story-code-contract/dos-v1/families/tasks/native-evidence.json",
+      "status": "covered",
+      "title": "宝物线索：港口 R42 一次保留，人物 R41 重抽不重抽半区"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C25",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/contracts.json#CT-PUB-M11（buy refusal/failure retains phase）",
+      "status": "covered",
+      "title": "买地图：拒绝不扣款、满袋只提示、首空位入袋并写发现、成交后扣 1000"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C26",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/shared-mechanisms.json#SH-PUB-OWNER",
+      "status": "covered",
+      "title": "酒馆任务动作：取消/无目标/门槛不满不消费随机；请酒先付款且不加普通忠诚"
+    },
+    {
+      "dimensions": [
+        1,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C27",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/contracts.json；requirements.json#REQ-M09-TASKS.persistence",
+      "status": "covered",
+      "title": "任务文案或 VM 显示中读档替换：在随机与写入之前停止"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "oracle:tests/oracles/story/tasks.json",
+      "id": "ACC-M09-TASKS-C28",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/contracts.json",
+      "status": "covered",
+      "title": "任务文案外键与独立读取的 MESSAGE 索引一致"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C29",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "docs/mod09-story-tasks-handoff.md#必须按DOS保留的行为第5条；exports/story-code-contract/dos-v1/families/tasks/shared-mechanisms.json#SH-PUB-CARGO",
+      "status": "covered",
+      "title": "运输 E2 五货槽已满仍插 0 并推进任务，不回滚"
+    },
+    {
+      "dimensions": [
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C30",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/shared-mechanisms.json#SH-PUB-RESET",
+      "status": "covered",
+      "title": "完成清理只清前 4 字节旗标，V 槽（如 V40）保留"
+    },
+    {
+      "dimensions": [
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C31",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/shared-mechanisms.json#SH-PUB-OWNER（V/P 跨事件持久）",
+      "status": "covered",
+      "title": "任务进行中存读档后继续回报，读档后推进不回写旧状态"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C32",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "reason": "合同明确“deadline checked by event branch, not autonomous timer”；模拟日期判期由 C19 覆盖，规则层无宿主计时。",
+      "source": "exports/story-code-contract/dos-v1/families/tasks/shared-mechanisms.json#SH-PUB-CLOCK.exception",
+      "status": "not_applicable",
+      "title": "宿主计时：任务期限只按模拟日历判，不存在自治计时器"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C33",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。 目标国 0..6 的放弃分支已由 C16 覆盖。C8/C9/D4/FA 覆盖缓冲，E9 不格式化；缓冲只在内存、归属当前 GameState，新游戏/读档后失效。会话内无前值时补现代问句，见 C35。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[21]/[13]（4702C8 格式缓冲）；docs/parallel/story-buffer-static-findings.md#缓冲所有权及直接消费者；docs/parallel/save-ownership-contract.md（格式缓冲4702C8不在主体）；exports/story-code-contract/dos-v1/families/tasks/contracts.json#CT-PUB-M12",
+      "status": "covered",
+      "title": "M12 目标国 7 时放弃询问本事件无 C8/D4 文案：E9 沿用同一状态内上一事件的格式结果；会话内无前值时问现代兜底句"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C34",
+      "notes": "范围：12 活动模式/47 既有有序分支/8 共用机制；分支节点取 tests/oracles/story/tasks.json。",
+      "reason": "研究明确不穷举全自然历史；“不能保证任何世界状态下都有可完成目标”属研究边界，需 M6 端到端与后续研究，不在规则单测范围。",
+      "source": "docs/mod09-story-tasks-handoff.md#剩余边界及后续（runtime_feasibility:not_solved）",
+      "status": "blocked",
+      "title": "任意世界状态下任务目标可完成性与全自然历史可达性"
+    },
+    {
+      "dimensions": [
+        6,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-TASKS-C35",
+      "notes": "现代化改动（RC-200，用户 11-03 选 B）：原版沿用进程里的残留缓冲，内容不定；缓冲不进存档，改为补问句 ui:story.confirm_fallback，答是照原版放弃、答否任务仍在。范围：SNR0 中不经 C8/C9/D4/FA 即可到达的 E9 共 4 处（0x10CD、0x19E5、0x1E07、0x2B65），静态核对只有 0x2B65（M12 无目标国）真会在无前值时到达。",
+      "source": "docs/parallel/save-ownership-contract.md（格式缓冲4702C8及相关临时文本不在主体）；docs/parallel/save-resume-context.md；docs/parallel/story-buffer-static-findings.md#缓冲所有权及直接消费者",
+      "status": "covered",
+      "title": "会话内从未格式化（新游戏或读档后首次）即遇 E9 时，问现代兜底句"
+    }
+  ],
+  "family": "ACC-M09-TASKS"
+}

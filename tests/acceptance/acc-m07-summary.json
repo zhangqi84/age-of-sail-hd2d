@@ -1,0 +1,451 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C01",
+      "notes": "oracle向量ignore_inactive/flags_mask_exact、activity2排除、只读零随机分别核对。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "covered",
+      "title": "汇总只统计activity==1且不写状态、不取随机"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/fleet/summary.json",
+      "id": "ACC-M07-SUMMARY-C02",
+      "notes": "summary.json含负乘积商、s16回绕上下界、每船贡献u16回绕与128船累计回绕向量；正常10船域内累计不会回绕。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "covered",
+      "title": "Battles每船和累计低16位、负乘积商按u16比较"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "oracle:tests/oracles/fleet/summary.json",
+      "id": "ACC-M07-SUMMARY-C03",
+      "notes": "crew/guns低16累计、最小当前耐久、加权健康向下取整与u32分子。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "covered",
+      "title": "crew/cannons低16累加、当前耐久最小、健康u32加权"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C04",
+      "notes": "零船员健康0、无活动船与无玩家舰队默认值、炮型越表/船长缺失invalid并诊断。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "covered",
+      "title": "零船员健康0、无活动船/无玩家舰队默认与无效引用诊断"
+    },
+    {
+      "dimensions": [
+        2,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C05",
+      "notes": "平手取首个活动船，字段取同一船；汇总只读，不写航海状态。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "covered",
+      "title": "面板估速最低船平手取首，不改变实际航速"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C06",
+      "notes": "菜单索引6→存储炮型7；set_cannon拒绝0/8、数量0及超炮位。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "covered",
+      "title": "炮菜单0..6映射炮型1..7，0为未装备"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C07",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "covered",
+      "title": "同型累加/异型替换，付款后取消保留已提交装备"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C08",
+      "notes": "三组互斥重建、类别>=7拒绝、已装备取下，并以ext_demo扩展物品1000验证同一路径。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "covered",
+      "title": "道具佩戴三组互斥、类别拒绝、稳定ID与扩展内容"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C09",
+      "notes": "0..4按原顺序分派到对应面板，第5项与6..9诊断后回菜单；5..9真实窗口内容见C32。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "covered",
+      "title": "MENU26十入口按原顺序分派，6..9与未研究字段诊断"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C10",
+      "notes": "港内不开放、空船只列表直接回菜单、无活动船自舰队窗显示396、两级取消；模拟日历与随机不变。可用位灰显见C33。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "covered",
+      "title": "MENU26取消/空列表/禁用行不改状态和模拟时间"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C11",
+      "notes": "己船/人物/主公/自舰队六项及敌队默认分工；无效身份返回invalid。长串截断见C35。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "covered",
+      "title": "人物/船只/舰队/国家四面板字段逐研究合同显示"
+    },
+    {
+      "dimensions": [
+        2,
+        5,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C12",
+      "notes": "tick0..71全量：24小时制、20/40分以“%d0分”参数2/4显示，无AM/PM。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "covered",
+      "title": "怀表中文版20/40分与英文AM/PM差异绑定"
+    },
+    {
+      "dimensions": [
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C13",
+      "notes": "逐个面板按中文DOS原例程分类，依据见docs/research/input-wait-rng.md §5；表外面板仍发ui.wait_unverified。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "covered",
+      "title": "信息窗panel与选择列表choose分离，等待随机可追溯"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C14",
+      "notes": "真实目录字段与嵌套TextRef（C26同一测试）；仅限已落地窗口0..4，5..9见C32。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "covered",
+      "title": "资源文案外键全可解析，中文原件地址与英文逐项分开"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C15",
+      "notes": "装备后存读，人物面板逐字段一致，读档后继续取下；MENU26十项无存档入口。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-SUMMARY",
+      "status": "covered",
+      "title": "合法保存边界读取装备，面板不新增存档入口"
+    },
+    {
+      "dimensions": [
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C16",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/modules/fleet.md#FleetSummary",
+      "status": "covered",
+      "title": "舰队汇总查询不改变完整状态（含随机域）"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C17",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/modules/fleet.md#FleetSummary",
+      "status": "covered",
+      "title": "Battles负乘积商按u16比较的独立向量结果310"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "oracle:tests/oracles/fleet/summary.json",
+      "id": "ACC-M07-SUMMARY-C18",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/modules/fleet.md#FleetSummary",
+      "status": "covered",
+      "title": "独立summary.json全部battle/summary向量及中文炮表逐项对照"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C19",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/modules/fleet.md#FleetSummary",
+      "status": "covered",
+      "title": "最低估速平手取首船，activity2排除，字段来自同一船"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C20",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T3 MENU26：25DC3..25EAB",
+      "status": "covered",
+      "title": "MENU26人物窗口关闭回列表，两级取消消耗全部脚本而完整状态不变"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C21",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T3 MENU26：25DC3..25EAB",
+      "status": "covered",
+      "title": "MENU26第6..9入口不打开子菜单，五次菜单后返回且完整状态不变"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C22",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#四种共用面板与主公窗口",
+      "status": "covered",
+      "title": "己船水19/粮29/材料3/弹4/货7/炮5的补给17与总载34，缓存999不改"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C23",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#四种共用面板与主公窗口",
+      "status": "covered",
+      "title": "空货物ID不显示残存65535数量，原数量不改"
+    },
+    {
+      "dimensions": [
+        2,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C24",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#四种共用面板与主公窗口",
+      "status": "covered",
+      "title": "主公金币123456分成3456/12，贡献[0,100,255]显示[100,0,155]且零写入"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C25",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#四种共用面板与主公窗口",
+      "status": "covered",
+      "title": "敌舰队无玩家库存按25/50默认分工，crew100/耐久50结果战力125"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C26",
+      "notes": "真实数据目录加本次源UI覆盖层实际执行1/1、67197断言通过，日志m5-a-info-content-final-green.log；未配置NEWKOUKAI2_DATA则GUT明确pending。不是最终新生成包验证，不是所有业务历史可达性证明。",
+      "source": "docs/validation/m5-a-research.md#四种共用面板：实际目录文案绑定",
+      "status": "covered",
+      "title": "真实目录T3/T6字段、嵌套TextRef及256命令位×两侧在简繁两语言无缺键/缺参"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C27",
+      "notes": "只核两行合成active真假外观差别与只读确认行为；root实际RED13/14后修复，test_shared_widgets3/3共14断言GREEN，日志m5-a-skill-display-green.log。不是全部技能样式/设备验收。",
+      "source": "docs/validation/m5-a-research.md#人物21A39..21E10：技能active显示约定",
+      "status": "covered",
+      "title": "InfoWindow两行active真/假改变单元格外观，inactive行不禁用且确认不发answered"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C28",
+      "notes": "只检查-1和9999两种诊断边界；不把其他破损字段或全部哨兵默认为已覆盖。实际断言RED29/30后整文件7/7、30断言GREEN，m5-a-empty-cargo-diagnostic-assert-green.log；较早lambda语法失败不计业务RED。",
+      "source": "docs/validation/m5-a-research.md#己船213A3..21851：空货物槽",
+      "status": "covered",
+      "title": "货物空槽-1不触发查表诊断，非空无效ID9999仍记录goods的data.id_missing"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C29",
+      "notes": "仅survey一向量得到[true,false,false,false,false]；不是五技能全排列测试，也不是InfoWindow灰显外观测试，避免误挂年龄PEOPLE-C12。",
+      "source": "docs/validation/m5-a-review-acc.md",
+      "status": "covered",
+      "title": "单一survey技能向量只点亮五个技能字段的首项"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C30",
+      "notes": "仅对应标题和实际断言；covered是函数映射，不代表本次已运行或全族完成。",
+      "source": "docs/validation/m5-a-review-acc.md",
+      "status": "covered",
+      "title": "原人物稳定键original:person:5重映射后使用专属爵位表，扩展键使用普通表"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C31",
+      "notes": "仅对应标题和实际断言；covered是函数映射，不代表本次已运行或全族完成。",
+      "source": "docs/validation/m5-a-review-acc.md",
+      "status": "covered",
+      "title": "FleetService公开信息投影拒绝invalid并保留person字段、panel ID和完整状态"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C32",
+      "notes": "R6已核MENU26后五项入口；5/6数据窗已接；8航海日志窗口已按#321实现（翻页、模板、空日志禁用，tests/flows/test_voyage_log.gd）。",
+      "reason": "7海图完整交互与9世界地图（231AF绘制/缩放/点击循环）仍缺现代交互规格，五项未全部完成，保留blocked。",
+      "source": "docs/validation/m5-a-research.md#十项全量结论",
+      "status": "blocked",
+      "title": "MENU26第5..9项（积载一览报价提示、发现物、航海图、航海日志、海港地图）真实窗口"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C33",
+      "notes": "无可用实现或研究结论，本批未写测试。",
+      "reason": "研究写明可用条件存在但“此处不新增实现要求”；是否灰显需主导决定后实现。",
+      "source": "docs/validation/m5-a-research.md#T3 共用入口、只读性与选择器",
+      "status": "blocked",
+      "title": "MENU26可用位A14C/A14D（无活动船、航海图、日志、海港地图、发现物）灰显"
+    },
+    {
+      "dimensions": [
+        1,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C34",
+      "notes": "现实现港内直接返回（C10覆盖该保守行为）。",
+      "reason": "研究未证：港内完整键盘入口可达性未核（m5-a-research 未知清单）。",
+      "source": "docs/validation/m5-a-research.md#未知清单、完成层级与独审建议",
+      "status": "blocked",
+      "title": "港内经键盘打开MENU26的可达性"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C35",
+      "notes": "无可用实现或研究结论，本批未写测试。",
+      "reason": "研究未证：共用formatter截断规则未核，且表现层K15未装配（#152 二）。",
+      "source": "docs/validation/m5-a-research.md#未知清单、完成层级与独审建议",
+      "status": "blocked",
+      "title": "面板格式化遇长中文/超宽数值的截断规则"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-SUMMARY-C36",
+      "notes": "get_fleet_summary按既有只读查询设计不刷新缓存。",
+      "reason": "研究未证：中文精确加权生产起点仍需独审（m5-a-research 舰队节末段）。",
+      "source": "docs/validation/m5-a-research.md#舰队 222E8..22806",
+      "status": "blocked",
+      "title": "海上常驻健康显示族（D328..D5E6，含写load_cache）的中文逐式生产"
+    }
+  ],
+  "family": "ACC-M07-SUMMARY"
+}

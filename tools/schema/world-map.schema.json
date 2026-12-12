@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "height": {
+      "const": 1080
+    },
+    "navigation": {
+      "type": "string"
+    },
+    "parts": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "height": {
+            "const": 1080
+          },
+          "member": {
+            "maximum": 2,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "metatiles": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9+/]+$",
+            "minLength": 259200,
+            "maxLength": 259200
+          },
+          "passable": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9+/]+$",
+            "minLength": 1036800,
+            "maxLength": 1036800
+          },
+          "source": {
+            "type": "string"
+          },
+          "terrain": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9+/]+$",
+            "minLength": 1036800,
+            "maxLength": 1036800
+          },
+          "terrain_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "width": {
+            "const": 720
+          },
+          "metatiles_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "passable_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "encoding": {
+            "const": "base64-u8"
+          }
+        },
+        "required": [
+          "member",
+          "width",
+          "height",
+          "metatiles",
+          "terrain",
+          "passable",
+          "terrain_sha256",
+          "source",
+          "metatiles_sha256",
+          "passable_sha256",
+          "encoding"
+        ],
+        "type": "object"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "schema": {
+      "const": "world_map"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "visibility": {
+      "type": "string"
+    },
+    "width": {
+      "const": 2160
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "width",
+    "height",
+    "parts",
+    "visibility",
+    "navigation"
+  ],
+  "type": "object"
+}

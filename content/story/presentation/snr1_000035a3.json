@@ -1,0 +1,79 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "南美外海，两支舰队相对停泊：艾泽格应答",
+      "speaker": {
+        "face": 25,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:0000A596"
+    },
+    {
+      "cue": "text",
+      "note": "卡特琳娜当场投降",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:0000A657"
+    },
+    {
+      "cue": "text",
+      "note": "若昂揭露神圣王国的阴谋",
+      "speaker": {
+        "face": 0,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:0000A7E5"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:ev1_1",
+      "note": "米格尔被灭口：大图转场",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 25,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:0000A8E1"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "艾泽格答应联手，两国旗帜同向升起",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 25,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:0000A941"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR1:000035A3",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

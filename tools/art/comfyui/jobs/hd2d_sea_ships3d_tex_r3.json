@@ -1,0 +1,250 @@
+{
+ "_comment": "HD-2D 海上船模船身贴图第 3 轮：只重画 12 艘小船（第 2 轮把 3 米最低干舷误用到小船，船身过高；改为只限 30 米以上的船后重渲参考）；种子侧视 9925+船型号、俯视 9975+船型号，提示词同第 2 轮。",
+ "defaults": {
+  "steps": 40,
+  "width": 2048,
+  "height": 1024
+ },
+ "jobs": [
+  {
+   "id": "ship_00_side",
+   "params": {
+    "seed": 9925,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_00/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic side elevation of the hull of a ship model (bow on the right): a tiny open wooden sailing boat (balsa) with a single short mast and one small square sail, low sides, no deck castles. Paint and materials: raw pale reed-and-driftwood colored hull lashed with rope, crude and rustic. Armament: two or three small swivel guns mounted on the rails, no gun ports. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight side-on orthographic camera. Fine wood grain, clean plank seams, crisp painted trim, carved and gilded details, stern windows and galleries where fitting. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_00_top",
+   "params": {
+    "seed": 9975,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_00/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic top-down plan view of the hull of a ship model (bow pointing right): a tiny open wooden sailing boat (balsa) with a single short mast and one small square sail, low sides, no deck castles. Paint and materials: raw pale reed-and-driftwood colored hull lashed with rope, crude and rustic. Armament: two or three small swivel guns mounted on the rails, no gun ports. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model seen from above. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight top-down orthographic camera. Deck planks running lengthwise with fine grain, hatches with gratings, coiled ropes, capstan, the decks of the castles. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_01_side",
+   "params": {
+    "seed": 9926,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_01/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic side elevation of the hull of a ship model (bow on the right): a small single-masted cog with one large square sail, round sturdy hull and a small raised sterncastle. Paint and materials: round deep tarred black-brown cog hull with clinker planks and a crenellated wooden castle at the stern. Armament: two or three small swivel guns mounted on the rails, no gun ports. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight side-on orthographic camera. Fine wood grain, clean plank seams, crisp painted trim, carved and gilded details, stern windows and galleries where fitting. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_01_top",
+   "params": {
+    "seed": 9976,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_01/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic top-down plan view of the hull of a ship model (bow pointing right): a small single-masted cog with one large square sail, round sturdy hull and a small raised sterncastle. Paint and materials: round deep tarred black-brown cog hull with clinker planks and a crenellated wooden castle at the stern. Armament: two or three small swivel guns mounted on the rails, no gun ports. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model seen from above. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight top-down orthographic camera. Deck planks running lengthwise with fine grain, hatches with gratings, coiled ropes, capstan, the decks of the castles. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_02_side",
+   "params": {
+    "seed": 9927,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_02/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic side elevation of the hull of a ship model (bow on the right): a small single-masted lateen-rigged boat like an Arab sambuk, one large triangular lateen sail on a forward-raked mast, light wooden hull. Paint and materials: pale sun-bleached teak hull with a long sharply raked bow and a tall carved high stern, whitewashed lower hull. Armament: two or three small swivel guns mounted on the rails, no gun ports. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight side-on orthographic camera. Fine wood grain, clean plank seams, crisp painted trim, carved and gilded details, stern windows and galleries where fitting. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_02_top",
+   "params": {
+    "seed": 9977,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_02/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic top-down plan view of the hull of a ship model (bow pointing right): a small single-masted lateen-rigged boat like an Arab sambuk, one large triangular lateen sail on a forward-raked mast, light wooden hull. Paint and materials: pale sun-bleached teak hull with a long sharply raked bow and a tall carved high stern, whitewashed lower hull. Armament: two or three small swivel guns mounted on the rails, no gun ports. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model seen from above. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight top-down orthographic camera. Deck planks running lengthwise with fine grain, hatches with gratings, coiled ropes, capstan, the decks of the castles. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_04_side",
+   "params": {
+    "seed": 9929,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_04/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic side elevation of the hull of a ship model (bow on the right): a small two-masted lateen-rigged ship with two triangular lateen sails, slim light hull and a small sterncastle. Paint and materials: light varnished honey-colored hull with a green painted rail stripe. Armament: two or three small swivel guns mounted on the rails, no gun ports. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight side-on orthographic camera. Fine wood grain, clean plank seams, crisp painted trim, carved and gilded details, stern windows and galleries where fitting. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_04_top",
+   "params": {
+    "seed": 9979,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_04/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic top-down plan view of the hull of a ship model (bow pointing right): a small two-masted lateen-rigged ship with two triangular lateen sails, slim light hull and a small sterncastle. Paint and materials: light varnished honey-colored hull with a green painted rail stripe. Armament: two or three small swivel guns mounted on the rails, no gun ports. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model seen from above. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight top-down orthographic camera. Deck planks running lengthwise with fine grain, hatches with gratings, coiled ropes, capstan, the decks of the castles. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_05_side",
+   "params": {
+    "seed": 9930,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_05/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic side elevation of the hull of a ship model (bow on the right): a Portuguese caravela latina, a slender three-masted caravel with three triangular lateen sails and a small raised sterncastle. Paint and materials: slim light-oak caravel hull with a single white painted stripe along the rail. Armament: one short row of four or five small square gun ports with black cannon muzzles. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight side-on orthographic camera. Fine wood grain, clean plank seams, crisp painted trim, carved and gilded details, stern windows and galleries where fitting. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_05_top",
+   "params": {
+    "seed": 9980,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_05/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic top-down plan view of the hull of a ship model (bow pointing right): a Portuguese caravela latina, a slender three-masted caravel with three triangular lateen sails and a small raised sterncastle. Paint and materials: slim light-oak caravel hull with a single white painted stripe along the rail. Armament: one short row of four or five small square gun ports with black cannon muzzles. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model seen from above. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight top-down orthographic camera. Deck planks running lengthwise with fine grain, hatches with gratings, coiled ropes, capstan, the decks of the castles. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_06_side",
+   "params": {
+    "seed": 9931,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_06/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic side elevation of the hull of a ship model (bow on the right): a Portuguese caravela redonda, a three-masted caravel with square sails on the fore and main masts and a lateen sail on the mizzen, small sterncastle. Paint and materials: slim caravel hull painted with a deep blue band along the rail and blue trim on the small sterncastle. Armament: one short row of four or five small square gun ports with black cannon muzzles. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight side-on orthographic camera. Fine wood grain, clean plank seams, crisp painted trim, carved and gilded details, stern windows and galleries where fitting. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_06_top",
+   "params": {
+    "seed": 9981,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_06/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic top-down plan view of the hull of a ship model (bow pointing right): a Portuguese caravela redonda, a three-masted caravel with square sails on the fore and main masts and a lateen sail on the mizzen, small sterncastle. Paint and materials: slim caravel hull painted with a deep blue band along the rail and blue trim on the small sterncastle. Armament: one short row of four or five small square gun ports with black cannon muzzles. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model seen from above. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight top-down orthographic camera. Deck planks running lengthwise with fine grain, hatches with gratings, coiled ropes, capstan, the decks of the castles. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_07_side",
+   "params": {
+    "seed": 9932,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_07/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic side elevation of the hull of a ship model (bow on the right): a small three-masted pinnace, a nimble light ship with square sails on two masts and a lateen mizzen, low castles. Paint and materials: neat small hull painted in green and yellow horizontal bands. Armament: one short row of four or five small square gun ports with black cannon muzzles. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight side-on orthographic camera. Fine wood grain, clean plank seams, crisp painted trim, carved and gilded details, stern windows and galleries where fitting. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_07_top",
+   "params": {
+    "seed": 9982,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_07/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic top-down plan view of the hull of a ship model (bow pointing right): a small three-masted pinnace, a nimble light ship with square sails on two masts and a lateen mizzen, low castles. Paint and materials: neat small hull painted in green and yellow horizontal bands. Armament: one short row of four or five small square gun ports with black cannon muzzles. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model seen from above. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight top-down orthographic camera. Deck planks running lengthwise with fine grain, hatches with gratings, coiled ropes, capstan, the decks of the castles. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_12_side",
+   "params": {
+    "seed": 9937,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_12/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic side elevation of the hull of a ship model (bow on the right): a light fast two-masted brigantine-like sailing ship with square sails on both masts, slim low hull. Paint and materials: dark navy blue painted hull with a thin white stripe, low and slim. Armament: one short row of four or five small square gun ports with black cannon muzzles. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight side-on orthographic camera. Fine wood grain, clean plank seams, crisp painted trim, carved and gilded details, stern windows and galleries where fitting. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_12_top",
+   "params": {
+    "seed": 9987,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_12/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic top-down plan view of the hull of a ship model (bow pointing right): a light fast two-masted brigantine-like sailing ship with square sails on both masts, slim low hull. Paint and materials: dark navy blue painted hull with a thin white stripe, low and slim. Armament: one short row of four or five small square gun ports with black cannon muzzles. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model seen from above. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight top-down orthographic camera. Deck planks running lengthwise with fine grain, hatches with gratings, coiled ropes, capstan, the decks of the castles. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_13_side",
+   "params": {
+    "seed": 9938,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_13/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic side elevation of the hull of a ship model (bow on the right): a fast single-masted sloop with a tall mast, a large fore-and-aft mainsail and a jib on a long bowsprit, low sleek hull. Paint and materials: small sleek green-painted hull with a white bottom, long bowsprit, low freeboard. Armament: one full row of eight to ten square gun ports with black cannon muzzles along the side, lids open. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight side-on orthographic camera. Fine wood grain, clean plank seams, crisp painted trim, carved and gilded details, stern windows and galleries where fitting. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_13_top",
+   "params": {
+    "seed": 9988,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_13/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic top-down plan view of the hull of a ship model (bow pointing right): a fast single-masted sloop with a tall mast, a large fore-and-aft mainsail and a jib on a long bowsprit, low sleek hull. Paint and materials: small sleek green-painted hull with a white bottom, long bowsprit, low freeboard. Armament: one full row of eight to ten square gun ports with black cannon muzzles along the side, lids open. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model seen from above. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight top-down orthographic camera. Deck planks running lengthwise with fine grain, hatches with gratings, coiled ropes, capstan, the decks of the castles. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_18_side",
+   "params": {
+    "seed": 9943,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_18/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic side elevation of the hull of a ship model (bow on the right): a very small light felucca with one forward-raked mast and a single large lateen sail, low open hull. Paint and materials: small whitewashed felucca hull with a bright blue stripe. Armament: two or three small swivel guns mounted on the rails, no gun ports. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight side-on orthographic camera. Fine wood grain, clean plank seams, crisp painted trim, carved and gilded details, stern windows and galleries where fitting. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_18_top",
+   "params": {
+    "seed": 9993,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_18/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic top-down plan view of the hull of a ship model (bow pointing right): a very small light felucca with one forward-raked mast and a single large lateen sail, low open hull. Paint and materials: small whitewashed felucca hull with a bright blue stripe. Armament: two or three small swivel guns mounted on the rails, no gun ports. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model seen from above. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight top-down orthographic camera. Deck planks running lengthwise with fine grain, hatches with gratings, coiled ropes, capstan, the decks of the castles. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_21_side",
+   "params": {
+    "seed": 9946,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_21/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic side elevation of the hull of a ship model (bow on the right): a Mediterranean xebec, a fast slim three-masted ship with mixed rig (lateen sails on the fore and mizzen, square sails on the main), sweeps along the sides, overhanging bow and stern. Paint and materials: slim Mediterranean xebec hull painted white with blue diagonal stripes, an overhanging pointed bow and stern, oars along the sides. Armament: one full row of eight to ten square gun ports with black cannon muzzles along the side, lids open. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight side-on orthographic camera. Fine wood grain, clean plank seams, crisp painted trim, carved and gilded details, stern windows and galleries where fitting. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_21_top",
+   "params": {
+    "seed": 9996,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_21/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic top-down plan view of the hull of a ship model (bow pointing right): a Mediterranean xebec, a fast slim three-masted ship with mixed rig (lateen sails on the fore and mizzen, square sails on the main), sweeps along the sides, overhanging bow and stern. Paint and materials: slim Mediterranean xebec hull painted white with blue diagonal stripes, an overhanging pointed bow and stern, oars along the sides. Armament: one full row of eight to ten square gun ports with black cannon muzzles along the side, lids open. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model seen from above. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight top-down orthographic camera. Deck planks running lengthwise with fine grain, hatches with gratings, coiled ropes, capstan, the decks of the castles. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_24_side",
+   "params": {
+    "seed": 9949,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_24/ref/side_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic side elevation of the hull of a ship model (bow on the right): a Japanese sekibune, a slim fast wooden warship with low black lacquered protective walls, one mast with a square sail, many oars along the sides. Paint and materials: slim Japanese warship of natural pale wood with low black lacquered shield walls along the sides. Armament: narrow arrow slits along the low black walls and two or three small cannon ports at the bow. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight side-on orthographic camera. Fine wood grain, clean plank seams, crisp painted trim, carved and gilded details, stern windows and galleries where fitting. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  },
+  {
+   "id": "ship_24_top",
+   "params": {
+    "seed": 9999,
+    "refs": [
+     "art_source/hd2d/sea/models/ships/ship_24/ref/top_ref.png"
+    ],
+    "prompt": "Image 1 is a flat, dark, lightly shaded orthographic top-down plan view of the hull of a ship model (bow pointing right): a Japanese sekibune, a slim fast wooden warship with low black lacquered protective walls, one mast with a square sail, many oars along the sides. Paint and materials: slim Japanese warship of natural pale wood with low black lacquered shield walls along the sides. Armament: narrow arrow slits along the low black walls and two or three small cannon ports at the bow. Repaint it as a refined high-detail texture of an exquisite hand-crafted wooden ship model seen from above. Keep exactly the same silhouette, proportions and position in the frame, and keep every gun port, cannon, castle, deckhouse, railing and the bulwarks exactly where they are in Image 1, painting them in detail at those positions; same straight top-down orthographic camera. Deck planks running lengthwise with fine grain, hatches with gratings, coiled ropes, capstan, the decks of the castles. Even soft studio lighting, no cast shadows, no masts, no sails, no rigging, no oars, no water, plain flat dark brown background, no text."
+   }
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/views/hd2d/duel/hd2d_duel_view.gd" id="1"]
+
+[node name="Duel" type="Node"]
+script = ExtResource("1")

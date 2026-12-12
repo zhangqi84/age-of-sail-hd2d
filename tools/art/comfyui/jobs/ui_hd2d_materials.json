@@ -1,0 +1,96 @@
+{
+  "_comment": "造船选材材质小样（A3 D3），6 种 × 2 种子，21786 起（#246）。由 art_source/ui/hd2d/materials/make_jobs.py 生成。",
+  "defaults": {
+    "width": 1024,
+    "height": 768,
+    "steps": 40,
+    "style": "A close-up material swatch for a historical Age of Sail JRPG shipyard menu, hand-painted game texture in a warm painterly illustration style, soft even light from the upper left, the material fills the entire frame edge to edge, no objects, no tools, no text, no frame, no border, no background.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "material_teak_a",
+      "params": {
+        "seed": 21786,
+        "prompt": "Golden-brown teak wood planks laid horizontally with fine straight grain and an oiled sheen."
+      }
+    },
+    {
+      "id": "material_teak_b",
+      "params": {
+        "seed": 21787,
+        "prompt": "Golden-brown teak wood planks laid horizontally with fine straight grain and an oiled sheen."
+      }
+    },
+    {
+      "id": "material_cedar_a",
+      "params": {
+        "seed": 21788,
+        "prompt": "Pale reddish cedar wood planks laid horizontally with soft knots and light straight grain."
+      }
+    },
+    {
+      "id": "material_cedar_b",
+      "params": {
+        "seed": 21789,
+        "prompt": "Pale reddish cedar wood planks laid horizontally with soft knots and light straight grain."
+      }
+    },
+    {
+      "id": "material_beech_a",
+      "params": {
+        "seed": 21790,
+        "prompt": "Light pinkish-tan beech wood planks laid horizontally with tiny dark flecks in a fine even grain."
+      }
+    },
+    {
+      "id": "material_beech_b",
+      "params": {
+        "seed": 21791,
+        "prompt": "Light pinkish-tan beech wood planks laid horizontally with tiny dark flecks in a fine even grain."
+      }
+    },
+    {
+      "id": "material_oak_a",
+      "params": {
+        "seed": 21792,
+        "prompt": "Dark brown seasoned oak planks laid horizontally with bold wavy grain and a few black iron nails."
+      }
+    },
+    {
+      "id": "material_oak_b",
+      "params": {
+        "seed": 21793,
+        "prompt": "Dark brown seasoned oak planks laid horizontally with bold wavy grain and a few black iron nails."
+      }
+    },
+    {
+      "id": "material_copper_a",
+      "params": {
+        "seed": 21794,
+        "prompt": "Overlapping hammered copper sheathing plates fixed with small round copper nails, warm orange copper with slight green patina at the seams."
+      }
+    },
+    {
+      "id": "material_copper_b",
+      "params": {
+        "seed": 21795,
+        "prompt": "Overlapping hammered copper sheathing plates fixed with small round copper nails, warm orange copper with slight green patina at the seams."
+      }
+    },
+    {
+      "id": "material_iron_a",
+      "params": {
+        "seed": 21796,
+        "prompt": "Overlapping dark grey wrought iron plates fixed with round rivets, dull metal with faint rust at the edges."
+      }
+    },
+    {
+      "id": "material_iron_b",
+      "params": {
+        "seed": 21797,
+        "prompt": "Overlapping dark grey wrought iron plates fixed with round rivets, dull metal with faint rust at the edges."
+      }
+    }
+  ]
+}

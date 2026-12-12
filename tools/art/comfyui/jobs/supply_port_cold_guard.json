@@ -1,0 +1,48 @@
+{
+  "_comment": "补给港寒带守备兵：a/b/c 参考现有守备兵改人与衣着，d 纯文生图（25320–25323）。由 art_source/facilities/20261031_cold_supply/make_jobs.py 生成。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "clerk_supply_port_3_cold_a",
+      "params": {
+        "seed": 25320,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/clerk_supply_port_3_a_s12260.png"
+        ],
+        "prompt": "This is an RGBA format image with transparency. Repaint image 1 as a different man in the same pose, body angle, framing, size and position in the frame, holding the halberd the same way, in the same semi-realistic anime portrait style with fine clean thin line art and three-tone soft shading, the eyes looking toward the left of the image. Early 16th-century North Atlantic fishing-port clothing for a cold climate. A stern but fair garrison guard in his thirties keeping watch over a remote fishing and supply landing on the cold North Atlantic coast, weathered ruddy skin, a short brown beard, a steel morion helmet over a knitted wool cap, a heavy dark wool greatcoat with a thick brown fur collar and fur-lined cuffs, a leather belt, thick wool mittens tucked in the belt, a halberd held upright, a sword at the hip. No text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_supply_port_3_cold_b",
+      "params": {
+        "seed": 25321,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/clerk_supply_port_3_a_s12260.png"
+        ],
+        "prompt": "This is an RGBA format image with transparency. Repaint image 1 as a different man in the same pose, body angle, framing, size and position in the frame, holding the halberd the same way, in the same semi-realistic anime portrait style with fine clean thin line art and three-tone soft shading, the eyes looking toward the left of the image. Early 16th-century North Atlantic fishing-port clothing for a cold climate. A stern but fair garrison guard in his thirties keeping watch over a remote fishing and supply landing on the cold North Atlantic coast, weathered ruddy skin, a short brown beard, a steel morion helmet over a knitted wool cap, a heavy dark wool greatcoat with a thick brown fur collar and fur-lined cuffs, a leather belt, thick wool mittens tucked in the belt, a halberd held upright, a sword at the hip. No text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_supply_port_3_cold_c",
+      "params": {
+        "seed": 25322,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/clerk_supply_port_3_a_s12260.png"
+        ],
+        "prompt": "This is an RGBA format image with transparency. Repaint image 1 as a different man in the same pose, body angle, framing, size and position in the frame, holding the halberd the same way, in the same semi-realistic anime portrait style with fine clean thin line art and three-tone soft shading, the eyes looking toward the left of the image. Early 16th-century North Atlantic fishing-port clothing for a cold climate. A stern but fair garrison guard in his thirties keeping watch over a remote fishing and supply landing on the cold North Atlantic coast, weathered ruddy skin, a short brown beard, a steel morion helmet over a knitted wool cap, a heavy dark wool greatcoat with a thick brown fur collar and fur-lined cuffs, a leather belt, thick wool mittens tucked in the belt, a halberd held upright, a sword at the hip. No text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_supply_port_3_cold_d",
+      "params": {
+        "seed": 25323,
+        "prompt": "This is an RGBA format image with transparency. Semi-realistic anime character portrait for a historical age-of-sail video game dialogue screen, half-body bust framed from the top of the head down to the hips, the whole head and hair inside the frame with a little margin. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric, leather and metal textures; warm soft lighting from the upper left. Early 16th-century North Atlantic fishing-port clothing for a cold climate. The character's body is turned slightly toward the left of the image and the eyes look toward the left of the image. A stern but fair garrison guard in his thirties keeping watch over a remote fishing and supply landing on the cold North Atlantic coast, weathered ruddy skin, a short brown beard, a steel morion helmet over a knitted wool cap, a heavy dark wool greatcoat with a thick brown fur collar and fur-lined cuffs, a leather belt, thick wool mittens tucked in the belt, a halberd held upright, a sword at the hip. No text or letters. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

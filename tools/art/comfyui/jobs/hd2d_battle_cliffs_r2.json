@@ -1,0 +1,63 @@
+{
+  "_comment": "HD-2D 海战岸崖贴图（docs/art/hd2d-battle-cliffs.md）：每套 cliff / cliff_top / cliff_foot 各 2 个种子；种子 20900 起每套占 6 个（limestone 20900、granite 20906、laterite 20912、sandstone 20918，#246）。由 art_source/hd2d/battle_land/make_jobs.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "cliff_limestone_cliff_a_r2",
+      "params": {
+        "seed": 20924,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 4 by 4 meters, straight orthographic front view of a natural vertical sea cliff rock face of pale limestone: warm grey, ivory white and light ochre, clearly horizontal sedimentary strata, NOT a man-made wall, no bricks, no masonry, no mortar joints: irregular natural rock strata about 0.5 to 0.8 meters thick running horizontally across the whole image, each layer separated by a deep dark shadowed crevice, layers alternating lighter and darker tones with strong contrast, uneven weathered edges, a few irregular vertical fractures. Uniform across the whole image, no sky, no ground, no edges, no borders. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_limestone_cliff_b_r2",
+      "params": {
+        "seed": 20925,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 4 by 4 meters, straight orthographic front view of a natural vertical sea cliff rock face of pale limestone: warm grey, ivory white and light ochre, clearly horizontal sedimentary strata, NOT a man-made wall, no bricks, no masonry, no mortar joints: irregular natural rock strata about 0.5 to 0.8 meters thick running horizontally across the whole image, each layer separated by a deep dark shadowed crevice, layers alternating lighter and darker tones with strong contrast, uneven weathered edges, a few irregular vertical fractures. Uniform across the whole image, no sky, no ground, no edges, no borders. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_limestone_cliff_top_a_r2",
+      "params": {
+        "seed": 20926,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the top edge of a sea cliff of pale limestone: warm grey, ivory white and light ochre, clearly horizontal sedimentary strata: a band of green grass turf and small shrubs along the upper part, with grass tufts, roots and loose pebbles hanging down over the rock face below; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_limestone_cliff_top_b_r2",
+      "params": {
+        "seed": 20927,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the top edge of a sea cliff of pale limestone: warm grey, ivory white and light ochre, clearly horizontal sedimentary strata: a band of green grass turf and small shrubs along the upper part, with grass tufts, roots and loose pebbles hanging down over the rock face below; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_limestone_cliff_foot_a_r2",
+      "params": {
+        "seed": 20928,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the bottom of a sea cliff of pale limestone: warm grey, ivory white and light ochre, clearly horizontal sedimentary strata where it meets the sea: dark wet rock, green and brown seaweed, barnacles and white foam marks along the lower part, drier rock above; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    },
+    {
+      "id": "cliff_limestone_cliff_foot_b_r2",
+      "params": {
+        "seed": 20929,
+        "width": 1024,
+        "height": 512,
+        "prompt": "Straight orthographic front view of the bottom of a sea cliff of pale limestone: warm grey, ivory white and light ochre, clearly horizontal sedimentary strata where it meets the sea: dark wet rock, green and brown seaweed, barnacles and white foam marks along the lower part, drier rock above; seamless left to right, uniform along the whole width. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours, no cast shadows, no light direction, no objects, no people, no text."
+      }
+    }
+  ]
+}

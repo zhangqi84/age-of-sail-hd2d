@@ -1,0 +1,302 @@
+{
+  "_comment": "里斯本夜景发光遮罩（用户 2026-10-19：推进黄昏夜景）：以白天立面为初始图与参考图，图生图重绘为夜景（窗内点灯、墙面压暗），只用来提取窗光与灯笼的位置；去噪 0.85，种子 8980–9000（0.55 时几乎照搬白天，0.75/0.85 试验见种子 8970–8973）。参考图均为本项目生成的立面。",
+  "defaults": {
+    "steps": 40
+  },
+  "jobs": [
+    {
+      "id": "night2_bank",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8980,
+        "denoise": 0.85,
+        "width": 1216,
+        "height": 864,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_bank_a_s8898.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_castle_gate",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8981,
+        "denoise": 0.85,
+        "width": 928,
+        "height": 1120,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis_castle_gate_a_s8852.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_church",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8982,
+        "denoise": 0.85,
+        "width": 1216,
+        "height": 864,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_church_b_s8903.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_cottage_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8983,
+        "denoise": 0.85,
+        "width": 1312,
+        "height": 800,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_cottage_b_a_s8920.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_gatehouse",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8984,
+        "denoise": 0.85,
+        "width": 1440,
+        "height": 736,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_gatehouse_a_s8912.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_guild",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8985,
+        "denoise": 0.85,
+        "width": 1440,
+        "height": 736,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_guild_a_s8890.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_harbor",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8986,
+        "denoise": 0.85,
+        "width": 1088,
+        "height": 960,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_harbor_a_s8906.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_house1f",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8987,
+        "denoise": 0.85,
+        "width": 1184,
+        "height": 1024,
+        "refs": [
+          "art_source/hd2d/c1_south_europe/facades/raw/facade2_house1f_b_s8815.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_house2f_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8988,
+        "denoise": 0.85,
+        "width": 1024,
+        "height": 1024,
+        "refs": [
+          "art_source/hd2d/c1_south_europe/facades/raw/facade2_house2f_a_a_s8810.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_house2f_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8989,
+        "denoise": 0.85,
+        "width": 1024,
+        "height": 1024,
+        "refs": [
+          "art_source/hd2d/c1_south_europe/facades/raw/facade2_house2f_b_a_s8812.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_house_c",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8990,
+        "denoise": 0.85,
+        "width": 1024,
+        "height": 1024,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_house_c_b_s8915.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_house_d",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8991,
+        "denoise": 0.85,
+        "width": 1088,
+        "height": 960,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_house_d_a_s8916.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_house_e",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8992,
+        "denoise": 0.85,
+        "width": 896,
+        "height": 1184,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_house_e_a_s8918.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_item_shop",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8993,
+        "denoise": 0.85,
+        "width": 1408,
+        "height": 736,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_item_shop_a_s8896.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_keep",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8994,
+        "denoise": 0.85,
+        "width": 1632,
+        "height": 640,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis_keep_a_s8850.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_lodge",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8995,
+        "denoise": 0.85,
+        "width": 1440,
+        "height": 736,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_lodge_a_s8894.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_market",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8996,
+        "denoise": 0.85,
+        "width": 1312,
+        "height": 800,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_market_a_s8900.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_palace",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8997,
+        "denoise": 0.85,
+        "width": 1728,
+        "height": 608,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_palace_b_s8905.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_pub",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8998,
+        "denoise": 0.85,
+        "width": 1216,
+        "height": 864,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_pub_a_s8892.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_shed",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8999,
+        "denoise": 0.85,
+        "width": 1312,
+        "height": 800,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_shed_a_s8910.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    },
+    {
+      "id": "night2_shipyard",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 9000,
+        "denoise": 0.85,
+        "width": 1088,
+        "height": 960,
+        "refs": [
+          "art_source/hd2d/lisbon/raw/lis2_shipyard_a_s8908.png"
+        ],
+        "prompt": "Image 1 is a pixel-art building facade in daylight. Redraw exactly the same facade, same layout, same windows, doors, beams and stones in the same positions and the same pixel-art style, but at night: the whole wall is dark and tinted deep blue by moonlight, every window glows with warm yellow-orange candle light from inside, wall lanterns are lit and glowing, the door stays dark. No people, no text."
+      }
+    }
+  ]
+}

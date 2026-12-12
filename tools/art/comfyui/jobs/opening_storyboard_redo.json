@@ -1,0 +1,31 @@
+{
+  "_comment": "片头分镜重画三镜（多格拼图），由 make_jobs.py 生成。",
+  "defaults": {
+    "steps": 30,
+    "width": 1344,
+    "height": 768
+  },
+  "jobs": [
+    {
+      "id": "opening_a07_new_coast_r",
+      "params": {
+        "seed": 25025,
+        "prompt": "Rough film storyboard frame, loose pencil sketch with light grey and sepia ink wash on white paper, cinematic 16:9 composition, sixteenth-century Age of Exploration: the storm clouds parting, sun rays shining on a distant unknown green coastline, the ship small in the foreground on calm sea. One single continuous scene filling the whole frame, not a grid, not a comic page, not split into panels. Quick concept sketch for an animated opening, clear silhouettes and depth, simple shading, no text, no letters, no logos, no frame border."
+      }
+    },
+    {
+      "id": "opening_b09_battle_duel_r",
+      "params": {
+        "seed": 25026,
+        "prompt": "Rough film storyboard frame, loose pencil sketch with light grey and sepia ink wash on white paper, cinematic 16:9 composition, sixteenth-century Age of Exploration: split dramatic scene: a broadside cannon volley with flashes and smoke from a galleon, and two swordsmen crossing blades on a ship deck. One single continuous scene filling the whole frame, not a grid, not a comic page, not split into panels. Quick concept sketch for an animated opening, clear silhouettes and depth, simple shading, no text, no letters, no logos, no frame border."
+      }
+    },
+    {
+      "id": "opening_c04_hd2d_sea_r",
+      "params": {
+        "seed": 25027,
+        "prompt": "Rough film storyboard frame, loose pencil sketch with light grey and sepia ink wash on white paper, cinematic 16:9 composition, sixteenth-century Age of Exploration: a three-quarter top-down view of a small sailing ship on a stylised deep blue sea with soft waves, diorama look, tilt-shift. One single continuous scene filling the whole frame, not a grid, not a comic page, not split into panels. Quick concept sketch for an animated opening, clear silhouettes and depth, simple shading, no text, no letters, no logos, no frame border."
+      }
+    }
+  ]
+}

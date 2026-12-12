@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="sans-serif">
+<rect x="0" y="0" width="1280" height="720" fill="#6F8FA8"/>
+<text x="16" y="28" font-size="18" fill="#fff">HD-2D 单挑画面（海战接舷：甲板；线框示意，1280×720 参考，非成品）</text>
+<!-- 天空与海 -->
+<rect x="0" y="40" width="1280" height="220" fill="#9DB7CC"/>
+<rect x="0" y="200" width="1280" height="80" fill="#4E7FA0"/>
+<text x="640" y="120" font-size="15" fill="#fff" text-anchor="middle">远景：天空、海面（H3 海面）与对方船舷 —— 虚化</text>
+<rect x="900" y="150" width="300" height="80" fill="#7E95A8" stroke="#2E3E50" stroke-width="2" opacity="0.8"/>
+<text x="1050" y="196" font-size="13" fill="#fff" text-anchor="middle">对方船舷（船只精灵或简化）</text>
+<!-- 船舷与桅杆 -->
+<rect x="0" y="270" width="1280" height="40" fill="#8A6A3E" stroke="#3B2416" stroke-width="2"/>
+<text x="640" y="296" font-size="13" fill="#fff" text-anchor="middle">stage:rail 栏杆 / stage:hull 船舷</text>
+<rect x="600" y="40" width="40" height="300" fill="#6B4A2B" stroke="#3B2416" stroke-width="2"/>
+<text x="660" y="70" font-size="12" fill="#fff">stage:mast</text>
+<!-- 甲板 -->
+<polygon points="0,310 1280,310 1280,720 0,720" fill="#B98A5A"/>
+<text x="640" y="680" font-size="14" fill="#3B2416" text-anchor="middle">stage:deck 甲板木板（略俯视）</text>
+<!-- 焦带 -->
+<rect x="0" y="360" width="1280" height="240" fill="none" stroke="#FFD24A" stroke-width="3" stroke-dasharray="14 8"/>
+<text x="1270" y="378" font-size="13" fill="#FFD24A" text-anchor="end">景深焦带：两人所在深度</text>
+<!-- 人物 -->
+<rect x="300" y="390" width="128" height="190" fill="#2E5C8A" stroke="#fff" stroke-width="3"/>
+<polygon points="428,470 470,480 428,490" fill="#fff"/>
+<text x="364" y="604" font-size="14" fill="#fff" text-anchor="middle">玩家一方（左，面朝右）</text>
+<text x="364" y="622" font-size="12" fill="#fff" text-anchor="middle">original:person:0:duel:*</text>
+<rect x="852" y="390" width="128" height="190" fill="#8A3E3E" stroke="#fff" stroke-width="3"/>
+<polygon points="852,470 810,480 852,490" fill="#fff"/>
+<text x="916" y="604" font-size="14" fill="#fff" text-anchor="middle">对手（右，面朝左）</text>
+<text x="916" y="622" font-size="12" fill="#fff" text-anchor="middle">hd2d:duel:rival_0:*</text>
+<text x="640" y="470" font-size="13" fill="#fff" text-anchor="middle">攻方 attack_n ／ 守方 defend_n → hit</text>
+<text x="640" y="490" font-size="12" fill="#fff" text-anchor="middle">256×256 画布，128 像素/米，脚底第 224 行</text>
+<!-- 前景索具 -->
+<g stroke="#3B2416" stroke-width="4" opacity="0.6">
+<line x1="40" y1="720" x2="180" y2="330"/><line x1="90" y1="720" x2="200" y2="330"/><line x1="140" y1="720" x2="220" y2="330"/>
+</g>
+<text x="120" y="360" font-size="12" fill="#fff">stage:rigging（前景虚化）</text>
+<rect x="1080" y="560" width="120" height="70" fill="#8A6A3E" stroke="#3B2416" stroke-width="2"/>
+<text x="1140" y="600" font-size="12" fill="#fff" text-anchor="middle">stage:props</text>
+<!-- 剧情单挑小图 -->
+<rect x="1000" y="96" width="248" height="150" fill="#C9B79A" stroke="#3B2416" stroke-width="3"/>
+<polygon points="1000,150 1248,140 1248,200 1000,210" fill="#E6DCC6" stroke="#3B2416"/>
+<rect x="1060" y="196" width="22" height="34" fill="#2E5C8A"/><rect x="1166" y="196" width="22" height="34" fill="#8A3E3E"/>
+<text x="1124" y="114" font-size="12" fill="#3B2416" text-anchor="middle">剧情直接单挑：当前城市的一段</text>
+<text x="1124" y="130" font-size="11" fill="#3B2416" text-anchor="middle">侧视取景（依赖 H2），背景为建筑立面</text>
+<!-- 界面 -->
+<rect x="24" y="16" width="1232" height="688" fill="none" stroke="#9FE0FF" stroke-width="2" stroke-dasharray="6 6"/>
+<rect x="240" y="44" width="800" height="44" fill="#EAD9B0" stroke="#3B2416" stroke-width="3"/>
+<rect x="244" y="48" width="400" height="36" fill="#4FA3FF"/>
+<text x="640" y="72" font-size="14" fill="#3B2416" text-anchor="middle">余额条（0–200，界面层）　交换 n / 20</text>
+<rect x="40" y="610" width="320" height="90" fill="#EAD9B0" stroke="#3B2416" stroke-width="3"/>
+<text x="200" y="642" font-size="14" fill="#3B2416" text-anchor="middle">攻击 / 防御 三选一菜单</text>
+<text x="200" y="664" font-size="12" fill="#3B2416" text-anchor="middle">（ui-m4 窗口皮肤）</text>
+</svg>

@@ -1,0 +1,35 @@
+{
+  "_comment": "剧情 KAO 立绘第二批：33 多明戈（21 皇太子平民装差分，20548 起，#246）。由 make_jobs.py r3 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "portrait_33_a",
+      "params": {
+        "seed": 20548,
+        "width": 1024,
+        "height": 1024,
+        "refs": [
+          "art_source/story/20261024_kao/refs/kao_33.png",
+          "content/art/shared/portraits/portrait_21/bust_512.png"
+        ],
+        "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Image 1 is a low-resolution grayscale portrait from the original game: keep its age, face shape, hairstyle, facial hair, headwear and expression, but ignore its grayscale and pixelation. Domingo, the SAME young man as in image 2 (Crown Prince Albert in disguise): keep exactly his face, age, short dark hair and clean-shaven look from image 2, but now dressed as a plain commoner sailor: a worn undyed linen shirt with the collar open, a simple brown wool vest, a rope belt, no gold, no jewels, no cape, a relaxed friendly expression. One distinct character in a 1024 square transparent image. Medium-distance THREE-QUARTER LENGTH from complete top of head to BOTH UPPER THIGHS, full waist and hips visible. Head near y=12percent, waist y=62percent, hips by y=85percent, silhouette within x15-85percent y6-94percent. Body turned slightly toward the viewer, face clearly visible. Natural five-finger hands, understated film-anime shading matching Joao. No scenery, floor, ground shadow, letters, symbols with writing, watermark, border. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "portrait_33_b",
+      "params": {
+        "seed": 20549,
+        "width": 1024,
+        "height": 1024,
+        "refs": [
+          "art_source/story/20261024_kao/refs/kao_33.png",
+          "content/art/shared/portraits/portrait_21/bust_512.png"
+        ],
+        "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Image 1 is a low-resolution grayscale portrait from the original game: keep its age, face shape, hairstyle, facial hair, headwear and expression, but ignore its grayscale and pixelation. Domingo, the SAME young man as in image 2 (Crown Prince Albert in disguise): keep exactly his face, age, short dark hair and clean-shaven look from image 2, but now dressed as a plain commoner sailor: a worn undyed linen shirt with the collar open, a simple brown wool vest, a rope belt, no gold, no jewels, no cape, a relaxed friendly expression. One distinct character in a 1024 square transparent image. Medium-distance THREE-QUARTER LENGTH from complete top of head to BOTH UPPER THIGHS, full waist and hips visible. Head near y=12percent, waist y=62percent, hips by y=85percent, silhouette within x15-85percent y6-94percent. Body turned slightly toward the viewer, face clearly visible. Natural five-finger hands, understated film-anime shading matching Joao. No scenery, floor, ground shadow, letters, symbols with writing, watermark, border. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

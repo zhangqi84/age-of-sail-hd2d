@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 960" width="1280" height="960" font-family="sans-serif">
+<rect x="0" y="0" width="1280" height="960" fill="#F4EEDD"/>
+<text x="16" y="30" font-size="18" fill="#3B2416">南欧 16 世纪街屋构造（据 1500–1600 年图像，按游戏需要放大一档；数字为几何参数建议值）：红色虚线 = B1 现状</text>
+
+<!-- ① 进深剖面（垂直街道），1 米 = 24 像素，地面 y=380 -->
+<text x="20" y="62" font-size="16" fill="#3B2416">① 进深剖面（一层户，垂直街道切开；左 = 街道、朝南、朝镜头）</text>
+<g transform="translate(0,-80)">
+<rect x="30" y="380" width="580" height="8" fill="#BFB29A"/>
+<rect x="30" y="380" width="90" height="8" fill="#A99C82"/>
+<text x="40" y="404" font-size="12" fill="#3B2416">街道（可走格）</text>
+<!-- 墙体：前墙 0.6 米，后墙 0.6 米，进深 9 米 = 216 像素 -->
+<g stroke="#3B2416" stroke-width="1">
+  <rect x="120" y="278" width="14.4" height="102" fill="#E9E1CF"/>
+  <rect x="321.6" y="278" width="14.4" height="102" fill="#E9E1CF"/>
+  <!-- 墙脚带（可选）齐墙面，0.6 米 -->
+  <rect x="120" y="365.6" width="14.4" height="14.4" fill="#9C8F78"/>
+  <rect x="321.6" y="365.6" width="14.4" height="14.4" fill="#9C8F78"/>
+</g>
+<!-- 窗洞：窗底 1.0 米、窗顶 2.3 米；窗扇退进 0.3 米 -->
+<rect x="120" y="324.8" width="14.4" height="31.2" fill="#F4EEDD" stroke="none"/>
+<path d="M120 324.8H134.4M120 356H134.4" stroke="#3B2416" stroke-width="1"/>
+<rect x="127.2" y="324.8" width="3" height="31.2" fill="#7FA7C0" stroke="#3B2416" stroke-width="0.6"/>
+<rect x="118.8" y="355" width="3" height="3" fill="#B9AD95"/>
+<!-- 屋面：坡度 25°，屋脊在进深中点，高出檐口 2.1 米；街侧挑出 0.5 米（3.5 米以上），后侧 0.3 米 -->
+<polygon points="108,283.6 228,227.6 343.2,281.4 343.2,286.4 228,232.6 108,288.6" fill="#B5654A" stroke="#3B2416" stroke-width="1"/>
+<!-- 瓦檐：一排筒瓦圆口挑出 -->
+<g fill="#B5654A" stroke="#3B2416" stroke-width="0.8">
+  <circle cx="108" cy="286" r="3"/>
+  <circle cx="343" cy="284" r="3"/>
+</g>
+<!-- 屋脊瓦 -->
+<rect x="223" y="223" width="10" height="5" fill="#9A4F38" stroke="#3B2416" stroke-width="0.8"/>
+<!-- 烟囱：后坡，截面 0.6 米，出屋面约 1.2 米，带小坡盖 -->
+<rect x="268" y="214" width="14.4" height="40" fill="#E9E1CF" stroke="#3B2416" stroke-width="1"/>
+<polygon points="264,215 275.2,207 286.4,215" fill="#B5654A" stroke="#3B2416" stroke-width="0.8"/>
+<!-- 檐下阴影 -->
+<polygon points="134.4,284 108,288.4 134.4,300" fill="#3B2416" opacity="0.18"/>
+<!-- 木板窗：上悬外推打开 0.5 米 -->
+<path d="M120 324.8L109 331" stroke="#6B4A32" stroke-width="2.5"/>
+<!-- B1 现状（红色虚线）：坡度 30°、墙面退进 0.3 米、石基凸出 0.3 米、檐口只到占地边线 -->
+<g stroke="#C0392B" stroke-width="2" stroke-dasharray="6 4" fill="none">
+  <path d="M120 284L228 221.6L336 284"/>
+  <path d="M127.2 380V284"/>
+  <path d="M120 365.6H127.2"/>
+</g>
+<text x="118" y="214" font-size="12" fill="#C0392B">B1：坡度 30°</text>
+<!-- 镜头视线 44° -->
+<g stroke="#2E6DA4" stroke-width="1.5" fill="#2E6DA4">
+  <path d="M62 176L150 260" />
+  <polygon points="150,260 140,256 146,250"/>
+</g>
+<text x="30" y="170" font-size="12" fill="#2E6DA4">镜头 44° 俯视</text>
+<!-- 尺寸标注 -->
+<g stroke="#3B2416" stroke-width="0.8">
+  <path d="M104 380V278M100 380H108M100 278H108"/>
+  <path d="M120 420H336M120 416V424M336 416V424"/>
+  <path d="M108 300V312M120 300V312M108 306H120"/>
+  <path d="M300 210L287 212M358 228L234 226M140 330L130 340M140 350L134 352M140 370L134 372M350 288L344 284"/>
+</g>
+<g font-size="12" fill="#3B2416">
+  <text x="36" y="330">檐口</text><text x="36" y="345">4.0–4.5 米</text>
+  <text x="196" y="436">进深 9 米（原版 3 行屋顶格 + 6 行墙格）</text>
+  <text x="62" y="296">挑 0.5</text>
+  <text x="304" y="212">烟囱：截面 0.6 米，出屋面 1.0–1.5 米</text>
+  <text x="362" y="232">屋脊高出檐口 2.1 米（4.5 × tan25°）</text>
+  <text x="354" y="292">后檐挑 0.3 米</text>
+  <text x="144" y="334">窗洞深 0.3 米；木板窗外推</text>
+  <text x="144" y="354">墙厚 0.6 米</text>
+  <text x="144" y="374">墙脚带（可选）齐墙面</text>
+</g>
+</g>
+<g font-size="12" fill="#3B2416">
+  <text x="30" y="380">· 宽户檐口朝街；≤5 米窄户约 1/3 山墙朝街</text>
+  <text x="30" y="398">· 坡度 25°（窄户山墙 32°，街角四坡）</text>
+  <text x="30" y="416">· 一户屋顶盖满整个进深，前后两坡</text>
+  <text x="30" y="434">· 街侧屋檐 3.5 米以上挑出 0.5 米（用户定）</text>
+  <text x="30" y="452">· 无封檐板：一排筒瓦圆口挑出，檐下深阴影</text>
+  <text x="330" y="380">· 不做凸出石台，墙面回到占地边线</text>
+  <text x="330" y="398">· 烟囱在后坡近屋脊；门槛退在墙厚里</text>
+  <text x="330" y="416" fill="#C0392B">B1：坡度 30°；墙退进 0.3 米，石基凸成台子</text>
+  <text x="330" y="434" fill="#C0392B">B1：檐口是白色厚板；窗洞只凹 0.12 米</text>
+</g>
+
+<!-- ② 正立面：三户 6、5、7 米（B1 门 0 簇的分法），1 米 = 26 像素，地面 y=390 -->
+<text x="640" y="62" font-size="16" fill="#3B2416">② 正立面（三户，6 / 5 / 7 米）</text>
+<rect x="650" y="390" width="600" height="6" fill="#BFB29A"/>
+<g stroke="#3B2416" stroke-width="1"><rect x="680" y="279.5" width="156" height="110.5" fill="#F1EADB"/><rect x="966" y="273" width="182" height="117" fill="#E9D3B0"/></g>
+<g stroke="#3B2416" stroke-width="1"><rect x="674" y="224.9" width="168" height="54.6" fill="#B5654A"/><rect x="960" y="218.4" width="194" height="54.6" fill="#BC6E50"/></g>
+<g stroke="#7E3A26" stroke-width="0.7" opacity="0.8"><path d="M680.0 224.9V279.5M686.5 224.9V279.5M693.0 224.9V279.5M699.5 224.9V279.5M706.0 224.9V279.5M712.5 224.9V279.5M719.0 224.9V279.5M725.5 224.9V279.5M732.0 224.9V279.5M738.5 224.9V279.5M745.0 224.9V279.5M751.5 224.9V279.5M758.0 224.9V279.5M764.5 224.9V279.5M771.0 224.9V279.5M777.5 224.9V279.5M784.0 224.9V279.5M790.5 224.9V279.5M797.0 224.9V279.5M803.5 224.9V279.5M810.0 224.9V279.5M816.5 224.9V279.5M823.0 224.9V279.5M829.5 224.9V279.5M836.0 224.9V279.5"/><path d="M966.0 218.4V273M972.5 218.4V273M979.0 218.4V273M985.5 218.4V273M992.0 218.4V273M998.5 218.4V273M1005.0 218.4V273M1011.5 218.4V273M1018.0 218.4V273M1024.5 218.4V273M1031.0 218.4V273M1037.5 218.4V273M1044.0 218.4V273M1050.5 218.4V273M1057.0 218.4V273M1063.5 218.4V273M1070.0 218.4V273M1076.5 218.4V273M1083.0 218.4V273M1089.5 218.4V273M1096.0 218.4V273M1102.5 218.4V273M1109.0 218.4V273M1115.5 218.4V273M1122.0 218.4V273M1128.5 218.4V273M1135.0 218.4V273M1141.5 218.4V273M1148.0 218.4V273"/></g>
+<g fill="none" stroke="#3B2416" stroke-width="1"><path d="M674 279.5q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0"/><path d="M960 273q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0q3.25 4 6.5 0"/></g>
+<g fill="#3B2416" opacity="0.18"><rect x="680" y="280" width="156" height="13"/><rect x="966" y="273.5" width="182" height="13"/></g>
+<g fill="#9C8F78" opacity="0.55"><rect x="680" y="374.4" width="41" height="15.6"/><rect x="755.6" y="374.4" width="80.4" height="15.6"/><rect x="966" y="374.4" width="70" height="15.6"/><rect x="1072.5" y="374.4" width="75.5" height="15.6"/></g>
+<g stroke="#3B2416" stroke-width="1"><rect x="700" y="206" width="15.6" height="22" fill="#F1EADB"/><polygon points="697,207 707.8,199 718.6,207" fill="#B5654A"/><rect x="1110" y="199" width="15.6" height="22" fill="#E9D3B0"/><polygon points="1107,200 1117.8,192 1128.6,200" fill="#BC6E50"/></g>
+<path d="M721 390V344.5A17.3 17.3 0 0 1 755.6 344.5V390" fill="#C9BFA9" stroke="#3B2416" stroke-width="0.8"/>
+<path d="M724 390V344.5A14.3 14.3 0 0 1 752.6 344.5V390Z" fill="#6B4A32" stroke="#3B2416" stroke-width="0.8"/>
+<rect x="724" y="386" width="28.6" height="4" fill="#B9AD95"/>
+<rect x="780.1" y="334.1" width="26.0" height="33.8" fill="#F7F1E4" stroke="#3B2416" stroke-width="0.6"/><rect x="784" y="338" width="18.2" height="26" fill="#4A3A2E" stroke="#3B2416" stroke-width="0.6"/><rect x="785" y="339" width="7.6" height="24" fill="#7A5A40"/><rect x="793.6" y="339" width="7.6" height="24" fill="#7A5A40"/><path d="M788.5 338V364" stroke="#2A2420" stroke-width="1.2"/><path d="M793.1 338V364" stroke="#2A2420" stroke-width="1.2"/><path d="M797.6 338V364" stroke="#2A2420" stroke-width="1.2"/><rect x="781.0" y="366.0" width="24.2" height="3" fill="#C9BFA9" stroke="#3B2416" stroke-width="0.4"/>
+<rect x="724.1" y="284.7" width="28.6" height="39.0" fill="#F7F1E4" stroke="#3B2416" stroke-width="0.6"/><rect x="728" y="288.6" width="20.8" height="31.2" fill="#4A3A2E" stroke="#3B2416" stroke-width="0.6"/><polygon points="727,284.7 749.8,284.7 752.8,272.6 724,272.6" fill="#7A5A40" stroke="#3B2416" stroke-width="0.6"/><rect x="725.0" y="321.8" width="26.8" height="3" fill="#C9BFA9" stroke="#3B2416" stroke-width="0.4"/>
+<rect x="786.1" y="284.7" width="28.6" height="39.0" fill="#F7F1E4" stroke="#3B2416" stroke-width="0.6"/><rect x="790" y="288.6" width="20.8" height="31.2" fill="#4A3A2E" stroke="#3B2416" stroke-width="0.6"/><rect x="791" y="289.6" width="8.9" height="29.2" fill="#7A5A40"/><rect x="800.9" y="289.6" width="8.9" height="29.2" fill="#7A5A40"/><rect x="787.0" y="321.8" width="26.8" height="3" fill="#C9BFA9" stroke="#3B2416" stroke-width="0.4"/>
+<rect x="1036.1" y="326.3" width="36.4" height="63.7" fill="#F7F1E4" stroke="#3B2416" stroke-width="0.6"/><rect x="1040" y="330.2" width="28.6" height="59.8" fill="#6B4A32" stroke="#3B2416" stroke-width="0.8"/><rect x="1040" y="386" width="28.6" height="4" fill="#B9AD95"/>
+<rect x="986.1" y="334.1" width="26.0" height="33.8" fill="#F7F1E4" stroke="#3B2416" stroke-width="0.6"/><rect x="990" y="338" width="18.2" height="26" fill="#4A3A2E" stroke="#3B2416" stroke-width="0.6"/><rect x="991" y="339" width="7.6" height="24" fill="#7A5A40"/><rect x="999.6" y="339" width="7.6" height="24" fill="#7A5A40"/><path d="M994.5 338V364" stroke="#2A2420" stroke-width="1.2"/><path d="M999.1 338V364" stroke="#2A2420" stroke-width="1.2"/><path d="M1003.6 338V364" stroke="#2A2420" stroke-width="1.2"/><rect x="987.0" y="366.0" width="24.2" height="3" fill="#C9BFA9" stroke="#3B2416" stroke-width="0.4"/>
+<rect x="1096.1" y="334.1" width="26.0" height="33.8" fill="#F7F1E4" stroke="#3B2416" stroke-width="0.6"/><rect x="1100" y="338" width="18.2" height="26" fill="#4A3A2E" stroke="#3B2416" stroke-width="0.6"/><rect x="1101" y="339" width="7.6" height="24" fill="#7A5A40"/><rect x="1109.6" y="339" width="7.6" height="24" fill="#7A5A40"/><rect x="1097.0" y="366.0" width="24.2" height="3" fill="#C9BFA9" stroke="#3B2416" stroke-width="0.4"/>
+<rect x="990.1" y="278.1" width="28.6" height="39.0" fill="#F7F1E4" stroke="#3B2416" stroke-width="0.6"/><rect x="994" y="282" width="20.8" height="31.2" fill="#4A3A2E" stroke="#3B2416" stroke-width="0.6"/><rect x="995" y="283" width="8.9" height="29.2" fill="#7A5A40"/><rect x="1004.9" y="283" width="8.9" height="29.2" fill="#7A5A40"/><rect x="991.0" y="315.2" width="26.8" height="3" fill="#C9BFA9" stroke="#3B2416" stroke-width="0.4"/>
+<rect x="1094.1" y="278.1" width="28.6" height="39.0" fill="#F7F1E4" stroke="#3B2416" stroke-width="0.6"/><rect x="1098" y="282" width="20.8" height="31.2" fill="#4A3A2E" stroke="#3B2416" stroke-width="0.6"/><polygon points="1097,278.1 1119.8,278.1 1122.8,266.0 1094,266.0" fill="#7A5A40" stroke="#3B2416" stroke-width="0.6"/><rect x="1095.0" y="315.2" width="26.8" height="3" fill="#C9BFA9" stroke="#3B2416" stroke-width="0.4"/>
+<g stroke="#3B2416" stroke-width="1"><rect x="836" y="304" width="130" height="86" fill="#E8C9A0"/><rect x="830.8" y="208" width="140.4" height="96" fill="#E8C9A0"/><polygon points="830.8,208 971.2,208 901,164" fill="#E8C9A0"/></g>
+<path d="M826 211L901 161L976 211" stroke="#9A4F38" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M830.8 208H971.2" stroke="#8E7258" stroke-width="2"/>
+<rect x="830.8" y="302" width="140.4" height="5" fill="#5C4030"/>
+<g fill="#3B2416"><rect x="840" y="307" width="3" height="3"/><rect x="854" y="307" width="3" height="3"/><rect x="868" y="307" width="3" height="3"/><rect x="882" y="307" width="3" height="3"/><rect x="896" y="307" width="3" height="3"/><rect x="910" y="307" width="3" height="3"/><rect x="924" y="307" width="3" height="3"/><rect x="938" y="307" width="3" height="3"/><rect x="952" y="307" width="3" height="3"/></g>
+<rect x="836" y="307" width="130" height="8" fill="#3B2416" opacity="0.15"/>
+<rect x="890.1" y="178.1" width="20.8" height="23.8" fill="#F7F1E4" stroke="#3B2416" stroke-width="0.6"/><rect x="894" y="182" width="13" height="16" fill="#4A3A2E" stroke="#3B2416" stroke-width="0.6"/><rect x="895" y="183" width="5.0" height="14" fill="#7A5A40"/><rect x="901.0" y="183" width="5.0" height="14" fill="#7A5A40"/><rect x="891.0" y="200.0" width="19" height="3" fill="#C9BFA9" stroke="#3B2416" stroke-width="0.4"/>
+<rect x="844.1" y="245.7" width="28.6" height="39.0" fill="#F7F1E4" stroke="#3B2416" stroke-width="0.6"/><rect x="848" y="249.6" width="20.8" height="31.2" fill="#4A3A2E" stroke="#3B2416" stroke-width="0.6"/><rect x="849" y="250.6" width="8.9" height="29.2" fill="#7A5A40"/><rect x="858.9" y="250.6" width="8.9" height="29.2" fill="#7A5A40"/><rect x="845.0" y="282.8" width="26.8" height="3" fill="#C9BFA9" stroke="#3B2416" stroke-width="0.4"/>
+<rect x="886.7" y="245.7" width="28.6" height="39.0" fill="#F7F1E4" stroke="#3B2416" stroke-width="0.6"/><rect x="890.6" y="249.6" width="20.8" height="31.2" fill="#4A3A2E" stroke="#3B2416" stroke-width="0.6"/><rect x="891.6" y="250.6" width="8.9" height="29.2" fill="#7A5A40"/><rect x="901.5" y="250.6" width="8.9" height="29.2" fill="#7A5A40"/><rect x="887.6" y="282.8" width="26.8" height="3" fill="#C9BFA9" stroke="#3B2416" stroke-width="0.4"/>
+<rect x="929.1" y="245.7" width="28.6" height="39.0" fill="#F7F1E4" stroke="#3B2416" stroke-width="0.6"/><rect x="933" y="249.6" width="20.8" height="31.2" fill="#4A3A2E" stroke="#3B2416" stroke-width="0.6"/><polygon points="932,245.7 954.8,245.7 957.8,233.6 929,233.6" fill="#7A5A40" stroke="#3B2416" stroke-width="0.6"/><rect x="930.0" y="282.8" width="26.8" height="3" fill="#C9BFA9" stroke="#3B2416" stroke-width="0.4"/>
+<rect x="884" y="281" width="34" height="4" fill="#8E7258" stroke="#3B2416" stroke-width="0.6"/><path d="M885 281V268H917V281M891 268V281M897 268V281M903 268V281M909 268V281" fill="none" stroke="#5C4030" stroke-width="1.2"/>
+<rect x="936" y="279" width="14" height="6" fill="#B5654A"/><circle cx="940" cy="277" r="3" fill="#C0566B"/><circle cx="946" cy="277" r="3" fill="#D88A3A"/>
+<rect x="843" y="322.4" width="46.8" height="67.6" fill="#4A3A2E" stroke="#3B2416" stroke-width="0.8"/>
+<g stroke="#3B2416" stroke-width="0.6"><polygon points="839,318 894,318 898,334 835,334" fill="#F3E9DA"/><polygon points="839,318 844.5,318 841.3,334 835.0,334" fill="#B8463A"/><polygon points="850,318 855.5,318 853.9,334 847.6,334" fill="#B8463A"/><polygon points="861,318 866.5,318 866.5,334 860.2,334" fill="#B8463A"/><polygon points="872,318 877.5,318 879.1,334 872.8,334" fill="#B8463A"/><polygon points="883,318 888.5,318 891.7,334 885.4,334" fill="#B8463A"/></g>
+<rect x="916.1" y="326.3" width="36.4" height="63.7" fill="#F7F1E4" stroke="#3B2416" stroke-width="0.6"/><rect x="920" y="330.2" width="28.6" height="59.8" fill="#6B4A32" stroke="#3B2416" stroke-width="0.8"/><rect x="920" y="386" width="28.6" height="4" fill="#B9AD95"/>
+<g stroke="#3B2416" stroke-width="0.8"><path d="M680 410H836M836 410H966M966 410H1148M680 406V414M836 406V414M966 406V414M1148 406V414"/></g>
+<g font-size="12" fill="#3B2416" text-anchor="middle"><text x="758" y="428">户 A 6 米 · 檐口 4.25</text><text x="901" y="428">户 B 5 米 · 两层 7.0</text><text x="1057" y="428">户 C 7 米 · 檐口 4.5</text></g>
+<text x="652" y="100" font-size="12" fill="#3B2416">瓦檐圆口一排</text><path d="M690 104L712 278" stroke="#3B2416" stroke-width="0.6" fill="none"/>
+<text x="652" y="128" font-size="12" fill="#3B2416">木板窗上悬外推 0.5</text><path d="M700 132L730 276" stroke="#3B2416" stroke-width="0.6" fill="none"/>
+<text x="652" y="152" font-size="12" fill="#3B2416">石券拱门</text><path d="M672 156L724 352" stroke="#3B2416" stroke-width="0.6" fill="none"/>
+<text x="904" y="96" font-size="12" fill="#3B2416">窄户山墙朝街 32°，沿两坡收瓦边</text><path d="M960 100L930 180" stroke="#3B2416" stroke-width="0.6" fill="none"/>
+<text x="990" y="128" font-size="12" fill="#3B2416">上层外挑 0.2 + 深色梁线</text><path d="M1010 132L972 303" stroke="#3B2416" stroke-width="0.6" fill="none"/>
+<text x="752" y="206" font-size="12" fill="#3B2416">小木阳台 深 0.5</text><path d="M830 210L886 272" stroke="#3B2416" stroke-width="0.6" fill="none"/>
+<text x="652" y="176" font-size="12" fill="#3B2416">布篷 2.6 米以上</text><path d="M705 180L848 320" stroke="#3B2416" stroke-width="0.6" fill="none"/>
+<text x="1160" y="320" font-size="12" fill="#3B2416">底层窗铁栅</text><path d="M1158 316L1010 350" stroke="#3B2416" stroke-width="0.6" fill="none"/>
+<g font-size="12" fill="#3B2416"><text x="1160" y="352">窗 0.8×1.2</text><text x="1160" y="366">（底层 0.7×1.0）</text><text x="1160" y="380">灰泥窗框 0.15</text><text x="1160" y="394">墙脚带（可选）</text></g>
+
+<!-- ③ 瓦面与檐口细部，1 米 = 60 像素 -->
+<text x="20" y="480" font-size="16" fill="#3B2416">③ 筒瓦屋面与瓦檐（俯视坡面，1 格 = 1 米）</text>
+<!-- 目标：瓦垄顺坡 -->
+<rect x="40" y="500" width="150" height="240" fill="#B5654A" stroke="#3B2416"/>
+<g>
+  <!-- 盖瓦（凸，亮）与底瓦（凹，暗）交替，垄距 0.25 米 = 15 像素（比真实约 0.20 米放大一档） -->
+  <g fill="#C97B5C">
+    <rect x="40" y="500" width="8" height="240"/><rect x="55" y="500" width="8" height="240"/><rect x="70" y="500" width="8" height="240"/><rect x="85" y="500" width="8" height="240"/><rect x="100" y="500" width="8" height="240"/><rect x="115" y="500" width="8" height="240"/><rect x="130" y="500" width="8" height="240"/><rect x="145" y="500" width="8" height="240"/><rect x="160" y="500" width="8" height="240"/><rect x="175" y="500" width="8" height="240"/>
+  </g>
+  <!-- 搭接缝：每皮 0.33 米 = 20 像素，相邻垄错开 -->
+  <g stroke="#7E3A26" stroke-width="1">
+    <path d="M40 520H48M40 540H48M40 560H48M40 580H48M40 600H48M40 620H48M40 640H48M40 660H48M40 680H48M40 700H48M40 720H48"/>
+    <path d="M55 530H63M55 550H63M55 570H63M55 590H63M55 610H63M55 630H63M55 650H63M55 670H63M55 690H63M55 710H63M55 730H63"/>
+    <path d="M70 520H78M70 540H78M70 560H78M70 580H78M70 600H78M70 620H78M70 640H78M70 660H78M70 680H78M70 700H78M70 720H78"/>
+    <path d="M85 530H93M85 550H93M85 570H93M85 590H93M85 610H93M85 630H93M85 650H93M85 670H93M85 690H93M85 710H93M85 730H93"/>
+    <path d="M100 520H108M100 540H108M100 560H108M100 580H108M100 600H108M100 620H108M100 640H108M100 660H108M100 680H108M100 700H108M100 720H108"/>
+    <path d="M115 530H123M115 550H123M115 570H123M115 590H123M115 610H123M115 630H123M115 650H123M115 670H123M115 690H123M115 710H123M115 730H123"/>
+    <path d="M130 520H138M130 540H138M130 560H138M130 580H138M130 600H138M130 620H138M130 640H138M130 660H138M130 680H138M130 700H138M130 720H138"/>
+    <path d="M145 530H153M145 550H153M145 570H153M145 590H153M145 610H153M145 630H153M145 650H153M145 670H153M145 690H153M145 710H153M145 730H153"/>
+    <path d="M160 520H168M160 540H168M160 560H168M160 580H168M160 600H168M160 620H168M160 640H168M160 660H168M160 680H168M160 700H168M160 720H168"/>
+    <path d="M175 530H183M175 550H183M175 570H183M175 590H183M175 610H183M175 630H183M175 650H183M175 670H183M175 690H183M175 710H183M175 730H183"/>
+  </g>
+  <!-- 檐口圆口 -->
+  <g fill="#7E3A26">
+    <circle cx="44" cy="741" r="4"/><circle cx="59" cy="741" r="4"/><circle cx="74" cy="741" r="4"/><circle cx="89" cy="741" r="4"/><circle cx="104" cy="741" r="4"/><circle cx="119" cy="741" r="4"/><circle cx="134" cy="741" r="4"/><circle cx="149" cy="741" r="4"/><circle cx="164" cy="741" r="4"/><circle cx="179" cy="741" r="4"/>
+  </g>
+</g>
+<path d="M205 510V720" stroke="#3B2416" stroke-width="1.2"/><polygon points="205,730 200,718 210,718" fill="#3B2416"/>
+<text x="212" y="620" font-size="12" fill="#3B2416">顺坡向下</text>
+<text x="40" y="766" font-size="12" fill="#3B2416">目标：瓦垄顺坡，垄距 0.25 米</text>
+<!-- B1：无方向细方格 -->
+<rect x="270" y="500" width="130" height="240" fill="#C9A27A" stroke="#3B2416"/>
+<g stroke="#9C7A58" stroke-width="0.8">
+  <path d="M270 515H400M270 530H400M270 545H400M270 560H400M270 575H400M270 590H400M270 605H400M270 620H400M270 635H400M270 650H400M270 665H400M270 680H400M270 695H400M270 710H400M270 725H400"/>
+  <path d="M285 500V740M300 500V740M315 500V740M330 500V740M345 500V740M360 500V740M375 500V740M390 500V740"/>
+</g>
+<rect x="266" y="736" width="138" height="8" fill="#F7F2E8" stroke="#3B2416"/>
+<text x="270" y="766" font-size="12" fill="#C0392B">B1：无方向方格 + 白色檐板</text>
+<g font-size="12" fill="#3B2416">
+  <text x="40" y="792">· 真实筒瓦长 0.40–0.50 米、大头宽约 0.20 米；游戏放大到垄距 0.25</text>
+  <text x="40" y="810">· 每皮 0.35 米，相邻垄错半皮；底瓦凹面朝上，盖瓦扣在两垄之间</text>
+  <text x="40" y="828">· 檐口：一排圆口挑出；1509 年 Elvas 图的瓦面也是顺坡竖线</text>
+  <text x="40" y="846">· 屋脊：同种筒瓦扣脊，高出坡面约 0.15 米</text>
+  <text x="40" y="864">· 1080p 下垄距约 24 像素，能看清，必须做出方向</text>
+</g>
+
+<!-- ④ 屋脊方向俯视，1 米 = 10 像素 -->
+<text x="440" y="480" font-size="16" fill="#3B2416">④ 屋脊方向（俯视一条街）</text>
+<text x="450" y="504" font-size="13" fill="#C0392B">B1：相邻户交替山墙朝街</text>
+<g stroke="#3B2416" stroke-width="1">
+  <rect x="450" y="512" width="60" height="90" fill="#B5654A"/><rect x="510" y="512" width="50" height="90" fill="#A85A40"/><rect x="560" y="512" width="70" height="90" fill="#BC6E50"/>
+  <rect x="640" y="512" width="40" height="90" fill="#B5654A"/><rect x="680" y="512" width="60" height="90" fill="#A85A40"/><rect x="740" y="512" width="40" height="90" fill="#BC6E50"/>
+</g>
+<g stroke="#FFF7E6" stroke-width="2">
+  <path d="M450 557H510"/><path d="M535 512V602"/><path d="M560 557H630"/>
+  <path d="M640 557H680"/><path d="M710 512V602"/><path d="M740 557H780"/>
+</g>
+<rect x="450" y="602" width="330" height="22" fill="#EFE3C4" stroke="#3B2416" stroke-width="0.6"/>
+<text x="590" y="617" font-size="11" fill="#3B2416">街道</text>
+<text x="450" y="652" font-size="13" fill="#3B2416">目标：宽户檐口朝街；≤5 米窄户约 1/3 山墙朝街；街角四坡</text>
+<g stroke="#3B2416" stroke-width="1">
+  <rect x="450" y="662" width="60" height="90" fill="#B5654A"/><rect x="510" y="662" width="50" height="90" fill="#A85A40"/><rect x="560" y="662" width="70" height="90" fill="#BC6E50"/>
+  <rect x="640" y="662" width="40" height="90" fill="#B5654A"/><rect x="680" y="662" width="60" height="90" fill="#A85A40"/><rect x="740" y="662" width="40" height="90" fill="#BC6E50"/>
+</g>
+<g stroke="#FFF7E6" stroke-width="2" fill="none">
+  <path d="M450 707H510"/><path d="M510 707H560"/><path d="M560 707H630"/>
+  <path d="M660 662V752"/><path d="M680 707H740"/>
+  <!-- 拐角四坡：屋脊短、四角斜脊 -->
+  <path d="M760 707H760M740 662L760 697L780 662M740 752L760 717L780 752M760 697V717"/>
+</g>
+<g fill="#E9E1CF" stroke="#3B2416" stroke-width="0.8">
+  <rect x="490" y="690" width="6" height="8"/><rect x="600" y="690" width="6" height="8"/><rect x="720" y="690" width="6" height="8"/>
+</g>
+<g stroke="#5A3A28" stroke-width="2">
+  <path d="M510 662V752"/><path d="M560 662V752"/><path d="M630 662V752"/><path d="M680 662V752"/><path d="M740 662V752"/>
+</g>
+<rect x="450" y="752" width="330" height="22" fill="#EFE3C4" stroke="#3B2416" stroke-width="0.6"/>
+<text x="590" y="767" font-size="11" fill="#3B2416">街道</text>
+<g font-size="12" fill="#3B2416">
+  <text x="450" y="800">· 白线 = 屋脊；深色竖线 = 户间共墙（防火墙）上沿</text>
+  <text x="450" y="818">· 每户独立一块屋面，檐口高差 0.3–1.5 米</text>
+  <text x="450" y="836">· 烟囱每户 0–2 支，放在后坡近屋脊</text>
+  <text x="450" y="854">· 进深超过 10 米：两道平行屋脊（M 形）或四坡</text>
+</g>
+
+<!-- ⑤ 镜头可见性（D 档：44°、27 米、竖直视角 24°，1080p 焦点处约 94 像素/米） -->
+<text x="860" y="480" font-size="16" fill="#3B2416">⑤ 镜头看得见什么（1080p，焦点处）</text>
+<g font-size="12" fill="#3B2416">
+  <text x="870" y="506">部位</text><text x="1050" y="506">像素/米</text><text x="1130" y="506">结论</text>
+  <path d="M866 512H1262" stroke="#3B2416" stroke-width="0.6"/>
+  <text x="870" y="530">朝镜头的坡面（25°）</text><text x="1050" y="530">≈ 88</text><text x="1130" y="530">最大面积，必做</text>
+  <text x="870" y="550">朝南立面（竖向）</text><text x="1050" y="550">≈ 68</text><text x="1130" y="550">必做</text>
+  <text x="870" y="570">立面横向、地面横向</text><text x="1050" y="570">≈ 94</text><text x="1130" y="570">—</text>
+  <text x="870" y="590">地面纵深</text><text x="1050" y="590">≈ 65</text><text x="1130" y="590">—</text>
+  <text x="870" y="610">背镜头的坡面</text><text x="1050" y="610">≈ 31</text><text x="1130" y="610">压扁，从简</text>
+  <text x="870" y="630">东西侧墙、山墙</text><text x="1050" y="630">近乎侧对</text><text x="1130" y="630">只在街口可见</text>
+  <text x="870" y="650">朝北立面、檐底</text><text x="1050" y="650">看不见</text><text x="1130" y="650">可省（单挑侧视除外）</text>
+  <path d="M866 662H1262" stroke="#3B2416" stroke-width="0.6"/>
+  <text x="870" y="684">细部换算（1080p；720p 乘 2/3）</text>
+  <text x="870" y="704">· 瓦垄 0.25 米 ≈ 24 像素：看得清</text>
+  <text x="870" y="722">· 窗洞深 0.3 米 ≈ 窗台面 20 像素：看得清</text>
+  <text x="870" y="740">· 外推木板窗 0.5 米 ≈ 33 像素：显眼</text>
+  <text x="870" y="758">· 挑檐 0.5 米的檐下阴影 ≈ 35–48 像素：显著</text>
+  <text x="870" y="776">· 墙脚带 0.6 米 ≈ 41 像素；门槛 0.15 米 ≈ 10 像素</text>
+  <text x="870" y="794">· 楼层外挑 0.2 米 ≈ 14 像素；0.1 米线脚 ≈ 7 像素</text>
+  <text x="870" y="812">· 脊瓦、瓦当花纹、窗棂：交给贴图</text>
+  <text x="870" y="840">剧情单挑侧视取景：镜头平视立面底部，</text>
+  <text x="870" y="858">墙裙、门槛、门窗洞深与檐口圆口最显眼</text>
+</g>
+
+<text x="16" y="940" font-size="12" fill="#6B5A48">依据：1500–1600 年的画作、版画与留存建筑，加同代游戏的风格化手法；来源与可信度见 hd2d-city.md 第 9.11 节。画作透视有夸张，坡度与尺寸只作参照。</text>
+</svg>

@@ -1,0 +1,256 @@
+{
+  "spec": "docs/art/title-opening.md",
+  "path_basis": "manifest_directory",
+  "encoding": {
+    "format": "webp",
+    "quality": 92,
+    "method": 6
+  },
+  "assets": {
+    "menu": {
+      "id": "title:menu",
+      "tiers": {
+        "2560": {
+          "file": "2560/menu.webp",
+          "size": [
+            2560,
+            1440
+          ],
+          "sha256": "6a5e9992e75b729fcf4070ca4830a3e06568c9361582d71f737f33d0a615276a"
+        },
+        "1920": {
+          "file": "1920/menu.webp",
+          "size": [
+            1920,
+            1080
+          ],
+          "sha256": "b7366a490c553d7344452d50949192da9b42a1639ad01a9d45c43ad6b054f8b6"
+        }
+      },
+      "source": {
+        "file": "art_source/ui/title/raw/title_a_menu_1_s20350.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "965614b56b854b6b76a61d155f0e6ae83a4ce736847bb9f4d235c0d7a7e5e203",
+        "generation_record": "art_source/ui/title/raw/title_a_menu_1_s20350.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20350,
+        "job": "title_a_menu_1"
+      }
+    },
+    "hero_joao": {
+      "id": "title:hero_joao",
+      "tiers": {
+        "2560": {
+          "file": "2560/hero_joao.webp",
+          "size": [
+            2560,
+            1440
+          ],
+          "sha256": "fd2ffc83122216b5ebbc18c7b2ede9a1e131093f86b5437c54f5a60fc266f0fd"
+        },
+        "1920": {
+          "file": "1920/hero_joao.webp",
+          "size": [
+            1920,
+            1080
+          ],
+          "sha256": "aa14bd0cafa615c257875e3a6b2580df660ad3731d84a8500d0968581b9660af"
+        }
+      },
+      "source": {
+        "file": "art_source/ui/title/raw/title_a_hero_joao_1_s20324.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f300a873efac18eb35303c1b71eaacbe81eb536fc24777de3c307ac5cc4d7fe8",
+        "generation_record": "art_source/ui/title/raw/title_a_hero_joao_1_s20324.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20324,
+        "job": "title_a_hero_joao_1"
+      }
+    },
+    "hero_otto": {
+      "id": "title:hero_otto",
+      "tiers": {
+        "2560": {
+          "file": "2560/hero_otto.webp",
+          "size": [
+            2560,
+            1440
+          ],
+          "sha256": "8c7f124639dbeb74d4a6eb379d2389f5e7ae5cc4b3c6636d369f9ed8024e1b1d"
+        },
+        "1920": {
+          "file": "1920/hero_otto.webp",
+          "size": [
+            1920,
+            1080
+          ],
+          "sha256": "32295dd5c6ba40b542c8aa202934fd0748995ac8e2507b4af408ea460202494b"
+        }
+      },
+      "source": {
+        "file": "art_source/ui/title/raw/title_a_hero_otto_2_s20327.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "6fcdd143a24deba1c6de24a1d6b24288d63aafae1484c3fbb8738463d17e6d55",
+        "generation_record": "art_source/ui/title/raw/title_a_hero_otto_2_s20327.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20327,
+        "job": "title_a_hero_otto_2"
+      }
+    },
+    "hero_catalina": {
+      "id": "title:hero_catalina",
+      "tiers": {
+        "2560": {
+          "file": "2560/hero_catalina.webp",
+          "size": [
+            2560,
+            1440
+          ],
+          "sha256": "6707c3a6638a67f025e5d6f36627624464167c5258cb23caab81a9e3ef97bf0c"
+        },
+        "1920": {
+          "file": "1920/hero_catalina.webp",
+          "size": [
+            1920,
+            1080
+          ],
+          "sha256": "74334c0709df1610f1603f1ba695d4a87e3b39426d60703c806adbd8c1978386"
+        }
+      },
+      "source": {
+        "file": "art_source/ui/title/raw/title_a_hero_catalina_4_s20337.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "1aa9d750b2fac9d4791fe0516ff387101b77441b709a9fff8dc6e997373ccfcf",
+        "generation_record": "art_source/ui/title/raw/title_a_hero_catalina_4_s20337.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20337,
+        "job": "title_a_hero_catalina_4"
+      }
+    },
+    "hero_ernst": {
+      "id": "title:hero_ernst",
+      "tiers": {
+        "2560": {
+          "file": "2560/hero_ernst.webp",
+          "size": [
+            2560,
+            1440
+          ],
+          "sha256": "d6786f9b5580a2f83af61acdb63b69b0060b389cdfd93855271234defa3e9557"
+        },
+        "1920": {
+          "file": "1920/hero_ernst.webp",
+          "size": [
+            1920,
+            1080
+          ],
+          "sha256": "b46b58b9f7de034bcf7df94aab9bcd6288ad2fd1c0a3e282697de42d85918169"
+        }
+      },
+      "source": {
+        "file": "art_source/ui/title/raw/title_a_hero_ernst_4_s20339.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f8228ba31327ce4d61274583def9d109354918aabf97e3637d29f1a01b152c86",
+        "generation_record": "art_source/ui/title/raw/title_a_hero_ernst_4_s20339.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20339,
+        "job": "title_a_hero_ernst_4"
+      }
+    },
+    "hero_pietro": {
+      "id": "title:hero_pietro",
+      "tiers": {
+        "2560": {
+          "file": "2560/hero_pietro.webp",
+          "size": [
+            2560,
+            1440
+          ],
+          "sha256": "cd4d9ae74588ff665d200220ed1808ab80c488906fb93e74052204fc74ae2622"
+        },
+        "1920": {
+          "file": "1920/hero_pietro.webp",
+          "size": [
+            1920,
+            1080
+          ],
+          "sha256": "6c58987608bfe00bb62101186eaa4ae8b015ebed0af04fd3f716ac2b927f63ca"
+        }
+      },
+      "source": {
+        "file": "art_source/ui/title/raw/title_a_hero_pietro_3_s20340.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "d3488e173e5baabeaae7a0de70d7610612b1198e28a6576df8d6042b41804302",
+        "generation_record": "art_source/ui/title/raw/title_a_hero_pietro_3_s20340.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20340,
+        "job": "title_a_hero_pietro_3"
+      }
+    },
+    "hero_ali": {
+      "id": "title:hero_ali",
+      "tiers": {
+        "2560": {
+          "file": "2560/hero_ali.webp",
+          "size": [
+            2560,
+            1440
+          ],
+          "sha256": "91f6a2ac32505aba228cecb9e8e3bbfc2d91eacbc3104ddbaa210aef63c68cd5"
+        },
+        "1920": {
+          "file": "1920/hero_ali.webp",
+          "size": [
+            1920,
+            1080
+          ],
+          "sha256": "ad708aefff951bbd017ac8ac4f0b84ee0a1dea5e530efa24a5fbc63ba22703d7"
+        }
+      },
+      "source": {
+        "file": "art_source/ui/title/raw/title_a_hero_ali_3_s20342.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "ef648ba9e61ca74f8429411ab0405776eee5df36334e4581d3fdb7ee5b36c393",
+        "generation_record": "art_source/ui/title/raw/title_a_hero_ali_3_s20342.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20342,
+        "job": "title_a_hero_ali_3"
+      }
+    }
+  }
+}

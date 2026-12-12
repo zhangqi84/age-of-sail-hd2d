@@ -1,0 +1,195 @@
+{
+  "spec": "docs/art/characters.md",
+  "entity_key": "original:portrait:35",
+  "slug": "portrait_35",
+  "name": "安德鲁·纪德",
+  "original_kao": 35,
+  "path_basis": "manifest_directory",
+  "source_batch": "20261018_batch2",
+  "status": "user_accepted",
+  "art_specification_pass": null,
+  "user_visual_acceptance": true,
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "source_modified": true,
+  "processing": "Only alpha<=4 normalized to0, recorded crop and proportional Lanczos contain; raw generation retained unchanged, no anatomical painting.",
+  "source": {
+    "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_35/source_1024.png",
+    "sha256": "fa673a8f20ae38d0820a9d924094ee491790aabb3e4e1360fdb6c5d2317e88b2",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "raw_generation_source": {
+    "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_35/portrait_35_batch2a_native_a.png",
+    "sha256": "03230234c4dc1a751c02bad696736f4f2b4b0f6e2cebd05da5dc574e928ecff5",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "generator": {
+    "model": "qwen-image-2.1-UC-fp8.safetensors",
+    "version": "Qwen-image-2.1 UC fp8",
+    "comfyui_version": "0.38.0",
+    "seed": 7635,
+    "steps": 40,
+    "cfg": 1,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "workflow": "qwen21_t2i.api.json",
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Andrew Gide, an adult Spanish naval captain from the Genoese slums, fiery-tempered but capable. A stocky strong young-to-middle-aged adult with warm fair skin, chin-length chestnut-auburn hair parted near the center, thick brows, broad cheeks, square rounded jaw and clean-shaven face. Determined impatient expression. Weathered ochre-brown fitted early16thcentury leather jerkin over a dark blue linen doublet, ivory shirt visible at neck, practical waist belt and opaque full-length charcoal trousers. One hand loosely on belt, other relaxed. No fire effects, torches or weapon in hand, no modern military uniform. One distinct adult character in a1024square transparent image. Medium-distance THREE-QUARTER LENGTH from complete top of head to BOTH UPPER THIGHS; the entire waist and hips fully visible, opaque trousers covering all visible legs. Complete head near y=12percent, waist y=62percent, hips by y=85percent, silhouette inside x15-85percent and y6-94percent. Natural anatomically clear five-finger hands. Refined semi-realistic film-anime face volume and three-tone shading consistent with the accepted Joao portrait, not flat clipart. No scene, floor, ground shadow, letters, watermark or border. An alpha channel and a transparent background.",
+    "references": []
+  },
+  "generation_records": {
+    "intent": {
+      "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_35/portrait_35_batch2a_native_a.intent.json",
+      "sha256": "a3f0b686926c71d1dbc2a53c14e77458347377287c606110ed1d507ed3c18a45"
+    },
+    "result": {
+      "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_35/portrait_35_batch2a_native_a.result.json",
+      "sha256": "cb43ee64ec142600dd58c0077f75c7dd273d5e01687dd6dc99c583dc0f46782f"
+    }
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "642de11a025b487115a6911219e1bdd6cadda565617211af761d544163d9f3c2",
+      "alpha_bbox": [
+        122,
+        4,
+        390,
+        508
+      ],
+      "transform": {
+        "alpha_bbox_in_input_crop": [
+          18,
+          5,
+          551,
+          1006
+        ],
+        "scaled_size": [
+          268,
+          504
+        ],
+        "scale_x_ratio": [
+          268,
+          533
+        ],
+        "scale_y_ratio": [
+          504,
+          1001
+        ],
+        "destination_offset": [
+          122,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "input_crop_box_original_pixels": [
+          240,
+          18,
+          810,
+          1024
+        ]
+      },
+      "canvas": [
+        512,
+        512
+      ],
+      "format": "RGBA PNG",
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "face_center_px": [
+        242.42401500938087,
+        61.14685314685315
+      ],
+      "eyes_px": [
+        246.1951219512195,
+        49.06293706293706
+      ],
+      "face_in_upper_third": true
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "fd56009baae98a55deb4df6b6c2166dee724ddb82236047698744f0c873b18a3",
+      "alpha_bbox": [
+        8,
+        15,
+        152,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          361,
+          -17,
+          586,
+          209
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "format": "RGBA PNG",
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "mouth_px": [
+        92.3,
+        106.0
+      ],
+      "nose_px": [
+        94.8,
+        93.1
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        88.9,
+        74.7
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "41ecc82dd42d0e236e8b521fd1e230fef021d1e267c12fb050763658ba9bd36d",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "visual_risks": [
+    "中分赤棕发无须方脸已体现，模型额外腰袋属于创作非原版细节，细手待审"
+  ],
+  "user_acceptance": {
+    "date": "2026-10-20",
+    "source": "用户在剧情2a返工会话中通过选择题验收（2026-10-20），对照原版头像"
+  }
+}

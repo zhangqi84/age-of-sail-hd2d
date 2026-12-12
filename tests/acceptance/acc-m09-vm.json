@@ -1,0 +1,711 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C01",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/contracts.json#shared_first_match/personal_first_match",
+      "status": "covered",
+      "title": "入口按目录顺序首匹配，精确参数与通配均取第一条"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C02",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。 阈值是原调用域，不是实体容量。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/contracts.json#shared_first_match/personal_first_match",
+      "status": "covered",
+      "title": "通配阈值：公共 calltype<130、个人 <100 的边界"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C03",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/contracts.json#personal_first_match",
+      "status": "covered",
+      "title": "个人入口拒绝章 FF 与 E28 bit40 关闭；公共不受影响；章节或触发种类不同不匹配"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C04",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/contracts.json#shared_first_match（no body-rejection fallback）",
+      "status": "covered",
+      "title": "选中入口正文失败不再尝试下一条"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C05",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/contracts.json#town_context",
+      "status": "covered",
+      "title": "建筑分派公共先个人后；公共 V63 非零跳过个人"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C06",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/contracts.json#battle_before",
+      "status": "covered",
+      "title": "战前个人 A1 再公共 A1；第一个 F8 取消跳过第二个"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C07",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/contracts.json#battle_after；#opponent",
+      "status": "covered",
+      "title": "战后公共 A2 再个人 A2，各 bank 使用当时 V60，不走建筑 V63 拦截"
+    },
+    {
+      "dimensions": [
+        1,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C08",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。 模拟时间由 MOD04 推进。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/contracts.json#sea_day",
+      "status": "covered",
+      "title": "海上日 A0 只走个人 bank，按航海日低字节，每个模拟日至多一次"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C09",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "docs/architecture/story-ops.md#事件数据格式与执行边界（trigger）",
+      "status": "covered",
+      "title": "触发参数按 JSON 数值等值比较，结构不同不匹配"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C10",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。 扩展内容单独检验。",
+      "source": "docs/architecture/story-ops.md#事件数据格式与执行边界",
+      "status": "covered",
+      "title": "扩展脚本在原版之后分派，独立 bank/阶段与 ext 随机，不抢原版首匹配"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C11",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[27]/[28]；exports/story-code-contract/dos-v1/families/dispatch/contracts.json#progression",
+      "status": "covered",
+      "title": "F0/F1 延后：退出后先节后章；F1 清前 4 字节旗标；公共章节归零"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C12",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[29]",
+      "status": "covered",
+      "title": "F2 立即停止当前事件，不执行后继"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C13",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[31]",
+      "status": "covered",
+      "title": "F8 清返回控制但继续解释"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C14",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/endings.json#[0..5].terminal_contract；exports/story-code-contract/dos-v1/families/dispatch/contracts.json#DOS-normal-F4-terminal",
+      "status": "covered",
+      "title": "F4 参数 0..5：清 CA4 02h/40h，发结局事件，终止解释器，不提交延后 F0/F1"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C15",
+      "notes": "M5-B（#157）按中文版实现 0F 保存链后改写；原标题“只诊断、不清设置”是 M3 时按旧实现写的。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/contracts.json#DOS-normal-F4-terminal（Save mode3 guarded parameter0F）",
+      "status": "covered",
+      "title": "F4 参数 0F：中文 CH38551 生涯保存链，返回 GAME_OVER（生涯结束），只清设置 02h 位、保留 40h；越界参数只诊断"
+    },
+    {
+      "dimensions": [
+        1,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C16",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。#292 删除已过期的 app.ending_m5_unwired 原因；当前实现证据为 core/app/ending_flow.gd::run，表现证据见 tests/game/test_ending_cutscene.gd；本次仅静态核实，未重跑 Godot。",
+      "reason": "EndingFlow 已接通保存机会、取消继续与回标题；tests/flows/app/test_ending_flow.gd::test_six_main_routes_save_cancel_still_play_then_return_without_rng_draws 提供六路合成回归。当前仍缺本编号从真实中文 F4 入口到保存、演出、标题的完整联动验收映射；不以已有代码或合成路由测试替代该端到端边界，保留 blocked。",
+      "source": "docs/mod09-story-tasks-handoff.md#2026-10-15 归档补充（中文版F4版差）",
+      "status": "blocked",
+      "title": "中文版普通 F4：结局前提供一次存档机会，取消仍继续结局演出后回标题"
+    },
+    {
+      "dimensions": [
+        1,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C17",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "docs/architecture/story-ops.md#M3-B 执行适配补充；requirements.json#REQ-M09-VM.persistence",
+      "status": "covered",
+      "title": "UI 等待中读档/服务替换：停止执行，不写答案、不提交延后请求"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "hand:u16/u8 截断独立手算",
+      "id": "ACC-M09-VM-C18",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/opcode-native-evidence.json#assignment-widths；exports/story-code-contract/dos-v1/families/binding/opcode-contracts.json#MOD09:A:opcode:04/1D",
+      "status": "covered",
+      "title": "赋值 00/04/0C/10/14/1C 写 WORD；05/0D/11/1D 读 BYTE 零扩展"
+    },
+    {
+      "dimensions": [
+        2,
+        5,
+        6
+      ],
+      "expect_source": "hand:72089 回绕为 6553 等独立手算",
+      "id": "ACC-M09-VM-C19",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。 year_offset 由 Schema 限 0..255，BYTE 截断在有效域内无差别。",
+      "source": "exports/story-code-contract/interpreter-contract.json#state_selectors（键 0..7）",
+      "status": "covered",
+      "title": "状态选择器：年/月/日/tick/当前港 BYTE，世界格 u16(x/24+90*(y/24))，未知选择器诊断"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C20",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/opcode-native-evidence.json#assignment-widths（opcode 2c）",
+      "status": "covered",
+      "title": "2C 旗标赋值：非零置位、零清位"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "hand:65535+1=0、0-1=65535、300*300=24464 等独立手算",
+      "id": "ACC-M09-VM-C21",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/opcode-contracts.json#MOD09:A:opcode:40/4C；exports/story-code-contract/dos-v1/families/binding/opcode-native-evidence.json#arithmetic",
+      "status": "covered",
+      "title": "算术 40/41/42/43/4C/4D/4E/4F/6C/6D：每步 u16 回绕，除法无符号截断，立即数与槽操作数同义"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C22",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#execution_contract.error（divide0 writes FFFF with error call）",
+      "status": "covered",
+      "title": "除零写 FFFF 并报错误诊断"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "hand:0 与 65535 的无符号顺序",
+      "id": "ACC-M09-VM-C23",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#execution_contract.condition；#observed_opcode_variants[26..34]",
+      "status": "covered",
+      "title": "条件 80/8C 等于、81/8D 不等、82/8E/92 大于等于、83/8F 小于等于，均无符号；未知比较诊断"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C24",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "docs/architecture/story-ops.md#共同规则（比较两侧各按自己的宽度读取）",
+      "status": "covered",
+      "title": "混合宽度比较两侧各按自身宽度读取，不把 WORD 侧截成 BYTE"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C25",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#observed_opcode_variants[35]/[36]",
+      "status": "covered",
+      "title": "AC/AD 旗标等于 0/1 条件"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C26",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[36]；#execution_contract.error",
+      "status": "covered",
+      "title": "FE 跳转到目标节点；节点缺失或未知操作诊断并取消"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C27",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[5]",
+      "status": "covered",
+      "title": "C8 格式化显示 MES；取消结束事件且不提交延后请求"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C28",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[6]",
+      "status": "covered",
+      "title": "C9 按换行拆选项写回槽；取消写 255 后继续"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C29",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[13]",
+      "status": "covered",
+      "title": "D4 只格式化不显示，命名文本字段写 text_id；带动态参数诊断"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C30",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[21]",
+      "status": "covered",
+      "title": "E9 确认成功置位；拒绝只清本字节最低位到目标位；无格式文本诊断"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "hand:GameRng.create_story 独立预言",
+      "id": "ACC-M09-VM-C31",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[23]；#execution_contract.random",
+      "status": "covered",
+      "title": "EB 剧情随机：上界 0 写 0 不推进；非零按 u16 上界调用 story 源一次，不碰 main"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C32",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[24]/[25]",
+      "status": "covered",
+      "title": "EC 以 s16 左移 8 写 seed；ED 逻辑右移 8 截 WORD 写槽，均不消费随机"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C33",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "reason": "研究未证 DOS 等价：story_service._seed 保留 Windows 历史合同并发 story.dispatch_seed_dos_pending 诊断（TODO(needs-research)），hero+26/+24 字段亦缺 DOS 绑定；不能宣称 DOS 已核。",
+      "source": "exports/story-code-contract/global-v2/native/dispatch-caller-contracts.json#bank.seed",
+      "status": "blocked",
+      "title": "分派播种：Windows 43F830/43F9F0 公式与 DOS 38680/387D6 等价"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "hand:s32(-10000)/10000=-1→65535",
+      "id": "ACC-M09-VM-C34",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/callee-reconciliation/operations.json#11；exports/story-code-contract/interpreter-contract.json#special_operations[22]",
+      "status": "covered",
+      "title": "EA 现金按 s32 除 10000 向零取整后 u16 写槽"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "hand:u32(cash+i16(V)) 再封顶",
+      "id": "ACC-M09-VM-C35",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[17..19]；exports/story-code-contract/dos-v1/families/tasks/shared-mechanisms.json#SH-PUB-CLOCK.cash_add/cash_sub",
+      "status": "covered",
+      "title": "E4 设置/E6 增加/E7 扣除现金：s16 转 u32、600000000 上限、扣除不足归零"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C36",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/callee-reconciliation/operations.json#8/#9；exports/story-code-contract/dos-v1/families/tasks/shared-mechanisms.json#SH-PUB-CARGO",
+      "status": "covered",
+      "title": "E2 装货同货优先且不写数量槽；E3 先捕获两输入、清零后写回剩余库存，零请求为查询"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C37",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[26]",
+      "status": "covered",
+      "title": "EE 活动船可用货舱逐船 u16 累加，只读"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C38",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[20]",
+      "status": "covered",
+      "title": "E8 直接调用决斗，不领奖、不清算海战"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C39",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[32]/[33]；docs/architecture/story-ops.md#特殊边界与待查（F9）",
+      "status": "covered",
+      "title": "F9 预留赠船（第二操作数不传入），FA 激活失败保留预留"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C40",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/people-fleet/dos-v1/families/people/contracts.json#MOD07-A:script-join-reuse",
+      "status": "covered",
+      "title": "FB 加入使用即时人物，满名册仍写岗位/港口部分效果"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C41",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#native_sources（43E1D0）；docs/architecture/story-ops.md#M3-B 执行适配补充",
+      "status": "covered",
+      "title": "文本参数 $d 为 u16、$r 必须是字符串引用、$n/$s 取当前主角"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C42",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "docs/architecture/story-ops.md#共同规则（native 带 diagnostic）",
+      "status": "covered",
+      "title": "未接线原生每个命令只诊断一次并继续后继"
+    },
+    {
+      "dimensions": [
+        1,
+        5,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C43",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "docs/parallel/snr-display-context.md（43D0E0/43D260）；docs/architecture/story-ops.md#操作码表",
+      "status": "covered",
+      "title": "原生 C0/C5：窗口 n<4 选择或新开，栈最多 2 层；C5 只切到栈中窗口"
+    },
+    {
+      "dimensions": [
+        1,
+        5,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C44",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "docs/parallel/snr-display-context.md（43D160）；docs/parallel/story-portrait-binding-domains-errata.md §2",
+      "status": "covered",
+      "title": "原生 C3：弹出一层，栈顶非零才恢复底图，零号窗口清文字区；再选下层或置空"
+    },
+    {
+      "dimensions": [
+        1,
+        5,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C45",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "docs/parallel/snr-display-context.md（43D1F0）",
+      "status": "covered",
+      "title": "原生 C4：清空窗口栈，当前窗口为空"
+    },
+    {
+      "dimensions": [
+        1,
+        5,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C46",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "docs/parallel/snr-display-context.md（4386F0；C8 本身不等待）",
+      "status": "covered",
+      "title": "原生 C7：显示继续标记并等待输入；C8 只追加不等待"
+    },
+    {
+      "dimensions": [
+        1,
+        5,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C47",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/interpreter-contract.json#special_operations[7]（opcode=ca）；docs/architecture/story-ops.md#操作码表",
+      "status": "covered",
+      "title": "原生 CA：音乐请求（0x15 带关闭后重启标记；驱动等待不建模）"
+    },
+    {
+      "dimensions": [
+        1,
+        5,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C48",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "docs/parallel/story-event-resource-findings.md（43D420/415A90/45E3B0）",
+      "status": "covered",
+      "title": "原生 CB：插图取 EVENT(主角+1) 成员，基数表累加，文件号非法时基数退 0"
+    },
+    {
+      "dimensions": [
+        1,
+        5,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C49",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "docs/parallel/portrait-resource-consumer-static.md；docs/parallel/snr-display-context.md（CC→43D4B0）",
+      "status": "covered",
+      "title": "原生 CC：立即 WORD 头像成员画入当前窗口（不是人物 ID）"
+    },
+    {
+      "dimensions": [
+        1,
+        5,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C50",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "docs/parallel/portrait-resource-consumer-static.md；docs/parallel/snr-display-context.md（CD→43D4B0）",
+      "status": "covered",
+      "title": "原生 CD：槽值低 16 位作头像成员画入当前窗口"
+    },
+    {
+      "dimensions": [
+        1,
+        5,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C51",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。 本批全量回核22次D1；静态计数不是自然路线通过证明。",
+      "reason": "#322已核：敌方在移动扫描/日调度中主动开战时，C2EA为发起舰队槽，海战前剧情期间不被改写（c2ea-dispatch-context.md），现代经WorldService.dispatch_slot传入D1，38A4E已实现；Al的142E据此通过。玩家主动开战、港口事件、读档后等其他D1入口的C2EA仍未核，按未知诊断取消，整项保持blocked。",
+      "source": "中文MAIN SHA5854c3fc，文件1DEFBh/1E058h/1D438h及38CAFh/38A4Eh；docs/validation/codex-r3-fleets.md；docs/research/c2ea-dispatch-context.md",
+      "status": "blocked",
+      "title": "原生 D1：由变量槽选择实体的业务调用"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C52",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "reason": "核心解释器只按节点推进，不读宿主时钟；模拟日期由 MOD04 维护（C08/C19）。C7/CA 等宿主等待属于表现层，已有 C46/C47 的 covered 测试映射；本项仅声明解释器核心的计时维度不适用，不再引用历史表现指令阻塞。",
+      "source": "exports/story-code-contract/interpreter-contract.json#execution_contract",
+      "status": "not_applicable",
+      "title": "宿主计时：解释器核心不读宿主时钟、不按真实时间等待"
+    },
+    {
+      "dimensions": [
+        5,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C53",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "docs/architecture/story-ops.md#共同规则；exports/story-code-contract/dos-v1/families/dispatch/contracts.json#sea_day",
+      "status": "covered",
+      "title": "剧情状态存读档往返与海上日标记续行；海上读档后补做一次当日 A0（中文1B445→204C0，TIME-3），同日其余行动不重复"
+    },
+    {
+      "dimensions": [
+        1,
+        5,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C54",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/contracts.json#sea_day",
+      "status": "covered",
+      "title": "海上日钩子导致结束或替换状态时不触碰新状态、不重复标记"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C55",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。 Windows 在首空位停止，版本不能混用。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/contracts.json#Ali-first-free-slot（SNR6.DAT:3793..3875）",
+      "status": "covered",
+      "title": "DOS 版差：阿兰赠物扫描全部 20 槽，先记首空位仍检查后续是否已持有 0x25"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C56",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/summary.json；docs/mod09-story-tasks-handoff.md#已完成的范围",
+      "status": "covered",
+      "title": "真实目录 745 入口、24731 节点、6 个 F4（0..5）；全部 C8/C9/D4/FA text_id 可解析"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C57",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "reason": "DOS 除零后的续行证据缺失：event_runner._arithmetic 标 TODO(needs-research)，当前写 FFFF+诊断后按原图继续；属 #152“坏档、越界、除零保守策略”条目，留研究批。",
+      "source": "exports/story-code-contract/interpreter-contract.json#execution_contract.error",
+      "status": "blocked",
+      "title": "除零写 FFFF 后是否终止本事件（43CF60 错误调用的续行语义）"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C58",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。",
+      "reason": "研究只核建筑实际 context，原版目录无 port_entry 入口；story_service.run_port_entry_hooks 标 TODO(needs-research) 只服务扩展事件，K13 联接留后续。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/contracts.json#town_context（R03 只核建筑 context）",
+      "status": "blocked",
+      "title": "到港入口钩子 port_entry 的原版 context"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-VM-C59",
+      "notes": "范围：7 脚本/745 入口/24731 节点与 69 个已观测操作码；扩展脚本走后置分派另验。 触发判定属 ACC-M10-RESULT。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/contracts.json#public-cancel-diplomacy",
+      "status": "covered",
+      "title": "公共外交取消：重置公共章节，AND F8 只清 B16..B18，个人与数值槽保留"
+    }
+  ],
+  "family": "ACC-M09-VM"
+}

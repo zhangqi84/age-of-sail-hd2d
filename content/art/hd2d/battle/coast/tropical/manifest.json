@@ -1,0 +1,319 @@
+{
+  "spec": "docs/art/hd2d-battle-coast-paintings.md",
+  "path_basis": "manifest_directory",
+  "biome": "tropical",
+  "assets": {
+    "east_v1": {
+      "id": "hd2d:battle:coast:tropical:east:v1",
+      "direction": "east",
+      "variant": "v1",
+      "file": "east_v1.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "f8d796fbc570622747812feee21b21d4df86b4017ba6856a4910cb6276e3cada",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_tropical_east_bv1_a_s22572.png",
+        "sha256": "0c3272b7c64d21eddc55a26c1a647538f89dc64c0f8b4f2c394b9c1023992277",
+        "seed": 22572,
+        "guide": "art_source/hd2d/battle_coast/guides/tropical_east_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "east_v2": {
+      "id": "hd2d:battle:coast:tropical:east:v2",
+      "direction": "east",
+      "variant": "v2",
+      "file": "east_v2.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "22b3ee647de3515b913be2d22432015a1cdc25db5fb259bdd95f5adefe6e3a85",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_tropical_east_bv2_a_s22574.png",
+        "sha256": "7b498bf6df15558f87efb85eb31fb25143064b53c6fc10775f62e3df682815da",
+        "seed": 22574,
+        "guide": "art_source/hd2d/battle_coast/guides/tropical_east_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "east_v3": {
+      "id": "hd2d:battle:coast:tropical:east:v3",
+      "direction": "east",
+      "variant": "v3",
+      "file": "east_v3.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "7bd15489ef1b3c8852b17a33abd68edfcba21a0fe9c0906bb988ef0f0219a1ee",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_tropical_east_bv3_b_s22577.png",
+        "sha256": "aae9757418e8368b17d8c00ea35e26bf1e5edd5b8d1dba3f8d9daaf8c5ffa2a4",
+        "seed": 22577,
+        "guide": "art_source/hd2d/battle_coast/guides/tropical_east_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "north_v1": {
+      "id": "hd2d:battle:coast:tropical:north:v1",
+      "direction": "north",
+      "variant": "v1",
+      "file": "north_v1.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "d52bfeffad65afc3715dc09832a0670e56b4df8608c109c63f11686fc73a80a1",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_tropical_north_bv1_a_s22584.png",
+        "sha256": "11526e66964191cff418cf6a1ec0f0bed88d3c31ff0fcbf463d7724d19ca78b2",
+        "seed": 22584,
+        "guide": "art_source/hd2d/battle_coast/guides/tropical_north_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "north_v2": {
+      "id": "hd2d:battle:coast:tropical:north:v2",
+      "direction": "north",
+      "variant": "v2",
+      "file": "north_v2.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "aabbd2e8d3dcf9b1981ee2001b0e94bdacbc6aa33792e45a092dfc143f23797c",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_tropical_north_bv2_a_s22586.png",
+        "sha256": "9c1b9406b17136ec64f77872f4fac677a813ed86ace96684a50754b6efad8e9b",
+        "seed": 22586,
+        "guide": "art_source/hd2d/battle_coast/guides/tropical_north_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "north_v3": {
+      "id": "hd2d:battle:coast:tropical:north:v3",
+      "direction": "north",
+      "variant": "v3",
+      "file": "north_v3.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "e45d650b35fb4115199f157604c52f761f88ceb5f90c67d24b5c9f563f33d1c9",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_tropical_north_bv3_a_s22588.png",
+        "sha256": "153e0209287ff04f35bb1cf8aa0400cc1431772169ea1af3f591f7e4c020aec1",
+        "seed": 22588,
+        "guide": "art_source/hd2d/battle_coast/guides/tropical_north_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v1": {
+      "id": "hd2d:battle:coast:tropical:south:v1",
+      "direction": "south",
+      "variant": "v1",
+      "file": "south_v1.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "69fcc3a3d89f85bfc1f3a864de4efa8e45aae19d101a79f3be0d6338823da11a",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_tropical_south_bv1_a_s22590.png",
+        "sha256": "4e50814ccd5189c5940c76f8778fa3d54e5c4ff7c67a95ac979ab77565a9399e",
+        "seed": 22590,
+        "guide": "art_source/hd2d/battle_coast/guides/tropical_south_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v2": {
+      "id": "hd2d:battle:coast:tropical:south:v2",
+      "direction": "south",
+      "variant": "v2",
+      "file": "south_v2.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "05ef1a0c3d5e85b2e452a9d16eb214e419501a2e3a2f6e7654933945216df983",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_tropical_south_bv2_a_s22592.png",
+        "sha256": "b8e79d6b0fb2ebeb60d38db7ddc2811d7dc875db4ef8b2bc7f41b6c8a0074195",
+        "seed": 22592,
+        "guide": "art_source/hd2d/battle_coast/guides/tropical_south_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v3": {
+      "id": "hd2d:battle:coast:tropical:south:v3",
+      "direction": "south",
+      "variant": "v3",
+      "file": "south_v3.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "f7506cbf23951298cc70b5b3e2fefde9a7db22cbe7922c16a9dc5a82a49292ba",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_tropical_south_bv3_a_s22594.png",
+        "sha256": "ddae92bc95e9d199d8daf8280de5122616b54ddc1626feb67bf5949d9f5ca2c2",
+        "seed": 22594,
+        "guide": "art_source/hd2d/battle_coast/guides/tropical_south_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "west_v1": {
+      "id": "hd2d:battle:coast:tropical:west:v1",
+      "direction": "west",
+      "variant": "v1",
+      "file": "west_v1.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "4df44e534f3940c6c52e39b0146a372ccf1b42c45104377727d60356d75a03f8",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_tropical_west_bv1_a_s22578.png",
+        "sha256": "c0e22be3540f4e58f6c2bbcce8540b4d7ef36b4f5310a77d8e70aff83620beeb",
+        "seed": 22578,
+        "guide": "art_source/hd2d/battle_coast/guides/tropical_west_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "west_v2": {
+      "id": "hd2d:battle:coast:tropical:west:v2",
+      "direction": "west",
+      "variant": "v2",
+      "file": "west_v2.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "b5e216b0b7e1f7e28bf25b4e11739ecbbb914a782ea0a6e853f0f56285cfd10f",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_tropical_west_bv2_b_s22581.png",
+        "sha256": "b71baa9fa15bad9038e2e39f1ee75aa8b5e35f23e30020f28c383707993cdc85",
+        "seed": 22581,
+        "guide": "art_source/hd2d/battle_coast/guides/tropical_west_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "west_v3": {
+      "id": "hd2d:battle:coast:tropical:west:v3",
+      "direction": "west",
+      "variant": "v3",
+      "file": "west_v3.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "52073aafec39247e8e4e34e9feedf4d04adeee5a4ca6a6990b89b646b083382d",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_tropical_west_bv3_b_s22583.png",
+        "sha256": "9045647d2f740b314c3894c0ee6e85dd87020cfccd4216a102fda70eead94a1d",
+        "seed": 22583,
+        "guide": "art_source/hd2d/battle_coast/guides/tropical_west_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    }
+  }
+}

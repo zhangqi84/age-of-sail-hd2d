@@ -1,0 +1,493 @@
+{
+ "schema": "newkoukai2-original-sfx/v1",
+ "source": {
+  "MAIN.EXE_sha256": "5854c3fc79c53e7cdb7c6ed70ed5eb01d251786a886060c6846d468453a499bc",
+  "FMDRV.COM_sha256": "eec697595070ee6aae0fdd520e27e4e5849f5123584e1c3a99171f4b845418fe",
+  "ds_file_base": 250704
+ },
+ "offsets": "MAIN.EXE 中文版文件偏移（十六进制）",
+ "driver_api": {
+  "load": "0E968 (INT66 AH5 AL0)",
+  "play": "0EA04 (INT66 AH6 AL0, DL=pitch 0..5F)",
+  "clear": "0EA88 (AH5 AL0 指针0 + AH7 AL0/1)",
+  "load2_unused": "0E9A4",
+  "play2_unused": "0EA36",
+  "wait": "0AB98 (INT66 AH F1 计数)",
+  "beep": "0E846"
+ },
+ "timing": {
+  "pit_hz": 1193182,
+  "irq_divisor": 4096,
+  "wait_counter_add_per_irq": 53,
+  "wait_irq": {
+   "2": 10,
+   "20": 97,
+   "30": 145,
+   "100": 484
+  },
+  "modulation_add_per_irq": 54
+ },
+ "voices": [
+  {
+   "voice_id": "MOD13:DOS-CH:EFFECT-VOICE:0BC0",
+   "ds_near": "0BC0",
+   "main_file_offset": "3DF10",
+   "raw_hex": "afaf0c03000000f6f511ff0864190116053200000101",
+   "raw_sha256": "bd039fcebc4359ba5057d6c51ff2430bef74fb8942c82a01e0798ffdff2a28cc",
+   "modulation_wave": 1,
+   "modulation_delay": 1,
+   "modulation_enable": 1
+  },
+  {
+   "voice_id": "MOD13:DOS-CH:EFFECT-VOICE:0BD6",
+   "ds_near": "0BD6",
+   "main_file_offset": "3DF26",
+   "raw_hex": "aca90c03000000f6f511ff0c401f0216053200000101",
+   "raw_sha256": "d1202741843b67b09ccd0c5ae24117654352db4b26aa11f0cb9a08f69188b02b",
+   "modulation_wave": 2,
+   "modulation_delay": 1,
+   "modulation_enable": 1
+  },
+  {
+   "voice_id": "MOD13:DOS-CH:EFFECT-VOICE:0BEC",
+   "ds_near": "0BEC",
+   "main_file_offset": "3DF3C",
+   "raw_hex": "20000e00000700f0f00805e8401f02ce0af100000101",
+   "raw_sha256": "5f8bd40e0ca54b6ae0d751566314b66083854e7a135c50d5cebc80b4520020e0",
+   "modulation_wave": 2,
+   "modulation_delay": 1,
+   "modulation_enable": 1
+  },
+  {
+   "voice_id": "MOD13:DOS-CH:EFFECT-VOICE:0C02",
+   "ds_near": "0C02",
+   "main_file_offset": "3DF52",
+   "raw_hex": "23210d030185455f530f0f00504601640b8d00000001",
+   "raw_sha256": "7ab4c59f08daeec3fcc2f405e11ef0279685145ee4b409f7c171091c85e06779",
+   "modulation_wave": 1,
+   "modulation_delay": 0,
+   "modulation_enable": 1
+  },
+  {
+   "voice_id": "MOD13:DOS-CH:EFFECT-VOICE:0C18",
+   "ds_near": "0C18",
+   "main_file_offset": "3DF68",
+   "raw_hex": "01110f00020000faf1f0ff18581b011a0a0000000001",
+   "raw_sha256": "1a709ac387d4f9a6eb62aaca3baca074d7594799d2c697aac76332a70d83f4fa",
+   "modulation_wave": 1,
+   "modulation_delay": 0,
+   "modulation_enable": 1
+  },
+  {
+   "voice_id": "MOD13:DOS-CH:EFFECT-VOICE:0C2E",
+   "ds_near": "0C2E",
+   "main_file_offset": "3DF7E",
+   "raw_hex": "00000000000f08ff90a0030b102704640f8100000201",
+   "raw_sha256": "7106f2eb3c47c4941fcf23f5aa809d7ad74d2b1c8e2510979cd20ec8183ee82c",
+   "modulation_wave": 4,
+   "modulation_delay": 2,
+   "modulation_enable": 1
+  },
+  {
+   "voice_id": "MOD13:DOS-CH:EFFECT-VOICE:0C44",
+   "ds_near": "0C44",
+   "main_file_offset": "3DF94",
+   "raw_hex": "00000000000800f0f00004f51027029c0f8100000201",
+   "raw_sha256": "6f0664531d45b330ce83ee237c1a29fa64884416bdedab97ef0886d843bc07d8",
+   "modulation_wave": 2,
+   "modulation_delay": 2,
+   "modulation_enable": 1
+  },
+  {
+   "voice_id": "MOD13:DOS-CH:EFFECT-VOICE:0C5A",
+   "ds_near": "0C5A",
+   "main_file_offset": "3DFAA",
+   "raw_hex": "0a000e020207007020000000460002320f0000000001",
+   "raw_sha256": "3d5ec97956540a29dc2fae49b4fe6dd7fdd2c20e620b73e8496b7e0ffccf5102",
+   "modulation_wave": 2,
+   "modulation_delay": 0,
+   "modulation_enable": 1
+  },
+  {
+   "voice_id": "MOD13:DOS-CH:EFFECT-VOICE:0C70",
+   "ds_near": "0C70",
+   "main_file_offset": "3DFC0",
+   "raw_hex": "0f010c02010000f0f600f0006419021e053200000800",
+   "raw_sha256": "378e68ab2fc1cf81527c1ec8240062f760d4b513add1a47f7ff21a165a627f95",
+   "modulation_wave": 2,
+   "modulation_delay": 8,
+   "modulation_enable": 0
+  }
+ ],
+ "sfx": [
+  {
+   "id": 0,
+   "key": "cannon",
+   "voice": "0BEC",
+   "pitch": "24",
+   "status": "verified_static",
+   "script": [
+    [
+     "load",
+     "0BEC"
+    ],
+    [
+     "play",
+     "24"
+    ],
+    [
+     "free"
+    ]
+   ],
+   "triggers": [
+    {
+     "role": "发炮（炮弹飞行动画开始）",
+     "func": "11A53",
+     "load": "11B0C",
+     "play": "11B13",
+     "guard": "be86 可见判定"
+    },
+    {
+     "role": "命中（4 帧爆炸）",
+     "func": "11FCD",
+     "load": "1205D",
+     "play": "12064",
+     "guard": "be86 可见判定"
+    }
+   ],
+   "parent": "13ACC 攻击（13D22 命令=1）"
+  },
+  {
+   "id": 1,
+   "key": "boarding",
+   "voice": "0C02",
+   "pitch": "30",
+   "status": "verified_static",
+   "script": [
+    [
+     "load",
+     "0C02"
+    ],
+    [
+     "play",
+     "30"
+    ],
+    [
+     "hold_irq",
+     240
+    ],
+    [
+     "clear"
+    ]
+   ],
+   "triggers": [
+    {
+     "role": "白兵/接舷 3 轮×8 帧",
+     "func": "123EB",
+     "load": "124F0",
+     "play": "124F7",
+     "clear": "125D0",
+     "guard": "be86 可见判定"
+    }
+   ],
+   "parent": "13B5E 白兵（13D22 命令=2）",
+   "timing_note": "24 次 wait(2)，每次 10 IRQ；绘制耗时不计"
+  },
+  {
+   "id": 2,
+   "key": "duel_parry",
+   "voice": "0BC0",
+   "pitch": "30",
+   "status": "verified_static",
+   "script": [
+    [
+     "load",
+     "0BC0"
+    ],
+    [
+     "play",
+     "30"
+    ],
+    [
+     "free"
+    ]
+   ],
+   "triggers": [
+    {
+     "role": "单挑回合第 4 帧，伤害=0（6 帧回合）",
+     "func": "17376",
+     "load": "174F1",
+     "play": "174F8"
+    }
+   ],
+   "parent": "17B98 单挑 20 回合（17DBA/17D49 调用）"
+  },
+  {
+   "id": 3,
+   "key": "duel_hit",
+   "voice": "0BD6",
+   "pitch": "30",
+   "status": "verified_static",
+   "script": [
+    [
+     "load",
+     "0BD6"
+    ],
+    [
+     "play",
+     "30"
+    ],
+    [
+     "free"
+    ]
+   ],
+   "triggers": [
+    {
+     "role": "单挑回合第 4 帧，伤害>0（4 帧回合）",
+     "func": "17376",
+     "load": "174F1",
+     "play": "174F8"
+    }
+   ],
+   "parent": "17B98"
+  },
+  {
+   "id": 4,
+   "key": "storm",
+   "voice": "0C5A",
+   "pitch": "30",
+   "status": "verified_static",
+   "loop": true,
+   "script": [
+    [
+     "load",
+     "0C5A"
+    ],
+    [
+     "play",
+     "30"
+    ],
+    [
+     "hold_until_clear"
+    ]
+   ],
+   "triggers": [
+    {
+     "role": "暴风雨开始",
+     "func": "1EC19",
+     "load": "1EC44",
+     "play": "1EC4B",
+     "guard": "(CB1&7)<=rand+3 且 [10A6]=0；9AFC 置 CB3 低4位=1"
+    },
+    {
+     "role": "海上画面重建时续播",
+     "func": "0D71F",
+     "load": "0D886",
+     "play": "0D88D",
+     "guard": "CB3 低4位=1"
+    },
+    {
+     "role": "载档后续播",
+     "func": "1BD3F",
+     "clear": "1BE9E",
+     "load": "1BEB0",
+     "play": "1BEB7",
+     "guard": "CB3 低4位=1"
+    },
+    {
+     "role": "选项重新打开音乐时续播",
+     "func": "265C5",
+     "load": "26603",
+     "play": "2660A",
+     "guard": "CB3 低4位=1"
+    }
+   ],
+   "stops": [
+    {
+     "role": "暴风雨结算（失事/救出/勉强过关），并清 CB3 低4位",
+     "func": "1EDD1",
+     "clear": "1F033"
+    },
+    {
+     "role": "“暴風雨停了”",
+     "func": "2E980",
+     "clear": "2E9B4"
+    },
+    {
+     "role": "入港结算，并清 CB3&C0",
+     "func": "20F16",
+     "clear": "20F36"
+    },
+    {
+     "role": "选项关闭音乐（同时停效果音）",
+     "func": "265C5",
+     "clear": "26619"
+    },
+    {
+     "role": "结束存档/结局",
+     "func": "1C84F",
+     "clear": "1C85E"
+    },
+    {
+     "role": "怪异事件收尾（不恢复暴风雨声）",
+     "func": "3609F",
+     "clear": "36171"
+    },
+    {
+     "role": "任何新效果音载入（AH5 先静音）",
+     "func": "0E968"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "key": "level_up",
+   "voice": "0C2E",
+   "pitch": "3C",
+   "status": "verified_static",
+   "script": [
+    [
+     "load",
+     "0C2E"
+    ],
+    [
+     "play",
+     "3C"
+    ],
+    [
+     "hold_irq",
+     97
+    ],
+    [
+     "clear"
+    ]
+   ],
+   "triggers": [
+    {
+     "role": "入港结算时航海等级提升（每人一次）",
+     "func": "20E14",
+     "load": "20EDC",
+     "play": "20EE3",
+     "clear": "20EF0"
+    }
+   ],
+   "parent": "20F16 入港（21179 港口格判定）"
+  },
+  {
+   "id": 6,
+   "key": "sea_omen",
+   "voice": "0C44",
+   "pitch": "30",
+   "status": "verified_static",
+   "script": [
+    [
+     "load",
+     "0C44"
+    ],
+    [
+     "play",
+     "30"
+    ],
+    [
+     "hold_irq",
+     145
+    ],
+    [
+     "clear"
+    ],
+    [
+     "hold_irq",
+     97
+    ],
+    [
+     "load",
+     "0C44"
+    ],
+    [
+     "play",
+     "30"
+    ],
+    [
+     "hold_irq",
+     145
+    ],
+    [
+     "clear"
+    ]
+   ],
+   "triggers": [
+    {
+     "role": "海上怪异事件前置条件成立后（“船長！不得了啦！”之前）",
+     "func": "3609F",
+     "load": [
+      "360DA",
+      "360FF"
+     ],
+     "play": [
+      "360E1",
+      "36106"
+     ],
+     "clear": [
+      "360EE",
+      "36113"
+     ]
+    }
+   ],
+   "parent": "361CD ← 204BA"
+  },
+  {
+   "id": 7,
+   "key": "explore_find",
+   "voice": "0C18",
+   "pitch": "3C",
+   "status": "verified_static",
+   "script": [
+    [
+     "load",
+     "0C18"
+    ],
+    [
+     "play",
+     "3C"
+    ],
+    [
+     "free"
+    ]
+   ],
+   "triggers": [
+    {
+     "role": "上陆探索命中且发现类别=0（记录+6 低3位=0）",
+     "func": "39B66",
+     "load": "39C0B",
+     "play": "39C12"
+    }
+   ],
+   "parent": "39ECC 上陆菜单“探索”",
+   "needs_research": "类别 0 的业务名称"
+  }
+ ],
+ "other": [
+  {
+   "key": "voice_0C70",
+   "status": "no_consumer_static",
+   "note": "表内第 9 个音色，全程序无 LEA/MOV 引用；不导入"
+  },
+  {
+   "key": "dual_voice_api",
+   "status": "no_consumer_static",
+   "note": "0E9A4 双音色载入、0EA36 双音高播放无调用者"
+  },
+  {
+   "key": "pc_speaker_bel",
+   "status": "needs-research",
+   "func": "09B88",
+   "note": "文字输出控制码 07 → 0E846 蜂鸣 3 计数（bit08 门控）；已知文案目录无 BYTE:07；PIT2 频率程序未设置"
+  },
+  {
+   "key": "pc_speaker_startup_error",
+   "status": "not_imported",
+   "func": "1B412",
+   "note": "启动资源打开失败提示后蜂鸣再退出；重制不需要"
+  }
+ ]
+}

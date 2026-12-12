@@ -1,0 +1,40 @@
+{
+ "_comment": "港镇大档定稿修改（用户 2026-10-19：大档用第 2 轮候选 C，城堡尖顶改伊比利亚式平顶垛口塔楼）；以候选 C 为参考图重绘，种子 9140 起。",
+ "defaults": {
+  "steps": 40,
+  "width": 1024,
+  "height": 1024
+ },
+ "jobs": [
+  {
+   "id": "sea_port_south_europe_large_r3_0",
+   "params": {
+    "seed": 9140,
+    "refs": [
+     "art_source/hd2d/sea/s1/port_raw/sea_port_south_europe_large_r2_2_s9122.png"
+    ],
+    "prompt": "This is an RGBA format image with transparency. Redraw image 1 exactly: same miniature town island, same composition, same houses, trees, quay, ships, colours and pixel-art style, with only one change: the castle at the back is an Iberian castle like the Castelo de São Jorge in Lisbon, so every castle tower is a square flat-topped tower crowned with a row of rectangular stone battlements (crenellated merlons), with no pointed roofs, no conical spires and no red roofs on the castle; the castle walls are pale golden limestone with battlements along the top. The bell tower of the church keeps its shape. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sea_port_south_europe_large_r3_1",
+   "params": {
+    "seed": 9141,
+    "refs": [
+     "art_source/hd2d/sea/s1/port_raw/sea_port_south_europe_large_r2_2_s9122.png"
+    ],
+    "prompt": "This is an RGBA format image with transparency. Redraw image 1 exactly: same miniature town island, same composition, same houses, trees, quay, ships, colours and pixel-art style, with only one change: the castle at the back is an Iberian castle like the Castelo de São Jorge in Lisbon, so every castle tower is a square flat-topped tower crowned with a row of rectangular stone battlements (crenellated merlons), with no pointed roofs, no conical spires and no red roofs on the castle; the castle walls are pale golden limestone with battlements along the top. The bell tower of the church keeps its shape. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sea_port_south_europe_large_r3_2",
+   "params": {
+    "seed": 9142,
+    "refs": [
+     "art_source/hd2d/sea/s1/port_raw/sea_port_south_europe_large_r2_2_s9122.png"
+    ],
+    "prompt": "This is an RGBA format image with transparency. Redraw image 1 exactly: same miniature town island, same composition, same houses, trees, quay, ships, colours and pixel-art style, with only one change: the castle at the back is an Iberian castle like the Castelo de São Jorge in Lisbon, so every castle tower is a square flat-topped tower crowned with a row of rectangular stone battlements (crenellated merlons), with no pointed roofs, no conical spires and no red roofs on the castle; the castle walls are pale golden limestone with battlements along the top. The bell tower of the church keeps its shape. The image has an alpha channel and a transparent background."
+   }
+  }
+ ]
+}

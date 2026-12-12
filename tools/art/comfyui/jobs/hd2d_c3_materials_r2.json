@@ -1,0 +1,52 @@
+{
+  "_comment": "HD-2D C3 材质补出：北欧土路首轮石子太细（128 像素下看不出）、广场方砖太规则，伊斯兰砖路首轮被无缝化抹成条纹；种子 9440–9445。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "north_europe_mat_ground_dirt_c",
+      "params": {
+        "seed": 9440,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a coarse gravel road of a sixteenth-century northern European port town: packed light brown-grey earth densely strewn with many clearly visible angular grey and brown stones 3 to 8 centimeters across, a few larger flat stones, dry and clean, no mud, no puddles, no ruts, light grey-beige and pale brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_ground_dirt_d",
+      "params": {
+        "seed": 9441,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a coarse gravel road of a sixteenth-century northern European port town: packed light brown-grey earth densely strewn with many clearly visible angular grey and brown stones 3 to 8 centimeters across, a few larger flat stones, dry and clean, no mud, no puddles, no ruts, light grey-beige and pale brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_ground_plaza_c",
+      "params": {
+        "seed": 9442,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a town square paved with large irregular rectangular grey granite flagstones 50 to 80 centimeters long in staggered rows, varied grey and brown-grey slabs, worn rounded edges, thin dark joints with a little moss, cool grey tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "north_europe_mat_ground_plaza_d",
+      "params": {
+        "seed": 9443,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a town square paved with large irregular rectangular grey granite flagstones 50 to 80 centimeters long in staggered rows, varied grey and brown-grey slabs, worn rounded edges, thin dark joints with a little moss, cool grey tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_ground_paving_c",
+      "params": {
+        "seed": 9444,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a street paved with worn sun-dried mud bricks about 30 centimeters long laid flat in a herringbone pattern, some bricks broken and missing with packed sandy earth between, warm tan, ochre and beige tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "islamic_mat_ground_paving_d",
+      "params": {
+        "seed": 9445,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a street paved with worn sun-dried mud bricks about 30 centimeters long laid flat in a herringbone pattern, some bricks broken and missing with packed sandy earth between, warm tan, ochre and beige tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "_comment": "委托提示卡片底图与火漆印，种子 25732–25738、25745–25761（#246）。由 art_source/ui/hd2d/commission_card/make_jobs.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "style": "Semi-realistic hand-painted game UI asset for a 16th-century Age of Sail JRPG in the style of Octopath Traveler menus, warm painterly lighting from the upper left, fine detail, isolated on a plain flat dark charcoal background, front view, perfectly flat and centered. No text, no letters, no writing, no numbers, no signatures.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "commission_card_a_a",
+      "params": {
+        "seed": 25732,
+        "width": 1536,
+        "height": 896,
+        "prompt": "A single blank aged parchment letter sheet lying flat, landscape, slightly irregular torn and deckled edges, warm cream and light tan paper with subtle stains and fibres, gently darker towards the edges, a faint folded crease across the middle, and one round red wax seal pressed at the lower right corner. The whole writing area is completely empty."
+      }
+    },
+    {
+      "id": "commission_card_a_b",
+      "params": {
+        "seed": 25733,
+        "width": 1536,
+        "height": 896,
+        "prompt": "A single blank aged parchment letter sheet lying flat, landscape, slightly irregular torn and deckled edges, warm cream and light tan paper with subtle stains and fibres, gently darker towards the edges, a faint folded crease across the middle, and one round red wax seal pressed at the lower right corner. The whole writing area is completely empty."
+      }
+    },
+    {
+      "id": "commission_card_b_a",
+      "params": {
+        "seed": 25734,
+        "width": 1536,
+        "height": 896,
+        "prompt": "A single blank formal royal commission document, landscape, heavy cream vellum with its top and bottom edges rolled into small scroll curls, a thin ruled gold border line drawn inside the margin, and at the upper left a short deep crimson silk ribbon hanging down with a large round red wax seal attached to it. The whole writing area is completely empty."
+      }
+    },
+    {
+      "id": "commission_card_b_b",
+      "params": {
+        "seed": 25735,
+        "width": 1536,
+        "height": 896,
+        "prompt": "A single blank formal royal commission document, landscape, heavy cream vellum with its top and bottom edges rolled into small scroll curls, a thin ruled gold border line drawn inside the margin, and at the upper left a short deep crimson silk ribbon hanging down with a large round red wax seal attached to it. The whole writing area is completely empty."
+      }
+    },
+    {
+      "id": "commission_seal_treasure_a",
+      "params": {
+        "seed": 25736,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round red sealing-wax seal with an uneven melted edge, its stamped face showing a raised relief of a small treasure chest under a compass star."
+      }
+    },
+    {
+      "id": "commission_seal_guild_a",
+      "params": {
+        "seed": 25737,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round dark green sealing-wax seal with an uneven melted edge, its stamped face showing a raised relief of a merchant sailing ship over a pair of balance scales."
+      }
+    },
+    {
+      "id": "commission_seal_royal_a",
+      "params": {
+        "seed": 25738,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep blue sealing-wax seal with an uneven melted edge, its stamped face showing a raised relief of a royal crown over a heraldic shield."
+      }
+    },
+    {
+      "id": "commission_seal_m01_a",
+      "params": {
+        "seed": 25745,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a wooden cargo crate with a rope tied around it."
+      }
+    },
+    {
+      "id": "commission_seal_m01_b",
+      "params": {
+        "seed": 25757,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a wooden cargo crate with a rope tied around it. The relief is moulded in the same red wax, monochrome red only, no gold, no wood or other colours."
+      }
+    },
+    {
+      "id": "commission_seal_m02_a",
+      "params": {
+        "seed": 25746,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a pair of merchant balance scales above a small sack of goods."
+      }
+    },
+    {
+      "id": "commission_seal_m03_a",
+      "params": {
+        "seed": 25747,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a folded letter envelope with a quill pen crossed behind it."
+      }
+    },
+    {
+      "id": "commission_seal_m04_a",
+      "params": {
+        "seed": 25748,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a skull above two crossed cutlass swords."
+      }
+    },
+    {
+      "id": "commission_seal_m05_a",
+      "params": {
+        "seed": 25749,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a money pouch with a few coins spilling out and a small iron key."
+      }
+    },
+    {
+      "id": "commission_seal_m05_b",
+      "params": {
+        "seed": 25758,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a money pouch with a few coins spilling out and a small iron key. The relief is moulded in the same red wax, monochrome red only, no gold, no wood or other colours."
+      }
+    },
+    {
+      "id": "commission_seal_m06_a",
+      "params": {
+        "seed": 25750,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a royal crown above an overflowing basket of goods."
+      }
+    },
+    {
+      "id": "commission_seal_m06_b",
+      "params": {
+        "seed": 25759,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a royal crown above an overflowing basket of goods. The relief is moulded in the same red wax, monochrome red only, no gold, no wood or other colours."
+      }
+    },
+    {
+      "id": "commission_seal_m07_a",
+      "params": {
+        "seed": 25751,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a rolled scroll letter tied with a ribbon under a small crown."
+      }
+    },
+    {
+      "id": "commission_seal_m08_a",
+      "params": {
+        "seed": 25752,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of two hands clasped in a handshake under a small crown."
+      }
+    },
+    {
+      "id": "commission_seal_m09_a",
+      "params": {
+        "seed": 25753,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of two banners on poles crossed over a small harbour tower."
+      }
+    },
+    {
+      "id": "commission_seal_m10_a",
+      "params": {
+        "seed": 25754,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of an open treasure chest with a compass star rising above it."
+      }
+    },
+    {
+      "id": "commission_seal_m10_b",
+      "params": {
+        "seed": 25760,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of an open treasure chest with a compass star rising above it. The relief is moulded in the same red wax, monochrome red only, no gold, no wood or other colours."
+      }
+    },
+    {
+      "id": "commission_seal_m11_a",
+      "params": {
+        "seed": 25755,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a royal goblet chalice with a small crown above it."
+      }
+    },
+    {
+      "id": "commission_seal_m12_a",
+      "params": {
+        "seed": 25756,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a war galleon ship under sail with a sword above it."
+      }
+    },
+    {
+      "id": "commission_seal_story_a",
+      "params": {
+        "seed": 25761,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round deep red sealing-wax seal with an uneven melted edge, glossy wax with soft highlights, its stamped face showing a bold, simple, clearly readable raised relief of a ship's anchor crossed over a compass rose. The relief is moulded in the same red wax, monochrome red only, no gold, no wood or other colours."
+      }
+    }
+  ]
+}

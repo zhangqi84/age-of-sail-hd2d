@@ -1,0 +1,133 @@
+{
+ "a": {
+  "ground": "village_a_ground.png",
+  "house": "village_a_house.png",
+  "glow": "village_a_glow.png",
+  "size": [
+   512,
+   497
+  ],
+  "anchor_px": [
+   248,
+   266
+  ],
+  "source_seed": 31346
+ },
+ "b": {
+  "ground": "village_b_ground.png",
+  "house": "village_b_house.png",
+  "glow": "village_b_glow.png",
+  "size": [
+   512,
+   406
+  ],
+  "anchor_px": [
+   250,
+   214
+  ],
+  "source_seed": 31350
+ },
+ "c": {
+  "ground": "village_c_ground.png",
+  "house": "village_c_house.png",
+  "glow": "village_c_glow.png",
+  "size": [
+   512,
+   508
+  ],
+  "anchor_px": [
+   253,
+   269
+  ],
+  "source_seed": 31352
+ },
+ "surfaces": {
+  "desert": {
+   "surface_day": [
+    205,
+    171,
+    105
+   ],
+   "surface_night": [
+    58,
+    56,
+    58
+   ],
+   "ground_tint": [
+    192,
+    158,
+    100
+   ],
+   "night_multiply": [
+    0.28,
+    0.33,
+    0.55
+   ],
+   "house_night_multiply": [
+    1.08,
+    1.15,
+    1.3
+   ]
+  },
+  "snow": {
+   "surface_day": [
+    220,
+    211,
+    199
+   ],
+   "surface_night": [
+    94,
+    101,
+    112
+   ],
+   "ground_tint": [
+    196,
+    196,
+    200
+   ],
+   "night_multiply": [
+    0.43,
+    0.48,
+    0.56
+   ],
+   "house_night_multiply": [
+    1.15,
+    1.2,
+    1.15
+   ],
+   "note": "屋子夜间乘色未经实机校，待雪地夜景实拍"
+  },
+  "forest": {
+   "surface_day": [
+    57,
+    99,
+    48
+   ],
+   "surface_night": null,
+   "ground_tint": [
+    120,
+    100,
+    70
+   ],
+   "night_multiply": [
+    0.26,
+    0.33,
+    0.58
+   ],
+   "house_night_multiply": [
+    0.95,
+    0.95,
+    0.8
+   ]
+  }
+ },
+ "night_halo": {
+  "radius_cells": 1.25,
+  "inner": 0.6,
+  "strength": 0.28,
+  "color": "#ffa850",
+  "note": "圆心在锚点，衰减同港口光晕；窗灯 glow 层停用（用户 2026-11-22）"
+ },
+ "_说明": "每种构图拆成三层，同尺寸、同锚点叠放：先画 ground（地基层），再画 house（屋子层，含接地阴影）。整张图宽对应地面 2.2 格；anchor_px 对准村庄 2×2 的中心 (world_x+1, world_y+1)，抬离地面约 0.01 格防闪烁。固定海上镜头（俯角 55°、朝北）已烘进图里，按屏幕朝向的公告板摆放，不参与场景打光。按地点哈希在 a/b/c 里选（如 id % 3）；98 处始终显示、同一样式、不分地域。地基染色：地基色 = 灰度 / 0.75 × surfaces[所在地表].ground_tint，屋顶不加积雪。夜晚：ground 逐通道乘 surfaces[地表].night_multiply，house 逐通道乘 surfaces[地表].house_night_multiply（没有时退回 night_multiply；乘后可大于 1，按 1 截断），夜间不画窗灯（glow 贴图保留、停用，用户 2026-11-22），改在锚点处加 night_halo 柔光圈（与港口夜景光晕同款衰减）。",
+ "_来源": "art_source/hd2d/sea/village/register.py"
+}

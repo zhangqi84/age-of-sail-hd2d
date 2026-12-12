@@ -1,0 +1,181 @@
+{
+  "entity_key": "original:person:5",
+  "slug": "ali",
+  "name": "阿兰",
+  "source": {
+    "file": "art_source/characters/20261016_revision/source_archive/portrait_approved_originals/ali.png",
+    "sha256": "4e44623a8150ad324045d162dad89df0339ce8f9ff736d89724d858ac87639a6",
+    "size": [
+      1024,
+      1024
+    ],
+    "path_basis": "repository_root"
+  },
+  "intake_sha256": "4e44623a8150ad324045d162dad89df0339ce8f9ff736d89724d858ac87639a6",
+  "gaze": "image-left",
+  "horizontal_flip_allowed": false,
+  "asymmetric_accessories": true,
+  "source_modified": false,
+  "path_basis": "manifest_directory",
+  "clear_padding_output_pixels": 4,
+  "clear_padding_art_pixels": 2,
+  "output_pixel_scale_from_art": 2,
+  "crop_reason": "红腰带下至胯区，不延长袍身；帽顶和后侧飘带纳入头像",
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "sha256": "90a24483f801637688792aae2adfa18abfb926dcf39d87d1680c0b913c8deafa",
+      "canvas": [
+        512,
+        512
+      ],
+      "format": "RGBA PNG",
+      "transform": {
+        "requested_crop": [
+          0,
+          0,
+          1024,
+          940
+        ],
+        "trimmed_source_box": [
+          197,
+          42,
+          862,
+          940
+        ],
+        "uniform_scale_nominal": 0.5612472160356348,
+        "resized_size": [
+          373,
+          504
+        ],
+        "destination_offset": [
+          69,
+          4
+        ],
+        "rounding": "round uniform-scaled extents to integer pixels; aspect ratio discrepancy below one output pixel",
+        "resampling": "Pillow LANCZOS",
+        "alpha_bbox": [
+          69,
+          4,
+          442,
+          508
+        ],
+        "clear_padding_ltrb": [
+          69,
+          4,
+          70,
+          4
+        ]
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "content_bottom_y": 508,
+      "eyes_px": [
+        226.39398496240602,
+        85.72271714922049
+      ],
+      "eyes_source_basis": "人工目视双眼中心近似点，不是检测器输出",
+      "face_center_px": [
+        228.6375939849624,
+        118.83630289532294
+      ],
+      "face_in_upper_third": true
+    },
+    "face": {
+      "file": "face_156.png",
+      "sha256": "91bd03223dae06daddc7536c35f3af3e50cd4f5b21e5146f7eb20c68a8d0e034",
+      "canvas": [
+        156,
+        156
+      ],
+      "format": "RGBA PNG",
+      "transform": {
+        "requested_crop": [
+          355,
+          32,
+          650,
+          355
+        ],
+        "trimmed_source_box": [
+          369,
+          42,
+          650,
+          355
+        ],
+        "uniform_scale_nominal": 0.4728434504792332,
+        "resized_size": [
+          133,
+          148
+        ],
+        "destination_offset": [
+          11,
+          4
+        ],
+        "rounding": "round uniform-scaled extents to integer pixels; aspect ratio discrepancy below one output pixel",
+        "resampling": "Pillow LANCZOS",
+        "alpha_bbox": [
+          11,
+          4,
+          144,
+          152
+        ],
+        "clear_padding_ltrb": [
+          11,
+          4,
+          12,
+          4
+        ]
+      },
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "content_bottom_y": 152,
+      "eyes_px": [
+        62.32740213523132,
+        72.77156549520767
+      ],
+      "eyes_source_basis": "人工目视双眼中心近似点，不是检测器输出",
+      "face_center_px": [
+        64.22064056939502,
+        100.66932907348243
+      ],
+      "face_in_upper_third": null
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "f10ddcc1a00467bba4487af84b34e480f8c3cf84dfb644063934cac66a1d92aa",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    },
+    "bust_tall": {
+      "file": "bust_tall.png",
+      "sha256": "c624f6c743056c07b17d8f3f6deb72a575c38bcf228512c3e64bac3e2c3f82e6",
+      "canvas": [
+        512,
+        608
+      ],
+      "format": "RGBA PNG",
+      "derived_from": "bust_512.png",
+      "rows_0_507": "与 bust_512.png 逐像素相同（原像素原位不动）",
+      "transform": {
+        "method": "下方外扩补画：Qwen-image-2.1 outpaint（qwen21_outpaint，40 步，cfg 1），画布 2 倍后缩回 512 宽，绿底抠透明，接缝 496–507 行按列校色",
+        "seed": 31042,
+        "workflow": "qwen21_outpaint.api.json",
+        "scripts": "nk2-art-packs/wip/bust_ext（mk.py、compose.py）"
+      },
+      "usage": "单挑卡等需要补到腿部的画面；结局立绘、选主角、大事卡仍用 bust（RC-379，主导与用户 11-26 批准）"
+    }
+  },
+  "status": "export_candidate_pending_user_visual_review",
+  "generation_calls": 0,
+  "root_review_status": "root viewed candidate contact sheets and approved export candidate",
+  "user_visual_acceptance": "pending"
+}

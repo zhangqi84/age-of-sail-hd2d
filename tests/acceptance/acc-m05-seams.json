@@ -1,0 +1,250 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C01",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:CITY-INPUT-MOVE",
+      "status": "covered",
+      "title": "CITY-INPUT-MOVE：有效港号/日期门→输入→移动→提示/门判定；输入期读档中断"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C02",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:BUILDING-COST:00..11",
+      "status": "covered",
+      "title": "BUILDING-COST:00..11：开放先分配成本，关闭0成本，取消保留成本"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C03",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:DEPARTURE-TO-SEA",
+      "status": "covered",
+      "title": "DEPARTURE-TO-SEA提交顺序：日志→航海日0→航向8→清锚→食水→无港"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C04",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:DEPARTURE-TO-SEA（reject/cancel）",
+      "status": "covered",
+      "title": "拒绝出航/零补给不提交出港，但Harbor入口成本保留"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C05",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:DEPARTURE-TO-SEA（next 20479）",
+      "status": "covered",
+      "title": "出港后下一迭代进入海上分支：不重入日入口剧情、位置不重摆"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C06",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:PORTCALL-TO-CITY",
+      "status": "covered",
+      "title": "PORTCALL-TO-CITY：港号改变后仍完成当前海上父层剩余阶段"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C07",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:PORTCALL-TO-CITY（cancel_failure）",
+      "status": "covered",
+      "title": "无港FF立即退出无到港效果；接受A拒绝B保留A的提交"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C08",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:LANDING-SAIL-WAIT",
+      "status": "covered",
+      "title": "LANDING-SAIL-WAIT：选点取消不写、Wait保留坐标/航向、登陆不挪舰队"
+    },
+    {
+      "dimensions": [
+        1,
+        5,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C09",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:LOAD-SAVE-UNWIND",
+      "status": "covered",
+      "title": "LOAD-SAVE-UNWIND：F0不是240tick；建筑回调读档不加成本；读档只恢复日期"
+    },
+    {
+      "dimensions": [
+        1,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C10",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:SEA-BATTLE-TIME",
+      "status": "covered",
+      "title": "SEA-BATTLE-TIME：战斗与父层计时、终止门"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C11",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:MANUAL-AUTO-WAYPOINT",
+      "status": "covered",
+      "title": "MANUAL-AUTO-WAYPOINT：自动路线逐步推进；取消选点保留锚与旧目标"
+    },
+    {
+      "dimensions": [
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C12",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/city/rules.json#MOD05:CITY:RETURN:BUILDING",
+      "status": "covered",
+      "title": "建筑返回保留城市上下文：坐标不回滚、不重新入港"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C13",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/controls/contracts.json",
+      "status": "covered",
+      "title": "四控制位：0100初值随存档保留、视区重置保留、整字写清除；0008/0400/1000导入原样保留"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C14",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/state-ownership.json",
+      "status": "covered",
+      "title": "唯一状态所有者：回调或输入采用新状态后旧栈不写"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C15",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/state-ownership.json",
+      "status": "covered",
+      "title": "读档后城市从港口入口重新开始，漫步状态不存档"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C16",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json",
+      "status": "covered",
+      "title": "接缝随机：建筑入口恰一次R3，选点取消不取业务随机"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C17",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v1/actions/action-time.json#dos-en:action-time:catch-up",
+      "status": "covered",
+      "title": "DOS战略追赶无宿主等待：墙钟延迟不改变游戏时间"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "hand:合法游标0..3之外返回-1并诊断，不模拟原版越界读",
+      "id": "ACC-M05-SEAMS-C18",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/controls/invalid-slot-reader-counterexamples.json",
+      "status": "covered",
+      "title": "原异常槽（slot5/6/7）读取反例：非法路线游标诊断拒绝"
+    },
+    {
+      "dimensions": [
+        1,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C19",
+      "notes": "登陆父层见 test_sea_landing_parent.gd；NAV-20 读档恢复登陆地点与水域，重开登陆菜单。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:LANDING-SAIL-WAIT",
+      "status": "covered",
+      "title": "登陆后额外地点父层与读档恢复登陆点"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-SEAMS-C20",
+      "notes": "保留稳定编号；状态说明见 reason。",
+      "reason": "未接入：voyage.port_rewards_unwired（#152 第一节）。R6已核靠港奖励公式、主角与名册槽顺序、升级属性随机及取消语义（codex-r6-port-arrival-rewards.md）；父层结算与服务接缝尚未实现。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:PORTCALL-TO-CITY（limits）",
+      "status": "blocked",
+      "title": "靠港奖励（共享属性按次奖励）"
+    }
+  ],
+  "family": "ACC-M05-SEAMS"
+}

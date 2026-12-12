@@ -1,0 +1,369 @@
+{
+  "$defs": {
+    "actor": {
+      "additionalProperties": false,
+      "description": "第 2 版：人物走位，只用现成动作（地图精灵待机、走路，单挑精灵攻防与胜负）。",
+      "properties": {
+        "action": {
+          "enum": [
+            "idle",
+            "walk",
+            "attack_1",
+            "attack_2",
+            "attack_3",
+            "defend_1",
+            "defend_2",
+            "defend_3",
+            "hit",
+            "down",
+            "victory"
+          ]
+        },
+        "at": {
+          "$ref": "#/$defs/cell"
+        },
+        "facing": {
+          "enum": [
+            "left",
+            "right",
+            "up",
+            "down"
+          ]
+        },
+        "hide": {
+          "type": "boolean"
+        },
+        "id": {
+          "pattern": "^(hero|person:[0-9]+|npc:[a-z0-9_:]+)$",
+          "type": "string"
+        },
+        "walk_to": {
+          "$ref": "#/$defs/cell"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "type": "object"
+    },
+    "beat": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "text_id"
+                  ]
+                },
+                {
+                  "required": [
+                    "text"
+                  ]
+                },
+                {
+                  "required": [
+                    "speaker"
+                  ]
+                }
+              ]
+            }
+          },
+          "if": {
+            "properties": {
+              "cue": {
+                "const": "text"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "text_id"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "actors": {
+          "items": {
+            "$ref": "#/$defs/actor"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "camera": {
+          "$ref": "#/$defs/camera"
+        },
+        "cue": {
+          "enum": [
+            "start",
+            "text",
+            "end"
+          ]
+        },
+        "hide_illustration": {
+          "type": "boolean"
+        },
+        "hide_stage": {
+          "type": "boolean"
+        },
+        "illustration": {
+          "pattern": "^[a-z][a-z0-9_]*:[a-z0-9_:]+$",
+          "type": "string"
+        },
+        "music": {
+          "pattern": "^[a-z][a-z0-9_.]*$",
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "seconds": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "speaker": {
+          "additionalProperties": false,
+          "description": "RC-128：这句台词出现时的说话人（立绘头像号 face 与窗口槽 window），由 tools/story/build_replay_speakers.py 按事件脚本生成，回想重看用。",
+          "properties": {
+            "face": {
+              "maximum": 65535,
+              "minimum": 0,
+              "type": "integer"
+            },
+            "window": {
+              "maximum": 3,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "face",
+            "window"
+          ],
+          "type": "object"
+        },
+        "stage": {
+          "$ref": "#/$defs/stage"
+        },
+        "text": {
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "pattern": "^story:modern\\.[a-z0-9_.]+$",
+              "type": "string"
+            },
+            "of": {
+              "$ref": "#/$defs/text_id"
+            },
+            "source": {
+              "const": "rewrite"
+            }
+          },
+          "required": [
+            "key",
+            "of",
+            "source"
+          ],
+          "type": "object"
+        },
+        "text_id": {
+          "$ref": "#/$defs/text_id"
+        },
+        "transition": {
+          "enum": [
+            "cut",
+            "fade",
+            "crossfade",
+            "zoom"
+          ]
+        }
+      },
+      "required": [
+        "cue"
+      ],
+      "type": "object"
+    },
+    "camera": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "hold",
+            "push_in",
+            "pull_out",
+            "pan"
+          ]
+        },
+        "offset": {
+          "items": {
+            "maximum": 0.5,
+            "minimum": -0.5,
+            "type": "number"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "seconds": {
+          "minimum": 0,
+          "type": "number"
+        },
+        "to_scale": {
+          "maximum": 1.5,
+          "minimum": 0.5,
+          "type": "number"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "cell": {
+      "items": {
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "stage": {
+      "additionalProperties": false,
+      "description": "第 2 版：HD-2D 舞台。port 的 key 为 port:<港口号>；sea 与 interior 的 key 为预设或场景键。focus 为舞台焦点格。",
+      "properties": {
+        "focus": {
+          "$ref": "#/$defs/cell"
+        },
+        "framing": {
+          "enum": [
+            "side",
+            "overview"
+          ]
+        },
+        "key": {
+          "pattern": "^[a-z][a-z0-9_]*(:[a-z0-9_]+)*$",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "port",
+            "sea",
+            "interior"
+          ]
+        },
+        "time": {
+          "enum": [
+            "day",
+            "evening",
+            "night"
+          ]
+        },
+        "weather": {
+          "enum": [
+            "clear",
+            "overcast",
+            "rain",
+            "storm",
+            "fog"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "key"
+      ],
+      "type": "object"
+    },
+    "text_id": {
+      "pattern": "^dos-zh:SNR[0-6]\\.MES:byte:[0-9A-F]{8}$",
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "format": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "beats": {
+            "items": {
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "stage"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "actors"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "hide_stage"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "description": "A 级剧情演出描述（#204，DEC-STORY-MODERN）。文件名为事件键小写并把冒号换成下划线，例如 SNR1:00000032 → snr1_00000032.json。演出只描述画面与改写文本键，不改规则、不消耗随机。 第 2 版（剧情 HD 演出 S0）加 stage、actors、hide_stage：3D 舞台在插图下面，有插图的拍照旧显示插图。",
+  "properties": {
+    "beats": {
+      "items": {
+        "$ref": "#/$defs/beat"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "backdrop": {
+      "enum": [
+        "stage",
+        "black"
+      ]
+    },
+    "event": {
+      "pattern": "^SNR[0-6]:[0-9A-F]{8}$",
+      "type": "string"
+    },
+    "format": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "note": {
+      "type": "string"
+    },
+    "skippable": {
+      "type": "boolean"
+    },
+    "tier": {
+      "const": "A"
+    }
+  },
+  "required": [
+    "beats",
+    "event",
+    "format",
+    "tier"
+  ],
+  "title": "story-presentation",
+  "type": "object"
+}

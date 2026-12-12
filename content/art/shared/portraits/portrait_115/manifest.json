@@ -1,0 +1,145 @@
+{
+  "spec": "docs/art/other-portraits.md",
+  "entity_key": "original:portrait:115",
+  "slug": "portrait_115",
+  "name": "阿美莉娅",
+  "original_kao": 115,
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "user_visual_acceptance": "spot_check",
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "processing": "Only alpha<=4 normalized to 0; bust: whole alpha>32 bbox (source is waist-up, cut at mid-thigh); face: fixed square head box and proportional Lanczos contain; raw generation retained unchanged.",
+  "source": {
+    "file": "../../../../../art_source/characters/20261026_other/raw/portrait_115_a_s24106.png",
+    "sha256": "ce569bce95d1921fdadb5eee15784431f90dab8442462c4be8ae96c99d98abb1",
+    "size": [
+      896,
+      1152
+    ],
+    "seed": 24106
+  },
+  "generator": {
+    "model": "qwen-image-2.1",
+    "seed": 24106,
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Full-colour illustration with saturation matching the other characters of the series: warm natural skin tones, clearly coloured clothes, no grey wash, no sepia. Amelia, an eighteen-year-old tavern girl on Margarita Island with shoulder-length curly dark hair, head tilted to one side, a bright lively smile; a coral-pink bodice over a white chemise, a turquoise skirt and a string of small pearls. One distinct character, a close MEDIUM SHOT, WAIST-UP portrait that ends just below the hips, cropped at the MIDDLE OF THE THIGHS: the bottom edge of the image cuts through the mid-thighs, so the knees, lower legs, feet and shoes are outside the image and NOT visible. Large in frame: top of head near y=5percent, chin near y=25percent (the head takes about one quarter of the image height), waist near y=62percent, mid-thigh at the very bottom edge. Body turned slightly toward the viewer, face clearly visible, centred horizontally. Natural five-finger hands, understated film-anime shading matching Joao. No scenery, floor, ground shadow, letters, symbols with writing, watermark, border. The image has an alpha channel and a transparent background.",
+    "references": [],
+    "job_file": "tools/art/comfyui/jobs/portraits_other.json"
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "02f1e2ba86cb7db01257f4cb8f48f49d70d9d1f84d317875f1dc032a0f984784",
+      "alpha_bbox": [
+        153,
+        4,
+        358,
+        508
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          226,
+          33,
+          681,
+          1152
+        ],
+        "alpha_bbox_in_input_crop": [
+          0,
+          0,
+          455,
+          1119
+        ],
+        "scaled_size": [
+          205,
+          504
+        ],
+        "destination_offset": [
+          153,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "format": "RGBA PNG"
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "8de982fa71a6b87e95f0b1f12ffc18c47b7fbf4a013f5ef16beaad6267418a7e",
+      "alpha_bbox": [
+        6,
+        23,
+        152,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          246,
+          -21,
+          619,
+          352
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "format": "RGBA PNG",
+      "mouth_px": [
+        102.6,
+        102.7
+      ],
+      "nose_px": [
+        107.0,
+        92.8
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        102.0,
+        78.4
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "02812d8863f89285c923a2935d0e03e2085abaea7b74fa5c978d44652e52b87e",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-10-26",
+    "decision": "主导转达用户：美术按规则代选，用户抽查总览图"
+  }
+}

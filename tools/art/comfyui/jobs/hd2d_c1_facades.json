@@ -1,0 +1,108 @@
+{
+  "_comment": "HD-2D C1 改版（用户 2026-10-18：整栋建筑生成一张立面图贴到 3D 模型上）：南欧 5 种建筑立面各 2 个种子，8800 段。正视无透视、立面占满整幅、底边为街面、顶边为檐口；屋顶另用材质建模。只用文字提示。",
+  "defaults": {
+    "steps": 40
+  },
+  "jobs": [
+    {
+      "id": "facade_house2f_a_a",
+      "params": {
+        "seed": 8800,
+        "width": 1024,
+        "height": 1024,
+        "style": "Pixel-art game texture for a 2.5D HD-2D town, hand-painted, crisp pixels, limited palette, slightly desaturated natural colours, soft even lighting with no cast shadows. A perfectly flat front elevation of a building facade seen straight on, orthographic, no perspective at all, no sky, no roof, no ground. The facade wall fills the entire image from edge to edge: the bottom edge of the image is the street level, the top edge is the roof eaves line. 16th-century Lisbon / Andalusian architecture. No people, no text, no letters, no signs with writing.",
+        "prompt": "a two-storey whitewashed townhouse: a tall dark wooden plank door with a limestone frame in the bottom center reaching almost to the first-floor level, one small green-shuttered window on each side of the door, three tall green-shuttered windows on the upper floor with a narrow wrought-iron balcony in the middle, ochre-painted corner pilasters and a thin ochre band between the floors, slightly weathered lime plaster."
+      }
+    },
+    {
+      "id": "facade_house2f_a_b",
+      "params": {
+        "seed": 8801,
+        "width": 1024,
+        "height": 1024,
+        "style": "Pixel-art game texture for a 2.5D HD-2D town, hand-painted, crisp pixels, limited palette, slightly desaturated natural colours, soft even lighting with no cast shadows. A perfectly flat front elevation of a building facade seen straight on, orthographic, no perspective at all, no sky, no roof, no ground. The facade wall fills the entire image from edge to edge: the bottom edge of the image is the street level, the top edge is the roof eaves line. 16th-century Lisbon / Andalusian architecture. No people, no text, no letters, no signs with writing.",
+        "prompt": "a two-storey whitewashed townhouse: a tall dark wooden plank door with a limestone frame in the bottom center reaching almost to the first-floor level, one small green-shuttered window on each side of the door, three tall green-shuttered windows on the upper floor with a narrow wrought-iron balcony in the middle, ochre-painted corner pilasters and a thin ochre band between the floors, slightly weathered lime plaster."
+      }
+    },
+    {
+      "id": "facade_house2f_b_a",
+      "params": {
+        "seed": 8802,
+        "width": 1024,
+        "height": 1024,
+        "style": "Pixel-art game texture for a 2.5D HD-2D town, hand-painted, crisp pixels, limited palette, slightly desaturated natural colours, soft even lighting with no cast shadows. A perfectly flat front elevation of a building facade seen straight on, orthographic, no perspective at all, no sky, no roof, no ground. The facade wall fills the entire image from edge to edge: the bottom edge of the image is the street level, the top edge is the roof eaves line. 16th-century Lisbon / Andalusian architecture. No people, no text, no letters, no signs with writing.",
+        "prompt": "a two-storey ochre-yellow lime-washed townhouse: a tall dark wooden door with a white stone frame in the bottom center reaching almost to the first-floor level, one small window with white frame on each side, upper floor with two tall windows with dark green louvred shutters and a panel of blue and white azulejo tiles between them, white painted corner bands, weathered plaster."
+      }
+    },
+    {
+      "id": "facade_house2f_b_b",
+      "params": {
+        "seed": 8803,
+        "width": 1024,
+        "height": 1024,
+        "style": "Pixel-art game texture for a 2.5D HD-2D town, hand-painted, crisp pixels, limited palette, slightly desaturated natural colours, soft even lighting with no cast shadows. A perfectly flat front elevation of a building facade seen straight on, orthographic, no perspective at all, no sky, no roof, no ground. The facade wall fills the entire image from edge to edge: the bottom edge of the image is the street level, the top edge is the roof eaves line. 16th-century Lisbon / Andalusian architecture. No people, no text, no letters, no signs with writing.",
+        "prompt": "a two-storey ochre-yellow lime-washed townhouse: a tall dark wooden door with a white stone frame in the bottom center reaching almost to the first-floor level, one small window with white frame on each side, upper floor with two tall windows with dark green louvred shutters and a panel of blue and white azulejo tiles between them, white painted corner bands, weathered plaster."
+      }
+    },
+    {
+      "id": "facade_house1f_a",
+      "params": {
+        "seed": 8804,
+        "width": 1184,
+        "height": 1024,
+        "style": "Pixel-art game texture for a 2.5D HD-2D town, hand-painted, crisp pixels, limited palette, slightly desaturated natural colours, soft even lighting with no cast shadows. A perfectly flat front elevation of a building facade seen straight on, orthographic, no perspective at all, no sky, no roof, no ground. The facade wall fills the entire image from edge to edge: the bottom edge of the image is the street level, the top edge is the roof eaves line. 16th-century Lisbon / Andalusian architecture. No people, no text, no letters, no signs with writing.",
+        "prompt": "a single-storey whitewashed cottage: a tall dark wooden door with limestone frame in the center, one green-shuttered window on each side, a grey stone plinth along the bottom, a blue painted band along the bottom of the wall, slightly uneven lime plaster."
+      }
+    },
+    {
+      "id": "facade_house1f_b",
+      "params": {
+        "seed": 8805,
+        "width": 1184,
+        "height": 1024,
+        "style": "Pixel-art game texture for a 2.5D HD-2D town, hand-painted, crisp pixels, limited palette, slightly desaturated natural colours, soft even lighting with no cast shadows. A perfectly flat front elevation of a building facade seen straight on, orthographic, no perspective at all, no sky, no roof, no ground. The facade wall fills the entire image from edge to edge: the bottom edge of the image is the street level, the top edge is the roof eaves line. 16th-century Lisbon / Andalusian architecture. No people, no text, no letters, no signs with writing.",
+        "prompt": "a single-storey whitewashed cottage: a tall dark wooden door with limestone frame in the center, one green-shuttered window on each side, a grey stone plinth along the bottom, a blue painted band along the bottom of the wall, slightly uneven lime plaster."
+      }
+    },
+    {
+      "id": "facade_tavern_a",
+      "params": {
+        "seed": 8806,
+        "width": 1024,
+        "height": 1024,
+        "style": "Pixel-art game texture for a 2.5D HD-2D town, hand-painted, crisp pixels, limited palette, slightly desaturated natural colours, soft even lighting with no cast shadows. A perfectly flat front elevation of a building facade seen straight on, orthographic, no perspective at all, no sky, no roof, no ground. The facade wall fills the entire image from edge to edge: the bottom edge of the image is the street level, the top edge is the roof eaves line. 16th-century Lisbon / Andalusian architecture. No people, no text, no letters, no signs with writing.",
+        "prompt": "a two-storey tavern: a large rounded arch of carved limestone in the bottom center holding a tall dark wooden double door with iron hinges, two iron oil lanterns on either side of the door, small leaded windows on the ground floor, upper floor ochre plaster with three windows with green shutters and flower boxes with red geraniums, exposed stone corners."
+      }
+    },
+    {
+      "id": "facade_tavern_b",
+      "params": {
+        "seed": 8807,
+        "width": 1024,
+        "height": 1024,
+        "style": "Pixel-art game texture for a 2.5D HD-2D town, hand-painted, crisp pixels, limited palette, slightly desaturated natural colours, soft even lighting with no cast shadows. A perfectly flat front elevation of a building facade seen straight on, orthographic, no perspective at all, no sky, no roof, no ground. The facade wall fills the entire image from edge to edge: the bottom edge of the image is the street level, the top edge is the roof eaves line. 16th-century Lisbon / Andalusian architecture. No people, no text, no letters, no signs with writing.",
+        "prompt": "a two-storey tavern: a large rounded arch of carved limestone in the bottom center holding a tall dark wooden double door with iron hinges, two iron oil lanterns on either side of the door, small leaded windows on the ground floor, upper floor ochre plaster with three windows with green shutters and flower boxes with red geraniums, exposed stone corners."
+      }
+    },
+    {
+      "id": "facade_shop_a",
+      "params": {
+        "seed": 8808,
+        "width": 1024,
+        "height": 1024,
+        "style": "Pixel-art game texture for a 2.5D HD-2D town, hand-painted, crisp pixels, limited palette, slightly desaturated natural colours, soft even lighting with no cast shadows. A perfectly flat front elevation of a building facade seen straight on, orthographic, no perspective at all, no sky, no roof, no ground. The facade wall fills the entire image from edge to edge: the bottom edge of the image is the street level, the top edge is the roof eaves line. 16th-century Lisbon / Andalusian architecture. No people, no text, no letters, no signs with writing.",
+        "prompt": "a two-storey merchant shop house: on the ground floor a wide arched shop opening with an open wooden counter and shelves of goods inside, under a striped faded red and cream canvas awning, a narrow wooden door beside it, upper floor whitewashed with two green-shuttered windows and a small wrought-iron balcony, limestone corner quoins."
+      }
+    },
+    {
+      "id": "facade_shop_b",
+      "params": {
+        "seed": 8809,
+        "width": 1024,
+        "height": 1024,
+        "style": "Pixel-art game texture for a 2.5D HD-2D town, hand-painted, crisp pixels, limited palette, slightly desaturated natural colours, soft even lighting with no cast shadows. A perfectly flat front elevation of a building facade seen straight on, orthographic, no perspective at all, no sky, no roof, no ground. The facade wall fills the entire image from edge to edge: the bottom edge of the image is the street level, the top edge is the roof eaves line. 16th-century Lisbon / Andalusian architecture. No people, no text, no letters, no signs with writing.",
+        "prompt": "a two-storey merchant shop house: on the ground floor a wide arched shop opening with an open wooden counter and shelves of goods inside, under a striped faded red and cream canvas awning, a narrow wooden door beside it, upper floor whitewashed with two green-shuttered windows and a small wrought-iron balcony, limestone corner quoins."
+      }
+    }
+  ]
+}

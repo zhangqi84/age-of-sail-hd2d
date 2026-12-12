@@ -1,0 +1,34 @@
+{
+  "_comment": "海战效果图第四轮：去掉船与界面的空海面底图（种子 11360–11361，界面效果图段 11300–11399）",
+  "defaults": {
+    "steps": 40,
+    "width": 1664,
+    "height": 928
+  },
+  "jobs": [
+    {
+      "id": "battle_r4_plate_a",
+      "params": {
+        "seed": 11360,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/battle_r4/ref_r3_battle.png"
+        ],
+        "prompt": "Edit image 1. Remove every ship, all cannon smoke, the faint grid lines, the yellow square marker and every user interface panel, bar, menu, portrait and all text. Show only the empty open sea and the green coastline with the town on the right, with exactly the same high camera angle, the same lighting, the same colours and the same painterly 2D-HD style. Fill the places where ships and panels were with matching deep blue sea water and small waves; the top strip shows more coastline and sea. No ships, no boats, no text, no UI."
+      }
+    },
+    {
+      "id": "battle_r4_plate_b",
+      "params": {
+        "seed": 11361,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/battle_r4/ref_r3_battle.png"
+        ],
+        "prompt": "Edit image 1. Remove every ship, all cannon smoke, the faint grid lines, the yellow square marker and every user interface panel, bar, menu, portrait and all text. Show only the empty open sea and the green coastline with the town on the right, with exactly the same high camera angle, the same lighting, the same colours and the same painterly 2D-HD style. Fill the places where ships and panels were with matching deep blue sea water and small waves; the top strip shows more coastline and sea. No ships, no boats, no text, no UI."
+      }
+    }
+  ]
+}

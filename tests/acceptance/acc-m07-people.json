@@ -1,0 +1,501 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C01",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#年结人物：1B326",
+      "status": "covered",
+      "title": "年结遍历全部人物（含非玩家、未雇用、扩展人物）且只加年龄"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C02",
+      "notes": "0→1、254→255、255→0 与 C12 的10→11共同覆盖BYTE全部阶段边界；年结无筛选见C01。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-PEOPLE",
+      "status": "covered",
+      "title": "年龄BYTE边界0→1、254→255、255→0，无筛选"
+    },
+    {
+      "dimensions": [
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C03",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#年结人物：1B326",
+      "status": "covered",
+      "title": "年结人物无随机、无事件、名册身份不变"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C04",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#年结人物：1B326",
+      "status": "covered",
+      "title": "退休年先人物与酒馆递增再GAME_OVER(0x10)"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C05",
+      "notes": "七能力取0/100/1/99/50/7/255（charm原BYTE 255）、nav_level 255、battle_level 101、battle_exp -32768逐字段核对，luck不显示；面板只读。等级/经验宽度另见C14。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-PEOPLE",
+      "status": "covered",
+      "title": "人物面板按研究字段显示含原始BYTE，不钳100"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C06",
+      "notes": "预检49→140→141顺序、旅馆跳过忠诚门、R20资格比较的有符号rank项与严格小于、名册满员拒绝不取随机；扩展人物随机流见C40。不含行会任务截获（MOD09）。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-PEOPLE",
+      "status": "covered",
+      "title": "招募30人边界、拒绝与资格前置，不套敌港四门"
+    },
+    {
+      "dimensions": [
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C07",
+      "notes": "报价向量含0/399/400/7600/8000及异常负分；月结覆盖重复槽逐次、空槽残留工资不计、资金不足不部分扣款并置欠薪位。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-PEOPLE",
+      "status": "covered",
+      "title": "工资先有符号商再u16最小值、按名册顺序月结及欠薪"
+    },
+    {
+      "dimensions": [
+        2,
+        3,
+        4
+      ],
+      "expect_source": "oracle:tests/oracles/fleet/growth.json",
+      "id": "ACC-M07-PEOPLE-C08",
+      "notes": "growth.json冻结向量（门槛min18、100级清经验、各阶段抽取次数）与封顶仍按序消费随机；各业务奖励生产者归属对应模块（见C38）。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-PEOPLE",
+      "status": "covered",
+      "title": "成长逐能力边界与封顶仍消费原随机，等级与经验阶段"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C09",
+      "notes": "船长交换（主角duty1匹配活动船交换）、整理后uid不变、离队只移首个匹配槽；更细的后备分支见C20、离队见C27。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-PEOPLE",
+      "status": "covered",
+      "title": "岗位交换、船长紧缩、离队与重复项首匹配身份保持"
+    },
+    {
+      "dimensions": [
+        5,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C10",
+      "notes": "年结后经SaveStore存读，年龄、名册、工资、欠薪逐项读回；读档后继续只递增一次（255→0）。同一年不重复执行由K06日历负责（ACC-M04-CLOCK）。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-PEOPLE",
+      "status": "covered",
+      "title": "年结完成的合法存档边界读回年龄，继续不重复执行"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C11",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#年结人物：1B326",
+      "status": "covered",
+      "title": "空人物集合年结不新增记录"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C12",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#年结人物：1B326",
+      "status": "covered",
+      "title": "年龄10→11和255→0两个独立BYTE向量"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C13",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#T3：人物选择器",
+      "status": "covered",
+      "title": "人物信息名册返回主角及未分配伙伴并保持槽序，查询零写入"
+    },
+    {
+      "dimensions": [
+        2,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C14",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#人物21A39..21E10",
+      "status": "covered",
+      "title": "人物信息年龄255、经验65535保留原值；七能力，显示WORD为-1"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C15",
+      "notes": "总体架构规定不复制原版内存布局；字段宽度与语义经Person模型和C05/C14验证。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:record",
+      "status": "not_applicable",
+      "title": "人物记录布局DS:143A+42*ID与DAT偏移不按原内存复制",
+      "reason": "原记录地址/步长属于版本绑定的证据，不是现代实现要求（docs/architecture/README.md 实现原则）。"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C16",
+      "notes": "向量含槽3/8重复同一人、空槽工资200。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:roster",
+      "status": "covered",
+      "title": "名册FF为空、按槽序列出、不去重、空槽残留工资不计"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C17",
+      "notes": "按槽序而非人物ID；无匹配返回空。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:officer-lookup",
+      "status": "covered",
+      "title": "岗位缓存按名册升序扫描，畸形重复岗位最后匹配者胜"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C18",
+      "notes": "主角、非名册人物同样拒绝（正常选择器域外）；提示文本见C26。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:job-assignment",
+      "status": "covered",
+      "title": "任官：duty2拒绝先于任何写入，旧任者改6，候选原岗位缓存清空，同人同岗允许"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C19",
+      "notes": "229提示文本另见C26。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:job-assignment",
+      "status": "covered",
+      "title": "岗位菜单内层取消不写、外层取消关闭、空名册不进入人物选择"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C20",
+      "notes": "含duty2只指挥非活动船走后备分支、主角匹配活动船交换不改岗位。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:captain-swap",
+      "status": "covered",
+      "title": "船长交换后备：替补非duty1改2、旧船长非duty1改6；只匹配活动船，非活动船旧字段不清理"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C21",
+      "notes": "226（MESSAGE E2h）按原版文本印出（FLEET-12）。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:captain-menu",
+      "status": "covered",
+      "title": "船长菜单退出需主角指挥活动船，否则提示并留在菜单；内层取消不写"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C22",
+      "notes": "经剧情FA激活（ScriptFleetRules.activate）核对；不去重、最多31项的上界未单独构造。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:auto-captain-list",
+      "status": "covered",
+      "title": "自动船长候选：主角未出现在全部船长字段（含非活动）时居首，其后名册duty>2按槽序"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C23",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:hire-precheck",
+      "status": "covered",
+      "title": "普通雇佣预检：非零岗位49、无空位140、酒馆忠诚<=30为141、旅馆跳过忠诚，失败不取随机"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C24",
+      "notes": "向量覆盖rank1负商、rank3低16位、charm 255为最佳能力、相等不合格；酒馆流程R20→R3次数。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:hire-precheck",
+      "status": "covered",
+      "title": "资格分：前七能力最大且并列取先，T=P+trunc(s16(P*rank)/10)，u16(C+R20)<T；通过后才抽R3"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C25",
+      "notes": "直接helper满员仍改人物的原版异常不复现（正常预检拦截）。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:hire-commit",
+      "status": "covered",
+      "title": "雇佣提交：港口FF、舰队=主角舰队、duty6、忠诚min100(+10)、首个空位写ID与报价/10；拒绝报价不写"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C26",
+      "notes": "流程层已有拒绝/成功/空名册的行为结果，未发出提示。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:job-assignment",
+      "status": "blocked",
+      "title": "岗位菜单227/228/229提示与原文本绑定",
+      "reason": "合同只给出MESSAGE编号；229之后是回岗位菜单还是关闭未写明（exports/people-fleet/dos-v1/documents/mod07-people.md），且K15文案装配未做（#152 二、表现层）。"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C27",
+      "notes": "主角不可解雇为现代保护。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:dismiss",
+      "status": "covered",
+      "title": "解雇：移除首个匹配槽并清工资；无匹配仍写duty0、舰队FF、港口=当前港；不清船、不改忠诚"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C28",
+      "notes": "海战后路径（791）；战前787..790变体由ACC-M10族负责。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:battle-withdraw-dismiss",
+      "status": "covered",
+      "title": "战斗低忠诚船长离队：移除全部匹配槽（工资不清）、共同移除船只、duty0、舰队FF、港口=R54+3"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C29",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:payroll",
+      "status": "covered",
+      "title": "月结：工资u32求和×10，资金足额才扣，不足置欠薪位；忠诚按八能力最大值、两端钳位、100跳过"
+    },
+    {
+      "dimensions": [
+        1,
+        5,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C30",
+      "notes": "fleet.payroll_economy_unwired 为防御分支，正常装配由Services.for_state提供经济服务。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:payroll",
+      "status": "covered",
+      "title": "月结提示572/574只在总额非0、海上、异常低4位为0时出现；未装配经济服务只诊断一次且不写"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C31",
+      "notes": "Harbor普通港入口预处理（EN 2E55F..2E766）先于问候与菜单；补给港整段跳过。候选=主角（不任任一船长时）+名册duty>2，不去重；随机在工资过滤前；任一否（含Esc）即解雇第一个同ID槽；重复槽可重复询问。799/800发言者按0:8F64岗位序3、4、5、2、6（economy-facilities upstream buildings.md「Crew spokesmen」）。本批按研究合同手算。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:harbor-departure",
+      "status": "covered",
+      "title": "港口离队劝阻：候选列表、忠诚<30、R(4-(性格&3))、工资<19、两次确认与解雇"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C32",
+      "notes": "任务79..119选择器属MOD09。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:query-admission-reuse",
+      "status": "covered",
+      "title": "普通人物列表准入：排除主角，要求bit20与同处（同港、玩家舰队、停靠本港的舰队），酒馆另需bit10"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C33",
+      "notes": "自然触发属MOD09。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:script-join-reuse",
+      "status": "covered",
+      "title": "剧情加入：有空位写首个FF；总是写duty6、主角舰队与港口；满员只改人物（部分加入）"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C34",
+      "notes": "导入器位映射（tools/tests）与信息面板位序各一条测试。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:skills-interface",
+      "status": "covered",
+      "title": "技能位01谈判/02会计/04炮术/08测绘/10天文按位导入与显示"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C35",
+      "notes": "#292 消除旧 skills-interface 候选保留要求与已核废位决定的矛盾；01/02/04/08/10技能位仍由C34核验，不改变模型或SAVE_VERSION。",
+      "reason": "与 ACC-M03-STATE-C17 采用同一已核规则：docs/research-gap-closure-2026-10-15.md 结论总表“人物技能字节 persons+0x30 的20/40/80位”确认正常流程恒为0，§137实施说明1明确首版不导入原版旧档且新存档不必保存废位。因此这三个废位的原字节透传不属于首版验收；若以后导入原版旧档须另立透传用例。仅适用于20/40/80，不免除其他未知有效业务位的保留约束。",
+      "source": "docs/research-gap-closure-2026-10-15.md#结论总表（人物技能字节20/40/80）及第137行实施说明1；tests/acceptance/acc-m03-state.json#ACC-M03-STATE-C17",
+      "status": "not_applicable",
+      "title": "人物技能字节20/40/80废位不进入首版模型与新存档"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C36",
+      "notes": "映射M08/M10既有写回测试的K09部分。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:loss-identity-reuse",
+      "status": "covered",
+      "title": "损失与身份重用：世界损失/海上损失/战斗解散写集不同，具名与普通船长区分，月度再生复用ID不恢复旧人物"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C37",
+      "notes": "K06周期步骤顺序测试中fleet.pay_wages位于世界月结之后、年结之前。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:payroll",
+      "status": "covered",
+      "title": "工资月结与年龄年结按模拟日历顺序执行，宿主计时不触发"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C38",
+      "notes": "共同接口见C08。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:growth-reuse",
+      "status": "not_applicable",
+      "title": "成长奖励生产者归各业务模块，人物模块只提供共同成长接口",
+      "reason": "合同remaining注明航海/战斗/决斗奖励生产者属各业务模块，不在ACC-M07-PEOPLE范围。"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C39",
+      "notes": "本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "exports/people-fleet/dos-v1/effective-contracts.json#MOD07-A:payroll",
+      "status": "covered",
+      "title": "名册、工资与欠薪位经合法存档往返后继续月结结果一致"
+    },
+    {
+      "dimensions": [
+        4,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M07-PEOPLE-C40",
+      "notes": "R9扩展约定；原版人物仍用main。本批按研究合同手算或独立oracle核对；covered为函数映射，测试结果见PR本机运行记录。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M07-PEOPLE",
+      "status": "covered",
+      "title": "扩展人物成长与雇佣使用ext随机流，不改变原版main序列"
+    }
+  ],
+  "family": "ACC-M07-PEOPLE"
+}

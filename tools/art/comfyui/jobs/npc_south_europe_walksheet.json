@@ -1,0 +1,146 @@
+{
+  "_comment": "南欧走路整张一次重绘试样（用户 2026-10-19：上下身拼接撕裂感强；逐帧整帧重绘头脸朝向不一致）：8 帧大步幅姿势拼成 4×2 一张图，一次重绘，参考图 3 为该角色同方向待机重绘帧以保持外形一致。v2：第 1 版 Qwen 没按 4×2 排（画了 12 个），背面带了围裙；改为 1280² 画布、每格 320×640 人物放大，写明“正好 8 个”，背面从服装描述里去掉围裙。hero：用户指出 v2 只在左右摇摆、不像走路（3D 底图两腿向两侧张开）；改以主角已验收的走路帧（若昂朝下、卡塔丽娜朝上）为动作参考，整张替换成该 NPC。hero2：hero 版 Qwen 又画成每行 8 个小人；改为 1536×1280、每格 384×640、人物放大 5 倍填满格子，写明每行正好 4 个大人物。march：用户指出 v2 像左右摇摆（大步幅底图带晃身、侧倾）；底图改为 npc3d.py --march（交替高抬膝、不晃身），版式同 v2。",
+  "defaults": {
+    "steps": 40,
+    "width": 2048,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_south_europe__walker_a_walksheet_down",
+      "params": {
+        "seed": 8710,
+        "width": 2048,
+        "height": 1024,
+        "prompt": "Image 1 is a sheet of 8 walking-cycle poses in a 4 by 2 grid (read left to right, top row then bottom row). Redraw the whole sheet as a pixel-art sprite sheet of the character shown in image 3, in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, clean 1-pixel dark brown outline, cel shading, crisp pixels). Keep the 4 by 2 grid layout, each figure's position and size, and each figure's leg and arm pose exactly as in image 1 so the 8 frames form a smooth walk cycle; front view, facing the viewer, we see the face. The character must be identical in all 8 frames: same head size, same face, same hair, same clothes and colours as image 3 (a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side).) Do not keep the 3D plastic look of image 1. Plain flat blue-grey background, no text, no grid lines, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/walker_a_walk_down_poses.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walksheet_up",
+      "params": {
+        "seed": 8711,
+        "width": 2048,
+        "height": 1024,
+        "prompt": "Image 1 is a sheet of 8 walking-cycle poses in a 4 by 2 grid (read left to right, top row then bottom row). Redraw the whole sheet as a pixel-art sprite sheet of the character shown in image 3, in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, clean 1-pixel dark brown outline, cel shading, crisp pixels). Keep the 4 by 2 grid layout, each figure's position and size, and each figure's leg and arm pose exactly as in image 1 so the 8 frames form a smooth walk cycle; back view, facing directly away from the viewer, we see only the back of the head and body, the face is never visible, and anything worn only on the front such as an apron is not visible. The character must be identical in all 8 frames: same head size, same face, same hair, same clothes and colours as image 3 (a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, a plain white apron in front, brown leather shoes. The outfit is left-right symmetric (nothing on only one side).) Do not keep the 3D plastic look of image 1. Plain flat blue-grey background, no text, no grid lines, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/walker_b_walk_up_poses.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walksheet_down_v2",
+      "params": {
+        "seed": 8710,
+        "width": 1280,
+        "height": 1280,
+        "prompt": "Image 1 shows exactly 8 figures in 2 rows of 4: a walking cycle, frame 1 to 8, left to right, top row then bottom row. Redraw image 1 as a pixel-art sprite sheet with exactly the same 8 figures in exactly the same 2 rows of 4, each figure at the same position and the same size as in image 1, each with exactly the same leg and arm pose as in image 1 (one foot forward and the other foot back, arms swinging), so the 8 frames form a smooth walk cycle. Draw them as the character shown in image 3, in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, clean 1-pixel dark brown outline, cel shading, crisp pixels); front view: every figure faces the viewer, we see the face. The character must be identical in all 8 frames: same head size, same face and hair, same clothes and colours. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Do not keep the 3D plastic look of image 1. Do not add or remove figures. Plain flat blue-grey background, no text, no grid lines, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/walker_a_walk_down_poses_v2.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walksheet_up_v2",
+      "params": {
+        "seed": 8711,
+        "width": 1280,
+        "height": 1280,
+        "prompt": "Image 1 shows exactly 8 figures in 2 rows of 4: a walking cycle, frame 1 to 8, left to right, top row then bottom row. Redraw image 1 as a pixel-art sprite sheet with exactly the same 8 figures in exactly the same 2 rows of 4, each figure at the same position and the same size as in image 1, each with exactly the same leg and arm pose as in image 1 (one foot forward and the other foot back, arms swinging), so the 8 frames form a smooth walk cycle. Draw them as the character shown in image 3, in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, clean 1-pixel dark brown outline, cel shading, crisp pixels); back view: every figure faces directly away from the viewer, we see only the back of the head and the back of the body, the face is never visible; the white apron is worn only on the front so it is NOT visible, the back of the skirt is plain dark green from waist to ankle. The character must be identical in all 8 frames: same head size, same face and hair, same clothes and colours. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Do not keep the 3D plastic look of image 1. Do not add or remove figures. Plain flat blue-grey background, no text, no grid lines, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/walker_b_walk_up_poses_v2.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walksheet_down_hero",
+      "params": {
+        "seed": 8710,
+        "width": 1280,
+        "height": 1280,
+        "prompt": "Image 1 is a pixel-art sprite sheet of a walk cycle: exactly 8 frames in 2 rows of 4, frame 1 to 8 left to right, top row then bottom row. Keep image 1 exactly as it is - the same 8 frames, the same positions and sizes, the same walking motion in every frame (which foot is lifted, the leg and arm positions, the small up-and-down body bob) and the same pixel-art style - but replace the character with the character shown in image 2: front view: every figure faces the viewer. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. The character must be identical in all 8 frames. Do not add or remove frames. Plain flat blue-grey background, no text, no grid lines, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/walker_a_walk_down_poses_hero.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walksheet_up_hero",
+      "params": {
+        "seed": 8711,
+        "width": 1280,
+        "height": 1280,
+        "prompt": "Image 1 is a pixel-art sprite sheet of a walk cycle: exactly 8 frames in 2 rows of 4, frame 1 to 8 left to right, top row then bottom row. Keep image 1 exactly as it is - the same 8 frames, the same positions and sizes, the same walking motion in every frame (which foot is lifted, the leg and arm positions, the small up-and-down body bob) and the same pixel-art style - but replace the character with the character shown in image 2: back view: every figure faces directly away from the viewer, we see only the back of the head and the back of the body; the white apron is worn only on the front so it is NOT visible, the back of the skirt is plain dark green from waist to ankle. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. The character must be identical in all 8 frames. Do not add or remove frames. Plain flat blue-grey background, no text, no grid lines, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/walker_b_walk_up_poses_hero.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walksheet_down_hero2",
+      "params": {
+        "seed": 8710,
+        "width": 1536,
+        "height": 1280,
+        "prompt": "Image 1 is a pixel-art sprite sheet of a walk cycle: exactly 8 large frames in 2 rows of 4 (4 frames in the top row, 4 frames in the bottom row), frame 1 to 8 left to right, top row then bottom row. Keep the layout of image 1 exactly: exactly 4 large figures per row, 2 rows, each figure at the same position and the same large size as in image 1, and the same walking motion in every frame (which foot is lifted, the leg and arm positions, the small up-and-down body bob), in the same pixel-art style. Only replace the character with the character shown in image 2: front view: every figure faces the viewer. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. The character must be identical in all 8 frames. Do not add, remove or shrink figures. Plain flat blue-grey background, no text, no grid lines, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/walker_a_walk_down_poses_hero2.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walksheet_up_hero2",
+      "params": {
+        "seed": 8711,
+        "width": 1536,
+        "height": 1280,
+        "prompt": "Image 1 is a pixel-art sprite sheet of a walk cycle: exactly 8 large frames in 2 rows of 4 (4 frames in the top row, 4 frames in the bottom row), frame 1 to 8 left to right, top row then bottom row. Keep the layout of image 1 exactly: exactly 4 large figures per row, 2 rows, each figure at the same position and the same large size as in image 1, and the same walking motion in every frame (which foot is lifted, the leg and arm positions, the small up-and-down body bob), in the same pixel-art style. Only replace the character with the character shown in image 2: back view: every figure faces directly away from the viewer, we see only the back of the head and the back of the body; the white apron is worn only on the front so it is NOT visible, the back of the skirt is plain dark green from waist to ankle. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. The character must be identical in all 8 frames. Do not add, remove or shrink figures. Plain flat blue-grey background, no text, no grid lines, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/walker_b_walk_up_poses_hero2.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walksheet_down_march",
+      "params": {
+        "seed": 8710,
+        "width": 1280,
+        "height": 1280,
+        "prompt": "Image 1 shows exactly 8 figures in 2 rows of 4: a walking cycle, frame 1 to 8, left to right, top row then bottom row. Redraw image 1 as a pixel-art sprite sheet with exactly the same 8 figures in exactly the same 2 rows of 4, each figure at the same position and the same size as in image 1, each with exactly the same leg and arm pose as in image 1 (in each frame exactly as in image 1: which knee is lifted and how high the foot is off the ground, the straight standing leg, the arm swing; the body does not sway sideways), so the 8 frames form a smooth walk cycle. Draw them as the character shown in image 3, in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, clean 1-pixel dark brown outline, cel shading, crisp pixels); front view: every figure faces the viewer, we see the face. The character must be identical in all 8 frames: same head size, same face and hair, same clothes and colours. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Do not keep the 3D plastic look of image 1. Do not add or remove figures. Plain flat blue-grey background, no text, no grid lines, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/walker_a_walk_down_poses_march.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walksheet_up_march",
+      "params": {
+        "seed": 8711,
+        "width": 1280,
+        "height": 1280,
+        "prompt": "Image 1 shows exactly 8 figures in 2 rows of 4: a walking cycle, frame 1 to 8, left to right, top row then bottom row. Redraw image 1 as a pixel-art sprite sheet with exactly the same 8 figures in exactly the same 2 rows of 4, each figure at the same position and the same size as in image 1, each with exactly the same leg and arm pose as in image 1 (in each frame exactly as in image 1: which knee is lifted and how high the foot is off the ground, the straight standing leg, the arm swing; the body does not sway sideways), so the 8 frames form a smooth walk cycle. Draw them as the character shown in image 3, in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, clean 1-pixel dark brown outline, cel shading, crisp pixels); back view: every figure faces directly away from the viewer, we see only the back of the head and the back of the body, the face is never visible; the white apron is worn only on the front so it is NOT visible, the back of the skirt is plain dark green from waist to ankle. The character must be identical in all 8 frames: same head size, same face and hair, same clothes and colours. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Do not keep the 3D plastic look of image 1. Do not add or remove figures. Plain flat blue-grey background, no text, no grid lines, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/walker_b_walk_up_poses_march.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png"
+        ]
+      }
+    }
+  ]
+}

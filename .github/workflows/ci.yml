@@ -1,0 +1,79 @@
+name: Open-Source CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oss-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  oss-checks:
+    name: Compliance, Lint & Core Tools Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository (zero LFS)
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install lint and test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest jsonschema ruff "gdtoolkit==4.*"
+
+      - name: Run OSS compliance audit (public mode)
+        run: python tools/oss/audit.py --public-mode
+
+      - name: Check Python formatting and lint
+        run: |
+          ruff check tools
+          ruff format --check tools
+
+      - name: Check GDScript lint and formatting
+        run: |
+          python - <<'PY'
+          import subprocess, sys
+          from pathlib import Path
+
+          root = Path(".")
+          frozen = {
+              "game/scenes/ports/lisbon.gd",
+              "game/scripts/pixel_art.gd",
+              "game/scripts/player.gd",
+          }
+          scripts = sorted(
+              path.as_posix()
+              for folder in ("core", "game", "tests")
+              for path in (root / folder).rglob("*.gd")
+              if path.as_posix() not in frozen
+          )
+          for cmd in (["gdlint", *scripts], ["gdformat", "--check", *scripts]):
+              res = subprocess.run(cmd, check=False)
+              if res.returncode:
+                  sys.exit(res.returncode)
+          PY
+
+      - name: Verify third-party license bundle
+        run: python tools/export/build_notices.py --check
+
+      - name: Run Python unit tests (zero-asset safe suite)
+        run: |
+          python -m pytest -q \
+            tools/tests/test_oss_pipeline.py \
+            tools/tests/test_music_remaster.py \
+            tools/tests/test_sfx.py \
+            tools/tests/test_export_notices.py \
+            tools/tests/test_ci_scope.py

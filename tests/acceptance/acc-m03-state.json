@@ -1,0 +1,244 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C01",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/fields.json#persons:26/28、ship-inventory:00",
+      "status": "covered",
+      "title": "有符号字段按小端s16导入：经验-32768/32767、水量负值保留符号"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C02",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/fields.json#persons:24/25；用户批准6210342008",
+      "status": "covered",
+      "title": "等级字段整BYTE保留0..255，不按能力上限100收窄"
+    },
+    {
+      "dimensions": [
+        2,
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C03",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v6/coverage.json；docs/mod03-semantic-closure-handoff.md#当前剩余项",
+      "status": "covered",
+      "title": "未赋名位（发现物08、物品20/40/80、港口NPC02/04/80）全256字节值导入并往返保留"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C04",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/fields.json#ship-inventory:1B；docs/mod03-upstream-reuse-handoff.md#舰队与船员",
+      "status": "covered",
+      "title": "联合字段：库存+1B船长/交付港共用字节，空货物ID映射-1"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C05",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/fields.json#ship-types",
+      "status": "covered",
+      "title": "原单位保留：船型船员十人单位、价格原单位、容量原值"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C06",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/state/object-identity-contract.json",
+      "status": "covered",
+      "title": "哨兵：FF空槽不建实体，人物舰队FE保留为reserved_fe，调查FF整字节哨兵"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C07",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/state/reference-exceptions.json",
+      "status": "covered",
+      "title": "悬空原索引按原值保留并发诊断，往返不丢失"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C08",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M03-STATE persistence；docs/architecture/modules/model.md §4",
+      "status": "covered",
+      "title": "反序列化拒绝缺字段、错类型、越界、重复uid和过小next_uid，失败不产生部分状态"
+    },
+    {
+      "dimensions": [
+        2,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C09",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M03-STATE numeric_semantics",
+      "status": "covered",
+      "title": "JSON数值身份：8与8.0同值，拒绝8.5、字符串、布尔及嵌套数值重复"
+    },
+    {
+      "dimensions": [
+        2,
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C10",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/fields.json#persons:31、countries:19..1F",
+      "status": "covered",
+      "title": "国家原低四位0..15、未知关系位与事件港7原字节往返"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C11",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/state/schemas.json；docs/data-fields.md",
+      "status": "covered",
+      "title": "静态与动态字段各有唯一拥有者，静态表不含运行时字段"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C12",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/state/initial-template-identity.json",
+      "status": "covered",
+      "title": "Schema本身有效，32117字节合成模板通过并具原版固定数量（120人/70舰队）"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C13",
+      "notes": "真实数据测试需NEWKOUKAI2_DATA，未设置时pending，不算通过。范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/state/records.json#persons、fleets",
+      "status": "covered",
+      "title": "真实模板首/中/末记录（人物0/60/119、舰队0/35/69）与研究原字节一致，FE人物10条"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C14",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/fields.json#world 0x36E/0x396",
+      "status": "covered",
+      "title": "世界事件XY交错步长，不当作连续X数组"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C15",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/manifest.json",
+      "status": "covered",
+      "title": "源指纹跟随字段契约变化，忽略检出换行差异"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C16",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/modules/model.md §10",
+      "status": "covered",
+      "title": "完整状态往返相等且深拷贝互不影响"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C17",
+      "notes": "发现物08、物品20/40/80、港口NPC02/04/80在模型中仍按原值往返，见C03。若以后导入旧档按原字节透传另立用例。",
+      "reason": "research-gap-closure结论总表：前缀CA7、1004低字节、100A–100D、1045、10A7为“未使用的保留字节”；五类尾部“全程序无读写，只在整块复制或存档时搬运”；persons+0x30的20/40/80、CB0的04/08/10/20、1005的01/02/04为废位。第137行实施说明1：不需要业务逻辑，新存档不必保存，首版不导入旧档。",
+      "source": "docs/research-gap-closure-2026-10-15.md#结论总表（人物技能字节、CB0、1005 01/02/04、前缀字节、五类尾部各行）及第137行实施说明1",
+      "status": "not_applicable",
+      "title": "前缀8字节、五类尾部、技能高三位与CB0/1005废位不建模"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C18",
+      "notes": "不适用维度单列。",
+      "reason": "字段宽度、符号、导入与校验本身没有随机调用；初态随机写入由ACC-M03-RNG-C12与ACC-M03-LIFETIME-C11覆盖。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M03-STATE",
+      "status": "not_applicable",
+      "title": "字段表示不调用随机"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C19",
+      "notes": "不适用维度单列。",
+      "reason": "time_semantics规定时间由MOD04拥有；本族只验证表示，日期推进归ACC-M04-CLOCK。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M03-STATE time_semantics",
+      "status": "not_applicable",
+      "title": "字段表示与模拟时间、宿主计时无关"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-STATE-C20",
+      "notes": "不适用维度单列。",
+      "reason": "内容只从DOS中文版导入（state_tables只实现中文布局），不存在第二种运行时布局可比较；版本差异的随机部分见ACC-M03-RNG-C15。",
+      "source": "docs/mod03-cross-module-reuse-handoff.md；docs/research/最终文档/最终重构规格.md 第17行",
+      "status": "not_applicable",
+      "title": "英文/Windows记录布局不套用到中文版"
+    }
+  ],
+  "family": "ACC-M03-STATE"
+}

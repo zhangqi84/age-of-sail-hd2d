@@ -1,0 +1,145 @@
+{
+  "spec": "docs/art/characters.md",
+  "entity_key": "original:portrait:97",
+  "slug": "portrait_97",
+  "name": "卡蕾珞娃",
+  "original_kao": 97,
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "user_visual_acceptance": true,
+  "defringe_alpha": 200,
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "processing": "Edge defringe: alpha<200 cleared, eroded 1px, feathered 0.8px; bust: automatic crop from alpha>32 bbox; face: fixed square head box and proportional Lanczos contain; raw generation retained unchanged.",
+  "source": {
+    "file": "../../../../../art_source/story/20261024_kao/raw/portrait_97_i_s25963.png",
+    "sha256": "96012b9aa402307e40348ec7014fb2766a617e062e0643b760c7e0f683fb2425",
+    "size": [
+      1024,
+      1024
+    ],
+    "seed": 25963
+  },
+  "generator": {
+    "model": "qwen-image-2.1",
+    "seed": 25963,
+    "prompt": "This is an RGBA format image with transparency. Edit image 1. Keep exactly the same character design, green tricorn hat, wavy golden-blonde hair with the red ribbon, deep green laced bodice, cream blouse and white apron, the same pose, framing, colours, line art and painting style, and keep the transparent background. Change only the face: she is clearly a woman in her early forties, a tavern landlady, with a feminine face, soft cheeks, a small smooth chin and a clean smooth jaw, light natural make-up, a confident warm expression. Absolutely no beard, no stubble, no moustache, no facial hair of any kind, no shadow on the chin. The image has an alpha channel and a transparent background.",
+    "job_file": "tools/art/comfyui/jobs/story_kao_batch2_rc213.json"
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "5cce2a4fd055200617782fd8f2f4fa6a325295be0dc0c9405dd2223958786467",
+      "alpha_bbox": [
+        109,
+        4,
+        402,
+        508
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          339,
+          8,
+          693,
+          617
+        ],
+        "alpha_bbox_in_input_crop": [
+          0,
+          0,
+          354,
+          609
+        ],
+        "scaled_size": [
+          293,
+          504
+        ],
+        "destination_offset": [
+          109,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "format": "RGBA PNG"
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "554a084b51d653e508880bcd2fc9c6ffecaeeb18d6e94ea903de1742901493e3",
+      "alpha_bbox": [
+        8,
+        12,
+        151,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          340,
+          -10,
+          600,
+          249
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "format": "RGBA PNG",
+      "eyes_px": [
+        96.3,
+        85.9
+      ],
+      "mouth_px": [
+        95.9,
+        110.2
+      ],
+      "nose_px": [
+        102.6,
+        100.3
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      }
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "d6845f601c7d3ce0cb8fc58542a0839a7e9a991c41da8eafd76d7071760253ae",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-11-03",
+    "decision": "RC-213：原图下巴有金色胡茬，主导转达重画为中年女性、无胡须，服装发型沿用；候选 g/h/i/j 取 i，待用户看新旧对照图复核"
+  }
+}

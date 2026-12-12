@@ -1,0 +1,118 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "files": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "pattern": "^(initial_state\\.json|tables/[a-z_]+\\.json|events/[a-z0-9_]+\\.json|text/zh_han[st]\\.json)$",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "id": {
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "type": "string"
+    },
+    "id_ranges": {
+      "additionalProperties": false,
+      "properties": {
+        "discoveries": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 1000,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "goods": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 1000,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "items": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 1000,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "persons": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 1000,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "ports": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 1000,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "ship_types": {
+          "items": {
+            "maximum": 2147483647,
+            "minimum": 1000,
+            "type": "integer"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "requires": {
+      "additionalProperties": {
+        "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+        "type": "string"
+      },
+      "required": [
+        "original"
+      ],
+      "type": "object"
+    },
+    "version": {
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "version",
+    "requires",
+    "id_ranges",
+    "files"
+  ],
+  "type": "object"
+}

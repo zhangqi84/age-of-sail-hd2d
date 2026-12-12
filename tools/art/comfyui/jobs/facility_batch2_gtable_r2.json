@@ -1,0 +1,26 @@
+{
+  "_comment": "设施第 2 批 G-table 第二轮：首轮两张都画出了带点数的骰子（facilities.md §3.3 规定不画牌面和骰子点数，由代码绘制），去掉骰盅描述并明确禁止骰子，换种子重出。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "style": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "g_table_c",
+      "params": {
+        "seed": 4892,
+        "prompt": "Straight top-down view of a rough wooden tavern table at night, filling the whole frame. Around the edges: pewter mugs of ale, a clay wine jug, a candlestick with warm candlelight, a few scattered coins. The large central area of the table is completely empty plain wood, left clear. Absolutely no dice, no dice cup, no playing cards, no game pieces and no text anywhere on the table. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    },
+    {
+      "id": "g_table_d",
+      "params": {
+        "seed": 4893,
+        "prompt": "Straight top-down view of a rough wooden tavern table at night, filling the whole frame. Around the edges: pewter mugs of ale, a clay wine jug, a candlestick with warm candlelight, a few scattered coins. The large central area of the table is completely empty plain wood, left clear. Absolutely no dice, no dice cup, no playing cards, no game pieces and no text anywhere on the table. The scene is completely deserted: there are no people, no figures and no silhouettes anywhere in the image."
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "王宫：监督官吉尔伯特在侧的阴影中",
+      "speaker": {
+        "face": 26,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00000868"
+    },
+    {
+      "cue": "text",
+      "note": "亨利八世居高召见",
+      "speaker": {
+        "face": 27,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00000900"
+    },
+    {
+      "cue": "text",
+      "note": "命他担任皇家舰队总司令",
+      "speaker": {
+        "face": 27,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00000A45"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa3_1",
+      "note": "授爵：国王以剑轻点奥托肩头",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 27,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00000AF2"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "陛下寄予厚望",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 27,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00000B51"
+    },
+    {
+      "cue": "text",
+      "note": "吉尔伯特只给三百金币刁难",
+      "speaker": {
+        "face": 26,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00000C0F"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR3:00000036",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

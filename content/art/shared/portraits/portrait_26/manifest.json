@@ -1,0 +1,201 @@
+{
+  "spec": "docs/art/characters.md",
+  "entity_key": "original:portrait:26",
+  "slug": "portrait_26",
+  "name": "吉尔巴特",
+  "original_kao": 26,
+  "path_basis": "manifest_directory",
+  "source_batch": "20261018_batch2",
+  "status": "user_accepted",
+  "art_specification_pass": null,
+  "user_visual_acceptance": true,
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "source_modified": true,
+  "processing": "Only alpha<=4 normalized to0, recorded crop and proportional Lanczos contain; raw generation retained unchanged, no anatomical painting. 2026-10-20：五官局部重绘为更狡诈的挑眉讽笑表情（用户选定），见 edit_record。",
+  "source": {
+    "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_26/source_1024.png",
+    "sha256": "dd828dec900f192b2f7b304607a16c445180fc7e3abef93a2ae10cbc6694826f",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "raw_generation_source": {
+    "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_26/portrait_26_sly_r1_native.png",
+    "sha256": "0084ae613c82fdfdb02a344746efd504c136d919117b517db9453c2cafe3a94c",
+    "size": [
+      1024,
+      1024
+    ],
+    "derived_from": {
+      "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_26/portrait_26_batch2a_native_a.png",
+      "sha256": "8541615c69a318677f99234758a3978a026f6c37c97f662bc48cf0fdeaad44a9"
+    },
+    "edit_record": {
+      "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_26/portrait_26_sly_r1.json",
+      "sha256": "0dfb09e388daf93bd8d42997124f7632b0430f35821283808562b0f6caf102d0"
+    }
+  },
+  "generator": {
+    "model": "qwen-image-2.1-UC-fp8.safetensors",
+    "version": "Qwen-image-2.1 UC fp8",
+    "comfyui_version": "0.38.0",
+    "seed": 7626,
+    "steps": 40,
+    "cfg": 1,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "workflow": "qwen21_t2i.api.json",
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Gilbert, an English royal overseer. A mature adult man with a long narrow face, pale warm skin, dark swept-back side-parted hair, arched brows, narrow watchful eyes and a thin curled moustache with clean-shaven chin. Restrained calculating expression, not a monster caricature. Early16thcentury fitted dark blue court doublet, ivory standing linen collar, subdued burgundy sleeveless overgown, narrow leather belt, opaque full-length dark hose. A closed unlettered dispatch folder tucked under one arm, other hand relaxed. One distinct adult character in a1024square transparent image. Medium-distance THREE-QUARTER LENGTH from complete top of head to BOTH UPPER THIGHS; the entire waist and hips fully visible, opaque trousers covering all visible legs. Complete head near y=12percent, waist y=62percent, hips by y=85percent, silhouette inside x15-85percent and y6-94percent. Natural anatomically clear five-finger hands. Refined semi-realistic film-anime face volume and three-tone shading consistent with the accepted Joao portrait, not flat clipart. No scene, floor, ground shadow, letters, watermark or border. An alpha channel and a transparent background.",
+    "references": []
+  },
+  "generation_records": {
+    "intent": {
+      "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_26/portrait_26_batch2a_native_a.intent.json",
+      "sha256": "b6f574c55d3d91828c3418a64acf5d8af974eb2f25ab33bac12ced74d461a6c0"
+    },
+    "result": {
+      "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_26/portrait_26_batch2a_native_a.result.json",
+      "sha256": "d5287088a75466771e64a9e7c6773c5c83c5d6aca8a10ada9238b0a84a0afd0c"
+    }
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "1a2de724826eead445cd811a8bc08ac1c7197a5e8db5f32ec1019090709f0d63",
+      "alpha_bbox": [
+        139,
+        4,
+        373,
+        508
+      ],
+      "transform": {
+        "alpha_bbox_in_input_crop": [
+          21,
+          9,
+          489,
+          1016
+        ],
+        "scaled_size": [
+          234,
+          504
+        ],
+        "scale_x_ratio": [
+          234,
+          468
+        ],
+        "scale_y_ratio": [
+          504,
+          1007
+        ],
+        "destination_offset": [
+          139,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "input_crop_box_original_pixels": [
+          245,
+          8,
+          755,
+          1024
+        ]
+      },
+      "canvas": [
+        512,
+        512
+      ],
+      "format": "RGBA PNG",
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "face_center_px": [
+        258.5,
+        53.79940417080437
+      ],
+      "eyes_px": [
+        253.5,
+        55.55114200595829
+      ],
+      "face_in_upper_third": true
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "fc9096ebbfb16f91d826dd646c271aadb0647191d3ee866c6a3632f90a6ee213",
+      "alpha_bbox": [
+        26,
+        8,
+        152,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          383,
+          -6,
+          627,
+          238
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "format": "RGBA PNG",
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "mouth_px": [
+        70.5,
+        104.1
+      ],
+      "nose_px": [
+        55.4,
+        93.9
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        61.7,
+        75.0
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "69c5b4357035b7a91cee9a40de7070fb9ffa6a4d8429618178c897a5f3b43232",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "visual_risks": [],
+  "user_acceptance": {
+    "date": "2026-10-20",
+    "source": "用户要求吉尔巴特更狡诈偏反派，在四个候选中选定 C（挑眉讽笑）"
+  }
+}

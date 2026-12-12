@@ -1,0 +1,376 @@
+{
+  "spec": "docs/art/hd2d-city.md 第 4.6 节",
+  "region": "southeast_asia",
+  "source": "44° Blender 底图 + Qwen 重绘待机（tools/art/comfyui/jobs/npc_all_pitch44.json）；路人走路为 H3 图生视频抽帧（art_source/hd2d/npc/h3_walk.py），站桩为 build_npc.py；汇总脚本 art_source/hd2d/npc/assemble44.py",
+  "canvas": [
+    66,
+    66
+  ],
+  "anchor": [
+    32.5,
+    57
+  ],
+  "outline_rgb": [
+    66,
+    40,
+    21
+  ],
+  "alpha_values": [
+    0,
+    255
+  ],
+  "segments": {
+    "hd2d:npc:southeast_asia:guard:idle:down": {
+      "dir": "guard/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "c0bdb40dc2c371733b674f625bdcc3c5c05f16fbdafefa4280f00de050853663",
+        "dab76170defcdd4a0ee2d82774e58571863e1d7f58f832729c96eb5bd85d8d72",
+        "dab76170defcdd4a0ee2d82774e58571863e1d7f58f832729c96eb5bd85d8d72",
+        "c0bdb40dc2c371733b674f625bdcc3c5c05f16fbdafefa4280f00de050853663"
+      ]
+    },
+    "hd2d:npc:southeast_asia:stand_0:idle:down": {
+      "dir": "stand_0/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "3b9ca5bd51f585b0ccefa3052cdbababf8e23592a1793596cc3d6c531a766b3d",
+        "edccacbc69e4ee535be28bac8223a8f023e0c41ef55bbfacee512d0d56f605d1",
+        "edccacbc69e4ee535be28bac8223a8f023e0c41ef55bbfacee512d0d56f605d1",
+        "3b9ca5bd51f585b0ccefa3052cdbababf8e23592a1793596cc3d6c531a766b3d"
+      ]
+    },
+    "hd2d:npc:southeast_asia:stand_1:idle:down": {
+      "dir": "stand_1/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "fea33f0914aea413de9a28701ee6eee5b1226f46191f100663b7a42997d968f7",
+        "6d0a0233333f42951314055a965477602459f879f6674d35665263608d698768",
+        "6d0a0233333f42951314055a965477602459f879f6674d35665263608d698768",
+        "fea33f0914aea413de9a28701ee6eee5b1226f46191f100663b7a42997d968f7"
+      ],
+      "source": "RC-072：原版 m006 第 18、19 帧为坐着的黑狗；Qwen 重绘（tools/art/comfyui/jobs/npc_stand1_dog_r2.json，种子 24419）→ art_source/hd2d/npc/dog/build_dog.py，九区共用"
+    },
+    "hd2d:npc:southeast_asia:stand_3:idle:down": {
+      "dir": "stand_3/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "c8919a9d3361f75cc5d4a9245156cf914a7e02b13a40b6a65ab514fb7f658671",
+        "e39d9c387ab0aef2ce381efe971b3acc835e54d256956233e2bbb6bacf95532a",
+        "e39d9c387ab0aef2ce381efe971b3acc835e54d256956233e2bbb6bacf95532a",
+        "c8919a9d3361f75cc5d4a9245156cf914a7e02b13a40b6a65ab514fb7f658671"
+      ]
+    },
+    "hd2d:npc:southeast_asia:walker_a:idle:down": {
+      "dir": "walker_a/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "4521ba97be4d5351cc88aadf17497d151c53c10534e79336fd446c999c208fbe",
+        "0dcf76c792c01029d6457c8e5b8bb4f19fd93eac290c8cca6e58eb92dd6950c4",
+        "0dcf76c792c01029d6457c8e5b8bb4f19fd93eac290c8cca6e58eb92dd6950c4",
+        "4521ba97be4d5351cc88aadf17497d151c53c10534e79336fd446c999c208fbe"
+      ]
+    },
+    "hd2d:npc:southeast_asia:walker_a:idle:left": {
+      "dir": "walker_a/idle/left",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "38aa4d94845c76dba36da963a341f3a580bdcc51fb7a8c4a9fa1c6d91c8115dd",
+        "8d0c4bd0147afae48c87ee0d3601146059c23ef5781d01c83c8859653f9f0d45",
+        "8d0c4bd0147afae48c87ee0d3601146059c23ef5781d01c83c8859653f9f0d45",
+        "38aa4d94845c76dba36da963a341f3a580bdcc51fb7a8c4a9fa1c6d91c8115dd"
+      ]
+    },
+    "hd2d:npc:southeast_asia:walker_a:idle:right": {
+      "dir": "walker_a/idle/right",
+      "frames": 4,
+      "mirrored_from": "left",
+      "sha256": [
+        "f80d477c043759593f49c8f7f92e68f9afbe4159d4142c34650702ffa3055b26",
+        "64efe2b59d787b9f4448c782f6c51257a35aee13c08fd3b02e5a09f6e4ce8c5b",
+        "64efe2b59d787b9f4448c782f6c51257a35aee13c08fd3b02e5a09f6e4ce8c5b",
+        "f80d477c043759593f49c8f7f92e68f9afbe4159d4142c34650702ffa3055b26"
+      ]
+    },
+    "hd2d:npc:southeast_asia:walker_a:idle:up": {
+      "dir": "walker_a/idle/up",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "b17721b69578bd891b084848c10eca17deb4d21ee1958281c6b27add710d4194",
+        "3cd85b533763807ac82c7159df7fbdaf92e47256f98b28d5503ee72aa236dc61",
+        "3cd85b533763807ac82c7159df7fbdaf92e47256f98b28d5503ee72aa236dc61",
+        "b17721b69578bd891b084848c10eca17deb4d21ee1958281c6b27add710d4194"
+      ]
+    },
+    "hd2d:npc:southeast_asia:walker_a:walk:down": {
+      "dir": "walker_a/walk/down",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "2a58a413308a3473b1a313b4efa9cc195aac684b548506fe6e5f37784a4c8fdf",
+        "6586b997bdd688abf7613864360cf4935731b391a1e91bdb084a8f9772b3cc05",
+        "1502b991d08c7437b0fbcf4f3ceadc01cf1a6a483c2744685bbb58f47d64e4ad",
+        "870165423f09274511ed42d88a85ddee3b68ad59b8a900e3650ae0671361f118",
+        "9d5f459a608170d5c6317c7c2a4f9516843086a3bea07fa898147af67a840e86",
+        "9aa96fc3f22c11addaf7b90a4acafff818fe2f6f68f99a09f9bc5b5ace8c690f",
+        "e3c7a8a30520a250b86e027760d4e2bfb73c0a01e66d1cd1a86212593274f956",
+        "b927966b6647fc5c46f7ff4aa36cb71b70c2938485036f294feeb8f211c9c343",
+        "5ba4ee1ca57ab3f6445450e35ede533bb7c2e2438d8c87df4f6d04f9cd61148d",
+        "da898779275d5d3770a3a4b3bd3c4ca6acd87d64caaa4506a60ca536a8e77a15",
+        "61913b9cf845e53e1770836b5e82e89efa70e0bc8a17df98f871a58d63524945",
+        "4a19418710e6ce52578d4b30db2846f808c9b964e7cc0ba455508c6333a44ec4"
+      ],
+      "distance_per_cycle_px": 66,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/southeast_asia_walker_a，用户 11-26 看实机“可以，照此铺开”）；步幅按线 1 实机 v2 量法核定 66 像素/循环（11-26 18:41）"
+    },
+    "hd2d:npc:southeast_asia:walker_a:walk:left": {
+      "dir": "walker_a/walk/left",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "6857a36d6a89e3203557f7ca5a780055b8e61539a8b1bf795da6700a567fac9a",
+        "090fbfe825857921df288f9addbbfc3fb473d6b81306065727b6396af4b86c19",
+        "50b57eebeccfc44189fe08ed0dcbce2fff15187196b285c767d95b71aec95399",
+        "75b633f5e7cea91d69bfb23194c0f3db0fac904de4f814acbcc3311d07180e22",
+        "f0830d79e9644fa76ef17b7f2000edf3c50f02abda76fd031f87eb38c55d4982",
+        "15ed530e0b2a0a1a61b4973b5099af08b31f67f171f97ff2cff171cbc237e964",
+        "d1b13bd60e8ea23aebbda79b0ec2f03c53294b06adf82217850b161ee2c6bb46",
+        "2b6fd4aad5478213cf48dce6d83756ac75aafb1e28148f95bd15b3786da728fa",
+        "61e0b08582396f43cdad718f490832d8c0dc41967fc149588b36833546ae66d0",
+        "543e17f7c290c6ddc8befa7942522f1d24c3d0bfd0f9295af37c640a816a2aa3",
+        "08bb8f07d357483aa84bd224871c77cc692518a29347fe85f1091ef12cdfcaea",
+        "2574e8438bd4beb2ebc8f8b472b68be952390d18c7022d9534e7b75902e0bc49"
+      ],
+      "distance_per_cycle_px": 66,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/southeast_asia_walker_a，用户 11-26 看实机“可以，照此铺开”）；步幅按线 1 实机 v2 量法核定 66 像素/循环（11-26 18:41）"
+    },
+    "hd2d:npc:southeast_asia:walker_a:walk:right": {
+      "dir": "walker_a/walk/right",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "701d14301bf26c2dcf81b2d5f1d8b5e5b0d309204005cd3991a7c8c24a6f9b2f",
+        "03786f948196ad295c68fc1dc2e4860378609a6d7da37a07534ebf352c303dcf",
+        "f1f2bba4c8ab9d13f0d433068cdfac0e799f94a56a91251468644446cb48c135",
+        "aa076525fca3e434b723c6c2a3d125c0cb0782c06b74872c7f8bb6bce9948ab7",
+        "05ec536a148f206f0ad2fbc9e46b4ff46bd4206a66ec4b03734995f02f199a17",
+        "90b09a63463838c9ef982e327a11a7430152182c66cdd9a159ace86ce603e319",
+        "e57bca5a764b5af414b63f3297d4f6b97b207a4b8bb501935537cece6c37b1ba",
+        "79c9aed309c99552f3802ff044bc486b1cf33520d76cfba2a64396d5bb9186c4",
+        "99cb72a1f6b15fd4672c72e46a3eacb38085e62cdfb7b7bcb8f1a717e1a5ef52",
+        "0e21b6ed02af9d2485841abf4d54eef144bc73b2b81771fe19dc647bd3036416",
+        "aa3ac8603a66f5b72c941f2e1f0bea25a046d076a4fe5ef680a5c9dba6b14506",
+        "3a1c0be8356e61aef2162759b5c4016a8f78b8c6576d6b24f58f44539967ce74"
+      ],
+      "distance_per_cycle_px": 66,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/southeast_asia_walker_a，用户 11-26 看实机“可以，照此铺开”）；步幅按线 1 实机 v2 量法核定 66 像素/循环（11-26 18:41）"
+    },
+    "hd2d:npc:southeast_asia:walker_a:walk:up": {
+      "dir": "walker_a/walk/up",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "41eca0234fa0de70937549a7bd49223527f76f0d98d2dba824b7e5608c2d35aa",
+        "5a2bd8f9d26188092652ea846ba9ccd98c7cfab1680b4580656b2021f7144943",
+        "8f65fcb5b496e67c42d32c8826a749db2d84b2d8354aacb775ba68398761307e",
+        "c5e6c6b2b15da1c1253756300c320594807f8d54fbb23e0b98117c6e7e850890",
+        "e9682969f4bf9407fa52567a91e71b23dd2cec976853f6d773cb47ebb288198e",
+        "d1c91aa9bc432faaf22b88a4685aaca2f827eab9a435d2b32bb9f62e7c32327b",
+        "c4fdd58cadd0d593126c47f66e36cf8ca3b722014f2d8c27ca4cffa5653a5ba9",
+        "795533829163991da27a7407c806ec7ea3526c2e2800b037479b7a32f3d37d46",
+        "c2bd50f5f424145424a4f5c0644c8cc950e9bb42d70b6705b2f130f2019197c3",
+        "b05734a49971871c6d8693f37f136fa20b6c33fc928d7a0440262ea6a54eadfa",
+        "690ab9c3c7eb4bcbf9fc300ba835dc0399dc795cd08a9782a5cba90e3c5bd59f",
+        "4c50ff5776821531e4371cebbaf8bf45588c9839b9eec299f1313ea974b3aa9d"
+      ],
+      "distance_per_cycle_px": 66,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/southeast_asia_walker_a，用户 11-26 看实机“可以，照此铺开”）；步幅按线 1 实机 v2 量法核定 66 像素/循环（11-26 18:41）"
+    },
+    "hd2d:npc:southeast_asia:walker_b:idle:down": {
+      "dir": "walker_b/idle/down",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "f5dd8258b138fab512f57d124f50dd78f48a326f593fc79e15ee5246ce598125",
+        "d45ddff12cbce801cc106003d15ef8f599f6e1e3c2003f7668e23b3c6e829f0c",
+        "d45ddff12cbce801cc106003d15ef8f599f6e1e3c2003f7668e23b3c6e829f0c",
+        "f5dd8258b138fab512f57d124f50dd78f48a326f593fc79e15ee5246ce598125"
+      ],
+      "source": "待机改帧（同上目录，路人第 2 批实机返修（主导 11-26 17:45）；待机已改）"
+    },
+    "hd2d:npc:southeast_asia:walker_b:idle:left": {
+      "dir": "walker_b/idle/left",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "3b008b411ccbb05f13ebf3a9b71c158c05f05082f1a7a3f34d5160ef0ee335ff",
+        "1c288ecdaf416b87f00b1b6ae47e0d303fd1c48cad8125f38966e84c5264b215",
+        "1c288ecdaf416b87f00b1b6ae47e0d303fd1c48cad8125f38966e84c5264b215",
+        "3b008b411ccbb05f13ebf3a9b71c158c05f05082f1a7a3f34d5160ef0ee335ff"
+      ]
+    },
+    "hd2d:npc:southeast_asia:walker_b:idle:right": {
+      "dir": "walker_b/idle/right",
+      "frames": 4,
+      "mirrored_from": "left",
+      "sha256": [
+        "50f86e25b42dd0ad6a883cebf1ed4c1375032ab5e314495afe623e191f86d718",
+        "3e6b96fb290253a2cdcccae83c24346d73562f8e152b83958aceb6e0f44065c3",
+        "3e6b96fb290253a2cdcccae83c24346d73562f8e152b83958aceb6e0f44065c3",
+        "50f86e25b42dd0ad6a883cebf1ed4c1375032ab5e314495afe623e191f86d718"
+      ]
+    },
+    "hd2d:npc:southeast_asia:walker_b:idle:up": {
+      "dir": "walker_b/idle/up",
+      "frames": 4,
+      "mirrored_from": null,
+      "sha256": [
+        "b56d5177d4c8298c71cd2d11f4a30db0ed3cfaac986060553a15d8a0aa6d5ccb",
+        "41feb06aa26d07b7e025de026688c9b5c7c543967974a805f5f1cac3ada99d8c",
+        "41feb06aa26d07b7e025de026688c9b5c7c543967974a805f5f1cac3ada99d8c",
+        "b56d5177d4c8298c71cd2d11f4a30db0ed3cfaac986060553a15d8a0aa6d5ccb"
+      ],
+      "source": "待机改帧（同上目录，路人第 2 批实机返修（主导 11-26 17:45）；待机已改）"
+    },
+    "hd2d:npc:southeast_asia:walker_b:walk:down": {
+      "dir": "walker_b/walk/down",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "3cb59660232c6688b4b2361e5ea0de70806812b2adbc5b01182bbad0e9aac59c",
+        "f650c524495d42199b9b639c3c1860956ce6a154dd0dcf95830a1446483cfcbc",
+        "cb05171799048b9157ccbb0519b6825253712ebec46c95a73af81b7282839601",
+        "702d2422049858b8bc680e04abdd40032bcff87d30e6f3183ca9c53208c487e9",
+        "ae1cba2f111fa043623ce91a5ee4596efdeb40062ea6086ffb3fdb2e7a3e4abe",
+        "304d2d633fdfd2c4563f1fd1bc6acd345127e8d6035009e8ff51a539068d43e3",
+        "f8d2cbb60684aeb65503aeda2c67b412434ca929d773676b629bcb74e3d39a6f",
+        "304d2d633fdfd2c4563f1fd1bc6acd345127e8d6035009e8ff51a539068d43e3",
+        "ae1cba2f111fa043623ce91a5ee4596efdeb40062ea6086ffb3fdb2e7a3e4abe",
+        "7bf63fab059d4a0bf1e2bfab4f37f83008e1976bc8fe9e8efae3cbaed5cceb1c",
+        "cb05171799048b9157ccbb0519b6825253712ebec46c95a73af81b7282839601",
+        "f650c524495d42199b9b639c3c1860956ce6a154dd0dcf95830a1446483cfcbc"
+      ],
+      "distance_per_cycle_px": 49,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/southeast_asia_walker_b，路人第 2 批实机返修（主导 11-26 17:45）；待机已改）；步幅按实测着地脚后移 49 像素/循环"
+    },
+    "hd2d:npc:southeast_asia:walker_b:walk:left": {
+      "dir": "walker_b/walk/left",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "c0cc9a88dfd54de354b080203b2f335d5381a566ca7d4a16d627fed27dc8365b",
+        "420442fff89f23593776235f9e2db0022e1a3e3f04d152dfeed56835e37f0fc0",
+        "83f522ea6f3aff1de6478ee3e1d4fdc2f59814aeea9f45ff3c626373cad25731",
+        "e0db14e7d575a150d3bc9600af264db412ae282a16e36e97568b8a6d8cb0e0d3",
+        "49d129230d88a3802a9737012e929f59aca574985ea702779b8db62f8647c9b7",
+        "75ed81d2ec9ce3dc786541eb2aed26c6ee8cf31c93a71d635f54c2ecd53f5b43",
+        "53a099efcf8a72f1351549abefdf33f1cf72147079927a0dc3d2232dc26e4a3d",
+        "7cd95e475b7d3ca8d7f35803c3afaa7fe85167e9b859ae540b8f769e0908e972",
+        "f1691cc7701f5114ae667a31ce499c8f43232639eb581d8f950d4a334791b1da",
+        "1027f9b153d848bbe2ff9ca8f9506d4c9bbc7421a73144bf2143578bee260a96",
+        "ced57ab3dde5542a3915f6bafbaa742d24a2127418548615fc925c6b810aa48d",
+        "8f38c344c61e62d823972cd74f7f519fa7cf0ec0df0e7a0f4da8cd589ca72ea3"
+      ],
+      "distance_per_cycle_px": 49,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/southeast_asia_walker_b，路人第 2 批实机返修（主导 11-26 17:45）；待机已改）；步幅按实测着地脚后移 49 像素/循环"
+    },
+    "hd2d:npc:southeast_asia:walker_b:walk:right": {
+      "dir": "walker_b/walk/right",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "a310b9197c32dd50adfe93ab40971ef0089a9708a1cb73a235d4b99e3f567643",
+        "943cbed02c34fe6f435f904b4d99c687f276e2ea519af598976736039a40f348",
+        "e9f12d27a7b73b966cbc679caf6e6795b84f3b922e6e8adb4ed774e3cbb59157",
+        "df15869156e62573664d00683009c544af552ec30061dec40438db9650b85702",
+        "9262bf8afc23d5edd2d96fb612ad2230a70e64bf2e95f242f7adb8242009bcd1",
+        "281e9dd0bb10cbde6b927d72147993f978aaa07ca49190efe41b862c75679a6e",
+        "6ec9c56dc2824fe83c0992a20e7566d55f4effc91881d721923c4f273e24dc60",
+        "895a468634caeaf48d4325292da5e2ef82a8d33b4ce1de5cb8ed1b2522cf69e5",
+        "d97c48b7abd54273f1c899a24b3da14d3c97f7667d31863c4cc4b51cda60f426",
+        "d62a6d089410a93002b680e3f569697d6eaeb0512e6d69ffb4ad507240246de6",
+        "ce06b29bd90101c45edba97084f2502f9b33ee69a873b4a3b2ff5c38dc2b2957",
+        "ed40e74b1f8f2a3308b3f108042c7e121507195515aeb713171064e726cf5a7d"
+      ],
+      "distance_per_cycle_px": 49,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/southeast_asia_walker_b，路人第 2 批实机返修（主导 11-26 17:45）；待机已改）；步幅按实测着地脚后移 49 像素/循环"
+    },
+    "hd2d:npc:southeast_asia:walker_b:walk:up": {
+      "dir": "walker_b/walk/up",
+      "frames": 12,
+      "mirrored_from": null,
+      "sha256": [
+        "bb63cf992d0bc7f90dc352f18764daf73cf83024994c46fe86c224d27dc57d14",
+        "694f163d9de5c2946a8547c9cd1997714e09abeeee14b18fc753b5cbffac0954",
+        "670c7443173ba5640dfe5f15a04c9e8e888585ed91183194acca67642cc9a7a5",
+        "ef4f9661c684b2d382a7e28c96bd490efb330d18abc4ac610f553689756f5e7a",
+        "fffc5ec1f75bf1dea005300a0c4d97553d1a86e4ed508971ff170a4b212b660f",
+        "184ea1d5b64cce1a70c2ec171eb17df970b4dcc3343cdf08d75468de3abd2f30",
+        "cb55842e83fb19295f1faf551935fb57cea2e63a618bda96f404902c56db4915",
+        "184ea1d5b64cce1a70c2ec171eb17df970b4dcc3343cdf08d75468de3abd2f30",
+        "fffc5ec1f75bf1dea005300a0c4d97553d1a86e4ed508971ff170a4b212b660f",
+        "983da85ada5cdfb192f02d0dd0fc051489d0205cee0b31c1487fcbf211f58f9a",
+        "670c7443173ba5640dfe5f15a04c9e8e888585ed91183194acca67642cc9a7a5",
+        "694f163d9de5c2946a8547c9cd1997714e09abeeee14b18fc753b5cbffac0954"
+      ],
+      "distance_per_cycle_px": 49,
+      "motion": "as_drawn",
+      "rest_frames": [
+        3,
+        9
+      ],
+      "source": "待机原像素本地改帧（nk2-art-packs/wip/walk_trial/deliver/D_skel/passers/southeast_asia_walker_b，路人第 2 批实机返修（主导 11-26 17:45）；待机已改）；步幅按实测着地脚后移 49 像素/循环"
+    }
+  },
+  "pixels_per_meter": 32,
+  "downscale": {
+    "from_pixels_per_meter": 64,
+    "from_canvas": [
+      128,
+      128
+    ],
+    "method": "2×2 预乘 alpha 面积平均（四格至少两格不透明）+ 量化回原帧颜色 + 按 outline 色重画 1 像素 8 邻域内描边 + 四周 1 像素透明边（tools/hd2d/halve_city_sprites.py）"
+  }
+}

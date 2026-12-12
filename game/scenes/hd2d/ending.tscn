@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/views/common/ending_view.gd" id="1"]
+
+[node name="Ending" type="Node2D"]
+
+[node name="View" type="Node2D" parent="."]
+script = ExtResource("1")

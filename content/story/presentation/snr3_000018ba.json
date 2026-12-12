@@ -1,0 +1,97 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "满座的酒馆",
+      "speaker": {
+        "face": 36,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00003FC5"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:ev3_3",
+      "note": "同桌的白发老人",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 25,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00004028"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "老人请他们喝甜朗姆酒",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 25,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:0000416A"
+    },
+    {
+      "cue": "text",
+      "note": "身份揭晓：他就是艾泽格，配乐一顿",
+      "speaker": {
+        "face": 25,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:0000425B"
+    },
+    {
+      "cue": "text",
+      "note": "奥托说出不乘人之危的理由",
+      "speaker": {
+        "face": 2,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00004378"
+    },
+    {
+      "cue": "text",
+      "note": "约定一个月后在波尔多外海决战",
+      "speaker": {
+        "face": 25,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00004426"
+    },
+    {
+      "cue": "text",
+      "note": "二人举杯，接受挑战",
+      "speaker": {
+        "face": 2,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:000044BF"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR3:000018BA",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

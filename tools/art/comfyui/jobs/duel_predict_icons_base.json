@@ -1,0 +1,26 @@
+{
+  "_comment": "推演图标空底座（圆章、盾形牌），种子 25730 起（#246）。由 make_jobs_predict_icons.py base 生成。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "style": "This is an RGBA format image with transparency. A single small game UI icon for a historical Age of Sail JRPG in the style of Octopath Traveler menus: one object cast in polished brass, embossed relief with strong volume, light from the upper left, bright gold highlights and deep brown shadows in the recesses, a clean dark brown outline, bold simple silhouette that stays readable when shrunk to 48 pixels, centered, filling most of the canvas. No round medallion or coin base unless asked, no frame, no text, no letters, no numbers, no background, no ground, no shadow. The image has an alpha channel and a transparent background.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "predict_base_medal",
+      "params": {
+        "seed": 25730,
+        "prompt": "The icon is an empty round polished brass medallion with a raised rim and a slightly recessed plain flat center, nothing on it."
+      }
+    },
+    {
+      "id": "predict_base_plaque",
+      "params": {
+        "seed": 25731,
+        "prompt": "The icon is an empty small heater-shaped polished brass plaque with a raised rim and a slightly recessed plain flat center, nothing on it."
+      }
+    }
+  ]
+}

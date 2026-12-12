@@ -1,0 +1,588 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C01",
+      "notes": "经CalendarService跨月边界实际推进验证事件序；月结在月份递增前执行（看到旧月份）。日内tick/追赶由MOD04负责，见C04。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:calendar",
+      "status": "covered",
+      "title": "月末国家子链顺序：季节许可→银行→港口投资/行情→利润→目标/策略/目的港→关系→三类补船→重启→援助→人员再生→对手成长→对手补船→工资，全部装配不跳过"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C02",
+      "notes": "与C01同一跨月推进测试断言DAILY_STEPS实际执行序；子步骤内部语义见C21..C23。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:calendar",
+      "status": "covered",
+      "title": "午夜子链顺序：清日标志→共享日+1→补给/灾害→100港刷新→30女侍/调查计数→香油递减"
+    },
+    {
+      "dimensions": [
+        2,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C03",
+      "notes": "边界：yearbyte0(1500)→29、4(1504)→28、100(1600)→28、200(1700)→29；21..52每月长度逐一核对。不做公历修正。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:calendar",
+      "status": "covered",
+      "title": "月长31/28/…与二月原版缺陷：算法年=1500+yearbyte，仅y%100==0且y%400!=0闰；1522..1553全部28日"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C04",
+      "notes": "本族只验证国家/港口子链挂接位置（C01/C02）与月长（C03）。",
+      "reason": "时钟、年结与追赶语义归 ACC-M04-CLOCK（C01/C06/C07 等）与 MOD04 时间流程，在本族重复列出会造成双重归属。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:calendar",
+      "status": "not_applicable",
+      "title": "日历本体（tick0..71、E31初始tick、宿舍午夜24、战略追赶、年末>52结束、读档哨兵F0）由MOD04承担"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "expect_source": "hand:中文1CE3B默认target=7（英文1CDA1为6，登记M3E-VERSION-TARGET-DEFAULT）；50*(-2)/100=-1→65535；255*32767/100=83555→18019",
+      "id": "ACC-M08-NATION-C05",
+      "notes": "版本差异：英文默认6、中文默认7，以中文为准。aggression=180时R(0)不推进种子。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:national-target；docs/validation/m3-e-review-evidence.md#版本登记与 BYTE 等级读取",
+      "status": "covered",
+      "title": "普通国家目标：候选0..6除自身，u16低16商trunc(relation*profit/100)，严格更小更新→平分取最低ID；无更小时保留中文默认7；负利润商回绕为大值"
+    },
+    {
+      "dimensions": [
+        2,
+        4,
+        6
+      ],
+      "expect_source": "hand:边界199<200过、199<199不过、100<101过、100<99不过、|200-255|=55；中文1CE94..1CEBC无同国比较（M3E-VERSION-FRIENDSHIP-HOME）",
+      "id": "ACC-M08-NATION-C06",
+      "notes": "合同rng_order写“R(n<2)不推进”，但同合同math-rng原生片段 41368 `or ax,ax; je` 仅上界0跳过，MOD03 RNG合同亦为“0不推进、1推进”；测试按原生代码断言R(1)推进。英文另有玩家同国跳过，中文没有。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:national-target；docs/validation/m3-e-review-evidence.md#版本登记与 BYTE 等级读取",
+      "status": "covered",
+      "title": "友好度过门：R(180-aggression)+100<abs_s16(200-friendship)→目标7；中文无主角同国排除；R(1)仍推进种子"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "hand:(100-0)*700=70000→4464<5000；(100-99)*(-1)→65535最大；自身6不参与",
+      "id": "ACC-M08-NATION-C07",
+      "notes": "与Windows旧宽乘积不同，保留LOW16；海盗无本国排除门。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:national-target",
+      "status": "covered",
+      "title": "海盗目标：候选0..5，最大u16((100-r)*profit)LOW16，严格更大，初值0/目标0；随后R50同一阈值→7"
+    },
+    {
+      "dimensions": [
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C08",
+      "notes": "中文1D1BC三轮；目标>=7仅在查表时解析为主角国籍。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:national-strategy；exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:merchant-destination",
+      "status": "covered",
+      "title": "国家三轮：全部目标→全部策略→全部目的港；RNG次序6×R(180-a)+R50，再6×R90/R120(+条件R3)，再目的港R5；目标7持久不改，海盗不进目的港"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C09",
+      "notes": "边界：相等利润走R120；own=-1(65535)按signed16小于0。普通月份不产生3/6。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:national-strategy",
+      "status": "covered",
+      "title": "国家策略：own>target(s16)→R90否则R120；aggression>roll→进攻，tentative3/6被fallthrough覆盖为target>own?4:5；否则R3→0..2；海盗target7→7否则8无随机"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C10",
+      "notes": "仅原版普通港0..99（NationDomain），扩展港不进入原随机链。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:merchant-destination",
+      "status": "covered",
+      "title": "目的港候选谓词：0/6中立6；1本国去本国首都；2固定75..92；3主角low3国去其首都；4/5目标国去其首都（目标7解析主角国）"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C11",
+      "notes": "原版终止性未对每个种子证明；mode2固定18候选保证正常域可回退。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:merchant-destination",
+      "status": "covered",
+      "title": "目的港扫描：ID序逐个R5==0选中，全失败从头重扫（无固定上限）；零候选临时0/6→1、1→2、3/4/5→0，只写+4目的港不改策略"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C12",
+      "notes": "现代实现对mode<0或>6诊断并返回-1、不取随机（test_strategy_uses_fallback_destination_without_rewriting_strategy 中 mode8 断言），不是原版语义。",
+      "reason": "原版越表读取外交邻接字节的结果未研究闭合，属 NR-M3E-02 国家异常表域；#152 第四节 TODO(needs-research) 集中处理。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:merchant-destination；docs/validation/m3-e.md#NR-M3E-02 国家异常表域",
+      "status": "blocked",
+      "title": "普通国家坏模式7/8读邻接外交字节作为谓词"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "oracle:tests/oracles/world/nation_vectors.json",
+      "id": "ACC-M08-NATION-C13",
+      "notes": "oracle为锁源表(中文MAIN 4774E)+独立公式向量，非运行原版。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:diplomatic-class",
+      "status": "covered",
+      "title": "外交分类：g(s16半值截断)×s(同盟/封锁/无)×b=(r+9)/40 查36格表；码0..6字面，7..10各一次R100/R100/R20/R10，存(old&F0)|result"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "oracle:tests/oracles/world/nation_vectors.json",
+      "id": "ACC-M08-NATION-C14",
+      "notes": "期望格值取oracle表；r=111起越表，现代实现诊断并返回-1、不取随机（原版语义见C15）。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:diplomatic-class",
+      "status": "covered",
+      "title": "关系桶边界r=0/30/31/70/71/110与带符号半值截断（-1/2=0）"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C15",
+      "notes": "合同明确不发明钳制；现代仅保护性诊断。",
+      "reason": "原版越表读取的邻接内存结果未研究（NR-M3E-02），#152 第四节 TODO(needs-research)。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:diplomatic-class；docs/validation/m3-e.md#NR-M3E-02 国家异常表域",
+      "status": "blocked",
+      "title": "关系r>110（正常0..100之外）访问36格表之外"
+    },
+    {
+      "dimensions": [
+        3,
+        4
+      ],
+      "expect_source": "hand:(0,1)写31后(1,0)落桶1→码10取R10；若读旧值25则桶0码5无随机；250+3+3回绕0",
+      "id": "ACC-M08-NATION-C16",
+      "notes": "REQ behavior“按顺序读已变外交”的直接落点。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:relations-transfer",
+      "status": "covered",
+      "title": "有向对a0..5×b0..5原位更新：对角整字节清零；后序对读取已改关系；状态==1双向写u8(反向关系+R5+3)"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "hand:g0/b1/s1→码4，整字节0x14≠4",
+      "id": "ACC-M08-NATION-C17",
+      "notes": "表中码4只出现在封锁列，正常域转让分支因此不可达（见C18）。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:relations-transfer",
+      "status": "covered",
+      "title": "分派比较整字节：带封锁/同盟高位(0x14/0x11/0x21)不匹配1/4，不取R50、不转让"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C18",
+      "notes": "实现保留该公式但无可达输入。",
+      "reason": "classify 的码4只出现在 s=1（封锁位0x10）列，写回后整字节恒为0x14，正常与可加载存档域均无法得到整字节4；不可达分支无法以行为测试覆盖。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:relations-transfer",
+      "status": "not_applicable",
+      "title": "状态==4转让阈值：对方利润0→50，否则min_u16(50,trunc_s32(10*own/other))，R50<阈值"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C19",
+      "notes": "事件港写在a自身索引，不是b。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:relations-transfer",
+      "status": "covered",
+      "title": "转让：港99→0扫描首个控制者==b且非b首都；Support[a]=80+R10，其余不归一化；控制者low3写a；nation[a].event_port[a]=港；无候选不取随机；写入被拒不改状态无事件"
+    },
+    {
+      "dimensions": [
+        3,
+        5
+      ],
+      "expect_source": "hand:support[1]=77≥75且控制者0≠1→午夜设回1",
+      "id": "ACC-M08-NATION-C20",
+      "notes": "合同boundary：controller may be resynchronized at next midnight；MOD06投资刷新另属REQ-M06。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:relations-transfer；exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:port-midnight",
+      "status": "covered",
+      "title": "转让后的下一午夜：按未归一化Support升序重同步，b份额仍≥75时改回b"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C21",
+      "notes": "边界74/75、港41/42、商业149/150。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:port-midnight",
+      "status": "covered",
+      "title": "午夜归属：港升序×国家升序重读控制者；≥75且不同→设；<75且为当前→中立6；多个≥75末国胜；设控制者时港号>41且商业<150置bit08；归属变更不取随机"
+    },
+    {
+      "dimensions": [
+        2,
+        3,
+        4
+      ],
+      "expect_source": "hand:95+min(5,10)=100；100+0=100；0+10=10；50+10=60",
+      "id": "ACC-M08-NATION-C22",
+      "notes": "行情>100时 100-rate 的符号宽度合同未写明，未加用例。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:port-midnight",
+      "status": "covered",
+      "title": "恢复：bit08且商业≥150清位，10类行情+=min(100-rate,R5+10)，每个恢复港按港序10次R5"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C23",
+      "notes": "边界0/1/2/255。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:port-midnight",
+      "status": "covered",
+      "title": "午夜倒计时：港口+23订单天数FF豁免否则-=min(cur,1)；30女侍/调查计数FF/0豁免否则-1"
+    },
+    {
+      "dimensions": [
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C24",
+      "notes": "复用MOD06 final-v4合同；不加Support归一化。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:monthly-economy",
+      "status": "covered",
+      "title": "月度经济：投资累计/300提交后两项清零（含余数），Economy/Industry=min(1000,·)；1000次R5行情漂移；银行负数拆分；许可证按旧月季节清"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C25",
+      "notes": "区域除数取中文MAIN 4772A；65535输入验证u16累加与s16投影。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:profit-aid",
+      "status": "covered",
+      "title": "国家利润：区域工业门与连续链、选中港商业×2、u16累加、存储按s16消费；海盗=六国s16和/6"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C26",
+      "notes": "现代实现诊断并跳过该港，不推定邻接国家或区域。",
+      "reason": "原版坏索引越界写入位置未研究（NR-M3E-02），#152 第四节 TODO(needs-research)。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:profit-aid；docs/validation/m3-e.md#NR-M3E-02 国家异常表域",
+      "status": "blocked",
+      "title": "利润聚合遇坏国家号/区域号越界"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/world/nation_vectors.json",
+      "id": "ACC-M08-NATION-C27",
+      "notes": "边界69/70/129/130，profit 32767/32768/65535，rank0/9/255。+6仅保留原始/存档接口，无发明消费者。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:profit-aid",
+      "status": "covered",
+      "title": "援助：友好度<70清+5/+6/+8且+7=FF；70..129保留；≥130用P=rank*profit：+5/+6先u8回绕再min100，+7=min(7,P/4000)，+8=u8(old+min(10,P/4000))"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/world/nation_vectors.json",
+      "id": "ACC-M08-NATION-C28",
+      "notes": "REQ behavior“保留国家0预算”。tier边界499/500/1000/1500；补船表由锁源oracle核对。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:monthly-refill",
+      "status": "covered",
+      "title": "三类补船预算与tier全读国家0利润P0：商船P0/50+5，护航/航海P0/75+5，tier=min(P0/500,2)；国家1..6重新得同一预算"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C29",
+      "notes": "版本差异：DOS航海者预算+5，Windows为+4，以DOS/中文为准。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:monthly-refill",
+      "status": "covered",
+      "title": "补船槽序：缺失槽R3型号再R3炮；商船1..4/护航5..6按新填扣预算；航海7..9先减再按舰队减；活跃舰队访问首槽后break；护航基30h；炮型商船4+R3否则1+R3"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "hand:1→1；0→清active；1276→256→0保留active；1270→254",
+      "id": "ACC-M08-NATION-C30",
+      "notes": "补船、重启、对手补船共用；非活跃槽不计入。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:monthly-refill",
+      "status": "covered",
+      "title": "实力刷新u8(trunc((参与耐久和+4)/5))；和为0清active；BYTE投影为0但和非0不清"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C31",
+      "notes": "P0≥-499时trunc为0仍正常；≤-500时现代诊断并整类跳过，不夹成0伪造补船。",
+      "reason": "原版负tier读取补船表前邻接内存的结果未研究（NR-M3E-02），#152 第四节 TODO(needs-research)。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:monthly-refill；docs/validation/m3-e.md#NR-M3E-02 国家异常表域",
+      "status": "blocked",
+      "title": "负P0导致tier<0读表前内存"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C32",
+      "notes": "REQ behavior“保留重启旧索引原行为”（旗舰描述符不推进）。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:monthly-relaunch",
+      "status": "covered",
+      "title": "重启门：仅非活跃原版舰队、位置0除外；旗舰计数只有0/10，R2+4门对活跃旗舰必过、缺失/非活跃必拒；R2选复用或新建且无回退"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C33",
+      "notes": "新建分支后续调用通用再生初始化（C35）。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:monthly-relaunch",
+      "status": "covered",
+      "title": "重启候选分支：海盗复用首个fleetFF、性格&3≥2、在用（不看国籍）；海盗新建R6国籍+性格2；国家新建R2性格；无候选保持非活跃"
+    },
+    {
+      "dimensions": [
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C34",
+      "notes": "直接写舰队坐标是K07已登记边界例外（m3-e.md）。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:monthly-relaunch",
+      "status": "covered",
+      "title": "重启写回：提督舰队/港FF/职务1；首都坐标与母港；objective0回港；treasury=trunc(profit/10)+1+R3；货物FF/0；4道具FF；延迟R10+5；标志31；实力刷新"
+    },
+    {
+      "dimensions": [
+        2,
+        4,
+        6
+      ],
+      "expect_source": "oracle:tests/oracles/world/nation_vectors.json",
+      "id": "ACC-M08-NATION-C35",
+      "notes": "姓名外键为NAME.TBL稳定ID（dos-zh:NAME.TBL:byte:*）。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:generic-regeneration",
+      "status": "covered",
+      "title": "通用再生：姓名R16,R16；年龄R16+20；8属性R35+60；航海/战斗min100(max(R5+8,old+R4+2))；性格R16*16+低位；技能R16；国籍|20；头像R3FFF|C000；抽取次序"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C36",
+      "notes": "原版无固定重试上限。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:generic-regeneration",
+      "status": "covered",
+      "title": "重名检查：两半同时与其他119人（含未用记录）重复则两半一起重抽，不清post"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C37",
+      "notes": "合同boundary保留原版对坏NAME/全重名的无界循环平台边界；现代对缺目录保守拒绝，不消费注定失败的随机链。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:generic-regeneration",
+      "status": "covered",
+      "title": "NAME目录缺失/损坏：再生拒绝且不取随机不写；月结只跳过再生并每会话一次诊断，后续移动照常"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "hand:1-2→0；95+2=97→96；99-2=97→96",
+      "id": "ACC-M08-NATION-C38",
+      "notes": "未用判据为在用位20而非post；post保持不变。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:generic-regeneration",
+      "status": "covered",
+      "title": "月度自由人员：未用者R3==0→R3性格、R6国籍、再生、R42港、fleetFF；在港失业非40者R3==0移动R5-2并夹0..96；港FF不进门"
+    },
+    {
+      "dimensions": [
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C39",
+      "notes": "M3E-COMMON-LEVEL-BYTE：中英均BYTE加无100封顶（#86批准schema 0..255）。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:rival-growth-ships；docs/validation/m3-e-review-evidence.md#版本登记与 BYTE 等级读取",
+      "status": "covered",
+      "title": "对手成长：0..5再60（60迭代读写6号等级、属性加给60）；跳过当前主角；航海落后→player+R2+1；战斗落后→old+trunc(差/2)+R2+1；每级统率R3再航海/战斗属性R5封100；等级BYTE不封100"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C40",
+      "notes": "扩展实体不挤入原版70舰队随机域。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:rival-growth-ships",
+      "status": "covered",
+      "title": "对手补船资格：0..5舰队<70；其他需在用20、性格04、职务1、舰队<70且非国家商船位置<5；海盗位置允许；扩展舰队槽不进入"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C41",
+      "notes": "合同boundary：上游称仅R3==0继续，有效合同按DOS JNZ取“0跳过、1/2继续”；独立复核仍待研究，不影响本实现以有效合同为准。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:rival-growth-ships",
+      "status": "covered",
+      "title": "强弱门：对手实力≥玩家时R3==0跳过、1/2继续（DOS 1DF1E JNZ）；弱者不取该R3"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/world/nation_vectors.json",
+      "id": "ACC-M08-NATION-C42",
+      "notes": "M3E-COMMON-UPGRADE-BASE49：中英均ADD 31h。",
+      "source": "exports/world-simulation/dos-v1/effective-contracts.json#MOD08:DOS-EN:WORLD:RULE:rival-growth-ships；docs/validation/m3-e-review-evidence.md#版本登记与 BYTE 等级读取",
+      "status": "covered",
+      "title": "替换槽与模板：首个非活跃槽或最小实例ID活跃槽（平分取首）；类别0..2本身、3/4→0、5→3，其他末位7..9→2否则1；模板49+nibble(A886[类],4*floor(rank/5))；炮R3+1"
+    },
+    {
+      "dimensions": [
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C43",
+      "notes": "允许边界为完整月结步骤之后；步骤内中断见C44。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M08-NATION",
+      "status": "covered",
+      "title": "月结后存档读档再继续下一月，与不存档继续逐字段一致（含RNG种子）"
+    },
+    {
+      "dimensions": [
+        1,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C44",
+      "notes": "现代按原顺序分步提交、不回滚；PeriodicFlow在状态替换时返回LOAD_REQUESTED（M04测试）。",
+      "reason": "NR-M3E-09：未宣称半结算状态可安全保存继续，原版对应语义未研究；#152 第四节。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M08-NATION；docs/validation/m3-e.md#NR-M3E-09 生命周期与暂停",
+      "status": "blocked",
+      "title": "月结步骤间中断（读档/替换状态）与半结算存档继续"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C45",
+      "notes": "模拟时间挂接见C01/C02。",
+      "reason": "国家月结与午夜港口步骤全部同步执行、无UI等待，不存在独立于模拟时间的宿主计时语义。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M08-NATION",
+      "status": "not_applicable",
+      "title": "宿主计时：国家/港口周期没有宿主等待或动画"
+    },
+    {
+      "dimensions": [
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C46",
+      "notes": "WorldService.get_national_info/get_port_owner/set_port_owner。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M08-NATION",
+      "status": "covered",
+      "title": "国家情报查询：与归属共享同一状态，数组返回副本，不取随机"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C47",
+      "notes": "国家月结本身不输出文案；中文商会/情报文本参数绑定已在M3-E登记（m3-e.md 第12条），窗口画面未接。",
+      "reason": "表现层国家情报窗口/世界地图未实现，见 #152 第二节（世界地图、国家情报窗口）。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M08-NATION",
+      "status": "blocked",
+      "title": "国家情报窗口与世界地图的文案外键、中文地址与英文差异"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M08-NATION-C48",
+      "notes": "K08/K09写入边界；等级/魅力0..255。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M08-NATION",
+      "status": "covered",
+      "title": "世界写入器边界：港口补丁、人物、舰船描述符、提督、银行写入越域整体拒绝不改状态；合法极值存档往返"
+    }
+  ],
+  "family": "ACC-M08-NATION"
+}

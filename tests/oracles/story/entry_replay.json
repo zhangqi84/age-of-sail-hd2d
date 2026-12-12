@@ -1,0 +1,92 @@
+{
+  "provenance": {
+    "source": "story-code-contract/dos-v1/families/dispatch/nodes.json",
+    "sha256": "d8ac8adfe84296cad2de117deff894d721859b36d913b8c8baca04ced945741a",
+    "contract": "MOD09:EFFECTIVE:R03-R04; ac/ad flag compare, false target and C8/C9 text IDs",
+    "method": "只读原图逐边选定：对白直线；条件flag3=1走false；选择flag0=flag2=1，flag8=0，C9选0。不是从EventRunner输出录制。"
+  },
+  "cases": [
+    {
+      "case": "对白",
+      "script": "snr1",
+      "entry": "dos-zh:SNR1.DAT:event:00000872",
+      "flags": [],
+      "path": [
+        "dos-zh:SNR1.DAT:instruction:00000917",
+        "dos-zh:SNR1.DAT:instruction:00000919",
+        "dos-zh:SNR1.DAT:instruction:0000091C",
+        "dos-zh:SNR1.DAT:instruction:0000091F",
+        "dos-zh:SNR1.DAT:instruction:00000920",
+        "dos-zh:SNR1.DAT:instruction:00000921"
+      ],
+      "answers": [
+        {
+          "expect": "show_text:dos-zh:SNR1.MES:byte:00002F61"
+        }
+      ]
+    },
+    {
+      "case": "条件拒绝",
+      "script": "snr1",
+      "entry": "dos-zh:SNR1.DAT:event:00000042",
+      "flags": [
+        3
+      ],
+      "path": [
+        "dos-zh:SNR1.DAT:instruction:00000591",
+        "dos-zh:SNR1.DAT:instruction:000005D5"
+      ],
+      "answers": []
+    },
+    {
+      "case": "选择0",
+      "script": "snr1",
+      "entry": "dos-zh:SNR1.DAT:event:0000003E",
+      "flags": [
+        0,
+        2
+      ],
+      "path": [
+        "dos-zh:SNR1.DAT:instruction:00000414",
+        "dos-zh:SNR1.DAT:instruction:00000418",
+        "dos-zh:SNR1.DAT:instruction:00000452",
+        "dos-zh:SNR1.DAT:instruction:00000456",
+        "dos-zh:SNR1.DAT:instruction:0000045A",
+        "dos-zh:SNR1.DAT:instruction:0000045C",
+        "dos-zh:SNR1.DAT:instruction:0000045F",
+        "dos-zh:SNR1.DAT:instruction:00000460",
+        "dos-zh:SNR1.DAT:instruction:00000464",
+        "dos-zh:SNR1.DAT:instruction:00000467",
+        "dos-zh:SNR1.DAT:instruction:00000469",
+        "dos-zh:SNR1.DAT:instruction:0000046C",
+        "dos-zh:SNR1.DAT:instruction:0000046D",
+        "dos-zh:SNR1.DAT:instruction:00000471",
+        "dos-zh:SNR1.DAT:instruction:00000476",
+        "dos-zh:SNR1.DAT:instruction:00000478",
+        "dos-zh:SNR1.DAT:instruction:0000047B",
+        "dos-zh:SNR1.DAT:instruction:0000047E",
+        "dos-zh:SNR1.DAT:instruction:0000047F",
+        "dos-zh:SNR1.DAT:instruction:00000483",
+        "dos-zh:SNR1.DAT:instruction:00000485",
+        "dos-zh:SNR1.DAT:instruction:000004AD",
+        "dos-zh:SNR1.DAT:instruction:000004C1",
+        "dos-zh:SNR1.DAT:instruction:00000590"
+      ],
+      "answers": [
+        {
+          "expect": "show_text:dos-zh:SNR1.MES:byte:00001FF6"
+        },
+        {
+          "expect": "show_text:dos-zh:SNR1.MES:byte:0000201D"
+        },
+        {
+          "expect": "dos-zh:SNR1.MES:byte:00002048",
+          "choose": 0
+        },
+        {
+          "expect": "show_text:dos-zh:SNR1.MES:byte:00002063"
+        }
+      ]
+    }
+  ]
+}

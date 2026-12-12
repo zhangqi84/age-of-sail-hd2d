@@ -1,0 +1,144 @@
+{
+  "spec": "docs/art/characters.md",
+  "entity_key": "original:portrait:6",
+  "slug": "portrait_6",
+  "name": "管家麦克",
+  "original_kao": 6,
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "user_visual_acceptance": true,
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "processing": "Only alpha<=4 normalized to 0; bust: automatic crop from alpha>32 bbox; face: fixed square head box and proportional Lanczos contain; raw generation retained unchanged.",
+  "source": {
+    "file": "../../../../../art_source/story/20261024_kao/raw/portrait_6_e_s20550.png",
+    "sha256": "b340437b5bba6d8e5ed5df07c5f78b837311f2690abe39ba0d51a06c88b146c1",
+    "size": [
+      1024,
+      1024
+    ],
+    "seed": 20550
+  },
+  "generator": {
+    "model": "qwen-image-2.1",
+    "seed": 20550,
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Edit image 1. Keep exactly the same person: the same face, age, hairstyle, facial hair, expression, pose, framing and clothing design, and keep the transparent background. Only repaint the colours as a FULL-COLOUR illustration with saturation matching the other characters of the series: warm natural skin tones, clearly coloured clothes as described here: black livery doublet with a crisp white ruffled collar, warm brown hair. No grey wash, no sepia, no desaturated look. One distinct character in a 1024 square transparent image. Medium-distance THREE-QUARTER LENGTH from complete top of head to BOTH UPPER THIGHS, full waist and hips visible. Head near y=12percent, waist y=62percent, hips by y=85percent, silhouette within x15-85percent y6-94percent. Body turned slightly toward the viewer, face clearly visible. Natural five-finger hands, understated film-anime shading matching Joao. No scenery, floor, ground shadow, letters, symbols with writing, watermark, border. The image has an alpha channel and a transparent background.",
+    "job_file": "tools/art/comfyui/jobs/story_kao_batch2_r4.json"
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "90ad0db826e1691ef35758fc1dbdf43b2c2e4e47746d9d5e4b171803fb245c25",
+      "alpha_bbox": [
+        63,
+        4,
+        448,
+        508
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          298,
+          17,
+          759,
+          621
+        ],
+        "alpha_bbox_in_input_crop": [
+          0,
+          0,
+          461,
+          604
+        ],
+        "scaled_size": [
+          385,
+          504
+        ],
+        "destination_offset": [
+          63,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "format": "RGBA PNG"
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "63edb7a195ef3ad570599cda75ed66211fe5e46af687cf9b6b9a667bd13ef61a",
+      "alpha_bbox": [
+        10,
+        17,
+        151,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          384,
+          -10,
+          644,
+          250
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "format": "RGBA PNG",
+      "mouth_px": [
+        54.7,
+        108.0
+      ],
+      "nose_px": [
+        43.8,
+        92.6
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        51.8,
+        77.4
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "5087feef05c49fc342029d94d4be69751e108389d886969fc8af0f480bc94f5f",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-10-24",
+    "decision": "用户经主导转达：第一轮选 ①（97 选 ②、127 选 ③）；饱和度低于 0.40 的 20 人按第四轮去灰重出另选 ⑤/⑥（见 RECOLOUR_PICK）"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "_comment": "#284 NPC 重绘试产第 2 轮：0.6/0.8 图生图几乎照搬 3D 底图，改试三种写法（A 纯参考条件去噪 1.0；B 图生图 0.95；C 若昂为图 1、姿势为图 2 的“新角色摆姿势”写法），各出待机与行走第 2 帧。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_left_idle_00_A_d100",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/idle_00.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_left_idle_00_B_d95",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8710,
+        "denoise": 0.95,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/idle_00.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_left_idle_00_C_d100",
+      "params": {
+        "seed": 8710,
+        "prompt": "Image 1 shows the art style: a chibi pixel-art JRPG hero sprite seen from the side. Draw a different character in exactly this pixel-art style, with the same head size, proportions, outline and shading, standing in the same pose and facing the same direction (toward the left of the image) as the simple mannequin in image 2, at the size and position of the mannequin. The new character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. One character only, plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/idle_00.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_left_walk_02_A_d100",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_02.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_left_walk_02_B_d95",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 8710,
+        "denoise": 0.95,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image, and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_02.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_left_walk_02_C_d100",
+      "params": {
+        "seed": 8710,
+        "prompt": "Image 1 shows the art style: a chibi pixel-art JRPG hero sprite seen from the side. Draw a different character in exactly this pixel-art style, with the same head size, proportions, outline and shading, standing in the same pose and facing the same direction (toward the left of the image) as the simple mannequin in image 2, at the size and position of the mannequin. The new character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. One character only, plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc3d_pilot/pose_left/style_joao_left.png",
+          "art_source/hd2d/npc3d_pilot/pose_left/walk_02.png"
+        ]
+      }
+    }
+  ]
+}

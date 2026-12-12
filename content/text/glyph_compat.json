@@ -1,0 +1,41 @@
+{
+  "decision": "#243 主导裁定：构建期归一化，渲染修正，不算产品差异",
+  "kind": "glyph_compat",
+  "locales": ["zh_Hant_original", "zh_Hant", "zh_Hans"],
+  "mappings": [
+    {
+      "from": "U+223C",
+      "reason": "Big5 映射留下的兼容符号（波浪范围号），运行时字库 Fusion Pixel 未收录",
+      "to": ["U+FF5E"]
+    },
+    {
+      "from": "U+FE52",
+      "reason": "Big5 映射留下的兼容符号（小型句点，作人名分隔），运行时字库 Fusion Pixel 未收录",
+      "to": ["U+00B7"]
+    },
+    {
+      "from": "U+FE51",
+      "reason": "Big5 映射留下的兼容符号（小型顿号），运行时字库 Fusion Pixel 未收录",
+      "to": ["U+3001"]
+    },
+    {
+      "from": "U+2117",
+      "reason": "Big5 映射留下的兼容符号（录音版权号），运行时字库 Fusion Pixel 未收录",
+      "to": ["U+0028", "U+0050", "U+0029"]
+    },
+    {
+      "from": "U+2022",
+      "reason": "原版繁体人名间隔号用 U+2022（•），现代文案与简体用 U+00B7（·）；统一为 ·，同屏不再两种写法（主导 2026-12-06 定，渲染修正）",
+      "to": ["U+00B7"]
+    }
+  ],
+  "code_markers": [
+    {
+      "code": "D8C6",
+      "decision": "#316 用户授权的显示修正（DEC-TEXT-REVIEW），原始字节与研究记录不变",
+      "reason": "汉化编码按 Big5 ETen 扩展续编：D8C3 对应 F9D5 龘，D8C4–D8C6 依次为 F9D6 碁、F9D7 銹、F9D8 裏；宏碁字库未收 ETen 扩展字，原版只显示空白",
+      "to": ["U+88CF"]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,705 @@
+{
+  "_comment": "造船厂船图墨线稿，种子 30300+型号×10+k（k=0 为 a）。由 art_source/ui/ship_cards/lineart.py 生成。",
+  "jobs": [
+    {
+      "id": "ship0_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30300,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/0.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship0_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30301,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/0.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship1_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30310,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/1.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship1_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30311,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/1.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship2_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30320,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/2.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship2_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30321,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/2.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship3_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30330,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/3.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship3_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30331,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/3.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship4_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30340,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/4.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship4_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30341,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/4.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship5_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30350,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/5.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship5_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30351,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/5.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship6_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30360,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/6.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship6_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30361,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/6.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship7_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30370,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/7.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship7_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30371,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/7.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship8_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30380,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/8.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship8_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30381,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/8.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship9_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30390,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/9.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship9_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30391,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/9.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship10_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30400,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/10.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship10_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30401,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/10.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship11_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30410,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/11.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship11_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30411,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/11.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship12_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30420,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/12.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship12_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30421,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/12.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship13_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30430,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/13.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship13_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30431,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/13.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship14_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30440,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/14.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship14_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30441,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/14.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship15_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30450,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/15.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship15_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30451,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/15.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship16_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30460,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/16.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship16_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30461,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/16.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship17_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30470,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/17.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship17_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30471,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/17.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship18_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30480,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/18.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship18_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30481,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/18.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship19_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30490,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/19.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship19_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30491,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/19.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship20_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30500,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/20.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship20_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30501,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/20.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship21_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30510,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/21.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship21_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30511,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/21.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship22_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30520,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/22.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship22_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30521,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/22.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship23_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30530,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/23.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship23_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30531,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/23.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship24_lineart_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30540,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/24.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    },
+    {
+      "id": "ship24_lineart_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30541,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 864,
+        "refs": [
+          "content/art/shared/ship_cards/24.png"
+        ],
+        "prompt": "Turn the ship of image 1 into a monochrome antique 16th century nautical encyclopedia engraving: drawn only with dark sepia-brown ink lines on white paper, bold clear outlines and fine parallel and cross hatching for shading. Do NOT paint or fill any surface with colour: the hull, planks, sails and cabins stay white paper inside their ink outlines, shaded only by hatching strokes; the painted colour bands of image 1 become thin double ink lines; at most a barely visible pale sepia wash. Keep the ship of image 1 exactly: the same hull shape, the same number of masts, the same number, shape and arrangement of sails, the same oars, castles, cabins and gun ports, the same side view angle. The whole ship from flag tops to keel is visible and drawn large, filling about 90% of the image width and 82% of the height, centered. Only a few short ink strokes of water at the waterline. No sky, no clouds, no sea surface, no horizon, no frame, no border, no paper texture, no text, no letters. Plain flat pure white background."
+      }
+    }
+  ]
+}

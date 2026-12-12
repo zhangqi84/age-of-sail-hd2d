@@ -1,0 +1,79 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "夜间造船厂：刺客挟持多明戈",
+      "speaker": {
+        "face": 87,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:000037A1"
+    },
+    {
+      "cue": "text",
+      "note": "卡特琳娜从暗处出手相救",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00003838"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:ev1_0",
+      "note": "卡特琳娜认出法雷尔家的人：定格她脸色骤变的一瞬",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 0,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:0000395B"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "艾泽格的追兵从画外逼近",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 31,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:000039DD"
+    },
+    {
+      "cue": "text",
+      "note": "卡特琳娜立誓复仇后撤离",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00003A2D"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR1:000009CD",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

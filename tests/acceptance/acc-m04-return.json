@@ -1,0 +1,206 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-RETURN-C01",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v2/return/return-cases.json#BATTLE-NORMAL",
+      "status": "covered",
+      "title": "BATTLE-NORMAL：40个序位全部完成才tick+1；时间接口不取随机"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-RETURN-C02",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v2/return/return-cases.json#BATTLE-EARLY",
+      "status": "covered",
+      "title": "BATTLE-EARLY：未完成回合提前返回不加tick，下次遭遇从序位0开始"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-RETURN-C03",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v2/return/return-cases.json#BATTLE-NIGHT",
+      "status": "covered",
+      "title": "BATTLE-NIGHT：入口tick≥63不打新回合；62完成一回合到63即夜幕"
+    },
+    {
+      "dimensions": [
+        1,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-RETURN-C04",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v2/return/return-cases.json#BATTLE-NORMAL（parent204F9）",
+      "status": "covered",
+      "title": "战斗正常返回后海上父层仍处理玩家并另行tick+1"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-RETURN-C05",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v2/return/return-cases.json#MENU-END、BATTLE-EARLY",
+      "status": "covered",
+      "title": "G终止：跳过父层玩家步进与INC，但日内战略追赶在G检查之前"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-RETURN-C06",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v2/return/return-cases.json#MENU-LOAD",
+      "status": "covered",
+      "title": "F0加载：比G更早退出，不追赶、不推进，旧上下文不能写新状态"
+    },
+    {
+      "dimensions": [
+        1,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-RETURN-C07",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v2/return/return-cases.json#MENU-CANCEL",
+      "status": "covered",
+      "title": "MENU-CANCEL：菜单取消无直接时间，父层仍NPC→玩家→tick+1"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-RETURN-C08",
+      "notes": "菜单内不改tick，追赶区间为空，与原204F9→20595顺序可观测等价；G88值来自SeaOptionsFlow既有协议。",
+      "source": "exports/time-catalog/dos-v2/return/return-cases.json#MENU-END",
+      "status": "covered",
+      "title": "MENU-END：中文Options回标题以G88返回，不移动玩家、不tick"
+    },
+    {
+      "dimensions": [
+        1,
+        5,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-RETURN-C09",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v2/return/return-cases.json#MENU-LOAD",
+      "status": "covered",
+      "title": "MENU-LOAD：菜单读档返回F0，跳过本步tick"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-RETURN-C10",
+      "notes": "保留稳定编号；状态说明见 reason。",
+      "reason": "中文版海上菜单只有6项（MOD05:DOS-CH:SEA-COMMAND:00..05），没有查看/交涉/主动战斗入口；英文选择表不能套用到中文同索引。",
+      "source": "exports/time-catalog/dos-v2/return/sea-menu.csv#EN-DOS-SEA-MENU-4..6",
+      "status": "not_applicable",
+      "title": "MENU-VIEW/GOSSIP/BATTLE（英文DOS菜单项4..6及主动战斗tick15..59门）"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "hand:现代非法输入域防护；原版正常域只有0..39顺序，不模拟越表执行",
+      "id": "ACC-M04-RETURN-C11",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v2/return/return-cases.json#BATTLE-NORMAL",
+      "status": "covered",
+      "title": "非法序位（跳号、-1、40）诊断并从序位0重新开始，不推进tick"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-RETURN-C12",
+      "notes": "保留稳定编号；状态说明见 reason。",
+      "reason": "属MOD10战斗内部（ACC-M10-COMMAND等族），时间族只验收序位/夜幕/返回接口；tests/unit/combat/test_battle_rounds.gd 另由战斗族映射。",
+      "source": "exports/time-catalog/dos-v2/return/tactical-command-table.json",
+      "status": "not_applicable",
+      "title": "战斗内部公式、战术命令8项与A075初始化跳过战术循环"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-RETURN-C13",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v1/actions/action-time.json#dos-en:action-time:timer",
+      "status": "covered",
+      "title": "宿主墙钟延迟不改变战斗tick、父层INC和追赶顺序"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-RETURN-C14",
+      "notes": "保留稳定编号；状态说明见 reason。",
+      "reason": "战斗返回时间接口不引用资源或文案；唯一版本差异是菜单项数，已单列C10。",
+      "source": "exports/time-catalog/dos-v2/return/return-cases.json",
+      "status": "not_applicable",
+      "title": "资源/文案外键与版本差异"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-RETURN-C15",
+      "notes": "保留稳定编号；状态说明见 reason。",
+      "reason": "返回矩阵的时间接口本身零随机，已在C01/C11以随机种子不变断言；战斗内部随机属MOD10。",
+      "source": "exports/time-catalog/dos-v2/return/return-cases.json",
+      "status": "not_applicable",
+      "title": "战斗返回矩阵中的随机调用"
+    },
+    {
+      "dimensions": [
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-RETURN-C16",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v2/return/return-cases.json#BATTLE-EARLY",
+      "status": "covered",
+      "title": "未完成回合后在海上步边界存档，读档后新服务从序位0计完整回合"
+    }
+  ],
+  "family": "ACC-M04-RETURN"
+}

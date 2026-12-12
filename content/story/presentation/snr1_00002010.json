@@ -1,0 +1,80 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；室内HD-2D场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "塔法利阻止隐瞒真相",
+      "speaker": {
+        "face": 94,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:000067CC"
+    },
+    {
+      "cue": "text",
+      "note": "祭司王约翰王国的所在",
+      "speaker": {
+        "face": 94,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:000068BF"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa1_4",
+      "note": "回忆艾克斯王国",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 94,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00006A04",
+      "transition": "crossfade"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "圣人宝杖的线索",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 94,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00006BB1"
+    },
+    {
+      "cue": "text",
+      "note": "若昂决定寻找宝杖",
+      "speaker": {
+        "face": 0,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00006C42"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR1:00002010",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

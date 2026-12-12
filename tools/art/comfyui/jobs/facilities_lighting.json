@@ -1,0 +1,791 @@
+{
+  "_comment": "设施补光照批量：样张以外 39 张各 2 个种子（24500–24577）。由 art_source/facilities/20261027_lighting/make_jobs.py 生成。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "pub_1_day_a",
+      "params": {
+        "seed": 24500,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/pub_1_b_s8011.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: bright daytime: soft daylight comes in through the windows and the open door, the lanterns and candles are unlit, the fireplace holds only a few glowing embers, warm neutral colours, gentle shadows. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "pub_1_day_b",
+      "params": {
+        "seed": 24501,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/pub_1_b_s8011.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: bright daytime: soft daylight comes in through the windows and the open door, the lanterns and candles are unlit, the fireplace holds only a few glowing embers, warm neutral colours, gentle shadows. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "pub_2_day_a",
+      "params": {
+        "seed": 24502,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/pub_2_a_s8110.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: bright daytime: soft daylight comes in through the windows and the open door, the lanterns and candles are unlit, the fireplace holds only a few glowing embers, warm neutral colours, gentle shadows. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "pub_2_day_b",
+      "params": {
+        "seed": 24503,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/pub_2_a_s8110.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: bright daytime: soft daylight comes in through the windows and the open door, the lanterns and candles are unlit, the fireplace holds only a few glowing embers, warm neutral colours, gentle shadows. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "pub_3_day_a",
+      "params": {
+        "seed": 24504,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/pub_3_a_s12162.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: bright daytime: soft daylight comes in through the windows and the open door, the lanterns and candles are unlit, the fireplace holds only a few glowing embers, warm neutral colours, gentle shadows. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "pub_3_day_b",
+      "params": {
+        "seed": 24505,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/pub_3_a_s12162.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: bright daytime: soft daylight comes in through the windows and the open door, the lanterns and candles are unlit, the fireplace holds only a few glowing embers, warm neutral colours, gentle shadows. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "pub_4_day_a",
+      "params": {
+        "seed": 24506,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/pub_4_a_s12002.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: bright daytime: soft daylight comes in through the windows and the open door, the lanterns and candles are unlit, the fireplace holds only a few glowing embers, warm neutral colours, gentle shadows. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "pub_4_day_b",
+      "params": {
+        "seed": 24507,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/pub_4_a_s12002.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: bright daytime: soft daylight comes in through the windows and the open door, the lanterns and candles are unlit, the fireplace holds only a few glowing embers, warm neutral colours, gentle shadows. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "pub_5_day_a",
+      "params": {
+        "seed": 24508,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/pub_5_a_s12022.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: bright daytime: soft daylight comes in through the windows and the open door, the lanterns and candles are unlit, the fireplace holds only a few glowing embers, warm neutral colours, gentle shadows. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "pub_5_day_b",
+      "params": {
+        "seed": 24509,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/pub_5_a_s12022.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: bright daytime: soft daylight comes in through the windows and the open door, the lanterns and candles are unlit, the fireplace holds only a few glowing embers, warm neutral colours, gentle shadows. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "pub_6_day_a",
+      "params": {
+        "seed": 24510,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/pub_6_a_s12038.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: bright daytime: soft daylight comes in through the windows and the open door, the lanterns and candles are unlit, the fireplace holds only a few glowing embers, warm neutral colours, gentle shadows. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "pub_6_day_b",
+      "params": {
+        "seed": 24511,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/pub_6_a_s12038.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: bright daytime: soft daylight comes in through the windows and the open door, the lanterns and candles are unlit, the fireplace holds only a few glowing embers, warm neutral colours, gentle shadows. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_1_dusk_a",
+      "params": {
+        "seed": 24512,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/harbor_1_b_s8031.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: the low sun near the horizon casts long warm shadows, an orange and pink sky with lit cloud edges, the water reflects orange light, the first lanterns on the quay are just lit and glow softly. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_1_dusk_b",
+      "params": {
+        "seed": 24513,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/harbor_1_b_s8031.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: the low sun near the horizon casts long warm shadows, an orange and pink sky with lit cloud edges, the water reflects orange light, the first lanterns on the quay are just lit and glow softly. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_1_night_a",
+      "params": {
+        "seed": 24514,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/harbor_1_b_s8031.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: a deep blue night sky with a moon and a few stars, moonlight on the water, warm orange light from lanterns and lit windows pooling on the stones, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_1_night_b",
+      "params": {
+        "seed": 24515,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/harbor_1_b_s8031.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: a deep blue night sky with a moon and a few stars, moonlight on the water, warm orange light from lanterns and lit windows pooling on the stones, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_2_dusk_a",
+      "params": {
+        "seed": 24516,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/harbor_2_b_s8131.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: the low sun near the horizon casts long warm shadows, an orange and pink sky with lit cloud edges, the water reflects orange light, the first lanterns on the quay are just lit and glow softly. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_2_dusk_b",
+      "params": {
+        "seed": 24517,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/harbor_2_b_s8131.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: the low sun near the horizon casts long warm shadows, an orange and pink sky with lit cloud edges, the water reflects orange light, the first lanterns on the quay are just lit and glow softly. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_2_night_a",
+      "params": {
+        "seed": 24518,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/harbor_2_b_s8131.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: a deep blue night sky with a moon and a few stars, moonlight on the water, warm orange light from lanterns and lit windows pooling on the stones, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_2_night_b",
+      "params": {
+        "seed": 24519,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/harbor_2_b_s8131.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: a deep blue night sky with a moon and a few stars, moonlight on the water, warm orange light from lanterns and lit windows pooling on the stones, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_3_dusk_a",
+      "params": {
+        "seed": 24520,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/harbor_3_a_s12166.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: the low sun near the horizon casts long warm shadows, an orange and pink sky with lit cloud edges, the water reflects orange light, the first lanterns on the quay are just lit and glow softly. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_3_dusk_b",
+      "params": {
+        "seed": 24521,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/harbor_3_a_s12166.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: the low sun near the horizon casts long warm shadows, an orange and pink sky with lit cloud edges, the water reflects orange light, the first lanterns on the quay are just lit and glow softly. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_3_night_a",
+      "params": {
+        "seed": 24522,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/harbor_3_a_s12166.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: a deep blue night sky with a moon and a few stars, moonlight on the water, warm orange light from lanterns and lit windows pooling on the stones, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_3_night_b",
+      "params": {
+        "seed": 24523,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/harbor_3_a_s12166.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: a deep blue night sky with a moon and a few stars, moonlight on the water, warm orange light from lanterns and lit windows pooling on the stones, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_4_dusk_a",
+      "params": {
+        "seed": 24524,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/harbor_4_a_s12006.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: the low sun near the horizon casts long warm shadows, an orange and pink sky with lit cloud edges, the water reflects orange light, the first lanterns on the quay are just lit and glow softly. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_4_dusk_b",
+      "params": {
+        "seed": 24525,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/harbor_4_a_s12006.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: the low sun near the horizon casts long warm shadows, an orange and pink sky with lit cloud edges, the water reflects orange light, the first lanterns on the quay are just lit and glow softly. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_4_night_a",
+      "params": {
+        "seed": 24526,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/harbor_4_a_s12006.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: a deep blue night sky with a moon and a few stars, moonlight on the water, warm orange light from lanterns and lit windows pooling on the stones, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_4_night_b",
+      "params": {
+        "seed": 24527,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/harbor_4_a_s12006.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: a deep blue night sky with a moon and a few stars, moonlight on the water, warm orange light from lanterns and lit windows pooling on the stones, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_5_dusk_a",
+      "params": {
+        "seed": 24528,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/harbor_5_a_s12026.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: the low sun near the horizon casts long warm shadows, an orange and pink sky with lit cloud edges, the water reflects orange light, the first lanterns on the quay are just lit and glow softly. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_5_dusk_b",
+      "params": {
+        "seed": 24529,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/harbor_5_a_s12026.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: the low sun near the horizon casts long warm shadows, an orange and pink sky with lit cloud edges, the water reflects orange light, the first lanterns on the quay are just lit and glow softly. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_5_night_a",
+      "params": {
+        "seed": 24530,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/harbor_5_a_s12026.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: a deep blue night sky with a moon and a few stars, moonlight on the water, warm orange light from lanterns and lit windows pooling on the stones, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_5_night_b",
+      "params": {
+        "seed": 24531,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/harbor_5_a_s12026.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: a deep blue night sky with a moon and a few stars, moonlight on the water, warm orange light from lanterns and lit windows pooling on the stones, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_6_dusk_a",
+      "params": {
+        "seed": 24532,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/harbor_6_a_s12042.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: the low sun near the horizon casts long warm shadows, an orange and pink sky with lit cloud edges, the water reflects orange light, the first lanterns on the quay are just lit and glow softly. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_6_dusk_b",
+      "params": {
+        "seed": 24533,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/harbor_6_a_s12042.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: the low sun near the horizon casts long warm shadows, an orange and pink sky with lit cloud edges, the water reflects orange light, the first lanterns on the quay are just lit and glow softly. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_6_night_a",
+      "params": {
+        "seed": 24534,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/harbor_6_a_s12042.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: a deep blue night sky with a moon and a few stars, moonlight on the water, warm orange light from lanterns and lit windows pooling on the stones, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "harbor_6_night_b",
+      "params": {
+        "seed": 24535,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/harbor_6_a_s12042.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: a deep blue night sky with a moon and a few stars, moonlight on the water, warm orange light from lanterns and lit windows pooling on the stones, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_0_dusk_a",
+      "params": {
+        "seed": 24536,
+        "refs": [
+          "art_source/facilities/20261018_batch2/raw/lodge_0_a_s4800.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: low warm orange sunlight streams in through the windows and the open door in long beams across the floor, the oil lamp on the counter has just been lit, the far corners fall into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_0_dusk_b",
+      "params": {
+        "seed": 24537,
+        "refs": [
+          "art_source/facilities/20261018_batch2/raw/lodge_0_a_s4800.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: low warm orange sunlight streams in through the windows and the open door in long beams across the floor, the oil lamp on the counter has just been lit, the far corners fall into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_0_night_a",
+      "params": {
+        "seed": 24538,
+        "refs": [
+          "art_source/facilities/20261018_batch2/raw/lodge_0_a_s4800.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows and the open door, the room lit warmly by the oil lamp on the counter, candles and wall lanterns (and the fireplace where there is one), warm golden pools of light, everything else in soft cool shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_0_night_b",
+      "params": {
+        "seed": 24539,
+        "refs": [
+          "art_source/facilities/20261018_batch2/raw/lodge_0_a_s4800.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows and the open door, the room lit warmly by the oil lamp on the counter, candles and wall lanterns (and the fireplace where there is one), warm golden pools of light, everything else in soft cool shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_1_dusk_a",
+      "params": {
+        "seed": 24540,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/lodge_1_a_s8040.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: low warm orange sunlight streams in through the windows and the open door in long beams across the floor, the oil lamp on the counter has just been lit, the far corners fall into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_1_dusk_b",
+      "params": {
+        "seed": 24541,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/lodge_1_a_s8040.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: low warm orange sunlight streams in through the windows and the open door in long beams across the floor, the oil lamp on the counter has just been lit, the far corners fall into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_1_night_a",
+      "params": {
+        "seed": 24542,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/lodge_1_a_s8040.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows and the open door, the room lit warmly by the oil lamp on the counter, candles and wall lanterns (and the fireplace where there is one), warm golden pools of light, everything else in soft cool shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_1_night_b",
+      "params": {
+        "seed": 24543,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/lodge_1_a_s8040.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows and the open door, the room lit warmly by the oil lamp on the counter, candles and wall lanterns (and the fireplace where there is one), warm golden pools of light, everything else in soft cool shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_2_dusk_a",
+      "params": {
+        "seed": 24544,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/lodge_2_b_s8141.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: low warm orange sunlight streams in through the windows and the open door in long beams across the floor, the oil lamp on the counter has just been lit, the far corners fall into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_2_dusk_b",
+      "params": {
+        "seed": 24545,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/lodge_2_b_s8141.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: low warm orange sunlight streams in through the windows and the open door in long beams across the floor, the oil lamp on the counter has just been lit, the far corners fall into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_2_night_a",
+      "params": {
+        "seed": 24546,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/lodge_2_b_s8141.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows and the open door, the room lit warmly by the oil lamp on the counter, candles and wall lanterns (and the fireplace where there is one), warm golden pools of light, everything else in soft cool shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_2_night_b",
+      "params": {
+        "seed": 24547,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/lodge_2_b_s8141.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows and the open door, the room lit warmly by the oil lamp on the counter, candles and wall lanterns (and the fireplace where there is one), warm golden pools of light, everything else in soft cool shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_3_dusk_a",
+      "params": {
+        "seed": 24548,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/lodge_3_a_s12168.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: low warm orange sunlight streams in through the windows and the open door in long beams across the floor, the oil lamp on the counter has just been lit, the far corners fall into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_3_dusk_b",
+      "params": {
+        "seed": 24549,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/lodge_3_a_s12168.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: low warm orange sunlight streams in through the windows and the open door in long beams across the floor, the oil lamp on the counter has just been lit, the far corners fall into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_3_night_a",
+      "params": {
+        "seed": 24550,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/lodge_3_a_s12168.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows and the open door, the room lit warmly by the oil lamp on the counter, candles and wall lanterns (and the fireplace where there is one), warm golden pools of light, everything else in soft cool shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_3_night_b",
+      "params": {
+        "seed": 24551,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/lodge_3_a_s12168.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows and the open door, the room lit warmly by the oil lamp on the counter, candles and wall lanterns (and the fireplace where there is one), warm golden pools of light, everything else in soft cool shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_4_dusk_a",
+      "params": {
+        "seed": 24552,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/lodge_4_a_s12008.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: low warm orange sunlight streams in through the windows and the open door in long beams across the floor, the oil lamp on the counter has just been lit, the far corners fall into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_4_dusk_b",
+      "params": {
+        "seed": 24553,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/lodge_4_a_s12008.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: low warm orange sunlight streams in through the windows and the open door in long beams across the floor, the oil lamp on the counter has just been lit, the far corners fall into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_4_night_a",
+      "params": {
+        "seed": 24554,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/lodge_4_a_s12008.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows and the open door, the room lit warmly by the oil lamp on the counter, candles and wall lanterns (and the fireplace where there is one), warm golden pools of light, everything else in soft cool shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_4_night_b",
+      "params": {
+        "seed": 24555,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/lodge_4_a_s12008.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows and the open door, the room lit warmly by the oil lamp on the counter, candles and wall lanterns (and the fireplace where there is one), warm golden pools of light, everything else in soft cool shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_5_dusk_a",
+      "params": {
+        "seed": 24556,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/lodge_5_a_s12028.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: low warm orange sunlight streams in through the windows and the open door in long beams across the floor, the oil lamp on the counter has just been lit, the far corners fall into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_5_dusk_b",
+      "params": {
+        "seed": 24557,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/lodge_5_a_s12028.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: low warm orange sunlight streams in through the windows and the open door in long beams across the floor, the oil lamp on the counter has just been lit, the far corners fall into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_5_night_a",
+      "params": {
+        "seed": 24558,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/lodge_5_a_s12028.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows and the open door, the room lit warmly by the oil lamp on the counter, candles and wall lanterns (and the fireplace where there is one), warm golden pools of light, everything else in soft cool shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_5_night_b",
+      "params": {
+        "seed": 24559,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/lodge_5_a_s12028.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows and the open door, the room lit warmly by the oil lamp on the counter, candles and wall lanterns (and the fireplace where there is one), warm golden pools of light, everything else in soft cool shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_6_dusk_a",
+      "params": {
+        "seed": 24560,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/lodge_6_a_s12044.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: low warm orange sunlight streams in through the windows and the open door in long beams across the floor, the oil lamp on the counter has just been lit, the far corners fall into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_6_dusk_b",
+      "params": {
+        "seed": 24561,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/lodge_6_a_s12044.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: low warm orange sunlight streams in through the windows and the open door in long beams across the floor, the oil lamp on the counter has just been lit, the far corners fall into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_6_night_a",
+      "params": {
+        "seed": 24562,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/lodge_6_a_s12044.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows and the open door, the room lit warmly by the oil lamp on the counter, candles and wall lanterns (and the fireplace where there is one), warm golden pools of light, everything else in soft cool shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "lodge_6_night_b",
+      "params": {
+        "seed": 24563,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/lodge_6_a_s12044.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows and the open door, the room lit warmly by the oil lamp on the counter, candles and wall lanterns (and the fireplace where there is one), warm golden pools of light, everything else in soft cool shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "supply_port_3_dusk_a",
+      "params": {
+        "seed": 24564,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/supply_port_3_a_s12180.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: the low sun near the horizon casts long warm shadows across the sand, an orange and pink sky with lit cloud edges, the sea reflects orange light, a small lantern at the hut has just been lit. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "supply_port_3_dusk_b",
+      "params": {
+        "seed": 24565,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/supply_port_3_a_s12180.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: golden-hour dusk: the low sun near the horizon casts long warm shadows across the sand, an orange and pink sky with lit cloud edges, the sea reflects orange light, a small lantern at the hut has just been lit. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "supply_port_3_night_a",
+      "params": {
+        "seed": 24566,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/supply_port_3_a_s12180.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: a deep blue night sky with a moon and a few stars, moonlight glitters on the sea and the sand, a lantern at the hut and a small fire on the beach give warm orange light, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "supply_port_3_night_b",
+      "params": {
+        "seed": 24567,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/supply_port_3_a_s12180.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: a deep blue night sky with a moon and a few stars, moonlight glitters on the sea and the sand, a lantern at the hut and a small fire on the beach give warm orange light, everything else in cool blue shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_1_night_a",
+      "params": {
+        "seed": 24568,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/church_1_a_s8080.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the stained-glass windows, the interior lit by many candles on the altar and in tall iron candle stands, warm golden candlelight pools on the floor and pews, the vaults fade into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_1_night_b",
+      "params": {
+        "seed": 24569,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/church_1_a_s8080.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the stained-glass windows, the interior lit by many candles on the altar and in tall iron candle stands, warm golden candlelight pools on the floor and pews, the vaults fade into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_2_night_a",
+      "params": {
+        "seed": 24570,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/church_2_a_s8180.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows, the hall lit by many hanging glass oil lamps on the chandelier rings, warm golden lamplight on the carpet and the tiled walls and columns, the dome and upper walls fade into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_2_night_b",
+      "params": {
+        "seed": 24571,
+        "refs": [
+          "art_source/facilities/20261018_batch3/raw/church_2_a_s8180.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows, the hall lit by many hanging glass oil lamps on the chandelier rings, warm golden lamplight on the carpet and the tiled walls and columns, the dome and upper walls fade into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_3_night_a",
+      "params": {
+        "seed": 24572,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/church_3_a_s12176.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows, the interior lit by many candles on the altar and in tall iron candle stands, warm golden candlelight pools on the floor and pews, the ceiling fades into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_3_night_b",
+      "params": {
+        "seed": 24573,
+        "refs": [
+          "art_source/facilities/20261022_g3/raw/church_3_a_s12176.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows, the interior lit by many candles on the altar and in tall iron candle stands, warm golden candlelight pools on the floor and pews, the ceiling fades into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_4_night_a",
+      "params": {
+        "seed": 24574,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/church_4_a_s12016.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the lattice windows and doors, the hall lit by red paper lanterns and by candles and oil lamps on the altar, warm golden light on the red pillars, the statues and the floor, the roof beams fade into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_4_night_b",
+      "params": {
+        "seed": 24575,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/church_4_a_s12016.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the lattice windows and doors, the hall lit by red paper lanterns and by candles and oil lamps on the altar, warm golden light on the red pillars, the statues and the floor, the roof beams fade into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_6_night_a",
+      "params": {
+        "seed": 24576,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/church_6_a_s12052.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows, the interior lit by many candles on the altar and in tall iron candle stands, warm golden candlelight pools on the floor and pews, the ceiling fades into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_6_night_b",
+      "params": {
+        "seed": 24577,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/church_6_a_s12052.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the windows, the interior lit by many candles on the altar and in tall iron candle stands, warm golden candlelight pools on the floor and pews, the ceiling fades into soft shadow. No people, no text, no letters, no borders."
+      }
+    }
+  ]
+}

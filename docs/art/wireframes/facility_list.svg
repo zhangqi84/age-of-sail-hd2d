@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="sans-serif">
+<rect x="0" y="0" width="1280" height="720" fill="#3E4C5A"/>
+<text x="640" y="40" font-size="18" fill="#DDE6EE" text-anchor="middle">子画面：清单/表格（交易所买卖、造船厂新船/中古船、道具店、银行数额等）——背景整体压暗 40%</text>
+<rect x="24" y="56" width="1232" height="44" fill="#EAD9B0" stroke="#3B2416" stroke-width="3" opacity="0.92"/>
+<text x="44" y="85" font-size="18" fill="#3B2416">港名 · 设施名 · 当前命令</text>
+<text x="1236" y="85" font-size="18" fill="#3B2416" text-anchor="end">持有金　船队载量</text>
+<rect x="40" y="116" width="820" height="384" fill="#EAD9B0" stroke="#3B2416" stroke-width="4"/>
+<text x="60" y="146" font-size="18" fill="#3B2416">表格面板（共用 ListPanel，界面素材沿用 ui-m4 窗口皮肤）</text>
+<rect x="56" y="160" width="788" height="36" fill="#C9B07A"/>
+<text x="76" y="184" font-size="16" fill="#3B2416">列头：名称 ｜ 数值 ｜ 数值 ｜ 数值</text>
+<rect x="56" y="204" width="788" height="56" fill="#F6EBC8" stroke="#3B2416" stroke-width="2"/>
+<text x="76" y="238" font-size="18" fill="#3B2416">▶ 第 1 行（选中）</text>
+<rect x="56" y="264" width="788" height="56" fill="none" stroke="#8A5A1E" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="76" y="298" font-size="18" fill="#9A8A6A">第 2 行（禁用：灰字）</text>
+<rect x="56" y="324" width="788" height="56" fill="none" stroke="#8A5A1E" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="76" y="358" font-size="18" fill="#3B2416">第 3 行</text>
+<rect x="56" y="384" width="788" height="56" fill="none" stroke="#8A5A1E" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="76" y="418" font-size="18" fill="#3B2416">第 4 行 …（超出则翻页）</text>
+<rect x="720" y="452" width="56" height="40" fill="#F6EBC8" stroke="#3B2416" stroke-width="2"/>
+<text x="748" y="479" font-size="18" fill="#3B2416" text-anchor="middle">▲</text>
+<rect x="788" y="452" width="56" height="40" fill="#F6EBC8" stroke="#3B2416" stroke-width="2"/>
+<text x="816" y="479" font-size="18" fill="#3B2416" text-anchor="middle">▼</text>
+<rect x="900" y="200" width="320" height="470" fill="#8FA3B8" stroke="#2E3E50" stroke-width="3" opacity="0.8"/>
+<text x="1060" y="340" font-size="18" fill="#fff" text-anchor="middle">店员立绘</text>
+<text x="1060" y="366" font-size="15" fill="#fff" text-anchor="middle">缩到 85% 并右移，</text>
+<text x="1060" y="388" font-size="15" fill="#fff" text-anchor="middle">不被表格遮住脸</text>
+<rect x="40" y="518" width="1200" height="180" fill="#EAD9B0" stroke="#3B2416" stroke-width="4"/>
+<text x="80" y="570" font-size="18" fill="#3B2416">说明行或确认文字；数量输入时在此上方弹出数字输入件（ui-m4 #7）</text>
+<rect x="440" y="610" width="160" height="64" fill="#F6EBC8" stroke="#3B2416" stroke-width="2"/>
+<text x="520" y="650" font-size="18" fill="#3B2416" text-anchor="middle">确认</text>
+<rect x="640" y="610" width="160" height="64" fill="#F6EBC8" stroke="#3B2416" stroke-width="2"/>
+<text x="720" y="650" font-size="18" fill="#3B2416" text-anchor="middle">取消</text>
+<text x="1220" y="692" font-size="14" fill="#FFD24A" text-anchor="end">按钮与行热区 ≥44pt</text>
+<rect x="24" y="16" width="1232" height="688" fill="none" stroke="#9FE0FF" stroke-width="2" stroke-dasharray="6 6"/>
+</svg>

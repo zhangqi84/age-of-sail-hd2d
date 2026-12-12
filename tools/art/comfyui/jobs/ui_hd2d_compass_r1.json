@@ -1,0 +1,8 @@
+{
+  "_comment": "海上 C 版风向罗盘底盘试产（指针由引擎画）：2 个种子，20020 起。方案图用，选定后再定切图规格。",
+  "defaults": {"width": 1024, "height": 1024, "steps": 40, "negative": ""},
+  "jobs": [
+    {"id": "ui_compass_dial_a", "params": {"seed": 20020, "prompt": "This is an RGBA format image with transparency. A single round antique brass ship compass dial seen straight from the front, flat orthographic, for a game user interface in a dark wood and polished brass style: a thick engraved brass outer ring with small rivets, a dark aged parchment face with an eight-point compass rose drawn in thin brass and dark brown lines, short tick marks around the edge, no letters, no numbers, no needle, no pointer, empty centre with a small brass pin. Clean crisp edges, soft light from the upper left, hand-painted game asset. The image has an alpha channel and a transparent background, nothing else in the image."}},
+    {"id": "ui_compass_dial_b", "params": {"seed": 20021, "prompt": "This is an RGBA format image with transparency. A single round antique brass ship compass dial seen straight from the front, flat orthographic, for a game user interface in a dark wood and polished brass style: a thick engraved brass outer ring with small rivets, a dark aged parchment face with an eight-point compass rose drawn in thin brass and dark brown lines, short tick marks around the edge, no letters, no numbers, no needle, no pointer, empty centre with a small brass pin. Clean crisp edges, soft light from the upper left, hand-painted game asset. The image has an alpha channel and a transparent background, nothing else in the image."}}
+  ]
+}

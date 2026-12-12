@@ -1,0 +1,252 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        2,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C01",
+      "notes": "人物0/1/254/255与Pub16/38/254/255同时年结，完整日历断言{53,0,0,0}；不新增时间。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M04-COST",
+      "status": "covered",
+      "title": "年结人物年龄与酒馆年龄BYTE各自回绕且无新增时间"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C02",
+      "notes": "事件序列：persons_yearly→pub_yearly→time.year_changed，之后才返回GAME_OVER(0x10)；三条随机流不变。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M04-COST",
+      "status": "covered",
+      "title": "人物/酒馆处理在退休门前，无随机无事件"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C03",
+      "notes": "退休/中断后旧服务重入返回CANCELLED，状态逐字段不变，已完成递增不回退。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M04-COST",
+      "status": "covered",
+      "title": "取消不回退此前年结；重入不重复提交"
+    },
+    {
+      "dimensions": [
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C04",
+      "notes": "本批7维核对；固定数量注明原版范围，扩展内容单独检验。不从单样本推及全族。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M04-COST",
+      "status": "covered",
+      "title": "年结完成允许边界存档后继续"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C05",
+      "notes": "测试读离线字段契约与手工记录，不读原版字节；只证明导入绑定中文+2A/+0D且英文+22/+0A不影响结果。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M04-COST",
+      "status": "covered",
+      "title": "中文1B326人物+2Ah与酒馆+0Dh，不套英文偏移"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C06",
+      "notes": "保留稳定编号，不删除、不重排。",
+      "reason": "本号为“其他休息/设施/脚本成本待展开”占位，已按action-time.json逐项拆分为C08..C19，不再承载独立断言。",
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M04-COST",
+      "status": "not_applicable",
+      "title": "其他休息/设施/脚本成本及取消分支待后续完整展开"
+    },
+    {
+      "dimensions": [
+        3,
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C07",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#年结人物：1B326",
+      "status": "covered",
+      "title": "单独人物年结只改年龄，不改日历和任意随机域；只有既有调度事件"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C08",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v1/actions/action-time.json#dos-en:action-time:building:00..11",
+      "status": "covered",
+      "title": "12类建筑开放统一R3+2（2..4tick），入口只抽一次且先于剧情/默认设施"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C09",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/city/rules.json#MOD05:CITY:RETURN:CLOSED",
+      "status": "covered",
+      "title": "关闭/无入口成本0：不抽随机、不下移、不执行事件与服务，显示关闭文案"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C10",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v1/actions/action-time.json#dos-en:action-time:lodge-check-in",
+      "status": "covered",
+      "title": "中文旅馆selector2就寝：设置就寝位后父层推进至72，日结后起点24"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C11",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:BUILDING-COST:03",
+      "status": "covered",
+      "title": "港口设施出航与拒绝出航都保留同一入口成本"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C12",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v1/actions/action-time.json#dos-en:action-time:lodge-menu-repeat",
+      "status": "covered",
+      "title": "设施内子菜单反复进出共用一次入口成本（Gossip/Info循环，就寝退出）"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C13",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v1/actions/action-time.json#dos-en:action-time:city-return",
+      "status": "covered",
+      "title": "回调取消/失败不退款：成本在返回父层后加到运行tick"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C14",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:DEPARTURE-TO-SEA",
+      "status": "covered",
+      "title": "出港：城市父层先消费港口成本再交付海上，随后海上一步+1"
+    },
+    {
+      "dimensions": [
+        1,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C15",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v1/actions/action-time.json#dos-en:action-time:sea-step、sea-pause",
+      "status": "covered",
+      "title": "海上一步成本1tick；菜单本身与忽略输入不推进，取消输入仍完成父层一步"
+    },
+    {
+      "dimensions": [
+        1,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C16",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v1/actions/action-time.json#dos-en:action-time:city-return（行走零成本）",
+      "status": "covered",
+      "title": "城市行走、碰撞、闲置不按步消耗游戏时间"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C17",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v1/actions/action-time.json#dos-en:action-time:special-loop-clock",
+      "status": "covered",
+      "title": "海战直接时间写者：完整10×4序位才+1，与SEA_STEP分开计"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C18",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:BUILDING-COST（loadF0 suppresses rest）",
+      "status": "covered",
+      "title": "F0加载：已抽成本不回滚随机但不加到日历，抑制就寝和后续日处理"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M04-COST-C19",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/time-catalog/dos-v1/actions/action-time.json#dos-en:action-time:supply-port-harbor",
+      "status": "covered",
+      "title": "补给港100..129沿用Harbor入口成本，仅出航/补给/改名三项、无就寝"
+    }
+  ],
+  "family": "ACC-M04-COST"
+}

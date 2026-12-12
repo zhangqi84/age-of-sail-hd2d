@@ -1,0 +1,97 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "公爵府：若昂的母亲接待",
+      "speaker": {
+        "face": 19,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:0000724A"
+    },
+    {
+      "cue": "text",
+      "note": "皮耶特要告诉她最想知道的事",
+      "speaker": {
+        "face": 4,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000072F2"
+    },
+    {
+      "cue": "text",
+      "note": "法布利斯现身作证",
+      "speaker": {
+        "face": 22,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000073F7"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa1_7",
+      "note": "伪国“神圣王国”与密林要塞（与若昂线共用）",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 22,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00007565"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "米格尔因发现要塞被灭口",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 4,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000076A9"
+    },
+    {
+      "cue": "text",
+      "note": "卡特琳娜握紧佩剑，问马丁内斯在哪",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:0000773F"
+    },
+    {
+      "cue": "text",
+      "note": "出海",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000077EF"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR2:000025AB",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

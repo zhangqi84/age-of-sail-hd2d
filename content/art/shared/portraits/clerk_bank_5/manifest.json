@@ -1,0 +1,118 @@
+{
+  "entity_key": "modern:clerk:bank:5",
+  "slug": "clerk_bank_5",
+  "facility": "bank",
+  "tileset_group": 5,
+  "spec": "docs/art/facilities.md",
+  "source": {
+    "file": "art_source/facilities/20261022_g456/raw/clerk_bank_5_a_s12132.png",
+    "sha256": "f978794220bf0fadf33ff63fda721b19043741cdd462d6dc039e0b1704a802f9",
+    "size": [
+      1024,
+      1024
+    ],
+    "path_basis": "repository_root",
+    "generation_record": "art_source/facilities/20261022_g456/raw/clerk_bank_5_a_s12132.json"
+  },
+  "generator": {
+    "model": "qwen-image-2.1-UC-fp8.safetensors",
+    "seed": 12132,
+    "workflow": "qwen21_t2i.api.json",
+    "comfyui": "0.38.0"
+  },
+  "alpha_cleanup": "Alpha <8 置 0，≥192 置 255，中间保留",
+  "gaze": "image-left",
+  "source_flipped_horizontally": false,
+  "horizontal_flip_allowed": false,
+  "asymmetric_accessories": true,
+  "path_basis": "manifest_directory",
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "sha256": "c153cf5b94ee8fc8ac0b96ed9f872a303315d8f2de390b1fcb635907516d4c93",
+      "canvas": [
+        512,
+        512
+      ],
+      "format": "RGBA PNG",
+      "transform": {
+        "trimmed_source_box": [
+          44,
+          27,
+          964,
+          1024
+        ],
+        "uniform_scale_nominal": 0.5055165496489469,
+        "resized_size": [
+          465,
+          504
+        ],
+        "destination_offset": [
+          23,
+          4
+        ],
+        "resampling": "Pillow LANCZOS"
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "content_bottom_y": 508
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "format": "RGBA PNG",
+      "sha256": "691f9a5bd7387ab12d62d350575d33927cfbae76567931163293328e3473b9bb",
+      "alpha_bbox": [
+        29,
+        7,
+        152,
+        152
+      ],
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          355,
+          12,
+          749,
+          406
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "mouth_px": [
+        60.2,
+        112.3
+      ],
+      "nose_px": [
+        48.1,
+        99.1
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        55.9,
+        81.3
+      ]
+    }
+  }
+}

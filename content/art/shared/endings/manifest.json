@@ -1,0 +1,1383 @@
+{
+  "spec": "docs/art/endings.md",
+  "path_basis": "manifest_directory",
+  "safe_area": {
+    "phone_visible_vertical": [
+      0.09,
+      0.91
+    ],
+    "push_pull_margin": 0.06,
+    "overlay_bottom": 0.28,
+    "note": "主体在纵向中间 82%；四周留 6% 推拉余量；底部 28% 被对话框或旁白覆盖，不放人脸"
+  },
+  "assets": {
+    "d_bg": {
+      "id": "D-BG",
+      "file": "d_bg.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "a835a77d8effa4334bb44b96afe4f673a2645208dd175facd1a3994251f173bf",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/d_bg_a_s20426.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "07ff8121839eac587b381e68c07211200a1425e7ed0e6d85e02acc56af9d6a78",
+        "generation_record": "art_source/endings/20261024_batch2/raw/d_bg_a_s20426.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20426,
+        "workflow": "qwen21_t2i.api.json"
+      },
+      "focus": [
+        0.3,
+        0.3,
+        0.4,
+        0.5
+      ]
+    },
+    "d_epilogue": {
+      "id": "D-EPILOGUE",
+      "file": "d_epilogue.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "81c9b7fbe614939301bd845903eac87daf7cc4842d73269c97634195599d71d5",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/d_epilogue_a_s20428.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "b39fc5a97cd3631e4503b531b4de5787072a57872c0ee0b5560b7b57944917a6",
+        "generation_record": "art_source/endings/20261024_batch2/raw/d_epilogue_a_s20428.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20428,
+        "workflow": "qwen21_t2i.api.json"
+      }
+    },
+    "e0_bg": {
+      "id": "E0-BG",
+      "file": "e0_bg.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "55b92ae52d5e8cfd2019f1bac3af2df147c30bad99226ce57325ee35da169949",
+      "source": {
+        "file": "art_source/endings/20261017_style_r1/raw/e0_bg_b_s1002.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "c3418de9d9ee5777e04a5012f17073a0482cfa853cd80589eb561a3210fe70cb",
+        "generation_record": "art_source/endings/20261017_style_r1/raw/e0_bg_b_s1002.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 1002,
+        "workflow": "qwen21_t2i.api.json"
+      }
+    },
+    "e0_climax": {
+      "id": "E0-CLIMAX",
+      "file": "e0_climax.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "f78c0bbe1c800461fd5f78928896480410527e0944804cd093b0e8cc4a0268ea",
+      "source": {
+        "file": "art_source/endings/20261017_style_r1/raw/e0_climax_a_s1101.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "d92231defee6eeb1bbb79ee56534f053ef291b0ab765646eae85cf7e0473ee9c",
+        "generation_record": "art_source/endings/20261017_style_r1/raw/e0_climax_a_s1101.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 1101,
+        "workflow": "qwen21_t2i.api.json"
+      }
+    },
+    "e0_epilogue": {
+      "id": "E0-EPILOGUE",
+      "file": "e0_epilogue.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "f636e7ce9a92292612f615bb1cab0468edbda122dc3cc54e48ac8de4d68b67b0",
+      "source": {
+        "file": "art_source/endings/20261017_style_r1/raw/e0_epilogue_a_s1201.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "6497fc173571f4707d2b5711f55717d341f52e3df0d465a59b654850987e6c41",
+        "generation_record": "art_source/endings/20261017_style_r1/raw/e0_epilogue_a_s1201.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 1201,
+        "workflow": "qwen21_t2i.api.json"
+      },
+      "focus": [
+        0.0,
+        0.15,
+        0.45,
+        0.45
+      ]
+    },
+    "e1_climax": {
+      "id": "E1-CLIMAX",
+      "file": "e1_climax.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "6e3e67fe16a84a90b798c959f10be0ce74d0887a3f53e40655b74edf6f27cde9",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e1_climax_b_s20401.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "ec102097001e0cce6703a158681d3c5f67e88150d0804605f21cf851f9792b43",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e1_climax_b_s20401.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20401,
+        "workflow": "qwen21_t2i.api.json"
+      },
+      "focus": [
+        0.5,
+        0.1,
+        0.35,
+        0.4
+      ]
+    },
+    "e1_epilogue": {
+      "id": "E1-EPILOGUE",
+      "file": "e1_epilogue.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "468bf38b3613b6dd0d928e7e3c531713ef61f8afa9980d1801b3957b313a2e47",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e1_epilogue_a_s20402.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "4c7908c7b740aa9ee3caba52a79ccc28ffc96e6a178c1b014d84bd40339ee1eb",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e1_epilogue_a_s20402.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20402,
+        "workflow": "qwen21_t2i.api.json"
+      }
+    },
+    "e2_bg": {
+      "id": "E2-BG",
+      "file": "e2_bg.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "8c468efc46671bc2bb21e5c4b17584d96259a80bff362f2dda13e3f611a56a02",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e2_bg_b_s20405.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "c1230e2dea14292dab8419666b237fb6ab6fb892712ccac39f4623a05b54941a",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e2_bg_b_s20405.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20405,
+        "workflow": "qwen21_t2i.api.json"
+      }
+    },
+    "e2_climax": {
+      "id": "E2-CLIMAX",
+      "file": "e2_climax.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "35a3962c234b7c5cdc921318eb61fc11a384aae12eb7578f746340ff6862fe36",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e2_climax_a_s20406.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "c29b27b53945d5bbc01a19acbb7ee810f5b8b6cc8e2ce268e54b590a82270531",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e2_climax_a_s20406.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20406,
+        "workflow": "qwen21_t2i.api.json"
+      }
+    },
+    "e2_epilogue": {
+      "id": "E2-EPILOGUE",
+      "file": "e2_epilogue.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "02c8c648ba84a67fadf94570649656b1b0826d2cc0b1f6ecfa096cbe6a152856",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e2_epilogue_b_s20409.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "d4f6bed5851cdbbdeac41cdbd733297624fd3456111f0cdca7676a15e2266733",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e2_epilogue_b_s20409.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20409,
+        "workflow": "qwen21_t2i.api.json"
+      },
+      "focus": [
+        0.6,
+        0.25,
+        0.3,
+        0.3
+      ]
+    },
+    "e3_bg": {
+      "id": "E3-BG",
+      "file": "e3_bg.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "87556dc47a0f14e67c3237f1b91e0b3089f5ea45acbef9dc357d08a41092118b",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e3_bg_a_s20410.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "3b07c5ac7848d2100b7185b59c821231beb481d859326a32bd81352eee7718f8",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e3_bg_a_s20410.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20410,
+        "workflow": "qwen21_t2i.api.json"
+      }
+    },
+    "e3_climax": {
+      "id": "E3-CLIMAX",
+      "file": "e3_climax.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "21fcb38641d2a27202b581a20fad937950c3a3310c44e0e56cc56a072aca8e06",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e3_climax_a_s20412.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "7177d2cedb1d8a3e1888bf7ee41c74727f0ce51c89b1489c406855c4768f6d48",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e3_climax_a_s20412.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20412,
+        "workflow": "qwen21_t2i.api.json"
+      },
+      "focus": [
+        0.4,
+        0.15,
+        0.4,
+        0.35
+      ]
+    },
+    "e3_epilogue": {
+      "id": "E3-EPILOGUE",
+      "file": "e3_epilogue.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "c6383a9015053fe30e5b9931ec5d93fd133e7cf209a0409370c8829cc69ef0bc",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e3_epilogue_g_s20454.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f17c5715424f458f43336982a607b115d8a894a61a661f0190e6fb663aee2902",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e3_epilogue_g_s20454.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20454,
+        "workflow": "qwen21_t2i.api.json"
+      }
+    },
+    "e4_bg": {
+      "id": "E4-BG",
+      "file": "e4_bg.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "d6acfd8604d1aeeec0410129f06ec1a57b1df66300556268e84be0194ecb6d45",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e4_bg_a_s20416.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "00421db163c249c377bbcc6387362fb6b63c4fafa7659d13c4534bc9710f1a2d",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e4_bg_a_s20416.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20416,
+        "workflow": "qwen21_t2i.api.json"
+      }
+    },
+    "e4_climax": {
+      "id": "E4-CLIMAX",
+      "file": "e4_climax.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "c4ed418783f3d20affc78704e2516e4efe58206e206bac0382a757bbf4203ada",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e4_climax_a_s20418.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "11aa5fd94a6af5a1cc7114252075e21e87ff65d02b8091b1dd95eafda36ccb9b",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e4_climax_a_s20418.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20418,
+        "workflow": "qwen21_t2i.api.json"
+      },
+      "focus": [
+        0.2,
+        0.4,
+        0.5,
+        0.4
+      ]
+    },
+    "e4_epilogue": {
+      "id": "E4-EPILOGUE",
+      "file": "e4_epilogue.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "5a6cfe7d905200e542ec6414f07f478c1928c611e216615d84893c5557e9f302",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e4_epilogue_b_s20421.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "a4c40bce865b8f9f4f9dfe5878b9842fdb02126105ddda107c6f21ff9fb7d629",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e4_epilogue_b_s20421.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20421,
+        "workflow": "qwen21_t2i.api.json"
+      }
+    },
+    "e5_climax": {
+      "id": "E5-CLIMAX",
+      "file": "e5_climax.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "41fe9d1db2b116bcb16dcb4857a739b2ef1d7ba132e8d03e0942d1b9e1311327",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e5_climax_f_s20457.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "c6fe24516efbc644a0f125e118641343481080d5e61043591732290916221143",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e5_climax_f_s20457.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20457,
+        "workflow": "qwen21_t2i.api.json"
+      },
+      "focus": [
+        0.2,
+        0.3,
+        0.4,
+        0.45
+      ]
+    },
+    "e5_epilogue": {
+      "id": "E5-EPILOGUE",
+      "file": "e5_epilogue.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "282b1036e5cf00d5fc3e99c993fbf0bcc64b90c80d1e3e6f5edfb1a0f81b124d",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e5_epilogue_a_s20424.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "01b518b6d625d098077884881251a4957d24798f441ed7def9cdd731422d3584",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e5_epilogue_a_s20424.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20424,
+        "workflow": "qwen21_t2i.api.json"
+      },
+      "focus": [
+        0.3,
+        0.5,
+        0.5,
+        0.45
+      ]
+    },
+    "h1": {
+      "id": "H1",
+      "file": "h1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "97a25bd20b7c05728629506417ee94d25d64e6eb24396bfaf7f02d01932e89aa",
+      "source": {
+        "file": "art_source/endings/20261017_style_r1/raw/h1_b_s1302.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f1382097047359b7763b187102d729811a2d90026e4f2ebc24041138883f8ac4",
+        "generation_record": "art_source/endings/20261017_style_r1/raw/h1_b_s1302.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 1302,
+        "workflow": "qwen21_t2i.api.json"
+      }
+    },
+    "h2": {
+      "id": "H2",
+      "file": "h2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "f77a6b797bc649cda9a074ef1331a63ae7585dc2f68bd199e3c3d09764c0cb25",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/h2_a_s20432.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f77c8a4e772260e4967adf1863143e5d87cb09e02e46d857b677f635a25c3c67",
+        "generation_record": "art_source/endings/20261024_batch2/raw/h2_a_s20432.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20432,
+        "workflow": "qwen21_t2i.api.json"
+      }
+    },
+    "h3": {
+      "id": "H3",
+      "file": "h3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "53ab6b8b8ab3c101390c5a6f20e4a5e5d860aafa3d5ab0e1ab12f9b3b87d51ff",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/h3_a_s20434.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "0b80a63044ccbf5995df5930c209555a0d69031454de35399e5f47d488fc7c90",
+        "generation_record": "art_source/endings/20261024_batch2/raw/h3_a_s20434.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20434,
+        "workflow": "qwen21_t2i.api.json"
+      },
+      "focus": [
+        0.0,
+        0.35,
+        1.0,
+        0.6
+      ]
+    },
+    "h4": {
+      "id": "H4",
+      "file": "h4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "86bb74d271d1fa4bdfc50364f1edc54fe56a55fd13b4babca136b8d06331a039",
+      "source": {
+        "file": "art_source/endings/20261130_h4_modern/raw/h4m_f_s45106.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "74a3ac848b4865c6eb81aceeafa25567e21f2de8e06e73810eac43c5d7ccb3dc",
+        "generation_record": "art_source/endings/20261130_h4_modern/raw/h4m_f_s45106.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 45106,
+        "workflow": "qwen21_t2i.api.json（编辑写法：图 1 准确底图、图 2 旧 h4 取画风）",
+        "job": "art_source/endings/20261130_h4_modern/h4_modern.json"
+      },
+      "base_map": {
+        "file": "art_source/endings/20261130_h4_modern/refs/world_ne50m_2560.png",
+        "source_data": "Natural Earth 50m land + lakes（公有领域，naturalearthdata.com；nvkelso/natural-earth-vector）",
+        "projection": "等距圆柱，经度 -169.5～190.5（中心 10.5°E），纬度 80°N～58°S",
+        "script": "art_source/endings/20261130_h4_modern/render_base.py"
+      },
+      "note": "用户 2026-11-30 定：按现代准确世界地图重画（候选 2，海面铺进云纹边），取代 2026-10-24 以 1507 年瓦尔德泽米勒地图改画的古地图版"
+    },
+    "r_epilogue": {
+      "id": "R-EPILOGUE",
+      "file": "r_epilogue.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "4af56ecbaf36f1f1b19db4bae87bd990cb661cdd2d181db2e2643387587c55fa",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/r_epilogue_a_s20430.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "9e09b5b21dd4ca2b48c15f38c7b2084c2738f673a76c742286f8e0b8d1587148",
+        "generation_record": "art_source/endings/20261024_batch2/raw/r_epilogue_a_s20430.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 20430,
+        "workflow": "qwen21_t2i.api.json"
+      }
+    },
+    "d_bg_83": {
+      "id": "D-BG-83",
+      "file": "d_bg_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "1723077f7589d1befd0857ea03f467f8e71e42df0a7db87edf8a155ff9aaf95a",
+      "wide_of": "d_bg",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/d_bg_a_s20426.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "07ff8121839eac587b381e68c07211200a1425e7ed0e6d85e02acc56af9d6a78",
+        "generation_record": "art_source/endings/20261024_batch2/raw/d_bg_a_s20426.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 28989,
+        "workflow": "qwen21_outpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "d_epilogue_83": {
+      "id": "D-EPILOGUE-83",
+      "file": "d_epilogue_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "93752b6c3da938242c592d7d2095ef2a1d4fdb934da3f86c785b9c926f318e68",
+      "wide_of": "d_epilogue",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/d_epilogue_a_s20428.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "b39fc5a97cd3631e4503b531b4de5787072a57872c0ee0b5560b7b57944917a6",
+        "generation_record": "art_source/endings/20261024_batch2/raw/d_epilogue_a_s20428.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 28910,
+        "workflow": "qwen21_inpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e0_bg_83": {
+      "id": "E0-BG-83",
+      "file": "e0_bg_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "b045b3595d69d97bb2ca68d6edb6e3cf9749302525dd4ea56cf76fcd6896904e",
+      "wide_of": "e0_bg",
+      "source": {
+        "file": "art_source/endings/20261017_style_r1/raw/e0_bg_b_s1002.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "c3418de9d9ee5777e04a5012f17073a0482cfa853cd80589eb561a3210fe70cb",
+        "generation_record": "art_source/endings/20261017_style_r1/raw/e0_bg_b_s1002.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 28913,
+        "workflow": "qwen21_inpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e0_climax_83": {
+      "id": "E0-CLIMAX-83",
+      "file": "e0_climax_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "16b0a94fd0ad1e809a2417a176e2dac2238933eb30ac7a67f9a99c6331d1d097",
+      "wide_of": "e0_climax",
+      "source": {
+        "file": "art_source/endings/20261017_style_r1/raw/e0_climax_a_s1101.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "d92231defee6eeb1bbb79ee56534f053ef291b0ab765646eae85cf7e0473ee9c",
+        "generation_record": "art_source/endings/20261017_style_r1/raw/e0_climax_a_s1101.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 28915,
+        "workflow": "qwen21_inpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e0_epilogue_83": {
+      "id": "E0-EPILOGUE-83",
+      "file": "e0_epilogue_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "ed326e9322fb4b944374fe379eff76865bd1e5963aa7a969c8f7c36837d4394f",
+      "wide_of": "e0_epilogue",
+      "source": {
+        "file": "art_source/endings/20261017_style_r1/raw/e0_epilogue_a_s1201.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "6497fc173571f4707d2b5711f55717d341f52e3df0d465a59b654850987e6c41",
+        "generation_record": "art_source/endings/20261017_style_r1/raw/e0_epilogue_a_s1201.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 28917,
+        "workflow": "qwen21_inpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e1_climax_83": {
+      "id": "E1-CLIMAX-83",
+      "file": "e1_climax_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "a0a2482407b36417ee1fa273e0234bcbb19f78e1cb6bd438035dd0f5e8dbd9bf",
+      "wide_of": "e1_climax",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e1_climax_b_s20401.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "ec102097001e0cce6703a158681d3c5f67e88150d0804605f21cf851f9792b43",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e1_climax_b_s20401.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 28904,
+        "workflow": "qwen21_inpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e1_epilogue_83": {
+      "id": "E1-EPILOGUE-83",
+      "file": "e1_epilogue_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "ed61441c27ff2c8ace4335acd9d109aa7fb0a94a8675b1a39a5db8a474a2bce4",
+      "wide_of": "e1_epilogue",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e1_epilogue_a_s20402.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "4c7908c7b740aa9ee3caba52a79ccc28ffc96e6a178c1b014d84bd40339ee1eb",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e1_epilogue_a_s20402.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 28992,
+        "workflow": "qwen21_outpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e2_bg_83": {
+      "id": "E2-BG-83",
+      "file": "e2_bg_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "db4ebed93fb2aa846b72612b392ec1fc3fdf2bd4773d4130ed61cf072c8fa085",
+      "wide_of": "e2_bg",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e2_bg_b_s20405.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "c1230e2dea14292dab8419666b237fb6ab6fb892712ccac39f4623a05b54941a",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e2_bg_b_s20405.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 29027,
+        "workflow": "qwen21_outpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e2_climax_83": {
+      "id": "E2-CLIMAX-83",
+      "file": "e2_climax_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "f3eaa9313c81ccd8fe600325377b71ffc148e20a252fc98ed26940fd7da4c5c5",
+      "wide_of": "e2_climax",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e2_climax_a_s20406.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "c29b27b53945d5bbc01a19acbb7ee810f5b8b6cc8e2ce268e54b590a82270531",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e2_climax_a_s20406.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 28923,
+        "workflow": "qwen21_inpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e2_epilogue_83": {
+      "id": "E2-EPILOGUE-83",
+      "file": "e2_epilogue_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "1ad54cdef710047f5c85c22977cb3528cecb433e5870d1c4f069ded0c6f83e96",
+      "wide_of": "e2_epilogue",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e2_epilogue_b_s20409.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "d4f6bed5851cdbbdeac41cdbd733297624fd3456111f0cdca7676a15e2266733",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e2_epilogue_b_s20409.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 28906,
+        "workflow": "qwen21_inpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 240,
+        "side_px": 960,
+        "canvas": [
+          4480,
+          1680
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e3_bg_83": {
+      "id": "E3-BG-83",
+      "file": "e3_bg_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "287667fa273fab04abb6e82d183a925b4a4e16f35c6a253b8d2a1cf5e7796e3e",
+      "wide_of": "e3_bg",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e3_bg_a_s20410.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "3b07c5ac7848d2100b7185b59c821231beb481d859326a32bd81352eee7718f8",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e3_bg_a_s20410.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 28995,
+        "workflow": "qwen21_outpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e3_climax_83": {
+      "id": "E3-CLIMAX-83",
+      "file": "e3_climax_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "2201c38933bb400eddcca8b929e8603c946ed917fbd7adc6ebebda46e73bd21e",
+      "wide_of": "e3_climax",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e3_climax_a_s20412.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "7177d2cedb1d8a3e1888bf7ee41c74727f0ce51c89b1489c406855c4768f6d48",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e3_climax_a_s20412.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 28926,
+        "workflow": "qwen21_inpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e3_epilogue_83": {
+      "id": "E3-EPILOGUE-83",
+      "file": "e3_epilogue_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "76bdabca48856b2917940b0e595133232f1f0f8827a4f9104eca283b9ef1a7d4",
+      "wide_of": "e3_epilogue",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e3_epilogue_g_s20454.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f17c5715424f458f43336982a607b115d8a894a61a661f0190e6fb663aee2902",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e3_epilogue_g_s20454.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 28962,
+        "workflow": "qwen21_inpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e4_bg_83": {
+      "id": "E4-BG-83",
+      "file": "e4_bg_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "13c94b620e9b197d1ea329e612a00ef9b85c81fcff3069f054412fc5f57b68d3",
+      "wide_of": "e4_bg",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e4_bg_a_s20416.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "00421db163c249c377bbcc6387362fb6b63c4fafa7659d13c4534bc9710f1a2d",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e4_bg_a_s20416.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 28998,
+        "workflow": "qwen21_outpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e4_climax_83": {
+      "id": "E4-CLIMAX-83",
+      "file": "e4_climax_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "322818983245e4b0125e684b672f16b634b0a9d515c27d272a09fafbdc3ec8f9",
+      "wide_of": "e4_climax",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e4_climax_a_s20418.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "11aa5fd94a6af5a1cc7114252075e21e87ff65d02b8091b1dd95eafda36ccb9b",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e4_climax_a_s20418.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 29001,
+        "workflow": "qwen21_outpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e4_epilogue_83": {
+      "id": "E4-EPILOGUE-83",
+      "file": "e4_epilogue_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "0bb11046ddee9400fa0b1af0fbb4f387bb898457ec51bca4f719bd859023e6fd",
+      "wide_of": "e4_epilogue",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e4_epilogue_b_s20421.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "a4c40bce865b8f9f4f9dfe5878b9842fdb02126105ddda107c6f21ff9fb7d629",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e4_epilogue_b_s20421.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 29029,
+        "workflow": "qwen21_outpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e5_climax_83": {
+      "id": "E5-CLIMAX-83",
+      "file": "e5_climax_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "8229c4020ccd123faab2e13d3ea6bbe3eeea3d4a46d5f51cb6c69d5ac9df0d7e",
+      "wide_of": "e5_climax",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e5_climax_f_s20457.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "c6fe24516efbc644a0f125e118641343481080d5e61043591732290916221143",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e5_climax_f_s20457.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 29013,
+        "workflow": "qwen21_outpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "e5_epilogue_83": {
+      "id": "E5-EPILOGUE-83",
+      "file": "e5_epilogue_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "3a58bd27f734782aebd77ae8dbdd281aa0a338785e3ad21c12f82f90f65ddd40",
+      "wide_of": "e5_epilogue",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/e5_epilogue_a_s20424.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "01b518b6d625d098077884881251a4957d24798f441ed7def9cdd731422d3584",
+        "generation_record": "art_source/endings/20261024_batch2/raw/e5_epilogue_a_s20424.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 29003,
+        "workflow": "qwen21_outpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "h1_83": {
+      "id": "H1-83",
+      "file": "h1_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "766794c849ab24b7aa7212cdf68d32ad99958c00db27daaf717d373d42bd69a2",
+      "wide_of": "h1",
+      "source": {
+        "file": "art_source/endings/20261017_style_r1/raw/h1_b_s1302.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f1382097047359b7763b187102d729811a2d90026e4f2ebc24041138883f8ac4",
+        "generation_record": "art_source/endings/20261017_style_r1/raw/h1_b_s1302.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 29005,
+        "workflow": "qwen21_outpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "h2_83": {
+      "id": "H2-83",
+      "file": "h2_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "04ec4c5a5707a6e229a9e20adeb9e1cfad365b4c8d2564fb4e2d5c4370b573a4",
+      "wide_of": "h2",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/h2_a_s20432.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f77c8a4e772260e4967adf1863143e5d87cb09e02e46d857b677f635a25c3c67",
+        "generation_record": "art_source/endings/20261024_batch2/raw/h2_a_s20432.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 29007,
+        "workflow": "qwen21_outpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "h3_83": {
+      "id": "H3-83",
+      "file": "h3_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "813ac29d5ae4063f3fe1a109117ed006dc77081b7214d0e89d970e912a758615",
+      "wide_of": "h3",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/h3_a_s20434.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "0b80a63044ccbf5995df5930c209555a0d69031454de35399e5f47d488fc7c90",
+        "generation_record": "art_source/endings/20261024_batch2/raw/h3_a_s20434.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 28944,
+        "workflow": "qwen21_inpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    },
+    "h4_83": {
+      "id": "H4-83",
+      "file": "h4_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "ddb6c9d8663b5c3fd99c0805aa44cfb247ae9e4f933948c08834e76ddcd847e9",
+      "wide_of": "h4",
+      "source": {
+        "file": "art_source/endings/20261130_h4_modern/raw/h4m_f_s45106.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "74a3ac848b4865c6eb81aceeafa25567e21f2de8e06e73810eac43c5d7ccb3dc",
+        "generation_record": "art_source/endings/20261130_h4_modern/raw/h4m_f_s45106.json"
+      },
+      "method": "原图居中裁 8:3（y 240～1200，含整条地图区）后 LANCZOS 放大到 3840×1440",
+      "record": "art_source/endings/20261130_h4_modern/h4_modern.json",
+      "base_map": {
+        "file": "art_source/endings/20261130_h4_modern/refs/world_ne50m_2560.png",
+        "source_data": "Natural Earth 50m land + lakes（公有领域，naturalearthdata.com；nvkelso/natural-earth-vector）",
+        "projection": "等距圆柱，经度 -169.5～190.5（中心 10.5°E），纬度 80°N～58°S",
+        "script": "art_source/endings/20261130_h4_modern/render_base.py"
+      },
+      "note": "用户 2026-11-30 定：按现代准确世界地图重画（候选 2，海面铺进云纹边），取代 2026-10-24 以 1507 年瓦尔德泽米勒地图改画的古地图版"
+    },
+    "r_epilogue_83": {
+      "id": "R-EPILOGUE-83",
+      "file": "r_epilogue_83.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "sha256": "f852d314a4fdac251c33ca428f34856ba4980d9a005fb09f74d354bfef735d68",
+      "wide_of": "r_epilogue",
+      "source": {
+        "file": "art_source/endings/20261024_batch2/raw/r_epilogue_a_s20430.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "9e09b5b21dd4ca2b48c15f38c7b2084c2738f673a76c742286f8e0b8d1587148",
+        "generation_record": "art_source/endings/20261024_batch2/raw/r_epilogue_a_s20430.json"
+      },
+      "method": "中心用源图原像素，上方补气口、左右扩画，接缝羽化与校色",
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 29010,
+        "workflow": "qwen21_outpaint.api.json"
+      },
+      "outpaint": {
+        "top_px": 200,
+        "side_px": 906,
+        "canvas": [
+          4372,
+          1640
+        ]
+      },
+      "record": "art_source/endings/20261115_83/pick_final.json"
+    }
+  },
+  "wide_note": "<编号>_83 为 8:3 宽幅版（3840×1440），结局遮幅之间的可见区用；原 16:9 图保留给画廊等处。focus 为无宽幅版时的取景焦点区 [x,y,w,h]（相对整张 0–1）。"
+}

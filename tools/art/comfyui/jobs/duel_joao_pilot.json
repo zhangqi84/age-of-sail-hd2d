@@ -1,0 +1,190 @@
+{
+  "_comment": "#284 单挑侧视试样（主导 2026-10-19：只做若昂 idle、attack_1、defend_1、hit、victory，与视频流程对比后由用户定流程）：Blender 侧视姿势底图（俯角 12°，面朝右）为参考图 1，若昂右向地图精灵为画风参考图 2、立绘为服装参考图 3；写法 A，同一种子 8720。只用项目自有素材。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "duel_joao_attack_1_00",
+      "params": {
+        "seed": 8720,
+        "prompt": "Convert image 1 into a pixel-art game sprite of the hero shown in images 2 and 3, drawn in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels), but larger and more detailed. Do not keep the 3D plastic look of image 1; keep exactly its pose (a powerful overhead downward sword slash (this frame of the swing)), the sword position, the facing direction toward the right of the image (side view), and its overall size and position. The hero is Joao: curly golden blond hair, blue eyes, a teal-blue doublet with gold buttons and trim over a white shirt, cream trousers, brown leather boots, a dark red sash, holding a steel rapier with a gold guard in his right hand; the outfit and colours must match images 2 and 3 exactly. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/duel_pilot/pose/attack_1/frame_000.png",
+          "art_source/hd2d/duel_pilot/style_joao_right.png",
+          "art_source/hd2d/duel_pilot/ref_joao_bust.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_joao_attack_1_01",
+      "params": {
+        "seed": 8720,
+        "prompt": "Convert image 1 into a pixel-art game sprite of the hero shown in images 2 and 3, drawn in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels), but larger and more detailed. Do not keep the 3D plastic look of image 1; keep exactly its pose (a powerful overhead downward sword slash (this frame of the swing)), the sword position, the facing direction toward the right of the image (side view), and its overall size and position. The hero is Joao: curly golden blond hair, blue eyes, a teal-blue doublet with gold buttons and trim over a white shirt, cream trousers, brown leather boots, a dark red sash, holding a steel rapier with a gold guard in his right hand; the outfit and colours must match images 2 and 3 exactly. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/duel_pilot/pose/attack_1/frame_001.png",
+          "art_source/hd2d/duel_pilot/style_joao_right.png",
+          "art_source/hd2d/duel_pilot/ref_joao_bust.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_joao_attack_1_02",
+      "params": {
+        "seed": 8720,
+        "prompt": "Convert image 1 into a pixel-art game sprite of the hero shown in images 2 and 3, drawn in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels), but larger and more detailed. Do not keep the 3D plastic look of image 1; keep exactly its pose (a powerful overhead downward sword slash (this frame of the swing)), the sword position, the facing direction toward the right of the image (side view), and its overall size and position. The hero is Joao: curly golden blond hair, blue eyes, a teal-blue doublet with gold buttons and trim over a white shirt, cream trousers, brown leather boots, a dark red sash, holding a steel rapier with a gold guard in his right hand; the outfit and colours must match images 2 and 3 exactly. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/duel_pilot/pose/attack_1/frame_002.png",
+          "art_source/hd2d/duel_pilot/style_joao_right.png",
+          "art_source/hd2d/duel_pilot/ref_joao_bust.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_joao_attack_1_03",
+      "params": {
+        "seed": 8720,
+        "prompt": "Convert image 1 into a pixel-art game sprite of the hero shown in images 2 and 3, drawn in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels), but larger and more detailed. Do not keep the 3D plastic look of image 1; keep exactly its pose (a powerful overhead downward sword slash (this frame of the swing)), the sword position, the facing direction toward the right of the image (side view), and its overall size and position. The hero is Joao: curly golden blond hair, blue eyes, a teal-blue doublet with gold buttons and trim over a white shirt, cream trousers, brown leather boots, a dark red sash, holding a steel rapier with a gold guard in his right hand; the outfit and colours must match images 2 and 3 exactly. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/duel_pilot/pose/attack_1/frame_003.png",
+          "art_source/hd2d/duel_pilot/style_joao_right.png",
+          "art_source/hd2d/duel_pilot/ref_joao_bust.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_joao_attack_1_04",
+      "params": {
+        "seed": 8720,
+        "prompt": "Convert image 1 into a pixel-art game sprite of the hero shown in images 2 and 3, drawn in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels), but larger and more detailed. Do not keep the 3D plastic look of image 1; keep exactly its pose (a powerful overhead downward sword slash (this frame of the swing)), the sword position, the facing direction toward the right of the image (side view), and its overall size and position. The hero is Joao: curly golden blond hair, blue eyes, a teal-blue doublet with gold buttons and trim over a white shirt, cream trousers, brown leather boots, a dark red sash, holding a steel rapier with a gold guard in his right hand; the outfit and colours must match images 2 and 3 exactly. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/duel_pilot/pose/attack_1/frame_004.png",
+          "art_source/hd2d/duel_pilot/style_joao_right.png",
+          "art_source/hd2d/duel_pilot/ref_joao_bust.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_joao_attack_1_05",
+      "params": {
+        "seed": 8720,
+        "prompt": "Convert image 1 into a pixel-art game sprite of the hero shown in images 2 and 3, drawn in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels), but larger and more detailed. Do not keep the 3D plastic look of image 1; keep exactly its pose (a powerful overhead downward sword slash (this frame of the swing)), the sword position, the facing direction toward the right of the image (side view), and its overall size and position. The hero is Joao: curly golden blond hair, blue eyes, a teal-blue doublet with gold buttons and trim over a white shirt, cream trousers, brown leather boots, a dark red sash, holding a steel rapier with a gold guard in his right hand; the outfit and colours must match images 2 and 3 exactly. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/duel_pilot/pose/attack_1/frame_005.png",
+          "art_source/hd2d/duel_pilot/style_joao_right.png",
+          "art_source/hd2d/duel_pilot/ref_joao_bust.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_joao_defend_1_00",
+      "params": {
+        "seed": 8720,
+        "prompt": "Convert image 1 into a pixel-art game sprite of the hero shown in images 2 and 3, drawn in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels), but larger and more detailed. Do not keep the 3D plastic look of image 1; keep exactly its pose (a parry, holding the sword across in front of the body to block), the sword position, the facing direction toward the right of the image (side view), and its overall size and position. The hero is Joao: curly golden blond hair, blue eyes, a teal-blue doublet with gold buttons and trim over a white shirt, cream trousers, brown leather boots, a dark red sash, holding a steel rapier with a gold guard in his right hand; the outfit and colours must match images 2 and 3 exactly. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/duel_pilot/pose/defend_1/frame_000.png",
+          "art_source/hd2d/duel_pilot/style_joao_right.png",
+          "art_source/hd2d/duel_pilot/ref_joao_bust.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_joao_defend_1_01",
+      "params": {
+        "seed": 8720,
+        "prompt": "Convert image 1 into a pixel-art game sprite of the hero shown in images 2 and 3, drawn in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels), but larger and more detailed. Do not keep the 3D plastic look of image 1; keep exactly its pose (a parry, holding the sword across in front of the body to block), the sword position, the facing direction toward the right of the image (side view), and its overall size and position. The hero is Joao: curly golden blond hair, blue eyes, a teal-blue doublet with gold buttons and trim over a white shirt, cream trousers, brown leather boots, a dark red sash, holding a steel rapier with a gold guard in his right hand; the outfit and colours must match images 2 and 3 exactly. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/duel_pilot/pose/defend_1/frame_001.png",
+          "art_source/hd2d/duel_pilot/style_joao_right.png",
+          "art_source/hd2d/duel_pilot/ref_joao_bust.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_joao_defend_1_02",
+      "params": {
+        "seed": 8720,
+        "prompt": "Convert image 1 into a pixel-art game sprite of the hero shown in images 2 and 3, drawn in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels), but larger and more detailed. Do not keep the 3D plastic look of image 1; keep exactly its pose (a parry, holding the sword across in front of the body to block), the sword position, the facing direction toward the right of the image (side view), and its overall size and position. The hero is Joao: curly golden blond hair, blue eyes, a teal-blue doublet with gold buttons and trim over a white shirt, cream trousers, brown leather boots, a dark red sash, holding a steel rapier with a gold guard in his right hand; the outfit and colours must match images 2 and 3 exactly. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/duel_pilot/pose/defend_1/frame_002.png",
+          "art_source/hd2d/duel_pilot/style_joao_right.png",
+          "art_source/hd2d/duel_pilot/ref_joao_bust.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_joao_defend_1_03",
+      "params": {
+        "seed": 8720,
+        "prompt": "Convert image 1 into a pixel-art game sprite of the hero shown in images 2 and 3, drawn in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels), but larger and more detailed. Do not keep the 3D plastic look of image 1; keep exactly its pose (a parry, holding the sword across in front of the body to block), the sword position, the facing direction toward the right of the image (side view), and its overall size and position. The hero is Joao: curly golden blond hair, blue eyes, a teal-blue doublet with gold buttons and trim over a white shirt, cream trousers, brown leather boots, a dark red sash, holding a steel rapier with a gold guard in his right hand; the outfit and colours must match images 2 and 3 exactly. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/duel_pilot/pose/defend_1/frame_003.png",
+          "art_source/hd2d/duel_pilot/style_joao_right.png",
+          "art_source/hd2d/duel_pilot/ref_joao_bust.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_joao_hit_00",
+      "params": {
+        "seed": 8720,
+        "prompt": "Convert image 1 into a pixel-art game sprite of the hero shown in images 2 and 3, drawn in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels), but larger and more detailed. Do not keep the 3D plastic look of image 1; keep exactly its pose (recoiling backward after being hit), the sword position, the facing direction toward the right of the image (side view), and its overall size and position. The hero is Joao: curly golden blond hair, blue eyes, a teal-blue doublet with gold buttons and trim over a white shirt, cream trousers, brown leather boots, a dark red sash, holding a steel rapier with a gold guard in his right hand; the outfit and colours must match images 2 and 3 exactly. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/duel_pilot/pose/hit/frame_000.png",
+          "art_source/hd2d/duel_pilot/style_joao_right.png",
+          "art_source/hd2d/duel_pilot/ref_joao_bust.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_joao_hit_01",
+      "params": {
+        "seed": 8720,
+        "prompt": "Convert image 1 into a pixel-art game sprite of the hero shown in images 2 and 3, drawn in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels), but larger and more detailed. Do not keep the 3D plastic look of image 1; keep exactly its pose (recoiling backward after being hit), the sword position, the facing direction toward the right of the image (side view), and its overall size and position. The hero is Joao: curly golden blond hair, blue eyes, a teal-blue doublet with gold buttons and trim over a white shirt, cream trousers, brown leather boots, a dark red sash, holding a steel rapier with a gold guard in his right hand; the outfit and colours must match images 2 and 3 exactly. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/duel_pilot/pose/hit/frame_001.png",
+          "art_source/hd2d/duel_pilot/style_joao_right.png",
+          "art_source/hd2d/duel_pilot/ref_joao_bust.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_joao_hit_02",
+      "params": {
+        "seed": 8720,
+        "prompt": "Convert image 1 into a pixel-art game sprite of the hero shown in images 2 and 3, drawn in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels), but larger and more detailed. Do not keep the 3D plastic look of image 1; keep exactly its pose (recoiling backward after being hit), the sword position, the facing direction toward the right of the image (side view), and its overall size and position. The hero is Joao: curly golden blond hair, blue eyes, a teal-blue doublet with gold buttons and trim over a white shirt, cream trousers, brown leather boots, a dark red sash, holding a steel rapier with a gold guard in his right hand; the outfit and colours must match images 2 and 3 exactly. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/duel_pilot/pose/hit/frame_002.png",
+          "art_source/hd2d/duel_pilot/style_joao_right.png",
+          "art_source/hd2d/duel_pilot/ref_joao_bust.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_joao_idle_00",
+      "params": {
+        "seed": 8720,
+        "prompt": "Convert image 1 into a pixel-art game sprite of the hero shown in images 2 and 3, drawn in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels), but larger and more detailed. Do not keep the 3D plastic look of image 1; keep exactly its pose (a ready fencing stance holding the sword forward), the sword position, the facing direction toward the right of the image (side view), and its overall size and position. The hero is Joao: curly golden blond hair, blue eyes, a teal-blue doublet with gold buttons and trim over a white shirt, cream trousers, brown leather boots, a dark red sash, holding a steel rapier with a gold guard in his right hand; the outfit and colours must match images 2 and 3 exactly. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/duel_pilot/pose/idle/frame_000.png",
+          "art_source/hd2d/duel_pilot/style_joao_right.png",
+          "art_source/hd2d/duel_pilot/ref_joao_bust.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_joao_victory_00",
+      "params": {
+        "seed": 8720,
+        "prompt": "Convert image 1 into a pixel-art game sprite of the hero shown in images 2 and 3, drawn in exactly the pixel-art style of image 2 (chibi JRPG sprite: large head, expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels), but larger and more detailed. Do not keep the 3D plastic look of image 1; keep exactly its pose (a victory pose with the sword raised high), the sword position, the facing direction toward the right of the image (side view), and its overall size and position. The hero is Joao: curly golden blond hair, blue eyes, a teal-blue doublet with gold buttons and trim over a white shirt, cream trousers, brown leather boots, a dark red sash, holding a steel rapier with a gold guard in his right hand; the outfit and colours must match images 2 and 3 exactly. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/duel_pilot/pose/victory/frame_000.png",
+          "art_source/hd2d/duel_pilot/style_joao_right.png",
+          "art_source/hd2d/duel_pilot/ref_joao_bust.png"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,296 @@
+{
+  "_comment": "HD-2D 城市 NPC（africa）：Blender 姿势底图 + 若昂画风参考，写法 A 重绘；名册 art_source/hd2d/npc/roster.json，生成脚本 art_source/hd2d/npc/gen_jobs.py。只用项目自有素材。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_africa__walker_a_idle_down_00",
+      "params": {
+        "seed": 9140,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century West African townsman: short black hair, a wrapped kente-style cloth in bright yellow, orange and green stripes draped over the body like a toga down to the shins, a bead necklace, leather sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_a/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_a_idle_left_00",
+      "params": {
+        "seed": 9140,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townsman: short black hair, a wrapped kente-style cloth in bright yellow, orange and green stripes draped over the body like a toga down to the shins, a bead necklace, leather sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_a/idle/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_a_idle_up_00",
+      "params": {
+        "seed": 9140,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century West African townsman: short black hair, a wrapped kente-style cloth in bright yellow, orange and green stripes draped over the body like a toga down to the shins, a bead necklace, leather sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_a/idle/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_a_walk_left_00",
+      "params": {
+        "seed": 9140,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townsman: short black hair, a wrapped kente-style cloth in bright yellow, orange and green stripes draped over the body like a toga down to the shins, a bead necklace, leather sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_a/walk/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_a_walk_left_01",
+      "params": {
+        "seed": 9140,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townsman: short black hair, a wrapped kente-style cloth in bright yellow, orange and green stripes draped over the body like a toga down to the shins, a bead necklace, leather sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_a/walk/left/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_a_walk_left_02",
+      "params": {
+        "seed": 9140,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townsman: short black hair, a wrapped kente-style cloth in bright yellow, orange and green stripes draped over the body like a toga down to the shins, a bead necklace, leather sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_a/walk/left/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_a_walk_left_03",
+      "params": {
+        "seed": 9140,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townsman: short black hair, a wrapped kente-style cloth in bright yellow, orange and green stripes draped over the body like a toga down to the shins, a bead necklace, leather sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_a/walk/left/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_a_walk_left_04",
+      "params": {
+        "seed": 9140,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townsman: short black hair, a wrapped kente-style cloth in bright yellow, orange and green stripes draped over the body like a toga down to the shins, a bead necklace, leather sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_a/walk/left/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_a_walk_left_05",
+      "params": {
+        "seed": 9140,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townsman: short black hair, a wrapped kente-style cloth in bright yellow, orange and green stripes draped over the body like a toga down to the shins, a bead necklace, leather sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_a/walk/left/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_a_walk_left_06",
+      "params": {
+        "seed": 9140,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townsman: short black hair, a wrapped kente-style cloth in bright yellow, orange and green stripes draped over the body like a toga down to the shins, a bead necklace, leather sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_a/walk/left/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_a_walk_left_07",
+      "params": {
+        "seed": 9140,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townsman: short black hair, a wrapped kente-style cloth in bright yellow, orange and green stripes draped over the body like a toga down to the shins, a bead necklace, leather sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_a/walk/left/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_b_idle_down_00",
+      "params": {
+        "seed": 9141,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century West African townswoman: a tall wrapped yellow head wrap, a long wrap dress with blue and white batik patterns down to the ankles, colourful bead necklaces and bracelets, sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_b/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_b_idle_left_00",
+      "params": {
+        "seed": 9141,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townswoman: a tall wrapped yellow head wrap, a long wrap dress with blue and white batik patterns down to the ankles, colourful bead necklaces and bracelets, sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_b/idle/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_b_idle_up_00",
+      "params": {
+        "seed": 9141,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century West African townswoman: a tall wrapped yellow head wrap, a long wrap dress with blue and white batik patterns down to the ankles, colourful bead necklaces and bracelets, sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_b/idle/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_b_walk_left_00",
+      "params": {
+        "seed": 9141,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townswoman: a tall wrapped yellow head wrap, a long wrap dress with blue and white batik patterns down to the ankles, colourful bead necklaces and bracelets, sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_b/walk/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_b_walk_left_01",
+      "params": {
+        "seed": 9141,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townswoman: a tall wrapped yellow head wrap, a long wrap dress with blue and white batik patterns down to the ankles, colourful bead necklaces and bracelets, sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_b/walk/left/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_b_walk_left_02",
+      "params": {
+        "seed": 9141,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townswoman: a tall wrapped yellow head wrap, a long wrap dress with blue and white batik patterns down to the ankles, colourful bead necklaces and bracelets, sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_b/walk/left/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_b_walk_left_03",
+      "params": {
+        "seed": 9141,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townswoman: a tall wrapped yellow head wrap, a long wrap dress with blue and white batik patterns down to the ankles, colourful bead necklaces and bracelets, sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_b/walk/left/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_b_walk_left_04",
+      "params": {
+        "seed": 9141,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townswoman: a tall wrapped yellow head wrap, a long wrap dress with blue and white batik patterns down to the ankles, colourful bead necklaces and bracelets, sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_b/walk/left/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_b_walk_left_05",
+      "params": {
+        "seed": 9141,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townswoman: a tall wrapped yellow head wrap, a long wrap dress with blue and white batik patterns down to the ankles, colourful bead necklaces and bracelets, sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_b/walk/left/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_b_walk_left_06",
+      "params": {
+        "seed": 9141,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townswoman: a tall wrapped yellow head wrap, a long wrap dress with blue and white batik patterns down to the ankles, colourful bead necklaces and bracelets, sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_b/walk/left/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__walker_b_walk_left_07",
+      "params": {
+        "seed": 9141,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century West African townswoman: a tall wrapped yellow head wrap, a long wrap dress with blue and white batik patterns down to the ankles, colourful bead necklaces and bracelets, sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/walker_b/walk/left/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__stand_0_idle_down_00",
+      "params": {
+        "seed": 9142,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Swahili coast merchant: a short black beard, an embroidered round kofia cap, a long white kanzu robe to the ankles, an open dark green embroidered coat, holding a small bag of goods, a shrewd friendly face. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/stand_0/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__stand_1_idle_down_00",
+      "params": {
+        "seed": 9143,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century African coastal sailor: shaved head, a loose off-white cotton shirt with rolled sleeves, a striped orange sash, loose light trousers rolled to the knees, bare feet, a muscular build. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/stand_1/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__guard_idle_down_00",
+      "params": {
+        "seed": 9144,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Kongo royal guard: shaved head with a red feather headband, a red and brown woven tunic, a leopard-skin sash, beads, holding a tall spear and a small woven shield, a stern face. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/guard/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_africa__stand_3_idle_down_00",
+      "params": {
+        "seed": 9145,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is an elderly West African village elder: short white hair and white beard, a long cream robe with a brown patterned stole, many bead necklaces, holding a carved wooden staff, a wise calm face. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/africa/stand_3/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    }
+  ]
+}

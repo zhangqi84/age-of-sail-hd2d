@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="sans-serif">
+<!-- 单挑卡牌界面线框·乙版（用户 2026-11-02 选定，效果图 local/duel-cards/mockups/duel_cards_b.png）；1920×1080 设计坐标，非成品 -->
+<rect x="0" y="0" width="1920" height="1080" fill="#9DB7CC"/>
+<rect x="0" y="330" width="1920" height="260" fill="#8A6A3E"/>
+<polygon points="0,560 1920,560 1920,1080 0,1080" fill="#C9B08A"/>
+<text x="40" y="370" font-size="20" fill="#fff">场景层不变：侧视甲板（栏杆、桅杆、索具），两人站 ±1.2 米</text>
+
+<!-- 顶部长框：两端圆头像 + 余额条 + 名字属性 -->
+<rect x="300" y="16" width="1320" height="136" rx="6" fill="#3B2416" stroke="#E8C478" stroke-width="4"/>
+<circle cx="382" cy="84" r="50" fill="#5A3A26" stroke="#E8C478" stroke-width="4"/>
+<text x="382" y="90" font-size="16" fill="#F0E2C4" text-anchor="middle">我方头像</text>
+<circle cx="1538" cy="84" r="50" fill="#5A3A26" stroke="#E8C478" stroke-width="4"/>
+<text x="1538" y="90" font-size="16" fill="#F0E2C4" text-anchor="middle">对手头像</text>
+<rect x="462" y="42" width="996" height="44" fill="#2A1A10" stroke="#E8C478" stroke-width="2"/>
+<rect x="464" y="44" width="556" height="40" fill="#D6B24E"/>
+<rect x="1020" y="44" width="38" height="40" fill="#E8A080"/>
+<rect x="1058" y="44" width="398" height="40" fill="#B83A30"/>
+<line x1="960" y1="38" x2="960" y2="90" stroke="#F0E2C4" stroke-width="3"/>
+<rect x="964" y="48" width="56" height="32" fill="#2A1A10" opacity="0.6"/>
+<text x="992" y="72" font-size="22" fill="#F3D27A" text-anchor="middle">112</text>
+<text x="462" y="122" font-size="20" fill="#F0E2C4">若昂·法雷尔 攻势 62 · 防御 30 · 横斩系</text>
+<text x="1458" y="122" font-size="20" fill="#F0E2C4" text-anchor="end">对手名 攻势 58 · 防御 34 · 劈刺系</text>
+<text x="960" y="146" font-size="14" fill="#BEAC8C" text-anchor="middle">余额条：左金右红，中线 100，余额数字随推进点移动；浅色段为残影</text>
+
+<!-- 回合牌 -->
+<rect x="532" y="168" width="336" height="46" rx="4" fill="#3B2416" stroke="#E8C478" stroke-width="3"/>
+<text x="632" y="200" font-size="24" fill="#F0E2C4" text-anchor="middle">第 3 回合</text>
+<line x1="704" y1="176" x2="704" y2="206" stroke="#E8C478" stroke-width="2"/>
+<text x="780" y="200" font-size="22" fill="#E8C478" text-anchor="middle">白热 +20%</text>
+
+<!-- 对手意图面板 -->
+<rect x="1024" y="180" width="396" height="160" fill="#2A1A10" stroke="#8A6A3E" stroke-width="6"/>
+<rect x="1040" y="196" width="364" height="128" fill="none" stroke="#E8C478" stroke-width="2"/>
+<text x="1056" y="226" font-size="18" fill="#BEAC8C">对手名的意图</text>
+<line x1="1056" y1="238" x2="1388" y2="238" stroke="#8A6A3E" stroke-width="2"/>
+<rect x="1056" y="252" width="28" height="28" fill="#8A3E3E"/>
+<text x="1098" y="274" font-size="22" fill="#F0E2C4">出招 横斩</text>
+<text x="1388" y="274" font-size="22" fill="#F0B070" text-anchor="end">推进 42–44</text>
+<rect x="1056" y="294" width="28" height="28" fill="#3E5C8A"/>
+<text x="1098" y="316" font-size="22" fill="#F0E2C4">架势 化解</text>
+<text x="1388" y="316" font-size="22" fill="#A8E0A0" text-anchor="end">克劈刺：会反震</text>
+<polygon points="1208,340 1232,340 1220,356" fill="#8A6A3E"/>
+<text x="1430" y="216" font-size="14" fill="#3B2416">尖角指向对手头顶（跟随）</text>
+
+<!-- 人物 -->
+<rect x="620" y="390" width="150" height="320" fill="#2E5C8A" stroke="#fff" stroke-width="3" opacity="0.85"/>
+<text x="695" y="560" font-size="18" fill="#fff" text-anchor="middle">玩家</text>
+<rect x="1150" y="390" width="150" height="320" fill="#8A3E3E" stroke="#fff" stroke-width="3" opacity="0.85"/>
+<text x="1225" y="560" font-size="18" fill="#fff" text-anchor="middle">对手</text>
+
+<!-- 左下：体势与连斩小牌 -->
+<rect x="42" y="744" width="436" height="108" fill="#3B2416" stroke="#8A6A3E" stroke-width="4"/>
+<rect x="56" y="756" width="408" height="84" fill="none" stroke="#E8C478" stroke-width="2"/>
+<text x="70" y="786" font-size="20" fill="#F0E2C4">体势：轻（下一招 ×1）</text>
+<text x="70" y="826" font-size="20" fill="#F3D27A">连斩就绪：接横斩 ×1.5</text>
+
+<!-- 抽牌堆、气宝珠 -->
+<rect x="42" y="874" width="114" height="150" rx="6" fill="#5A3A26" stroke="#3B2416" stroke-width="4"/>
+<rect x="48" y="980" width="102" height="38" fill="#2A1A10"/>
+<text x="99" y="1006" font-size="20" fill="#F0E2C4" text-anchor="middle">抽牌 6</text>
+<circle cx="300" cy="960" r="68" fill="#2A1A10" stroke="#C9A24A" stroke-width="10"/>
+<text x="300" y="976" font-size="44" fill="#F3D27A" text-anchor="middle">2/3</text>
+<text x="300" y="1058" font-size="14" fill="#3B2416" text-anchor="middle">气宝珠（外圈小珠表示每点气）</text>
+
+<!-- 扇形手牌 -->
+<g transform="rotate(-10 700 940)"><rect x="610" y="815" width="180" height="250" rx="10" fill="#F2E6CC" stroke="#9A5A3A" stroke-width="6"/><circle cx="636" cy="840" r="16" fill="#5A3A8A"/><text x="636" y="846" font-size="18" fill="#fff" text-anchor="middle">1</text><rect x="626" y="860" width="148" height="84" fill="#3B2416"/><text x="700" y="984" font-size="24" fill="#3B2416" text-anchor="middle">劈刺</text><text x="700" y="1020" font-size="26" fill="#B83A30" text-anchor="middle">5</text><text x="700" y="1046" font-size="16" fill="#B83A30" text-anchor="middle">被克制</text></g>
+<g transform="rotate(3 970 915)"><rect x="880" y="790" width="180" height="250" rx="10" fill="#F2E6CC" stroke="#9A5A3A" stroke-width="6"/><circle cx="906" cy="815" r="16" fill="#5A3A8A"/><text x="906" y="821" font-size="18" fill="#fff" text-anchor="middle">2</text><rect x="896" y="835" width="148" height="70" fill="#3B2416"/><text x="970" y="930" font-size="24" fill="#3B2416" text-anchor="middle">力劈</text><text x="970" y="966" font-size="28" fill="#3B2416" text-anchor="middle">30</text><text x="970" y="992" font-size="16" fill="#8A6A3E" text-anchor="middle">重击</text></g>
+<g transform="rotate(7 1100 920)"><rect x="1010" y="795" width="180" height="250" rx="10" fill="#F2E6CC" stroke="#3E7A70" stroke-width="6"/><circle cx="1036" cy="820" r="16" fill="#5A3A8A"/><text x="1036" y="826" font-size="18" fill="#fff" text-anchor="middle">1</text><rect x="1026" y="840" width="148" height="84" fill="#3B2416"/><text x="1100" y="960" font-size="24" fill="#3B2416" text-anchor="middle">闪躲</text><text x="1100" y="992" font-size="18" fill="#3E7A70" text-anchor="middle">克横斩</text></g>
+<g transform="rotate(12 1240 930)"><rect x="1150" y="805" width="180" height="250" rx="10" fill="#F2E6CC" stroke="#C9A24A" stroke-width="6"/><circle cx="1176" cy="830" r="16" fill="#5A3A8A"/><text x="1176" y="836" font-size="18" fill="#fff" text-anchor="middle">1</text><rect x="1166" y="850" width="148" height="84" fill="#3B2416"/><text x="1240" y="970" font-size="24" fill="#3B2416" text-anchor="middle">佯攻</text><text x="1240" y="1002" font-size="16" fill="#3B2416" text-anchor="middle">横斩→力劈</text></g>
+<g><rect x="736" y="756" width="180" height="250" rx="10" fill="#F2E6CC" stroke="#E8C478" stroke-width="8"/><circle cx="762" cy="780" r="16" fill="#5A3A8A"/><text x="762" y="786" font-size="18" fill="#fff" text-anchor="middle">1</text><rect x="752" y="800" width="148" height="84" fill="#3B2416"/><text x="826" y="910" font-size="24" fill="#3B2416" text-anchor="middle">横斩</text><text x="826" y="946" font-size="30" fill="#3B2416" text-anchor="middle">23</text><text x="826" y="972" font-size="16" fill="#8A6A3E" text-anchor="middle">连斩 ×1.5</text></g>
+<text x="960" y="1074" font-size="14" fill="#3B2416" text-anchor="middle">扇形手牌：每张绕自身中心转 −10° 到 +12°，下沿略呈弧形；选中的牌转正、上浮约 40、金描边、移到最上层；包边：攻红铜、守青铜、技鎏金</text>
+
+<!-- 结束回合、弃牌堆 -->
+<rect x="1562" y="772" width="296" height="76" fill="#3B2416" stroke="#8A6A3E" stroke-width="4"/>
+<text x="1710" y="822" font-size="28" fill="#F0E2C4" text-anchor="middle">结束回合</text>
+<rect x="1772" y="874" width="114" height="150" rx="6" fill="#5A3A26" stroke="#3B2416" stroke-width="4"/>
+<rect x="1778" y="980" width="102" height="38" fill="#2A1A10"/>
+<text x="1829" y="1006" font-size="20" fill="#F0E2C4" text-anchor="middle">弃牌 3</text>
+</svg>

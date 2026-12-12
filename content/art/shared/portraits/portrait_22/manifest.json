@@ -1,0 +1,195 @@
+{
+  "spec": "docs/art/characters.md",
+  "entity_key": "original:portrait:22",
+  "slug": "portrait_22",
+  "name": "法布利斯·法雷尔",
+  "original_kao": 22,
+  "path_basis": "manifest_directory",
+  "source_batch": "20261018_batch2",
+  "status": "user_accepted",
+  "art_specification_pass": null,
+  "user_visual_acceptance": true,
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "source_modified": true,
+  "processing": "Only alpha<=4 normalized to0, recorded crop and proportional Lanczos contain; raw generation retained unchanged, no anatomical painting.",
+  "source": {
+    "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_22/source_1024.png",
+    "sha256": "c791781918683cf9815bdbb8479632dc54dfce26ad248babc7c4bf6fea4e082e",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "raw_generation_source": {
+    "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_22/portrait_22_batch2a_native_b.png",
+    "sha256": "c528e54da7617518062e1366bdfabd1ff6acc6888a02812dfcd854a3c336d4bc",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "generator": {
+    "model": "qwen-image-2.1-UC-fp8.safetensors",
+    "version": "Qwen-image-2.1 UC fp8",
+    "comfyui_version": "0.38.0",
+    "seed": 7722,
+    "steps": 40,
+    "cfg": 1,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "workflow": "qwen21_t2i.api.json",
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Fabrice Farell, Joao's elderly grandfather, a long-imprisoned veteran adventurer. An old weathered man with a broad bony face, deep forehead lines, thick eyebrows, swept-back greying dark hair, full grizzled beard and long chin beard, tired but alert deep-set eyes. Worn patched grey-brown linen shirt and faded sleeveless earth-brown jerkin with simple cloth ties, no ornament or uniform. Full opaque dark trousers. His gaunt old hands rest naturally at his sides. No chains or visible wounds. One distinct adult character in a1024square transparent image. Medium-distance THREE-QUARTER LENGTH from complete top of head to BOTH UPPER THIGHS; the entire waist and hips fully visible, opaque trousers covering all visible legs. Complete head near y=12percent, waist y=62percent, hips by y=85percent, silhouette inside x15-85percent and y6-94percent. Natural anatomically clear five-finger hands. Refined semi-realistic film-anime face volume and three-tone shading consistent with the accepted Joao portrait, not flat clipart. No scene, floor, ground shadow, letters, watermark or border. An alpha channel and a transparent background.",
+    "references": []
+  },
+  "generation_records": {
+    "intent": {
+      "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_22/portrait_22_batch2a_native_b.intent.json",
+      "sha256": "a2920a7ec9940a3e6754656d730f61fcb6ef59df057a8ab1d68aed74303dc6d9"
+    },
+    "result": {
+      "file": "../../../../../art_source/story/20261018_batch2/production/native_candidates_v1/portrait_22/portrait_22_batch2a_native_b.result.json",
+      "sha256": "d830ab61cd9e56b65f69d74e1b15dfa6a2af863c6d2136d3d9594e40552c0daf"
+    }
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "e8794527571168d32fdc9a4d834820de60ecbfbf0518883c5d68ceedcccb1213",
+      "alpha_bbox": [
+        127,
+        4,
+        384,
+        508
+      ],
+      "transform": {
+        "alpha_bbox_in_input_crop": [
+          8,
+          13,
+          513,
+          1004
+        ],
+        "scaled_size": [
+          257,
+          504
+        ],
+        "scale_x_ratio": [
+          257,
+          505
+        ],
+        "scale_y_ratio": [
+          504,
+          991
+        ],
+        "destination_offset": [
+          127,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "input_crop_box_original_pixels": [
+          220,
+          20,
+          740,
+          1024
+        ]
+      },
+      "canvas": [
+        512,
+        512
+      ],
+      "format": "RGBA PNG",
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "face_center_px": [
+        264.1514851485149,
+        73.67507568113017
+      ],
+      "eyes_px": [
+        275.60198019801976,
+        52.06054490413724
+      ],
+      "face_in_upper_third": true
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "c99d9225cc893bc74b7a9fb0c941446a355f9be5c771d33fb4845dd3abbbf7f7",
+      "alpha_bbox": [
+        4,
+        19,
+        133,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          392,
+          -28,
+          663,
+          242
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "format": "RGBA PNG",
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "mouth_px": [
+        98.9,
+        104.4
+      ],
+      "nose_px": [
+        104.7,
+        92.5
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        98.2,
+        73.2
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "90d90dda33a5d140c32ff2809c3d6fb6977a88ec468f1fc1111325d95207296e",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "visual_risks": [
+    "老年面容和破衣已体现，实际年龄/发须特征与边缘待评审"
+  ],
+  "user_acceptance": {
+    "date": "2026-10-20",
+    "source": "用户在剧情2a返工会话中通过选择题验收（2026-10-20），对照原版头像"
+  }
+}

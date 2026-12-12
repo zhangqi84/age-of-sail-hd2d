@@ -1,0 +1,42 @@
+{
+  "$comment": "局部关系草案；依据 Issue #9 的6186265587裁决。不是完整人物或初态校验器。",
+  "$defs": {
+    "person_fleet_link": {
+      "description": "保留原FE与FF的比较语义；FLEET引用存在性另由状态级校验器检查。",
+      "oneOf": [
+        {
+          "properties": {
+            "fleet_link": {
+              "const": "fleet"
+            },
+            "fleet_uid": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        },
+        {
+          "properties": {
+            "fleet_link": {
+              "enum": [
+                "none",
+                "reserved_fe",
+                "dangling"
+              ]
+            },
+            "fleet_uid": {
+              "const": -1
+            }
+          }
+        }
+      ],
+      "required": [
+        "fleet_link",
+        "fleet_uid"
+      ],
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/person_fleet_link",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

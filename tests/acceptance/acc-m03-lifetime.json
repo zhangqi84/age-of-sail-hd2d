@@ -1,0 +1,209 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        2,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C01",
+      "notes": "真实数据测试需NEWKOUKAI2_DATA，未设置时pending。范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v6/fleet-four-overlay.json；docs/mod03-cross-module-reuse-handoff.md#四个舰队位",
+      "status": "covered",
+      "title": "舰队0C的0100位：70条模板中第1..58条置位，0008/0400/1000全零"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C02",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v6/fleet-four-overlay.json",
+      "status": "covered",
+      "title": "视区重置保留0100清其余三位；整字4000/6000选目标与NPC重置清0100"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C03",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v6/fleet-four-overlay.json",
+      "status": "covered",
+      "title": "四舰队位16种组合存档往返保持原值，不按未知位清零"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C04",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v6/fleet-four-overlay.json",
+      "status": "covered",
+      "title": "合法游标0..3投影；越界游标诊断并返回-1，不套普通域"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        6,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C05",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/lifecycle/shared-bank-lifecycle.json#shared_P_and_V、version_difference",
+      "status": "covered",
+      "title": "共享槽P/V同一存储：引用复制、数值覆盖原引用、存读保留"
+    },
+    {
+      "dimensions": [
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C06",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/lifecycle/shared-bank-lifecycle.json#entry_effects",
+      "status": "covered",
+      "title": "普通入口只清V63，不整体清bank"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C07",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/lifecycle/shared-bank-lifecycle.json#F0/F1",
+      "status": "covered",
+      "title": "F0先于F1；F1只清4字节旗标（32位），WORD槽保留"
+    },
+    {
+      "dimensions": [
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C08",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/lifecycle/binding-lifecycle-ledger.json",
+      "status": "covered",
+      "title": "绑定只捕获实体一次；后续变量变化不重绑，不可改捕获实体类别"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C09",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/lifecycle/persistent-and-runtime-ownership.json#colony-scratch",
+      "status": "covered",
+      "title": "type18 COLONY缓冲下一次载入替换旧引用内容，读档不恢复临时区"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C10",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/lifecycle/name-pointer-46-cells.json",
+      "status": "covered",
+      "title": "type19名称指针单元需显式加载后才能当字符串使用"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "oracle:tests/oracles/app/new_game.json",
+      "id": "ACC-M03-LIFETIME-C11",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/lifecycle/normal-newgame-and-reset-order.json#normal_commit_order",
+      "status": "covered",
+      "title": "模板→正常新游戏：保留模板日期，按十步顺序写运气、港口、发现物与视野130格"
+    },
+    {
+      "dimensions": [
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C12",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/mod03-gap-closure-handoff.md#二手船缓存",
+      "status": "covered",
+      "title": "二手船缓存3条：命中移前不消费随机，满时插前并淘汰最久未访问记录"
+    },
+    {
+      "dimensions": [
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C13",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/state/object-identity-contract.json",
+      "status": "covered",
+      "title": "uid分配器递增；重复uid、过小next_uid拒绝"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C14",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/state/object-identity-contract.json",
+      "status": "covered",
+      "title": "FF空槽不分配身份，库存跟随逻辑槽，待交付船保留"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C15",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/lifecycle/persistent-and-runtime-ownership.json#derived-player-fleet",
+      "status": "covered",
+      "title": "当前玩家舰队由人物字段派生，不固定为第0舰队；读档后重新派生"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C16",
+      "notes": "#321：VoyageLogEntry有名字段模型，GameState.voyage_log 0..48条；新游戏清空（1BB90），存档随主体往返，v3→v4迁移补空列表且幂等；tests/unit/test_voyage_log.gd、tests/flows/test_voyage_log.gd。",
+      "source": "exports/state-catalog/dos-v1/lifecycle/persistent-and-runtime-ownership.json#auxiliary.reused_slot_contract",
+      "status": "covered",
+      "title": "far附属768字节区：48×16槽复用，满时左移47槽插末槽"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M03-LIFETIME-C17",
+      "notes": "不适用维度单列。",
+      "reason": "槽、旗标和缓存的生命周期由流程入口/F0/F1/读档驱动，没有时间规则；保存时日期复制归ACC-M04-CLOCK与M12。",
+      "source": "exports/state-catalog/dos-v1/lifecycle/shared-bank-lifecycle.json",
+      "status": "not_applicable",
+      "title": "生命周期与模拟时间、宿主计时"
+    }
+  ],
+  "family": "ACC-M03-LIFETIME"
+}

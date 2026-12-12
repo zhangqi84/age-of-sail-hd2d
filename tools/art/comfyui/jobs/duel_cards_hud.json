@@ -1,0 +1,90 @@
+{
+  "_comment": "单挑卡牌界面件（气宝珠、推进数圆章、余额条），与整卡生成同一套渲染，种子 25600 起（#246）。由 art_source/ui/hd2d/duel_cards/make_jobs_hud.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "hud_gem_a",
+      "params": {
+        "seed": 25600,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single large round cost gem for a high-end trading card game, the same style as the cost gem on a Hearthstone-like card: glossy deep purple enamel cabochon with a soft highlight, set in a polished silver-brass ring with a fine bevel. Empty face with nothing written on it, isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "hud_gem_b",
+      "params": {
+        "seed": 25601,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single large round cost gem for a high-end trading card game, the same style as the cost gem on a Hearthstone-like card: glossy deep purple enamel cabochon with a soft highlight, set in a polished silver-brass ring with a fine bevel. Empty face with nothing written on it, isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "hud_gem_c",
+      "params": {
+        "seed": 25602,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single large round cost gem for a high-end trading card game, the same style as the cost gem on a Hearthstone-like card: glossy deep purple enamel cabochon with a soft highlight, set in a polished silver-brass ring with a fine bevel. Empty face with nothing written on it, isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "hud_medal_a",
+      "params": {
+        "seed": 25603,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round number medallion from a high-end trading card game card: a dark smoky glass disc with a subtle inner shadow, framed by an ornate bronze bezel with four small spiked flourishes, aged copper and bronze metal with engraved filigree. Empty face with nothing written on it, isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "hud_medal_b",
+      "params": {
+        "seed": 25604,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round number medallion from a high-end trading card game card: a dark smoky glass disc with a subtle inner shadow, framed by an ornate bronze bezel with four small spiked flourishes, aged copper and bronze metal with engraved filigree. Empty face with nothing written on it, isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "hud_medal_c",
+      "params": {
+        "seed": 25605,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "A single round number medallion from a high-end trading card game card: a dark smoky glass disc with a subtle inner shadow, framed by an ornate bronze bezel with four small spiked flourishes, aged copper and bronze metal with engraved filigree. Empty face with nothing written on it, isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "hud_bar_a",
+      "params": {
+        "seed": 25606,
+        "width": 1792,
+        "height": 384,
+        "prompt": "A single long horizontal tug-of-war gauge for a 16th-century Age of Sail card game UI, the same ornate metal craftsmanship as a Hearthstone-like card frame: a dark walnut wood bar inside a polished brass frame with engraved filigree and small rivets, the left part of the channel filled with glowing molten gold, the right part filled with deep crimson, a brass center marker notch, an embossed anchor medallion cap at the left end and a pennant flag medallion cap at the right end, isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "hud_bar_b",
+      "params": {
+        "seed": 25607,
+        "width": 1792,
+        "height": 384,
+        "prompt": "A single long horizontal tug-of-war gauge for a 16th-century Age of Sail card game UI, the same ornate metal craftsmanship as a Hearthstone-like card frame: a dark walnut wood bar inside a polished brass frame with engraved filigree and small rivets, the left part of the channel filled with glowing molten gold, the right part filled with deep crimson, a brass center marker notch, an embossed anchor medallion cap at the left end and a pennant flag medallion cap at the right end, isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "hud_bar_c",
+      "params": {
+        "seed": 25608,
+        "width": 1792,
+        "height": 384,
+        "prompt": "A single long horizontal tug-of-war gauge for a 16th-century Age of Sail card game UI, the same ornate metal craftsmanship as a Hearthstone-like card frame: a dark walnut wood bar inside a polished brass frame with engraved filigree and small rivets, the left part of the channel filled with glowing molten gold, the right part filled with deep crimson, a brass center marker notch, an embossed anchor medallion cap at the left end and a pennant flag medallion cap at the right end, isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "oracle:tests/oracles/economy/bank.json",
+      "id": "ACC-M06-BANK-C01",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#MOD06:DOS-EN:FACILITY:08:COMMAND:00",
+      "status": "covered",
+      "title": "存款：现金≤1000拒(100)、H≥10000拒(101)、H<0拒(102)；上限min(cash,1000000-B)；提交写非负商余"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "oracle:tests/oracles/economy/bank.json",
+      "id": "ACC-M06-BANK-C02",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#MOD06:DOS-EN:FACILITY:08:COMMAND:01",
+      "status": "covered",
+      "title": "取款：B<1拒、现金>599999900拒；cash+q>600000000整笔拒(109)，两个阈值不同"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/economy/bank.json",
+      "id": "ACC-M06-BANK-C03",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。资格被拒后流程返回 OK、回到设施菜单：合同未写返回点，按现行行为，待研究核对（#152）。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#MOD06:DOS-EN:FACILITY:08:COMMAND:02",
+      "status": "covered",
+      "title": "借款：B>0拒(111)、H≤-100·rank²-10拒(113)、现金≥1000000显示112但不拒；上限10000·rank²+B+1000；负整百存L=100"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "oracle:tests/oracles/economy/bank.json",
+      "id": "ACC-M06-BANK-C04",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#MOD06:DOS-EN:FACILITY:08:COMMAND:03",
+      "status": "covered",
+      "title": "还款：B≥0拒(118)；上限min(cash,-B)；清零写H=0,L=0，余债提示117"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-BANK-C05",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#Deposit..Repay cancel",
+      "status": "covered",
+      "title": "四命令金额取消/零输入不改现金，保留非规范H/L编码"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-BANK-C06",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#MOD06:DOS-EN:FACILITY:08:COMMAND:02 writes",
+      "status": "covered",
+      "title": "等值债务的两种H/L编码借款资格不同，不统一规范化"
+    },
+    {
+      "dimensions": [
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-BANK-C07",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#rng none；commands.csv#return",
+      "status": "covered",
+      "title": "银行四命令提交不抽随机、不推进模拟日历"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-BANK-C08",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#MOD06:DOS-EN:FACILITY:08:COMMAND:02",
+      "status": "covered",
+      "title": "非规范负整百债务存档读档后保持H=-10/L=100并继续拒借"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-BANK-C09",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/modules/economy.md#M3-E apply_world_bank",
+      "status": "covered",
+      "title": "月结银行写回：hundreds限s16、remainder限0..255，越界拒写且不改现金"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-BANK-C10",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#Repay arithmetic monthly normalization",
+      "status": "covered",
+      "title": "月结港口与银行：余数丢弃、银行整百、旧季许可证清除（与命令内编码规则不同）"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-BANK-C11",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#MOD06:DOS-EN:FACILITY:05:COMMAND:02",
+      "status": "covered",
+      "title": "王宫资助金：aid=0拒；预计现金>600000000拒并保留aid；恰等于接受；现金+=1000·aid后清零，有符号低32位比较"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-BANK-C12",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#MOD06:DOS-EN:FACILITY:05:COMMAND:02",
+      "status": "covered",
+      "title": "王宫资助显示等待中读档：旧/新状态都不付款；提示金额按千"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "oracle:tests/oracles/world/nation_vectors.json",
+      "id": "ACC-M06-BANK-C13",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#Gold arithmetic monthly source",
+      "status": "covered",
+      "title": "月度资助：友好≥130按trunc(X/3000)增长后封顶100、<70清零、中间不变，中文字节回绕先于封顶"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-BANK-C14",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#guild.countryinfo",
+      "status": "covered",
+      "title": "国家情报：名单取消/确认否(87)/现金<100(163)均不扣；扣100后显示取消不退款不重算"
+    },
+    {
+      "dimensions": [
+        4,
+        5,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-BANK-C15",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。2026-11-16 起情报正文改为 A3 会-07 国家情报卡（定稿帧 07，DEC-MODERNIZE），用例改核卡上的缓存利润；88/853、89 照旧在卡后念。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/services/services-contracts.json#guild.countryinfo data",
+      "status": "covered",
+      "title": "国家情报完整显示：读月结缓存利润，目标国88/无目标853、港口89，不抽随机不推进日历"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-BANK-C16",
+      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "dk2-rebuild/docs/mod06-final-handoff.md#月利润",
+      "status": "covered",
+      "title": "月利润：欧洲只计一次，海盗均值有符号后按无符号字存储"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-BANK-C17",
+      "notes": "势力状况后半按中文2F0B1/2F1E7实现（test_palace_power.gd）：每页7行、地域收益除数B244、工业300阈值与东非/东方航路链；国书与免税证见C21–C32。",
+      "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#palace_child_interfaces",
+      "status": "covered",
+      "title": "王宫MENU55子接口：地区觐见、国书、免税证"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M06-BANK-C18",
+      "notes": "不适用维度单列。",
+      "reason": "设施/经济业务不读取宿主计时器；宿主计时只在K13呈现层（ACC-M13-INPUT/ACC-X-DEVICE）。模拟时间维度由同族其他用例核验。",
+      "source": "dk2-rebuild/docs/mod06-final-handoff.md",
+      "status": "not_applicable",
+      "title": "宿主计时器维度"
+    },
+    {
+      "id": "ACC-M06-BANK-C19",
+      "title": "最后空槽授予及袋满拒绝",
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅覆盖所列合成向量及中文静态合同；不是王宫全玩法或自然历史验收。"
+    },
+    {
+      "id": "ACC-M06-BANK-C20",
+      "title": "纯规则入口存在",
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅覆盖所列合成向量及中文静态合同；不是王宫全玩法或自然历史验收。"
+    },
+    {
+      "id": "ACC-M06-BANK-C21",
+      "title": "三声望门分别失败及无符号相等边界",
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅覆盖所列合成向量及中文静态合同；不是王宫全玩法或自然历史验收。"
+    },
+    {
+      "id": "ACC-M06-BANK-C22",
+      "title": "发行国取当前港及MENU55国籍禁用门",
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅覆盖所列合成向量及中文静态合同；不是王宫全玩法或自然历史验收。"
+    },
+    {
+      "id": "ACC-M06-BANK-C23",
+      "title": "私掠成功原消息顺序、不扣款且完成回环",
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅覆盖所列合成向量及中文静态合同；不是王宫全玩法或自然历史验收。"
+    },
+    {
+      "id": "ACC-M06-BANK-C24",
+      "title": "私掠已持有/袋满/声望失败不写状态",
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅覆盖所列合成向量及中文静态合同；不是王宫全玩法或自然历史验收。"
+    },
+    {
+      "id": "ACC-M06-BANK-C25",
+      "title": "免税爵位价格及signed资金低WORD比较",
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅覆盖所列合成向量及中文静态合同；不是王宫全玩法或自然历史验收。"
+    },
+    {
+      "id": "ACC-M06-BANK-C26",
+      "title": "免税付费和免费授予",
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅覆盖所列合成向量及中文静态合同；不是王宫全玩法或自然历史验收。"
+    },
+    {
+      "id": "ACC-M06-BANK-C27",
+      "title": "免税两次确认取消与资金不足不授予",
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅覆盖所列合成向量及中文静态合同；不是王宫全玩法或自然历史验收。"
+    },
+    {
+      "id": "ACC-M06-BANK-C28",
+      "title": "势力八行地域列表及选后占位",
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅覆盖所列合成向量及中文静态合同；不是王宫全玩法或自然历史验收。"
+    },
+    {
+      "id": "ACC-M06-BANK-C29",
+      "title": "任务ready只在true时进入MENU55",
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅覆盖所列合成向量及中文静态合同；不是王宫全玩法或自然历史验收。"
+    },
+    {
+      "id": "ACC-M06-BANK-C30",
+      "title": "换档后不向旧状态授予",
+      "dimensions": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅覆盖所列合成向量及中文静态合同；不是王宫全玩法或自然历史验收。"
+    },
+    {
+      "id": "ACC-M06-BANK-C31",
+      "title": "银行业务、完整势力窗口及王宫其他业务整合",
+      "dimensions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M06-BANK",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "合成夹具：同一局先银行存款再进王宫势力窗口选势力后取消，现金/银行只因存款改变，王宫查看不动现金、银行、持有物、日历与三随机源。势力选择后语义单列C33。"
+    },
+    {
+      "id": "ACC-M06-BANK-C32",
+      "title": "MENU55的choose等待消费R100，其余随机流不变",
+      "dimensions": [
+        1,
+        4,
+        6
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "三单位choose等待的固定序列向量；正文与规则不额外取随机。"
+    },
+    {
+      "id": "ACC-M06-BANK-C33",
+      "title": "王宫势力窗口选择势力后的真实语义",
+      "dimensions": [
+        1,
+        3,
+        6
+      ],
+      "source": "docs/validation/m5-b-palace.md",
+      "expect_source": "contract",
+      "status": "blocked",
+      "reason": "研究未发布势力选择后的后续显示与效果，实现只诊断后返回MENU55（占位）；缺口记在#152，研究补证前不能映射测试。",
+      "notes": "C28只覆盖八行列表与占位返回。"
+    }
+  ],
+  "family": "ACC-M06-BANK"
+}

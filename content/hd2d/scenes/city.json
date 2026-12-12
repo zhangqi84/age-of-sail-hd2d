@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "note": "城市场景描述。默认游玩镜头按 #338 定稿：16:9 下横向 14 格、纵向约 8 格，主角居中，俯角 44°（规格 40–48°），视野角 24°（竖直）；距离 18.5 米由 2×18.5×tan(12°)×16/9 ≈ 14 米得出。2026-10-25 用户对比《歧路旅人》后选定城市镜头 D 档（hd2d.md §5）：俯角、视野不变，距离拉到 27 米（一屏约 8 个人高、横向约 20 格），人物帧减半为 32 像素/米（tools/hd2d/halve_city_sprites.py），720p 低档每个贴图像素仍占约 1.18 个屏幕像素；移轴按距离缩放（post.tilt_reference_distance 18.5）：强度 2.0 × 18.5/27 ≈ 1.37，模糊相对物体大小与原镜头一致；焦带 0.16 × 27/18.5 ≈ 0.23（上限 0.3），拉远后多看到的建筑留在焦带里。人物帧四周留 1 像素透明边（画布 66×66）。camera.snap_focus 为假：透视镜头焦点不按 1/64 米取整（取整时画面按 2、1、1 像素节奏跳着平移，走路一顿一顿；P0 用户试玩“走路地图闪烁”，线 1 逐帧录像核对后关掉）。camera.sprite_pixels_per_meter 为人物贴图密度（#556）：舞台据此保证镜头焦点处每个贴图像素至少占 1 个 3D 渲染像素，3D 渲染高度不低于 2×27×tan(12°)×32 ≈ 368 像素；低档 0.6 缩放在窗口高度不足约 613 像素时自动抬高（最高 1.0），否则最近邻采样丢描边、轮廓闪动。cell_meters：一个逻辑格的米数（1 格 = 1 米，hd2d.md §5）。sprites：城市人物（hd2d-character-walk.md，2026-10-24 D1、D4）——cast_shadow 人物真投影（E2），unlit_mix 不受光原色的份额（E7，夜晚调色见光照预设 sprite_tint），contact_shadow 脚下淡椭圆接触影（E1），lean 俯角补偿（stretch 竖直按 1/cos(俯角) 拉伸主绘制、影子按原高，off 不补偿；2026-10-25 用户批准 stretch）。shadow：阳光阴影的 bias、normal_bias、blur（E2 调参，截图核对后定）。post.sprite_sharp：人物不受移轴模糊（用户 2026-10-25 选定），只按人物贴图的不透明像素免模糊，背景照常模糊。",
+  "cell_meters": 1.0,
+  "camera": {"projection": "perspective", "pitch_degrees": 44.0, "yaw_degrees": 0.0, "fov_degrees": 24.0, "distance": 27.0, "pixels_per_meter": 64.0, "snap_focus": false, "sprite_pixels_per_meter": 32.0},
+  "post": {"enabled": true, "tilt_shift": true, "tilt_strength": 2.0, "focus_band": 0.16, "tilt_reference_distance": 18.5, "sprite_sharp": true, "glow_intensity": 0.55, "glow_bloom": 0.0, "native_dof": false},
+  "fog": {"enabled": true, "density": 0.0025, "sky_affect": 0.0},
+  "sprites": {"cast_shadow": true, "unlit_mix": 0.3, "lean": "stretch", "contact_shadow": {"width_m": 0.8, "depth_m": 0.4, "opacity": 0.28}},
+  "shadow": {"bias": 0.1, "normal_bias": 2.0, "blur": 2.0}
+}

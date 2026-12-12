@@ -1,0 +1,35 @@
+{
+  "_comment": "HD-2D 海战海岸绘制图 mediterranean/east（docs/art/hd2d-battle-coast-paintings.md），以版式引导图为图 1 编辑重绘，种子 20940 起（#246）。由 art_source/hd2d/battle_coast/make_jobs.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "coast_mediterranean_east_a_r4",
+      "params": {
+        "seed": 20940,
+        "width": 2048,
+        "height": 2176,
+        "refs": [
+          "art_source/hd2d/battle_coast/guides/mediterranean_east_oblique.png",
+          "art_source/hd2d/battle_coast/refs/ref_mockup_r4_town.png"
+        ],
+        "prompt": "Edit image 1. Image 1 is a colour layout map; image 2 shows the wanted camera angle and the volume of the houses and cliffs. Repaint image 1 as a sunny Mediterranean coast in the 16th century: on the left clear turquoise shallow sea over pale sand and rocks, white foam along a rocky limestone shore with small coves and pebble beaches; on the pale limestone cliff top and terraces a scattered small town of white-walled houses with red terracotta tile roofs, olive groves and garden walls; to the right dense green hillside forest of Mediterranean pines and holm oaks, and at the far right a hazier distant slope of woods and small meadows, painted with the same detail, seen from the SOUTH looking NORTH at a 34 degree downward angle in orthographic projection (no perspective shrinking, no vanishing point), exactly like the town in image 2: every house shows its white south-facing wall with door and windows below its red tile roof, the wall about half of the house's height in the picture; the rocky shore shows a cliff face with real height; rocks and trees are three-dimensional with shadows falling to the lower right. Keep EXACTLY the positions and widths of every colour band of image 1 and keep each house where its block is, at the same size. No horizon, no sky, no clouds, no ships, no boats, no people, no grid lines, no hexagons, no text, no frame. A hand-PAINTED illustration, not a photograph: highly detailed painted aerial view in the style of a premium HD-2D strategy game map, rich saturated natural colours, crisp painterly detail, sunlight from the upper left with soft shadows falling to the lower right."
+      }
+    },
+    {
+      "id": "coast_mediterranean_east_b_r4",
+      "params": {
+        "seed": 20941,
+        "width": 2048,
+        "height": 2176,
+        "refs": [
+          "art_source/hd2d/battle_coast/guides/mediterranean_east_oblique.png",
+          "art_source/hd2d/battle_coast/refs/ref_mockup_r4_town.png"
+        ],
+        "prompt": "Edit image 1. Image 1 is a colour layout map; image 2 shows the wanted camera angle and the volume of the houses and cliffs. Repaint image 1 as a sunny Mediterranean coast in the 16th century: on the left clear turquoise shallow sea over pale sand and rocks, white foam along a rocky limestone shore with small coves and pebble beaches; on the pale limestone cliff top and terraces a scattered small town of white-walled houses with red terracotta tile roofs, olive groves and garden walls; to the right dense green hillside forest of Mediterranean pines and holm oaks, and at the far right a hazier distant slope of woods and small meadows, painted with the same detail, seen from the SOUTH looking NORTH at a 34 degree downward angle in orthographic projection (no perspective shrinking, no vanishing point), exactly like the town in image 2: every house shows its white south-facing wall with door and windows below its red tile roof, the wall about half of the house's height in the picture; the rocky shore shows a cliff face with real height; rocks and trees are three-dimensional with shadows falling to the lower right. Keep EXACTLY the positions and widths of every colour band of image 1 and keep each house where its block is, at the same size. No horizon, no sky, no clouds, no ships, no boats, no people, no grid lines, no hexagons, no text, no frame. A hand-PAINTED illustration, not a photograph: highly detailed painted aerial view in the style of a premium HD-2D strategy game map, rich saturated natural colours, crisp painterly detail, sunlight from the upper left with soft shadows falling to the lower right."
+      }
+    }
+  ]
+}

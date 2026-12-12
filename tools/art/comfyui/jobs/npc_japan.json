@@ -1,0 +1,296 @@
+{
+  "_comment": "HD-2D 城市 NPC（japan）：Blender 姿势底图 + 若昂画风参考，写法 A 重绘；名册 art_source/hd2d/npc/roster.json，生成脚本 art_source/hd2d/npc/gen_jobs.py。只用项目自有素材。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_japan__walker_a_idle_down_00",
+      "params": {
+        "seed": 9170,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a Sengoku-era Japanese townsman: black hair in a chonmage topknot, a dark indigo kimono to the shins with a light grey obi sash, white tabi socks and straw zori sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_a/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_a_idle_left_00",
+      "params": {
+        "seed": 9170,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townsman: black hair in a chonmage topknot, a dark indigo kimono to the shins with a light grey obi sash, white tabi socks and straw zori sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_a/idle/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_a_idle_up_00",
+      "params": {
+        "seed": 9170,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a Sengoku-era Japanese townsman: black hair in a chonmage topknot, a dark indigo kimono to the shins with a light grey obi sash, white tabi socks and straw zori sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_a/idle/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_a_walk_left_00",
+      "params": {
+        "seed": 9170,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townsman: black hair in a chonmage topknot, a dark indigo kimono to the shins with a light grey obi sash, white tabi socks and straw zori sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_a/walk/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_a_walk_left_01",
+      "params": {
+        "seed": 9170,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townsman: black hair in a chonmage topknot, a dark indigo kimono to the shins with a light grey obi sash, white tabi socks and straw zori sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_a/walk/left/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_a_walk_left_02",
+      "params": {
+        "seed": 9170,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townsman: black hair in a chonmage topknot, a dark indigo kimono to the shins with a light grey obi sash, white tabi socks and straw zori sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_a/walk/left/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_a_walk_left_03",
+      "params": {
+        "seed": 9170,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townsman: black hair in a chonmage topknot, a dark indigo kimono to the shins with a light grey obi sash, white tabi socks and straw zori sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_a/walk/left/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_a_walk_left_04",
+      "params": {
+        "seed": 9170,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townsman: black hair in a chonmage topknot, a dark indigo kimono to the shins with a light grey obi sash, white tabi socks and straw zori sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_a/walk/left/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_a_walk_left_05",
+      "params": {
+        "seed": 9170,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townsman: black hair in a chonmage topknot, a dark indigo kimono to the shins with a light grey obi sash, white tabi socks and straw zori sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_a/walk/left/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_a_walk_left_06",
+      "params": {
+        "seed": 9170,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townsman: black hair in a chonmage topknot, a dark indigo kimono to the shins with a light grey obi sash, white tabi socks and straw zori sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_a/walk/left/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_a_walk_left_07",
+      "params": {
+        "seed": 9170,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townsman: black hair in a chonmage topknot, a dark indigo kimono to the shins with a light grey obi sash, white tabi socks and straw zori sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_a/walk/left/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_b_idle_down_00",
+      "params": {
+        "seed": 9171,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a Sengoku-era Japanese townswoman: black hair tied in a long low ponytail, a pink patterned kosode kimono to the ankles with a dark red obi sash, white tabi socks, straw sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_b/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_b_idle_left_00",
+      "params": {
+        "seed": 9171,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townswoman: black hair tied in a long low ponytail, a pink patterned kosode kimono to the ankles with a dark red obi sash, white tabi socks, straw sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_b/idle/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_b_idle_up_00",
+      "params": {
+        "seed": 9171,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a Sengoku-era Japanese townswoman: black hair tied in a long low ponytail, a pink patterned kosode kimono to the ankles with a dark red obi sash, white tabi socks, straw sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_b/idle/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_b_walk_left_00",
+      "params": {
+        "seed": 9171,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townswoman: black hair tied in a long low ponytail, a pink patterned kosode kimono to the ankles with a dark red obi sash, white tabi socks, straw sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_b/walk/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_b_walk_left_01",
+      "params": {
+        "seed": 9171,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townswoman: black hair tied in a long low ponytail, a pink patterned kosode kimono to the ankles with a dark red obi sash, white tabi socks, straw sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_b/walk/left/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_b_walk_left_02",
+      "params": {
+        "seed": 9171,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townswoman: black hair tied in a long low ponytail, a pink patterned kosode kimono to the ankles with a dark red obi sash, white tabi socks, straw sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_b/walk/left/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_b_walk_left_03",
+      "params": {
+        "seed": 9171,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townswoman: black hair tied in a long low ponytail, a pink patterned kosode kimono to the ankles with a dark red obi sash, white tabi socks, straw sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_b/walk/left/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_b_walk_left_04",
+      "params": {
+        "seed": 9171,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townswoman: black hair tied in a long low ponytail, a pink patterned kosode kimono to the ankles with a dark red obi sash, white tabi socks, straw sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_b/walk/left/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_b_walk_left_05",
+      "params": {
+        "seed": 9171,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townswoman: black hair tied in a long low ponytail, a pink patterned kosode kimono to the ankles with a dark red obi sash, white tabi socks, straw sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_b/walk/left/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_b_walk_left_06",
+      "params": {
+        "seed": 9171,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townswoman: black hair tied in a long low ponytail, a pink patterned kosode kimono to the ankles with a dark red obi sash, white tabi socks, straw sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_b/walk/left/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__walker_b_walk_left_07",
+      "params": {
+        "seed": 9171,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a Sengoku-era Japanese townswoman: black hair tied in a long low ponytail, a pink patterned kosode kimono to the ankles with a dark red obi sash, white tabi socks, straw sandals. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/walker_b/walk/left/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__stand_0_idle_down_00",
+      "params": {
+        "seed": 9172,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a Sengoku-era Japanese merchant of Sakai: a chonmage topknot, a brown kimono with a black haori jacket, holding an abacus, a polite smiling face. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/stand_0/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__stand_1_idle_down_00",
+      "params": {
+        "seed": 9173,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a Sengoku-era Japanese sailor: a white tenugui cloth tied around the head, a short indigo happi jacket, a white fundoshi-style wrap with short indigo trousers, bare legs, straw sandals, a muscular tanned build. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/stand_1/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__guard_idle_down_00",
+      "params": {
+        "seed": 9174,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a Sengoku-era Japanese ashigaru foot soldier: a black conical jingasa helmet, simple dark lacquered chest armour over a dark kimono, short trousers with shin guards, straw sandals, holding a long yari spear upright, a stern face. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/guard/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_japan__stand_3_idle_down_00",
+      "params": {
+        "seed": 9175,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is an elderly Japanese Buddhist priest: shaved head, a long black robe with a brown kesa stole over one shoulder, prayer beads, holding a wooden staff with metal rings, a serene wrinkled face. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/stand_3/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    }
+  ]
+}

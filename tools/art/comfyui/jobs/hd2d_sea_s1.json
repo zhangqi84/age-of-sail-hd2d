@@ -1,0 +1,150 @@
+{
+ "_comment": "HD-2D 海上 S1 样张（用户 2026-10-19：按 hd2d-sea.md S1 出伊比利亚南部航线样张，做法参考里斯本第 8 版）；种子 9100 起。",
+ "defaults": {
+  "steps": 40,
+  "width": 1024,
+  "height": 1024
+ },
+ "jobs": [
+  {
+   "id": "sea_ground_mediterranean_0",
+   "params": {
+    "seed": 9100,
+    "prompt": "Seamless tileable terrain texture for a top-down pixel-art JRPG world map, seen straight from above, flat even lighting with no cast shadows and no light direction, uniform across the whole image with no borders, no horizon, no buildings, no water, no characters. Hand-painted pixel art with chunky visible pixels, limited palette of about 24 colours, slightly desaturated natural colours, clear small-scale detail and gentle light-dark variation so a large area does not look flat. dry Mediterranean scrubland: sun-bleached olive-green and khaki grass, scattered dark green rosemary and lavender bushes, patches of ochre bare earth and small pale limestone pebbles."
+   }
+  },
+  {
+   "id": "sea_ground_mediterranean_1",
+   "params": {
+    "seed": 9101,
+    "prompt": "Seamless tileable terrain texture for a top-down pixel-art JRPG world map, seen straight from above, flat even lighting with no cast shadows and no light direction, uniform across the whole image with no borders, no horizon, no buildings, no water, no characters. Hand-painted pixel art with chunky visible pixels, limited palette of about 24 colours, slightly desaturated natural colours, clear small-scale detail and gentle light-dark variation so a large area does not look flat. Mediterranean garrigue hillside: dusty sage-green shrubs, golden dry grass tufts, reddish-brown soil showing between them, a few small grey stones."
+   }
+  },
+  {
+   "id": "sea_ground_temperate_0",
+   "params": {
+    "seed": 9102,
+    "prompt": "Seamless tileable terrain texture for a top-down pixel-art JRPG world map, seen straight from above, flat even lighting with no cast shadows and no light direction, uniform across the whole image with no borders, no horizon, no buildings, no water, no characters. Hand-painted pixel art with chunky visible pixels, limited palette of about 24 colours, slightly desaturated natural colours, clear small-scale detail and gentle light-dark variation so a large area does not look flat. lush temperate meadow: fresh medium green grass with darker clumps, tiny white and yellow wild flowers, a few clover patches."
+   }
+  },
+  {
+   "id": "sea_ground_temperate_1",
+   "params": {
+    "seed": 9103,
+    "prompt": "Seamless tileable terrain texture for a top-down pixel-art JRPG world map, seen straight from above, flat even lighting with no cast shadows and no light direction, uniform across the whole image with no borders, no horizon, no buildings, no water, no characters. Hand-painted pixel art with chunky visible pixels, limited palette of about 24 colours, slightly desaturated natural colours, clear small-scale detail and gentle light-dark variation so a large area does not look flat. temperate pasture: rich green grass with soft darker green patches, small mossy spots and a few tiny pale flowers."
+   }
+  },
+  {
+   "id": "sea_ground_desert_0",
+   "params": {
+    "seed": 9104,
+    "prompt": "Seamless tileable terrain texture for a top-down pixel-art JRPG world map, seen straight from above, flat even lighting with no cast shadows and no light direction, uniform across the whole image with no borders, no horizon, no buildings, no water, no characters. Hand-painted pixel art with chunky visible pixels, limited palette of about 24 colours, slightly desaturated natural colours, clear small-scale detail and gentle light-dark variation so a large area does not look flat. North African semi-desert: warm sand and dusty orange earth with small rippled dune lines, scattered pebbles and sparse dry yellow grass tufts."
+   }
+  },
+  {
+   "id": "sea_ground_desert_1",
+   "params": {
+    "seed": 9105,
+    "prompt": "Seamless tileable terrain texture for a top-down pixel-art JRPG world map, seen straight from above, flat even lighting with no cast shadows and no light direction, uniform across the whole image with no borders, no horizon, no buildings, no water, no characters. Hand-painted pixel art with chunky visible pixels, limited palette of about 24 colours, slightly desaturated natural colours, clear small-scale detail and gentle light-dark variation so a large area does not look flat. rocky desert plain: pale ochre sand mixed with cracked dry earth, small dark stones and a few dry thorny twigs."
+   }
+  },
+  {
+   "id": "sea_ground_rock_0",
+   "params": {
+    "seed": 9106,
+    "prompt": "Seamless tileable terrain texture for a top-down pixel-art JRPG world map, seen straight from above, flat even lighting with no cast shadows and no light direction, uniform across the whole image with no borders, no horizon, no buildings, no water, no characters. Hand-painted pixel art with chunky visible pixels, limited palette of about 24 colours, slightly desaturated natural colours, clear small-scale detail and gentle light-dark variation so a large area does not look flat. rugged mountain ground: grey and brown weathered rock slabs with cracks, scree and gravel, small patches of dry olive grass in the gaps."
+   }
+  },
+  {
+   "id": "sea_ground_rock_1",
+   "params": {
+    "seed": 9107,
+    "prompt": "Seamless tileable terrain texture for a top-down pixel-art JRPG world map, seen straight from above, flat even lighting with no cast shadows and no light direction, uniform across the whole image with no borders, no horizon, no buildings, no water, no characters. Hand-painted pixel art with chunky visible pixels, limited palette of about 24 colours, slightly desaturated natural colours, clear small-scale detail and gentle light-dark variation so a large area does not look flat. highland rock: layered grey limestone and brown boulders seen from above, crevices with dark shadows of the cracks only, sparse moss."
+   }
+  },
+  {
+   "id": "sea_ground_beach_0",
+   "params": {
+    "seed": 9108,
+    "prompt": "Seamless tileable terrain texture for a top-down pixel-art JRPG world map, seen straight from above, flat even lighting with no cast shadows and no light direction, uniform across the whole image with no borders, no horizon, no buildings, no water, no characters. Hand-painted pixel art with chunky visible pixels, limited palette of about 24 colours, slightly desaturated natural colours, clear small-scale detail and gentle light-dark variation so a large area does not look flat. sandy beach: fine warm pale golden sand with soft wind ripples, a few small shells and tiny pebbles."
+   }
+  },
+  {
+   "id": "sea_ground_beach_1",
+   "params": {
+    "seed": 9109,
+    "prompt": "Seamless tileable terrain texture for a top-down pixel-art JRPG world map, seen straight from above, flat even lighting with no cast shadows and no light direction, uniform across the whole image with no borders, no horizon, no buildings, no water, no characters. Hand-painted pixel art with chunky visible pixels, limited palette of about 24 colours, slightly desaturated natural colours, clear small-scale detail and gentle light-dark variation so a large area does not look flat. beach sand: pale cream sand with gentle ripple lines, slightly darker damp patches, a few scattered shells."
+   }
+  },
+  {
+   "id": "sea_ground_coast_rock_0",
+   "params": {
+    "seed": 9110,
+    "prompt": "Seamless tileable terrain texture for a top-down pixel-art JRPG world map, seen straight from above, flat even lighting with no cast shadows and no light direction, uniform across the whole image with no borders, no horizon, no buildings, no water, no characters. Hand-painted pixel art with chunky visible pixels, limited palette of about 24 colours, slightly desaturated natural colours, clear small-scale detail and gentle light-dark variation so a large area does not look flat. coastal rocks at the waterline: dark wet grey boulders and rock shelves with barnacles, green seaweed and small tide pools of dark water between them."
+   }
+  },
+  {
+   "id": "sea_ground_coast_rock_1",
+   "params": {
+    "seed": 9111,
+    "prompt": "Seamless tileable terrain texture for a top-down pixel-art JRPG world map, seen straight from above, flat even lighting with no cast shadows and no light direction, uniform across the whole image with no borders, no horizon, no buildings, no water, no characters. Hand-painted pixel art with chunky visible pixels, limited palette of about 24 colours, slightly desaturated natural colours, clear small-scale detail and gentle light-dark variation so a large area does not look flat. rocky shore: rounded dark grey and brown stones, wet sheen, strands of green and brown seaweed, little white foam specks between rocks."
+   }
+  },
+  {
+   "id": "sea_ground_cliff_0",
+   "params": {
+    "seed": 9112,
+    "prompt": "Seamless tileable terrain texture for a top-down pixel-art JRPG world map, seen straight from above, flat even lighting with no cast shadows and no light direction, uniform across the whole image with no borders, no horizon, no buildings, no water, no characters. Hand-painted pixel art with chunky visible pixels, limited palette of about 24 colours, slightly desaturated natural colours, clear small-scale detail and gentle light-dark variation so a large area does not look flat. vertical sea cliff face: layered sandstone and grey rock strata in horizontal bands, cracks, small ledges with tufts of grass, seen straight on."
+   }
+  },
+  {
+   "id": "sea_ground_cliff_1",
+   "params": {
+    "seed": 9113,
+    "prompt": "Seamless tileable terrain texture for a top-down pixel-art JRPG world map, seen straight from above, flat even lighting with no cast shadows and no light direction, uniform across the whole image with no borders, no horizon, no buildings, no water, no characters. Hand-painted pixel art with chunky visible pixels, limited palette of about 24 colours, slightly desaturated natural colours, clear small-scale detail and gentle light-dark variation so a large area does not look flat. steep rocky cliff wall: ochre and grey stratified rock with vertical fractures and a few clinging plants, seen straight on."
+   }
+  },
+  {
+   "id": "sea_port_south_europe_large_0",
+   "params": {
+    "seed": 9114,
+    "prompt": "This is an RGBA format image with transparency. A single tiny miniature diorama of a large walled harbour city with a castle on a hill, a cathedral with a bell tower, many houses, a long quay with three ships, on the coast of 16th century Portugal and Spain, seen from a three-quarter top-down view at about 30 degrees like a JRPG world map town icon. Whitewashed houses with red terracotta tile roofs, pale limestone walls and towers, a small stone quay with tiny wooden sailing ships, a little blue water at the front edge. Highly detailed 2D pixel art in the style of an HD-2D world map, chunky visible pixels, dark brown 1-pixel outlines, about 48 colours, soft top-left light. The miniature is centred, its base fills the lower part of the image, nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sea_port_south_europe_large_1",
+   "params": {
+    "seed": 9115,
+    "prompt": "This is an RGBA format image with transparency. A single tiny miniature diorama of a large walled harbour city with a castle on a hill, a cathedral with a bell tower, many houses, a long quay with three ships, on the coast of 16th century Portugal and Spain, seen from a three-quarter top-down view at about 30 degrees like a JRPG world map town icon. Whitewashed houses with red terracotta tile roofs, pale limestone walls and towers, a small stone quay with tiny wooden sailing ships, a little blue water at the front edge. Highly detailed 2D pixel art in the style of an HD-2D world map, chunky visible pixels, dark brown 1-pixel outlines, about 48 colours, soft top-left light. The miniature is centred, its base fills the lower part of the image, nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sea_port_south_europe_medium_0",
+   "params": {
+    "seed": 9116,
+    "prompt": "This is an RGBA format image with transparency. A single tiny miniature diorama of a medium harbour town with a cluster of houses, one church tower and a quay with two ships, on the coast of 16th century Portugal and Spain, seen from a three-quarter top-down view at about 30 degrees like a JRPG world map town icon. Whitewashed houses with red terracotta tile roofs, pale limestone walls and towers, a small stone quay with tiny wooden sailing ships, a little blue water at the front edge. Highly detailed 2D pixel art in the style of an HD-2D world map, chunky visible pixels, dark brown 1-pixel outlines, about 48 colours, soft top-left light. The miniature is centred, its base fills the lower part of the image, nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sea_port_south_europe_medium_1",
+   "params": {
+    "seed": 9117,
+    "prompt": "This is an RGBA format image with transparency. A single tiny miniature diorama of a medium harbour town with a cluster of houses, one church tower and a quay with two ships, on the coast of 16th century Portugal and Spain, seen from a three-quarter top-down view at about 30 degrees like a JRPG world map town icon. Whitewashed houses with red terracotta tile roofs, pale limestone walls and towers, a small stone quay with tiny wooden sailing ships, a little blue water at the front edge. Highly detailed 2D pixel art in the style of an HD-2D world map, chunky visible pixels, dark brown 1-pixel outlines, about 48 colours, soft top-left light. The miniature is centred, its base fills the lower part of the image, nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sea_port_south_europe_small_0",
+   "params": {
+    "seed": 9118,
+    "prompt": "This is an RGBA format image with transparency. A single tiny miniature diorama of a small fishing village with five little houses and a wooden jetty with one small boat, on the coast of 16th century Portugal and Spain, seen from a three-quarter top-down view at about 30 degrees like a JRPG world map town icon. Whitewashed houses with red terracotta tile roofs, pale limestone walls and towers, a small stone quay with tiny wooden sailing ships, a little blue water at the front edge. Highly detailed 2D pixel art in the style of an HD-2D world map, chunky visible pixels, dark brown 1-pixel outlines, about 48 colours, soft top-left light. The miniature is centred, its base fills the lower part of the image, nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "sea_port_south_europe_small_1",
+   "params": {
+    "seed": 9119,
+    "prompt": "This is an RGBA format image with transparency. A single tiny miniature diorama of a small fishing village with five little houses and a wooden jetty with one small boat, on the coast of 16th century Portugal and Spain, seen from a three-quarter top-down view at about 30 degrees like a JRPG world map town icon. Whitewashed houses with red terracotta tile roofs, pale limestone walls and towers, a small stone quay with tiny wooden sailing ships, a little blue water at the front edge. Highly detailed 2D pixel art in the style of an HD-2D world map, chunky visible pixels, dark brown 1-pixel outlines, about 48 colours, soft top-left light. The miniature is centred, its base fills the lower part of the image, nothing else in the image. The image has an alpha channel and a transparent background."
+   }
+  }
+ ]
+}

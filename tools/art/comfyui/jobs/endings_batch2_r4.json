@@ -1,0 +1,40 @@
+{
+  "_comment": "结局插画第二批第四轮：h4 以 1507 年瓦尔德泽米勒地图（公有领域）为初始图图生图，去噪 0.75/0.85（20448 起，#246）。由 make_jobs.py r4 生成。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "style": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "h4_g",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 20448,
+        "denoise": 0.75,
+        "width": 2560,
+        "height": 1440,
+        "refs": [
+          "art_source/endings/20261024_batch2/refs/waldseemuller_1507_2560.png"
+        ],
+        "prompt": "Image 1 is a 1507 woodcut world map made of twelve printed sheets. Redraw it as ONE seamless hand-painted illustration of the same map, keeping EXACTLY the same continent shapes and positions, the same thin New World strip on the left, the same oval world outline: aged warm parchment, land in soft ochre and green with tiny painted mountains and forests, seas in muted blue-green with small ships, compass roses and sea monsters. Remove all lettering, labels, portraits, cartouches and the sheet seams. No text, no letters."
+      }
+    },
+    {
+      "id": "h4_h",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 20449,
+        "denoise": 0.85,
+        "width": 2560,
+        "height": 1440,
+        "refs": [
+          "art_source/endings/20261024_batch2/refs/waldseemuller_1507_2560.png"
+        ],
+        "prompt": "Image 1 is a 1507 woodcut world map made of twelve printed sheets. Redraw it as ONE seamless hand-painted illustration of the same map, keeping EXACTLY the same continent shapes and positions, the same thin New World strip on the left, the same oval world outline: aged warm parchment, land in soft ochre and green with tiny painted mountains and forests, seas in muted blue-green with small ships, compass roses and sea monsters. Remove all lettering, labels, portraits, cartouches and the sheet seams. No text, no letters."
+      }
+    }
+  ]
+}

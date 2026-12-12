@@ -1,0 +1,78 @@
+{
+ "_comment": "船首像第二轮：海兽整件入图 3 张、狮子墨线淡彩 2 张，种子 32016–32020。由 art_source/ui/hd2d/figurehead/make_jobs.py round2 生成。",
+ "defaults": {
+  "steps": 40
+ },
+ "jobs": [
+  {
+   "id": "figurehead_sea_beast2_a",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 32016,
+    "denoise": 1.0,
+    "width": 1344,
+    "height": 816,
+    "refs": [
+     "art_source/ui/hd2d/figurehead/raw/ref_card.png"
+    ],
+    "prompt": "Hand-painted item illustration for a 16th-century Age of Discovery game, warm painterly style matching the aged parchment UI of image 1. A single carved wooden SHIP FIGUREHEAD: a fierce sea monster head and neck, like a sea serpent or sea dragon with open jaws, teeth, finned crest and scales. It is mounted on the tip of a short piece of a carrack's curved dark-oak bow stem, which ends in a neatly carved, rounded and finished end; the entire object including that end is completely inside the image, nothing touches or crosses the image edges; the figurehead leans forward to the left, seen in three-quarter side view. Carved weathered oak with traces of paint and some gilding, clear readable silhouette, soft light from upper left. Place it alone on a completely plain flat solid chroma-key green background (#00B000), no shadow on the background, no sea, no ship, no frame, no text. The whole object fits inside the image with a small margin, filling about 85% of the width."
+   }
+  },
+  {
+   "id": "figurehead_sea_beast2_b",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 32017,
+    "denoise": 1.0,
+    "width": 1344,
+    "height": 816,
+    "refs": [
+     "art_source/ui/hd2d/figurehead/raw/ref_card.png"
+    ],
+    "prompt": "Hand-painted item illustration for a 16th-century Age of Discovery game, warm painterly style matching the aged parchment UI of image 1. A single carved wooden SHIP FIGUREHEAD: a fierce sea monster head and neck, like a sea serpent or sea dragon with open jaws, teeth, finned crest and scales. It is mounted on the tip of a short piece of a carrack's curved dark-oak bow stem, which ends in a neatly carved, rounded and finished end; the entire object including that end is completely inside the image, nothing touches or crosses the image edges; the figurehead leans forward to the left, seen in three-quarter side view. Carved weathered oak with traces of paint and some gilding, clear readable silhouette, soft light from upper left. Place it alone on a completely plain flat solid chroma-key green background (#00B000), no shadow on the background, no sea, no ship, no frame, no text. The whole object fits inside the image with a small margin, filling about 85% of the width."
+   }
+  },
+  {
+   "id": "figurehead_sea_beast2_c",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 32018,
+    "denoise": 1.0,
+    "width": 1344,
+    "height": 816,
+    "refs": [
+     "art_source/ui/hd2d/figurehead/raw/ref_card.png"
+    ],
+    "prompt": "Hand-painted item illustration for a 16th-century Age of Discovery game, warm painterly style matching the aged parchment UI of image 1. A single carved wooden SHIP FIGUREHEAD: a fierce sea monster head and neck, like a sea serpent or sea dragon with open jaws, teeth, finned crest and scales. It is mounted on the tip of a short piece of a carrack's curved dark-oak bow stem, which ends in a neatly carved, rounded and finished end; the entire object including that end is completely inside the image, nothing touches or crosses the image edges; the figurehead leans forward to the left, seen in three-quarter side view. Carved weathered oak with traces of paint and some gilding, clear readable silhouette, soft light from upper left. Place it alone on a completely plain flat solid chroma-key green background (#00B000), no shadow on the background, no sea, no ship, no frame, no text. The whole object fits inside the image with a small margin, filling about 85% of the width."
+   }
+  },
+  {
+   "id": "figurehead_lion_ink_a",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 32019,
+    "denoise": 1.0,
+    "width": 1344,
+    "height": 816,
+    "refs": [
+     "art_source/ui/hd2d/figurehead/raw/ref_lion_white.png"
+    ],
+    "prompt": "Redraw the ship figurehead of image 1 as a 16th-century nautical encyclopedia illustration in ink and light watercolour: dark sepia-brown ink outlines, fine parallel and cross hatching for shading, and only a light, transparent pale wash of warm ochre and brown over the wood and a little pale gold on the crown. Keep exactly the same pose, silhouette, crown, mane, paws and bow piece as image 1, same viewing angle and same framing. No painterly 3D rendering, no glossy highlights. Plain flat pure white background, no paper texture, no frame, no text, no letters."
+   }
+  },
+  {
+   "id": "figurehead_lion_ink_b",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 32020,
+    "denoise": 1.0,
+    "width": 1344,
+    "height": 816,
+    "refs": [
+     "art_source/ui/hd2d/figurehead/raw/ref_lion_white.png"
+    ],
+    "prompt": "Redraw the ship figurehead of image 1 as a 16th-century nautical encyclopedia illustration in ink and light watercolour: dark sepia-brown ink outlines, fine parallel and cross hatching for shading, and only a light, transparent pale wash of warm ochre and brown over the wood and a little pale gold on the crown. Keep exactly the same pose, silhouette, crown, mane, paws and bow piece as image 1, same viewing angle and same framing. No painterly 3D rendering, no glossy highlights. Plain flat pure white background, no paper texture, no frame, no text, no letters."
+   }
+  }
+ ]
+}

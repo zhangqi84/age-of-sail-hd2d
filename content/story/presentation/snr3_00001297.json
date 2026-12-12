@@ -1,0 +1,88 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "王宫：吉尔伯特挖苦",
+      "speaker": {
+        "face": 26,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:000031FD"
+    },
+    {
+      "cue": "text",
+      "note": "国王出场",
+      "speaker": {
+        "face": 27,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:0000329D"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa3_2",
+      "note": "战情地图：无敌舰队正在集结",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 27,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:0000333D"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "国王拜托奥托",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 27,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00003425"
+    },
+    {
+      "cue": "text",
+      "note": "命他率舰队讨伐西班牙舰队",
+      "speaker": {
+        "face": 27,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:0000345B"
+    },
+    {
+      "cue": "text",
+      "note": "奥托领命，配乐转为进行曲",
+      "speaker": {
+        "face": 2,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:000034CE"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR3:00001297",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

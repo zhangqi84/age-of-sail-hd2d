@@ -1,0 +1,20 @@
+{
+ "defaults": {
+  "workflow": "qwen21_t2i.api.json",
+  "steps": 40
+ },
+ "jobs": [
+  {
+   "id": "tidia_5",
+   "params": {
+    "seed": 26882,
+    "width": 1024,
+    "height": 1024,
+    "refs": [
+     "<local-workspace>"
+    ],
+    "prompt": "Edit image 1. This is a close-up of a 19 year old young woman, a tavern cashier, in the same semi-realistic anime illustration style. Remove the moustache, the goatee and all beard and stubble completely: her upper lip, chin and jaw are clean, smooth bare skin in the same warm skin tone with the same soft shading, a soft feminine chin and small feminine lips with the same gentle smile. Keep everything else exactly the same: the same face shape, eyes, eyebrows, nose, hair, hat, collar, lighting, line art and framing. No facial hair at all."
+   }
+  }
+ ]
+}

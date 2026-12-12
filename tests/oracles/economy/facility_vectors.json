@@ -1,0 +1,613 @@
+{
+  "source_sha256": "5854c3fc79c53e7cdb7c6ed70ed5eb01d251786a886060c6846d468453a499bc",
+  "message_sha256": "f232fe2835b0dc216830b3bf92721b34df0932313f1deb8916a689e3089eabd8",
+  "method": "中文代码公式独立Python转录，输入合成，非原版运行/回放",
+  "rank_table_offset": 296938,
+  "rank_thresholds": [
+    500,
+    2000,
+    4500,
+    8000,
+    12500,
+    18000,
+    24500,
+    32000,
+    40000,
+    54400
+  ],
+  "text_ids": {
+    "49": "dos-zh:MESSAGE.DAT:byte:00000BBA",
+    "78": "dos-zh:MESSAGE.DAT:byte:00001000",
+    "82": "dos-zh:MESSAGE.DAT:byte:0000106C",
+    "86": "dos-zh:MESSAGE.DAT:byte:000010D1",
+    "87": "dos-zh:MESSAGE.DAT:byte:000010EE",
+    "88": "dos-zh:MESSAGE.DAT:byte:000010F9",
+    "89": "dos-zh:MESSAGE.DAT:byte:00001108",
+    "90": "dos-zh:MESSAGE.DAT:byte:0000111B",
+    "92": "dos-zh:MESSAGE.DAT:byte:0000115D",
+    "93": "dos-zh:MESSAGE.DAT:byte:0000116A",
+    "94": "dos-zh:MESSAGE.DAT:byte:00001177",
+    "95": "dos-zh:MESSAGE.DAT:byte:0000118A",
+    "140": "dos-zh:MESSAGE.DAT:byte:00001547",
+    "142": "dos-zh:MESSAGE.DAT:byte:0000156B",
+    "162": "dos-zh:MESSAGE.DAT:byte:0000175B",
+    "163": "dos-zh:MESSAGE.DAT:byte:0000176C",
+    "236": "dos-zh:MESSAGE.DAT:byte:00001F9E",
+    "237": "dos-zh:MESSAGE.DAT:byte:00001FAF",
+    "238": "dos-zh:MESSAGE.DAT:byte:00001FD5",
+    "239": "dos-zh:MESSAGE.DAT:byte:00001FE6",
+    "240": "dos-zh:MESSAGE.DAT:byte:00001FFD",
+    "241": "dos-zh:MESSAGE.DAT:byte:00002002",
+    "242": "dos-zh:MESSAGE.DAT:byte:0000200B",
+    "243": "dos-zh:MESSAGE.DAT:byte:00002018",
+    "245": "dos-zh:MESSAGE.DAT:byte:00002036",
+    "246": "dos-zh:MESSAGE.DAT:byte:00002043",
+    "247": "dos-zh:MESSAGE.DAT:byte:00002053",
+    "299": "dos-zh:MESSAGE.DAT:byte:00002474",
+    "300": "dos-zh:MESSAGE.DAT:byte:0000248F",
+    "301": "dos-zh:MESSAGE.DAT:byte:000024A0",
+    "302": "dos-zh:MESSAGE.DAT:byte:000024C2",
+    "326": "dos-zh:MESSAGE.DAT:byte:00002703",
+    "327": "dos-zh:MESSAGE.DAT:byte:00002720",
+    "328": "dos-zh:MESSAGE.DAT:byte:0000273E",
+    "329": "dos-zh:MESSAGE.DAT:byte:00002760",
+    "332": "dos-zh:MESSAGE.DAT:byte:000027D5",
+    "333": "dos-zh:MESSAGE.DAT:byte:000027E6",
+    "458": "dos-zh:MESSAGE.DAT:byte:000031C4",
+    "459": "dos-zh:MESSAGE.DAT:byte:000031FD",
+    "460": "dos-zh:MESSAGE.DAT:byte:00003235",
+    "461": "dos-zh:MESSAGE.DAT:byte:0000326D",
+    "462": "dos-zh:MESSAGE.DAT:byte:00003282",
+    "463": "dos-zh:MESSAGE.DAT:byte:000032A2",
+    "530": "dos-zh:MESSAGE.DAT:byte:00003BE2",
+    "545": "dos-zh:MESSAGE.DAT:byte:00003D2E",
+    "546": "dos-zh:MESSAGE.DAT:byte:00003D59",
+    "547": "dos-zh:MESSAGE.DAT:byte:00003D84",
+    "754": "dos-zh:MESSAGE.DAT:byte:00005582",
+    "802": "dos-zh:MESSAGE.DAT:byte:00005A3B",
+    "804": "dos-zh:MESSAGE.DAT:byte:00005A8D",
+    "805": "dos-zh:MESSAGE.DAT:byte:00005A9C",
+    "806": "dos-zh:MESSAGE.DAT:byte:00005AA9",
+    "807": "dos-zh:MESSAGE.DAT:byte:00005AC0",
+    "853": "dos-zh:MESSAGE.DAT:byte:00006154",
+    "929": "dos-zh:MESSAGE.DAT:byte:00006841"
+  },
+  "quotes": [
+    {
+      "price": -32768,
+      "charm": 0,
+      "base": -1638400,
+      "counter": -1638400
+    },
+    {
+      "price": -32768,
+      "charm": 1,
+      "base": -1638400,
+      "counter": -1646592
+    },
+    {
+      "price": -32768,
+      "charm": 99,
+      "base": -1638400,
+      "counter": -2449408
+    },
+    {
+      "price": -32768,
+      "charm": 100,
+      "base": -1638400,
+      "counter": -2457600
+    },
+    {
+      "price": -32768,
+      "charm": 200,
+      "base": -1638400,
+      "counter": -3276800
+    },
+    {
+      "price": -32768,
+      "charm": 255,
+      "base": -1638400,
+      "counter": -3727360
+    },
+    {
+      "price": -3,
+      "charm": 0,
+      "base": -100,
+      "counter": -100
+    },
+    {
+      "price": -3,
+      "charm": 1,
+      "base": -100,
+      "counter": -100
+    },
+    {
+      "price": -3,
+      "charm": 99,
+      "base": -100,
+      "counter": -149
+    },
+    {
+      "price": -3,
+      "charm": 100,
+      "base": -100,
+      "counter": -150
+    },
+    {
+      "price": -3,
+      "charm": 200,
+      "base": -100,
+      "counter": -200
+    },
+    {
+      "price": -3,
+      "charm": 255,
+      "base": -100,
+      "counter": -227
+    },
+    {
+      "price": -1,
+      "charm": 0,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": -1,
+      "charm": 1,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": -1,
+      "charm": 99,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": -1,
+      "charm": 100,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": -1,
+      "charm": 200,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": -1,
+      "charm": 255,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": 0,
+      "charm": 0,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": 0,
+      "charm": 1,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": 0,
+      "charm": 99,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": 0,
+      "charm": 100,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": 0,
+      "charm": 200,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": 0,
+      "charm": 255,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": 1,
+      "charm": 0,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": 1,
+      "charm": 1,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": 1,
+      "charm": 99,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": 1,
+      "charm": 100,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": 1,
+      "charm": 200,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": 1,
+      "charm": 255,
+      "base": 0,
+      "counter": 0
+    },
+    {
+      "price": 2,
+      "charm": 0,
+      "base": 100,
+      "counter": 100
+    },
+    {
+      "price": 2,
+      "charm": 1,
+      "base": 100,
+      "counter": 100
+    },
+    {
+      "price": 2,
+      "charm": 99,
+      "base": 100,
+      "counter": 149
+    },
+    {
+      "price": 2,
+      "charm": 100,
+      "base": 100,
+      "counter": 150
+    },
+    {
+      "price": 2,
+      "charm": 200,
+      "base": 100,
+      "counter": 200
+    },
+    {
+      "price": 2,
+      "charm": 255,
+      "base": 100,
+      "counter": 227
+    },
+    {
+      "price": 3,
+      "charm": 0,
+      "base": 100,
+      "counter": 100
+    },
+    {
+      "price": 3,
+      "charm": 1,
+      "base": 100,
+      "counter": 100
+    },
+    {
+      "price": 3,
+      "charm": 99,
+      "base": 100,
+      "counter": 149
+    },
+    {
+      "price": 3,
+      "charm": 100,
+      "base": 100,
+      "counter": 150
+    },
+    {
+      "price": 3,
+      "charm": 200,
+      "base": 100,
+      "counter": 200
+    },
+    {
+      "price": 3,
+      "charm": 255,
+      "base": 100,
+      "counter": 227
+    },
+    {
+      "price": 999,
+      "charm": 0,
+      "base": 49900,
+      "counter": 49900
+    },
+    {
+      "price": 999,
+      "charm": 1,
+      "base": 49900,
+      "counter": 50149
+    },
+    {
+      "price": 999,
+      "charm": 99,
+      "base": 49900,
+      "counter": 74600
+    },
+    {
+      "price": 999,
+      "charm": 100,
+      "base": 49900,
+      "counter": 74850
+    },
+    {
+      "price": 999,
+      "charm": 200,
+      "base": 49900,
+      "counter": 99800
+    },
+    {
+      "price": 999,
+      "charm": 255,
+      "base": 49900,
+      "counter": 113522
+    },
+    {
+      "price": 32767,
+      "charm": 0,
+      "base": 1638300,
+      "counter": 1638300
+    },
+    {
+      "price": 32767,
+      "charm": 1,
+      "base": 1638300,
+      "counter": 1646491
+    },
+    {
+      "price": 32767,
+      "charm": 99,
+      "base": 1638300,
+      "counter": 2449258
+    },
+    {
+      "price": 32767,
+      "charm": 100,
+      "base": 1638300,
+      "counter": 2457450
+    },
+    {
+      "price": 32767,
+      "charm": 200,
+      "base": 1638300,
+      "counter": 3276600
+    },
+    {
+      "price": 32767,
+      "charm": 255,
+      "base": 1638300,
+      "counter": 3727132
+    }
+  ],
+  "experience": [
+    {
+      "level": 0,
+      "exp": 0,
+      "gap": 0
+    },
+    {
+      "level": 0,
+      "exp": 1,
+      "gap": 65535
+    },
+    {
+      "level": 0,
+      "exp": 9719,
+      "gap": 55817
+    },
+    {
+      "level": 0,
+      "exp": 9720,
+      "gap": 55816
+    },
+    {
+      "level": 0,
+      "exp": 9721,
+      "gap": 55815
+    },
+    {
+      "level": 0,
+      "exp": 65535,
+      "gap": 1
+    },
+    {
+      "level": 1,
+      "exp": 0,
+      "gap": 30
+    },
+    {
+      "level": 1,
+      "exp": 1,
+      "gap": 29
+    },
+    {
+      "level": 1,
+      "exp": 9719,
+      "gap": 55847
+    },
+    {
+      "level": 1,
+      "exp": 9720,
+      "gap": 55846
+    },
+    {
+      "level": 1,
+      "exp": 9721,
+      "gap": 55845
+    },
+    {
+      "level": 1,
+      "exp": 65535,
+      "gap": 31
+    },
+    {
+      "level": 17,
+      "exp": 0,
+      "gap": 8670
+    },
+    {
+      "level": 17,
+      "exp": 1,
+      "gap": 8669
+    },
+    {
+      "level": 17,
+      "exp": 9719,
+      "gap": 64487
+    },
+    {
+      "level": 17,
+      "exp": 9720,
+      "gap": 64486
+    },
+    {
+      "level": 17,
+      "exp": 9721,
+      "gap": 64485
+    },
+    {
+      "level": 17,
+      "exp": 65535,
+      "gap": 8671
+    },
+    {
+      "level": 18,
+      "exp": 0,
+      "gap": 9720
+    },
+    {
+      "level": 18,
+      "exp": 1,
+      "gap": 9719
+    },
+    {
+      "level": 18,
+      "exp": 9719,
+      "gap": 1
+    },
+    {
+      "level": 18,
+      "exp": 9720,
+      "gap": 0
+    },
+    {
+      "level": 18,
+      "exp": 9721,
+      "gap": 65535
+    },
+    {
+      "level": 18,
+      "exp": 65535,
+      "gap": 9721
+    },
+    {
+      "level": 19,
+      "exp": 0,
+      "gap": 9720
+    },
+    {
+      "level": 19,
+      "exp": 1,
+      "gap": 9719
+    },
+    {
+      "level": 19,
+      "exp": 9719,
+      "gap": 1
+    },
+    {
+      "level": 19,
+      "exp": 9720,
+      "gap": 0
+    },
+    {
+      "level": 19,
+      "exp": 9721,
+      "gap": 65535
+    },
+    {
+      "level": 19,
+      "exp": 65535,
+      "gap": 9721
+    },
+    {
+      "level": 100,
+      "exp": 0,
+      "gap": 9720
+    },
+    {
+      "level": 100,
+      "exp": 1,
+      "gap": 9719
+    },
+    {
+      "level": 100,
+      "exp": 9719,
+      "gap": 1
+    },
+    {
+      "level": 100,
+      "exp": 9720,
+      "gap": 0
+    },
+    {
+      "level": 100,
+      "exp": 9721,
+      "gap": 65535
+    },
+    {
+      "level": 100,
+      "exp": 65535,
+      "gap": 9721
+    },
+    {
+      "level": 255,
+      "exp": 0,
+      "gap": 9720
+    },
+    {
+      "level": 255,
+      "exp": 1,
+      "gap": 9719
+    },
+    {
+      "level": 255,
+      "exp": 9719,
+      "gap": 1
+    },
+    {
+      "level": 255,
+      "exp": 9720,
+      "gap": 0
+    },
+    {
+      "level": 255,
+      "exp": 9721,
+      "gap": 65535
+    },
+    {
+      "level": 255,
+      "exp": 65535,
+      "gap": 9721
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "管家迎接",
+      "speaker": {
+        "face": 6,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:00000A46"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:ev5_2",
+      "note": "公爵府外景",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 19,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:00000A7E"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "进入厅堂：公爵夫人资助冒险",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 19,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:00000AAA"
+    },
+    {
+      "cue": "text",
+      "note": "托他报告离家儿子若昂的平安",
+      "speaker": {
+        "face": 19,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:00000BB9"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa5_1",
+      "note": "莱昂用过的望远镜与六分仪",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 19,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:00000D28"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "冒险中必不可少的两件东西",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 4,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:00000D98"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR5:00000206",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

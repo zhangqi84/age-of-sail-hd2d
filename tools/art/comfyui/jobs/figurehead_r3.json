@@ -1,0 +1,36 @@
+{
+ "_comment": "船首像第三轮：狮子墨线淡彩加重墨线 2 张，种子 32021–32022。由 art_source/ui/hd2d/figurehead/make_jobs.py round3 生成。",
+ "defaults": {
+  "steps": 40
+ },
+ "jobs": [
+  {
+   "id": "figurehead_lion_ink2_a",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 32021,
+    "denoise": 1.0,
+    "width": 1344,
+    "height": 816,
+    "refs": [
+     "art_source/ui/hd2d/figurehead/raw/ref_lion_white.png"
+    ],
+    "prompt": "Redraw the ship figurehead of image 1 as a hand-drawn antique 16th-century encyclopedia engraving with light watercolour: every form outlined with BOLD, DARK sepia-brown ink contour lines of clearly varying width, inner details (mane locks, face, crown, wood grain, carvings) drawn with crisp ink lines, shading done ONLY with fine parallel and cross hatching strokes in dark ink. Then a thin flat transparent wash of pale ochre on the wood and pale yellow on the crown, the white paper showing through. It must look clearly drawn with a pen, like a line drawing, not like a painting or a 3D render; no soft airbrushed shading, no glossy highlights. Keep exactly the same pose, silhouette, crown, mane, paws and bow piece as image 1, same angle and framing. Plain flat pure white background, no paper texture, no frame, no text."
+   }
+  },
+  {
+   "id": "figurehead_lion_ink2_b",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 32022,
+    "denoise": 1.0,
+    "width": 1344,
+    "height": 816,
+    "refs": [
+     "art_source/ui/hd2d/figurehead/raw/ref_lion_white.png"
+    ],
+    "prompt": "Redraw the ship figurehead of image 1 as a hand-drawn antique 16th-century encyclopedia engraving with light watercolour: every form outlined with BOLD, DARK sepia-brown ink contour lines of clearly varying width, inner details (mane locks, face, crown, wood grain, carvings) drawn with crisp ink lines, shading done ONLY with fine parallel and cross hatching strokes in dark ink. Then a thin flat transparent wash of pale ochre on the wood and pale yellow on the crown, the white paper showing through. It must look clearly drawn with a pen, like a line drawing, not like a painting or a 3D render; no soft airbrushed shading, no glossy highlights. Keep exactly the same pose, silhouette, crown, mane, paws and bow piece as image 1, same angle and framing. Plain flat pure white background, no paper texture, no frame, no text."
+   }
+  }
+ ]
+}

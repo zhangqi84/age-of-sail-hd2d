@@ -1,0 +1,145 @@
+{
+  "spec": "docs/art/hd2d-battle.md 第 4.3 节（主导 2026-10-21 第二版：色板索引 L8 单帧文件 + 锚点偏移）",
+  "entity_key": "hd2d:duel:old_sailor",
+  "slug": "old_sailor",
+  "source": "本地 MiniMax H3 图生视频（h3_video.py cast old_sailor，种子 28108–28117，首帧 duel_px_old_sailor_a_idle_b_s28105.png）→ states_sheet.py 抠像限色 → export_duel.py --cast old_sailor（水平翻转成朝左）",
+  "facing": "left",
+  "height_px": 320,
+  "fps": 24,
+  "frame_format": "每个动作一个 .nkp 资源包（docs/architecture/nkp-format.md 第 7 节，tools/hd2d/duel_pack.py）：包元数据为动作头，条目 palette.rgba（RGBA8 色板）与 000.l8…（deflate 压缩的 L8 逐帧像素），像素值为色板序号，0 为透明",
+  "palette": {
+    "file": "palette.png",
+    "size": [
+      129,
+      1
+    ],
+    "transparent_index": 0,
+    "base": [
+      1,
+      64
+    ],
+    "outline": [
+      65,
+      128
+    ],
+    "outline_rule": "轮廓色序号 = 底色序号 + 64，颜色为底色 ×0.45",
+    "sha256": "f7f13c14b7b309b6ae6da3938b8b00143392a1adceee25023116de4bf07e0913"
+  },
+  "anchor_rule": "idle 第 1 帧双脚接地中点；offset 为裁剪框左上角相对锚点的位置，接地行下沿 y=0",
+  "states": {
+    "idle": {
+      "asset_key": "hd2d:duel:old_sailor:idle",
+      "pack": "idle.nkp",
+      "sha256": "e212c1097739e9e547725e1f47fba672791667f3011de435a6cc7b13261c1984",
+      "frames": 56
+    },
+    "idle_attack": {
+      "asset_key": "hd2d:duel:old_sailor:idle_attack",
+      "pack": "idle_attack.nkp",
+      "sha256": "7ec86a8683910f9f78f40223f53daca1572b5255e9670c20514585d5e7357d3e",
+      "frames": 56
+    },
+    "idle_guard": {
+      "asset_key": "hd2d:duel:old_sailor:idle_guard",
+      "pack": "idle_guard.nkp",
+      "sha256": "4c4a5492052553ffbae12170f8f442cabfbba0006762e4ad89f0aef2fe289c26",
+      "frames": 56
+    },
+    "idle_skill": {
+      "asset_key": "hd2d:duel:old_sailor:idle_skill",
+      "pack": "idle_skill.nkp",
+      "sha256": "bf72b8470fc0f6f9ff684dfce4e693178bf41e1d6ebb2e32bc20abe7ae710ae4",
+      "frames": 56
+    },
+    "attack_1": {
+      "asset_key": "hd2d:duel:old_sailor:attack_1",
+      "pack": "attack_1.nkp",
+      "sha256": "3f918ae8111a91343159fe3e2d68ab08c3abcaf0d7b7bbdff744b5f9c9870f30",
+      "frames": 73
+    },
+    "attack_2": {
+      "asset_key": "hd2d:duel:old_sailor:attack_2",
+      "pack": "attack_2.nkp",
+      "sha256": "e82e9901b5c09733e7c5c96a3018204175d582f3b67f50b3e13d4c6844ee355f",
+      "frames": 90
+    },
+    "attack_3": {
+      "asset_key": "hd2d:duel:old_sailor:attack_3",
+      "pack": "attack_3.nkp",
+      "sha256": "778c6ca1660bcacbb3dd60b31b87f835f5389c137b7609e6b4fe02408b7861d4",
+      "frames": 90
+    },
+    "attack_kick": {
+      "asset_key": "hd2d:duel:old_sailor:attack_kick",
+      "pack": "attack_kick.nkp",
+      "sha256": "6e2830c1638c76236e383a165c2e6ecdaf9a80c4d3956b3b863504874207707c",
+      "frames": 76
+    },
+    "defend_1": {
+      "asset_key": "hd2d:duel:old_sailor:defend_1",
+      "pack": "defend_1.nkp",
+      "sha256": "c06f72e0017776e7408f4023983bff5dbacdf030124c892e22395945c0d34c80",
+      "frames": 39
+    },
+    "defend_2": {
+      "asset_key": "hd2d:duel:old_sailor:defend_2",
+      "pack": "defend_2.nkp",
+      "sha256": "e00280f825839f1f6c22cfe648f7b9a49da4251f48c9dbcbee11e79af490fcbe",
+      "frames": 39
+    },
+    "defend_3": {
+      "asset_key": "hd2d:duel:old_sailor:defend_3",
+      "pack": "defend_3.nkp",
+      "sha256": "3e01875e794703852a698d8333faca923028b1b23e5160f5b3bc3a80ff0b7f97",
+      "frames": 39
+    },
+    "hit": {
+      "asset_key": "hd2d:duel:old_sailor:hit",
+      "pack": "hit.nkp",
+      "sha256": "81ed1d5ebc4e54641695c714f1ea27ee17014545a4f50c09eb65d83ec9755fb1",
+      "frames": 39
+    },
+    "down": {
+      "asset_key": "hd2d:duel:old_sailor:down",
+      "pack": "down.nkp",
+      "sha256": "eec8bc63eb0cf66c4fde2c632e93249c98109022569a06b667c82780aaf36b52",
+      "frames": 56
+    },
+    "victory": {
+      "asset_key": "hd2d:duel:old_sailor:victory",
+      "pack": "victory.nkp",
+      "sha256": "44204b707b0ca9399de89486a2c8a4e9695576b1b0a31518bee4872ff4dc8494",
+      "frames": 56
+    },
+    "hit_from_1": {
+      "asset_key": "hd2d:duel:old_sailor:hit_from_1",
+      "pack": "hit_from_1.nkp",
+      "sha256": "74467ff0ea9d7b21715290c5682741af2330f619138a077302f6357be92efe6d",
+      "frames": 4
+    },
+    "hit_from_2": {
+      "asset_key": "hd2d:duel:old_sailor:hit_from_2",
+      "pack": "hit_from_2.nkp",
+      "sha256": "45649ab472ee5822bb78eaf6c395c00d2f3b837666f36414f9c36d47979f4b03",
+      "frames": 4
+    },
+    "hit_from_3": {
+      "asset_key": "hd2d:duel:old_sailor:hit_from_3",
+      "pack": "hit_from_3.nkp",
+      "sha256": "1e229eb2ee30c8a8aa0dcc51436d0e73c963654cbc76f9b36f628aef61f0085e",
+      "frames": 4
+    },
+    "step_forward": {
+      "asset_key": "hd2d:duel:old_sailor:step_forward",
+      "pack": "step_forward.nkp",
+      "sha256": "bab6fe0fb189c335e16c3c79079e29bbd5aee70e98bee2f9484cbc4f250c84e9",
+      "frames": 14
+    },
+    "hit_heavy": {
+      "asset_key": "hd2d:duel:old_sailor:hit_heavy",
+      "pack": "hit_heavy.nkp",
+      "sha256": "bf45bedb2f2852bc3b72ab651b0d2fd64435c0d9bcc7d4e2c4e27da4d991ce2a",
+      "frames": 19
+    }
+  }
+}

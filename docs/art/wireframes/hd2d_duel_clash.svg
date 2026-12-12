@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="PingFang SC, Noto Sans CJK SC, sans-serif">
+<!-- 单挑暗牌交锋界面线框（DEC-DUEL-CARDS 重做稿 §9）；1920×1080 设计坐标，非成品。沿用乙版（local/duel-cards/v4/duel_hud_cards_b.png）的顶栏、手牌、气宝珠、牌堆；交锋槽为乙版悬浮卡位（用户 2026-11-02 定）。 -->
+<rect x="0" y="0" width="1920" height="1080" fill="#9DB7CC"/>
+<rect x="0" y="390" width="1920" height="200" fill="#8A6A3E"/>
+<polygon points="0,560 1920,560 1920,1080 0,1080" fill="#C9B08A"/>
+<text x="24" y="620" font-size="20" fill="#3B2416">场景层不变：侧视甲板，两人站 ±1.2 米（乙版）</text>
+
+<!-- 两个人物（占位） -->
+<rect x="610" y="390" width="150" height="320" rx="20" fill="#6B8BA8" opacity="0.8"/>
+<text x="685" y="560" font-size="22" fill="#fff" text-anchor="middle">玩家</text>
+<rect x="1160" y="390" width="150" height="320" rx="20" fill="#A85A50" opacity="0.8"/>
+<text x="1235" y="545" font-size="22" fill="#fff" text-anchor="middle">对手</text>
+<text x="1235" y="575" font-size="16" fill="#fff" text-anchor="middle">起手动作只在人物身上</text>
+<text x="1235" y="598" font-size="16" fill="#fff" text-anchor="middle">（§12，不加任何界面提示）</text>
+
+<!-- 顶栏：沿用乙版 -->
+<circle cx="90" cy="70" r="56" fill="#5A3A26" stroke="#E8C478" stroke-width="5"/>
+<text x="90" y="77" font-size="18" fill="#F0E2C4" text-anchor="middle">我方头像</text>
+<circle cx="1830" cy="70" r="56" fill="#5A3A26" stroke="#E8C478" stroke-width="5"/>
+<text x="1830" y="77" font-size="18" fill="#F0E2C4" text-anchor="middle">对手头像</text>
+<rect x="155" y="44" width="740" height="50" rx="10" fill="#2A1A10" stroke="#E8C478" stroke-width="3"/>
+<rect x="160" y="50" width="580" height="38" fill="#D6B24E"/>
+<rect x="740" y="50" width="40" height="38" fill="#B83A30"/>
+<rect x="1025" y="44" width="740" height="50" rx="10" fill="#2A1A10" stroke="#E8C478" stroke-width="3"/>
+<rect x="1180" y="50" width="580" height="38" fill="#D6B24E"/>
+<circle cx="960" cy="66" r="50" fill="#2A1A10" stroke="#E8C478" stroke-width="4"/>
+<text x="960" y="62" font-size="16" fill="#BEAC8C" text-anchor="middle">回合</text>
+<text x="960" y="90" font-size="30" fill="#F3D27A" text-anchor="middle">3</text>
+<circle cx="205" cy="128" r="26" fill="#2A1A10" stroke="#E8C478" stroke-width="3"/>
+<text x="205" y="137" font-size="22" fill="#F3D27A" text-anchor="middle">164</text>
+<text x="245" y="136" font-size="22" fill="#F0E2C4">若昂·法雷尔</text>
+<circle cx="1715" cy="128" r="26" fill="#2A1A10" stroke="#E8C478" stroke-width="3"/>
+<text x="1715" y="137" font-size="22" fill="#F3D27A" text-anchor="middle">200</text>
+<text x="1675" y="136" font-size="22" fill="#F0E2C4" text-anchor="end">卡特琳娜·艾兰茨</text>
+
+<!-- ① 先手徽记 -->
+<g transform="translate(128,104)">
+<polygon points="0,0 44,0 44,44 22,32 0,44" fill="#B83A30" stroke="#E8C478" stroke-width="3"/>
+<text x="22" y="28" font-size="16" fill="#F3D27A" text-anchor="middle">先</text>
+</g>
+<text x="40" y="262" font-size="15" fill="#3B2416">① 先手徽记：挂在握先手一方的头像下，每回合换边</text>
+
+<!-- ② 两种格挡 + ③ 状态图标：名字下一排 -->
+<g transform="translate(160,160)">
+<path d="M0,0 h40 v22 q0,20 -20,28 q-20,-8 -20,-28 z" fill="#6E7378" stroke="#E8C478" stroke-width="2"/>
+<text x="20" y="30" font-size="18" fill="#fff" text-anchor="middle">7</text>
+<path d="M52,0 h40 v22 q0,20 -20,28 q-20,-8 -20,-28 z" fill="#B87333" stroke="#E8C478" stroke-width="2"/>
+<text x="72" y="30" font-size="18" fill="#fff" text-anchor="middle">10</text>
+<rect x="110" y="4" width="40" height="40" rx="6" fill="#3B2416" stroke="#E8C478"/>
+<text x="130" y="31" font-size="15" fill="#F0E2C4" text-anchor="middle">力2</text>
+<rect x="156" y="4" width="40" height="40" rx="6" fill="#3B2416" stroke="#8E5BB0"/>
+<text x="176" y="31" font-size="15" fill="#F0E2C4" text-anchor="middle">虚1</text>
+</g>
+<g transform="translate(1570,160)">
+<path d="M52,0 h40 v22 q0,20 -20,28 q-20,-8 -20,-28 z" fill="#6E7378" stroke="#E8C478" stroke-width="2"/>
+<text x="72" y="30" font-size="18" fill="#fff" text-anchor="middle">5</text>
+<rect x="110" y="4" width="40" height="40" rx="6" fill="#3B2416" stroke="#C8503C"/>
+<text x="130" y="31" font-size="15" fill="#F0E2C4" text-anchor="middle">绽2</text>
+</g>
+<text x="40" y="288" font-size="15" fill="#3B2416">② 铁盾＝回合格挡，铜盾＝交锋格挡（交锋结束碎掉）；0 不显示</text>
+<text x="40" y="314" font-size="15" fill="#3B2416">③ 状态图标：力量、虚弱、破绽，右下角写层数</text>
+
+<!-- ④ 对手手牌背面 + 牌堆数 -->
+<g transform="translate(1590,232)">
+<rect x="0" y="10" width="58" height="80" rx="5" fill="#8C7B5A" stroke="#E8C478" stroke-width="2" transform="rotate(-12 29 50)"/>
+<rect x="34" y="4" width="58" height="80" rx="5" fill="#8C7B5A" stroke="#E8C478" stroke-width="2" transform="rotate(-4 63 44)"/>
+<rect x="68" y="4" width="58" height="80" rx="5" fill="#8C7B5A" stroke="#E8C478" stroke-width="2" transform="rotate(4 97 44)"/>
+<rect x="102" y="10" width="58" height="80" rx="5" fill="#8C7B5A" stroke="#E8C478" stroke-width="2" transform="rotate(12 131 50)"/>
+<text x="80" y="118" font-size="16" fill="#3B2416" text-anchor="middle">抽 6 · 弃 3</text>
+</g>
+<text x="1580" y="378" font-size="15" fill="#3B2416">④ 对手手牌背面（张数随出牌减少）</text>
+
+<!-- ⑤ 交锋槽（乙版悬浮卡位，用户 2026-11-02 定；坐标取定稿效果图 local/duel-clash/b/b1_select.png）：
+     三对卡位悬在顶栏下方，不加底板；细线串起三列；当前列卡位放大并加金光；每列上方一枚列号圆章；已结算的列下挂掉血牌 -->
+<line x1="680" y1="224" x2="1240" y2="224" stroke="#E8C478" stroke-width="2"/>
+<g font-size="18" fill="#F3D27A" text-anchor="middle">
+<circle cx="740" cy="168" r="20" fill="#2A1A10" stroke="#E8C478" stroke-width="2"/><text x="740" y="175">1</text>
+<circle cx="960" cy="152" r="20" fill="#2A1A10" stroke="#E8C478" stroke-width="2"/><text x="960" y="159">2</text>
+<circle cx="1180" cy="168" r="20" fill="#2A1A10" stroke="#E8C478" stroke-width="2"/><text x="1180" y="175">3</text>
+</g>
+<!-- 第1列：已结算，翻成实际结算的牌，缩小压暗，下挂掉血牌 -->
+<rect x="689" y="190" width="48" height="66" rx="4" fill="#C9A06A" stroke="#B87333" stroke-width="2" opacity="0.8"/>
+<text x="713" y="228" font-size="13" fill="#2A1A10" text-anchor="middle">劈刺</text>
+<rect x="743" y="190" width="48" height="66" rx="4" fill="#C9A06A" stroke="#4E8C7A" stroke-width="2" opacity="0.8"/>
+<text x="767" y="228" font-size="13" fill="#2A1A10" text-anchor="middle">化解</text>
+<rect x="673" y="266" width="134" height="32" rx="4" fill="#2A1A10" stroke="#E8C478" stroke-width="2"/>
+<text x="740" y="288" font-size="16" fill="#E04A3A" text-anchor="middle">−0　　−7</text>
+<!-- 第2列：当前交锋，卡位放大、金光；对手已扣（背面），我方空位待扣 -->
+<rect x="870" y="128" width="180" height="158" rx="10" fill="#F3D27A" opacity="0.3"/>
+<rect x="885" y="172" width="72" height="100" rx="5" fill="#3B2E20" stroke="#F0E2C4" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="921" y="227" font-size="13" fill="#F0E2C4" text-anchor="middle">我方</text>
+<rect x="963" y="172" width="72" height="100" rx="5" fill="#8C7B5A" stroke="#E8C478" stroke-width="2"/>
+<text x="999" y="227" font-size="13" fill="#2A1A10" text-anchor="middle">背面</text>
+<!-- 第3列：未到，空位 -->
+<rect x="1129" y="190" width="48" height="66" rx="4" fill="#2A2620" opacity="0.85"/>
+<rect x="1183" y="190" width="48" height="66" rx="4" fill="#2A2620" opacity="0.85"/>
+<text x="960" y="330" font-size="15" fill="#2A1A10" text-anchor="middle">⑤ 交锋槽（乙版悬浮）：三对卡位细线串起，当前列放大加金光；扣下的牌背面朝上，双方确认后同时翻面；结算完压暗，下挂双方掉血</text>
+
+<!-- ⑥ 手牌：沿用乙版扇形 -->
+<g>
+<rect x="590" y="770" width="180" height="250" rx="10" fill="#7A2E22" stroke="#E8C478" stroke-width="3" transform="rotate(-10 680 895)"/>
+<rect x="770" y="700" width="180" height="250" rx="10" fill="#7A2E22" stroke="#F3D27A" stroke-width="6"/>
+<rect x="950" y="770" width="180" height="250" rx="10" fill="#2E5A4E" stroke="#E8C478" stroke-width="3" transform="rotate(5 1040 895)"/>
+<rect x="1130" y="785" width="180" height="250" rx="10" fill="#7A6A2E" stroke="#E8C478" stroke-width="3" transform="rotate(10 1220 910)"/>
+<circle cx="792" cy="722" r="18" fill="#4A2C7A" stroke="#E8C478" stroke-width="2"/>
+<text x="792" y="729" font-size="18" fill="#fff" text-anchor="middle">1</text>
+<text x="860" y="895" font-size="20" fill="#F0E2C4" text-anchor="middle">横斩</text>
+<circle cx="800" cy="920" r="22" fill="#2A1A10" stroke="#E8C478" stroke-width="2"/>
+<text x="800" y="928" font-size="16" fill="#F3D27A" text-anchor="middle">8×2</text>
+<text x="880" y="928" font-size="14" fill="#F0E2C4" text-anchor="middle">两段攻击</text>
+</g>
+<text x="960" y="1068" font-size="15" fill="#2A1A10" text-anchor="middle">⑥ 手牌（乙版扇形）：选中上浮；数字徽章写实际伤害或格挡（含力量、武器、破绽）；气不够的压暗</text>
+
+<!-- ⑦ 气宝珠、抽牌堆 -->
+<rect x="40" y="880" width="114" height="150" rx="8" fill="#8C7B5A" stroke="#E8C478" stroke-width="3"/>
+<text x="97" y="1060" font-size="16" fill="#2A1A10" text-anchor="middle">抽 6</text>
+<circle cx="250" cy="960" r="68" fill="#4A2C7A" stroke="#E8C478" stroke-width="5"/>
+<text x="250" y="975" font-size="44" fill="#fff" text-anchor="middle">2</text>
+<circle cx="200" cy="868" r="14" fill="#4A2C7A" stroke="#E8C478" stroke-width="2"/>
+<circle cx="250" cy="858" r="14" fill="#4A2C7A" stroke="#E8C478" stroke-width="2"/>
+<circle cx="300" cy="868" r="14" fill="#2A1A10" stroke="#E8C478" stroke-width="2"/>
+<text x="200" y="830" font-size="15" fill="#2A1A10">⑦ 气宝珠、抽牌堆（乙版）</text>
+
+<!-- ⑧ 扣下 / 不出 按钮（取代“结束回合”） -->
+<rect x="1560" y="730" width="300" height="80" rx="40" fill="#2E5A4E" stroke="#F3D27A" stroke-width="4"/>
+<text x="1710" y="782" font-size="30" fill="#F0E2C4" text-anchor="middle">扣　下</text>
+<rect x="1590" y="830" width="240" height="64" rx="32" fill="#3B2416" stroke="#E8C478" stroke-width="3"/>
+<text x="1710" y="872" font-size="24" fill="#F0E2C4" text-anchor="middle">不　出</text>
+<text x="1560" y="716" font-size="15" fill="#2A1A10">⑧ 扣下（主）、不出（次），取代“结束回合”</text>
+
+<!-- 弃牌堆 -->
+<rect x="1760" y="920" width="100" height="132" rx="8" fill="#5A4A30" stroke="#E8C478" stroke-width="3"/>
+<text x="1810" y="992" font-size="16" fill="#F0E2C4" text-anchor="middle">弃 3</text>
+</svg>

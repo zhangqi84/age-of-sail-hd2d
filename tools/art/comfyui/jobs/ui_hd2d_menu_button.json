@@ -1,0 +1,72 @@
+{
+  "_comment": "城市菜单入口圆钮第二轮：罗盘、卷轴、船锚各 2 个种子（21718–21723）。由 art_source/ui/hd2d/menu_button/make_jobs.py 生成。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "style": "This is an RGBA format image with transparency. A single round game UI button for a historical Age of Sail JRPG in the style of Octopath Traveler menus, seen straight on: a perfectly circular button filling the whole canvas, made of a thick polished brass outer ring with small rivets like the rim in image 1, inside it a dark stained walnut wood disc with subtle grain, and in the middle a raised polished brass emblem in embossed relief, the emblem is the only object on the disc, light from the upper left, bright gold highlights and deep brown shadows, clean dark brown outline, bold simple silhouette that stays readable at 96 pixels. No text, no letters, no numbers, nothing outside the circle, no background, no cast shadow. The image has an alpha channel and a transparent background.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "menu_button_compass_c",
+      "params": {
+        "seed": 21718,
+        "refs": [
+          "content/art/shared/ui_hd2d/compass_dial.png"
+        ],
+        "prompt": "The emblem shows an eight-pointed compass rose star with a small north arrow tip, no wheel, no spokes."
+      }
+    },
+    {
+      "id": "menu_button_compass_d",
+      "params": {
+        "seed": 21719,
+        "refs": [
+          "content/art/shared/ui_hd2d/compass_dial.png"
+        ],
+        "prompt": "The emblem shows an eight-pointed compass rose star with a small north arrow tip, no wheel, no spokes."
+      }
+    },
+    {
+      "id": "menu_button_scroll_c",
+      "params": {
+        "seed": 21720,
+        "refs": [
+          "content/art/shared/ui_hd2d/compass_dial.png"
+        ],
+        "prompt": "The emblem shows a rolled parchment scroll tied with a ribbon lying diagonally across a closed leather logbook, no wheel, no spokes."
+      }
+    },
+    {
+      "id": "menu_button_scroll_d",
+      "params": {
+        "seed": 21721,
+        "refs": [
+          "content/art/shared/ui_hd2d/compass_dial.png"
+        ],
+        "prompt": "The emblem shows a rolled parchment scroll tied with a ribbon lying diagonally across a closed leather logbook, no wheel, no spokes."
+      }
+    },
+    {
+      "id": "menu_button_anchor_c",
+      "params": {
+        "seed": 21722,
+        "refs": [
+          "content/art/shared/ui_hd2d/compass_dial.png"
+        ],
+        "prompt": "The emblem shows a classic ship's anchor standing upright with a ring at the top and a short coil of rope, no wheel, no spokes."
+      }
+    },
+    {
+      "id": "menu_button_anchor_d",
+      "params": {
+        "seed": 21723,
+        "refs": [
+          "content/art/shared/ui_hd2d/compass_dial.png"
+        ],
+        "prompt": "The emblem shows a classic ship's anchor standing upright with a ring at the top and a short coil of rope, no wheel, no spokes."
+      }
+    }
+  ]
+}

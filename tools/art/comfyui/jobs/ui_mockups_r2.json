@@ -1,0 +1,163 @@
+{
+  "_comment": "界面效果图第二轮：B 深色木框黄铜，合入现有立绘；港口、交易所、海上、酒馆各 3 个种子（11318 起，#246 登记 11300–11399）。由 art_source/ui/mockups/make_jobs_r2.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "width": 1664,
+    "height": 928
+  },
+  "jobs": [
+    {
+      "id": "ui2_market_a",
+      "params": {
+        "seed": 11318,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r2_market.png",
+          "art_source/ui/mockups/raw/ui_market_brass_a_s11308.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Pixel-art 3D diorama scene with tilt-shift depth of field in the background, crisp high resolution user interface on top. All UI text is in Simplified Chinese, clear and legible, rendered in a clean serif Chinese typeface. Scene: the interior of the 16th-century trading house from image 1, with the merchant clerk half-body portrait standing on the right side as in image 1. UI layout: a slim top status bar across the full width with “里斯本 - 交易所”, the date “1522年5月22日” and gold “12,345”. On the LEFT half only, a goods list panel titled “买入” with columns “商品”, “价格”, “库存”, rows “葡萄酒 38”, “橄榄油 26”, “岩盐 12”, “羊毛 54”, “铁 70” with small goods icons, “葡萄酒” highlighted; next to it, still on the left half, a small quantity panel titled “购买数量” with a large number “20”, minus and plus buttons, a slider and “确定” “取消” buttons. Nothing covers the clerk on the right. At the bottom a wide dialogue box across the full width in front of the clerk's lower body, with a name tag “店员” and the line “要买多少？”. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The character from image 1 must stay exactly as it is in image 1: same drawing, same pose, same colours, same position and size; do not redraw or restyle the character. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui2_market_b",
+      "params": {
+        "seed": 11319,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r2_market.png",
+          "art_source/ui/mockups/raw/ui_market_brass_a_s11308.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Pixel-art 3D diorama scene with tilt-shift depth of field in the background, crisp high resolution user interface on top. All UI text is in Simplified Chinese, clear and legible, rendered in a clean serif Chinese typeface. Scene: the interior of the 16th-century trading house from image 1, with the merchant clerk half-body portrait standing on the right side as in image 1. UI layout: a slim top status bar across the full width with “里斯本 - 交易所”, the date “1522年5月22日” and gold “12,345”. On the LEFT half only, a goods list panel titled “买入” with columns “商品”, “价格”, “库存”, rows “葡萄酒 38”, “橄榄油 26”, “岩盐 12”, “羊毛 54”, “铁 70” with small goods icons, “葡萄酒” highlighted; next to it, still on the left half, a small quantity panel titled “购买数量” with a large number “20”, minus and plus buttons, a slider and “确定” “取消” buttons. Nothing covers the clerk on the right. At the bottom a wide dialogue box across the full width in front of the clerk's lower body, with a name tag “店员” and the line “要买多少？”. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The character from image 1 must stay exactly as it is in image 1: same drawing, same pose, same colours, same position and size; do not redraw or restyle the character. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui2_market_c",
+      "params": {
+        "seed": 11320,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r2_market.png",
+          "art_source/ui/mockups/raw/ui_market_brass_a_s11308.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Pixel-art 3D diorama scene with tilt-shift depth of field in the background, crisp high resolution user interface on top. All UI text is in Simplified Chinese, clear and legible, rendered in a clean serif Chinese typeface. Scene: the interior of the 16th-century trading house from image 1, with the merchant clerk half-body portrait standing on the right side as in image 1. UI layout: a slim top status bar across the full width with “里斯本 - 交易所”, the date “1522年5月22日” and gold “12,345”. On the LEFT half only, a goods list panel titled “买入” with columns “商品”, “价格”, “库存”, rows “葡萄酒 38”, “橄榄油 26”, “岩盐 12”, “羊毛 54”, “铁 70” with small goods icons, “葡萄酒” highlighted; next to it, still on the left half, a small quantity panel titled “购买数量” with a large number “20”, minus and plus buttons, a slider and “确定” “取消” buttons. Nothing covers the clerk on the right. At the bottom a wide dialogue box across the full width in front of the clerk's lower body, with a name tag “店员” and the line “要买多少？”. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The character from image 1 must stay exactly as it is in image 1: same drawing, same pose, same colours, same position and size; do not redraw or restyle the character. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui2_pub_a",
+      "params": {
+        "seed": 11321,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r2_pub.png",
+          "art_source/ui/mockups/raw/ui_market_brass_a_s11308.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Pixel-art 3D diorama scene with tilt-shift depth of field in the background, crisp high resolution user interface on top. All UI text is in Simplified Chinese, clear and legible, rendered in a clean serif Chinese typeface. Scene: the interior of the 16th-century tavern from image 1, with the tavern keeper half-body portrait on the right side as in image 1. UI layout: a slim top status bar with “里斯本 - 酒馆”, the date and gold “12,345”. On the LEFT side only a vertical command menu titled “酒馆” listing “招募水手”, “解雇水手”, “请客”, “见面”, “女侍”, “赌博”, “返回” with small icons, “请客” highlighted. Nothing covers the keeper on the right. At the bottom a wide dialogue box across the full width in front of the keeper's lower body, with a name tag “老板” and the line “欢迎光临！今天喝点什么？”. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The character from image 1 must stay exactly as it is in image 1: same drawing, same pose, same colours, same position and size; do not redraw or restyle the character. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui2_pub_b",
+      "params": {
+        "seed": 11322,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r2_pub.png",
+          "art_source/ui/mockups/raw/ui_market_brass_a_s11308.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Pixel-art 3D diorama scene with tilt-shift depth of field in the background, crisp high resolution user interface on top. All UI text is in Simplified Chinese, clear and legible, rendered in a clean serif Chinese typeface. Scene: the interior of the 16th-century tavern from image 1, with the tavern keeper half-body portrait on the right side as in image 1. UI layout: a slim top status bar with “里斯本 - 酒馆”, the date and gold “12,345”. On the LEFT side only a vertical command menu titled “酒馆” listing “招募水手”, “解雇水手”, “请客”, “见面”, “女侍”, “赌博”, “返回” with small icons, “请客” highlighted. Nothing covers the keeper on the right. At the bottom a wide dialogue box across the full width in front of the keeper's lower body, with a name tag “老板” and the line “欢迎光临！今天喝点什么？”. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The character from image 1 must stay exactly as it is in image 1: same drawing, same pose, same colours, same position and size; do not redraw or restyle the character. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui2_pub_c",
+      "params": {
+        "seed": 11323,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r2_pub.png",
+          "art_source/ui/mockups/raw/ui_market_brass_a_s11308.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Pixel-art 3D diorama scene with tilt-shift depth of field in the background, crisp high resolution user interface on top. All UI text is in Simplified Chinese, clear and legible, rendered in a clean serif Chinese typeface. Scene: the interior of the 16th-century tavern from image 1, with the tavern keeper half-body portrait on the right side as in image 1. UI layout: a slim top status bar with “里斯本 - 酒馆”, the date and gold “12,345”. On the LEFT side only a vertical command menu titled “酒馆” listing “招募水手”, “解雇水手”, “请客”, “见面”, “女侍”, “赌博”, “返回” with small icons, “请客” highlighted. Nothing covers the keeper on the right. At the bottom a wide dialogue box across the full width in front of the keeper's lower body, with a name tag “老板” and the line “欢迎光临！今天喝点什么？”. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The character from image 1 must stay exactly as it is in image 1: same drawing, same pose, same colours, same position and size; do not redraw or restyle the character. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui2_port_a",
+      "params": {
+        "seed": 11324,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r2_port.png",
+          "art_source/ui/mockups/raw/ui_port_brass_a_s11302.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Pixel-art 3D diorama scene with tilt-shift depth of field in the background, crisp high resolution user interface on top. All UI text is in Simplified Chinese, clear and legible, rendered in a clean serif Chinese typeface. Scene: the sunny Portuguese harbour town street from image 1, with the small pixel-art blond hero sprite standing in front of the building door exactly as in image 1. UI layout as in image 1: a slim top status bar with “里斯本”, “1522年5月22日” and gold “12,345”; on the left a facility panel titled “设施” listing “交易所”, “酒馆”, “造船厂”, “码头”, “旅馆”, “王宫”, “商会”, “银行” with small icons, “交易所” highlighted; on the right a vertical command menu of four icon buttons “情报”, “人事”, “指令”, “行动”. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The character from image 1 must stay exactly as it is in image 1: same drawing, same pose, same colours, same position and size; do not redraw or restyle the character. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui2_port_b",
+      "params": {
+        "seed": 11325,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r2_port.png",
+          "art_source/ui/mockups/raw/ui_port_brass_a_s11302.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Pixel-art 3D diorama scene with tilt-shift depth of field in the background, crisp high resolution user interface on top. All UI text is in Simplified Chinese, clear and legible, rendered in a clean serif Chinese typeface. Scene: the sunny Portuguese harbour town street from image 1, with the small pixel-art blond hero sprite standing in front of the building door exactly as in image 1. UI layout as in image 1: a slim top status bar with “里斯本”, “1522年5月22日” and gold “12,345”; on the left a facility panel titled “设施” listing “交易所”, “酒馆”, “造船厂”, “码头”, “旅馆”, “王宫”, “商会”, “银行” with small icons, “交易所” highlighted; on the right a vertical command menu of four icon buttons “情报”, “人事”, “指令”, “行动”. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The character from image 1 must stay exactly as it is in image 1: same drawing, same pose, same colours, same position and size; do not redraw or restyle the character. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui2_port_c",
+      "params": {
+        "seed": 11326,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r2_port.png",
+          "art_source/ui/mockups/raw/ui_port_brass_a_s11302.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Pixel-art 3D diorama scene with tilt-shift depth of field in the background, crisp high resolution user interface on top. All UI text is in Simplified Chinese, clear and legible, rendered in a clean serif Chinese typeface. Scene: the sunny Portuguese harbour town street from image 1, with the small pixel-art blond hero sprite standing in front of the building door exactly as in image 1. UI layout as in image 1: a slim top status bar with “里斯本”, “1522年5月22日” and gold “12,345”; on the left a facility panel titled “设施” listing “交易所”, “酒馆”, “造船厂”, “码头”, “旅馆”, “王宫”, “商会”, “银行” with small icons, “交易所” highlighted; on the right a vertical command menu of four icon buttons “情报”, “人事”, “指令”, “行动”. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The character from image 1 must stay exactly as it is in image 1: same drawing, same pose, same colours, same position and size; do not redraw or restyle the character. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui2_sea_a",
+      "params": {
+        "seed": 11327,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/raw/ui_sea_brass_b_s11315.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Pixel-art 3D diorama scene with tilt-shift depth of field in the background, crisp high resolution user interface on top. All UI text is in Simplified Chinese, clear and legible, rendered in a clean serif Chinese typeface. Scene: open sea from a high tilted camera as in image 1, a single carrack sailing near a coast with a small port town. UI layout as in image 1: a slim top status bar with “1522年5月22日”, “粮食 32日”, “水 28日”, a wind compass and gold; on the right a vertical command column “情报”, “人事”, “指令”, “航海” and an open submenu titled “指令” listing “侦察”, “交涉”, “战斗”, “队形变更”, “粮食分配”, “酬金设定”, “返回” with “侦察” highlighted. At the bottom left a fleet panel with a square portrait frame on its left (an empty dark portrait slot), the ship name “圣玛丽亚号”, durability and crew bars. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. Use image 1 as the reference for the scene and the UI panel style. The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui2_sea_b",
+      "params": {
+        "seed": 11328,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/raw/ui_sea_brass_b_s11315.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Pixel-art 3D diorama scene with tilt-shift depth of field in the background, crisp high resolution user interface on top. All UI text is in Simplified Chinese, clear and legible, rendered in a clean serif Chinese typeface. Scene: open sea from a high tilted camera as in image 1, a single carrack sailing near a coast with a small port town. UI layout as in image 1: a slim top status bar with “1522年5月22日”, “粮食 32日”, “水 28日”, a wind compass and gold; on the right a vertical command column “情报”, “人事”, “指令”, “航海” and an open submenu titled “指令” listing “侦察”, “交涉”, “战斗”, “队形变更”, “粮食分配”, “酬金设定”, “返回” with “侦察” highlighted. At the bottom left a fleet panel with a square portrait frame on its left (an empty dark portrait slot), the ship name “圣玛丽亚号”, durability and crew bars. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. Use image 1 as the reference for the scene and the UI panel style. The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui2_sea_c",
+      "params": {
+        "seed": 11329,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/raw/ui_sea_brass_b_s11315.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Pixel-art 3D diorama scene with tilt-shift depth of field in the background, crisp high resolution user interface on top. All UI text is in Simplified Chinese, clear and legible, rendered in a clean serif Chinese typeface. Scene: open sea from a high tilted camera as in image 1, a single carrack sailing near a coast with a small port town. UI layout as in image 1: a slim top status bar with “1522年5月22日”, “粮食 32日”, “水 28日”, a wind compass and gold; on the right a vertical command column “情报”, “人事”, “指令”, “航海” and an open submenu titled “指令” listing “侦察”, “交涉”, “战斗”, “队形变更”, “粮食分配”, “酬金设定”, “返回” with “侦察” highlighted. At the bottom left a fleet panel with a square portrait frame on its left (an empty dark portrait slot), the ship name “圣玛丽亚号”, durability and crew bars. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. Use image 1 as the reference for the scene and the UI panel style. The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    }
+  ]
+}

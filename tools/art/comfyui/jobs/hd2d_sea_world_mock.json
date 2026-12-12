@@ -1,0 +1,615 @@
+{
+ "_comment": "HD-2D 海上全球推广效果图（用户 2026-10-20：每类地貌先出效果图，再在引擎里逐块追平）。图 1 为该海域原版海上截图，图 2 为 S1 选定效果图 A0 作画风锚点。由 art_source/hd2d/sea/world/mock_jobs.py 生成；种子段 9600–9799（主导分配）。",
+ "defaults": {
+  "steps": 40,
+  "width": 1920,
+  "height": 1088
+ },
+ "jobs": [
+  {
+   "id": "world_mock_boreal_0",
+   "params": {
+    "seed": 9600,
+    "refs": [
+     "art_source/hd2d/sea/boreal/orig_ref/orig_sea_bergen.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a cold grey-blue northern sea with the fine fish-scale wave pattern, a fjord coast of dark green land crowded with many small sharp purple-grey mountain peaks, narrow inlets and small rocky islets, and a red-brown framed anchor emblem marking the port of Bergen. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as a Norwegian fjord coast: steep dark rocky cliffs and narrow deep-blue fjords, dense dark green conifer forest (spruce and pine, pointed tree crowns) on the slopes, snow-capped grey granite mountain peaks, small rocky skerries, a cooler and slightly desaturated northern light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_boreal_1",
+   "params": {
+    "seed": 9601,
+    "refs": [
+     "art_source/hd2d/sea/boreal/orig_ref/orig_sea_bergen.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a cold grey-blue northern sea with the fine fish-scale wave pattern, a fjord coast of dark green land crowded with many small sharp purple-grey mountain peaks, narrow inlets and small rocky islets, and a red-brown framed anchor emblem marking the port of Bergen. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as a Norwegian fjord coast: steep dark rocky cliffs and narrow deep-blue fjords, dense dark green conifer forest (spruce and pine, pointed tree crowns) on the slopes, snow-capped grey granite mountain peaks, small rocky skerries, a cooler and slightly desaturated northern light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_boreal_2",
+   "params": {
+    "seed": 9602,
+    "refs": [
+     "art_source/hd2d/sea/boreal/orig_ref/orig_sea_bergen.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a cold grey-blue northern sea with the fine fish-scale wave pattern, a fjord coast of dark green land crowded with many small sharp purple-grey mountain peaks, narrow inlets and small rocky islets, and a red-brown framed anchor emblem marking the port of Bergen. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as a Norwegian fjord coast: steep dark rocky cliffs and narrow deep-blue fjords, dense dark green conifer forest (spruce and pine, pointed tree crowns) on the slopes, snow-capped grey granite mountain peaks, small rocky skerries, a cooler and slightly desaturated northern light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_boreal_3",
+   "params": {
+    "seed": 9603,
+    "refs": [
+     "art_source/hd2d/sea/boreal/orig_ref/orig_sea_bergen.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a cold grey-blue northern sea with the fine fish-scale wave pattern, a fjord coast of dark green land crowded with many small sharp purple-grey mountain peaks, narrow inlets and small rocky islets, and a red-brown framed anchor emblem marking the port of Bergen. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as a Norwegian fjord coast: steep dark rocky cliffs and narrow deep-blue fjords, dense dark green conifer forest (spruce and pine, pointed tree crowns) on the slopes, snow-capped grey granite mountain peaks, small rocky skerries, a cooler and slightly desaturated northern light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Steeper camera tilted about 55 degrees, looking further down onto the map."
+   }
+  },
+  {
+   "id": "world_mock_boreal_4",
+   "params": {
+    "seed": 9604,
+    "refs": [
+     "art_source/hd2d/sea/boreal/orig_ref/orig_sea_bergen.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a cold grey-blue northern sea with the fine fish-scale wave pattern, a fjord coast of dark green land crowded with many small sharp purple-grey mountain peaks, narrow inlets and small rocky islets, and a red-brown framed anchor emblem marking the port of Bergen. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as a Norwegian fjord coast: steep dark rocky cliffs and narrow deep-blue fjords, dense dark green conifer forest (spruce and pine, pointed tree crowns) on the slopes, snow-capped grey granite mountain peaks, small rocky skerries, a cooler and slightly desaturated northern light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_mock_arctic_0",
+   "params": {
+    "seed": 9605,
+    "refs": [
+     "art_source/hd2d/sea/arctic/orig_ref/orig_sea_pack_ice.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a dark cold ocean with the fish-scale wave pattern and a broken band of white pack ice and ice floes along the top edge of the map. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Arctic Ocean edge: a dark steel-blue polar sea, a broken white pack-ice shelf with cracked ice floes and small icebergs drifting in the water, snow-covered tundra coast with grey rocks, pale cold sunlight and a faint mist. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_arctic_1",
+   "params": {
+    "seed": 9606,
+    "refs": [
+     "art_source/hd2d/sea/arctic/orig_ref/orig_sea_pack_ice.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a dark cold ocean with the fish-scale wave pattern and a broken band of white pack ice and ice floes along the top edge of the map. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Arctic Ocean edge: a dark steel-blue polar sea, a broken white pack-ice shelf with cracked ice floes and small icebergs drifting in the water, snow-covered tundra coast with grey rocks, pale cold sunlight and a faint mist. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_arctic_2",
+   "params": {
+    "seed": 9607,
+    "refs": [
+     "art_source/hd2d/sea/arctic/orig_ref/orig_sea_pack_ice.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a dark cold ocean with the fish-scale wave pattern and a broken band of white pack ice and ice floes along the top edge of the map. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Arctic Ocean edge: a dark steel-blue polar sea, a broken white pack-ice shelf with cracked ice floes and small icebergs drifting in the water, snow-covered tundra coast with grey rocks, pale cold sunlight and a faint mist. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_arctic_3",
+   "params": {
+    "seed": 9608,
+    "refs": [
+     "art_source/hd2d/sea/arctic/orig_ref/orig_sea_pack_ice.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a dark cold ocean with the fish-scale wave pattern and a broken band of white pack ice and ice floes along the top edge of the map. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Arctic Ocean edge: a dark steel-blue polar sea, a broken white pack-ice shelf with cracked ice floes and small icebergs drifting in the water, snow-covered tundra coast with grey rocks, pale cold sunlight and a faint mist. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Steeper camera tilted about 55 degrees, looking further down onto the map."
+   }
+  },
+  {
+   "id": "world_mock_arctic_4",
+   "params": {
+    "seed": 9609,
+    "refs": [
+     "art_source/hd2d/sea/arctic/orig_ref/orig_sea_pack_ice.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a dark cold ocean with the fish-scale wave pattern and a broken band of white pack ice and ice floes along the top edge of the map. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Arctic Ocean edge: a dark steel-blue polar sea, a broken white pack-ice shelf with cracked ice floes and small icebergs drifting in the water, snow-covered tundra coast with grey rocks, pale cold sunlight and a faint mist. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_mock_desert_0",
+   "params": {
+    "seed": 9610,
+    "refs": [
+     "art_source/hd2d/sea/desert/orig_ref/orig_sea_hormuz.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, yellow-ochre desert land with a darker sandy texture, small brown-green oasis patches, a red-brown framed anchor emblem marking a Persian Gulf port. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Persian Gulf desert coast: warm golden sand dunes with soft ripples, rocky ochre plateaus and low eroded mesas, a few clusters of date palms at small oases, bright turquoise shallow water along the sandy shore, hot bright sunlight. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_desert_1",
+   "params": {
+    "seed": 9611,
+    "refs": [
+     "art_source/hd2d/sea/desert/orig_ref/orig_sea_hormuz.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, yellow-ochre desert land with a darker sandy texture, small brown-green oasis patches, a red-brown framed anchor emblem marking a Persian Gulf port. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Persian Gulf desert coast: warm golden sand dunes with soft ripples, rocky ochre plateaus and low eroded mesas, a few clusters of date palms at small oases, bright turquoise shallow water along the sandy shore, hot bright sunlight. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_desert_2",
+   "params": {
+    "seed": 9612,
+    "refs": [
+     "art_source/hd2d/sea/desert/orig_ref/orig_sea_hormuz.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, yellow-ochre desert land with a darker sandy texture, small brown-green oasis patches, a red-brown framed anchor emblem marking a Persian Gulf port. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Persian Gulf desert coast: warm golden sand dunes with soft ripples, rocky ochre plateaus and low eroded mesas, a few clusters of date palms at small oases, bright turquoise shallow water along the sandy shore, hot bright sunlight. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_desert_3",
+   "params": {
+    "seed": 9613,
+    "refs": [
+     "art_source/hd2d/sea/desert/orig_ref/orig_sea_hormuz.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, yellow-ochre desert land with a darker sandy texture, small brown-green oasis patches, a red-brown framed anchor emblem marking a Persian Gulf port. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Persian Gulf desert coast: warm golden sand dunes with soft ripples, rocky ochre plateaus and low eroded mesas, a few clusters of date palms at small oases, bright turquoise shallow water along the sandy shore, hot bright sunlight. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Steeper camera tilted about 55 degrees, looking further down onto the map."
+   }
+  },
+  {
+   "id": "world_mock_desert_4",
+   "params": {
+    "seed": 9614,
+    "refs": [
+     "art_source/hd2d/sea/desert/orig_ref/orig_sea_hormuz.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, yellow-ochre desert land with a darker sandy texture, small brown-green oasis patches, a red-brown framed anchor emblem marking a Persian Gulf port. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Persian Gulf desert coast: warm golden sand dunes with soft ripples, rocky ochre plateaus and low eroded mesas, a few clusters of date palms at small oases, bright turquoise shallow water along the sandy shore, hot bright sunlight. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_mock_w_africa_0",
+   "params": {
+    "seed": 9615,
+    "refs": [
+     "art_source/hd2d/sea/w_africa/orig_ref/orig_sea_sao_jorge.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a coast of dark green jungle land with a thin sandy shore, and a red-brown framed anchor emblem marking the port of Sao Jorge da Mina. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Gulf of Guinea tropical coast: very dense lush rainforest with huge round broadleaf tree crowns in many shades of green, tall palms along a golden sandy beach, mangroves at a muddy river mouth, warm humid light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_w_africa_1",
+   "params": {
+    "seed": 9616,
+    "refs": [
+     "art_source/hd2d/sea/w_africa/orig_ref/orig_sea_sao_jorge.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a coast of dark green jungle land with a thin sandy shore, and a red-brown framed anchor emblem marking the port of Sao Jorge da Mina. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Gulf of Guinea tropical coast: very dense lush rainforest with huge round broadleaf tree crowns in many shades of green, tall palms along a golden sandy beach, mangroves at a muddy river mouth, warm humid light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_w_africa_2",
+   "params": {
+    "seed": 9617,
+    "refs": [
+     "art_source/hd2d/sea/w_africa/orig_ref/orig_sea_sao_jorge.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a coast of dark green jungle land with a thin sandy shore, and a red-brown framed anchor emblem marking the port of Sao Jorge da Mina. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Gulf of Guinea tropical coast: very dense lush rainforest with huge round broadleaf tree crowns in many shades of green, tall palms along a golden sandy beach, mangroves at a muddy river mouth, warm humid light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_w_africa_3",
+   "params": {
+    "seed": 9618,
+    "refs": [
+     "art_source/hd2d/sea/w_africa/orig_ref/orig_sea_sao_jorge.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a coast of dark green jungle land with a thin sandy shore, and a red-brown framed anchor emblem marking the port of Sao Jorge da Mina. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Gulf of Guinea tropical coast: very dense lush rainforest with huge round broadleaf tree crowns in many shades of green, tall palms along a golden sandy beach, mangroves at a muddy river mouth, warm humid light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Steeper camera tilted about 55 degrees, looking further down onto the map."
+   }
+  },
+  {
+   "id": "world_mock_w_africa_4",
+   "params": {
+    "seed": 9619,
+    "refs": [
+     "art_source/hd2d/sea/w_africa/orig_ref/orig_sea_sao_jorge.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a coast of dark green jungle land with a thin sandy shore, and a red-brown framed anchor emblem marking the port of Sao Jorge da Mina. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Gulf of Guinea tropical coast: very dense lush rainforest with huge round broadleaf tree crowns in many shades of green, tall palms along a golden sandy beach, mangroves at a muddy river mouth, warm humid light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_mock_savanna_0",
+   "params": {
+    "seed": 9620,
+    "refs": [
+     "art_source/hd2d/sea/savanna/orig_ref/orig_sea_mombasa.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a green coast and offshore islands with thin sandy shores, and a red-brown framed anchor emblem marking the port of Mombasa. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the East African Swahili coast: golden-green savanna grassland with scattered flat-topped acacia trees and baobabs, coconut palms along white sand beaches, turquoise lagoons behind coral reefs, warm dry light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_savanna_1",
+   "params": {
+    "seed": 9621,
+    "refs": [
+     "art_source/hd2d/sea/savanna/orig_ref/orig_sea_mombasa.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a green coast and offshore islands with thin sandy shores, and a red-brown framed anchor emblem marking the port of Mombasa. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the East African Swahili coast: golden-green savanna grassland with scattered flat-topped acacia trees and baobabs, coconut palms along white sand beaches, turquoise lagoons behind coral reefs, warm dry light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_savanna_2",
+   "params": {
+    "seed": 9622,
+    "refs": [
+     "art_source/hd2d/sea/savanna/orig_ref/orig_sea_mombasa.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a green coast and offshore islands with thin sandy shores, and a red-brown framed anchor emblem marking the port of Mombasa. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the East African Swahili coast: golden-green savanna grassland with scattered flat-topped acacia trees and baobabs, coconut palms along white sand beaches, turquoise lagoons behind coral reefs, warm dry light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_savanna_3",
+   "params": {
+    "seed": 9623,
+    "refs": [
+     "art_source/hd2d/sea/savanna/orig_ref/orig_sea_mombasa.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a green coast and offshore islands with thin sandy shores, and a red-brown framed anchor emblem marking the port of Mombasa. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the East African Swahili coast: golden-green savanna grassland with scattered flat-topped acacia trees and baobabs, coconut palms along white sand beaches, turquoise lagoons behind coral reefs, warm dry light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Steeper camera tilted about 55 degrees, looking further down onto the map."
+   }
+  },
+  {
+   "id": "world_mock_savanna_4",
+   "params": {
+    "seed": 9624,
+    "refs": [
+     "art_source/hd2d/sea/savanna/orig_ref/orig_sea_mombasa.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a green coast and offshore islands with thin sandy shores, and a red-brown framed anchor emblem marking the port of Mombasa. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the East African Swahili coast: golden-green savanna grassland with scattered flat-topped acacia trees and baobabs, coconut palms along white sand beaches, turquoise lagoons behind coral reefs, warm dry light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_mock_india_0",
+   "params": {
+    "seed": 9625,
+    "refs": [
+     "art_source/hd2d/sea/india/orig_ref/orig_sea_goa.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a long green coast with a thin sandy shoreline and a red-brown framed anchor emblem marking the port of Goa. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Malabar coast of India: rows of tall coconut palms along a long golden beach, lush green paddy-field lowlands and backwater lagoons, the forested Western Ghats hills rising inland, warm tropical light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_india_1",
+   "params": {
+    "seed": 9626,
+    "refs": [
+     "art_source/hd2d/sea/india/orig_ref/orig_sea_goa.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a long green coast with a thin sandy shoreline and a red-brown framed anchor emblem marking the port of Goa. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Malabar coast of India: rows of tall coconut palms along a long golden beach, lush green paddy-field lowlands and backwater lagoons, the forested Western Ghats hills rising inland, warm tropical light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_india_2",
+   "params": {
+    "seed": 9627,
+    "refs": [
+     "art_source/hd2d/sea/india/orig_ref/orig_sea_goa.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a long green coast with a thin sandy shoreline and a red-brown framed anchor emblem marking the port of Goa. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Malabar coast of India: rows of tall coconut palms along a long golden beach, lush green paddy-field lowlands and backwater lagoons, the forested Western Ghats hills rising inland, warm tropical light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_india_3",
+   "params": {
+    "seed": 9628,
+    "refs": [
+     "art_source/hd2d/sea/india/orig_ref/orig_sea_goa.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a long green coast with a thin sandy shoreline and a red-brown framed anchor emblem marking the port of Goa. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Malabar coast of India: rows of tall coconut palms along a long golden beach, lush green paddy-field lowlands and backwater lagoons, the forested Western Ghats hills rising inland, warm tropical light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Steeper camera tilted about 55 degrees, looking further down onto the map."
+   }
+  },
+  {
+   "id": "world_mock_india_4",
+   "params": {
+    "seed": 9629,
+    "refs": [
+     "art_source/hd2d/sea/india/orig_ref/orig_sea_goa.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a long green coast with a thin sandy shoreline and a red-brown framed anchor emblem marking the port of Goa. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Malabar coast of India: rows of tall coconut palms along a long golden beach, lush green paddy-field lowlands and backwater lagoons, the forested Western Ghats hills rising inland, warm tropical light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_mock_se_asia_0",
+   "params": {
+    "seed": 9630,
+    "refs": [
+     "art_source/hd2d/sea/se_asia/orig_ref/orig_sea_malacca.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue strait with the fish-scale wave pattern between two dark green jungle coasts with several small round jungle islets, and a red-brown framed anchor emblem marking the port of Malacca. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Strait of Malacca: dense tropical rainforest with round broadleaf tree crowns, coconut palms and mangrove fringes, many small jungle islets in emerald-green shallow water, warm humid light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_se_asia_1",
+   "params": {
+    "seed": 9631,
+    "refs": [
+     "art_source/hd2d/sea/se_asia/orig_ref/orig_sea_malacca.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue strait with the fish-scale wave pattern between two dark green jungle coasts with several small round jungle islets, and a red-brown framed anchor emblem marking the port of Malacca. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Strait of Malacca: dense tropical rainforest with round broadleaf tree crowns, coconut palms and mangrove fringes, many small jungle islets in emerald-green shallow water, warm humid light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_se_asia_2",
+   "params": {
+    "seed": 9632,
+    "refs": [
+     "art_source/hd2d/sea/se_asia/orig_ref/orig_sea_malacca.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue strait with the fish-scale wave pattern between two dark green jungle coasts with several small round jungle islets, and a red-brown framed anchor emblem marking the port of Malacca. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Strait of Malacca: dense tropical rainforest with round broadleaf tree crowns, coconut palms and mangrove fringes, many small jungle islets in emerald-green shallow water, warm humid light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_se_asia_3",
+   "params": {
+    "seed": 9633,
+    "refs": [
+     "art_source/hd2d/sea/se_asia/orig_ref/orig_sea_malacca.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue strait with the fish-scale wave pattern between two dark green jungle coasts with several small round jungle islets, and a red-brown framed anchor emblem marking the port of Malacca. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Strait of Malacca: dense tropical rainforest with round broadleaf tree crowns, coconut palms and mangrove fringes, many small jungle islets in emerald-green shallow water, warm humid light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Steeper camera tilted about 55 degrees, looking further down onto the map."
+   }
+  },
+  {
+   "id": "world_mock_se_asia_4",
+   "params": {
+    "seed": 9634,
+    "refs": [
+     "art_source/hd2d/sea/se_asia/orig_ref/orig_sea_malacca.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue strait with the fish-scale wave pattern between two dark green jungle coasts with several small round jungle islets, and a red-brown framed anchor emblem marking the port of Malacca. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Strait of Malacca: dense tropical rainforest with round broadleaf tree crowns, coconut palms and mangrove fringes, many small jungle islets in emerald-green shallow water, warm humid light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_mock_east_asia_0",
+   "params": {
+    "seed": 9635,
+    "refs": [
+     "art_source/hd2d/sea/east_asia/orig_ref/orig_sea_nagasaki.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a green coast with small round islets and narrow bays, and a red-brown framed anchor emblem marking the port of Nagasaki. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the coast of Kyushu, Japan: green hills covered with Japanese black pine and broadleaf forest, terraced fields on the slopes, small pine-topped rocky islets in a calm deep-blue bay, soft clear light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_east_asia_1",
+   "params": {
+    "seed": 9636,
+    "refs": [
+     "art_source/hd2d/sea/east_asia/orig_ref/orig_sea_nagasaki.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a green coast with small round islets and narrow bays, and a red-brown framed anchor emblem marking the port of Nagasaki. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the coast of Kyushu, Japan: green hills covered with Japanese black pine and broadleaf forest, terraced fields on the slopes, small pine-topped rocky islets in a calm deep-blue bay, soft clear light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_east_asia_2",
+   "params": {
+    "seed": 9637,
+    "refs": [
+     "art_source/hd2d/sea/east_asia/orig_ref/orig_sea_nagasaki.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a green coast with small round islets and narrow bays, and a red-brown framed anchor emblem marking the port of Nagasaki. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the coast of Kyushu, Japan: green hills covered with Japanese black pine and broadleaf forest, terraced fields on the slopes, small pine-topped rocky islets in a calm deep-blue bay, soft clear light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_east_asia_3",
+   "params": {
+    "seed": 9638,
+    "refs": [
+     "art_source/hd2d/sea/east_asia/orig_ref/orig_sea_nagasaki.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a green coast with small round islets and narrow bays, and a red-brown framed anchor emblem marking the port of Nagasaki. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the coast of Kyushu, Japan: green hills covered with Japanese black pine and broadleaf forest, terraced fields on the slopes, small pine-topped rocky islets in a calm deep-blue bay, soft clear light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Steeper camera tilted about 55 degrees, looking further down onto the map."
+   }
+  },
+  {
+   "id": "world_mock_east_asia_4",
+   "params": {
+    "seed": 9639,
+    "refs": [
+     "art_source/hd2d/sea/east_asia/orig_ref/orig_sea_nagasaki.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a green coast with small round islets and narrow bays, and a red-brown framed anchor emblem marking the port of Nagasaki. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the coast of Kyushu, Japan: green hills covered with Japanese black pine and broadleaf forest, terraced fields on the slopes, small pine-topped rocky islets in a calm deep-blue bay, soft clear light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_mock_caribbean_0",
+   "params": {
+    "seed": 9640,
+    "refs": [
+     "art_source/hd2d/sea/caribbean/orig_ref/orig_sea_jamaica.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a single green island with a thin sandy shore and a red-brown framed anchor emblem marking the port of Jamaica. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as a Caribbean island: lush green tropical forest and coconut palms on rolling hills, white sand beaches, vivid turquoise and aquamarine shallow water and coral reefs fading into deep sapphire sea, bright sunny light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_caribbean_1",
+   "params": {
+    "seed": 9641,
+    "refs": [
+     "art_source/hd2d/sea/caribbean/orig_ref/orig_sea_jamaica.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a single green island with a thin sandy shore and a red-brown framed anchor emblem marking the port of Jamaica. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as a Caribbean island: lush green tropical forest and coconut palms on rolling hills, white sand beaches, vivid turquoise and aquamarine shallow water and coral reefs fading into deep sapphire sea, bright sunny light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_caribbean_2",
+   "params": {
+    "seed": 9642,
+    "refs": [
+     "art_source/hd2d/sea/caribbean/orig_ref/orig_sea_jamaica.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a single green island with a thin sandy shore and a red-brown framed anchor emblem marking the port of Jamaica. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as a Caribbean island: lush green tropical forest and coconut palms on rolling hills, white sand beaches, vivid turquoise and aquamarine shallow water and coral reefs fading into deep sapphire sea, bright sunny light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_caribbean_3",
+   "params": {
+    "seed": 9643,
+    "refs": [
+     "art_source/hd2d/sea/caribbean/orig_ref/orig_sea_jamaica.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a single green island with a thin sandy shore and a red-brown framed anchor emblem marking the port of Jamaica. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as a Caribbean island: lush green tropical forest and coconut palms on rolling hills, white sand beaches, vivid turquoise and aquamarine shallow water and coral reefs fading into deep sapphire sea, bright sunny light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Steeper camera tilted about 55 degrees, looking further down onto the map."
+   }
+  },
+  {
+   "id": "world_mock_caribbean_4",
+   "params": {
+    "seed": 9644,
+    "refs": [
+     "art_source/hd2d/sea/caribbean/orig_ref/orig_sea_jamaica.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a single green island with a thin sandy shore and a red-brown framed anchor emblem marking the port of Jamaica. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as a Caribbean island: lush green tropical forest and coconut palms on rolling hills, white sand beaches, vivid turquoise and aquamarine shallow water and coral reefs fading into deep sapphire sea, bright sunny light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_mock_s_america_0",
+   "params": {
+    "seed": 9645,
+    "refs": [
+     "art_source/hd2d/sea/s_america/orig_ref/orig_sea_cayenne.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a long coast of dark green jungle land and a red-brown framed anchor emblem marking the port of Cayenne. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Guiana coast of South America: endless dense Amazonian rainforest with huge round tree crowns, mangroves and brown muddy river mouths, a narrow golden beach, slightly brownish green coastal water, warm humid light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_s_america_1",
+   "params": {
+    "seed": 9646,
+    "refs": [
+     "art_source/hd2d/sea/s_america/orig_ref/orig_sea_cayenne.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a long coast of dark green jungle land and a red-brown framed anchor emblem marking the port of Cayenne. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Guiana coast of South America: endless dense Amazonian rainforest with huge round tree crowns, mangroves and brown muddy river mouths, a narrow golden beach, slightly brownish green coastal water, warm humid light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_s_america_2",
+   "params": {
+    "seed": 9647,
+    "refs": [
+     "art_source/hd2d/sea/s_america/orig_ref/orig_sea_cayenne.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a long coast of dark green jungle land and a red-brown framed anchor emblem marking the port of Cayenne. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Guiana coast of South America: endless dense Amazonian rainforest with huge round tree crowns, mangroves and brown muddy river mouths, a narrow golden beach, slightly brownish green coastal water, warm humid light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_s_america_3",
+   "params": {
+    "seed": 9648,
+    "refs": [
+     "art_source/hd2d/sea/s_america/orig_ref/orig_sea_cayenne.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a long coast of dark green jungle land and a red-brown framed anchor emblem marking the port of Cayenne. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Guiana coast of South America: endless dense Amazonian rainforest with huge round tree crowns, mangroves and brown muddy river mouths, a narrow golden beach, slightly brownish green coastal water, warm humid light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Steeper camera tilted about 55 degrees, looking further down onto the map."
+   }
+  },
+  {
+   "id": "world_mock_s_america_4",
+   "params": {
+    "seed": 9649,
+    "refs": [
+     "art_source/hd2d/sea/s_america/orig_ref/orig_sea_cayenne.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue sea with the fish-scale wave pattern, a long coast of dark green jungle land and a red-brown framed anchor emblem marking the port of Cayenne. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as the Guiana coast of South America: endless dense Amazonian rainforest with huge round tree crowns, mangroves and brown muddy river mouths, a narrow golden beach, slightly brownish green coastal water, warm humid light. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  },
+  {
+   "id": "world_mock_atoll_0",
+   "params": {
+    "seed": 9650,
+    "refs": [
+     "art_source/hd2d/sea/atoll/orig_ref/orig_sea_tahiti.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue open ocean with the fish-scale wave pattern, a few tiny round green islets and a red-brown framed anchor emblem marking the port of Tahiti. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as South Pacific coral atolls: small ring-shaped coral islands with white sand and coconut palms around bright turquoise lagoons, coral reefs in shallow cyan water, the deep open ocean around them in rich sapphire blue, bright tropical sunlight. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_atoll_1",
+   "params": {
+    "seed": 9651,
+    "refs": [
+     "art_source/hd2d/sea/atoll/orig_ref/orig_sea_tahiti.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue open ocean with the fish-scale wave pattern, a few tiny round green islets and a red-brown framed anchor emblem marking the port of Tahiti. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as South Pacific coral atolls: small ring-shaped coral islands with white sand and coconut palms around bright turquoise lagoons, coral reefs in shallow cyan water, the deep open ocean around them in rich sapphire blue, bright tropical sunlight. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_atoll_2",
+   "params": {
+    "seed": 9652,
+    "refs": [
+     "art_source/hd2d/sea/atoll/orig_ref/orig_sea_tahiti.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue open ocean with the fish-scale wave pattern, a few tiny round green islets and a red-brown framed anchor emblem marking the port of Tahiti. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as South Pacific coral atolls: small ring-shaped coral islands with white sand and coconut palms around bright turquoise lagoons, coral reefs in shallow cyan water, the deep open ocean around them in rich sapphire blue, bright tropical sunlight. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "world_mock_atoll_3",
+   "params": {
+    "seed": 9653,
+    "refs": [
+     "art_source/hd2d/sea/atoll/orig_ref/orig_sea_tahiti.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue open ocean with the fish-scale wave pattern, a few tiny round green islets and a red-brown framed anchor emblem marking the port of Tahiti. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as South Pacific coral atolls: small ring-shaped coral islands with white sand and coconut palms around bright turquoise lagoons, coral reefs in shallow cyan water, the deep open ocean around them in rich sapphire blue, bright tropical sunlight. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Steeper camera tilted about 55 degrees, looking further down onto the map."
+   }
+  },
+  {
+   "id": "world_mock_atoll_4",
+   "params": {
+    "seed": 9654,
+    "refs": [
+     "art_source/hd2d/sea/atoll/orig_ref/orig_sea_tahiti.png",
+     "art_source/hd2d/sea/s1/preview/mock_a0.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep blue open ocean with the fish-scale wave pattern, a few tiny round green islets and a red-brown framed anchor emblem marking the port of Tahiti. Image 2 is the approved art direction of our modern HD-2D remake of the same game, showing the coast of Lisbon. Redraw the map view of image 1 as a screenshot of that same HD-2D remake, in exactly the same art style, rendering quality, camera angle, lighting, sea colour treatment and miniature diorama look as image 2: keep the coastline shape, islands and port position of image 1, but render the land as South Pacific coral atolls: small ring-shaped coral islands with white sand and coconut palms around bright turquoise lagoons, coral reefs in shallow cyan water, the deep open ocean around them in rich sapphire blue, bright tropical sunlight. Keep the port marked by a small flat red wooden anchor plaque like in image 2, and one small wooden toy carrack with white sails sailing near the port. The land reads as one continuous whole, with no scattered clutter. High-definition pixel-art textures, soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves. No text, no user interface, no borders. Richer terrain detail: clearly sculpted 3D relief with hills and valleys, individual tree crowns visible."
+   }
+  }
+ ]
+}

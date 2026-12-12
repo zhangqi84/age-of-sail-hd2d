@@ -1,0 +1,21 @@
+{
+  "_comment": "japan NPC 补绘：guard 被画成金发（画风参考若昂是金发），提示词写明黑发、深褐色眼睛。同种子。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_japan__guard_idle_down_00",
+      "params": {
+        "seed": 9174,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a Sengoku-era Japanese ashigaru foot soldier: a black conical jingasa helmet, simple dark lacquered chest armour over a dark kimono, short trousers with shin guards, straw sandals, holding a long yari spear upright, a stern face. The character has black hair and dark brown eyes (not blond, not blue-eyed, unlike image 2). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/japan/guard/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    }
+  ]
+}

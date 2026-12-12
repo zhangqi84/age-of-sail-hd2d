@@ -1,0 +1,276 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C01",
+      "notes": "范围：物品选择器、MENU33动作菜单及面板/选择表组合，以及取消前等待对后继的影响；海战情报MENU51另见C22。范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-RNG-BOUND",
+      "status": "covered",
+      "title": "物品选择器与MENU33动作菜单等待的R100域、次序与次数"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C02",
+      "notes": "范围：菜单取消、姓名拒绝与数字输入；其他输入种类不消费见C13。范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-RNG-BOUND",
+      "status": "covered",
+      "title": "取消与拒绝选择仍保留已发生choose等待消费"
+    },
+    {
+      "dimensions": [
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C03",
+      "notes": "范围：panel/只读表与八种非菜单输入；宿主计时换算见C19（blocked）。范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-RNG-BOUND",
+      "status": "covered",
+      "title": "未核信息panel不消费且发ui.wait_unverified，不混宿主计时；已核面板按原版那一窗的等待分类"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C04",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#类别9：写入、文本、随机、删除顺序",
+      "status": "covered",
+      "title": "香油只由apply_cure抽一次R6+10，清槽前后顺序不变"
+    },
+    {
+      "dimensions": [
+        3,
+        4,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C05",
+      "notes": "范围：会话上下文替换、剧情菜单服务替换与经济写入者替换三类等待点。范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-RNG-BOUND",
+      "status": "covered",
+      "title": "等待中会话替换不向新域消费或提交旧状态"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C06",
+      "notes": "范围：DOS中文R1推进与上界语义；不读取英文原件比较消费序列。范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-RNG-BOUND",
+      "status": "covered",
+      "title": "复用DOS中文版绑定与标签；不把未核英文消费推定为中文"
+    },
+    {
+      "id": "ACC-X-RNG-BOUND-C07",
+      "title": "历史空号保留（尚无独立验收语义）",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。"
+    },
+    {
+      "id": "ACC-X-RNG-BOUND-C08",
+      "title": "历史空号保留（尚无独立验收语义）",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。"
+    },
+    {
+      "id": "ACC-X-RNG-BOUND-C09",
+      "title": "历史空号保留（尚无独立验收语义）",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/validation/m5-a-review-acc.md",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "不计为covered；后续若赋予业务语义，必须显式更新标题、来源、状态和测试映射。",
+      "reason": "既有分段编号中的保留空号，未分配独立测试语义；只注册编号，不代表任何业务规则不适用。"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C10",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#类别9：香油",
+      "status": "covered",
+      "title": "香油无异常/暴风两分支均仅一次R6、标签world.balm.days，结果15天并删首槽"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C11",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/validation/m5-a-research.md#物品窗口与MENU33等待",
+      "status": "covered",
+      "title": "选择2+MENU33选3+取消1共六次R100；反馈wait7不多消费"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C12",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/modules/testing.md#11；M5-A panel批准策略（原版随机关系未证）",
+      "status": "covered",
+      "title": "未核panel等待9与只读表等待8零消费，选择表2和物品取消3累计五次主域调用；已核面板：停在列表/菜单轮询的每单位一次R100，自带47AB或只等键的零消费"
+    },
+    {
+      "dimensions": [
+        1,
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C13",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/input-wait-rng.md；MOD-13:EFFECTIVE:R03",
+      "status": "covered",
+      "title": "是/否、姓名、海上选格、海战命令/移动/转向/选格与单挑攻防按等待单位消费主域R100；数字、消息、海上、剧情C7与城市等待静默不消费"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C14",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/rng/rng-contract.json#choice_loop",
+      "status": "covered",
+      "title": "负等待单位拒绝并诊断不消费；0单位不消费；取消前1单位仍消费"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C15",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/input-wait-rng.md 中文1989C；DEC-RNG-INPUT",
+      "status": "covered",
+      "title": "确认框Esc按否，三种应答都按等待单位每单位消费一次主域R100"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C16",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/spec/重点验收案例.json#ACC-X-RNG-BOUND",
+      "status": "covered",
+      "title": "两菜单+数字输入+取消累计：仅菜单单位消费，共6次R100"
+    },
+    {
+      "dimensions": [
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C17",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/rng/math-reference-vectors.json#sequences",
+      "status": "covered",
+      "title": "同seed下bound=0/1/一般界限的输出、域后继与调用数"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C18",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/state-catalog/dos-v1/rng/rng-contract.json#algorithm_families[1]",
+      "status": "covered",
+      "title": "场景（剧情）随机域：EB上界0写0不推进，上界1推进，不碰一般域"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C19",
+      "notes": "不能用宿主帧率推算消费次数。",
+      "source": "core/app/ui_port.gd TODO(needs-research)：18.2Hz时钟与真实外层轮询换算",
+      "status": "blocked",
+      "title": "宿主18.2Hz时钟与原版外层轮询次数的换算",
+      "reason": "原版外层轮询与宿主计时的换算需动态确认，本批按#28一比一使用等待单位；研究未给出换算合同。"
+    },
+    {
+      "dimensions": [
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C20",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/product-decisions.md 第111行",
+      "status": "covered",
+      "title": "等待消费后的种子随存档恢复，读档后的后续调用与不读档一致"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C21",
+      "notes": "范围仅为标题列明的向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/architecture/modules/foundation.md §8",
+      "status": "covered",
+      "title": "idle_draws(n)与n次roll(100)等价，带ui.menu.idle标签"
+    },
+    {
+      "dimensions": [
+        1,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-X-RNG-BOUND-C22",
+      "notes": "MENU51根菜单经UiPort.choose按M5-A批准的choose等待合同逐单位消费R100；四种面板按panel策略不消费并留诊断。研究只把共用列表1AF76的AX=100随机调用记为线索（docs/validation/m5-a-research.md 第42行），未扩成逐等待计数合同；本例验证实现采用的批准策略，不宣称原版逐等待计数已核。",
+      "source": "docs/validation/m5-a-research.md 第26行 T6:INFO51:00..06、第115行 MENU51七分支、第354行等待策略；exports/state-catalog/dos-v1/rng/rng-contract.json#choice_loop（MAIN18612..1867B外层轮询每次R100）；core/flows/combat/information_flow.gd",
+      "status": "covered",
+      "title": "海战情报INFO51选择等待的R100域、次序与次数：根菜单2单位加取消前1单位共3次主域R100，舰队面板等待不消费"
+    }
+  ],
+  "family": "ACC-X-RNG-BOUND"
+}

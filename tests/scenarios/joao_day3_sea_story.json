@@ -1,0 +1,3683 @@
+{
+  "name": "joao_day3_sea_story",
+  "seed": 12345,
+  "hero": 0,
+  "data_version": "m2-957fb274e074ec9ad5361026",
+  "route_audit": true,
+  "provenance": "非原版 oracle。前 495 条应答取自 joao_loop_ceuta_seville（里斯本出港前，含第 0 节剧情）；出港后下锚等待到出海第 3 天，覆盖 SNR1 事件 0x86E（第 1 节）17 页剧情（#537）。RC-435（2026-11-30）：近窗 NPC 航速按 DOS-EN 1FF3A 改用提督数值后，近窗 NPC 舰队会逐 tick 移动；本场景检查点摘要重算，逐字段核对只有 NPC 舰队记录变化（玩家舰队、日历、随机数、港口等全部不变）。",
+  "answers": [
+    {
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "app.title"
+    },
+    {
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "app.heroes"
+    },
+    {
+      "choose": 1.0,
+      "expect": "confirm:ui:new_game.hero_confirm"
+    },
+    {
+      "cancelled": true,
+      "expect": "input_name:ui:new_game.name.0"
+    },
+    {
+      "cancelled": true,
+      "expect": "input_name:ui:new_game.name.1"
+    },
+    {
+      "choose": 1.0,
+      "expect": "confirm:ui:new_game.name_confirm"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000162A"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001639"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001667"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000016AA"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000016C7"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000016FE"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000171D"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001756"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001791"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001796"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000017A9"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000017D0"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000017F7"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001806"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001821"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001826"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000182B"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000183C"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001849"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001882"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000188F"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000018CE"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000018F3"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001924"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000195D"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001962"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000019C9"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001A0A"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001A3D"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001A4E"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001A68"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001A95"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001AB8"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001C2A"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001C55"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001C68"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001C7D"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001C96"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001CB7"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001CCC"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001CF7"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001D26"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001D4D"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001D5C"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001D7F"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001DB4"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001DCF"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001DDA"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001DF9"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001E14"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001E35"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001E4A"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001E57"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001E60"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001E6D"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001E96"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000024FF"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002510"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000252F"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000256E"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001560"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001560"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001560"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001560"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001560"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001560"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001560"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001560"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001560"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001560"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001294"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000012DC"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001317"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000132E"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000135F"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001382"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000013B5"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000013E0"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000140F"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000142C"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001453"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001474"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000148D"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000014C8"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000014FB"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000151A"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000153F"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "facility.pub"
+    },
+    {
+      "choose": 1.0,
+      "expect": "confirm:ui:facility.say.pub.recruit_confirm"
+    },
+    {
+      "choose": 10.0,
+      "expect": "input_number:ui:facility.say.pub.recruit_ask"
+    },
+    {
+      "cancelled": false,
+      "choose": 4696.0,
+      "expect": "pub.crew.ship"
+    },
+    {
+      "choose": 10.0,
+      "expect": "pub.crew.assign"
+    },
+    {
+      "cancelled": true,
+      "choose": 0.0,
+      "expect": "pub.crew.ship"
+    },
+    {
+      "cancelled": true,
+      "choose": 0.0,
+      "expect": "facility.pub"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002D08"
+    },
+    {
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "facility.lodge"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000020FB"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002123"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000213A"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002205"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002222"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002240"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000226D"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002296"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000022AD"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000022F4"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002335"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002376"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000023B7"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000023C8"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000240D"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002438"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000247B"
+    },
+    {
+      "cancelled": true,
+      "choose": 0.0,
+      "expect": "facility.church"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:MESSAGE.DAT:byte:000011B3"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "facility.market"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:ui:market.greeting"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:ui:market.specialty"
+    },
+    {
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "market.buy.goods"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:ui:market.assessment"
+    },
+    {
+      "choose": 1.0,
+      "expect": "confirm:ui:market.price"
+    },
+    {
+      "cancelled": false,
+      "choose": 4696.0,
+      "expect": "market.buy.ship"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:ui:market.quantity_prelude"
+    },
+    {
+      "choose": 1.0,
+      "expect": "input_number:ui:market.quantity"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:ui:market.specialty"
+    },
+    {
+      "cancelled": true,
+      "choose": 0.0,
+      "expect": "market.buy.goods"
+    },
+    {
+      "cancelled": true,
+      "choose": 0.0,
+      "expect": "facility.market"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002745"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000275C"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002775"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002788"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002791"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000027C2"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002805"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000281C"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002851"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002868"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002889"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:0000289E"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000028BD"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000028E4"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000028E9"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002910"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002959"
+    },
+    {
+      "choose": 1.0,
+      "expect": "confirm:dos-zh:SNR1.MES:byte:00002959"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002990"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000029A1"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000029B6"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:000029DD"
+    },
+    {
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "facility.harbor"
+    },
+    {
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "harbor.supply"
+    },
+    {
+      "choose": 15.0,
+      "expect": "input_number:ui:harbor.quantity"
+    },
+    {
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "harbor.supply"
+    },
+    {
+      "choose": 15.0,
+      "expect": "input_number:ui:harbor.quantity"
+    },
+    {
+      "cancelled": true,
+      "choose": 0.0,
+      "expect": "harbor.supply"
+    },
+    {
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "facility.harbor"
+    },
+    {
+      "choose": 1.0,
+      "expect": "confirm:ui:harbor.confirm"
+    },
+    {
+      "action": "stop",
+      "cancelled": false,
+      "choose": 0,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002D4C"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002D65"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002D94"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002DB5"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002DD9"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002DEE"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002E0D"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002E1A"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002E23"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002E38"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002E5B"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002E8C"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002EC4"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002EF5"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002F16"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002F21"
+    },
+    {
+      "choose": 0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00002F5A"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
+      "action": "port_call",
+      "expect": "sea_input"
+    },
+    {
+      "choose": 1,
+      "expect": "confirm:ui:voyage.enter_port"
+    },
+    {
+      "cancelled": true,
+      "expect": "city_input"
+    }
+  ],
+  "checkpoints": [
+    {
+      "after": 6,
+      "port": 0,
+      "known": {
+        "0": true,
+        "1": true,
+        "26": false
+      },
+      "digest": "4b5d5923a4fb50b52df5206e07e8b42c5b5199dbedc8910ea4b0ca81fc512470"
+    },
+    {
+      "after": 492,
+      "port": -1,
+      "digest": "8fc416351765ddb620e379db321a2eaefd024d2672308a409905fff94e9a0d38"
+    },
+    {
+      "after": 742,
+      "port": 0,
+      "digest": "9093c93dd773ac1c4ef378ede3dffb2fd21ef4ae92d1ee4e994f2784b556852e",
+      "note": "RC-326（2026-12-07）重算：DOS-EN 21070..211BB 普通港（current_port<100）进港即进三港中古船 LRU，未命中挤掉最久未访问一条并当场生成库存（先 3 次本地 R(本地可造数)、再 2 次共享 R(min(商业,680)/40+1)，本地可造数为 0 时只取 2 次共享）。原先未命中只记诊断、进造船厂才生成。本检查点改前改后经 GameState.to_dict 全量对照（作业 l2-rc326-fbase 对 l2-rc326-fbr）：玩家、玩家舰队、船只、货舱、人物、剧情变量、发现、港口全量一致；只有 used_ship_stock、rng.main 及其派生的风向风速、NPC 舰队停港天数／位置、calendar.tick 不同。"
+    }
+  ]
+}

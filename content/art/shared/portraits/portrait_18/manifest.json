@@ -1,0 +1,195 @@
+{
+  "spec": "docs/art/characters.md",
+  "entity_key": "original:portrait:18",
+  "slug": "portrait_18",
+  "name": "莱昂·法雷尔公爵",
+  "original_kao": 18,
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "art_specification_pass": true,
+  "user_visual_acceptance": true,
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "source_modified": true,
+  "processing": "Only alpha<=4 normalized to0, recorded crop and proportional Lanczos contain; raw generation retained unchanged, no anatomical painting.",
+  "source": {
+    "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v2/portrait_18/source_1024.png",
+    "sha256": "c6d4110c9ea69dba2e4433e572417655e8a2c6d3e5411788bc357fdc2502d733",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "raw_generation_source": {
+    "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v2/portrait_18/portrait_18_role_r2_a.png",
+    "sha256": "a90c8972b671614d007376b1e30cc7466190021f6048e6af8cac11efc0b8cd86",
+    "size": [
+      1024,
+      1024
+    ]
+  },
+  "generator": {
+    "model": "qwen-image-2.1-UC-fp8.safetensors",
+    "version": "Qwen-image-2.1 UC fp8",
+    "comfyui_version": "0.38.0",
+    "seed": 7418,
+    "steps": 40,
+    "cfg": 1,
+    "sampler": "euler",
+    "scheduler": "simple",
+    "workflow": "qwen21_t2i.api.json",
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Duke Leon Farell, father of adult Joao, a Portuguese prime minister and navy minister, about FIFTY-FIVE YEARS OLD. Fair weathered skin, mature strong face with visible forehead and under-eye lines, chestnut wavy hair visibly GREY AT BOTH TEMPLES, a restrained salt-and-pepper moustache and short pointed goatee. Dignified tired intelligent eyes. Rich dark navy early16thcentury doublet, blue ministerial shoulder mantle, ivory collar, restrained gold chain of office without letters or modern medals, dark full-length hose. One relaxed hand rests near his own waist, the other at his side. Clearly an older statesman, never a youthful adventurer. One distinct adult character in a1024square transparent image. Medium-distance THREE-QUARTER LENGTH from complete top of head to BOTH UPPER THIGHS, full waist and hips visible. Head near y=12percent, waist y=62percent, hips by y=85percent, silhouette within x15-85percent y6-94percent. Natural five-finger hands, understated film-anime shading matching Joao. No scenery, floor, ground shadow, letters, symbols with writing, watermark, border. The image has an alpha channel and a transparent background.",
+    "references": []
+  },
+  "generation_records": {
+    "intent": {
+      "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v2/portrait_18/portrait_18_role_r2_a.intent.json",
+      "sha256": "981ffbc3debd50bec2d7fb64cf153ae78345b7412a1ff6f1f5ffda9efde08f65"
+    },
+    "result": {
+      "file": "../../../../../art_source/story/20261018_batch1/production/native_candidates_v2/portrait_18/portrait_18_role_r2_a.result.json",
+      "sha256": "1238b7a8a887b2cbb3e99d3e541ec80766d9f9912c77eeecaa0fd7974cbc3d48"
+    }
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "c2c1f04f6f09d8c359fa0e2cd5825cf3860ecf3047ec2da49a427fbfa9d68f7d",
+      "alpha_bbox": [
+        84,
+        4,
+        428,
+        508
+      ],
+      "transform": {
+        "alpha_bbox_in_input_crop": [
+          10,
+          7,
+          688,
+          999
+        ],
+        "scaled_size": [
+          344,
+          504
+        ],
+        "scale_x_ratio": [
+          344,
+          678
+        ],
+        "scale_y_ratio": [
+          504,
+          992
+        ],
+        "destination_offset": [
+          84,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "input_crop_box_original_pixels": [
+          112,
+          6,
+          807,
+          1005
+        ]
+      },
+      "canvas": [
+        512,
+        512
+      ],
+      "format": "RGBA PNG",
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "face_in_upper_third": true,
+      "face_center_px": [
+        283.6519174041298,
+        59.125
+      ],
+      "eyes_px": [
+        273.2507374631268,
+        56.33064516129032
+      ]
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "5251f6d02db1d6146b4edd6790d7673380f210539b6b84ad5d9d9b3d8f47deb7",
+      "alpha_bbox": [
+        8,
+        13,
+        138,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          428,
+          -16,
+          702,
+          258
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "format": "RGBA PNG",
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "mouth_px": [
+        63.3,
+        106.3
+      ],
+      "nose_px": [
+        57.4,
+        92.9
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      },
+      "eyes_px": [
+        64.3,
+        75.0
+      ]
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "31003659aa1ed3bdcdc7a79ae6a69613ffac9c868b171a35760d228a25fb4cab",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-10-18",
+    "specification_comment": 6248600024,
+    "user_decision_comment": 6248611458,
+    "pr": 257,
+    "approved_revision": "4abdaec5",
+    "merge_commit": "ca1f607130fb1b92e7e404d5e1b407255723e25f"
+  }
+}

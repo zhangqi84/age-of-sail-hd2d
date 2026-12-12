@@ -1,0 +1,75 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "酒馆：蒂迪亚介绍若昂",
+      "speaker": {
+        "face": 99,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00004340"
+    },
+    {
+      "cue": "text",
+      "note": "若昂被女海盗追杀",
+      "speaker": {
+        "face": 0,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00004450"
+    },
+    {
+      "cue": "text",
+      "note": "阿兰知道普莱斯特·约翰国在马萨瓦附近",
+      "speaker": {
+        "face": 5,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:0000458B"
+    },
+    {
+      "cue": "text",
+      "note": "阿兰自愿当诱饵，镜头在两人之间来回",
+      "speaker": {
+        "face": 5,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00004653"
+    },
+    {
+      "cue": "text",
+      "note": "条件：帮忙寻找妹妹萨莎",
+      "speaker": {
+        "face": 5,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00004782"
+    },
+    {
+      "cue": "text",
+      "note": "蒂迪亚担心的特写",
+      "speaker": {
+        "face": 99,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00004805"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR6:000010D5",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

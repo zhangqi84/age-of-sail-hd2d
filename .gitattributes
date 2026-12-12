@@ -1,0 +1,20 @@
+# 文本统一 LF，零 Git LFS 依赖（大体积美术/字库/原创音乐通过 GitHub Releases 资产包分发）。
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.ogv binary
+*.wav binary
+*.mp3 binary
+*.zip binary
+*.bin binary
+*.nkp binary
+*.glb binary
+*.exe binary
+*.dll binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+*.iss -text

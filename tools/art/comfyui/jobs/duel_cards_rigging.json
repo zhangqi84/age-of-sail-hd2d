@@ -1,0 +1,31 @@
+{
+  "_comment": "单挑卡牌效果图底图：截图右上角旧名牌挡住的绳梯，用 Qwen 往上补画（种子 21742–21743，#246）。参考图由 duel_cards.py 的底图裁出放大 2 倍。",
+  "defaults": {
+    "width": 1024,
+    "height": 1408,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "duel_rigging_a",
+      "params": {
+        "seed": 21742,
+        "refs": [
+          "art_source/ui/hd2d/mockups/raw/duel_rigging_ref.png"
+        ],
+        "prompt": "Edit image 1: the brown pixel-art rope ladder of a sailing ship (two thick slanted shroud ropes with diagonal wooden ratline rungs) is cut off flat in the upper part of the picture. Continue the shrouds and rungs straight up to the top edge of the image, following the same slant, spacing, thickness, pixel-art shading and light direction as the existing part. Keep the plain light blue sky behind them. Do not change anything in the lower part of the image."
+      }
+    },
+    {
+      "id": "duel_rigging_b",
+      "params": {
+        "seed": 21743,
+        "refs": [
+          "art_source/ui/hd2d/mockups/raw/duel_rigging_ref.png"
+        ],
+        "prompt": "Edit image 1: the brown pixel-art rope ladder of a sailing ship (two thick slanted shroud ropes with diagonal wooden ratline rungs) is cut off flat in the upper part of the picture. Continue the shrouds and rungs straight up to the top edge of the image, following the same slant, spacing, thickness, pixel-art shading and light direction as the existing part. Keep the plain light blue sky behind them. Do not change anything in the lower part of the image."
+      }
+    }
+  ]
+}

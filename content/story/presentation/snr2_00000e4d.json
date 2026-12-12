@@ -1,0 +1,97 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "造船厂：出手救下被围攻的两人",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00003264"
+    },
+    {
+      "cue": "text",
+      "note": "卡特琳娜现身斥退刺客",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000032D2"
+    },
+    {
+      "cue": "text",
+      "note": "若昂抱琴致谢的轻松一刻",
+      "speaker": {
+        "face": 0,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000033C4"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:ev2_0",
+      "note": "认出法雷尔家的人，配乐骤停",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000033F5"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "卡特琳娜拔剑寻仇",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00003444"
+    },
+    {
+      "cue": "text",
+      "note": "艾泽格的喊话从画外传来",
+      "speaker": {
+        "face": 25,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000034C2"
+    },
+    {
+      "cue": "text",
+      "note": "撤离前立誓斩尽法雷尔家",
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00003507"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR2:00000E4D",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

@@ -1,0 +1,9485 @@
+{
+  "blackjack-settlement-probes": {
+    "source_sha256": "eafe0b5c9255ebadaa1165818125b8c3b3566d9d16122d7114322895d03de322",
+    "cases": [
+      {
+        "case": "win-normal",
+        "player": 20,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 0,
+        "bet": 10,
+        "after": 20,
+        "cards": [
+          9,
+          7,
+          22,
+          9
+        ]
+      },
+      {
+        "case": "win-normal",
+        "player": 20,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 15,
+        "bet": 10,
+        "after": 35,
+        "cards": [
+          9,
+          7,
+          22,
+          9
+        ]
+      },
+      {
+        "case": "win-normal",
+        "player": 20,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 490,
+        "bet": 10,
+        "after": 510,
+        "cards": [
+          9,
+          7,
+          22,
+          9
+        ]
+      },
+      {
+        "case": "win-normal",
+        "player": 20,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 599999990,
+        "bet": 10,
+        "after": 600000000,
+        "cards": [
+          9,
+          7,
+          22,
+          9
+        ]
+      },
+      {
+        "case": "two-special",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 0,
+        "bet": 10,
+        "after": 60,
+        "cards": [
+          0,
+          7,
+          10,
+          9
+        ]
+      },
+      {
+        "case": "two-special",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 15,
+        "bet": 10,
+        "after": 75,
+        "cards": [
+          0,
+          7,
+          10,
+          9
+        ]
+      },
+      {
+        "case": "two-special",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 490,
+        "bet": 10,
+        "after": 550,
+        "cards": [
+          0,
+          7,
+          10,
+          9
+        ]
+      },
+      {
+        "case": "two-special",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 599999990,
+        "bet": 10,
+        "after": 600000000,
+        "cards": [
+          0,
+          7,
+          10,
+          9
+        ]
+      },
+      {
+        "case": "two-ace-ten",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 0,
+        "bet": 10,
+        "after": 20,
+        "cards": [
+          13,
+          7,
+          9,
+          9
+        ]
+      },
+      {
+        "case": "two-ace-ten",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 15,
+        "bet": 10,
+        "after": 35,
+        "cards": [
+          13,
+          7,
+          9,
+          9
+        ]
+      },
+      {
+        "case": "two-ace-ten",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 490,
+        "bet": 10,
+        "after": 510,
+        "cards": [
+          13,
+          7,
+          9,
+          9
+        ]
+      },
+      {
+        "case": "two-ace-ten",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 599999990,
+        "bet": 10,
+        "after": 600000000,
+        "cards": [
+          13,
+          7,
+          9,
+          9
+        ]
+      },
+      {
+        "case": "two-face",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 0,
+        "bet": 10,
+        "after": 30,
+        "cards": [
+          13,
+          7,
+          12,
+          9
+        ]
+      },
+      {
+        "case": "two-face",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 15,
+        "bet": 10,
+        "after": 45,
+        "cards": [
+          13,
+          7,
+          12,
+          9
+        ]
+      },
+      {
+        "case": "two-face",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 490,
+        "bet": 10,
+        "after": 520,
+        "cards": [
+          13,
+          7,
+          12,
+          9
+        ]
+      },
+      {
+        "case": "two-face",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 599999990,
+        "bet": 10,
+        "after": 600000000,
+        "cards": [
+          13,
+          7,
+          12,
+          9
+        ]
+      },
+      {
+        "case": "three-rank",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 3,
+        "last_dealer_index": 4,
+        "post_stake_cash": 0,
+        "bet": 10,
+        "after": 40,
+        "cards": [
+          6,
+          7,
+          19,
+          32,
+          9
+        ]
+      },
+      {
+        "case": "three-rank",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 3,
+        "last_dealer_index": 4,
+        "post_stake_cash": 15,
+        "bet": 10,
+        "after": 55,
+        "cards": [
+          6,
+          7,
+          19,
+          32,
+          9
+        ]
+      },
+      {
+        "case": "three-rank",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 3,
+        "last_dealer_index": 4,
+        "post_stake_cash": 490,
+        "bet": 10,
+        "after": 530,
+        "cards": [
+          6,
+          7,
+          19,
+          32,
+          9
+        ]
+      },
+      {
+        "case": "three-rank",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 3,
+        "last_dealer_index": 4,
+        "post_stake_cash": 599999990,
+        "bet": 10,
+        "after": 600000000,
+        "cards": [
+          6,
+          7,
+          19,
+          32,
+          9
+        ]
+      },
+      {
+        "case": "three-run",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 3,
+        "last_dealer_index": 4,
+        "post_stake_cash": 0,
+        "bet": 10,
+        "after": 40,
+        "cards": [
+          5,
+          7,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "case": "three-run",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 3,
+        "last_dealer_index": 4,
+        "post_stake_cash": 15,
+        "bet": 10,
+        "after": 55,
+        "cards": [
+          5,
+          7,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "case": "three-run",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 3,
+        "last_dealer_index": 4,
+        "post_stake_cash": 490,
+        "bet": 10,
+        "after": 530,
+        "cards": [
+          5,
+          7,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "case": "three-run",
+        "player": 21,
+        "dealer": 18,
+        "player_count": 3,
+        "last_dealer_index": 4,
+        "post_stake_cash": 599999990,
+        "bet": 10,
+        "after": 600000000,
+        "cards": [
+          5,
+          7,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "case": "five-win",
+        "player": 20,
+        "dealer": 18,
+        "player_count": 5,
+        "last_dealer_index": 6,
+        "post_stake_cash": 0,
+        "bet": 10,
+        "after": 40,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "case": "five-win",
+        "player": 20,
+        "dealer": 18,
+        "player_count": 5,
+        "last_dealer_index": 6,
+        "post_stake_cash": 15,
+        "bet": 10,
+        "after": 55,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "case": "five-win",
+        "player": 20,
+        "dealer": 18,
+        "player_count": 5,
+        "last_dealer_index": 6,
+        "post_stake_cash": 490,
+        "bet": 10,
+        "after": 530,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "case": "five-win",
+        "player": 20,
+        "dealer": 18,
+        "player_count": 5,
+        "last_dealer_index": 6,
+        "post_stake_cash": 599999990,
+        "bet": 10,
+        "after": 600000000,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "case": "tie",
+        "player": 20,
+        "dealer": 20,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 0,
+        "bet": 10,
+        "after": 0,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "case": "tie",
+        "player": 20,
+        "dealer": 20,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 15,
+        "bet": 10,
+        "after": 15,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "case": "tie",
+        "player": 20,
+        "dealer": 20,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 490,
+        "bet": 10,
+        "after": 490,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "case": "tie",
+        "player": 20,
+        "dealer": 20,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 599999990,
+        "bet": 10,
+        "after": 599999990,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "case": "double-bust",
+        "player": 0,
+        "dealer": 0,
+        "player_count": 3,
+        "last_dealer_index": 5,
+        "post_stake_cash": 0,
+        "bet": 10,
+        "after": 0,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "case": "double-bust",
+        "player": 0,
+        "dealer": 0,
+        "player_count": 3,
+        "last_dealer_index": 5,
+        "post_stake_cash": 15,
+        "bet": 10,
+        "after": 15,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "case": "double-bust",
+        "player": 0,
+        "dealer": 0,
+        "player_count": 3,
+        "last_dealer_index": 5,
+        "post_stake_cash": 490,
+        "bet": 10,
+        "after": 490,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "case": "double-bust",
+        "player": 0,
+        "dealer": 0,
+        "player_count": 3,
+        "last_dealer_index": 5,
+        "post_stake_cash": 599999990,
+        "bet": 10,
+        "after": 599999990,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "case": "lose-special",
+        "player": 20,
+        "dealer": 21,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 0,
+        "bet": 10,
+        "after": 0,
+        "cards": [
+          9,
+          0,
+          22,
+          10
+        ]
+      },
+      {
+        "case": "lose-special",
+        "player": 20,
+        "dealer": 21,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 15,
+        "bet": 10,
+        "after": 0,
+        "cards": [
+          9,
+          0,
+          22,
+          10
+        ]
+      },
+      {
+        "case": "lose-special",
+        "player": 20,
+        "dealer": 21,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 490,
+        "bet": 10,
+        "after": 450,
+        "cards": [
+          9,
+          0,
+          22,
+          10
+        ]
+      },
+      {
+        "case": "lose-special",
+        "player": 20,
+        "dealer": 21,
+        "player_count": 2,
+        "last_dealer_index": 3,
+        "post_stake_cash": 599999990,
+        "bet": 10,
+        "after": 599999950,
+        "cards": [
+          9,
+          0,
+          22,
+          10
+        ]
+      },
+      {
+        "case": "lose-three",
+        "player": 20,
+        "dealer": 21,
+        "player_count": 2,
+        "last_dealer_index": 4,
+        "post_stake_cash": 0,
+        "bet": 10,
+        "after": 0,
+        "cards": [
+          9,
+          6,
+          22,
+          32,
+          19
+        ]
+      },
+      {
+        "case": "lose-three",
+        "player": 20,
+        "dealer": 21,
+        "player_count": 2,
+        "last_dealer_index": 4,
+        "post_stake_cash": 15,
+        "bet": 10,
+        "after": 0,
+        "cards": [
+          9,
+          6,
+          22,
+          32,
+          19
+        ]
+      },
+      {
+        "case": "lose-three",
+        "player": 20,
+        "dealer": 21,
+        "player_count": 2,
+        "last_dealer_index": 4,
+        "post_stake_cash": 490,
+        "bet": 10,
+        "after": 470,
+        "cards": [
+          9,
+          6,
+          22,
+          32,
+          19
+        ]
+      },
+      {
+        "case": "lose-three",
+        "player": 20,
+        "dealer": 21,
+        "player_count": 2,
+        "last_dealer_index": 4,
+        "post_stake_cash": 599999990,
+        "bet": 10,
+        "after": 599999970,
+        "cards": [
+          9,
+          6,
+          22,
+          32,
+          19
+        ]
+      },
+      {
+        "case": "dealer-five",
+        "player": 19,
+        "dealer": 20,
+        "player_count": 2,
+        "last_dealer_index": 6,
+        "post_stake_cash": 0,
+        "bet": 10,
+        "after": 0,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "case": "dealer-five",
+        "player": 19,
+        "dealer": 20,
+        "player_count": 2,
+        "last_dealer_index": 6,
+        "post_stake_cash": 15,
+        "bet": 10,
+        "after": 0,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "case": "dealer-five",
+        "player": 19,
+        "dealer": 20,
+        "player_count": 2,
+        "last_dealer_index": 6,
+        "post_stake_cash": 490,
+        "bet": 10,
+        "after": 470,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "case": "dealer-five",
+        "player": 19,
+        "dealer": 20,
+        "player_count": 2,
+        "last_dealer_index": 6,
+        "post_stake_cash": 599999990,
+        "bet": 10,
+        "after": 599999970,
+        "cards": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    ]
+  },
+  "shuffle-probes": {
+    "source_sha256": "8b7c6b1cd52c57be3e9036fe16fd68498db5f22d6599925d176a9dad5b645fbf",
+    "cases": [
+      {
+        "seed": 0,
+        "cards_hex": "2c171f110d2b01200c292312180e2f091b1e213207162822",
+        "rng": [
+          {
+            "bound": 52,
+            "seed_before": 0
+          },
+          {
+            "bound": 52,
+            "seed_before": 12345
+          },
+          {
+            "bound": 52,
+            "seed_before": 3554416254
+          },
+          {
+            "bound": 52,
+            "seed_before": 2802067423
+          },
+          {
+            "bound": 52,
+            "seed_before": 3596950572
+          },
+          {
+            "bound": 52,
+            "seed_before": 229283573
+          },
+          {
+            "bound": 52,
+            "seed_before": 3256818826
+          },
+          {
+            "bound": 52,
+            "seed_before": 1051550459
+          },
+          {
+            "bound": 52,
+            "seed_before": 3441282840
+          },
+          {
+            "bound": 52,
+            "seed_before": 2941955441
+          },
+          {
+            "bound": 52,
+            "seed_before": 551188310
+          },
+          {
+            "bound": 52,
+            "seed_before": 2951033815
+          },
+          {
+            "bound": 52,
+            "seed_before": 1772930244
+          },
+          {
+            "bound": 52,
+            "seed_before": 2518396845
+          },
+          {
+            "bound": 52,
+            "seed_before": 639546082
+          },
+          {
+            "bound": 52,
+            "seed_before": 1381971571
+          },
+          {
+            "bound": 52,
+            "seed_before": 1695770928
+          },
+          {
+            "bound": 52,
+            "seed_before": 2121308585
+          },
+          {
+            "bound": 52,
+            "seed_before": 3866696494
+          },
+          {
+            "bound": 52,
+            "seed_before": 3144468175
+          },
+          {
+            "bound": 52,
+            "seed_before": 1157490780
+          },
+          {
+            "bound": 52,
+            "seed_before": 3490719589
+          },
+          {
+            "bound": 52,
+            "seed_before": 2684337210
+          },
+          {
+            "bound": 52,
+            "seed_before": 1511588075
+          },
+          {
+            "bound": 52,
+            "seed_before": 1538207304
+          },
+          {
+            "bound": 52,
+            "seed_before": 2103497953
+          },
+          {
+            "bound": 52,
+            "seed_before": 2854052358
+          },
+          {
+            "bound": 52,
+            "seed_before": 3104096455
+          },
+          {
+            "bound": 52,
+            "seed_before": 3668764404
+          },
+          {
+            "bound": 52,
+            "seed_before": 1588911645
+          },
+          {
+            "bound": 52,
+            "seed_before": 2518522002
+          },
+          {
+            "bound": 52,
+            "seed_before": 33727075
+          },
+          {
+            "bound": 52,
+            "seed_before": 1680572000
+          },
+          {
+            "bound": 52,
+            "seed_before": 88489753
+          },
+          {
+            "bound": 52,
+            "seed_before": 3430460382
+          },
+          {
+            "bound": 52,
+            "seed_before": 527630783
+          },
+          {
+            "bound": 52,
+            "seed_before": 1194991756
+          },
+          {
+            "bound": 52,
+            "seed_before": 3253908437
+          },
+          {
+            "bound": 52,
+            "seed_before": 3001001962
+          },
+          {
+            "bound": 52,
+            "seed_before": 2539649755
+          },
+          {
+            "bound": 52,
+            "seed_before": 1387182456
+          },
+          {
+            "bound": 52,
+            "seed_before": 1538766929
+          },
+          {
+            "bound": 52,
+            "seed_before": 654858422
+          },
+          {
+            "bound": 52,
+            "seed_before": 4233718199
+          },
+          {
+            "bound": 52,
+            "seed_before": 3939628324
+          },
+          {
+            "bound": 52,
+            "seed_before": 2985199757
+          },
+          {
+            "bound": 52,
+            "seed_before": 3661187650
+          },
+          {
+            "bound": 52,
+            "seed_before": 2417027667
+          },
+          {
+            "bound": 52,
+            "seed_before": 3452649360
+          },
+          {
+            "bound": 52,
+            "seed_before": 1179132041
+          },
+          {
+            "bound": 52,
+            "seed_before": 3650472078
+          },
+          {
+            "bound": 52,
+            "seed_before": 1941297327
+          },
+          {
+            "bound": 52,
+            "seed_before": 2999764156
+          },
+          {
+            "bound": 52,
+            "seed_before": 1787378757
+          },
+          {
+            "bound": 52,
+            "seed_before": 1328144282
+          },
+          {
+            "bound": 52,
+            "seed_before": 2182172875
+          },
+          {
+            "bound": 52,
+            "seed_before": 2952753320
+          },
+          {
+            "bound": 52,
+            "seed_before": 2382780353
+          },
+          {
+            "bound": 52,
+            "seed_before": 1203133286
+          },
+          {
+            "bound": 52,
+            "seed_before": 2942447271
+          },
+          {
+            "bound": 52,
+            "seed_before": 321843028
+          },
+          {
+            "bound": 52,
+            "seed_before": 3873419005
+          },
+          {
+            "bound": 52,
+            "seed_before": 154978290
+          },
+          {
+            "bound": 52,
+            "seed_before": 2331577923
+          },
+          {
+            "bound": 52,
+            "seed_before": 422948032
+          },
+          {
+            "bound": 52,
+            "seed_before": 1929199097
+          },
+          {
+            "bound": 52,
+            "seed_before": 1179349310
+          },
+          {
+            "bound": 52,
+            "seed_before": 1049906079
+          },
+          {
+            "bound": 52,
+            "seed_before": 2955465964
+          },
+          {
+            "bound": 52,
+            "seed_before": 214614197
+          },
+          {
+            "bound": 52,
+            "seed_before": 973693770
+          },
+          {
+            "bound": 52,
+            "seed_before": 662438587
+          },
+          {
+            "bound": 52,
+            "seed_before": 809784280
+          },
+          {
+            "bound": 52,
+            "seed_before": 263435057
+          },
+          {
+            "bound": 52,
+            "seed_before": 2030201366
+          },
+          {
+            "bound": 52,
+            "seed_before": 3848146839
+          },
+          {
+            "bound": 52,
+            "seed_before": 3080115588
+          },
+          {
+            "bound": 52,
+            "seed_before": 3361689965
+          },
+          {
+            "bound": 52,
+            "seed_before": 45289890
+          },
+          {
+            "bound": 52,
+            "seed_before": 2062159411
+          },
+          {
+            "bound": 52,
+            "seed_before": 2490222064
+          },
+          {
+            "bound": 52,
+            "seed_before": 2896992105
+          },
+          {
+            "bound": 52,
+            "seed_before": 3755255278
+          },
+          {
+            "bound": 52,
+            "seed_before": 3693959823
+          },
+          {
+            "bound": 52,
+            "seed_before": 3934343452
+          },
+          {
+            "bound": 52,
+            "seed_before": 393101605
+          },
+          {
+            "bound": 52,
+            "seed_before": 1500066554
+          },
+          {
+            "bound": 52,
+            "seed_before": 112136363
+          },
+          {
+            "bound": 52,
+            "seed_before": 2128634632
+          },
+          {
+            "bound": 52,
+            "seed_before": 65456801
+          },
+          {
+            "bound": 52,
+            "seed_before": 2491909318
+          },
+          {
+            "bound": 52,
+            "seed_before": 2135690375
+          },
+          {
+            "bound": 52,
+            "seed_before": 1453107124
+          },
+          {
+            "bound": 52,
+            "seed_before": 84176861
+          },
+          {
+            "bound": 52,
+            "seed_before": 518465362
+          },
+          {
+            "bound": 52,
+            "seed_before": 3520260643
+          },
+          {
+            "bound": 52,
+            "seed_before": 2486602528
+          },
+          {
+            "bound": 52,
+            "seed_before": 1952263385
+          },
+          {
+            "bound": 52,
+            "seed_before": 3089917598
+          },
+          {
+            "bound": 52,
+            "seed_before": 1851786623
+          },
+          {
+            "bound": 52,
+            "seed_before": 3217635660
+          },
+          {
+            "bound": 52,
+            "seed_before": 2498411925
+          },
+          {
+            "bound": 52,
+            "seed_before": 1676955306
+          },
+          {
+            "bound": 52,
+            "seed_before": 7961243
+          },
+          {
+            "bound": 52,
+            "seed_before": 1710661176
+          },
+          {
+            "bound": 52,
+            "seed_before": 629579281
+          },
+          {
+            "bound": 52,
+            "seed_before": 2426448758
+          },
+          {
+            "bound": 52,
+            "seed_before": 468395383
+          },
+          {
+            "bound": 52,
+            "seed_before": 3113444836
+          },
+          {
+            "bound": 52,
+            "seed_before": 2670070349
+          },
+          {
+            "bound": 52,
+            "seed_before": 3739486466
+          },
+          {
+            "bound": 52,
+            "seed_before": 3680674323
+          },
+          {
+            "bound": 52,
+            "seed_before": 2752707664
+          },
+          {
+            "bound": 52,
+            "seed_before": 450231881
+          },
+          {
+            "bound": 52,
+            "seed_before": 3591222094
+          },
+          {
+            "bound": 52,
+            "seed_before": 3435875439
+          },
+          {
+            "bound": 52,
+            "seed_before": 1890815356
+          },
+          {
+            "bound": 52,
+            "seed_before": 2608281093
+          },
+          {
+            "bound": 52,
+            "seed_before": 2434119258
+          },
+          {
+            "bound": 52,
+            "seed_before": 1198145675
+          },
+          {
+            "bound": 52,
+            "seed_before": 4268361064
+          },
+          {
+            "bound": 52,
+            "seed_before": 926559617
+          },
+          {
+            "bound": 52,
+            "seed_before": 812178982
+          },
+          {
+            "bound": 52,
+            "seed_before": 129653351
+          },
+          {
+            "bound": 52,
+            "seed_before": 613290004
+          },
+          {
+            "bound": 52,
+            "seed_before": 1557864637
+          },
+          {
+            "bound": 52,
+            "seed_before": 2624894642
+          },
+          {
+            "bound": 52,
+            "seed_before": 2902996483
+          },
+          {
+            "bound": 52,
+            "seed_before": 3058047360
+          },
+          {
+            "bound": 52,
+            "seed_before": 815664057
+          },
+          {
+            "bound": 52,
+            "seed_before": 3841166334
+          },
+          {
+            "bound": 52,
+            "seed_before": 1959669599
+          },
+          {
+            "bound": 52,
+            "seed_before": 1353928108
+          },
+          {
+            "bound": 52,
+            "seed_before": 3171592821
+          },
+          {
+            "bound": 52,
+            "seed_before": 1224239626
+          },
+          {
+            "bound": 52,
+            "seed_before": 1339056763
+          },
+          {
+            "bound": 52,
+            "seed_before": 3755841688
+          },
+          {
+            "bound": 52,
+            "seed_before": 1936226545
+          },
+          {
+            "bound": 52,
+            "seed_before": 3015384278
+          },
+          {
+            "bound": 52,
+            "seed_before": 754494295
+          },
+          {
+            "bound": 52,
+            "seed_before": 2254415428
+          },
+          {
+            "bound": 52,
+            "seed_before": 939176749
+          },
+          {
+            "bound": 52,
+            "seed_before": 975450210
+          },
+          {
+            "bound": 52,
+            "seed_before": 368223731
+          },
+          {
+            "bound": 52,
+            "seed_before": 1406329520
+          },
+          {
+            "bound": 52,
+            "seed_before": 4126954793
+          },
+          {
+            "bound": 52,
+            "seed_before": 3843616942
+          },
+          {
+            "bound": 52,
+            "seed_before": 2038935119
+          },
+          {
+            "bound": 52,
+            "seed_before": 4126898652
+          },
+          {
+            "bound": 52,
+            "seed_before": 2002524901
+          },
+          {
+            "bound": 52,
+            "seed_before": 3565644218
+          },
+          {
+            "bound": 52,
+            "seed_before": 3216695403
+          },
+          {
+            "bound": 52,
+            "seed_before": 1353996232
+          },
+          {
+            "bound": 52,
+            "seed_before": 4231561313
+          },
+          {
+            "bound": 52,
+            "seed_before": 2268227462
+          },
+          {
+            "bound": 52,
+            "seed_before": 61151303
+          },
+          {
+            "bound": 52,
+            "seed_before": 2828740724
+          },
+          {
+            "bound": 52,
+            "seed_before": 3457925533
+          },
+          {
+            "bound": 52,
+            "seed_before": 3544020498
+          },
+          {
+            "bound": 52,
+            "seed_before": 2400252387
+          },
+          {
+            "bound": 52,
+            "seed_before": 3430701024
+          },
+          {
+            "bound": 52,
+            "seed_before": 3405240985
+          },
+          {
+            "bound": 52,
+            "seed_before": 3682132318
+          },
+          {
+            "bound": 52,
+            "seed_before": 1943456063
+          },
+          {
+            "bound": 52,
+            "seed_before": 1769935372
+          },
+          {
+            "bound": 52,
+            "seed_before": 2749531989
+          },
+          {
+            "bound": 52,
+            "seed_before": 225293674
+          },
+          {
+            "bound": 52,
+            "seed_before": 1593358939
+          },
+          {
+            "bound": 52,
+            "seed_before": 1980842744
+          },
+          {
+            "bound": 52,
+            "seed_before": 1267811281
+          },
+          {
+            "bound": 52,
+            "seed_before": 4096376374
+          },
+          {
+            "bound": 52,
+            "seed_before": 2172559671
+          },
+          {
+            "bound": 52,
+            "seed_before": 1603507876
+          },
+          {
+            "bound": 52,
+            "seed_before": 3499445261
+          },
+          {
+            "bound": 52,
+            "seed_before": 1808500674
+          },
+          {
+            "bound": 52,
+            "seed_before": 722606547
+          },
+          {
+            "bound": 52,
+            "seed_before": 1724217616
+          },
+          {
+            "bound": 52,
+            "seed_before": 2673318921
+          },
+          {
+            "bound": 52,
+            "seed_before": 2177785358
+          },
+          {
+            "bound": 52,
+            "seed_before": 1918533679
+          },
+          {
+            "bound": 52,
+            "seed_before": 1458640444
+          },
+          {
+            "bound": 52,
+            "seed_before": 3889491909
+          },
+          {
+            "bound": 52,
+            "seed_before": 236342554
+          },
+          {
+            "bound": 52,
+            "seed_before": 119074891
+          },
+          {
+            "bound": 52,
+            "seed_before": 2211928616
+          },
+          {
+            "bound": 52,
+            "seed_before": 2736374593
+          },
+          {
+            "bound": 52,
+            "seed_before": 3501990118
+          },
+          {
+            "bound": 52,
+            "seed_before": 168052263
+          },
+          {
+            "bound": 52,
+            "seed_before": 3126587604
+          },
+          {
+            "bound": 52,
+            "seed_before": 1954435709
+          },
+          {
+            "bound": 52,
+            "seed_before": 2694407538
+          },
+          {
+            "bound": 52,
+            "seed_before": 2254773699
+          },
+          {
+            "bound": 52,
+            "seed_before": 2414954048
+          },
+          {
+            "bound": 52,
+            "seed_before": 1654823289
+          },
+          {
+            "bound": 52,
+            "seed_before": 4136920766
+          },
+          {
+            "bound": 52,
+            "seed_before": 3916550943
+          },
+          {
+            "bound": 52,
+            "seed_before": 1019512428
+          },
+          {
+            "bound": 52,
+            "seed_before": 606753845
+          },
+          {
+            "bound": 52,
+            "seed_before": 3786158282
+          },
+          {
+            "bound": 52,
+            "seed_before": 2473230907
+          },
+          {
+            "bound": 52,
+            "seed_before": 3970538840
+          },
+          {
+            "bound": 52,
+            "seed_before": 2084110001
+          },
+          {
+            "bound": 52,
+            "seed_before": 801410966
+          },
+          {
+            "bound": 52,
+            "seed_before": 1584727831
+          },
+          {
+            "bound": 52,
+            "seed_before": 851916548
+          },
+          {
+            "bound": 52,
+            "seed_before": 3803043053
+          },
+          {
+            "bound": 52,
+            "seed_before": 1462898466
+          },
+          {
+            "bound": 52,
+            "seed_before": 3073965491
+          }
+        ],
+        "final_seed": 201506672
+      },
+      {
+        "seed": 1,
+        "cards_hex": "311e1b0312250e1a2030242304152d06261914090528270b",
+        "rng": [
+          {
+            "bound": 52,
+            "seed_before": 1
+          },
+          {
+            "bound": 52,
+            "seed_before": 1103527590
+          },
+          {
+            "bound": 52,
+            "seed_before": 2524885223
+          },
+          {
+            "bound": 52,
+            "seed_before": 662824084
+          },
+          {
+            "bound": 52,
+            "seed_before": 3295386429
+          },
+          {
+            "bound": 52,
+            "seed_before": 4182499122
+          },
+          {
+            "bound": 52,
+            "seed_before": 2516284547
+          },
+          {
+            "bound": 52,
+            "seed_before": 3655513600
+          },
+          {
+            "bound": 52,
+            "seed_before": 2633739833
+          },
+          {
+            "bound": 52,
+            "seed_before": 3210001534
+          },
+          {
+            "bound": 52,
+            "seed_before": 267834847
+          },
+          {
+            "bound": 52,
+            "seed_before": 180171308
+          },
+          {
+            "bound": 52,
+            "seed_before": 836760821
+          },
+          {
+            "bound": 52,
+            "seed_before": 595337866
+          },
+          {
+            "bound": 52,
+            "seed_before": 2937909499
+          },
+          {
+            "bound": 52,
+            "seed_before": 2111915288
+          },
+          {
+            "bound": 52,
+            "seed_before": 3297241969
+          },
+          {
+            "bound": 52,
+            "seed_before": 3791773014
+          },
+          {
+            "bound": 52,
+            "seed_before": 3535774167
+          },
+          {
+            "bound": 52,
+            "seed_before": 3794901700
+          },
+          {
+            "bound": 52,
+            "seed_before": 3823029677
+          },
+          {
+            "bound": 52,
+            "seed_before": 3914758370
+          },
+          {
+            "bound": 52,
+            "seed_before": 2473755763
+          },
+          {
+            "bound": 52,
+            "seed_before": 1343201072
+          },
+          {
+            "bound": 52,
+            "seed_before": 675780521
+          },
+          {
+            "bound": 52,
+            "seed_before": 744964398
+          },
+          {
+            "bound": 52,
+            "seed_before": 1969681615
+          },
+          {
+            "bound": 52,
+            "seed_before": 1116175964
+          },
+          {
+            "bound": 52,
+            "seed_before": 3008955749
+          },
+          {
+            "bound": 52,
+            "seed_before": 1303003706
+          },
+          {
+            "bound": 52,
+            "seed_before": 3834121963
+          },
+          {
+            "bound": 52,
+            "seed_before": 4147913800
+          },
+          {
+            "bound": 52,
+            "seed_before": 4015624929
+          },
+          {
+            "bound": 52,
+            "seed_before": 4008331270
+          },
+          {
+            "bound": 52,
+            "seed_before": 1448521415
+          },
+          {
+            "bound": 52,
+            "seed_before": 3776134388
+          },
+          {
+            "bound": 52,
+            "seed_before": 3397090333
+          },
+          {
+            "bound": 52,
+            "seed_before": 835903122
+          },
+          {
+            "bound": 52,
+            "seed_before": 2911203427
+          },
+          {
+            "bound": 52,
+            "seed_before": 2577478752
+          },
+          {
+            "bound": 52,
+            "seed_before": 1775811865
+          },
+          {
+            "bound": 52,
+            "seed_before": 3040629214
+          },
+          {
+            "bound": 52,
+            "seed_before": 995405759
+          },
+          {
+            "bound": 52,
+            "seed_before": 2102736524
+          },
+          {
+            "bound": 52,
+            "seed_before": 271520213
+          },
+          {
+            "bound": 52,
+            "seed_before": 456633834
+          },
+          {
+            "bound": 52,
+            "seed_before": 2058258651
+          },
+          {
+            "bound": 52,
+            "seed_before": 3731173240
+          },
+          {
+            "bound": 52,
+            "seed_before": 3025925713
+          },
+          {
+            "bound": 52,
+            "seed_before": 3822763702
+          },
+          {
+            "bound": 52,
+            "seed_before": 1627576247
+          },
+          {
+            "bound": 52,
+            "seed_before": 2054802212
+          },
+          {
+            "bound": 52,
+            "seed_before": 2207819405
+          },
+          {
+            "bound": 52,
+            "seed_before": 684462146
+          },
+          {
+            "bound": 52,
+            "seed_before": 3772987475
+          },
+          {
+            "bound": 52,
+            "seed_before": 2669311376
+          },
+          {
+            "bound": 52,
+            "seed_before": 1266032265
+          },
+          {
+            "bound": 52,
+            "seed_before": 2240736910
+          },
+          {
+            "bound": 52,
+            "seed_before": 4200531631
+          },
+          {
+            "bound": 52,
+            "seed_before": 685333180
+          },
+          {
+            "bound": 52,
+            "seed_before": 2274957893
+          },
+          {
+            "bound": 52,
+            "seed_before": 948921754
+          },
+          {
+            "bound": 52,
+            "seed_before": 1964990155
+          },
+          {
+            "bound": 52,
+            "seed_before": 1228891816
+          },
+          {
+            "bound": 52,
+            "seed_before": 2402686401
+          },
+          {
+            "bound": 52,
+            "seed_before": 1223573862
+          },
+          {
+            "bound": 52,
+            "seed_before": 541269159
+          },
+          {
+            "bound": 52,
+            "seed_before": 3212330324
+          },
+          {
+            "bound": 52,
+            "seed_before": 508382461
+          },
+          {
+            "bound": 52,
+            "seed_before": 1024265714
+          },
+          {
+            "bound": 52,
+            "seed_before": 872078403
+          },
+          {
+            "bound": 52,
+            "seed_before": 4022231744
+          },
+          {
+            "bound": 52,
+            "seed_before": 916896761
+          },
+          {
+            "bound": 52,
+            "seed_before": 2916751166
+          },
+          {
+            "bound": 52,
+            "seed_before": 820312479
+          },
+          {
+            "bound": 52,
+            "seed_before": 92728044
+          },
+          {
+            "bound": 52,
+            "seed_before": 344858293
+          },
+          {
+            "bound": 52,
+            "seed_before": 3269224778
+          },
+          {
+            "bound": 52,
+            "seed_before": 1495896251
+          },
+          {
+            "bound": 52,
+            "seed_before": 208521688
+          },
+          {
+            "bound": 52,
+            "seed_before": 3008295217
+          },
+          {
+            "bound": 52,
+            "seed_before": 1660932118
+          },
+          {
+            "bound": 52,
+            "seed_before": 2673245591
+          },
+          {
+            "bound": 52,
+            "seed_before": 2883693444
+          },
+          {
+            "bound": 52,
+            "seed_before": 493907821
+          },
+          {
+            "bound": 52,
+            "seed_before": 2787170210
+          },
+          {
+            "bound": 52,
+            "seed_before": 2801490995
+          },
+          {
+            "bound": 52,
+            "seed_before": 4052745200
+          },
+          {
+            "bound": 52,
+            "seed_before": 2226230633
+          },
+          {
+            "bound": 52,
+            "seed_before": 3545811950
+          },
+          {
+            "bound": 52,
+            "seed_before": 856000655
+          },
+          {
+            "bound": 52,
+            "seed_before": 1452336924
+          },
+          {
+            "bound": 52,
+            "seed_before": 3720683301
+          },
+          {
+            "bound": 52,
+            "seed_before": 4161386746
+          },
+          {
+            "bound": 52,
+            "seed_before": 500965035
+          },
+          {
+            "bound": 52,
+            "seed_before": 3948108040
+          },
+          {
+            "bound": 52,
+            "seed_before": 2077067425
+          },
+          {
+            "bound": 52,
+            "seed_before": 3819596486
+          },
+          {
+            "bound": 52,
+            "seed_before": 3074161287
+          },
+          {
+            "bound": 52,
+            "seed_before": 1447624116
+          },
+          {
+            "bound": 52,
+            "seed_before": 3885567453
+          },
+          {
+            "bound": 52,
+            "seed_before": 340946258
+          },
+          {
+            "bound": 52,
+            "seed_before": 601077795
+          },
+          {
+            "bound": 52,
+            "seed_before": 290603296
+          },
+          {
+            "bound": 52,
+            "seed_before": 4003310297
+          },
+          {
+            "bound": 52,
+            "seed_before": 3758492830
+          },
+          {
+            "bound": 52,
+            "seed_before": 446673791
+          },
+          {
+            "bound": 52,
+            "seed_before": 300568396
+          },
+          {
+            "bound": 52,
+            "seed_before": 2780109717
+          },
+          {
+            "bound": 52,
+            "seed_before": 3871495338
+          },
+          {
+            "bound": 52,
+            "seed_before": 470157467
+          },
+          {
+            "bound": 52,
+            "seed_before": 3356693560
+          },
+          {
+            "bound": 52,
+            "seed_before": 3684228113
+          },
+          {
+            "bound": 52,
+            "seed_before": 2571702646
+          },
+          {
+            "bound": 52,
+            "seed_before": 4273116023
+          },
+          {
+            "bound": 52,
+            "seed_before": 536951780
+          },
+          {
+            "bound": 52,
+            "seed_before": 924723277
+          },
+          {
+            "bound": 52,
+            "seed_before": 1621937922
+          },
+          {
+            "bound": 52,
+            "seed_before": 1848832019
+          },
+          {
+            "bound": 52,
+            "seed_before": 4069012048
+          },
+          {
+            "bound": 52,
+            "seed_before": 4247911497
+          },
+          {
+            "bound": 52,
+            "seed_before": 2996623694
+          },
+          {
+            "bound": 52,
+            "seed_before": 3075635823
+          },
+          {
+            "bound": 52,
+            "seed_before": 273032060
+          },
+          {
+            "bound": 52,
+            "seed_before": 982848517
+          },
+          {
+            "bound": 52,
+            "seed_before": 510737498
+          },
+          {
+            "bound": 52,
+            "seed_before": 4264971915
+          },
+          {
+            "bound": 52,
+            "seed_before": 3549428584
+          },
+          {
+            "bound": 52,
+            "seed_before": 3445091201
+          },
+          {
+            "bound": 52,
+            "seed_before": 519488550
+          },
+          {
+            "bound": 52,
+            "seed_before": 3124316263
+          },
+          {
+            "bound": 52,
+            "seed_before": 3843909140
+          },
+          {
+            "bound": 52,
+            "seed_before": 2316746429
+          },
+          {
+            "bound": 52,
+            "seed_before": 1023081650
+          },
+          {
+            "bound": 52,
+            "seed_before": 327681027
+          },
+          {
+            "bound": 52,
+            "seed_before": 2675232640
+          },
+          {
+            "bound": 52,
+            "seed_before": 2029357497
+          },
+          {
+            "bound": 52,
+            "seed_before": 3466080766
+          },
+          {
+            "bound": 52,
+            "seed_before": 2122112351
+          },
+          {
+            "bound": 52,
+            "seed_before": 1024943020
+          },
+          {
+            "bound": 52,
+            "seed_before": 3864791157
+          },
+          {
+            "bound": 52,
+            "seed_before": 1598124042
+          },
+          {
+            "bound": 52,
+            "seed_before": 2965106811
+          },
+          {
+            "bound": 52,
+            "seed_before": 3178040984
+          },
+          {
+            "bound": 52,
+            "seed_before": 3279009521
+          },
+          {
+            "bound": 52,
+            "seed_before": 2358149846
+          },
+          {
+            "bound": 52,
+            "seed_before": 3423541591
+          },
+          {
+            "bound": 52,
+            "seed_before": 745569348
+          },
+          {
+            "bound": 52,
+            "seed_before": 2455359789
+          },
+          {
+            "bound": 52,
+            "seed_before": 3821532770
+          },
+          {
+            "bound": 52,
+            "seed_before": 1526854643
+          },
+          {
+            "bound": 52,
+            "seed_before": 3105560752
+          },
+          {
+            "bound": 52,
+            "seed_before": 3660534569
+          },
+          {
+            "bound": 52,
+            "seed_before": 204674734
+          },
+          {
+            "bound": 52,
+            "seed_before": 2067651663
+          },
+          {
+            "bound": 52,
+            "seed_before": 3331395548
+          },
+          {
+            "bound": 52,
+            "seed_before": 3737188581
+          },
+          {
+            "bound": 52,
+            "seed_before": 1243475898
+          },
+          {
+            "bound": 52,
+            "seed_before": 1369828971
+          },
+          {
+            "bound": 52,
+            "seed_before": 3826077128
+          },
+          {
+            "bound": 52,
+            "seed_before": 403521121
+          },
+          {
+            "bound": 52,
+            "seed_before": 648760710
+          },
+          {
+            "bound": 52,
+            "seed_before": 2754807367
+          },
+          {
+            "bound": 52,
+            "seed_before": 1468890740
+          },
+          {
+            "bound": 52,
+            "seed_before": 2776522653
+          },
+          {
+            "bound": 52,
+            "seed_before": 3361651730
+          },
+          {
+            "bound": 52,
+            "seed_before": 898613219
+          },
+          {
+            "bound": 52,
+            "seed_before": 2805861856
+          },
+          {
+            "bound": 52,
+            "seed_before": 3102103705
+          },
+          {
+            "bound": 52,
+            "seed_before": 1214809950
+          },
+          {
+            "bound": 52,
+            "seed_before": 1047820095
+          },
+          {
+            "bound": 52,
+            "seed_before": 1302734860
+          },
+          {
+            "bound": 52,
+            "seed_before": 3040535893
+          },
+          {
+            "bound": 52,
+            "seed_before": 280083306
+          },
+          {
+            "bound": 52,
+            "seed_before": 549668955
+          },
+          {
+            "bound": 52,
+            "seed_before": 2224273656
+          },
+          {
+            "bound": 52,
+            "seed_before": 2098299345
+          },
+          {
+            "bound": 52,
+            "seed_before": 245900342
+          },
+          {
+            "bound": 52,
+            "seed_before": 811863863
+          },
+          {
+            "bound": 52,
+            "seed_before": 3536284836
+          },
+          {
+            "bound": 52,
+            "seed_before": 752577037
+          },
+          {
+            "bound": 52,
+            "seed_before": 1187663298
+          },
+          {
+            "bound": 52,
+            "seed_before": 769681363
+          },
+          {
+            "bound": 52,
+            "seed_before": 3361779472
+          },
+          {
+            "bound": 52,
+            "seed_before": 1021417993
+          },
+          {
+            "bound": 52,
+            "seed_before": 351503374
+          },
+          {
+            "bound": 52,
+            "seed_before": 3468668463
+          },
+          {
+            "bound": 52,
+            "seed_before": 369732668
+          },
+          {
+            "bound": 52,
+            "seed_before": 3338718661
+          },
+          {
+            "bound": 52,
+            "seed_before": 627561242
+          },
+          {
+            "bound": 52,
+            "seed_before": 1872952907
+          },
+          {
+            "bound": 52,
+            "seed_before": 3940765736
+          },
+          {
+            "bound": 52,
+            "seed_before": 1814397249
+          },
+          {
+            "bound": 52,
+            "seed_before": 4070573798
+          },
+          {
+            "bound": 52,
+            "seed_before": 3424728103
+          },
+          {
+            "bound": 52,
+            "seed_before": 1160857300
+          },
+          {
+            "bound": 52,
+            "seed_before": 361230461
+          },
+          {
+            "bound": 52,
+            "seed_before": 1406511986
+          },
+          {
+            "bound": 52,
+            "seed_before": 1482877891
+          },
+          {
+            "bound": 52,
+            "seed_before": 2714106944
+          },
+          {
+            "bound": 52,
+            "seed_before": 2376603513
+          },
+          {
+            "bound": 52,
+            "seed_before": 1750011070
+          },
+          {
+            "bound": 52,
+            "seed_before": 2558427423
+          },
+          {
+            "bound": 52,
+            "seed_before": 909024364
+          },
+          {
+            "bound": 52,
+            "seed_before": 2903093813
+          },
+          {
+            "bound": 52,
+            "seed_before": 3949672138
+          },
+          {
+            "bound": 52,
+            "seed_before": 2442399803
+          },
+          {
+            "bound": 52,
+            "seed_before": 2711556952
+          }
+        ],
+        "final_seed": 2528132273
+      },
+      {
+        "seed": 42,
+        "cards_hex": "1f03043318061c0c112f2b0a0e16080715002932091a250b",
+        "rng": [
+          {
+            "bound": 52,
+            "seed_before": 42
+          },
+          {
+            "bound": 52,
+            "seed_before": 3397979675
+          },
+          {
+            "bound": 52,
+            "seed_before": 3263785912
+          },
+          {
+            "bound": 52,
+            "seed_before": 3148160401
+          },
+          {
+            "bound": 52,
+            "seed_before": 3816158454
+          },
+          {
+            "bound": 52,
+            "seed_before": 3055579383
+          },
+          {
+            "bound": 52,
+            "seed_before": 2219150180
+          },
+          {
+            "bound": 52,
+            "seed_before": 3043819981
+          },
+          {
+            "bound": 52,
+            "seed_before": 3884214914
+          },
+          {
+            "bound": 52,
+            "seed_before": 1314989459
+          },
+          {
+            "bound": 52,
+            "seed_before": 1535244752
+          },
+          {
+            "bound": 52,
+            "seed_before": 2538925513
+          },
+          {
+            "bound": 52,
+            "seed_before": 1108520142
+          },
+          {
+            "bound": 52,
+            "seed_before": 3354298351
+          },
+          {
+            "bound": 52,
+            "seed_before": 2681529084
+          },
+          {
+            "bound": 52,
+            "seed_before": 1974836613
+          },
+          {
+            "bound": 52,
+            "seed_before": 238077914
+          },
+          {
+            "bound": 52,
+            "seed_before": 3561337867
+          },
+          {
+            "bound": 52,
+            "seed_before": 2852860648
+          },
+          {
+            "bound": 52,
+            "seed_before": 397905153
+          },
+          {
+            "bound": 52,
+            "seed_before": 1440974758
+          },
+          {
+            "bound": 52,
+            "seed_before": 4120479207
+          },
+          {
+            "bound": 52,
+            "seed_before": 2429851028
+          },
+          {
+            "bound": 52,
+            "seed_before": 3029268541
+          },
+          {
+            "bound": 52,
+            "seed_before": 3970988082
+          },
+          {
+            "bound": 52,
+            "seed_before": 879663491
+          },
+          {
+            "bound": 52,
+            "seed_before": 70219520
+          },
+          {
+            "bound": 52,
+            "seed_before": 1215814457
+          },
+          {
+            "bound": 52,
+            "seed_before": 1726604670
+          },
+          {
+            "bound": 52,
+            "seed_before": 2465680095
+          },
+          {
+            "bound": 52,
+            "seed_before": 1939145516
+          },
+          {
+            "bound": 52,
+            "seed_before": 1030877685
+          },
+          {
+            "bound": 52,
+            "seed_before": 968547210
+          },
+          {
+            "bound": 52,
+            "seed_before": 1513076219
+          },
+          {
+            "bound": 52,
+            "seed_before": 1793402392
+          },
+          {
+            "bound": 52,
+            "seed_before": 3820796017
+          },
+          {
+            "bound": 52,
+            "seed_before": 3488818774
+          },
+          {
+            "bound": 52,
+            "seed_before": 481933015
+          },
+          {
+            "bound": 52,
+            "seed_before": 3524430788
+          },
+          {
+            "bound": 52,
+            "seed_before": 4128467629
+          },
+          {
+            "bound": 52,
+            "seed_before": 529748450
+          },
+          {
+            "bound": 52,
+            "seed_before": 192473459
+          },
+          {
+            "bound": 52,
+            "seed_before": 2072944688
+          },
+          {
+            "bound": 52,
+            "seed_before": 631833769
+          },
+          {
+            "bound": 52,
+            "seed_before": 202943022
+          },
+          {
+            "bound": 52,
+            "seed_before": 4159613391
+          },
+          {
+            "bound": 52,
+            "seed_before": 762679132
+          },
+          {
+            "bound": 52,
+            "seed_before": 1776566885
+          },
+          {
+            "bound": 52,
+            "seed_before": 2710125370
+          },
+          {
+            "bound": 52,
+            "seed_before": 542512107
+          },
+          {
+            "bound": 52,
+            "seed_before": 293225800
+          },
+          {
+            "bound": 52,
+            "seed_before": 2413535201
+          },
+          {
+            "bound": 52,
+            "seed_before": 4097822982
+          },
+          {
+            "bound": 52,
+            "seed_before": 2709521351
+          },
+          {
+            "bound": 52,
+            "seed_before": 932343284
+          },
+          {
+            "bound": 52,
+            "seed_before": 1167153437
+          },
+          {
+            "bound": 52,
+            "seed_before": 829945746
+          },
+          {
+            "bound": 52,
+            "seed_before": 711923043
+          },
+          {
+            "bound": 52,
+            "seed_before": 2539812192
+          },
+          {
+            "bound": 52,
+            "seed_before": 2632935961
+          },
+          {
+            "bound": 52,
+            "seed_before": 748288734
+          },
+          {
+            "bound": 52,
+            "seed_before": 1303618751
+          },
+          {
+            "bound": 52,
+            "seed_before": 3161032588
+          },
+          {
+            "bound": 52,
+            "seed_before": 3263401685
+          },
+          {
+            "bound": 52,
+            "seed_before": 1967580906
+          },
+          {
+            "bound": 52,
+            "seed_before": 2357710299
+          },
+          {
+            "bound": 52,
+            "seed_before": 149786744
+          },
+          {
+            "bound": 52,
+            "seed_before": 1677411153
+          },
+          {
+            "bound": 52,
+            "seed_before": 3257173942
+          },
+          {
+            "bound": 52,
+            "seed_before": 4155206839
+          },
+          {
+            "bound": 52,
+            "seed_before": 1000815652
+          },
+          {
+            "bound": 52,
+            "seed_before": 39830413
+          },
+          {
+            "bound": 52,
+            "seed_before": 1013541186
+          },
+          {
+            "bound": 52,
+            "seed_before": 33561939
+          },
+          {
+            "bound": 52,
+            "seed_before": 2754475664
+          },
+          {
+            "bound": 52,
+            "seed_before": 739380105
+          },
+          {
+            "bound": 52,
+            "seed_before": 4163426190
+          },
+          {
+            "bound": 52,
+            "seed_before": 3773119407
+          },
+          {
+            "bound": 52,
+            "seed_before": 841214908
+          },
+          {
+            "bound": 52,
+            "seed_before": 1518786373
+          },
+          {
+            "bound": 52,
+            "seed_before": 2774458010
+          },
+          {
+            "bound": 52,
+            "seed_before": 2522080203
+          },
+          {
+            "bound": 52,
+            "seed_before": 1260521384
+          },
+          {
+            "bound": 52,
+            "seed_before": 4022510273
+          },
+          {
+            "bound": 52,
+            "seed_before": 1169967718
+          },
+          {
+            "bound": 52,
+            "seed_before": 2159735207
+          },
+          {
+            "bound": 52,
+            "seed_before": 325318228
+          },
+          {
+            "bound": 52,
+            "seed_before": 2408950269
+          },
+          {
+            "bound": 52,
+            "seed_before": 1932699378
+          },
+          {
+            "bound": 52,
+            "seed_before": 211484995
+          },
+          {
+            "bound": 52,
+            "seed_before": 2503222208
+          },
+          {
+            "bound": 52,
+            "seed_before": 3499616505
+          },
+          {
+            "bound": 52,
+            "seed_before": 2202026046
+          },
+          {
+            "bound": 52,
+            "seed_before": 3823267487
+          },
+          {
+            "bound": 52,
+            "seed_before": 4078418924
+          },
+          {
+            "bound": 52,
+            "seed_before": 15014837
+          },
+          {
+            "bound": 52,
+            "seed_before": 2465997386
+          },
+          {
+            "bound": 52,
+            "seed_before": 3070842299
+          },
+          {
+            "bound": 52,
+            "seed_before": 2428152536
+          },
+          {
+            "bound": 52,
+            "seed_before": 2056830513
+          },
+          {
+            "bound": 52,
+            "seed_before": 1205999894
+          },
+          {
+            "bound": 52,
+            "seed_before": 2079167127
+          },
+          {
+            "bound": 52,
+            "seed_before": 3734740100
+          },
+          {
+            "bound": 52,
+            "seed_before": 3288992877
+          },
+          {
+            "bound": 52,
+            "seed_before": 3512643746
+          },
+          {
+            "bound": 52,
+            "seed_before": 3194929459
+          },
+          {
+            "bound": 52,
+            "seed_before": 880278768
+          },
+          {
+            "bound": 52,
+            "seed_before": 2009596521
+          },
+          {
+            "bound": 52,
+            "seed_before": 1998271726
+          },
+          {
+            "bound": 52,
+            "seed_before": 1590312335
+          },
+          {
+            "bound": 52,
+            "seed_before": 3866621980
+          },
+          {
+            "bound": 52,
+            "seed_before": 2958384165
+          },
+          {
+            "bound": 52,
+            "seed_before": 3221860858
+          },
+          {
+            "bound": 52,
+            "seed_before": 3652658091
+          },
+          {
+            "bound": 52,
+            "seed_before": 2165996040
+          },
+          {
+            "bound": 52,
+            "seed_before": 1940166049
+          },
+          {
+            "bound": 52,
+            "seed_before": 4264620998
+          },
+          {
+            "bound": 52,
+            "seed_before": 4131540871
+          },
+          {
+            "bound": 52,
+            "seed_before": 3621858996
+          },
+          {
+            "bound": 52,
+            "seed_before": 1515449053
+          },
+          {
+            "bound": 52,
+            "seed_before": 3409479250
+          },
+          {
+            "bound": 52,
+            "seed_before": 1969904931
+          },
+          {
+            "bound": 52,
+            "seed_before": 1388085792
+          },
+          {
+            "bound": 52,
+            "seed_before": 1856591833
+          },
+          {
+            "bound": 52,
+            "seed_before": 3249845662
+          },
+          {
+            "bound": 52,
+            "seed_before": 528197759
+          },
+          {
+            "bound": 52,
+            "seed_before": 2788663372
+          },
+          {
+            "bound": 52,
+            "seed_before": 4283340949
+          },
+          {
+            "bound": 52,
+            "seed_before": 2134019498
+          },
+          {
+            "bound": 52,
+            "seed_before": 1261194651
+          },
+          {
+            "bound": 52,
+            "seed_before": 3798234424
+          },
+          {
+            "bound": 52,
+            "seed_before": 3788318993
+          },
+          {
+            "bound": 52,
+            "seed_before": 3137591926
+          },
+          {
+            "bound": 52,
+            "seed_before": 3128436855
+          },
+          {
+            "bound": 52,
+            "seed_before": 2223484132
+          },
+          {
+            "bound": 52,
+            "seed_before": 1623868749
+          },
+          {
+            "bound": 52,
+            "seed_before": 4257949698
+          },
+          {
+            "bound": 52,
+            "seed_before": 1765594387
+          },
+          {
+            "bound": 52,
+            "seed_before": 4152669008
+          },
+          {
+            "bound": 52,
+            "seed_before": 3523406153
+          },
+          {
+            "bound": 52,
+            "seed_before": 1170719310
+          },
+          {
+            "bound": 52,
+            "seed_before": 2845159279
+          },
+          {
+            "bound": 52,
+            "seed_before": 2936648828
+          },
+          {
+            "bound": 52,
+            "seed_before": 2416431365
+          },
+          {
+            "bound": 52,
+            "seed_before": 2749478234
+          },
+          {
+            "bound": 52,
+            "seed_before": 2851591051
+          },
+          {
+            "bound": 52,
+            "seed_before": 3380321384
+          },
+          {
+            "bound": 52,
+            "seed_before": 3552147585
+          },
+          {
+            "bound": 52,
+            "seed_before": 2641743142
+          },
+          {
+            "bound": 52,
+            "seed_before": 1091444071
+          },
+          {
+            "bound": 52,
+            "seed_before": 3835827988
+          },
+          {
+            "bound": 52,
+            "seed_before": 2844007357
+          },
+          {
+            "bound": 52,
+            "seed_before": 3739325874
+          },
+          {
+            "bound": 52,
+            "seed_before": 2606049539
+          },
+          {
+            "bound": 52,
+            "seed_before": 2433978496
+          },
+          {
+            "bound": 52,
+            "seed_before": 4267423417
+          },
+          {
+            "bound": 52,
+            "seed_before": 2328845054
+          },
+          {
+            "bound": 52,
+            "seed_before": 645354079
+          },
+          {
+            "bound": 52,
+            "seed_before": 2422289580
+          },
+          {
+            "bound": 52,
+            "seed_before": 2155349365
+          },
+          {
+            "bound": 52,
+            "seed_before": 843196682
+          },
+          {
+            "bound": 52,
+            "seed_before": 3597186427
+          },
+          {
+            "bound": 52,
+            "seed_before": 3389190040
+          },
+          {
+            "bound": 52,
+            "seed_before": 3486548977
+          },
+          {
+            "bound": 52,
+            "seed_before": 1096928214
+          },
+          {
+            "bound": 52,
+            "seed_before": 2688757335
+          },
+          {
+            "bound": 52,
+            "seed_before": 2734910788
+          },
+          {
+            "bound": 52,
+            "seed_before": 978873901
+          },
+          {
+            "bound": 52,
+            "seed_before": 1829162850
+          },
+          {
+            "bound": 52,
+            "seed_before": 3336722675
+          },
+          {
+            "bound": 52,
+            "seed_before": 611064240
+          },
+          {
+            "bound": 52,
+            "seed_before": 4294623273
+          },
+          {
+            "bound": 52,
+            "seed_before": 1829142446
+          },
+          {
+            "bound": 52,
+            "seed_before": 1430229327
+          },
+          {
+            "bound": 52,
+            "seed_before": 477176028
+          },
+          {
+            "bound": 52,
+            "seed_before": 3663082981
+          },
+          {
+            "bound": 52,
+            "seed_before": 255781050
+          },
+          {
+            "bound": 52,
+            "seed_before": 3800953707
+          },
+          {
+            "bound": 52,
+            "seed_before": 643657416
+          },
+          {
+            "bound": 52,
+            "seed_before": 1144605537
+          },
+          {
+            "bound": 52,
+            "seed_before": 1868748422
+          },
+          {
+            "bound": 52,
+            "seed_before": 2081839943
+          },
+          {
+            "bound": 52,
+            "seed_before": 1161736052
+          },
+          {
+            "bound": 52,
+            "seed_before": 3168681117
+          },
+          {
+            "bound": 52,
+            "seed_before": 3750090002
+          },
+          {
+            "bound": 52,
+            "seed_before": 1356031203
+          },
+          {
+            "bound": 52,
+            "seed_before": 2102480608
+          },
+          {
+            "bound": 52,
+            "seed_before": 48694681
+          },
+          {
+            "bound": 52,
+            "seed_before": 3446157406
+          },
+          {
+            "bound": 52,
+            "seed_before": 2060282943
+          },
+          {
+            "bound": 52,
+            "seed_before": 2553051404
+          },
+          {
+            "bound": 52,
+            "seed_before": 51995221
+          },
+          {
+            "bound": 52,
+            "seed_before": 2961372266
+          },
+          {
+            "bound": 52,
+            "seed_before": 37129563
+          },
+          {
+            "bound": 52,
+            "seed_before": 4289599992
+          },
+          {
+            "bound": 52,
+            "seed_before": 4141534929
+          },
+          {
+            "bound": 52,
+            "seed_before": 3436440886
+          },
+          {
+            "bound": 52,
+            "seed_before": 4131824695
+          },
+          {
+            "bound": 52,
+            "seed_before": 1537662372
+          },
+          {
+            "bound": 52,
+            "seed_before": 4000089869
+          },
+          {
+            "bound": 52,
+            "seed_before": 1449764546
+          },
+          {
+            "bound": 52,
+            "seed_before": 936856787
+          },
+          {
+            "bound": 52,
+            "seed_before": 1581658128
+          },
+          {
+            "bound": 52,
+            "seed_before": 3269953289
+          },
+          {
+            "bound": 52,
+            "seed_before": 1102015758
+          },
+          {
+            "bound": 52,
+            "seed_before": 1371530031
+          },
+          {
+            "bound": 52,
+            "seed_before": 3947248956
+          },
+          {
+            "bound": 52,
+            "seed_before": 737708741
+          }
+        ],
+        "final_seed": 3430501402
+      },
+      {
+        "seed": 4294967295,
+        "cards_hex": "2d1a1231220b2521001714110d18050a16081b20261d2c29",
+        "rng": [
+          {
+            "bound": 52,
+            "seed_before": 4294967295
+          },
+          {
+            "bound": 52,
+            "seed_before": 3191464396
+          },
+          {
+            "bound": 52,
+            "seed_before": 288979989
+          },
+          {
+            "bound": 52,
+            "seed_before": 646343466
+          },
+          {
+            "bound": 52,
+            "seed_before": 3898514715
+          },
+          {
+            "bound": 52,
+            "seed_before": 571035320
+          },
+          {
+            "bound": 52,
+            "seed_before": 3997353105
+          },
+          {
+            "bound": 52,
+            "seed_before": 2742554614
+          },
+          {
+            "bound": 52,
+            "seed_before": 4248825847
+          },
+          {
+            "bound": 52,
+            "seed_before": 2673909348
+          },
+          {
+            "bound": 52,
+            "seed_before": 834541773
+          },
+          {
+            "bound": 52,
+            "seed_before": 1426929026
+          },
+          {
+            "bound": 52,
+            "seed_before": 2709099667
+          },
+          {
+            "bound": 52,
+            "seed_before": 146488528
+          },
+          {
+            "bound": 52,
+            "seed_before": 2636149961
+          },
+          {
+            "bound": 52,
+            "seed_before": 652027854
+          },
+          {
+            "bound": 52,
+            "seed_before": 94299887
+          },
+          {
+            "bound": 52,
+            "seed_before": 450844156
+          },
+          {
+            "bound": 52,
+            "seed_before": 4197618821
+          },
+          {
+            "bound": 52,
+            "seed_before": 2494034650
+          },
+          {
+            "bound": 52,
+            "seed_before": 2786919179
+          },
+          {
+            "bound": 52,
+            "seed_before": 3066680808
+          },
+          {
+            "bound": 52,
+            "seed_before": 2894918657
+          },
+          {
+            "bound": 52,
+            "seed_before": 1679975078
+          },
+          {
+            "bound": 52,
+            "seed_before": 2400634087
+          },
+          {
+            "bound": 52,
+            "seed_before": 3462031508
+          },
+          {
+            "bound": 52,
+            "seed_before": 3738423101
+          },
+          {
+            "bound": 52,
+            "seed_before": 797049650
+          },
+          {
+            "bound": 52,
+            "seed_before": 33605763
+          },
+          {
+            "bound": 52,
+            "seed_before": 1874819584
+          },
+          {
+            "bound": 52,
+            "seed_before": 1202922041
+          },
+          {
+            "bound": 52,
+            "seed_before": 214507646
+          },
+          {
+            "bound": 52,
+            "seed_before": 3640486367
+          },
+          {
+            "bound": 52,
+            "seed_before": 463615532
+          },
+          {
+            "bound": 52,
+            "seed_before": 1117432053
+          },
+          {
+            "bound": 52,
+            "seed_before": 1574094474
+          },
+          {
+            "bound": 52,
+            "seed_before": 3287860475
+          },
+          {
+            "bound": 52,
+            "seed_before": 1376946456
+          },
+          {
+            "bound": 52,
+            "seed_before": 3090800497
+          },
+          {
+            "bound": 52,
+            "seed_before": 2501820758
+          },
+          {
+            "bound": 52,
+            "seed_before": 998553047
+          },
+          {
+            "bound": 52,
+            "seed_before": 36904644
+          },
+          {
+            "bound": 52,
+            "seed_before": 314311085
+          },
+          {
+            "bound": 52,
+            "seed_before": 2069732578
+          },
+          {
+            "bound": 52,
+            "seed_before": 3312769139
+          },
+          {
+            "bound": 52,
+            "seed_before": 1218798384
+          },
+          {
+            "bound": 52,
+            "seed_before": 969149353
+          },
+          {
+            "bound": 52,
+            "seed_before": 1102882094
+          },
+          {
+            "bound": 52,
+            "seed_before": 3879373007
+          },
+          {
+            "bound": 52,
+            "seed_before": 2830467676
+          },
+          {
+            "bound": 52,
+            "seed_before": 1378400613
+          },
+          {
+            "bound": 52,
+            "seed_before": 1827792442
+          },
+          {
+            "bound": 52,
+            "seed_before": 3791708907
+          },
+          {
+            "bound": 52,
+            "seed_before": 2890295368
+          },
+          {
+            "bound": 52,
+            "seed_before": 3178268385
+          },
+          {
+            "bound": 52,
+            "seed_before": 1695034374
+          },
+          {
+            "bound": 52,
+            "seed_before": 344507079
+          },
+          {
+            "bound": 52,
+            "seed_before": 2524823796
+          },
+          {
+            "bound": 52,
+            "seed_before": 2500702237
+          },
+          {
+            "bound": 52,
+            "seed_before": 904594066
+          },
+          {
+            "bound": 52,
+            "seed_before": 2663695459
+          },
+          {
+            "bound": 52,
+            "seed_before": 2502948960
+          },
+          {
+            "bound": 52,
+            "seed_before": 2639933721
+          },
+          {
+            "bound": 52,
+            "seed_before": 3434264030
+          },
+          {
+            "bound": 52,
+            "seed_before": 2738176959
+          },
+          {
+            "bound": 52,
+            "seed_before": 2634824332
+          },
+          {
+            "bound": 52,
+            "seed_before": 1817429461
+          },
+          {
+            "bound": 52,
+            "seed_before": 3182449130
+          },
+          {
+            "bound": 52,
+            "seed_before": 1107582171
+          },
+          {
+            "bound": 52,
+            "seed_before": 3699929976
+          },
+          {
+            "bound": 52,
+            "seed_before": 1075309137
+          },
+          {
+            "bound": 52,
+            "seed_before": 1597612726
+          },
+          {
+            "bound": 52,
+            "seed_before": 702671799
+          },
+          {
+            "bound": 52,
+            "seed_before": 1905086244
+          },
+          {
+            "bound": 52,
+            "seed_before": 3240090253
+          },
+          {
+            "bound": 52,
+            "seed_before": 3308598338
+          },
+          {
+            "bound": 52,
+            "seed_before": 1520405587
+          },
+          {
+            "bound": 52,
+            "seed_before": 3454155152
+          },
+          {
+            "bound": 52,
+            "seed_before": 2889650825
+          },
+          {
+            "bound": 52,
+            "seed_before": 3915797134
+          },
+          {
+            "bound": 52,
+            "seed_before": 1972148911
+          },
+          {
+            "bound": 52,
+            "seed_before": 4133052092
+          },
+          {
+            "bound": 52,
+            "seed_before": 542297669
+          },
+          {
+            "bound": 52,
+            "seed_before": 209258906
+          },
+          {
+            "bound": 52,
+            "seed_before": 3079811787
+          },
+          {
+            "bound": 52,
+            "seed_before": 2294000296
+          },
+          {
+            "bound": 52,
+            "seed_before": 198642113
+          },
+          {
+            "bound": 52,
+            "seed_before": 466494822
+          },
+          {
+            "bound": 52,
+            "seed_before": 2031038631
+          },
+          {
+            "bound": 52,
+            "seed_before": 880068948
+          },
+          {
+            "bound": 52,
+            "seed_before": 4127817981
+          },
+          {
+            "bound": 52,
+            "seed_before": 2819043826
+          },
+          {
+            "bound": 52,
+            "seed_before": 3480498243
+          },
+          {
+            "bound": 52,
+            "seed_before": 301934272
+          },
+          {
+            "bound": 52,
+            "seed_before": 535965689
+          },
+          {
+            "bound": 52,
+            "seed_before": 3092413246
+          },
+          {
+            "bound": 52,
+            "seed_before": 2896137631
+          },
+          {
+            "bound": 52,
+            "seed_before": 84930284
+          },
+          {
+            "bound": 52,
+            "seed_before": 3105673909
+          },
+          {
+            "bound": 52,
+            "seed_before": 2255949130
+          },
+          {
+            "bound": 52,
+            "seed_before": 2549703867
+          },
+          {
+            "bound": 52,
+            "seed_before": 360910296
+          },
+          {
+            "bound": 52,
+            "seed_before": 2752832817
+          },
+          {
+            "bound": 52,
+            "seed_before": 4020286486
+          },
+          {
+            "bound": 52,
+            "seed_before": 3712979351
+          },
+          {
+            "bound": 52,
+            "seed_before": 1795633028
+          },
+          {
+            "bound": 52,
+            "seed_before": 111256429
+          },
+          {
+            "bound": 52,
+            "seed_before": 636222370
+          },
+          {
+            "bound": 52,
+            "seed_before": 3446779955
+          },
+          {
+            "bound": 52,
+            "seed_before": 1468645360
+          },
+          {
+            "bound": 52,
+            "seed_before": 2713848169
+          },
+          {
+            "bound": 52,
+            "seed_before": 4004655086
+          },
+          {
+            "bound": 52,
+            "seed_before": 1821187215
+          },
+          {
+            "bound": 52,
+            "seed_before": 2623728412
+          },
+          {
+            "bound": 52,
+            "seed_before": 2909328165
+          },
+          {
+            "bound": 52,
+            "seed_before": 2039831802
+          },
+          {
+            "bound": 52,
+            "seed_before": 2856907435
+          },
+          {
+            "bound": 52,
+            "seed_before": 3594624264
+          },
+          {
+            "bound": 52,
+            "seed_before": 3019406497
+          },
+          {
+            "bound": 52,
+            "seed_before": 2622246598
+          },
+          {
+            "bound": 52,
+            "seed_before": 4288810631
+          },
+          {
+            "bound": 52,
+            "seed_before": 3151462836
+          },
+          {
+            "bound": 52,
+            "seed_before": 2843689437
+          },
+          {
+            "bound": 52,
+            "seed_before": 4281241938
+          },
+          {
+            "bound": 52,
+            "seed_before": 243731491
+          },
+          {
+            "bound": 52,
+            "seed_before": 2604991776
+          },
+          {
+            "bound": 52,
+            "seed_before": 984817369
+          },
+          {
+            "bound": 52,
+            "seed_before": 2256564382
+          },
+          {
+            "bound": 52,
+            "seed_before": 2671003519
+          },
+          {
+            "bound": 52,
+            "seed_before": 1111839564
+          },
+          {
+            "bound": 52,
+            "seed_before": 263049109
+          },
+          {
+            "bound": 52,
+            "seed_before": 75430058
+          },
+          {
+            "bound": 52,
+            "seed_before": 391109787
+          },
+          {
+            "bound": 52,
+            "seed_before": 1025136696
+          },
+          {
+            "bound": 52,
+            "seed_before": 2120798225
+          },
+          {
+            "bound": 52,
+            "seed_before": 2880886
+          },
+          {
+            "bound": 52,
+            "seed_before": 1187358583
+          },
+          {
+            "bound": 52,
+            "seed_before": 406372324
+          },
+          {
+            "bound": 52,
+            "seed_before": 3908656205
+          },
+          {
+            "bound": 52,
+            "seed_before": 484045570
+          },
+          {
+            "bound": 52,
+            "seed_before": 644039699
+          },
+          {
+            "bound": 52,
+            "seed_before": 280229456
+          },
+          {
+            "bound": 52,
+            "seed_before": 3280760905
+          },
+          {
+            "bound": 52,
+            "seed_before": 1853373774
+          },
+          {
+            "bound": 52,
+            "seed_before": 3828616815
+          },
+          {
+            "bound": 52,
+            "seed_before": 1600792444
+          },
+          {
+            "bound": 52,
+            "seed_before": 4263692293
+          },
+          {
+            "bound": 52,
+            "seed_before": 3332300890
+          },
+          {
+            "bound": 52,
+            "seed_before": 1503470219
+          },
+          {
+            "bound": 52,
+            "seed_before": 183517032
+          },
+          {
+            "bound": 52,
+            "seed_before": 1309466497
+          },
+          {
+            "bound": 52,
+            "seed_before": 3327830054
+          },
+          {
+            "bound": 52,
+            "seed_before": 3342425191
+          },
+          {
+            "bound": 52,
+            "seed_before": 3963480596
+          },
+          {
+            "bound": 52,
+            "seed_before": 2468803261
+          },
+          {
+            "bound": 52,
+            "seed_before": 1085874354
+          },
+          {
+            "bound": 52,
+            "seed_before": 1920292867
+          },
+          {
+            "bound": 52,
+            "seed_before": 1377407872
+          },
+          {
+            "bound": 52,
+            "seed_before": 1423244729
+          },
+          {
+            "bound": 52,
+            "seed_before": 974427646
+          },
+          {
+            "bound": 52,
+            "seed_before": 2162913631
+          },
+          {
+            "bound": 52,
+            "seed_before": 1866753964
+          },
+          {
+            "bound": 52,
+            "seed_before": 314489973
+          },
+          {
+            "bound": 52,
+            "seed_before": 2418021386
+          },
+          {
+            "bound": 52,
+            "seed_before": 763348091
+          },
+          {
+            "bound": 52,
+            "seed_before": 2137412248
+          },
+          {
+            "bound": 52,
+            "seed_before": 3846941425
+          },
+          {
+            "bound": 52,
+            "seed_before": 380856022
+          },
+          {
+            "bound": 52,
+            "seed_before": 859581783
+          },
+          {
+            "bound": 52,
+            "seed_before": 1320812612
+          },
+          {
+            "bound": 52,
+            "seed_before": 2849965357
+          },
+          {
+            "bound": 52,
+            "seed_before": 3042384482
+          },
+          {
+            "bound": 52,
+            "seed_before": 166479859
+          },
+          {
+            "bound": 52,
+            "seed_before": 2423839920
+          },
+          {
+            "bound": 52,
+            "seed_before": 3067332393
+          },
+          {
+            "bound": 52,
+            "seed_before": 3515906734
+          },
+          {
+            "bound": 52,
+            "seed_before": 1350135887
+          },
+          {
+            "bound": 52,
+            "seed_before": 805770204
+          },
+          {
+            "bound": 52,
+            "seed_before": 3543706853
+          },
+          {
+            "bound": 52,
+            "seed_before": 300782522
+          },
+          {
+            "bound": 52,
+            "seed_before": 2164703851
+          },
+          {
+            "bound": 52,
+            "seed_before": 2296353224
+          },
+          {
+            "bound": 52,
+            "seed_before": 3997971041
+          },
+          {
+            "bound": 52,
+            "seed_before": 1171337606
+          },
+          {
+            "bound": 52,
+            "seed_before": 3402439239
+          },
+          {
+            "bound": 52,
+            "seed_before": 826278516
+          },
+          {
+            "bound": 52,
+            "seed_before": 3535311773
+          },
+          {
+            "bound": 52,
+            "seed_before": 4261339154
+          },
+          {
+            "bound": 52,
+            "seed_before": 2914456547
+          },
+          {
+            "bound": 52,
+            "seed_before": 3281310176
+          },
+          {
+            "bound": 52,
+            "seed_before": 3515862169
+          },
+          {
+            "bound": 52,
+            "seed_before": 568781662
+          },
+          {
+            "bound": 52,
+            "seed_before": 3015510847
+          },
+          {
+            "bound": 52,
+            "seed_before": 3534040076
+          },
+          {
+            "bound": 52,
+            "seed_before": 554146133
+          },
+          {
+            "bound": 52,
+            "seed_before": 2377277290
+          },
+          {
+            "bound": 52,
+            "seed_before": 1677794395
+          },
+          {
+            "bound": 52,
+            "seed_before": 4101963000
+          },
+          {
+            "bound": 52,
+            "seed_before": 1794471377
+          },
+          {
+            "bound": 52,
+            "seed_before": 2232354870
+          },
+          {
+            "bound": 52,
+            "seed_before": 1269506871
+          },
+          {
+            "bound": 52,
+            "seed_before": 2418208932
+          },
+          {
+            "bound": 52,
+            "seed_before": 3339361805
+          },
+          {
+            "bound": 52,
+            "seed_before": 2260431298
+          },
+          {
+            "bound": 52,
+            "seed_before": 3095706579
+          },
+          {
+            "bound": 52,
+            "seed_before": 3656413968
+          },
+          {
+            "bound": 52,
+            "seed_before": 483397129
+          },
+          {
+            "bound": 52,
+            "seed_before": 3436374030
+          }
+        ],
+        "final_seed": 2169848367
+      }
+    ]
+  },
+  "dice-settlement-probes": {
+    "source_sha256": "d029d27e67f869166c8061259fe23fdf10c71609c6da4311b4ec92599e3e20b1",
+    "cases": [
+      {
+        "result": 0,
+        "starting_turn": 0,
+        "hand_ids": [
+          0,
+          0,
+          0
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 1020,
+        "next_turn": 2
+      },
+      {
+        "result": 0,
+        "starting_turn": 1,
+        "hand_ids": [
+          0,
+          0,
+          0
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 1020,
+        "next_turn": 2
+      },
+      {
+        "result": 0,
+        "starting_turn": 2,
+        "hand_ids": [
+          0,
+          0,
+          0
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 1020,
+        "next_turn": 2
+      },
+      {
+        "result": 1,
+        "starting_turn": 0,
+        "hand_ids": [
+          0,
+          1,
+          0
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 990,
+        "next_turn": 0
+      },
+      {
+        "result": 1,
+        "starting_turn": 1,
+        "hand_ids": [
+          0,
+          1,
+          0
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 990,
+        "next_turn": 0
+      },
+      {
+        "result": 1,
+        "starting_turn": 2,
+        "hand_ids": [
+          0,
+          1,
+          0
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 990,
+        "next_turn": 0
+      },
+      {
+        "result": 2,
+        "starting_turn": 0,
+        "hand_ids": [
+          0,
+          0,
+          1
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 990,
+        "next_turn": 1
+      },
+      {
+        "result": 2,
+        "starting_turn": 1,
+        "hand_ids": [
+          0,
+          0,
+          1
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 990,
+        "next_turn": 1
+      },
+      {
+        "result": 2,
+        "starting_turn": 2,
+        "hand_ids": [
+          0,
+          0,
+          1
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 990,
+        "next_turn": 1
+      },
+      {
+        "result": 3,
+        "starting_turn": 0,
+        "hand_ids": [
+          0,
+          1,
+          1
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 990,
+        "next_turn": 0
+      },
+      {
+        "result": 3,
+        "starting_turn": 1,
+        "hand_ids": [
+          0,
+          1,
+          1
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 990,
+        "next_turn": 1
+      },
+      {
+        "result": 3,
+        "starting_turn": 2,
+        "hand_ids": [
+          0,
+          1,
+          1
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 990,
+        "next_turn": 0
+      },
+      {
+        "result": 4,
+        "starting_turn": 0,
+        "hand_ids": [
+          2,
+          2,
+          2
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 1000,
+        "next_turn": 0
+      },
+      {
+        "result": 4,
+        "starting_turn": 1,
+        "hand_ids": [
+          2,
+          2,
+          2
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 1000,
+        "next_turn": 1
+      },
+      {
+        "result": 4,
+        "starting_turn": 2,
+        "hand_ids": [
+          2,
+          2,
+          2
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 1000,
+        "next_turn": 2
+      },
+      {
+        "result": 5,
+        "starting_turn": 0,
+        "hand_ids": [
+          1,
+          1,
+          0
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 1005,
+        "next_turn": 0
+      },
+      {
+        "result": 5,
+        "starting_turn": 1,
+        "hand_ids": [
+          1,
+          1,
+          0
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 1005,
+        "next_turn": 2
+      },
+      {
+        "result": 5,
+        "starting_turn": 2,
+        "hand_ids": [
+          1,
+          1,
+          0
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 1005,
+        "next_turn": 2
+      },
+      {
+        "result": 6,
+        "starting_turn": 0,
+        "hand_ids": [
+          1,
+          0,
+          1
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 1005,
+        "next_turn": 1
+      },
+      {
+        "result": 6,
+        "starting_turn": 1,
+        "hand_ids": [
+          1,
+          0,
+          1
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 1005,
+        "next_turn": 1
+      },
+      {
+        "result": 6,
+        "starting_turn": 2,
+        "hand_ids": [
+          1,
+          0,
+          1
+        ],
+        "cash_before": 1000,
+        "bet": 10,
+        "cash_after": 1005,
+        "next_turn": 2
+      },
+      {
+        "result": 0,
+        "starting_turn": 0,
+        "hand_ids": [
+          0,
+          0,
+          0
+        ],
+        "cash_before": 11,
+        "bet": 11,
+        "cash_after": 33,
+        "next_turn": 2
+      },
+      {
+        "result": 0,
+        "starting_turn": 0,
+        "hand_ids": [
+          0,
+          0,
+          0
+        ],
+        "cash_before": 500,
+        "bet": 499,
+        "cash_after": 1498,
+        "next_turn": 2
+      },
+      {
+        "result": 0,
+        "starting_turn": 0,
+        "hand_ids": [
+          0,
+          0,
+          0
+        ],
+        "cash_before": 500,
+        "bet": 500,
+        "cash_after": 1500,
+        "next_turn": 2
+      },
+      {
+        "result": 0,
+        "starting_turn": 0,
+        "hand_ids": [
+          0,
+          0,
+          0
+        ],
+        "cash_before": 600000000,
+        "bet": 500,
+        "cash_after": 600000000,
+        "next_turn": 2
+      },
+      {
+        "result": 4,
+        "starting_turn": 0,
+        "hand_ids": [
+          2,
+          2,
+          2
+        ],
+        "cash_before": 11,
+        "bet": 11,
+        "cash_after": 11,
+        "next_turn": 0
+      },
+      {
+        "result": 4,
+        "starting_turn": 0,
+        "hand_ids": [
+          2,
+          2,
+          2
+        ],
+        "cash_before": 500,
+        "bet": 499,
+        "cash_after": 500,
+        "next_turn": 0
+      },
+      {
+        "result": 4,
+        "starting_turn": 0,
+        "hand_ids": [
+          2,
+          2,
+          2
+        ],
+        "cash_before": 500,
+        "bet": 500,
+        "cash_after": 500,
+        "next_turn": 0
+      },
+      {
+        "result": 4,
+        "starting_turn": 0,
+        "hand_ids": [
+          2,
+          2,
+          2
+        ],
+        "cash_before": 600000000,
+        "bet": 500,
+        "cash_after": 600000000,
+        "next_turn": 0
+      },
+      {
+        "result": 5,
+        "starting_turn": 0,
+        "hand_ids": [
+          1,
+          1,
+          0
+        ],
+        "cash_before": 11,
+        "bet": 11,
+        "cash_after": 16,
+        "next_turn": 0
+      },
+      {
+        "result": 5,
+        "starting_turn": 0,
+        "hand_ids": [
+          1,
+          1,
+          0
+        ],
+        "cash_before": 500,
+        "bet": 499,
+        "cash_after": 749,
+        "next_turn": 0
+      },
+      {
+        "result": 5,
+        "starting_turn": 0,
+        "hand_ids": [
+          1,
+          1,
+          0
+        ],
+        "cash_before": 500,
+        "bet": 500,
+        "cash_after": 750,
+        "next_turn": 0
+      },
+      {
+        "result": 5,
+        "starting_turn": 0,
+        "hand_ids": [
+          1,
+          1,
+          0
+        ],
+        "cash_before": 600000000,
+        "bet": 500,
+        "cash_after": 600000000,
+        "next_turn": 0
+      },
+      {
+        "result": 6,
+        "starting_turn": 0,
+        "hand_ids": [
+          1,
+          0,
+          1
+        ],
+        "cash_before": 11,
+        "bet": 11,
+        "cash_after": 16,
+        "next_turn": 1
+      },
+      {
+        "result": 6,
+        "starting_turn": 0,
+        "hand_ids": [
+          1,
+          0,
+          1
+        ],
+        "cash_before": 500,
+        "bet": 499,
+        "cash_after": 749,
+        "next_turn": 1
+      },
+      {
+        "result": 6,
+        "starting_turn": 0,
+        "hand_ids": [
+          1,
+          0,
+          1
+        ],
+        "cash_before": 500,
+        "bet": 500,
+        "cash_after": 750,
+        "next_turn": 1
+      },
+      {
+        "result": 6,
+        "starting_turn": 0,
+        "hand_ids": [
+          1,
+          0,
+          1
+        ],
+        "cash_before": 600000000,
+        "bet": 500,
+        "cash_after": 600000000,
+        "next_turn": 1
+      }
+    ]
+  },
+  "bet-negotiation-probes": {
+    "source_sha256": "4c0bc1ff1efee16be337aa29889fc1292d6efea6ad6f62d7ffa1eaa3137949b2",
+    "cases": [
+      {
+        "initial": 10,
+        "max": 500,
+        "answer": 0,
+        "seed": 0,
+        "after": 10,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 0
+          }
+        ],
+        "final_seed": 12345
+      },
+      {
+        "initial": 10,
+        "max": 500,
+        "answer": 0,
+        "seed": 1,
+        "after": 10,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 1
+          },
+          {
+            "bound": 10,
+            "seed_before": 1103527590
+          },
+          {
+            "bound": 3,
+            "seed_before": 2524885223
+          }
+        ],
+        "final_seed": 662824084
+      },
+      {
+        "initial": 10,
+        "max": 500,
+        "answer": 0,
+        "seed": 42,
+        "after": 14,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 42
+          },
+          {
+            "bound": 10,
+            "seed_before": 3397979675
+          },
+          {
+            "bound": 3,
+            "seed_before": 3263785912
+          },
+          {
+            "bound": 2,
+            "seed_before": 3148160401
+          }
+        ],
+        "final_seed": 3816158454
+      },
+      {
+        "initial": 10,
+        "max": 500,
+        "answer": 1,
+        "seed": 0,
+        "after": 10,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 0
+          }
+        ],
+        "final_seed": 12345
+      },
+      {
+        "initial": 10,
+        "max": 500,
+        "answer": 1,
+        "seed": 1,
+        "after": 19,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 1
+          },
+          {
+            "bound": 10,
+            "seed_before": 1103527590
+          }
+        ],
+        "final_seed": 2524885223
+      },
+      {
+        "initial": 10,
+        "max": 500,
+        "answer": 1,
+        "seed": 42,
+        "after": 14,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 42
+          },
+          {
+            "bound": 10,
+            "seed_before": 3397979675
+          }
+        ],
+        "final_seed": 3263785912
+      },
+      {
+        "initial": 99,
+        "max": 500,
+        "answer": 0,
+        "seed": 0,
+        "after": 99,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 0
+          }
+        ],
+        "final_seed": 12345
+      },
+      {
+        "initial": 99,
+        "max": 500,
+        "answer": 0,
+        "seed": 1,
+        "after": 99,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 1
+          },
+          {
+            "bound": 10,
+            "seed_before": 1103527590
+          },
+          {
+            "bound": 3,
+            "seed_before": 2524885223
+          }
+        ],
+        "final_seed": 662824084
+      },
+      {
+        "initial": 99,
+        "max": 500,
+        "answer": 0,
+        "seed": 42,
+        "after": 138,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 42
+          },
+          {
+            "bound": 10,
+            "seed_before": 3397979675
+          },
+          {
+            "bound": 3,
+            "seed_before": 3263785912
+          },
+          {
+            "bound": 2,
+            "seed_before": 3148160401
+          }
+        ],
+        "final_seed": 3816158454
+      },
+      {
+        "initial": 99,
+        "max": 500,
+        "answer": 1,
+        "seed": 0,
+        "after": 99,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 0
+          }
+        ],
+        "final_seed": 12345
+      },
+      {
+        "initial": 99,
+        "max": 500,
+        "answer": 1,
+        "seed": 1,
+        "after": 188,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 1
+          },
+          {
+            "bound": 10,
+            "seed_before": 1103527590
+          }
+        ],
+        "final_seed": 2524885223
+      },
+      {
+        "initial": 99,
+        "max": 500,
+        "answer": 1,
+        "seed": 42,
+        "after": 138,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 42
+          },
+          {
+            "bound": 10,
+            "seed_before": 3397979675
+          }
+        ],
+        "final_seed": 3263785912
+      },
+      {
+        "initial": 100,
+        "max": 500,
+        "answer": 0,
+        "seed": 0,
+        "after": 100,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 0
+          }
+        ],
+        "final_seed": 12345
+      },
+      {
+        "initial": 100,
+        "max": 500,
+        "answer": 0,
+        "seed": 1,
+        "after": 100,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 1
+          },
+          {
+            "bound": 5,
+            "seed_before": 1103527590
+          },
+          {
+            "bound": 3,
+            "seed_before": 2524885223
+          }
+        ],
+        "final_seed": 662824084
+      },
+      {
+        "initial": 100,
+        "max": 500,
+        "answer": 0,
+        "seed": 42,
+        "after": 140,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 42
+          },
+          {
+            "bound": 5,
+            "seed_before": 3397979675
+          },
+          {
+            "bound": 3,
+            "seed_before": 3263785912
+          },
+          {
+            "bound": 2,
+            "seed_before": 3148160401
+          }
+        ],
+        "final_seed": 3816158454
+      },
+      {
+        "initial": 100,
+        "max": 500,
+        "answer": 1,
+        "seed": 0,
+        "after": 100,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 0
+          }
+        ],
+        "final_seed": 12345
+      },
+      {
+        "initial": 100,
+        "max": 500,
+        "answer": 1,
+        "seed": 1,
+        "after": 140,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 1
+          },
+          {
+            "bound": 5,
+            "seed_before": 1103527590
+          }
+        ],
+        "final_seed": 2524885223
+      },
+      {
+        "initial": 100,
+        "max": 500,
+        "answer": 1,
+        "seed": 42,
+        "after": 140,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 42
+          },
+          {
+            "bound": 5,
+            "seed_before": 3397979675
+          }
+        ],
+        "final_seed": 3263785912
+      },
+      {
+        "initial": 199,
+        "max": 500,
+        "answer": 0,
+        "seed": 0,
+        "after": 199,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 0
+          }
+        ],
+        "final_seed": 12345
+      },
+      {
+        "initial": 199,
+        "max": 500,
+        "answer": 0,
+        "seed": 1,
+        "after": 199,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 1
+          },
+          {
+            "bound": 5,
+            "seed_before": 1103527590
+          },
+          {
+            "bound": 3,
+            "seed_before": 2524885223
+          }
+        ],
+        "final_seed": 662824084
+      },
+      {
+        "initial": 199,
+        "max": 500,
+        "answer": 0,
+        "seed": 42,
+        "after": 278,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 42
+          },
+          {
+            "bound": 5,
+            "seed_before": 3397979675
+          },
+          {
+            "bound": 3,
+            "seed_before": 3263785912
+          },
+          {
+            "bound": 2,
+            "seed_before": 3148160401
+          }
+        ],
+        "final_seed": 3816158454
+      },
+      {
+        "initial": 199,
+        "max": 500,
+        "answer": 1,
+        "seed": 0,
+        "after": 199,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 0
+          }
+        ],
+        "final_seed": 12345
+      },
+      {
+        "initial": 199,
+        "max": 500,
+        "answer": 1,
+        "seed": 1,
+        "after": 278,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 1
+          },
+          {
+            "bound": 5,
+            "seed_before": 1103527590
+          }
+        ],
+        "final_seed": 2524885223
+      },
+      {
+        "initial": 199,
+        "max": 500,
+        "answer": 1,
+        "seed": 42,
+        "after": 278,
+        "rng": [
+          {
+            "bound": 4,
+            "seed_before": 42
+          },
+          {
+            "bound": 5,
+            "seed_before": 3397979675
+          }
+        ],
+        "final_seed": 3263785912
+      },
+      {
+        "initial": 200,
+        "max": 500,
+        "answer": 0,
+        "seed": 0,
+        "after": 200,
+        "rng": [],
+        "final_seed": 0
+      },
+      {
+        "initial": 200,
+        "max": 500,
+        "answer": 0,
+        "seed": 1,
+        "after": 200,
+        "rng": [],
+        "final_seed": 1
+      },
+      {
+        "initial": 200,
+        "max": 500,
+        "answer": 0,
+        "seed": 42,
+        "after": 200,
+        "rng": [],
+        "final_seed": 42
+      },
+      {
+        "initial": 200,
+        "max": 500,
+        "answer": 1,
+        "seed": 0,
+        "after": 200,
+        "rng": [],
+        "final_seed": 0
+      },
+      {
+        "initial": 200,
+        "max": 500,
+        "answer": 1,
+        "seed": 1,
+        "after": 200,
+        "rng": [],
+        "final_seed": 1
+      },
+      {
+        "initial": 200,
+        "max": 500,
+        "answer": 1,
+        "seed": 42,
+        "after": 200,
+        "rng": [],
+        "final_seed": 42
+      },
+      {
+        "initial": 500,
+        "max": 500,
+        "answer": 0,
+        "seed": 0,
+        "after": 500,
+        "rng": [],
+        "final_seed": 0
+      },
+      {
+        "initial": 500,
+        "max": 500,
+        "answer": 0,
+        "seed": 1,
+        "after": 500,
+        "rng": [],
+        "final_seed": 1
+      },
+      {
+        "initial": 500,
+        "max": 500,
+        "answer": 0,
+        "seed": 42,
+        "after": 500,
+        "rng": [],
+        "final_seed": 42
+      },
+      {
+        "initial": 500,
+        "max": 500,
+        "answer": 1,
+        "seed": 0,
+        "after": 500,
+        "rng": [],
+        "final_seed": 0
+      },
+      {
+        "initial": 500,
+        "max": 500,
+        "answer": 1,
+        "seed": 1,
+        "after": 500,
+        "rng": [],
+        "final_seed": 1
+      },
+      {
+        "initial": 500,
+        "max": 500,
+        "answer": 1,
+        "seed": 42,
+        "after": 500,
+        "rng": [],
+        "final_seed": 42
+      }
+    ]
+  },
+  "dice-compare-probes": {
+    "source_sha256": "8113867c5dd060da022aa3b5a5aea09e06ca846571317293932d408c63de8497",
+    "cases": {
+      "hands": [
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          1,
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          6,
+          6,
+          4,
+          4,
+          5
+        ],
+        [
+          1,
+          1,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          2,
+          2,
+          5,
+          5
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          5
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      ],
+      "rows": [
+        {
+          "hand_ids": [
+            0,
+            0,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            0,
+            0,
+            1
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            0,
+            2
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            0,
+            3
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            0,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            0,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            0,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            0,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            1,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            1,
+            1
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            0,
+            1,
+            2
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            1,
+            3
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            1,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            1,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            1,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            1,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            2,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            2,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            2,
+            2
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            0,
+            2,
+            3
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            2,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            2,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            2,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            2,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            3,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            3,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            3,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            3,
+            3
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            0,
+            3,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            3,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            3,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            3,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            4,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            4,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            4,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            4,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            4,
+            4
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            0,
+            4,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            4,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            4,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            5,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            5,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            5,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            5,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            5,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            5,
+            5
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            0,
+            5,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            5,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            6,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            6,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            6,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            6,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            6,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            6,
+            5
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            6,
+            6
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            0,
+            6,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            0,
+            7,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            7,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            7,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            7,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            7,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            7,
+            5
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            7,
+            6
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            0,
+            7,
+            7
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            1,
+            0,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            1,
+            0,
+            1
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            1,
+            0,
+            2
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            0,
+            3
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            0,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            0,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            0,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            0,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            1,
+            0
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            1,
+            1,
+            1
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            1,
+            2
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            1,
+            3
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            1,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            1,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            1,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            1,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            2,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            2,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            2,
+            2
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            1,
+            2,
+            3
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            2,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            2,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            2,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            2,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            3,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            3,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            3,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            3,
+            3
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            1,
+            3,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            3,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            3,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            3,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            4,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            4,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            4,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            4,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            4,
+            4
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            1,
+            4,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            4,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            4,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            5,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            5,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            5,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            5,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            5,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            5,
+            5
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            1,
+            5,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            5,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            6,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            6,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            6,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            6,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            6,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            6,
+            5
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            6,
+            6
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            1,
+            6,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            1,
+            7,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            7,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            7,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            7,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            7,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            7,
+            5
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            7,
+            6
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            1,
+            7,
+            7
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            2,
+            0,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            2,
+            0,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            2,
+            0,
+            2
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            2,
+            0,
+            3
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            0,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            0,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            0,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            0,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            1,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            2,
+            1,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            2,
+            1,
+            2
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            2,
+            1,
+            3
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            1,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            1,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            1,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            1,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            2,
+            0
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            2,
+            2,
+            1
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            2,
+            2,
+            2
+          ],
+          "result": 4
+        },
+        {
+          "hand_ids": [
+            2,
+            2,
+            3
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            2,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            2,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            2,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            2,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            3,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            3,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            3,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            3,
+            3
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            2,
+            3,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            3,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            3,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            3,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            4,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            4,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            4,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            4,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            4,
+            4
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            2,
+            4,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            4,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            4,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            5,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            5,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            5,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            5,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            5,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            5,
+            5
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            2,
+            5,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            5,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            6,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            6,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            6,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            6,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            6,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            6,
+            5
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            6,
+            6
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            2,
+            6,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            2,
+            7,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            7,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            7,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            7,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            7,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            7,
+            5
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            7,
+            6
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            2,
+            7,
+            7
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            3,
+            0,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            3,
+            0,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            3,
+            0,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            3,
+            0,
+            3
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            3,
+            0,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            0,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            0,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            0,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            1,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            3,
+            1,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            3,
+            1,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            3,
+            1,
+            3
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            3,
+            1,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            1,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            1,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            1,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            2,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            3,
+            2,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            3,
+            2,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            3,
+            2,
+            3
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            3,
+            2,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            2,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            2,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            2,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            3,
+            0
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            3,
+            3,
+            1
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            3,
+            3,
+            2
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            3,
+            3,
+            3
+          ],
+          "result": 4
+        },
+        {
+          "hand_ids": [
+            3,
+            3,
+            4
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            3,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            3,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            3,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            4,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            4,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            4,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            4,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            4,
+            4
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            3,
+            4,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            4,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            4,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            5,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            5,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            5,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            5,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            5,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            5,
+            5
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            3,
+            5,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            5,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            6,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            6,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            6,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            6,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            6,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            6,
+            5
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            6,
+            6
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            3,
+            6,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            3,
+            7,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            7,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            7,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            7,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            7,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            7,
+            5
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            7,
+            6
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            3,
+            7,
+            7
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            4,
+            0,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            0,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            0,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            0,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            0,
+            4
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            4,
+            0,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            0,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            0,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            1,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            1,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            1,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            1,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            1,
+            4
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            4,
+            1,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            1,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            1,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            2,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            2,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            2,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            2,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            2,
+            4
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            4,
+            2,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            2,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            2,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            3,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            3,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            3,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            3,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            4,
+            3,
+            4
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            4,
+            3,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            3,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            3,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            4,
+            0
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            4,
+            4,
+            1
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            4,
+            4,
+            2
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            4,
+            4,
+            3
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            4,
+            4,
+            4
+          ],
+          "result": 4
+        },
+        {
+          "hand_ids": [
+            4,
+            4,
+            5
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            4,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            4,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            5,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            5,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            5,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            5,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            5,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            5,
+            5
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            4,
+            5,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            5,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            6,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            6,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            6,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            6,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            6,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            6,
+            5
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            6,
+            6
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            4,
+            6,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            4,
+            7,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            7,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            7,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            7,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            7,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            7,
+            5
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            7,
+            6
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            4,
+            7,
+            7
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            5,
+            0,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            0,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            0,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            0,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            0,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            0,
+            5
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            5,
+            0,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            5,
+            0,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            5,
+            1,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            1,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            1,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            1,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            1,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            1,
+            5
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            5,
+            1,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            5,
+            1,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            5,
+            2,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            2,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            2,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            2,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            2,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            2,
+            5
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            5,
+            2,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            5,
+            2,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            5,
+            3,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            3,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            3,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            3,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            3,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            3,
+            5
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            5,
+            3,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            5,
+            3,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            5,
+            4,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            4,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            4,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            4,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            4,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            5,
+            4,
+            5
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            5,
+            4,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            5,
+            4,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            5,
+            5,
+            0
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            5,
+            5,
+            1
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            5,
+            5,
+            2
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            5,
+            5,
+            3
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            5,
+            5,
+            4
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            5,
+            5,
+            5
+          ],
+          "result": 4
+        },
+        {
+          "hand_ids": [
+            5,
+            5,
+            6
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            5,
+            5,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            5,
+            6,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            5,
+            6,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            5,
+            6,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            5,
+            6,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            5,
+            6,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            5,
+            6,
+            5
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            5,
+            6,
+            6
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            5,
+            6,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            5,
+            7,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            5,
+            7,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            5,
+            7,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            5,
+            7,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            5,
+            7,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            5,
+            7,
+            5
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            5,
+            7,
+            6
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            5,
+            7,
+            7
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            6,
+            0,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            0,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            0,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            0,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            0,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            0,
+            5
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            0,
+            6
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            6,
+            0,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            6,
+            1,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            1,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            1,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            1,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            1,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            1,
+            5
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            1,
+            6
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            6,
+            1,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            6,
+            2,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            2,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            2,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            2,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            2,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            2,
+            5
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            2,
+            6
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            6,
+            2,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            6,
+            3,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            3,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            3,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            3,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            3,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            3,
+            5
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            3,
+            6
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            6,
+            3,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            6,
+            4,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            4,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            4,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            4,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            4,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            4,
+            5
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            4,
+            6
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            6,
+            4,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            6,
+            5,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            5,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            5,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            5,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            5,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            5,
+            5
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            6,
+            5,
+            6
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            6,
+            5,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            6,
+            6,
+            0
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            6,
+            6,
+            1
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            6,
+            6,
+            2
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            6,
+            6,
+            3
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            6,
+            6,
+            4
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            6,
+            6,
+            5
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            6,
+            6,
+            6
+          ],
+          "result": 4
+        },
+        {
+          "hand_ids": [
+            6,
+            6,
+            7
+          ],
+          "result": 2
+        },
+        {
+          "hand_ids": [
+            6,
+            7,
+            0
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            6,
+            7,
+            1
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            6,
+            7,
+            2
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            6,
+            7,
+            3
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            6,
+            7,
+            4
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            6,
+            7,
+            5
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            6,
+            7,
+            6
+          ],
+          "result": 1
+        },
+        {
+          "hand_ids": [
+            6,
+            7,
+            7
+          ],
+          "result": 3
+        },
+        {
+          "hand_ids": [
+            7,
+            0,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            0,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            0,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            0,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            0,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            0,
+            5
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            0,
+            6
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            0,
+            7
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            7,
+            1,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            1,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            1,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            1,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            1,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            1,
+            5
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            1,
+            6
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            1,
+            7
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            7,
+            2,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            2,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            2,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            2,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            2,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            2,
+            5
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            2,
+            6
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            2,
+            7
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            7,
+            3,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            3,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            3,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            3,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            3,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            3,
+            5
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            3,
+            6
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            3,
+            7
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            7,
+            4,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            4,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            4,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            4,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            4,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            4,
+            5
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            4,
+            6
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            4,
+            7
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            7,
+            5,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            5,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            5,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            5,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            5,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            5,
+            5
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            5,
+            6
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            5,
+            7
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            7,
+            6,
+            0
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            6,
+            1
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            6,
+            2
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            6,
+            3
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            6,
+            4
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            6,
+            5
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            6,
+            6
+          ],
+          "result": 0
+        },
+        {
+          "hand_ids": [
+            7,
+            6,
+            7
+          ],
+          "result": 6
+        },
+        {
+          "hand_ids": [
+            7,
+            7,
+            0
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            7,
+            7,
+            1
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            7,
+            7,
+            2
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            7,
+            7,
+            3
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            7,
+            7,
+            4
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            7,
+            7,
+            5
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            7,
+            7,
+            6
+          ],
+          "result": 5
+        },
+        {
+          "hand_ids": [
+            7,
+            7,
+            7
+          ],
+          "result": 4
+        }
+      ],
+      "scope": "512representative originalcomparison calls;not252^3 full domain"
+    }
+  }
+}

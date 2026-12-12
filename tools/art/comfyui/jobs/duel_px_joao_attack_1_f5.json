@@ -1,0 +1,45 @@
+{
+  "_comment": "若昂 attack_1 第 5 帧（举剑）补出：带姿势图的四次都不成（照抄 3D 或不跟姿势），改为不给姿势图、只编辑 B idle 原图，3 个种子 11560–11562（#246 段 11500–11599）。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "style": "This is an RGBA format image with transparency. A single full-body character sprite for a modern HD-2D JRPG in the style of Octopath Traveler and Triangle Strategy: refined high-resolution pixel art, crisp clean dark brown outline, three to four tone shading with clear light from the upper left, small highlights, carefully placed detail pixels on the face, buttons, fabric folds and the sword. Not a 3D render, not a plush toy, not chibi unless asked. The image has an alpha channel and a transparent background, no ground, no shadow, no text.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "duel_px_joao_attack_1_005_ta",
+      "params": {
+        "seed": 11560,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/joao_b_ref.png",
+          "content/art/shared/portraits/joao/bust_512.png"
+        ],
+        "prompt": "Edit image 1: keep exactly the same character, face, bright golden blond hair, clothes, rapier, pixel art style, proportions and scale. Change only the pose: he winds up for a downward diagonal slash, his right arm raised high with the gold-hilted rapier lifted diagonally above and behind his right shoulder, blade pointing up and back, left arm forward for balance, leaning back slightly, front foot stepping forward. Body facing right and turned about 25 degrees toward the viewer."
+      }
+    },
+    {
+      "id": "duel_px_joao_attack_1_005_tb",
+      "params": {
+        "seed": 11561,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/joao_b_ref.png",
+          "content/art/shared/portraits/joao/bust_512.png"
+        ],
+        "prompt": "Edit image 1: keep exactly the same character, face, bright golden blond hair, clothes, rapier, pixel art style, proportions and scale. Change only the pose: he winds up for a downward diagonal slash, his right arm raised high with the gold-hilted rapier lifted diagonally above and behind his right shoulder, blade pointing up and back, left arm forward for balance, leaning back slightly, front foot stepping forward. Body facing right and turned about 25 degrees toward the viewer."
+      }
+    },
+    {
+      "id": "duel_px_joao_attack_1_005_tc",
+      "params": {
+        "seed": 11562,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/joao_b_ref.png",
+          "content/art/shared/portraits/joao/bust_512.png"
+        ],
+        "prompt": "Edit image 1: keep exactly the same character, face, bright golden blond hair, clothes, rapier, pixel art style, proportions and scale. Change only the pose: he winds up for a downward diagonal slash, his right arm raised high with the gold-hilted rapier lifted diagonally above and behind his right shoulder, blade pointing up and back, left arm forward for balance, leaning back slightly, front foot stepping forward. Body facing right and turned about 25 degrees toward the viewer."
+      }
+    }
+  ]
+}

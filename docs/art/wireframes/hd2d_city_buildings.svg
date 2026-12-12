@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 840" width="1280" height="840" font-family="sans-serif">
+<rect x="0" y="0" width="1280" height="840" fill="#F4EEDD"/>
+<text x="16" y="30" font-size="18" fill="#3B2416">城市建筑形体（线框示意）：保留原版占地与通行，按门分户，每户生成坡顶、出檐、石基与内凹窗洞</text>
+
+<!-- ① 原版占地与分户 -->
+<text x="30" y="70" font-size="16" fill="#3B2416">① 原版占地 → 分户（例：里斯本一栋 18×9 格）</text>
+<g stroke="#3B2416" stroke-width="0.6">
+  <!-- 屋顶格 3 行 -->
+  <rect x="40" y="90" width="360" height="60" fill="#A4553A"/>
+  <!-- 正面墙格 6 行 -->
+  <rect x="40" y="150" width="360" height="120" fill="#D8CDB6"/>
+  <!-- 窗格（第 2–3 行墙），列 3–4、8–9、13–14 -->
+  <rect x="100" y="170" width="40" height="40" fill="#7FA7C0"/>
+  <rect x="200" y="170" width="40" height="40" fill="#7FA7C0"/>
+  <rect x="300" y="170" width="40" height="40" fill="#7FA7C0"/>
+  <!-- 门格（最下两行），列 3–4、8–9、13–14 -->
+  <rect x="100" y="230" width="40" height="40" fill="#8A5A3A"/>
+  <rect x="200" y="230" width="40" height="40" fill="#8A5A3A"/>
+  <rect x="300" y="230" width="40" height="40" fill="#8A5A3A"/>
+  <!-- 招牌格 -->
+  <rect x="140" y="230" width="20" height="20" fill="#E0B34A"/>
+  <!-- 街道 -->
+  <rect x="40" y="270" width="360" height="40" fill="#EFE3C4"/>
+</g>
+<g stroke="#CDBFA0" stroke-width="0.5">
+  <path d="M60 90V270M80 90V270M100 90V270M120 90V270M140 90V270M160 90V270M180 90V270M200 90V270M220 90V270M240 90V270M260 90V270M280 90V270M300 90V270M320 90V270M340 90V270M360 90V270M380 90V270"/>
+  <path d="M40 110H400M40 130H400M40 150H400M40 170H400M40 190H400M40 210H400M40 230H400M40 250H400"/>
+</g>
+<!-- 分户线 -->
+<g stroke="#C0392B" stroke-width="3" stroke-dasharray="8 5">
+  <path d="M160 82V278"/><path d="M280 82V278"/>
+</g>
+<g font-size="13" fill="#3B2416" text-anchor="middle">
+  <text x="100" y="125" fill="#fff">户 A</text><text x="220" y="125" fill="#fff">户 B</text><text x="340" y="125" fill="#fff">户 C</text>
+  <text x="220" y="296">街道（可走格，不放几何）</text>
+</g>
+<g font-size="12" fill="#3B2416">
+  <text x="410" y="124">屋顶格 R（5.5 米）</text>
+  <text x="410" y="194">窗格列 → 立面窗位</text>
+  <text x="410" y="214">墙格 W（4 米）</text>
+  <text x="410" y="254">门格 D → 门位</text>
+  <text x="410" y="236">招牌格 → 挂牌</text>
+</g>
+<g font-size="12" fill="#3B2416">
+  <text x="40" y="330">· 一片建筑格 = 一个簇；正面 = 簇里门格所在的一侧（通常朝南）</text>
+  <text x="40" y="350">· 沿正面按门格切户：每扇门（2 格宽）各属一户，切线放在相邻两门的中间</text>
+  <text x="40" y="370">· 户宽 4–8 米；超过 8 米的无门段再等分；不足 4 米并入相邻户</text>
+  <text x="40" y="390">· 每户参数按（港口号, 户左下格）哈希选取，不抽随机，同一港口每次一样</text>
+</g>
+
+<!-- ② 单户正立面 -->
+<text x="560" y="70" font-size="16" fill="#3B2416">② 单户正立面（户 B，宽 6 米；40 像素 = 1 米）</text>
+<g stroke="#3B2416" stroke-width="1.5">
+  <!-- 屋顶（屋脊平行于街，正面看见坡面） -->
+  <polygon points="568,154 840,154 828,98 580,98" fill="#A4553A"/>
+  <rect x="580" y="92" width="248" height="8" fill="#7A3A26"/>
+  <!-- 烟囱 -->
+  <rect x="790" y="96" width="20" height="30" fill="#C9B9A0"/>
+  <rect x="786" y="90" width="28" height="8" fill="#8A5A3A"/>
+  <!-- 檐口 -->
+  <rect x="568" y="154" width="272" height="10" fill="#6B4A30"/>
+  <!-- 墙身 -->
+  <rect x="584" y="164" width="240" height="196" fill="#E9E0CC"/>
+  <!-- 楼层腰线 -->
+  <rect x="584" y="248" width="240" height="6" fill="#B8A88A"/>
+  <!-- 石基 -->
+  <rect x="580" y="360" width="248" height="24" fill="#9A917F"/>
+  <!-- 二层窗（两开间）：内凹窗洞 + 窗框 + 百叶 -->
+  <rect x="632" y="180" width="44" height="56" fill="#3E4A55"/><rect x="628" y="176" width="52" height="64" fill="none" stroke-width="3"/>
+  <rect x="616" y="180" width="14" height="56" fill="#3F7A5A"/><rect x="678" y="180" width="14" height="56" fill="#3F7A5A"/>
+  <rect x="626" y="240" width="56" height="5" fill="#B8A88A"/>
+  <rect x="732" y="180" width="44" height="56" fill="#3E4A55"/><rect x="728" y="176" width="52" height="64" fill="none" stroke-width="3"/>
+  <rect x="716" y="180" width="14" height="56" fill="#3F7A5A"/><rect x="778" y="180" width="14" height="56" fill="#3F7A5A"/>
+  <rect x="726" y="240" width="56" height="5" fill="#B8A88A"/>
+  <!-- 一层门（落在门格上）+ 门框 + 雨棚 -->
+  <rect x="664" y="276" width="80" height="84" fill="#8A5A3A"/><rect x="658" y="270" width="92" height="90" fill="none" stroke-width="4"/>
+  <polygon points="650,268 758,268 750,256 658,256" fill="#7A3A26"/>
+  <!-- 一层小窗 -->
+  <rect x="598" y="290" width="36" height="40" fill="#3E4A55"/><rect x="774" y="290" width="36" height="40" fill="#3E4A55"/>
+</g>
+<!-- 顶点色压暗示意 -->
+<rect x="584" y="164" width="240" height="14" fill="#3B2416" opacity="0.18"/>
+<rect x="584" y="340" width="240" height="20" fill="#3B2416" opacity="0.18"/>
+<!-- 尺寸标注 -->
+<g stroke="#2E6E9E" stroke-width="1" fill="none">
+  <path d="M860 384V360M854 384H866M854 360H866"/>
+  <path d="M880 360V254M874 360H886M874 254H886"/>
+  <path d="M880 254V164M874 164H886"/>
+  <path d="M900 164V98M894 164H906M894 98H906"/>
+  <path d="M584 400H824M584 394V406M824 394V406"/>
+</g>
+<g font-size="12" fill="#2E6E9E">
+  <text x="868" y="378">石基 0.6</text>
+  <text x="888" y="310">一层 2.6</text>
+  <text x="888" y="214">二层 2.3</text>
+  <text x="908" y="136">屋面升高约 1.6</text>
+  <text x="904" y="152">（正视投影）</text>
+  <text x="670" y="420">户宽 6.0 米</text>
+</g>
+<g font-size="12" fill="#3B2416">
+  <text x="950" y="190">· 窗洞内凹 0.12 米，窗框 0.08 米</text>
+  <text x="950" y="208">　厚、窗台挑出 0.1 米；百叶与窗</text>
+  <text x="950" y="226">　框是低模，贴现有窗贴花作玻璃</text>
+  <text x="950" y="244">　与百叶面</text>
+  <text x="950" y="268">· 门只放在门格上，带门框与雨棚</text>
+  <text x="950" y="292">· 墙根、墙角、檐下用顶点色压暗</text>
+  <text x="950" y="316">· 檐口高 = 映射表墙高 4 米起；</text>
+  <text x="950" y="334">　两层户约 5–6 米（待定 Q1）</text>
+</g>
+
+<!-- ③ 进深剖面 -->
+<text x="30" y="450" font-size="16" fill="#3B2416">③ 进深剖面（户 B，进深 9 格；30 像素 = 1 米）：屋檐不越过占地边线</text>
+<g stroke="#3B2416" stroke-width="1.5">
+  <!-- 地面 -->
+  <rect x="40" y="760" width="420" height="10" fill="#EFE3C4"/>
+  <rect x="460" y="760" width="270" height="10" fill="#D8CDB6"/>
+  <!-- 石基（占地边缘） -->
+  <rect x="460" y="742" width="270" height="18" fill="#9A917F"/>
+  <!-- 墙身（正面退进 0.3 米） -->
+  <rect x="469" y="580" width="252" height="162" fill="#E9E0CC"/>
+  <!-- 坡屋顶：檐口挑出到占地边线 -->
+  <polygon points="460,580 595,502 730,580 721,586 595,514 469,586" fill="#A4553A"/>
+  <rect x="588" y="494" width="14" height="10" fill="#7A3A26"/>
+</g>
+<g stroke="#C0392B" stroke-width="2" stroke-dasharray="6 4"><path d="M460 480V780"/></g>
+<g font-size="12" fill="#C0392B"><text x="350" y="492">占地边线（可走格｜建筑格）</text></g>
+<g font-size="12" fill="#3B2416">
+  <text x="160" y="750">街道（可走格）：人物在此行走</text>
+  <text x="474" y="640">墙面退进 0.3 米</text>
+  <text x="474" y="658">屋檐挑出 0.3 米，正好到边线</text>
+  <text x="556" y="560">坡度 30°–35°</text>
+  <text x="474" y="732">石基齐边线，高 0.6 米</text>
+</g>
+<g font-size="12" fill="#3B2416">
+  <text x="760" y="550">· 屋脊方向：默认沿长边；相邻户交替让山墙朝街，打破长条</text>
+  <text x="760" y="570">· 屋顶类型按文化区（双坡、四坡、平顶加女儿墙、穹顶等，见第 9.3 节）</text>
+  <text x="760" y="590">· 屋顶颜色：本区 roof_a/roof_b 加 2 档色调偏移，相邻户不重复</text>
+  <text x="760" y="610">· 檐口高 ±0.5 米交错，同排户错落；不超过映射表上限</text>
+  <text x="760" y="630">· 老虎窗、烟囱按哈希出现；烟囱沿用 chimney-models.md 低模</text>
+  <text x="760" y="660">· 默认几何不越界：墙退进、檐到边线（不改通行规则）</text>
+  <text x="760" y="680">· 备选：檐口高于 3.5 米时允许挑出到街上（要改规则，待定 Q2）</text>
+  <text x="760" y="710">· 遮挡半透明：新网格同样走 hd2d_occluder_fade</text>
+  <text x="760" y="730">· 剧情单挑侧视取景：低机位下能看到檐下与山墙，不留空面</text>
+</g>
+</svg>

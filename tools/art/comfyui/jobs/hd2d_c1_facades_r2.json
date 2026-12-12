@@ -1,0 +1,168 @@
+{
+  "_comment": "HD-2D C1 立面第 2 轮（用户 2026-10-18：建筑画风要像素风、中世纪欧洲，接近八方旅人）：5 种立面各 2 个种子与 2 种屋顶材质，种子 8810–8825（mat2 屋顶像碎石路，mat3 改为成排瓦片重出）。只用文字提示；mat3_ground_* 为配套中世纪地面。",
+  "defaults": {
+    "steps": 40
+  },
+  "jobs": [
+    {
+      "id": "facade2_house2f_a_a",
+      "params": {
+        "seed": 8810,
+        "width": 1024,
+        "height": 1024,
+        "style": "Detailed 2D pixel art for an HD-2D style JRPG town, medieval European fantasy, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite of about 256 pixels wide scaled up with nearest-neighbour), limited palette of about 32 colours, dark brown 1-pixel outlines around shapes, hand-placed pixel shading and light dithering, warm earthy weathered colours: grey and tan rough stone, dark oak timber beams, cream daub plaster, rusty iron. Soft even lighting, no cast shadows. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof, no ground plane. The facade wall fills the entire image edge to edge: bottom edge is street level, top edge is the eaves line. No people, no text, no letters.",
+        "prompt": "a two-storey medieval half-timbered house: ground floor of rough irregular grey fieldstone with a heavy dark oak plank door with iron studs in the center, a small deep-set window with wooden shutters on each side; upper floor cream plaster with dark oak timber framing in cross and diagonal patterns, two small leaded diamond-pane windows with wooden sills."
+      }
+    },
+    {
+      "id": "facade2_house2f_a_b",
+      "params": {
+        "seed": 8811,
+        "width": 1024,
+        "height": 1024,
+        "style": "Detailed 2D pixel art for an HD-2D style JRPG town, medieval European fantasy, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite of about 256 pixels wide scaled up with nearest-neighbour), limited palette of about 32 colours, dark brown 1-pixel outlines around shapes, hand-placed pixel shading and light dithering, warm earthy weathered colours: grey and tan rough stone, dark oak timber beams, cream daub plaster, rusty iron. Soft even lighting, no cast shadows. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof, no ground plane. The facade wall fills the entire image edge to edge: bottom edge is street level, top edge is the eaves line. No people, no text, no letters.",
+        "prompt": "a two-storey medieval half-timbered house: ground floor of rough irregular grey fieldstone with a heavy dark oak plank door with iron studs in the center, a small deep-set window with wooden shutters on each side; upper floor cream plaster with dark oak timber framing in cross and diagonal patterns, two small leaded diamond-pane windows with wooden sills."
+      }
+    },
+    {
+      "id": "facade2_house2f_b_a",
+      "params": {
+        "seed": 8812,
+        "width": 1024,
+        "height": 1024,
+        "style": "Detailed 2D pixel art for an HD-2D style JRPG town, medieval European fantasy, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite of about 256 pixels wide scaled up with nearest-neighbour), limited palette of about 32 colours, dark brown 1-pixel outlines around shapes, hand-placed pixel shading and light dithering, warm earthy weathered colours: grey and tan rough stone, dark oak timber beams, cream daub plaster, rusty iron. Soft even lighting, no cast shadows. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof, no ground plane. The facade wall fills the entire image edge to edge: bottom edge is street level, top edge is the eaves line. No people, no text, no letters.",
+        "prompt": "a two-storey medieval stone townhouse of warm tan ashlar blocks with worn edges and patches of moss: a tall pointed-arch oak door with iron hinges in the center, a narrow slit window on each side; upper floor with two arched windows with weathered blue-green wooden shutters and a small wooden flower box, a stone string course between floors."
+      }
+    },
+    {
+      "id": "facade2_house2f_b_b",
+      "params": {
+        "seed": 8813,
+        "width": 1024,
+        "height": 1024,
+        "style": "Detailed 2D pixel art for an HD-2D style JRPG town, medieval European fantasy, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite of about 256 pixels wide scaled up with nearest-neighbour), limited palette of about 32 colours, dark brown 1-pixel outlines around shapes, hand-placed pixel shading and light dithering, warm earthy weathered colours: grey and tan rough stone, dark oak timber beams, cream daub plaster, rusty iron. Soft even lighting, no cast shadows. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof, no ground plane. The facade wall fills the entire image edge to edge: bottom edge is street level, top edge is the eaves line. No people, no text, no letters.",
+        "prompt": "a two-storey medieval stone townhouse of warm tan ashlar blocks with worn edges and patches of moss: a tall pointed-arch oak door with iron hinges in the center, a narrow slit window on each side; upper floor with two arched windows with weathered blue-green wooden shutters and a small wooden flower box, a stone string course between floors."
+      }
+    },
+    {
+      "id": "facade2_house1f_a",
+      "params": {
+        "seed": 8814,
+        "width": 1184,
+        "height": 1024,
+        "style": "Detailed 2D pixel art for an HD-2D style JRPG town, medieval European fantasy, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite of about 256 pixels wide scaled up with nearest-neighbour), limited palette of about 32 colours, dark brown 1-pixel outlines around shapes, hand-placed pixel shading and light dithering, warm earthy weathered colours: grey and tan rough stone, dark oak timber beams, cream daub plaster, rusty iron. Soft even lighting, no cast shadows. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof, no ground plane. The facade wall fills the entire image edge to edge: bottom edge is street level, top edge is the eaves line. No people, no text, no letters.",
+        "prompt": "a single-storey medieval peasant cottage: thick walls of rough rubble stone and cream daub, a dark oak timber lintel over a low plank door in the center, one small square window with wooden shutters on each side, firewood stacked by the wall base, ivy creeping up one corner."
+      }
+    },
+    {
+      "id": "facade2_house1f_b",
+      "params": {
+        "seed": 8815,
+        "width": 1184,
+        "height": 1024,
+        "style": "Detailed 2D pixel art for an HD-2D style JRPG town, medieval European fantasy, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite of about 256 pixels wide scaled up with nearest-neighbour), limited palette of about 32 colours, dark brown 1-pixel outlines around shapes, hand-placed pixel shading and light dithering, warm earthy weathered colours: grey and tan rough stone, dark oak timber beams, cream daub plaster, rusty iron. Soft even lighting, no cast shadows. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof, no ground plane. The facade wall fills the entire image edge to edge: bottom edge is street level, top edge is the eaves line. No people, no text, no letters.",
+        "prompt": "a single-storey medieval peasant cottage: thick walls of rough rubble stone and cream daub, a dark oak timber lintel over a low plank door in the center, one small square window with wooden shutters on each side, firewood stacked by the wall base, ivy creeping up one corner."
+      }
+    },
+    {
+      "id": "facade2_tavern_a",
+      "params": {
+        "seed": 8816,
+        "width": 1024,
+        "height": 1024,
+        "style": "Detailed 2D pixel art for an HD-2D style JRPG town, medieval European fantasy, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite of about 256 pixels wide scaled up with nearest-neighbour), limited palette of about 32 colours, dark brown 1-pixel outlines around shapes, hand-placed pixel shading and light dithering, warm earthy weathered colours: grey and tan rough stone, dark oak timber beams, cream daub plaster, rusty iron. Soft even lighting, no cast shadows. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof, no ground plane. The facade wall fills the entire image edge to edge: bottom edge is street level, top edge is the eaves line. No people, no text, no letters.",
+        "prompt": "a two-storey medieval inn and tavern: ground floor of large grey stone blocks with a wide round stone arch holding a heavy double oak door with iron bands, two iron wall lanterns glowing warm yellow beside the door, small bottle-glass windows with warm light inside; upper floor half-timbered with dark oak beams and cream plaster, three leaded windows with flower boxes of red flowers, a wooden hanging sign bracket without any lettering."
+      }
+    },
+    {
+      "id": "facade2_tavern_b",
+      "params": {
+        "seed": 8817,
+        "width": 1024,
+        "height": 1024,
+        "style": "Detailed 2D pixel art for an HD-2D style JRPG town, medieval European fantasy, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite of about 256 pixels wide scaled up with nearest-neighbour), limited palette of about 32 colours, dark brown 1-pixel outlines around shapes, hand-placed pixel shading and light dithering, warm earthy weathered colours: grey and tan rough stone, dark oak timber beams, cream daub plaster, rusty iron. Soft even lighting, no cast shadows. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof, no ground plane. The facade wall fills the entire image edge to edge: bottom edge is street level, top edge is the eaves line. No people, no text, no letters.",
+        "prompt": "a two-storey medieval inn and tavern: ground floor of large grey stone blocks with a wide round stone arch holding a heavy double oak door with iron bands, two iron wall lanterns glowing warm yellow beside the door, small bottle-glass windows with warm light inside; upper floor half-timbered with dark oak beams and cream plaster, three leaded windows with flower boxes of red flowers, a wooden hanging sign bracket without any lettering."
+      }
+    },
+    {
+      "id": "facade2_shop_a",
+      "params": {
+        "seed": 8818,
+        "width": 1024,
+        "height": 1024,
+        "style": "Detailed 2D pixel art for an HD-2D style JRPG town, medieval European fantasy, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite of about 256 pixels wide scaled up with nearest-neighbour), limited palette of about 32 colours, dark brown 1-pixel outlines around shapes, hand-placed pixel shading and light dithering, warm earthy weathered colours: grey and tan rough stone, dark oak timber beams, cream daub plaster, rusty iron. Soft even lighting, no cast shadows. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof, no ground plane. The facade wall fills the entire image edge to edge: bottom edge is street level, top edge is the eaves line. No people, no text, no letters.",
+        "prompt": "a two-storey medieval merchant shop: ground floor of grey stone with a wide wooden shop opening with a fold-down oak counter showing crates, jars and cloth bolts, a faded red and cream striped cloth awning above it, a narrow oak door beside it; upper floor half-timbered with dark oak beams and ochre plaster, two small leaded windows."
+      }
+    },
+    {
+      "id": "facade2_shop_b",
+      "params": {
+        "seed": 8819,
+        "width": 1024,
+        "height": 1024,
+        "style": "Detailed 2D pixel art for an HD-2D style JRPG town, medieval European fantasy, made of chunky clearly visible square pixels (the whole image is a low-resolution sprite of about 256 pixels wide scaled up with nearest-neighbour), limited palette of about 32 colours, dark brown 1-pixel outlines around shapes, hand-placed pixel shading and light dithering, warm earthy weathered colours: grey and tan rough stone, dark oak timber beams, cream daub plaster, rusty iron. Soft even lighting, no cast shadows. A perfectly flat front elevation of one building facade seen straight on, orthographic, no perspective, no sky, no roof, no ground plane. The facade wall fills the entire image edge to edge: bottom edge is street level, top edge is the eaves line. No people, no text, no letters.",
+        "prompt": "a two-storey medieval merchant shop: ground floor of grey stone with a wide wooden shop opening with a fold-down oak counter showing crates, jars and cloth bolts, a faded red and cream striped cloth awning above it, a narrow oak door beside it; upper floor half-timbered with dark oak beams and ochre plaster, two small leaded windows."
+      }
+    },
+    {
+      "id": "mat2_roof_terracotta",
+      "params": {
+        "seed": 8820,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark outlines, hand-placed pixel shading, flat top-down orthographic view filling the whole image, even lighting, no perspective.",
+        "prompt": "medieval roof of overlapping weathered terracotta clay tiles in rows, warm orange-red with darker brown gaps and a few moss spots"
+      }
+    },
+    {
+      "id": "mat2_roof_slate",
+      "params": {
+        "seed": 8821,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark outlines, hand-placed pixel shading, flat top-down orthographic view filling the whole image, even lighting, no perspective.",
+        "prompt": "medieval roof of overlapping dark blue-grey slate shingles in staggered rows, with worn edges and subtle colour variation"
+      }
+    },
+    {
+      "id": "mat3_roof_terracotta",
+      "params": {
+        "seed": 8822,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark outlines, hand-placed pixel shading. Flat orthographic view straight onto a sloped roof surface filling the whole image, even lighting, no perspective, no sky, no edges of the roof visible.",
+        "prompt": "medieval roof covered with neat horizontal rows of curved terracotta barrel tiles, each row overlapping the one below, about eight rows top to bottom, warm orange-red with dark brown shadow lines under each row, a few moss specks"
+      }
+    },
+    {
+      "id": "mat3_roof_slate",
+      "params": {
+        "seed": 8823,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark outlines, hand-placed pixel shading. Flat orthographic view straight onto a sloped roof surface filling the whole image, even lighting, no perspective, no sky, no edges of the roof visible.",
+        "prompt": "medieval roof covered with neat horizontal rows of rectangular dark blue-grey slate shingles in staggered courses, each course overlapping the one below, about ten courses top to bottom, dark shadow line under each course, subtle colour variation"
+      }
+    },
+    {
+      "id": "mat3_ground_cobble",
+      "params": {
+        "seed": 8824,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark outlines, hand-placed pixel shading. Flat top-down orthographic view of the ground filling the whole image, even lighting, no perspective, no objects.",
+        "prompt": "medieval town street of rounded grey-brown cobblestones of mixed sizes set in packed earth, worn and slightly uneven, muted warm grey with brown dirt in the gaps and a few tiny weeds"
+      }
+    },
+    {
+      "id": "mat3_ground_plaza",
+      "params": {
+        "seed": 8825,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark outlines, hand-placed pixel shading. Flat top-down orthographic view of the ground filling the whole image, even lighting, no perspective, no objects.",
+        "prompt": "medieval town square paved with large worn rectangular sandstone flagstones in staggered rows, muted beige-grey with dark gaps, a few cracks and moss in the joints"
+      }
+    }
+  ]
+}

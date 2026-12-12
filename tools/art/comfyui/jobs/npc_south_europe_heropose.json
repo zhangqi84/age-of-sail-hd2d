@@ -1,0 +1,186 @@
+{
+  "_comment": "南欧正面、背面走路试样（逐帧）：姿势参考改用主角已验收的走路帧（若昂朝下、卡塔丽娜朝上，最近邻放大到 1024²），参考图 2 为该 NPC 同方向待机重绘帧；同一角色共用种子。整张一次重绘时 Qwen 总把 8 帧重排成每行 6 个，故改逐帧。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_south_europe__walker_a_walk_down_00",
+      "params": {
+        "seed": 8710,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: front view, facing the viewer. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/joao_walk_down_000.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_down_01",
+      "params": {
+        "seed": 8710,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: front view, facing the viewer. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/joao_walk_down_001.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_down_02",
+      "params": {
+        "seed": 8710,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: front view, facing the viewer. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/joao_walk_down_002.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_down_03",
+      "params": {
+        "seed": 8710,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: front view, facing the viewer. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/joao_walk_down_003.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_down_04",
+      "params": {
+        "seed": 8710,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: front view, facing the viewer. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/joao_walk_down_004.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_down_05",
+      "params": {
+        "seed": 8710,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: front view, facing the viewer. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/joao_walk_down_005.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_down_06",
+      "params": {
+        "seed": 8710,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: front view, facing the viewer. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/joao_walk_down_006.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_down_07",
+      "params": {
+        "seed": 8710,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: front view, facing the viewer. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/joao_walk_down_007.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walk_up_00",
+      "params": {
+        "seed": 8711,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: back view, facing directly away from the viewer, we see only the back of the head and body; the white apron is worn only on the front so it is NOT visible, the back of the skirt is plain dark green. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/catalina_walk_up_000.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walk_up_01",
+      "params": {
+        "seed": 8711,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: back view, facing directly away from the viewer, we see only the back of the head and body; the white apron is worn only on the front so it is NOT visible, the back of the skirt is plain dark green. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/catalina_walk_up_001.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walk_up_02",
+      "params": {
+        "seed": 8711,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: back view, facing directly away from the viewer, we see only the back of the head and body; the white apron is worn only on the front so it is NOT visible, the back of the skirt is plain dark green. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/catalina_walk_up_002.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walk_up_03",
+      "params": {
+        "seed": 8711,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: back view, facing directly away from the viewer, we see only the back of the head and body; the white apron is worn only on the front so it is NOT visible, the back of the skirt is plain dark green. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/catalina_walk_up_003.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walk_up_04",
+      "params": {
+        "seed": 8711,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: back view, facing directly away from the viewer, we see only the back of the head and body; the white apron is worn only on the front so it is NOT visible, the back of the skirt is plain dark green. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/catalina_walk_up_004.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walk_up_05",
+      "params": {
+        "seed": 8711,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: back view, facing directly away from the viewer, we see only the back of the head and body; the white apron is worn only on the front so it is NOT visible, the back of the skirt is plain dark green. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/catalina_walk_up_005.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walk_up_06",
+      "params": {
+        "seed": 8711,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: back view, facing directly away from the viewer, we see only the back of the head and body; the white apron is worn only on the front so it is NOT visible, the back of the skirt is plain dark green. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/catalina_walk_up_006.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walk_up_07",
+      "params": {
+        "seed": 8711,
+        "prompt": "Image 1 is one frame of a pixel-art walk cycle. Keep image 1 exactly as it is - the same single figure, the same position and size, the same pixel-art style, and exactly the same walking pose (which foot is lifted and how high, the leg and arm positions) - but replace the character with the character shown in image 2: back view, facing directly away from the viewer, we see only the back of the head and body; the white apron is worn only on the front so it is NOT visible, the back of the skirt is plain dark green. The character is a 16th-century Lisbon townswoman: a cream linen headscarf covering the hair, a few dark brown curls at the forehead, a white linen blouse with long sleeves, a dark red laced bodice, a long dark green ankle-length skirt, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Leave out any sword or weapon. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/walk_sheet/south_europe/hero_pose/catalina_walk_up_007.png",
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+ "region_cells": [
+  90,
+  313,
+  238,
+  426
+ ],
+ "samples_per_cell": 8,
+ "band_cells": 3.5,
+ "cells": 16724,
+ "raw_mismatch_cells": {
+  "original_land_as_sea": 672,
+  "original_sea_as_land": 238
+ },
+ "output_mismatch_cells": {
+  "original_land_as_sea": 0,
+  "original_sea_as_land": 0
+ },
+ "output_mismatch_samples": 0,
+ "height_range_m": [
+  -5533.405304686076,
+  3876.5830533617163
+ ],
+ "biome_share": {
+  "temperate": 0.0361,
+  "mediterranean": 0.3244,
+  "desert": 0.1073,
+  "rock": 0.0775,
+  "beach": 0.0356,
+  "cliff": 0.0005,
+  "sea": 0.4186
+ }
+}

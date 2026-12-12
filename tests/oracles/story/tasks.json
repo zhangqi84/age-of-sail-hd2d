@@ -1,0 +1,861 @@
+{
+  "original_execution": false,
+  "sources": {
+    "families/tasks/contracts.json": "8633751c03c3ee017648aaea72c49c73cc24c83b71346666e6488770d03be0e1",
+    "families/dispatch/endings.json": "6d27bcfbde30f521ef070e7cd47b4d7966cba0f624d18a7e930c6a9752e76a03",
+    "families/tasks/arithmetic.json": "a54809f96b4297722a9a0fa6e14e7a1857c9248c733af8356a4be9973d593f0f",
+    "MESSAGE.DAT": "f232fe2835b0dc216830b3bf92721b34df0932313f1deb8916a689e3089eabd8"
+  },
+  "modes": [
+    {
+      "id": "CT-PUB-M01",
+      "mode": 1,
+      "branches": [
+        {
+          "id": "CT-PUB-M01/offer",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:000009C9",
+            "dos-zh:SNR0.DAT:instruction:000009CE",
+            "dos-zh:SNR0.DAT:instruction:000009DB",
+            "dos-zh:SNR0.DAT:instruction:000009E5",
+            "dos-zh:SNR0.DAT:instruction:00000A22",
+            "dos-zh:SNR0.DAT:instruction:00000A32",
+            "dos-zh:SNR0.DAT:instruction:00000A5E",
+            "dos-zh:SNR0.DAT:instruction:00000A68",
+            "dos-zh:SNR0.DAT:instruction:00000A72",
+            "dos-zh:SNR0.DAT:instruction:00000A90"
+          ]
+        },
+        {
+          "id": "CT-PUB-M01/destination",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00000B66",
+            "dos-zh:SNR0.DAT:instruction:00000B80",
+            "dos-zh:SNR0.DAT:instruction:00000B8B",
+            "dos-zh:SNR0.DAT:instruction:00000B90",
+            "dos-zh:SNR0.DAT:instruction:00000B94",
+            "dos-zh:SNR0.DAT:instruction:00000B9A",
+            "dos-zh:SNR0.DAT:instruction:00000BB0",
+            "dos-zh:SNR0.DAT:instruction:00000BBB",
+            "dos-zh:SNR0.DAT:instruction:00000BC1",
+            "dos-zh:SNR0.DAT:instruction:00000C08"
+          ]
+        },
+        {
+          "id": "CT-PUB-M01/destination-expired",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00000B8B",
+            "dos-zh:SNR0.DAT:instruction:00000C1A",
+            "dos-zh:SNR0.DAT:instruction:00000C44"
+          ]
+        },
+        {
+          "id": "CT-PUB-M01/origin-delivered",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00000AA4",
+            "dos-zh:SNR0.DAT:instruction:00000AC2",
+            "dos-zh:SNR0.DAT:instruction:00000ACC",
+            "dos-zh:SNR0.DAT:instruction:00000AFB",
+            "dos-zh:SNR0.DAT:instruction:00000AFE"
+          ]
+        },
+        {
+          "id": "CT-PUB-M01/origin-undelivered",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00000B02",
+            "dos-zh:SNR0.DAT:instruction:00000B27",
+            "dos-zh:SNR0.DAT:instruction:00000B55",
+            "dos-zh:SNR0.DAT:instruction:00000B62"
+          ]
+        },
+        {
+          "id": "CT-PUB-M01/destination-zero-giveup",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00000BD3",
+            "dos-zh:SNR0.DAT:instruction:00000C01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CT-PUB-M02",
+      "mode": 2,
+      "branches": [
+        {
+          "id": "CT-PUB-M02/offer",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00000C61",
+            "dos-zh:SNR0.DAT:instruction:00000CC9",
+            "dos-zh:SNR0.DAT:instruction:00000CCF",
+            "dos-zh:SNR0.DAT:instruction:00000CD2",
+            "dos-zh:SNR0.DAT:instruction:00000CDB",
+            "dos-zh:SNR0.DAT:instruction:00000CE7",
+            "dos-zh:SNR0.DAT:instruction:00000CEA",
+            "dos-zh:SNR0.DAT:instruction:00000CEF",
+            "dos-zh:SNR0.DAT:instruction:00000CF3",
+            "dos-zh:SNR0.DAT:instruction:00000D23",
+            "dos-zh:SNR0.DAT:instruction:00000D3D"
+          ]
+        },
+        {
+          "id": "CT-PUB-M02/expired",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00000D6F",
+            "dos-zh:SNR0.DAT:instruction:00000E2B",
+            "dos-zh:SNR0.DAT:instruction:00000E55"
+          ]
+        },
+        {
+          "id": "CT-PUB-M02/delivery",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00000D74",
+            "dos-zh:SNR0.DAT:instruction:00000D78",
+            "dos-zh:SNR0.DAT:instruction:00000D7E",
+            "dos-zh:SNR0.DAT:instruction:00000D8F",
+            "dos-zh:SNR0.DAT:instruction:00000D9A",
+            "dos-zh:SNR0.DAT:instruction:00000DC9",
+            "dos-zh:SNR0.DAT:instruction:00000DCC",
+            "dos-zh:SNR0.DAT:instruction:00000E19"
+          ]
+        },
+        {
+          "id": "CT-PUB-M02/zero-giveup",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00000DD0",
+            "dos-zh:SNR0.DAT:instruction:00000DE2",
+            "dos-zh:SNR0.DAT:instruction:00000E10",
+            "dos-zh:SNR0.DAT:instruction:00000E13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CT-PUB-M03",
+      "mode": 3,
+      "branches": [
+        {
+          "id": "CT-PUB-M03/accept",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00000710",
+            "dos-zh:SNR0.DAT:instruction:00000714",
+            "dos-zh:SNR0.DAT:instruction:00000718",
+            "dos-zh:SNR0.DAT:instruction:00000732",
+            "dos-zh:SNR0.DAT:instruction:0000073C",
+            "dos-zh:SNR0.DAT:instruction:00000754"
+          ]
+        },
+        {
+          "id": "CT-PUB-M03/deliver",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00000F65",
+            "dos-zh:SNR0.DAT:instruction:00000F7F",
+            "dos-zh:SNR0.DAT:instruction:00000F86",
+            "dos-zh:SNR0.DAT:instruction:00000F96",
+            "dos-zh:SNR0.DAT:instruction:00000FAC",
+            "dos-zh:SNR0.DAT:instruction:00000FB8"
+          ]
+        },
+        {
+          "id": "CT-PUB-M03/report",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00000E70",
+            "dos-zh:SNR0.DAT:instruction:00000E8E",
+            "dos-zh:SNR0.DAT:instruction:00000E98",
+            "dos-zh:SNR0.DAT:instruction:00000EC7",
+            "dos-zh:SNR0.DAT:instruction:00000ECA"
+          ]
+        },
+        {
+          "id": "CT-PUB-M03/report-late-delivery",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00000ECE",
+            "dos-zh:SNR0.DAT:instruction:00000ED8",
+            "dos-zh:SNR0.DAT:instruction:00000EDB",
+            "dos-zh:SNR0.DAT:instruction:00000EDD"
+          ]
+        },
+        {
+          "id": "CT-PUB-M03/undelivered",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00000EE1",
+            "dos-zh:SNR0.DAT:instruction:00000EF9",
+            "dos-zh:SNR0.DAT:instruction:00000F27",
+            "dos-zh:SNR0.DAT:instruction:00000F5E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CT-PUB-M04",
+      "mode": 4,
+      "branches": [
+        {
+          "id": "CT-PUB-M04/accept",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:0000083B",
+            "dos-zh:SNR0.DAT:instruction:0000083F",
+            "dos-zh:SNR0.DAT:instruction:00000845",
+            "dos-zh:SNR0.DAT:instruction:0000084D",
+            "dos-zh:SNR0.DAT:instruction:00000851",
+            "dos-zh:SNR0.DAT:instruction:0000085A",
+            "dos-zh:SNR0.DAT:instruction:0000085E",
+            "dos-zh:SNR0.DAT:instruction:00000867",
+            "dos-zh:SNR0.DAT:instruction:0000086B",
+            "dos-zh:SNR0.DAT:instruction:00000884",
+            "dos-zh:SNR0.DAT:instruction:0000089F"
+          ]
+        },
+        {
+          "id": "CT-PUB-M04/prebattle",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00000FD7",
+            "dos-zh:SNR0.DAT:instruction:00000FE3",
+            "dos-zh:SNR0.DAT:instruction:00000FE6",
+            "dos-zh:SNR0.DAT:instruction:00000FE9",
+            "dos-zh:SNR0.DAT:instruction:00000FEE"
+          ]
+        },
+        {
+          "id": "CT-PUB-M04/postbattle",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00001007",
+            "dos-zh:SNR0.DAT:instruction:0000100B",
+            "dos-zh:SNR0.DAT:instruction:0000100E",
+            "dos-zh:SNR0.DAT:instruction:0000101A",
+            "dos-zh:SNR0.DAT:instruction:0000101F",
+            "dos-zh:SNR0.DAT:instruction:00001024",
+            "dos-zh:SNR0.DAT:instruction:00001027",
+            "dos-zh:SNR0.DAT:instruction:0000102A",
+            "dos-zh:SNR0.DAT:instruction:0000102F"
+          ]
+        },
+        {
+          "id": "CT-PUB-M04/complete",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00001036",
+            "dos-zh:SNR0.DAT:instruction:00001054",
+            "dos-zh:SNR0.DAT:instruction:00001059",
+            "dos-zh:SNR0.DAT:instruction:00001066",
+            "dos-zh:SNR0.DAT:instruction:00001072",
+            "dos-zh:SNR0.DAT:instruction:000010A1"
+          ]
+        },
+        {
+          "id": "CT-PUB-M04/incomplete",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:000010A8",
+            "dos-zh:SNR0.DAT:instruction:000010CF",
+            "dos-zh:SNR0.DAT:instruction:000010FD",
+            "dos-zh:SNR0.DAT:instruction:00001134"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CT-PUB-M05",
+      "mode": 5,
+      "branches": [
+        {
+          "id": "CT-PUB-M05/bank-offer-low",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:0000114E",
+            "dos-zh:SNR0.DAT:instruction:00001194",
+            "dos-zh:SNR0.DAT:instruction:000011D4",
+            "dos-zh:SNR0.DAT:instruction:000011E2",
+            "dos-zh:SNR0.DAT:instruction:000011FE"
+          ]
+        },
+        {
+          "id": "CT-PUB-M05/bank-offer-high",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00001176",
+            "dos-zh:SNR0.DAT:instruction:000011A9",
+            "dos-zh:SNR0.DAT:instruction:000011D4"
+          ]
+        },
+        {
+          "id": "CT-PUB-M05/offer-reject",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:000011D4",
+            "dos-zh:SNR0.DAT:instruction:000011DA",
+            "dos-zh:SNR0.DAT:instruction:000011DE",
+            "dos-zh:SNR0.DAT:instruction:000011FF"
+          ]
+        },
+        {
+          "id": "CT-PUB-M05/collected-on-time",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00001224",
+            "dos-zh:SNR0.DAT:instruction:0000122F",
+            "dos-zh:SNR0.DAT:instruction:0000123A",
+            "dos-zh:SNR0.DAT:instruction:00001241",
+            "dos-zh:SNR0.DAT:instruction:00001243",
+            "dos-zh:SNR0.DAT:instruction:00001245",
+            "dos-zh:SNR0.DAT:instruction:00001247",
+            "dos-zh:SNR0.DAT:instruction:00001249",
+            "dos-zh:SNR0.DAT:instruction:0000124B",
+            "dos-zh:SNR0.DAT:instruction:00001256",
+            "dos-zh:SNR0.DAT:instruction:00001285",
+            "dos-zh:SNR0.DAT:instruction:000012B5",
+            "dos-zh:SNR0.DAT:instruction:000012B8"
+          ]
+        },
+        {
+          "id": "CT-PUB-M05/collected-late",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:0000124B",
+            "dos-zh:SNR0.DAT:instruction:000012BC",
+            "dos-zh:SNR0.DAT:instruction:000012C2",
+            "dos-zh:SNR0.DAT:instruction:000012C5",
+            "dos-zh:SNR0.DAT:instruction:000012C7"
+          ]
+        },
+        {
+          "id": "CT-PUB-M05/collected-short-cash",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:0000122F",
+            "dos-zh:SNR0.DAT:instruction:000012CB",
+            "dos-zh:SNR0.DAT:instruction:000012F2",
+            "dos-zh:SNR0.DAT:instruction:00001301",
+            "dos-zh:SNR0.DAT:instruction:00001304"
+          ]
+        },
+        {
+          "id": "CT-PUB-M05/uncollected-continue",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00001224",
+            "dos-zh:SNR0.DAT:instruction:00001308",
+            "dos-zh:SNR0.DAT:instruction:0000130D",
+            "dos-zh:SNR0.DAT:instruction:0000132A",
+            "dos-zh:SNR0.DAT:instruction:000013F3"
+          ]
+        },
+        {
+          "id": "CT-PUB-M05/uncollected-abandon",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:0000132A",
+            "dos-zh:SNR0.DAT:instruction:00001349",
+            "dos-zh:SNR0.DAT:instruction:00001358",
+            "dos-zh:SNR0.DAT:instruction:00001376",
+            "dos-zh:SNR0.DAT:instruction:00001385",
+            "dos-zh:SNR0.DAT:instruction:00001388"
+          ]
+        },
+        {
+          "id": "CT-PUB-M05/uncollected-expired",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00001308",
+            "dos-zh:SNR0.DAT:instruction:000013B3",
+            "dos-zh:SNR0.DAT:instruction:000013C2",
+            "dos-zh:SNR0.DAT:instruction:000013E0",
+            "dos-zh:SNR0.DAT:instruction:000013EF",
+            "dos-zh:SNR0.DAT:instruction:000013F2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CT-PUB-M06",
+      "mode": 6,
+      "branches": [
+        {
+          "id": "CT-PUB-M06/consume",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00001645",
+            "dos-zh:SNR0.DAT:instruction:0000164B",
+            "dos-zh:SNR0.DAT:instruction:00001684"
+          ]
+        },
+        {
+          "id": "CT-PUB-M06/refuse",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00001575",
+            "dos-zh:SNR0.DAT:instruction:00001581",
+            "dos-zh:SNR0.DAT:instruction:0000158D"
+          ]
+        },
+        {
+          "id": "CT-PUB-M06/giveup",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:000016BC",
+            "dos-zh:SNR0.DAT:instruction:000016C8",
+            "dos-zh:SNR0.DAT:instruction:000016D4"
+          ]
+        },
+        {
+          "id": "CT-PUB-M06/market",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:000016EE",
+            "dos-zh:SNR0.DAT:instruction:0000172A"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CT-PUB-M07",
+      "mode": 7,
+      "branches": [
+        {
+          "id": "CT-PUB-M07/visit",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00001AB6",
+            "dos-zh:SNR0.DAT:instruction:00001AD4",
+            "dos-zh:SNR0.DAT:instruction:00001AF2"
+          ]
+        },
+        {
+          "id": "CT-PUB-M07/report",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00001996"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CT-PUB-M08",
+      "mode": 8,
+      "branches": [
+        {
+          "id": "CT-PUB-M08/visit",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00001ED8",
+            "dos-zh:SNR0.DAT:instruction:00001EF6",
+            "dos-zh:SNR0.DAT:instruction:00001F14"
+          ]
+        },
+        {
+          "id": "CT-PUB-M08/report",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00001DB8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CT-PUB-M09",
+      "mode": 9,
+      "branches": [
+        {
+          "id": "CT-PUB-M09/target",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:000020B7"
+          ]
+        },
+        {
+          "id": "CT-PUB-M09/report",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:0000220A",
+            "dos-zh:SNR0.DAT:instruction:00002232"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CT-PUB-M10",
+      "mode": 10,
+      "branches": [
+        {
+          "id": "CT-PUB-M10/report",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:000024A4",
+            "dos-zh:SNR0.DAT:instruction:000024DC"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CT-PUB-M11",
+      "mode": 11,
+      "branches": [
+        {
+          "id": "CT-PUB-M11/turnin",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:000027A6",
+            "dos-zh:SNR0.DAT:instruction:000027AD",
+            "dos-zh:SNR0.DAT:instruction:000027AF",
+            "dos-zh:SNR0.DAT:instruction:000027B1",
+            "dos-zh:SNR0.DAT:instruction:000027B3",
+            "dos-zh:SNR0.DAT:instruction:000027B5",
+            "dos-zh:SNR0.DAT:instruction:000027D5",
+            "dos-zh:SNR0.DAT:instruction:000027FE"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CT-PUB-M12",
+      "mode": 12,
+      "branches": [
+        {
+          "id": "CT-PUB-M12/target",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:0000292F"
+          ]
+        },
+        {
+          "id": "CT-PUB-M12/accept",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00002A30",
+            "dos-zh:SNR0.DAT:instruction:00002A33"
+          ]
+        },
+        {
+          "id": "CT-PUB-M12/prebattle",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00002A5E",
+            "dos-zh:SNR0.DAT:instruction:00002A66"
+          ]
+        },
+        {
+          "id": "CT-PUB-M12/postbattle",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00002A6E",
+            "dos-zh:SNR0.DAT:instruction:00002A86"
+          ]
+        },
+        {
+          "id": "CT-PUB-M12/giveup",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00002B8A",
+            "dos-zh:SNR0.DAT:instruction:00002B96",
+            "dos-zh:SNR0.DAT:instruction:00002BA2"
+          ]
+        },
+        {
+          "id": "CT-PUB-M12/complete",
+          "nodes": [
+            "dos-zh:SNR0.DAT:instruction:00002BCC"
+          ]
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "node_id": "dos-zh:SNR1.DAT:instruction:00003C44",
+      "stage_id": "dos-zh:SNR1.DAT:chapter:5:section:7",
+      "source_sha256": "e9ce10639cbb5baf6638311ac0fe678f60f257d675c6bb86b9f0bca3068ffca9",
+      "parameter": 0
+    },
+    {
+      "node_id": "dos-zh:SNR2.DAT:instruction:0000308E",
+      "stage_id": "dos-zh:SNR2.DAT:chapter:7:section:7",
+      "source_sha256": "8742f46491fa896b6197d799aeb0243a5e224101f7656d05009b6e649bff5a4f",
+      "parameter": 1
+    },
+    {
+      "node_id": "dos-zh:SNR3.DAT:instruction:0000202A",
+      "stage_id": "dos-zh:SNR3.DAT:chapter:5:section:4",
+      "source_sha256": "1e954cbd4b129cab46d0c18284fe4fa6054ac9ddfcc4f23fd35869bde42cf850",
+      "parameter": 2
+    },
+    {
+      "node_id": "dos-zh:SNR4.DAT:instruction:00000F57",
+      "stage_id": "dos-zh:SNR4.DAT:chapter:4:section:4",
+      "source_sha256": "1d1ca3ecc066e6dc96a924205c7fb3c19c2f504dd3f712ecd6ad7f95789f2e67",
+      "parameter": 3
+    },
+    {
+      "node_id": "dos-zh:SNR5.DAT:instruction:000014EE",
+      "stage_id": "dos-zh:SNR5.DAT:chapter:3:section:3",
+      "source_sha256": "2a4ba3ffeba9053e88d5011f1554f5e7cd40ac3e6d06bde269fc78cc3610022b",
+      "parameter": 4
+    },
+    {
+      "node_id": "dos-zh:SNR6.DAT:instruction:00002D2A",
+      "stage_id": "dos-zh:SNR6.DAT:chapter:5:section:3",
+      "source_sha256": "f7b936b477c945f0c79cd88f3d7fc19acd79798a61f9254e2f2d0b43a0a3dbbf",
+      "parameter": 5
+    }
+  ],
+  "texts": [
+    {
+      "code": 338,
+      "id": "dos-zh:MESSAGE.DAT:byte:0000284E"
+    },
+    {
+      "code": 410,
+      "id": "dos-zh:MESSAGE.DAT:byte:00002DF7"
+    },
+    {
+      "code": 411,
+      "id": "dos-zh:MESSAGE.DAT:byte:00002E08"
+    },
+    {
+      "code": 412,
+      "id": "dos-zh:MESSAGE.DAT:byte:00002E17"
+    },
+    {
+      "code": 413,
+      "id": "dos-zh:MESSAGE.DAT:byte:00002E2C"
+    },
+    {
+      "code": 414,
+      "id": "dos-zh:MESSAGE.DAT:byte:00002E3F"
+    },
+    {
+      "code": 415,
+      "id": "dos-zh:MESSAGE.DAT:byte:00002E4A"
+    },
+    {
+      "code": 416,
+      "id": "dos-zh:MESSAGE.DAT:byte:00002E53"
+    },
+    {
+      "code": 417,
+      "id": "dos-zh:MESSAGE.DAT:byte:00002E62"
+    },
+    {
+      "code": 595,
+      "id": "dos-zh:MESSAGE.DAT:byte:000041C7"
+    },
+    {
+      "code": 596,
+      "id": "dos-zh:MESSAGE.DAT:byte:000041DA"
+    },
+    {
+      "code": 597,
+      "id": "dos-zh:MESSAGE.DAT:byte:000041F3"
+    },
+    {
+      "code": 598,
+      "id": "dos-zh:MESSAGE.DAT:byte:0000420F"
+    },
+    {
+      "code": 600,
+      "id": "dos-zh:MESSAGE.DAT:byte:00004244"
+    },
+    {
+      "code": 601,
+      "id": "dos-zh:MESSAGE.DAT:byte:0000424B"
+    },
+    {
+      "code": 604,
+      "id": "dos-zh:MESSAGE.DAT:byte:000042A3"
+    },
+    {
+      "code": 605,
+      "id": "dos-zh:MESSAGE.DAT:byte:000042DE"
+    },
+    {
+      "code": 606,
+      "id": "dos-zh:MESSAGE.DAT:byte:00004309"
+    },
+    {
+      "code": 607,
+      "id": "dos-zh:MESSAGE.DAT:byte:0000432B"
+    },
+    {
+      "code": 608,
+      "id": "dos-zh:MESSAGE.DAT:byte:00004342"
+    },
+    {
+      "code": 609,
+      "id": "dos-zh:MESSAGE.DAT:byte:0000436A"
+    },
+    {
+      "code": 610,
+      "id": "dos-zh:MESSAGE.DAT:byte:000043A1"
+    },
+    {
+      "code": 613,
+      "id": "dos-zh:MESSAGE.DAT:byte:00004409"
+    },
+    {
+      "code": 614,
+      "id": "dos-zh:MESSAGE.DAT:byte:0000441B"
+    },
+    {
+      "code": 879,
+      "id": "dos-zh:MESSAGE.DAT:byte:00006474"
+    },
+    {
+      "code": 880,
+      "id": "dos-zh:MESSAGE.DAT:byte:0000648E"
+    },
+    {
+      "code": 931,
+      "id": "dos-zh:MESSAGE.DAT:byte:00006869"
+    },
+    {
+      "code": 932,
+      "id": "dos-zh:MESSAGE.DAT:byte:00006884"
+    }
+  ],
+  "independent_formula_vectors": {
+    "percentages": [
+      {
+        "old": 0,
+        "factor": 8,
+        "expected": 0
+      },
+      {
+        "old": 0,
+        "factor": 9,
+        "expected": 0
+      },
+      {
+        "old": 1,
+        "factor": 8,
+        "expected": 0
+      },
+      {
+        "old": 1,
+        "factor": 9,
+        "expected": 0
+      },
+      {
+        "old": 9,
+        "factor": 8,
+        "expected": 0
+      },
+      {
+        "old": 9,
+        "factor": 9,
+        "expected": 0
+      },
+      {
+        "old": 10,
+        "factor": 8,
+        "expected": 0
+      },
+      {
+        "old": 10,
+        "factor": 9,
+        "expected": 0
+      },
+      {
+        "old": 11,
+        "factor": 8,
+        "expected": 0
+      },
+      {
+        "old": 11,
+        "factor": 9,
+        "expected": 0
+      },
+      {
+        "old": 19,
+        "factor": 8,
+        "expected": 0
+      },
+      {
+        "old": 19,
+        "factor": 9,
+        "expected": 0
+      },
+      {
+        "old": 99,
+        "factor": 8,
+        "expected": 70
+      },
+      {
+        "old": 99,
+        "factor": 9,
+        "expected": 80
+      },
+      {
+        "old": 101,
+        "factor": 8,
+        "expected": 80
+      },
+      {
+        "old": 101,
+        "factor": 9,
+        "expected": 90
+      },
+      {
+        "old": 49999,
+        "factor": 8,
+        "expected": 39990
+      },
+      {
+        "old": 49999,
+        "factor": 9,
+        "expected": 44990
+      },
+      {
+        "old": 50000,
+        "factor": 8,
+        "expected": 40000
+      },
+      {
+        "old": 50000,
+        "factor": 9,
+        "expected": 45000
+      },
+      {
+        "old": 65535,
+        "factor": 8,
+        "expected": 52420
+      },
+      {
+        "old": 65535,
+        "factor": 9,
+        "expected": 58970
+      }
+    ],
+    "fame": [
+      {
+        "old": 0,
+        "reward": 1,
+        "expected": 1
+      },
+      {
+        "old": 0,
+        "reward": 200,
+        "expected": 200
+      },
+      {
+        "old": 0,
+        "reward": 65535,
+        "expected": 50000
+      },
+      {
+        "old": 49999,
+        "reward": 1,
+        "expected": 50000
+      },
+      {
+        "old": 49999,
+        "reward": 200,
+        "expected": 50000
+      },
+      {
+        "old": 49999,
+        "reward": 65535,
+        "expected": 49998
+      },
+      {
+        "old": 50000,
+        "reward": 1,
+        "expected": 50000
+      },
+      {
+        "old": 50000,
+        "reward": 200,
+        "expected": 50000
+      },
+      {
+        "old": 50000,
+        "reward": 65535,
+        "expected": 49999
+      },
+      {
+        "old": 65535,
+        "reward": 1,
+        "expected": 0
+      },
+      {
+        "old": 65535,
+        "reward": 200,
+        "expected": 199
+      },
+      {
+        "old": 65535,
+        "reward": 65535,
+        "expected": 50000
+      }
+    ]
+  }
+}

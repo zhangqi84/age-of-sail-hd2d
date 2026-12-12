@@ -1,0 +1,64 @@
+{
+ "_comment": "里斯本船坞小船重画第 2 轮：第 1 轮重绘强度 0.5–0.7 几乎照搬低模；改为船放在纯绿底上、强度 0.8–0.95 重画，抠绿后作正对镜头的精灵压在模型上，模型只投影；种子 9520 起。",
+ "defaults": {
+  "steps": 40
+ },
+ "jobs": [
+  {
+   "id": "lis8_boatpaint2_0",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 9520,
+    "denoise": 0.8,
+    "width": 1408,
+    "height": 960,
+    "refs": [
+     "art_source/hd2d/lisbon/v8/boats/bake/crop_green.png"
+    ],
+    "prompt": "Redraw image 1 as a polished HD-2D JRPG pixel-art sprite of two small 16th century Portuguese wooden fishing sailboats beached side by side, keeping each boat at exactly the same position, size, viewing angle and heading as in image 1, with the mast, yard and sail in the same places. Turn the crude box shapes into real boats: a properly curved clinker-built hull with a raised pointed bow and a rounded stern, visible ribs and thwarts inside, a rudder, a pair of oars, a coiled rope; weathered warm brown oak planks with lighter worn edges and a dark tarred band, a pale cream canvas sail with soft folds, a small red pennant on the mast. Same light from the upper left as image 1. Chunky clearly visible square pixels, dark brown 1-pixel outlines, careful 3-tone shading, muted warm colours, no blur. Keep the background a perfectly flat plain pure green (#00B140) everywhere around the boats, with no ground, no sand and no shadows on the background."
+   }
+  },
+  {
+   "id": "lis8_boatpaint2_1",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 9521,
+    "denoise": 0.88,
+    "width": 1408,
+    "height": 960,
+    "refs": [
+     "art_source/hd2d/lisbon/v8/boats/bake/crop_green.png"
+    ],
+    "prompt": "Redraw image 1 as a polished HD-2D JRPG pixel-art sprite of two small 16th century Portuguese wooden fishing sailboats beached side by side, keeping each boat at exactly the same position, size, viewing angle and heading as in image 1, with the mast, yard and sail in the same places. Turn the crude box shapes into real boats: a properly curved clinker-built hull with a raised pointed bow and a rounded stern, visible ribs and thwarts inside, a rudder, a pair of oars, a coiled rope; weathered warm brown oak planks with lighter worn edges and a dark tarred band, a pale cream canvas sail with soft folds, a small red pennant on the mast. Same light from the upper left as image 1. Chunky clearly visible square pixels, dark brown 1-pixel outlines, careful 3-tone shading, muted warm colours, no blur. Keep the background a perfectly flat plain pure green (#00B140) everywhere around the boats, with no ground, no sand and no shadows on the background."
+   }
+  },
+  {
+   "id": "lis8_boatpaint2_2",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 9522,
+    "denoise": 0.88,
+    "width": 1408,
+    "height": 960,
+    "refs": [
+     "art_source/hd2d/lisbon/v8/boats/bake/crop_green.png"
+    ],
+    "prompt": "Redraw image 1 as a polished HD-2D JRPG pixel-art sprite of two small 16th century Portuguese wooden fishing sailboats beached side by side, keeping each boat at exactly the same position, size, viewing angle and heading as in image 1, with the mast, yard and sail in the same places. Turn the crude box shapes into real boats: a properly curved clinker-built hull with a raised pointed bow and a rounded stern, visible ribs and thwarts inside, a rudder, a pair of oars, a coiled rope; weathered warm brown oak planks with lighter worn edges and a dark tarred band, a pale cream canvas sail with soft folds, a small red pennant on the mast. Same light from the upper left as image 1. Chunky clearly visible square pixels, dark brown 1-pixel outlines, careful 3-tone shading, muted warm colours, no blur. Keep the background a perfectly flat plain pure green (#00B140) everywhere around the boats, with no ground, no sand and no shadows on the background."
+   }
+  },
+  {
+   "id": "lis8_boatpaint2_3",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 9523,
+    "denoise": 0.95,
+    "width": 1408,
+    "height": 960,
+    "refs": [
+     "art_source/hd2d/lisbon/v8/boats/bake/crop_green.png"
+    ],
+    "prompt": "Redraw image 1 as a polished HD-2D JRPG pixel-art sprite of two small 16th century Portuguese wooden fishing sailboats beached side by side, keeping each boat at exactly the same position, size, viewing angle and heading as in image 1, with the mast, yard and sail in the same places. Turn the crude box shapes into real boats: a properly curved clinker-built hull with a raised pointed bow and a rounded stern, visible ribs and thwarts inside, a rudder, a pair of oars, a coiled rope; weathered warm brown oak planks with lighter worn edges and a dark tarred band, a pale cream canvas sail with soft folds, a small red pennant on the mast. Same light from the upper left as image 1. Chunky clearly visible square pixels, dark brown 1-pixel outlines, careful 3-tone shading, muted warm colours, no blur. Keep the background a perfectly flat plain pure green (#00B140) everywhere around the boats, with no ground, no sand and no shadows on the background."
+   }
+  }
+ ]
+}

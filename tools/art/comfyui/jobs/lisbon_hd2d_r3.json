@@ -1,0 +1,38 @@
+{
+  "_comment": "里斯本第 4 版（用户 2026-10-19：处理草地重复感）：草地 2 种、土路 1 种变体，地面着色器按大尺度噪声混用；种子 8930–8932。只用文字提示。",
+  "defaults": {
+    "steps": 40
+  },
+  "jobs": [
+    {
+      "id": "lis3_ground_grass2",
+      "params": {
+        "seed": 8930,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic view straight onto the surface, filling the whole image edge to edge, even lighting, no perspective, no objects, no text.",
+        "prompt": "lush dark green meadow grass with longer blades and small darker clumps, no flowers"
+      }
+    },
+    {
+      "id": "lis3_ground_grass3",
+      "params": {
+        "seed": 8931,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic view straight onto the surface, filling the whole image edge to edge, even lighting, no perspective, no objects, no text.",
+        "prompt": "slightly dry yellow-green grass with patches of clover and a few tiny white and yellow wildflowers"
+      }
+    },
+    {
+      "id": "lis3_ground_path2",
+      "params": {
+        "seed": 8932,
+        "width": 1024,
+        "height": 1024,
+        "style": "Seamless tileable pixel-art texture for an HD-2D style medieval JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, warm earthy weathered colours. Flat orthographic view straight onto the surface, filling the whole image edge to edge, even lighting, no perspective, no objects, no text.",
+        "prompt": "darker packed brown dirt road with scattered small stones, cart wheel ruts and a few tufts of grass at the edges"
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "_comment": "单挑暗牌交锋效果图新插画（十字斩、祭司王之剑留空卡、奥义特写），各 2 个种子，25712 起（#246）。由 art_source/ui/hd2d/duel_cards/make_jobs_clash_art.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "clash_hero_cross_a",
+      "params": {
+        "seed": 25712,
+        "width": 832,
+        "height": 1152,
+        "prompt": "A single finished trading card game card, front view, perfectly flat and centered on a plain dark charcoal background, portrait card with rounded corners, for a 16th-century Age of Sail swordfighting game. The whole card border is polished silver with royal blue and teal enamel inlays and fine engraved scrollwork, a small silver crest at the top center. In the top-left corner an empty round cost gem of deep purple enamel set in a metal ring, with nothing written on it; in the top-right corner a small round metal badge with a crossed-sword emblem. The upper 68% of the card is a single full-bleed painted illustration filling the whole width inside the frame, painterly semi-realistic style like Legends of Runeterra and Hearthstone card art, warm dramatic light: a young blond swordsman in a teal doublet slashing twice in a cross, two bright crossing blade trails forming an X in front of him on a ship deck, sparks and sea spray. No recognizable face: the swordsman is seen from behind or in shadow. Directly under the illustration an empty metal nameplate banner overlaps the art edge. Below it a compact dark wood text panel taking the bottom quarter of the card, completely empty, with an empty round dark medallion with a bronze rim on its left. No text, no letters, no numbers anywhere on the card. Cohesive, polished, high-end card design."
+      }
+    },
+    {
+      "id": "clash_hero_cross_b",
+      "params": {
+        "seed": 25713,
+        "width": 832,
+        "height": 1152,
+        "prompt": "A single finished trading card game card, front view, perfectly flat and centered on a plain dark charcoal background, portrait card with rounded corners, for a 16th-century Age of Sail swordfighting game. The whole card border is polished silver with royal blue and teal enamel inlays and fine engraved scrollwork, a small silver crest at the top center. In the top-left corner an empty round cost gem of deep purple enamel set in a metal ring, with nothing written on it; in the top-right corner a small round metal badge with a crossed-sword emblem. The upper 68% of the card is a single full-bleed painted illustration filling the whole width inside the frame, painterly semi-realistic style like Legends of Runeterra and Hearthstone card art, warm dramatic light: a young blond swordsman in a teal doublet slashing twice in a cross, two bright crossing blade trails forming an X in front of him on a ship deck, sparks and sea spray. No recognizable face: the swordsman is seen from behind or in shadow. Directly under the illustration an empty metal nameplate banner overlaps the art edge. Below it a compact dark wood text panel taking the bottom quarter of the card, completely empty, with an empty round dark medallion with a bronze rim on its left. No text, no letters, no numbers anywhere on the card. Cohesive, polished, high-end card design."
+      }
+    },
+    {
+      "id": "clash_ult_prester_a",
+      "params": {
+        "seed": 25714,
+        "width": 832,
+        "height": 1152,
+        "prompt": "A single finished trading card game card, front view, perfectly flat and centered on a plain dark charcoal background, portrait card with rounded corners, for a 16th-century Age of Sail swordfighting game. The whole card border is a thick, heavy, ornate gilded gold border with deep crimson enamel inlays, radiant sunburst ornaments at the four corners and a faint golden glow, clearly grander than an ordinary card. In the top-left corner an empty round cost gem of deep purple enamel set in a metal ring, with nothing written on it; in the top-right corner a small round metal badge with a crossed-sword emblem. The upper 68% of the card is a single full-bleed painted illustration filling the whole width inside the frame, painterly semi-realistic style like Legends of Runeterra and Hearthstone card art, warm dramatic light: a swordsman raising a gleaming legendary sword overhead on a ship deck, the blade blazing with holy golden light and rays of sunlight bursting from it, wind whipping his cloak. No recognizable face: the swordsman is seen from behind or in shadow. Directly under the illustration an empty metal nameplate banner overlaps the art edge. Below it a compact dark wood text panel taking the bottom quarter of the card, completely empty, with an empty round dark medallion with a bronze rim on its left. No text, no letters, no numbers anywhere on the card. Cohesive, polished, high-end card design."
+      }
+    },
+    {
+      "id": "clash_ult_prester_b",
+      "params": {
+        "seed": 25715,
+        "width": 832,
+        "height": 1152,
+        "prompt": "A single finished trading card game card, front view, perfectly flat and centered on a plain dark charcoal background, portrait card with rounded corners, for a 16th-century Age of Sail swordfighting game. The whole card border is a thick, heavy, ornate gilded gold border with deep crimson enamel inlays, radiant sunburst ornaments at the four corners and a faint golden glow, clearly grander than an ordinary card. In the top-left corner an empty round cost gem of deep purple enamel set in a metal ring, with nothing written on it; in the top-right corner a small round metal badge with a crossed-sword emblem. The upper 68% of the card is a single full-bleed painted illustration filling the whole width inside the frame, painterly semi-realistic style like Legends of Runeterra and Hearthstone card art, warm dramatic light: a swordsman raising a gleaming legendary sword overhead on a ship deck, the blade blazing with holy golden light and rays of sunlight bursting from it, wind whipping his cloak. No recognizable face: the swordsman is seen from behind or in shadow. Directly under the illustration an empty metal nameplate banner overlaps the art edge. Below it a compact dark wood text panel taking the bottom quarter of the card, completely empty, with an empty round dark medallion with a bronze rim on its left. No text, no letters, no numbers anywhere on the card. Cohesive, polished, high-end card design."
+      }
+    },
+    {
+      "id": "clash_ult_closeup_a",
+      "params": {
+        "seed": 25716,
+        "width": 1920,
+        "height": 1088,
+        "prompt": "A dramatic fighting-game special-move cut-in illustration, wide 16:9: the young blond swordsman from image 1, in his teal doublet and cream sleeves, half-body, turned three-quarters toward the left, both hands raising a gleaming legendary sword high overhead, the blade blazing with holy golden light, determined fierce expression, hair and collar blown by wind. The background is intense golden and crimson radial speed lines bursting from behind him. Semi-realistic anime illustration, fine clean line art, three-tone soft shading, strong rim light. The figure is on the right half of the frame; the left 40% is mostly speed lines, left free for a large title. No text, no letters.",
+        "refs": [
+          "content/art/shared/portraits/joao/bust_512.png"
+        ]
+      }
+    },
+    {
+      "id": "clash_ult_closeup_b",
+      "params": {
+        "seed": 25717,
+        "width": 1920,
+        "height": 1088,
+        "prompt": "A dramatic fighting-game special-move cut-in illustration, wide 16:9: the young blond swordsman from image 1, in his teal doublet and cream sleeves, half-body, turned three-quarters toward the left, both hands raising a gleaming legendary sword high overhead, the blade blazing with holy golden light, determined fierce expression, hair and collar blown by wind. The background is intense golden and crimson radial speed lines bursting from behind him. Semi-realistic anime illustration, fine clean line art, three-tone soft shading, strong rim light. The figure is on the right half of the frame; the left 40% is mostly speed lines, left free for a large title. No text, no letters.",
+        "refs": [
+          "content/art/shared/portraits/joao/bust_512.png"
+        ]
+      }
+    }
+  ]
+}

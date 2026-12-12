@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "note": "现代插句表（DEC-MODERNIZE，RC-054 起）：在原版剧情某个等键（C7）之后插一句现代提示。只开窗、站头像、出字、等键，不取随机、不改状态；正常剧情与回想重看都按此表插。新增提示只加一行。",
+  "inserts": [
+    {
+      "event": "dos-zh:SNR2.DAT:event:000007BE",
+      "after": "dos-zh:SNR2.DAT:instruction:0000085F",
+      "after_text": "dos-zh:SNR2.MES:byte:000024BE",
+      "text": "story:hint.catalina_escape",
+      "window": 1,
+      "face": 34,
+      "note": "RC-054：卡塔丽娜第 1 章被艾泽格追捕，0x860 起把舰队 15–19 调来追击；战前说明目标是撤离而不是击败对方"
+    },
+    {
+      "event": "dos-zh:SNR3.DAT:event:00000446",
+      "after": "dos-zh:SNR3.DAT:instruction:00000857",
+      "after_text": "dos-zh:SNR3.MES:byte:00001D01",
+      "text": "story:hint.otto_seville_abandon",
+      "window": 1,
+      "face": 36,
+      "note": "RC-166：奥托第 0 章第 2 节，在塞维利亚以外的港口第一次进港务所时马修提醒；原版第二次就置 v9=1 并推进到第 3 节，出海第 1 天跳到第 1 章，塞维利亚侦察和一万金币、新战舰都放弃。用户 11-02 选 B：保留分支，把提醒写明白"
+    }
+  ]
+}

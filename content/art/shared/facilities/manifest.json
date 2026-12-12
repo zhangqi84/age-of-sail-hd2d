@@ -1,0 +1,3835 @@
+{
+  "spec": "docs/art/facilities.md",
+  "path_basis": "manifest_directory",
+  "safe_area": {
+    "phone_visible_vertical": [
+      0.09,
+      0.91
+    ],
+    "overlay_bottom": 0.28,
+    "menu_left": 0.33,
+    "clerk_right": 0.3,
+    "note": "主体在纵向中间 82%；底部 28% 被对话框覆盖；左侧约 1/3 叠命令菜单、只放低细节内容；右侧约 1/3 为店员立绘位（facilities.md §3.1、§6）"
+  },
+  "assets": {
+    "bank_0": {
+      "id": "facility:bank_0",
+      "facility": "bank",
+      "tileset_group": 0,
+      "lighting": "day",
+      "file": "bank_0.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "c926a39041e7e7d752ff2fc0515fe7a8024e1d62a77f5fa4d8664ba0067a450a",
+      "source": {
+        "file": "art_source/facilities/20261018_batch2/raw/bank_0_b_s4821.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "a8213f9c450139e61382e9e5daa03100b14719dfadc21685b82425564d8dd644",
+        "generation_record": "art_source/facilities/20261018_batch2/raw/bank_0_b_s4821.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 4821,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "bank_1": {
+      "id": "facility:bank_1",
+      "facility": "bank",
+      "tileset_group": 1,
+      "lighting": "day",
+      "file": "bank_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "169f09f33ca68de522b84810c85e0d00335f226b4f11a306fd72cf95f9f3f97f",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/bank_1_a_s8060.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "93b3f74a1bf71f73835c6d4f07aae4ad44c5511af45eafa04eed0586546baceb",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/bank_1_a_s8060.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8060,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "bank_2": {
+      "id": "facility:bank_2",
+      "facility": "bank",
+      "tileset_group": 2,
+      "lighting": "day",
+      "file": "bank_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "32d845675002d8f4f06b4a880248a13962449ea07ef6cee677f0a6f6f8f94a6b",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/bank_2_a_s8160.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "e7a2fba22f9a55380696d89df1fce0ee05f63443e3f38396bcba18f082482940",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/bank_2_a_s8160.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8160,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "bank_3": {
+      "id": "facility:bank_3",
+      "facility": "bank",
+      "tileset_group": 3,
+      "lighting": "day",
+      "file": "bank_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "786ead2790a25a40fced9bec03e4d4636d603cd9498c2a4183253de7ce571b4f",
+      "source": {
+        "file": "art_source/facilities/20261022_g3/raw/bank_3_a_s12172.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "2756b3998002636da012643f61e5e138f4e920086e7ff752ca7d02b0ce8187e8",
+        "generation_record": "art_source/facilities/20261022_g3/raw/bank_3_a_s12172.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12172,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "bank_4": {
+      "id": "facility:bank_4",
+      "facility": "bank",
+      "tileset_group": 4,
+      "lighting": "day",
+      "file": "bank_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "d27cadeed7d89379e3e2d28ba39dad4c32efcc43619d9334637ef94ab947d5e8",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/bank_4_a_s12012.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "63899f7ce5da2ae7b4606450fc1aaacb9f61a3867e675ac8731d31156f5b27d9",
+        "generation_record": "art_source/facilities/20261022_g456/raw/bank_4_a_s12012.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12012,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "bank_5": {
+      "id": "facility:bank_5",
+      "facility": "bank",
+      "tileset_group": 5,
+      "lighting": "day",
+      "file": "bank_5.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "9337f2a95db811a06ac2a81bc52286e8006cf9763db7ffbf051b8b7446731365",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/bank_5_a_s12032.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "932c3112982cb8329fbb2fd3f3eef9ad39ef4858f579e83551fb9e9ddb06bd99",
+        "generation_record": "art_source/facilities/20261022_g456/raw/bank_5_a_s12032.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12032,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "bank_6": {
+      "id": "facility:bank_6",
+      "facility": "bank",
+      "tileset_group": 6,
+      "lighting": "day",
+      "file": "bank_6.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "54ccdc21dc0133a4615f6970803f683b14e9772559fb22e8906165f6588070f0",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/bank_6_a_s12048.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "936049982b0c9043a91578e319ca5522766191a5dedd89e89a67100a88dcf664",
+        "generation_record": "art_source/facilities/20261022_g456/raw/bank_6_a_s12048.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12048,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "church_0": {
+      "id": "facility:church_0",
+      "facility": "church",
+      "tileset_group": 0,
+      "lighting": "day",
+      "file": "church_0.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "4955fca981a4fc75089da70cb4e5da18305bc4760625886fe03b68ab95dc4b9f",
+      "source": {
+        "file": "art_source/facilities/20261018_batch2/raw/church_0_b_s4841.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "e10b58328fc3c20fa1043fdda6881a32bb88d4865d0f4e017fbf0602e90c9d1a",
+        "generation_record": "art_source/facilities/20261018_batch2/raw/church_0_b_s4841.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 4841,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "church_0_night": {
+      "id": "facility:church_0_night",
+      "facility": "church",
+      "tileset_group": 0,
+      "lighting": "night",
+      "file": "church_0_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "c9354102f1f695a61c9ac9462bd7efc558a3cf12f12ca99d54fed28c083b15fb",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/church_0_night_a_s24436.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "af76e5a451743d02d86b94be9c33191657d8bfa0e947a81b63749a92fcf9d530",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/church_0_night_a_s24436.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24436,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "church_1": {
+      "id": "facility:church_1",
+      "facility": "church",
+      "tileset_group": 1,
+      "lighting": "day",
+      "file": "church_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "ac7726f8dfaa9630a0ee76f1682907db35c084e493b35988aa1448c4d77bddf9",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/church_1_a_s8080.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "73d230be5c80adbd8cf1e07dee207b332c9e3c8c4da21af7dd0080ce4612cab2",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/church_1_a_s8080.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8080,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "church_1_night": {
+      "id": "facility:church_1_night",
+      "facility": "church",
+      "tileset_group": 1,
+      "lighting": "night",
+      "file": "church_1_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "307abe80f7b25a8debea2d669283655f6b3c06a0edb7e65c9a4038ebcc25482a",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/church_1_night_a_s24568.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "5cfc07198b9931e668c6d6cf95048a011c53b3607c5bbeb64c693304172dcf4c",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/church_1_night_a_s24568.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24568,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "church_2": {
+      "id": "facility:church_2",
+      "facility": "church",
+      "tileset_group": 2,
+      "lighting": "day",
+      "file": "church_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "248766724f46b09967cfce35cc7ea431be3ffe249b697b614bb28639c2aa9399",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/church_2_a_s8180.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "a4a40b1f7399b6f7a6bd8cc1dc720b5d43eeb669d6095f978b99f60898dd8c73",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/church_2_a_s8180.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8180,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "church_2_night": {
+      "id": "facility:church_2_night",
+      "facility": "church",
+      "tileset_group": 2,
+      "lighting": "night",
+      "file": "church_2_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "c5198b433f7b219ca7eb38309cd504ae00a3199a0b091e550ae6d7846de7b865",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/church_2_night_a_s24570.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "8b6df5129b4f34afbd91e416ff51c1626c73012e59b2dcc30fda7365c0238db7",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/church_2_night_a_s24570.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24570,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "church_3": {
+      "id": "facility:church_3",
+      "facility": "church",
+      "tileset_group": 3,
+      "lighting": "day",
+      "file": "church_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "2d778091f180e1827d7f63f195e07bd9c3efc47834103ddcc64685a165bf0799",
+      "source": {
+        "file": "art_source/facilities/20261022_g3/raw/church_3_a_s12176.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "a00e1ffe1fbd717edb64d16742ed82c4da44a43bab2a9d4e2d7f02f382cd6404",
+        "generation_record": "art_source/facilities/20261022_g3/raw/church_3_a_s12176.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12176,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "church_3_night": {
+      "id": "facility:church_3_night",
+      "facility": "church",
+      "tileset_group": 3,
+      "lighting": "night",
+      "file": "church_3_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "cccf11cd05bda9d1369d9aeb8cd3fd322ba97ac757bc06931c3cf11af1d0da57",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/church_3_night_a_s24572.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "e2c3a06558b7703c7b8af128e3969253c9d3a573a98ce43f47789821f3fea7ec",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/church_3_night_a_s24572.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24572,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "church_4": {
+      "id": "facility:church_4",
+      "facility": "church",
+      "tileset_group": 4,
+      "lighting": "day",
+      "file": "church_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "64d981385295c34029f279b05a29035af330831914e2d736e1eba07b0f62e756",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/church_4_patch_c.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f58c9ccc5d90cb984a38274119173f7fc1b62e0c3de7906300adbff116bf3ea5",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/church_4_patch_c.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24598,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "church_4_night": {
+      "id": "facility:church_4_night",
+      "facility": "church",
+      "tileset_group": 4,
+      "lighting": "night",
+      "file": "church_4_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "592a9155f5fbd295a48e53cbf810583a3bc0130bfcd827180df33b41a268da04",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/church_4_night_b_s24601.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "7563fe9f5b532751ad606b821d718c7cb073845dedf328a714f6dace4312ece5",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/church_4_night_b_s24601.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24601,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "church_6": {
+      "id": "facility:church_6",
+      "facility": "church",
+      "tileset_group": 6,
+      "lighting": "day",
+      "file": "church_6.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "6e2f2fe479fc8f8746b55477ecc5c85445562d6c4bc6f5f2f91fe1496db99cbd",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/church_6_a_s12052.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "40bfa9e027effee2c7291d41eab0f632c203cf1fed69e392b2f9fce8513eeb37",
+        "generation_record": "art_source/facilities/20261022_g456/raw/church_6_a_s12052.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12052,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "church_6_night": {
+      "id": "facility:church_6_night",
+      "facility": "church",
+      "tileset_group": 6,
+      "lighting": "night",
+      "file": "church_6_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "7236f25b1d5ff4837d4f0e61fca61f439c75b709b1c5e30f6ba22b4bd1b9f8b7",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/church_6_night_a_s24576.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f6dd9638d8e71f575e4d6ff4d14849633d48388cb70ae20b9caf7df26528b8c7",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/church_6_night_a_s24576.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24576,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "f_table": {
+      "id": "facility:f_table",
+      "facility": "fortune",
+      "sub_screen": "f_table",
+      "lighting": "night",
+      "file": "f_table.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "7ec0e20a8d4b2b2c01ab03175eca50be07ef934e8e50b6be20d5ce1ef1f08dd9",
+      "source": {
+        "file": "art_source/facilities/20261018_batch2/raw/f_table_b_s4901.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "40ca65d019f224acd55cf75db24a500438189da3029ec6293ec17f2a6bc9c9a7",
+        "generation_record": "art_source/facilities/20261018_batch2/raw/f_table_b_s4901.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 4901,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "fortune_0": {
+      "id": "facility:fortune_0",
+      "facility": "fortune",
+      "tileset_group": 0,
+      "lighting": "night",
+      "file": "fortune_0.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "09d06a845d5720608f35b58567f3fae8bdf806fc46e4c40c96279dbe761d281b",
+      "source": {
+        "file": "art_source/facilities/20261018_batch2/raw/fortune_0_a_s4850.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "bf5685c64861935e8b98918365ab7e2eaa504b32b7bfa75bd11b4ebcfde1f332",
+        "generation_record": "art_source/facilities/20261018_batch2/raw/fortune_0_a_s4850.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 4850,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "fortune_1": {
+      "id": "facility:fortune_1",
+      "facility": "fortune",
+      "tileset_group": 1,
+      "lighting": "night",
+      "file": "fortune_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "5fdefa86328566796bb0afd796a544101e108d28b9bca99fb4a70d93581f410b",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/fortune_1_a_s8090.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "d5395375b06320823a8638edb7105d4ce226ce89b7be9fc1751d7ccba05766cd",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/fortune_1_a_s8090.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8090,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "fortune_2": {
+      "id": "facility:fortune_2",
+      "facility": "fortune",
+      "tileset_group": 2,
+      "lighting": "night",
+      "file": "fortune_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "1c3431be400b36bab5a4e3c1809ab6d39227ad9556d38fee2e4ac302bc210d7f",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/fortune_2_a_s8190.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "ff000f5f0d1c63038100c97c4c24b6ac73bb4b40bbcf93abef76effa8012b66c",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/fortune_2_a_s8190.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8190,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "fortune_3": {
+      "id": "facility:fortune_3",
+      "facility": "fortune",
+      "tileset_group": 3,
+      "lighting": "night",
+      "file": "fortune_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "911bbe2a48b76b0b5fc13edfd6192b5cc3f6d2341b665600c5f07d3b8d416d04",
+      "source": {
+        "file": "art_source/facilities/20261022_g3/raw/fortune_3_a_s12178.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "570d494b98c75bdd8080796f4448be567291b3ee052444146be87d528f0bd01f",
+        "generation_record": "art_source/facilities/20261022_g3/raw/fortune_3_a_s12178.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12178,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "fortune_4": {
+      "id": "facility:fortune_4",
+      "facility": "fortune",
+      "tileset_group": 4,
+      "lighting": "night",
+      "file": "fortune_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "331e80951b0d1d180bb5bb4eb2b3aea55b7b5e4efdabc9d121d878a6c6b1702e",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/fortune_4_a_s12018.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "0febe724fa66542ca0e139a19a02752facc80a96267e9ffcda9233322a20be23",
+        "generation_record": "art_source/facilities/20261022_g456/raw/fortune_4_a_s12018.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12018,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "fortune_6": {
+      "id": "facility:fortune_6",
+      "facility": "fortune",
+      "tileset_group": 6,
+      "lighting": "night",
+      "file": "fortune_6.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "e5c50cd9955177ca94555a08868f951136e6fcf4bff0861971ddd05c69f54b09",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/fortune_6_a_s12054.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "95154e9b51e580038aeb8e9dcd2b8120d09f734c28dc69831a3cdd501a05d44a",
+        "generation_record": "art_source/facilities/20261022_g456/raw/fortune_6_a_s12054.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12054,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "g_table": {
+      "id": "facility:g_table",
+      "facility": "pub",
+      "sub_screen": "g_table",
+      "lighting": "night",
+      "file": "g_table.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "80ab45ffa68626e637dbac7dac3c4eb52b904835d82e1fda0a33649983e84fb1",
+      "source": {
+        "file": "art_source/facilities/20261018_batch2/raw/g_table_c_s4892.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "1d84e3e9404b0019aa1e140e572408982129bac98156b217ae4dd75384f93a7a",
+        "generation_record": "art_source/facilities/20261018_batch2/raw/g_table_c_s4892.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 4892,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "guild_0": {
+      "id": "facility:guild_0",
+      "facility": "guild",
+      "tileset_group": 0,
+      "lighting": "day",
+      "file": "guild_0.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "566cd98e5a85be4d4872ad9085385564b8be6a67b0382fd78c943cdae2747e1f",
+      "source": {
+        "file": "art_source/facilities/20261018_batch2/raw/guild_0_a_s4810.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "0c0d1847db700713468cdc8b4ba3c5b3c4d824e30c99ee3c8c66e14a09b6f26c",
+        "generation_record": "art_source/facilities/20261018_batch2/raw/guild_0_a_s4810.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 4810,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "guild_1": {
+      "id": "facility:guild_1",
+      "facility": "guild",
+      "tileset_group": 1,
+      "lighting": "day",
+      "file": "guild_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "f67566ff3cb778081e92785bbb5fe4afdea7dd337efe32f3b2b2f24f7599b847",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/guild_1_a_s8050.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "d8b720d70d1f19b5b2aa20c4b5c2c8b822256b5f134665a1f538d5bd370b2d25",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/guild_1_a_s8050.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8050,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "guild_2": {
+      "id": "facility:guild_2",
+      "facility": "guild",
+      "tileset_group": 2,
+      "lighting": "day",
+      "file": "guild_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "93a55537b2a5f19bf83e9b5aa1921a387b9007f56db8285c572b62c3791ac769",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/guild_2_a_s8150.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "c25b92e25ac8c592631a388359de7d1b789144f948dca1f684bccef517058c30",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/guild_2_a_s8150.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8150,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "guild_3": {
+      "id": "facility:guild_3",
+      "facility": "guild",
+      "tileset_group": 3,
+      "lighting": "day",
+      "file": "guild_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "96cc81bc5f37cfd19252dc1fb1cffc96aabb7e587c5a0ecfe6aea587eab462f0",
+      "source": {
+        "file": "art_source/facilities/20261022_g3/raw/guild_3_a_s12170.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "b0c9a9c4f1032fd3e1fe52c41d7b97f50ea226cf8f5999fe28d0cf93ed399d4b",
+        "generation_record": "art_source/facilities/20261022_g3/raw/guild_3_a_s12170.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12170,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "guild_4": {
+      "id": "facility:guild_4",
+      "facility": "guild",
+      "tileset_group": 4,
+      "lighting": "day",
+      "file": "guild_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "41cf992acf71a72644c2eb5b039f1941f1c48e507511d2911de9d6d5e1576c39",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/guild_4_a_s12010.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "c51e81ea0cd619ee11b4a78cb46802cad251c6883b492ad158d7d353bcacdf79",
+        "generation_record": "art_source/facilities/20261022_g456/raw/guild_4_a_s12010.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12010,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "guild_5": {
+      "id": "facility:guild_5",
+      "facility": "guild",
+      "tileset_group": 5,
+      "lighting": "day",
+      "file": "guild_5.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "c6da6b6c01a12115463e5a25cc51d9c008eaf41b47c32c16cd25e82ed60cb4b8",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/guild_5_a_s12030.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "cbef167ffbf3480591359fc3e0064943b1d0627dc0e99d3f167d3c5e6f66a4c4",
+        "generation_record": "art_source/facilities/20261022_g456/raw/guild_5_a_s12030.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12030,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "guild_6": {
+      "id": "facility:guild_6",
+      "facility": "guild",
+      "tileset_group": 6,
+      "lighting": "day",
+      "file": "guild_6.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "3d47cd9e81035ffb7a3c2ffc96ebcff5d14aae588e73ea1c9131011ecf95930c",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/guild_6_a_s12046.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "966216cc103d2812169f6059a1bcaa0d006466a4483e0c1286c18438d7cd31be",
+        "generation_record": "art_source/facilities/20261022_g456/raw/guild_6_a_s12046.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12046,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_0": {
+      "id": "facility:harbor_0",
+      "facility": "harbor",
+      "tileset_group": 0,
+      "lighting": "day",
+      "file": "harbor_0.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "c8367a04a0d3dbb50a84d3ff30e144b2ca8755b30554bc49ac21ca5879c07010",
+      "source": {
+        "file": "art_source/facilities/20261018_batch1/raw/harbor_0_d_s4312.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "c301ee31c3b0879f493cf347b501871c4417712d55e0fa35da5aa33127de3f05",
+        "generation_record": "art_source/facilities/20261018_batch1/raw/harbor_0_d_s4312.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 4312,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_0_dusk": {
+      "id": "facility:harbor_0_dusk",
+      "facility": "harbor",
+      "tileset_group": 0,
+      "lighting": "dusk",
+      "file": "harbor_0_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "d2c06824c354db48f575164a36aa3c8ac712aa36ce4f5247d441b61a6b73ed51",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/harbor_0_dusk_a_s24432.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "3a163045b0c78c707847af08e4b578771e64d2f314ad8592cacfaf4ecc76221b",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/harbor_0_dusk_a_s24432.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24432,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_0_night": {
+      "id": "facility:harbor_0_night",
+      "facility": "harbor",
+      "tileset_group": 0,
+      "lighting": "night",
+      "file": "harbor_0_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "d899c1b0c07d6c8e1b3103d7a73cbbb200c4a0bef9a0affa7af9d3b27d644fda",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/harbor_0_night_b_s24435.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "fb8d8ceb93bb696584785fac44d45d8b4329d1cc3a6ae852ce4eff0c1f7cf071",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/harbor_0_night_b_s24435.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24435,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_1": {
+      "id": "facility:harbor_1",
+      "facility": "harbor",
+      "tileset_group": 1,
+      "lighting": "day",
+      "file": "harbor_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "aefcfc72f9024476272949b3e9937b7e853d625b50dd0033e3ad6f7174f8fc2f",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/harbor_1_b_s8031.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "6e41ff7078ed6b930900d44fdacef36adc2966cd930187ebf81906542bfdc302",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/harbor_1_b_s8031.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8031,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_1_dusk": {
+      "id": "facility:harbor_1_dusk",
+      "facility": "harbor",
+      "tileset_group": 1,
+      "lighting": "dusk",
+      "file": "harbor_1_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "7d83c4af3a4ae606c66ee850b04cba99d479dae372a5bab0e1e809fcccfd9690",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/harbor_1_dusk_a_s24512.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "af99040279e0e0751bd13202b66b775a0c082137626e35cc8146d75086798b47",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/harbor_1_dusk_a_s24512.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24512,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_1_night": {
+      "id": "facility:harbor_1_night",
+      "facility": "harbor",
+      "tileset_group": 1,
+      "lighting": "night",
+      "file": "harbor_1_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "f9c433846c16b2d5a3104cab64345b21c61fc1329640890783a6e531e5347b1e",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/harbor_1_night_a_s24514.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "171f314bff0e2b5babc0e4438d207591b2369682b3cd204581ddbbfb00136c63",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/harbor_1_night_a_s24514.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24514,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_2": {
+      "id": "facility:harbor_2",
+      "facility": "harbor",
+      "tileset_group": 2,
+      "lighting": "day",
+      "file": "harbor_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "c5844058bb963417bc8608e8756eac99198a26c22807eb68c3aebdf67cded733",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/harbor_2_b_s8131.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "3511b95b4f5aa889c00ff16fce469dcd0202b11061c537697ff25eb87265c31f",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/harbor_2_b_s8131.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8131,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_2_dusk": {
+      "id": "facility:harbor_2_dusk",
+      "facility": "harbor",
+      "tileset_group": 2,
+      "lighting": "dusk",
+      "file": "harbor_2_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "18810fe4385502108e38a74d6e3b0360e386f271c0ad705d6cc3149f3e4acc72",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/harbor_2_dusk_a_s24516.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "346356257a6a94dcc3deef39303e649b1180b3909f3d854354b0ea2da8dec320",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/harbor_2_dusk_a_s24516.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24516,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_2_night": {
+      "id": "facility:harbor_2_night",
+      "facility": "harbor",
+      "tileset_group": 2,
+      "lighting": "night",
+      "file": "harbor_2_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "e36602d87e4eb0c6ff53ad5f4d3e4583a133812fb43c0ff780cded6b82ca516f",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/harbor_2_night_a_s24518.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "2ef4863dbcbd1e95bd59c448e1d45282c5fc1926b24899c8a04e1bec02293df3",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/harbor_2_night_a_s24518.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24518,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_3": {
+      "id": "facility:harbor_3",
+      "facility": "harbor",
+      "tileset_group": 3,
+      "lighting": "day",
+      "file": "harbor_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "4efce870bac3e1c917fbc5f91fe1db97700b282d4fd35016d7a781a2e8fefad2",
+      "source": {
+        "file": "art_source/facilities/20261022_g3/raw/harbor_3_a_s12166.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "024c32b0691471e2d51f4442c96eab58196d1fffbbb60c84f7d7857c65aee358",
+        "generation_record": "art_source/facilities/20261022_g3/raw/harbor_3_a_s12166.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12166,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_3_dusk": {
+      "id": "facility:harbor_3_dusk",
+      "facility": "harbor",
+      "tileset_group": 3,
+      "lighting": "dusk",
+      "file": "harbor_3_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "3f108b9d2e843ea2518c807cb1038e0877de38e641d22e09b567b32deb84f044",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/harbor_3_dusk_a_s24520.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "d9472e291593616dd626188dc161c6eeaa9ca1fa98bd7b3049713ca41939323f",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/harbor_3_dusk_a_s24520.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24520,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_3_night": {
+      "id": "facility:harbor_3_night",
+      "facility": "harbor",
+      "tileset_group": 3,
+      "lighting": "night",
+      "file": "harbor_3_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "2f648bcd882b27dca56590e3c8da0773e3e27ad014bf2541cac8f45abdc9fa0c",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/harbor_3_night_a_s24522.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "82fffeb1e618b677fcda1f9f0e7cdb5f6edc06c3fe48b8d8edff4d79c215a234",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/harbor_3_night_a_s24522.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24522,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_4": {
+      "id": "facility:harbor_4",
+      "facility": "harbor",
+      "tileset_group": 4,
+      "lighting": "day",
+      "file": "harbor_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "8795b594511da6c4c4aae29ab6a4f35cee4f0908e46dc855b8cb1bbcf8007aa1",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/harbor_4_a_s12006.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "3fdf6e86fd7de3629b94554197b5b98c27ae43188feb1951adda547af153c320",
+        "generation_record": "art_source/facilities/20261022_g456/raw/harbor_4_a_s12006.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12006,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_4_dusk": {
+      "id": "facility:harbor_4_dusk",
+      "facility": "harbor",
+      "tileset_group": 4,
+      "lighting": "dusk",
+      "file": "harbor_4_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "e989a8637e31c96de8e18d9840a06200782771d9d67b1db424926a38548e19b8",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/harbor_4_dusk_b_s24525.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "eac1a577b19244d562028d5a5894074eb73b072fc7bcb5ab7670ff7e518545e4",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/harbor_4_dusk_b_s24525.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24525,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_4_night": {
+      "id": "facility:harbor_4_night",
+      "facility": "harbor",
+      "tileset_group": 4,
+      "lighting": "night",
+      "file": "harbor_4_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "d2e46866130a3a9df03df48149fc0e32462faba3926b13ef90700b27dcc7e2a0",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/harbor_4_night_a_s24526.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "da61f2a567c898a4590b5c4cae52de1ad7023d75f34d13d1aef517737584b0f5",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/harbor_4_night_a_s24526.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24526,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_5": {
+      "id": "facility:harbor_5",
+      "facility": "harbor",
+      "tileset_group": 5,
+      "lighting": "day",
+      "file": "harbor_5.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "677801ca647230668787b0ef0ff1faea77c03bbb33dbdfb81acbd14dbf77d23b",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/harbor_5_a_s12026.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "1672830eb9dc3dc7b4938353ed4167300b0ae87eb485284e0bf5a18d255f5bce",
+        "generation_record": "art_source/facilities/20261022_g456/raw/harbor_5_a_s12026.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12026,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_5_dusk": {
+      "id": "facility:harbor_5_dusk",
+      "facility": "harbor",
+      "tileset_group": 5,
+      "lighting": "dusk",
+      "file": "harbor_5_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "4139cc36500ce9ce21929d20a41dd13516fa124f2a05161b8799d5fc75b47435",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/harbor_5_dusk_a_s24528.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "a62773d19fd1f545aa06d8d0cdabf5c2e67547c794c2dfe413d04bb7ccb7bfa7",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/harbor_5_dusk_a_s24528.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24528,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_5_night": {
+      "id": "facility:harbor_5_night",
+      "facility": "harbor",
+      "tileset_group": 5,
+      "lighting": "night",
+      "file": "harbor_5_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "5acd91c4560360b389535196ecd1d6e9ae69644fcd8740095cbdd967b23d7702",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/harbor_5_night_a_s24530.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f3120d7640c4d656bab26d5d22df330568f98ddff1dac9df336bac05e304b909",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/harbor_5_night_a_s24530.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24530,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_6": {
+      "id": "facility:harbor_6",
+      "facility": "harbor",
+      "tileset_group": 6,
+      "lighting": "day",
+      "file": "harbor_6.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "16de7bf104042800c1a21a44ee9a06989cac930bf281b0a25123c0abb43fb3d1",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/harbor_6_a_s12042.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "69d7628de1b2e3fdb6ff55596f0f782169da5320b1158739985247f337f946c1",
+        "generation_record": "art_source/facilities/20261022_g456/raw/harbor_6_a_s12042.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12042,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_6_dusk": {
+      "id": "facility:harbor_6_dusk",
+      "facility": "harbor",
+      "tileset_group": 6,
+      "lighting": "dusk",
+      "file": "harbor_6_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "da1a167bb5478e99f9f61e030b006dcdde9614d0c9078e406ca0aa80154eea8e",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/harbor_6_dusk_a_s24532.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f45007fd6bec61d017802d9fea2961eb14bb9ac35576e977f2542d94fd256d5d",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/harbor_6_dusk_a_s24532.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24532,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "harbor_6_night": {
+      "id": "facility:harbor_6_night",
+      "facility": "harbor",
+      "tileset_group": 6,
+      "lighting": "night",
+      "file": "harbor_6_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "34597a280e9443fabb20b6d8041c14cee5983a9393931ef087aa704b28c54fef",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/harbor_6_night_a_s24534.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "e53de8ef01cffadb70580600093bff79dfa523fcf77b0c16b1d93b3a7a9efea8",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/harbor_6_night_a_s24534.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24534,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "item_shop_0": {
+      "id": "facility:item_shop_0",
+      "facility": "item_shop",
+      "tileset_group": 0,
+      "lighting": "day",
+      "file": "item_shop_0.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "a24fa88927579cfefa831bae1e613f6da594a848daed9d14cb391274fdf4c02e",
+      "source": {
+        "file": "art_source/facilities/20261018_batch2/raw/item_shop_0_a_s4830.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "e237c729cf1c3928a4ebf821ead423efcda3817c2075f49711ec7cd3aaa21f99",
+        "generation_record": "art_source/facilities/20261018_batch2/raw/item_shop_0_a_s4830.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 4830,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "item_shop_1": {
+      "id": "facility:item_shop_1",
+      "facility": "item_shop",
+      "tileset_group": 1,
+      "lighting": "day",
+      "file": "item_shop_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "ea3e8db05b353e58e26bcad9531f72ae865e6300e6ee2f6d730c4e0e49bf2184",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/item_shop_1_a_s8070.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "429a19040da293aa37b136971b1e6ef1c80b4cbb3d30743aa14f0549c67592e6",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/item_shop_1_a_s8070.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8070,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "item_shop_2": {
+      "id": "facility:item_shop_2",
+      "facility": "item_shop",
+      "tileset_group": 2,
+      "lighting": "day",
+      "file": "item_shop_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "ab1b9f5b149ebfd24e500aedb03a4b15adff12ee4efccd712c51e6791395e29a",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/item_shop_2_b_s8171.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "4eb61ca1fbffbe74a2c0a58065e3e57cd904964a686ade71fe09dd0dce078d47",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/item_shop_2_b_s8171.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8171,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "item_shop_3": {
+      "id": "facility:item_shop_3",
+      "facility": "item_shop",
+      "tileset_group": 3,
+      "lighting": "day",
+      "file": "item_shop_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "9ac562235814b3490f7aafe6f4bd73c6a4707b55299868d46c220f33d1f36daa",
+      "source": {
+        "file": "art_source/facilities/20261022_g3/raw/item_shop_3_a_s12174.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f6ea4d3913bdf678b7eb3971d80e69186239b1a17ffb1955ddba62ff049ea8ff",
+        "generation_record": "art_source/facilities/20261022_g3/raw/item_shop_3_a_s12174.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12174,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "item_shop_4": {
+      "id": "facility:item_shop_4",
+      "facility": "item_shop",
+      "tileset_group": 4,
+      "lighting": "day",
+      "file": "item_shop_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "e551f73e854a9a8265af7360da9919d4b7403a940d481e9c3de1a23e824b515f",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/item_shop_4_a_s12014.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "7b6cfbeb8df5de436f1c640f63ba466a1d2e3d46c360bc31e7a9e7e810d62350",
+        "generation_record": "art_source/facilities/20261022_g456/raw/item_shop_4_a_s12014.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12014,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "item_shop_5": {
+      "id": "facility:item_shop_5",
+      "facility": "item_shop",
+      "tileset_group": 5,
+      "lighting": "day",
+      "file": "item_shop_5.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "7f9a9b6bfe13ecb64fee583fce1548e953e426728558b2413f20ec40059445a3",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/item_shop_5_a_s12034.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "066b553936dda5292ea095451e614fc08bb976f3564fcacd740ff4318dc856c9",
+        "generation_record": "art_source/facilities/20261022_g456/raw/item_shop_5_a_s12034.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12034,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "item_shop_6": {
+      "id": "facility:item_shop_6",
+      "facility": "item_shop",
+      "tileset_group": 6,
+      "lighting": "day",
+      "file": "item_shop_6.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "d1ebe9fa6341889c32eb91dc8d54aad88d72c3b79f8a7deb0782859a29ea9a2d",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/item_shop_6_a_s12050.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "d47099ee8d3eaf249b928a1f582d8808f77b068772a89879940122e6d90bfa42",
+        "generation_record": "art_source/facilities/20261022_g456/raw/item_shop_6_a_s12050.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12050,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_0": {
+      "id": "facility:lodge_0",
+      "facility": "lodge",
+      "tileset_group": 0,
+      "lighting": "day",
+      "file": "lodge_0.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "83f1b7111888a9f7c45f38bc37e2241021d3721de7deda91e114830d3e3df88a",
+      "source": {
+        "file": "art_source/facilities/20261018_batch2/raw/lodge_0_a_s4800.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "0e0330d48fdd998ae0b9783c67b75dd5b40c502548ee408a7bcefffe53b17bad",
+        "generation_record": "art_source/facilities/20261018_batch2/raw/lodge_0_a_s4800.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 4800,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_0_dusk": {
+      "id": "facility:lodge_0_dusk",
+      "facility": "lodge",
+      "tileset_group": 0,
+      "lighting": "dusk",
+      "file": "lodge_0_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "33ed69ed55eed6f6f6db179f0fdb56891ce5dbb6ab96401fbaa9c7aa657298a8",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/lodge_0_dusk_a_s24536.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "2bcf2edaae5745947eb304853af283a15fb2c657cbafe6c862f5ccc5b7581d40",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/lodge_0_dusk_a_s24536.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24536,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_0_night": {
+      "id": "facility:lodge_0_night",
+      "facility": "lodge",
+      "tileset_group": 0,
+      "lighting": "night",
+      "file": "lodge_0_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "8c413970ff3535bc4590d7eeb78e4e102d13d7fca51a9cfb843900b05c9d99ed",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/lodge_0_night_a_s24538.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "8ec3e9cac609db21230a636f00202286a6e28828fa9c61bcc39efff18bf9bc22",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/lodge_0_night_a_s24538.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24538,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_1": {
+      "id": "facility:lodge_1",
+      "facility": "lodge",
+      "tileset_group": 1,
+      "lighting": "day",
+      "file": "lodge_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "367c7703f2a7343ea15eff0269c41cc7ab336a8ab8280f960c31cc9dedfa0bc8",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/lodge_1_a_s8040.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "689f979243f43010aace6813d35ae3280a076959272c0df49eb260444df8d02c",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/lodge_1_a_s8040.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8040,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_1_dusk": {
+      "id": "facility:lodge_1_dusk",
+      "facility": "lodge",
+      "tileset_group": 1,
+      "lighting": "dusk",
+      "file": "lodge_1_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "e81baad13246e0c3e1851e999e658847b9c5e58a31f8e8ec8942162cb75cd627",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/lodge_1_dusk_b_s24541.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "1fd2265bb39153ba0cc6e6c5bae83a922edd5399e67d139da9a59b6ccf8a9a9d",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/lodge_1_dusk_b_s24541.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24541,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_1_night": {
+      "id": "facility:lodge_1_night",
+      "facility": "lodge",
+      "tileset_group": 1,
+      "lighting": "night",
+      "file": "lodge_1_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "6d13253d9a897416cd6b5cfe41e351542872bef9c477c60e2d17c6dfe3ad28a8",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/lodge_1_night_a_s24542.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "68640a8db9a598197872cac38e9601b6cb67a7ca45031e6391ce5a69444fb808",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/lodge_1_night_a_s24542.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24542,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_2": {
+      "id": "facility:lodge_2",
+      "facility": "lodge",
+      "tileset_group": 2,
+      "lighting": "day",
+      "file": "lodge_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "1107a2c326b36008216ec290ad6b0c3597058f8603965b0c07eaf0ea99a30014",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/lodge_2_b_s8141.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "d4ba9f1e57e3ec048cf7fca0caac87cc37d47aae743b4add2c4837b00d4fc0d3",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/lodge_2_b_s8141.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8141,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_2_dusk": {
+      "id": "facility:lodge_2_dusk",
+      "facility": "lodge",
+      "tileset_group": 2,
+      "lighting": "dusk",
+      "file": "lodge_2_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "d5e5cf94a7d5257c6efbfa2749fbc53476e6ace8a899bc09dacca2d606080514",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/lodge_2_dusk_a_s24544.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "743db13060d4d3a85cd6129f7b82511d3b68402b41c930014f80f611c4b61568",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/lodge_2_dusk_a_s24544.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24544,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_2_night": {
+      "id": "facility:lodge_2_night",
+      "facility": "lodge",
+      "tileset_group": 2,
+      "lighting": "night",
+      "file": "lodge_2_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "2e85255803516fead7a1e0d1aa3a28334ac8164d4ffc9d00a556e8a261e199f8",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/lodge_2_night_a_s24546.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "fa6bfdd13338c693119da46bcfe98954b96afdda6364c4bd55b15b297434584d",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/lodge_2_night_a_s24546.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24546,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_3": {
+      "id": "facility:lodge_3",
+      "facility": "lodge",
+      "tileset_group": 3,
+      "lighting": "day",
+      "file": "lodge_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "312684dcbe330ba7e6c77dff285815bec7c893006af8ceb56ffa07962eb8a095",
+      "source": {
+        "file": "art_source/facilities/20261022_g3/raw/lodge_3_a_s12168.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "c6e21c97a7e2e71264a16f7e13e08b79cfe2d7c5d855636c8e01ec021f32d5ce",
+        "generation_record": "art_source/facilities/20261022_g3/raw/lodge_3_a_s12168.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12168,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_3_dusk": {
+      "id": "facility:lodge_3_dusk",
+      "facility": "lodge",
+      "tileset_group": 3,
+      "lighting": "dusk",
+      "file": "lodge_3_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "0b48a84fad23f74841a4ce93f45ba4ac32b3e9aa3ebf712d466332e2b625f3bb",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/lodge_3_dusk_a_s24548.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "883d4bbedb707bf7d2311fd429d1f9343eb22881054837835b2355150fbc0f1e",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/lodge_3_dusk_a_s24548.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24548,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_3_night": {
+      "id": "facility:lodge_3_night",
+      "facility": "lodge",
+      "tileset_group": 3,
+      "lighting": "night",
+      "file": "lodge_3_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "b6c470d10f4a6a4ee58b71ce41437a05937a5ee4c20ee28e7ed6593886f55e59",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/lodge_3_night_a_s24550.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "a64e31779102259641936d67caef8c69fa716463fe41084bfd2fda54328ee9b1",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/lodge_3_night_a_s24550.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24550,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_4": {
+      "id": "facility:lodge_4",
+      "facility": "lodge",
+      "tileset_group": 4,
+      "lighting": "day",
+      "file": "lodge_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "5bb9ae2f2392ce524f5c7992220080346fe8e6cc6a6a5df248f35208e7512c64",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/lodge_4_a_s12008.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "a116cf0a68dad0dec2cf27cd195a401ef10952fdf0547680212e7e5aff4ef05d",
+        "generation_record": "art_source/facilities/20261022_g456/raw/lodge_4_a_s12008.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12008,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_4_dusk": {
+      "id": "facility:lodge_4_dusk",
+      "facility": "lodge",
+      "tileset_group": 4,
+      "lighting": "dusk",
+      "file": "lodge_4_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "609560ea3d209a5d1cdf3f656fc55c22d203b0e77f0abd442eb63d9c13050aa6",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/lodge_4_dusk_a_s24552.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "4c7247d2b763e360a1e24188b177148175ec33ad793f3ba65d2df375b17c79fd",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/lodge_4_dusk_a_s24552.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24552,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_4_night": {
+      "id": "facility:lodge_4_night",
+      "facility": "lodge",
+      "tileset_group": 4,
+      "lighting": "night",
+      "file": "lodge_4_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "60d8af48dc825257c3849846f0ebfd5f5bf2e62e2e049999fe83a88d232abe00",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/lodge_4_night_a_s24554.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "35b8d275612b87d41f469bc464277bca7c0224d823f2028c038d9b58a25fe4d1",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/lodge_4_night_a_s24554.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24554,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_5": {
+      "id": "facility:lodge_5",
+      "facility": "lodge",
+      "tileset_group": 5,
+      "lighting": "day",
+      "file": "lodge_5.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "2f442dca3c66066e85d9be00f7164b917e425203e67db341f100144ad510cdb8",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/lodge_5_a_s12028.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "2499b5dab405a4f8768350ea1db4b931e9e4fd41fde751d5bb63ed465849b4a8",
+        "generation_record": "art_source/facilities/20261022_g456/raw/lodge_5_a_s12028.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12028,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_5_dusk": {
+      "id": "facility:lodge_5_dusk",
+      "facility": "lodge",
+      "tileset_group": 5,
+      "lighting": "dusk",
+      "file": "lodge_5_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "62456374c5737a5edd2dd465f43cd4e55c3a4bc4ba7a6c7a9512e16e64f9a793",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/lodge_5_dusk_a_s24556.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "ddf71c86a58b0ed7fdfad5f1b052cd08a6ee01438db7da1e52742b7a3c952ece",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/lodge_5_dusk_a_s24556.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24556,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_5_night": {
+      "id": "facility:lodge_5_night",
+      "facility": "lodge",
+      "tileset_group": 5,
+      "lighting": "night",
+      "file": "lodge_5_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "840f1f67de1157b883a77cc4c7cd2c9e1232cc344e0fb3ec61096b4785dcf4ad",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/lodge_5_night_a_s24558.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "c8f645ac5f93e34b5043bfdc35b1c3ee0805804063083e790bb60b3b9dce745a",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/lodge_5_night_a_s24558.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24558,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_6": {
+      "id": "facility:lodge_6",
+      "facility": "lodge",
+      "tileset_group": 6,
+      "lighting": "day",
+      "file": "lodge_6.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "cd797ce76a5264762ae6472ffd2da7e16c8aa454dfccb135fb90c3720cc469db",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/lodge_6_a_s12044.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "97cfa00ee67f3996db9c456a55e6a19c17169d44fecce5250a81d0d50318118e",
+        "generation_record": "art_source/facilities/20261022_g456/raw/lodge_6_a_s12044.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12044,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_6_dusk": {
+      "id": "facility:lodge_6_dusk",
+      "facility": "lodge",
+      "tileset_group": 6,
+      "lighting": "dusk",
+      "file": "lodge_6_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "04fe4b205f8d48b149359a36601ecd850613ef7dd9a6bcf11585b0ad5e7181d9",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/lodge_6_dusk_a_s24560.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "817b822e88f90d44e0d232c52a73274e8772d4da635099951058c93bad334a2f",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/lodge_6_dusk_a_s24560.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24560,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "lodge_6_night": {
+      "id": "facility:lodge_6_night",
+      "facility": "lodge",
+      "tileset_group": 6,
+      "lighting": "night",
+      "file": "lodge_6_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "8b8dd7b9af418755dabf4d4596a963d0ae4e3e746e511922131fa3043f4e6647",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/lodge_6_night_b_s24563.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "1656f2b61fe1405f5497ebadf766bc5100f2ce48061bf107c421f464e9b7256e",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/lodge_6_night_b_s24563.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24563,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "market_0": {
+      "id": "facility:market_0",
+      "facility": "market",
+      "tileset_group": 0,
+      "lighting": "day",
+      "file": "market_0.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "0f7895e919be721d5459cdb1d0c134992c0b758c1d3327d2bb5d418ce38176cc",
+      "source": {
+        "file": "art_source/facilities/20261018_batch1/raw/market_0_a_s4001.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "3fd94bcbf06497753a5823ffaa58357ddb8e5cceef2714599eb9fb69dc2a42a4",
+        "generation_record": "art_source/facilities/20261018_batch1/raw/market_0_a_s4001.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 4001,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "market_1": {
+      "id": "facility:market_1",
+      "facility": "market",
+      "tileset_group": 1,
+      "lighting": "day",
+      "file": "market_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "ebd1599c24273f22561709869bd0dcb5effe5eea3c225279a1668b65cbda23e0",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/market_1_a_s8000.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "def8f711189c822b7fa0828b576ad5e30213418aecc58bf0531168609ef2259b",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/market_1_a_s8000.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8000,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "market_2": {
+      "id": "facility:market_2",
+      "facility": "market",
+      "tileset_group": 2,
+      "lighting": "day",
+      "file": "market_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "ccc56c2bfe15c42b82b2a9c78628ca2903ee1f444401e52b2785b13684695768",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/market_2_a_s8100.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "d636b50eb7913b3a0a8f365b4626b4a470bd76318f894f9aba35581d6e3cf1f1",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/market_2_a_s8100.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8100,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "market_3": {
+      "id": "facility:market_3",
+      "facility": "market",
+      "tileset_group": 3,
+      "lighting": "day",
+      "file": "market_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "61c8db5c7649d29b62208c1c18a8beefca7f28a88fff5af5e74b3ea05379ccd3",
+      "source": {
+        "file": "art_source/facilities/20261022_g3/raw/market_3_a_s12160.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "381b4af069576014306787e19bdce5e061688425e7274a1ff69be5cccca004f0",
+        "generation_record": "art_source/facilities/20261022_g3/raw/market_3_a_s12160.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12160,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "market_4": {
+      "id": "facility:market_4",
+      "facility": "market",
+      "tileset_group": 4,
+      "lighting": "day",
+      "file": "market_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "c99de8edcaefbdc97470bc47097c4950d749b3eb353fd1bddcfd81efeeb14770",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/market_4_a_s12000.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "47c3f3c233487e7f9a9ae7eb7ac6ec12a59915b54ee38d295837f80efbf163ab",
+        "generation_record": "art_source/facilities/20261022_g456/raw/market_4_a_s12000.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12000,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "market_5": {
+      "id": "facility:market_5",
+      "facility": "market",
+      "tileset_group": 5,
+      "lighting": "day",
+      "file": "market_5.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "16ce9a95948c3f630ee9f3b75229bccec9a207686377f5c878e94037f98e51b9",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/market_5_a_s12020.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "c75a4b9f2aed6a3575841a9dc1ddab1b9eac92fc6a392a07908d6489ca7ae89c",
+        "generation_record": "art_source/facilities/20261022_g456/raw/market_5_a_s12020.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12020,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "market_6": {
+      "id": "facility:market_6",
+      "facility": "market",
+      "tileset_group": 6,
+      "lighting": "day",
+      "file": "market_6.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "7094235fe6cdbb69cce98f2645a1b64f9ba8ede974f49e7face0176d5a527b6d",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/market_6_a_s12036.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "bd584f6a7249bc1f26f149c87de11c28e3aa99b4bf5dfcaa079429eccae9bd6b",
+        "generation_record": "art_source/facilities/20261022_g456/raw/market_6_a_s12036.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12036,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "palace_amsterdam": {
+      "id": "facility:palace_amsterdam",
+      "facility": "palace",
+      "city": "amsterdam",
+      "lighting": "day",
+      "file": "palace_amsterdam.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "112789920403da020f5518928a0ae12c1eb8a9ee319b68bc00808e0227aeae25",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/palace_amsterdam_a_s8210.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "e47fc44611afc2d3adff3c7c0550d3109bc5ff3c50153ce666cd19545eb6d6b7",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/palace_amsterdam_a_s8210.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8210,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "palace_genoa": {
+      "id": "facility:palace_genoa",
+      "facility": "palace",
+      "city": "genoa",
+      "lighting": "day",
+      "file": "palace_genoa.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "4eeda9da6dae8f64635767a7cff0bb0b1548c8e58249cd29d70519b235037813",
+      "source": {
+        "file": "art_source/facilities/20261018_batch2/raw/palace_genoa_b_s4881.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "51123007a0082f95bde9479ee24a3dedefc4d6c1b922bc4cf73e98d30af28a6b",
+        "generation_record": "art_source/facilities/20261018_batch2/raw/palace_genoa_b_s4881.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 4881,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "palace_istanbul": {
+      "id": "facility:palace_istanbul",
+      "facility": "palace",
+      "city": "istanbul",
+      "lighting": "day",
+      "file": "palace_istanbul.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "6e7182d63eddf056749b7b2b8361c17ed96b137021fcb1ac2b4943172ca1ab70",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/palace_istanbul_b_s8221.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "76512d341295faf85627cfcfdd20eaf090cadda4c8f1676e60a14e9c322ac04a",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/palace_istanbul_b_s8221.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8221,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "palace_lisbon": {
+      "id": "facility:palace_lisbon",
+      "facility": "palace",
+      "city": "lisbon",
+      "lighting": "day",
+      "file": "palace_lisbon.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "8a0d0643717718ec4064cd1d1aabf72d63ff3b04b32ae82eacecb8846b80be0e",
+      "source": {
+        "file": "art_source/facilities/20261018_batch2/raw/palace_lisbon_a_s4860.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "d9e8cb5c7155a4003b74bd909bf97cfb3bb43897fedfe3bae38b4e8f4b43ba8d",
+        "generation_record": "art_source/facilities/20261018_batch2/raw/palace_lisbon_a_s4860.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 4860,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "palace_london": {
+      "id": "facility:palace_london",
+      "facility": "palace",
+      "city": "london",
+      "lighting": "day",
+      "file": "palace_london.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "7ebe91c2c90c31385560feec1e54a7e97508ebf27484e6ba3abb60773f9aafe4",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/palace_london_a_s8200.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "559e98ad7ed4eb16d81bfa808884f4c2fe7260546ce982f8c3945bb1384d2b5c",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/palace_london_a_s8200.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8200,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "palace_seville": {
+      "id": "facility:palace_seville",
+      "facility": "palace",
+      "city": "seville",
+      "lighting": "day",
+      "file": "palace_seville.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "7b6c72284081511d09e8a611bc47c1f090c4dc35accbfb68185d0c8a06e1111f",
+      "source": {
+        "file": "art_source/facilities/20261018_batch2/raw/palace_seville_a_s4870.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "7c13f76e48e3600aaa8599a1aaa209eb7584cf7cc2b55ff8cdbb6914ba495dc2",
+        "generation_record": "art_source/facilities/20261018_batch2/raw/palace_seville_a_s4870.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 4870,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "pub_0": {
+      "id": "facility:pub_0",
+      "facility": "pub",
+      "tileset_group": 0,
+      "lighting": "night",
+      "file": "pub_0.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "dbd032455ae3f6520ecf2b8fe93628e56afde69e07aa239441b12c94c24c0d4d",
+      "source": {
+        "file": "art_source/facilities/20261018_batch1/raw/pub_0_night_d_s4112.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "bf1991f52730607e535dfb7e1ee3e867d9c0151cefd2d4f4561625f393c23c05",
+        "generation_record": "art_source/facilities/20261018_batch1/raw/pub_0_night_d_s4112.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 4112,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "pub_0_day": {
+      "id": "facility:pub_0_day",
+      "facility": "pub",
+      "tileset_group": 0,
+      "lighting": "day",
+      "file": "pub_0_day.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "1ec092a56ad38967d8b29e48c933c959669ee17d0eba3213b3dfe471651f06c8",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/pub_0_day_a_s24430.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "1d29c4d9a7d30b99c7450d65114f79ee5516cdb7148bbb9666ddfab008b039b6",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/pub_0_day_a_s24430.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24430,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "pub_1": {
+      "id": "facility:pub_1",
+      "facility": "pub",
+      "tileset_group": 1,
+      "lighting": "night",
+      "file": "pub_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "ca278884f8307aab4079f2a1e29bdce5d3d13fe43cc51788ae7aa64f531d4a67",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/pub_1_b_s8011.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "d8390530f1e80a5e0046220589385279a04597c43b489b1936cde7046a2c0a74",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/pub_1_b_s8011.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8011,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "pub_1_day": {
+      "id": "facility:pub_1_day",
+      "facility": "pub",
+      "tileset_group": 1,
+      "lighting": "day",
+      "file": "pub_1_day.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "46f74f749ef283fd30dd52cc1edd341280bb48768713649d498419a67f02057a",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/pub_1_day_a_s24500.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "b28bea2b2b8727ffc154d0de2064982811c0eb484754462f8b754b04716db44e",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/pub_1_day_a_s24500.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24500,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "pub_2": {
+      "id": "facility:pub_2",
+      "facility": "pub",
+      "tileset_group": 2,
+      "lighting": "night",
+      "file": "pub_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "b8c59c062137b8c6ae8784640f93fd836f197ae2e2984d1f18f9390c10ffe91b",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/pub_2_a_s8110.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "e8f5882936cd655a29a0e90a9d997ee0f20958115d2f8a8b899703a6455d524c",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/pub_2_a_s8110.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8110,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "pub_2_day": {
+      "id": "facility:pub_2_day",
+      "facility": "pub",
+      "tileset_group": 2,
+      "lighting": "day",
+      "file": "pub_2_day.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "bfeafff037523c0201b69eca314325df19203649e4e56899b62af674b940da7f",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/pub_2_day_a_s24502.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "fe4c090c9923a28dfce993e16c3f6aaa8aad5753e2d96f41387db513fca84cf1",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/pub_2_day_a_s24502.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24502,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "pub_3": {
+      "id": "facility:pub_3",
+      "facility": "pub",
+      "tileset_group": 3,
+      "lighting": "night",
+      "file": "pub_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "22c22fb2735e87511df15c87a8be2bad3020cc7249cca3b7be0a495a9ee9bb06",
+      "source": {
+        "file": "art_source/facilities/20261022_g3/raw/pub_3_a_s12162.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "3255491a21aed2ec2a213b3a3a1e05370824894a547f400bef22c7448294e172",
+        "generation_record": "art_source/facilities/20261022_g3/raw/pub_3_a_s12162.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12162,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "pub_3_day": {
+      "id": "facility:pub_3_day",
+      "facility": "pub",
+      "tileset_group": 3,
+      "lighting": "day",
+      "file": "pub_3_day.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "6d4c14560ac37740b81ced7b029083b8f5fcaea60e39bfa9e03e5aa0f660b86d",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/pub_3_day_a_s24504.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "6dac9e1f79ef91fbd1c106ba47240e447b1e2087851cd83a1fb980f10c498c43",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/pub_3_day_a_s24504.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24504,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "pub_4": {
+      "id": "facility:pub_4",
+      "facility": "pub",
+      "tileset_group": 4,
+      "lighting": "night",
+      "file": "pub_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "58e3b4641b75d9ba54ab63570059debef2ef7299d392a37218edc077faba171c",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/pub_4_a_s12002.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "924ed46bfb9ce1728f9c8b851853072904ebfa938fb327d4048c35c7e29d5e85",
+        "generation_record": "art_source/facilities/20261022_g456/raw/pub_4_a_s12002.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12002,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "pub_4_day": {
+      "id": "facility:pub_4_day",
+      "facility": "pub",
+      "tileset_group": 4,
+      "lighting": "day",
+      "file": "pub_4_day.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "b3f9218c617af0383fe3012de329c4e165bfce8482500cf8250f4be2c9ee2201",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/pub_4_day_b_s24507.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "de2bc00ee97fdc0fcd77bbe00081f342b4e7b52ba269e09865baee41afc2b86a",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/pub_4_day_b_s24507.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24507,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "pub_5": {
+      "id": "facility:pub_5",
+      "facility": "pub",
+      "tileset_group": 5,
+      "lighting": "night",
+      "file": "pub_5.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "c6d261ffe0af32574501299fe955bafdb50a70b63a645a7b03ce352a51651d59",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/pub_5_a_s12022.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f399c3f9c80a2a40174faf1ddec1c92e90eca5cdfc149702578ae78441ac2639",
+        "generation_record": "art_source/facilities/20261022_g456/raw/pub_5_a_s12022.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12022,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "pub_5_day": {
+      "id": "facility:pub_5_day",
+      "facility": "pub",
+      "tileset_group": 5,
+      "lighting": "day",
+      "file": "pub_5_day.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "7c5044012c82f92d7ee335e3948ffdf2dbdd94b5c9fd5758164a670a33b50c90",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/pub_5_day_a_s24508.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "ef699c05187ab18d47237b0e3bb34f3a7d1baf14a5017c2c1d1562fbaca86d2e",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/pub_5_day_a_s24508.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24508,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "pub_6": {
+      "id": "facility:pub_6",
+      "facility": "pub",
+      "tileset_group": 6,
+      "lighting": "night",
+      "file": "pub_6.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "e912b020f46085dcf643a4cf1bb64fa310a74fc2c93663d38183e8fa84832402",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/pub_6_a_s12038.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "9154a6ed16f839a890fadf2437fb85c8fe4158934798ee741ee395b66a2c9c55",
+        "generation_record": "art_source/facilities/20261022_g456/raw/pub_6_a_s12038.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12038,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "pub_6_day": {
+      "id": "facility:pub_6_day",
+      "facility": "pub",
+      "tileset_group": 6,
+      "lighting": "day",
+      "file": "pub_6_day.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "9e4a74e0ed0ef0754f8711e65bdeeaea2094aceb456990048f496d5e88814419",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/pub_6_day_b_s24511.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "bf088d73c4255bea706cac4492914de7d3c168f1226c5289e7d601a150e02e19",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/pub_6_day_b_s24511.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24511,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "residence_lisbon": {
+      "id": "facility:residence_lisbon",
+      "facility": "residence",
+      "city": "lisbon",
+      "lighting": "day",
+      "file": "residence_lisbon.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "87939a9e91b87f0c7a5a05fce5b565709e0d41ebd020d40d8ff573ea012e070d",
+      "source": {
+        "file": "art_source/facilities/20261107_residence/raw/rc049_hall_day_1_s26910.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "a28c4884a04600756a1f8eb86196e9a6914006d63f8420cd0da61dc4577d69d6",
+        "generation_record": "art_source/facilities/20261107_residence/raw/rc049_hall_day_1_s26910.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 26910,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "residence_lisbon_night": {
+      "id": "facility:residence_lisbon_night",
+      "facility": "residence",
+      "city": "lisbon",
+      "lighting": "night",
+      "file": "residence_lisbon_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "fbf9c64997300818551639a92a00c535aec49a988a86492c8638d275361f2d60",
+      "source": {
+        "file": "art_source/facilities/20261107_residence/raw/rc049_salon_night_2_s26915.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "de91f03e354435d091aee0ff404a825e8cb779eeefbe793f18e2ed322c46b6bb",
+        "generation_record": "art_source/facilities/20261107_residence/raw/rc049_salon_night_2_s26915.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 26915,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "scholar_0": {
+      "id": "facility:scholar_0",
+      "facility": "scholar",
+      "tileset_group": 0,
+      "lighting": "day",
+      "file": "scholar_0.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "d190854d90edc19cec76370328e9f1642c59f391a7211062d973c93ba0105928",
+      "source": {
+        "file": "art_source/facilities/20261102_scholar/raw/scholar_0_b_s25661.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "d9da6c90ef70520895bb4ad5dec39f5912578651e1888c585d0862ed0b0c515a",
+        "generation_record": "art_source/facilities/20261102_scholar/raw/scholar_0_b_s25661.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 25661,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "scholar_1": {
+      "id": "facility:scholar_1",
+      "facility": "scholar",
+      "tileset_group": 1,
+      "lighting": "day",
+      "file": "scholar_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "bab66f7d3f787fabcdf42c6e0429865da3f2d00f669fcd010187269bcec2953a",
+      "source": {
+        "file": "art_source/facilities/20261102_scholar/raw/scholar_1_a_s25662.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "b54aa50c685ae2f2c7efb4909606798ee256053f0755fac382fe63a75965cf13",
+        "generation_record": "art_source/facilities/20261102_scholar/raw/scholar_1_a_s25662.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 25662,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "scholar_2": {
+      "id": "facility:scholar_2",
+      "facility": "scholar",
+      "tileset_group": 2,
+      "lighting": "day",
+      "file": "scholar_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "959472669fa1071593b8cf18120df3d8203644c164b54e4e1bdef0285169cab1",
+      "source": {
+        "file": "art_source/facilities/20261102_scholar/raw/scholar_2_a_s25664.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "2b15c0151b976a1f9a9d993fe3d9a0cc763a92c4b0f2ac1dcc5c1de87658fa5a",
+        "generation_record": "art_source/facilities/20261102_scholar/raw/scholar_2_a_s25664.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 25664,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "scholar_3": {
+      "id": "facility:scholar_3",
+      "facility": "scholar",
+      "tileset_group": 3,
+      "lighting": "day",
+      "file": "scholar_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "1f4c4ff89b1ee36a2e96dd48a09fa46da1391ebf25f467224f748d063c028155",
+      "source": {
+        "file": "art_source/facilities/20261102_scholar/raw/scholar_3_a_s25666.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "e3d16af2e50d88fa9943759ee7ed490794f50e6e416416ac5a8901d88077d738",
+        "generation_record": "art_source/facilities/20261102_scholar/raw/scholar_3_a_s25666.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 25666,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "scholar_4": {
+      "id": "facility:scholar_4",
+      "facility": "scholar",
+      "tileset_group": 4,
+      "lighting": "day",
+      "file": "scholar_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "396395e6b79d615ac021c2cd7cab97e2047ace178596262510f7b4a52d751243",
+      "source": {
+        "file": "art_source/facilities/20261102_scholar/raw/scholar_4_a_s25668.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "00270b6a7c597f0a07db2d6579bb0eb07116ff63f8004ccf644fca8b95d64831",
+        "generation_record": "art_source/facilities/20261102_scholar/raw/scholar_4_a_s25668.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 25668,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "scholar_5": {
+      "id": "facility:scholar_5",
+      "facility": "scholar",
+      "tileset_group": 5,
+      "lighting": "day",
+      "file": "scholar_5.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "76bf702cf4a3ff625fd9ff49e8e278a4852f4a1c27936d674eea2c9c113341c5",
+      "source": {
+        "file": "art_source/facilities/20261102_scholar/raw/scholar_5_a_s25670.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f3b0add311611a9290b43779419ef9579f2bc38b7eed4ab30029ec0c2042d098",
+        "generation_record": "art_source/facilities/20261102_scholar/raw/scholar_5_a_s25670.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 25670,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "scholar_6": {
+      "id": "facility:scholar_6",
+      "facility": "scholar",
+      "tileset_group": 6,
+      "lighting": "day",
+      "file": "scholar_6.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "7f69446de25217068474547903da8f5e67fd03fc81a6488e1186d9dc7c6b1005",
+      "source": {
+        "file": "art_source/facilities/20261102_scholar/raw/scholar_6_b_s25673.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "aabcf7190daeb071ca1ff4358e8774aa059a0a15aeed104681f6bbb6246d6b96",
+        "generation_record": "art_source/facilities/20261102_scholar/raw/scholar_6_b_s25673.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 25673,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "shipyard_0": {
+      "id": "facility:shipyard_0",
+      "facility": "shipyard",
+      "tileset_group": 0,
+      "lighting": "day",
+      "file": "shipyard_0.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "30315fdb26c1841ee459a7d450d4d9fa5165d66be1aa5ad23037637ccd79ad0d",
+      "source": {
+        "file": "art_source/facilities/20261018_batch1/raw/shipyard_0_c_s4211.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "364b6834080da8dcd0a61f43ecf8433e988712ab1036b5d7878a47ba2f244b24",
+        "generation_record": "art_source/facilities/20261018_batch1/raw/shipyard_0_c_s4211.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 4211,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "shipyard_1": {
+      "id": "facility:shipyard_1",
+      "facility": "shipyard",
+      "tileset_group": 1,
+      "lighting": "day",
+      "file": "shipyard_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "18f95805af03f591025403f78713757e9a3facc92e3c57f1c30da3e28af54ee5",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/shipyard_1_a_s8020.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "851e88f5b76a624a756cf41e19af664ce1939bb6f2cd9c66cf5587c74a0b3f1d",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/shipyard_1_a_s8020.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8020,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "shipyard_2": {
+      "id": "facility:shipyard_2",
+      "facility": "shipyard",
+      "tileset_group": 2,
+      "lighting": "day",
+      "file": "shipyard_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "9053c1121dfec988f99c40426c49fab92568725c17eb02f93e0737495b479fb1",
+      "source": {
+        "file": "art_source/facilities/20261018_batch3/raw/shipyard_2_a_s8120.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "fa259edfcfb23d2f826c3a5520ecd2dd5ded8abdd405f0bb31508af1bc192c52",
+        "generation_record": "art_source/facilities/20261018_batch3/raw/shipyard_2_a_s8120.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 8120,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "shipyard_3": {
+      "id": "facility:shipyard_3",
+      "facility": "shipyard",
+      "tileset_group": 3,
+      "lighting": "day",
+      "file": "shipyard_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "9c7164dd0db6f5f4c3df92b812c5c782389b804d18f160ece6ecc122c0365fde",
+      "source": {
+        "file": "art_source/facilities/20261022_g3/raw/shipyard_3_a_s12164.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f63b1dbb018b3085d3ab35aa501b2a576cff16b03312cfff51bc9dca99139598",
+        "generation_record": "art_source/facilities/20261022_g3/raw/shipyard_3_a_s12164.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12164,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "shipyard_4": {
+      "id": "facility:shipyard_4",
+      "facility": "shipyard",
+      "tileset_group": 4,
+      "lighting": "day",
+      "file": "shipyard_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "becbde19ef80830058b22740a68d59872ec130c04c704ab62fafcb20c17a3d0d",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/shipyard_4_a_s12004.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "bd04bb9fa554a7637d4728c17e92d7329e9319942326d6ca1894d9cb17302b47",
+        "generation_record": "art_source/facilities/20261022_g456/raw/shipyard_4_a_s12004.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12004,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "shipyard_5": {
+      "id": "facility:shipyard_5",
+      "facility": "shipyard",
+      "tileset_group": 5,
+      "lighting": "day",
+      "file": "shipyard_5.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "1fe33d94e82f330cc593211d9cce3e25aee7ef1d5b0210b0490f9032d1c2c0ea",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/shipyard_5_a_s12024.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "1e73f2021d35cb90921454bba4d8782b6c97da08e7361b4cf926de3db9640344",
+        "generation_record": "art_source/facilities/20261022_g456/raw/shipyard_5_a_s12024.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12024,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "shipyard_6": {
+      "id": "facility:shipyard_6",
+      "facility": "shipyard",
+      "tileset_group": 6,
+      "lighting": "day",
+      "file": "shipyard_6.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "515f76d92b3d43bd8a75c57ee7d6932c0ae1c2fde24e47d93325c6e3e049deeb",
+      "source": {
+        "file": "art_source/facilities/20261022_g456/raw/shipyard_6_a_s12040.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "038725c453f98c8fd412279b0ad4e59cefce19c6a8a7ea579201704488271ada",
+        "generation_record": "art_source/facilities/20261022_g456/raw/shipyard_6_a_s12040.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12040,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "supply_port_3": {
+      "id": "facility:supply_port_3",
+      "facility": "supply_port",
+      "tileset_group": 3,
+      "lighting": "day",
+      "file": "supply_port_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "fa30efe80f062681ad9e4dc385f9885491f262861bdbb77b18c327e31347a646",
+      "source": {
+        "file": "art_source/facilities/20261022_g3/raw/supply_port_3_a_s12180.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "a4c6008c573da920980e4a8fd8d10fb91f8586f86c123772e7ef7a3056307d44",
+        "generation_record": "art_source/facilities/20261022_g3/raw/supply_port_3_a_s12180.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 12180,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "supply_port_3:china": {
+      "id": "facility:supply_port_3:china",
+      "facility": "supply_port",
+      "tileset_group": 3,
+      "culture_region": "china",
+      "lighting": "day",
+      "file": "supply_port_3_china.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "3cb3966b1cf9d7d1d2d5cda9827afccd7f93076c481ae9abd1ed54b9eea2a565",
+      "source": {
+        "file": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_china_a_s26101.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "4246439a8ff902bb15ba87c5bdd36d688b2257333d28e921e3b65be2040c8004",
+        "generation_record": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_china_a_s26101.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 26101,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.44.0"
+      }
+    },
+    "supply_port_3:china_dusk": {
+      "id": "facility:supply_port_3:china_dusk",
+      "facility": "supply_port",
+      "tileset_group": 3,
+      "culture_region": "china",
+      "lighting": "dusk",
+      "file": "supply_port_3_china_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "04fbb2655acbfaaa1f7649e26837de581cde0137d43653306a7894307e6b2af5",
+      "source": {
+        "file": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_china_dusk_a_s26201.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "3aba88547417c85864ffd459dbbbe6e8d85e5180c7aef615f7fd7f40c9477180",
+        "generation_record": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_china_dusk_a_s26201.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 26201,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.44.0"
+      }
+    },
+    "supply_port_3:china_night": {
+      "id": "facility:supply_port_3:china_night",
+      "facility": "supply_port",
+      "tileset_group": 3,
+      "culture_region": "china",
+      "lighting": "night",
+      "file": "supply_port_3_china_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "07ceb853a0f6fb2ba6d2d2420f529b36acbd9133e25ebbcc532320146ff14bae",
+      "source": {
+        "file": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_china_night_b_s26204.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "e1e3cf3e65c66f388563268388d76a71ef30e64c182a61d2c66699c3187f6011",
+        "generation_record": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_china_night_b_s26204.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 26204,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.44.0"
+      }
+    },
+    "supply_port_3:japan": {
+      "id": "facility:supply_port_3:japan",
+      "facility": "supply_port",
+      "tileset_group": 3,
+      "culture_region": "japan",
+      "lighting": "day",
+      "file": "supply_port_3_japan.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "9f268b5c8906df6cd7dd58d43a95b20b5ff14016e5da90ee25dba37af2656262",
+      "source": {
+        "file": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_japan_a_s26111.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "e2f8e261e0ef5ebd89bea201af4877258aade9c47721908ed2486801b2225299",
+        "generation_record": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_japan_a_s26111.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 26111,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.44.0"
+      }
+    },
+    "supply_port_3:japan_dusk": {
+      "id": "facility:supply_port_3:japan_dusk",
+      "facility": "supply_port",
+      "tileset_group": 3,
+      "culture_region": "japan",
+      "lighting": "dusk",
+      "file": "supply_port_3_japan_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "1b764ac3a9ce36ce57bd05fa75d440ee2fd2a63bfd0cc8a4ea41c184ac966159",
+      "source": {
+        "file": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_japan_dusk_b_s26206.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "66a50fa0d07fdb7e16284ef9ae2c2f8d2072c09671cf2642c27c31d7f1718bd5",
+        "generation_record": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_japan_dusk_b_s26206.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 26206,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.44.0"
+      }
+    },
+    "supply_port_3:japan_night": {
+      "id": "facility:supply_port_3:japan_night",
+      "facility": "supply_port",
+      "tileset_group": 3,
+      "culture_region": "japan",
+      "lighting": "night",
+      "file": "supply_port_3_japan_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "6aeb3b745af42cd9958688b1afaeb620f6c62fa2a5da15051d95593bddc9d6bf",
+      "source": {
+        "file": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_japan_night_a_s26207.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "6e9ced82e308f09ccdde1756e6ebe04eb2ae29fbbf06b90465f39470c34c1ac6",
+        "generation_record": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_japan_night_a_s26207.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 26207,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.44.0"
+      }
+    },
+    "supply_port_3:south_europe": {
+      "id": "facility:supply_port_3:south_europe",
+      "facility": "supply_port",
+      "tileset_group": 3,
+      "culture_region": "south_europe",
+      "lighting": "day",
+      "file": "supply_port_3_south_europe.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "b254b66fe6a91dfddf09f95a643fe95b386d0ec21ae7ac1a1063a609106eeaec",
+      "source": {
+        "file": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_south_europe_a_s26121.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "2d126f272e22dcf83781466983958b5182048e2a357ed21258f60c8a08f39c78",
+        "generation_record": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_south_europe_a_s26121.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 26121,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.44.0"
+      }
+    },
+    "supply_port_3:south_europe_dusk": {
+      "id": "facility:supply_port_3:south_europe_dusk",
+      "facility": "supply_port",
+      "tileset_group": 3,
+      "culture_region": "south_europe",
+      "lighting": "dusk",
+      "file": "supply_port_3_south_europe_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "9f7c29816737932f231d13788c51c276a35a2005ef2c4aa8f4e13ec2bad87a6d",
+      "source": {
+        "file": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_south_europe_dusk_a_s26209.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "59ae55caf575da3c16c2af40069d879edafd45f7606a8e6108cb35b2ed114e82",
+        "generation_record": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_south_europe_dusk_a_s26209.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 26209,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.44.0"
+      }
+    },
+    "supply_port_3:south_europe_night": {
+      "id": "facility:supply_port_3:south_europe_night",
+      "facility": "supply_port",
+      "tileset_group": 3,
+      "culture_region": "south_europe",
+      "lighting": "night",
+      "file": "supply_port_3_south_europe_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "bbdbc43b1e197fe00691f18770788aeebac65eeee71d471d5dc9b521ab71a930",
+      "source": {
+        "file": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_south_europe_night_a_s26211.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "5ec3041823276abc5a939b3c9bf94f0066b3d1af89e2a433c723538095ee0619",
+        "generation_record": "art_source/facilities/20261123_supply_regions/raw/supply_port_3_south_europe_night_a_s26211.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 26211,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.44.0"
+      }
+    },
+    "supply_port_3_cold": {
+      "id": "facility:supply_port_3_cold",
+      "facility": "supply_port",
+      "tileset_group": 3,
+      "climate": "cold",
+      "lighting": "day",
+      "file": "supply_port_3_cold.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "ef8fe46bf02f19e820f377f2863bc0231fdf2fa1db76a61eb5d89e0fa5f68d27",
+      "source": {
+        "file": "art_source/facilities/20261031_cold_supply/raw/supply_port_3_cold_b_s25301.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "2f206853c51106e2257971d39c81fcf9d83e08b3fa47e69781a15caf0112305c",
+        "generation_record": "art_source/facilities/20261031_cold_supply/raw/supply_port_3_cold_b_s25301.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 25301,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "supply_port_3_cold_dusk": {
+      "id": "facility:supply_port_3_cold_dusk",
+      "facility": "supply_port",
+      "tileset_group": 3,
+      "climate": "cold",
+      "lighting": "dusk",
+      "file": "supply_port_3_cold_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "174971373bd087976ca3fe87dbd5e6a70e1bc0204b185b5dcabac461a11fc19c",
+      "source": {
+        "file": "art_source/facilities/20261031_cold_supply/raw/supply_port_3_cold_dusk_a_s25310.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "7b3b0016d96cc0cf8db36c63de0c9dd03ff53295643b35ed829d1cf7bbcc058d",
+        "generation_record": "art_source/facilities/20261031_cold_supply/raw/supply_port_3_cold_dusk_a_s25310.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 25310,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "supply_port_3_cold_night": {
+      "id": "facility:supply_port_3_cold_night",
+      "facility": "supply_port",
+      "tileset_group": 3,
+      "climate": "cold",
+      "lighting": "night",
+      "file": "supply_port_3_cold_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "49a2d94773c8c572884dbab5a14801a088b5e250f9adeed2701cb559027fb216",
+      "source": {
+        "file": "art_source/facilities/20261031_cold_supply/raw/supply_port_3_cold_night_a_s25312.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "a00fea09f82b7d268c9e578c2a2defca300d191be3cedc4c6c884b3b029cb0b2",
+        "generation_record": "art_source/facilities/20261031_cold_supply/raw/supply_port_3_cold_night_a_s25312.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 25312,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "supply_port_3_dusk": {
+      "id": "facility:supply_port_3_dusk",
+      "facility": "supply_port",
+      "tileset_group": 3,
+      "lighting": "dusk",
+      "file": "supply_port_3_dusk.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "ab08fa1fc76288c59a40dd3052d2b1b8da078b1ace6b6c94f553e4f46080d367",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/supply_port_3_dusk_a_s24564.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "56bf7f96cde980b5a9a8dc6dbb80eeb05fcd7821609d33aff96a834bba7c085a",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/supply_port_3_dusk_a_s24564.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24564,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    },
+    "supply_port_3_night": {
+      "id": "facility:supply_port_3_night",
+      "facility": "supply_port",
+      "tileset_group": 3,
+      "lighting": "night",
+      "file": "supply_port_3_night.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "sha256": "e985d7b3faea7f671cc1a0e7a1f908818fbb6671fdc9d1076b24dffe83069e7f",
+      "source": {
+        "file": "art_source/facilities/20261027_lighting/raw/supply_port_3_night_a_s24566.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "2a419d971ae0f9c1bf7f8bce243c5431af6c372608f1c948b616b0445d8b3595",
+        "generation_record": "art_source/facilities/20261027_lighting/raw/supply_port_3_night_a_s24566.json"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24566,
+        "workflow": "qwen21_t2i.api.json",
+        "comfyui": "0.38.0"
+      }
+    }
+  }
+}

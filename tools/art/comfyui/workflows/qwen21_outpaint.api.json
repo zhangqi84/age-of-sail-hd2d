@@ -1,0 +1,136 @@
+{
+ "_comment": "扩画：画布只作 VAEEncode 起点（{{canvas}} 为服务器已上传文件名），参考图（原图）只进文本编码器；蒙版白区重绘。",
+ "1": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "{{unet}}",
+   "weight_dtype": "default"
+  }
+ },
+ "2": {
+  "class_type": "QwenImage21Cache",
+  "inputs": {
+   "model": [
+    "1",
+    0
+   ],
+   "device": "auto",
+   "dtype": "default"
+  }
+ },
+ "3": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "{{clip}}",
+   "type": "qwen_image",
+   "device": "default"
+  }
+ },
+ "4": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "{{vae}}"
+  }
+ },
+ "5": {
+  "class_type": "TextEncodeQwenImage21",
+  "inputs": {
+   "clip": [
+    "3",
+    0
+   ],
+   "prompt": "{{prompt}}",
+   "negative_prompt": "{{negative}}",
+   "resolution": 1024
+  }
+ },
+ "6": {
+  "class_type": "VAEEncode",
+  "inputs": {
+   "pixels": [
+    "c1",
+    0
+   ],
+   "vae": [
+    "4",
+    0
+   ]
+  }
+ },
+ "10": {
+  "class_type": "LoadImageMask",
+  "inputs": {
+   "image": "{{mask}}",
+   "channel": "red"
+  }
+ },
+ "11": {
+  "class_type": "SetLatentNoiseMask",
+  "inputs": {
+   "samples": [
+    "6",
+    0
+   ],
+   "mask": [
+    "10",
+    0
+   ]
+  }
+ },
+ "7": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "2",
+    0
+   ],
+   "positive": [
+    "5",
+    0
+   ],
+   "negative": [
+    "5",
+    1
+   ],
+   "latent_image": [
+    "11",
+    0
+   ],
+   "seed": "{{seed}}",
+   "steps": "{{steps}}",
+   "cfg": "{{cfg}}",
+   "sampler_name": "{{sampler}}",
+   "scheduler": "{{scheduler}}",
+   "denoise": "{{denoise}}"
+  }
+ },
+ "8": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "7",
+    0
+   ],
+   "vae": [
+    "4",
+    0
+   ]
+  }
+ },
+ "9": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "8",
+    0
+   ],
+   "filename_prefix": "{{prefix}}"
+  }
+ },
+ "c1": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "{{canvas}}"
+  }
+ }
+}

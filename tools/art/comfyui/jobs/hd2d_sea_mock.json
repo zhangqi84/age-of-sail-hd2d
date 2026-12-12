@@ -1,0 +1,70 @@
+{
+ "_comment": "HD-2D 海上效果图（用户 2026-10-19：把原版海上画面喂给本地千问，加现代化描述出效果图，再让原型往效果图靠；同日取消“原版图像不能作生成输入”的限制）；参考图为原版 DOS 中文版海上截图（里斯本），种子 9184 起。",
+ "defaults": {
+  "steps": 40,
+  "width": 1920,
+  "height": 1088
+ },
+ "jobs": [
+  {
+   "id": "sea_mock_a_0",
+   "params": {
+    "seed": 9184,
+    "refs": [
+     "art_source/hd2d/sea/s1/orig_ref/orig_sea_lisbon.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep ultramarine blue sea covered with a fine fish-scale wave pattern, one solid dark green landmass, a thin sandy coastline, a blue river with sandy banks, two small purple-grey mountain peaks and a red-brown framed anchor emblem marking the port of Lisbon. Redraw this same map view as a screenshot of a modern HD-2D remake of the game, in the style of Octopath Traveler and Triangle Strategy: keep the same coastline shape, river and port position, keep the same colour palette and mood so it clearly recalls the original, but render it as a 3D diorama seen from a camera tilted about 30 degrees, with high-definition pixel-art textures, soft sunlight from the upper left, gentle soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves, one small wooden carrack with white sails sailing near the port. The land reads as one continuous whole covered by a dense dark green forest canopy, with no scattered clutter. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "sea_mock_a_1",
+   "params": {
+    "seed": 9185,
+    "refs": [
+     "art_source/hd2d/sea/s1/orig_ref/orig_sea_lisbon.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep ultramarine blue sea covered with a fine fish-scale wave pattern, one solid dark green landmass, a thin sandy coastline, a blue river with sandy banks, two small purple-grey mountain peaks and a red-brown framed anchor emblem marking the port of Lisbon. Redraw this same map view as a screenshot of a modern HD-2D remake of the game, in the style of Octopath Traveler and Triangle Strategy: keep the same coastline shape, river and port position, keep the same colour palette and mood so it clearly recalls the original, but render it as a 3D diorama seen from a camera tilted about 30 degrees, with high-definition pixel-art textures, soft sunlight from the upper left, gentle soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves, one small wooden carrack with white sails sailing near the port. The land reads as one continuous whole covered by a dense dark green forest canopy, with no scattered clutter. No text, no user interface, no borders. "
+   }
+  },
+  {
+   "id": "sea_mock_b_0",
+   "params": {
+    "seed": 9186,
+    "refs": [
+     "art_source/hd2d/sea/s1/orig_ref/orig_sea_lisbon.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep ultramarine blue sea covered with a fine fish-scale wave pattern, one solid dark green landmass, a thin sandy coastline, a blue river with sandy banks, two small purple-grey mountain peaks and a red-brown framed anchor emblem marking the port of Lisbon. Redraw this same map view as a screenshot of a modern HD-2D remake of the game, in the style of Octopath Traveler and Triangle Strategy: keep the same coastline shape, river and port position, keep the same colour palette and mood so it clearly recalls the original, but render it as a 3D diorama seen from a camera tilted about 30 degrees, with high-definition pixel-art textures, soft sunlight from the upper left, gentle soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves, one small wooden carrack with white sails sailing near the port. The land reads as one continuous whole covered by a dense dark green forest canopy, with no scattered clutter. No text, no user interface, no borders. Chunky hand-crafted pixel art, the sea keeps a stylised fish-scale wave pattern, crisp dark outlines along the coast."
+   }
+  },
+  {
+   "id": "sea_mock_b_1",
+   "params": {
+    "seed": 9187,
+    "refs": [
+     "art_source/hd2d/sea/s1/orig_ref/orig_sea_lisbon.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep ultramarine blue sea covered with a fine fish-scale wave pattern, one solid dark green landmass, a thin sandy coastline, a blue river with sandy banks, two small purple-grey mountain peaks and a red-brown framed anchor emblem marking the port of Lisbon. Redraw this same map view as a screenshot of a modern HD-2D remake of the game, in the style of Octopath Traveler and Triangle Strategy: keep the same coastline shape, river and port position, keep the same colour palette and mood so it clearly recalls the original, but render it as a 3D diorama seen from a camera tilted about 30 degrees, with high-definition pixel-art textures, soft sunlight from the upper left, gentle soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves, one small wooden carrack with white sails sailing near the port. The land reads as one continuous whole covered by a dense dark green forest canopy, with no scattered clutter. No text, no user interface, no borders. Chunky hand-crafted pixel art, the sea keeps a stylised fish-scale wave pattern, crisp dark outlines along the coast."
+   }
+  },
+  {
+   "id": "sea_mock_c_0",
+   "params": {
+    "seed": 9188,
+    "refs": [
+     "art_source/hd2d/sea/s1/orig_ref/orig_sea_lisbon.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep ultramarine blue sea covered with a fine fish-scale wave pattern, one solid dark green landmass, a thin sandy coastline, a blue river with sandy banks, two small purple-grey mountain peaks and a red-brown framed anchor emblem marking the port of Lisbon. Redraw this same map view as a screenshot of a modern HD-2D remake of the game, in the style of Octopath Traveler and Triangle Strategy: keep the same coastline shape, river and port position, keep the same colour palette and mood so it clearly recalls the original, but render it as a 3D diorama seen from a camera tilted about 30 degrees, with high-definition pixel-art textures, soft sunlight from the upper left, gentle soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves, one small wooden carrack with white sails sailing near the port. The land reads as one continuous whole covered by a dense dark green forest canopy, with no scattered clutter. No text, no user interface, no borders. Slightly higher, almost top-down camera like the original, the land with gentle rolling relief and soft rounded forest canopy, the port drawn as a small emblem-like miniature harbour town."
+   }
+  },
+  {
+   "id": "sea_mock_c_1",
+   "params": {
+    "seed": 9189,
+    "refs": [
+     "art_source/hd2d/sea/s1/orig_ref/orig_sea_lisbon.png"
+    ],
+    "prompt": "Image 1 is a screenshot of the sea world map of the 1993 DOS game Uncharted Waters 2 (Daikoukai Jidai II): a deep ultramarine blue sea covered with a fine fish-scale wave pattern, one solid dark green landmass, a thin sandy coastline, a blue river with sandy banks, two small purple-grey mountain peaks and a red-brown framed anchor emblem marking the port of Lisbon. Redraw this same map view as a screenshot of a modern HD-2D remake of the game, in the style of Octopath Traveler and Triangle Strategy: keep the same coastline shape, river and port position, keep the same colour palette and mood so it clearly recalls the original, but render it as a 3D diorama seen from a camera tilted about 30 degrees, with high-definition pixel-art textures, soft sunlight from the upper left, gentle soft shadows, subtle tilt-shift depth of field at the top and bottom edges, sparkling light on the ocean waves, one small wooden carrack with white sails sailing near the port. The land reads as one continuous whole covered by a dense dark green forest canopy, with no scattered clutter. No text, no user interface, no borders. Slightly higher, almost top-down camera like the original, the land with gentle rolling relief and soft rounded forest canopy, the port drawn as a small emblem-like miniature harbour town."
+   }
+  }
+ ]
+}

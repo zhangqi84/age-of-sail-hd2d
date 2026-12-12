@@ -1,0 +1,141 @@
+{
+  "spec": "docs/art/characters.md",
+  "entity_key": "original:portrait:28",
+  "slug": "portrait_28",
+  "name": "荷兰总督",
+  "original_kao": 28,
+  "path_basis": "manifest_directory",
+  "status": "accepted",
+  "user_visual_acceptance": true,
+  "defringe_alpha": 200,
+  "defringe_decontaminate": true,
+  "clear_padding_output_pixels": 4,
+  "horizontal_flip_allowed": false,
+  "processing": "Edge defringe: alpha<200 cleared, outer 4px recoloured from nearest inner pixels, pale pockets and fragments removed, non-hair edge eroded 1px, re-antialiased (tools/art/defringe.py); bust: automatic crop from alpha>32 bbox; face: fixed square head box and proportional Lanczos contain; raw generation retained unchanged.",
+  "source": {
+    "file": "../../../../../art_source/story/20261024_kao/raw/portrait_28_f_s20559.png",
+    "sha256": "4712dd2f9925a910f68752b0d29852f3c254d980072b9a052673f56145782603",
+    "size": [
+      1024,
+      1024
+    ],
+    "seed": 20559
+  },
+  "generator": {
+    "model": "qwen-image-2.1",
+    "seed": 20559,
+    "prompt": "This is an RGBA format image with transparency. Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Edit image 1. Keep exactly the same person: the same face, age, hairstyle, facial hair, expression, pose, framing and clothing design, and keep the transparent background. Only repaint the colours as a FULL-COLOUR illustration with saturation matching the other characters of the series: warm natural skin tones, clearly coloured clothes as described here: black clothing with a white collar, a warm brown fur-trimmed robe with dark red lining. No grey wash, no sepia, no desaturated look. One distinct character in a 1024 square transparent image. Medium-distance THREE-QUARTER LENGTH from complete top of head to BOTH UPPER THIGHS, full waist and hips visible. Head near y=12percent, waist y=62percent, hips by y=85percent, silhouette within x15-85percent y6-94percent. Body turned slightly toward the viewer, face clearly visible. Natural five-finger hands, understated film-anime shading matching Joao. No scenery, floor, ground shadow, letters, symbols with writing, watermark, border. The image has an alpha channel and a transparent background.",
+    "job_file": "tools/art/comfyui/jobs/story_kao_batch2_r4.json"
+  },
+  "assets": {
+    "bust": {
+      "file": "bust_512.png",
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "sha256": "b0b65866db5ffbb5019ccd813a9a8c3c7a9cc74d98922db068eeab50213698d5",
+      "alpha_bbox": [
+        25,
+        4,
+        486,
+        512
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          301,
+          12,
+          783,
+          491
+        ],
+        "scaled_size": [
+          512,
+          508
+        ],
+        "destination_offset": [
+          0,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "palace_bust.py：脸高缩放到 116 像素（两侧放不下时整体缩小到放下）、剪影顶端在 y=4、按剪影宽度横向居中，下沿裁在方框底边（王宫君主胸像对齐，主导 2026-11-12）"
+      },
+      "anchor_px": [
+        256.0,
+        512
+      ],
+      "format": "RGBA PNG"
+    },
+    "face": {
+      "file": "face_156.png",
+      "size": [
+        156,
+        156
+      ],
+      "mode": "RGBA",
+      "sha256": "eef5a89f6ea905cc8adf4f1ebaa0891d90519c0233273b6f1b1700bfec1088be",
+      "alpha_bbox": [
+        10,
+        9,
+        152,
+        152
+      ],
+      "transform": {
+        "input_crop_box_original_pixels": [
+          418,
+          1,
+          636,
+          220
+        ],
+        "scaled_size": [
+          148,
+          148
+        ],
+        "destination_offset": [
+          4,
+          4
+        ],
+        "filter": "Pillow_LANCZOS",
+        "rotation": 0,
+        "rule": "face_crop.py：边长 1.7×脸高（高头饰按头饰顶到下巴放大），横向按整个头的左右范围居中，鼻尖高度 0.6（高头饰时略低）"
+      },
+      "anchor_px": [
+        78.0,
+        156
+      ],
+      "format": "RGBA PNG",
+      "eyes_px": [
+        52.4,
+        87.6
+      ],
+      "mouth_px": [
+        54.8,
+        116.2
+      ],
+      "nose_px": [
+        49.1,
+        102.6
+      ],
+      "landmarks": {
+        "file": "art_source/characters/face_landmarks.json",
+        "detector": "opencv_yunet_2023mar"
+      }
+    },
+    "plate": {
+      "file": "plate_232.png",
+      "sha256": "fa00d0733d1f42d3a681959029df3b8206433a8897b5e9a20e1d69f979b7daa6",
+      "canvas": [
+        200,
+        232
+      ],
+      "format": "RGBA PNG",
+      "source_file": "art_source/ui/hd2d/portrait_plate/plate.py",
+      "rule": "由 bust_512 裁：头高 138、头顶留 12、下沿平切，单挑顶栏名牌头像位 100×116 的 2 倍；不翻转"
+    }
+  },
+  "acceptance_evidence": {
+    "date": "2026-11-12",
+    "decision": "用户看王宫君主对照指出白色轮廓线：源图最外 1～2 像素是半透明浅色描边，按 97 的去边参数重出；人物不变"
+  }
+}

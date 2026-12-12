@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1620" width="1920" height="1620" font-family="PingFang SC, Noto Sans CJK SC, sans-serif">
+<!-- 单挑暗牌交锋：状态与近景线框（DEC-DUEL-CARDS 重做稿 §9、§11.5、§12.4）。六格各为 1920×1080 的半尺寸示意，非成品。 -->
+<rect width="1920" height="1620" fill="#1E140C"/>
+
+<!-- A 亮牌结算 -->
+<g transform="translate(0,0)">
+<rect x="8" y="8" width="944" height="524" fill="#9DB7CC"/>
+<rect x="8" y="200" width="944" height="332" fill="#C9B08A"/>
+<text x="24" y="40" font-size="24" fill="#2A1A10">A　亮牌结算（双方确认后）</text>
+<rect x="330" y="80" width="300" height="120" rx="8" fill="#2A1A10" opacity="0.6"/>
+<rect x="390" y="92" width="72" height="100" rx="5" fill="#C9A06A" stroke="#B87333" stroke-width="3"/>
+<text x="426" y="148" font-size="16" fill="#2A1A10" text-anchor="middle">劈刺</text>
+<rect x="498" y="92" width="72" height="100" rx="5" fill="#C9A06A" stroke="#4E8C7A" stroke-width="3"/>
+<text x="534" y="148" font-size="16" fill="#2A1A10" text-anchor="middle">化解</text>
+<rect x="290" y="240" width="80" height="170" rx="12" fill="#6B8BA8"/>
+<rect x="590" y="240" width="80" height="170" rx="12" fill="#A85A50"/>
+<text x="630" y="230" font-size="26" fill="#C8503C" text-anchor="middle">−2</text>
+<text x="330" y="230" font-size="26" fill="#C8503C" text-anchor="middle">−4</text>
+<text x="690" y="300" font-size="18" fill="#7A3E10">铜盾挡 10、掉 2</text>
+<text x="160" y="300" font-size="18" fill="#2A1A10">吃反击 4</text>
+<g font-size="17" fill="#2A1A10">
+<text x="24" y="450">1. 两张牌同时翻面（约 0.3 秒）</text>
+<text x="24" y="474">2. 按“作废、掉包 → 技巧 → 守招 → 攻招”逐步弹数字</text>
+<text x="24" y="498">3. 先手方先出刀；打倒对方时对方的刀停在半空</text>
+<text x="24" y="522">4. 铜盾碎裂，牌缩回交锋槽压暗</text>
+</g>
+</g>
+
+<!-- B 皮耶特看牌 -->
+<g transform="translate(960,0)">
+<rect x="8" y="8" width="944" height="524" fill="#9DB7CC"/>
+<rect x="8" y="200" width="944" height="332" fill="#C9B08A"/>
+<text x="24" y="40" font-size="24" fill="#2A1A10">B　皮耶特“鉴定”：先看后出（H4）</text>
+<rect x="330" y="80" width="300" height="140" rx="8" fill="#2A1A10" opacity="0.6"/>
+<rect x="390" y="96" width="72" height="100" rx="5" fill="none" stroke="#F0E2C4" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="498" y="96" width="72" height="100" rx="5" fill="#8C7B5A" stroke="#E8C478" stroke-width="3"/>
+<rect x="498" y="96" width="72" height="100" rx="5" fill="#C9A06A" opacity="0.55" stroke="#B87333" stroke-width="3"/>
+<text x="534" y="150" font-size="16" fill="#2A1A10" text-anchor="middle">力劈</text>
+<circle cx="570" cy="96" r="16" fill="#3B2416" stroke="#F3D27A" stroke-width="2"/>
+<text x="570" y="102" font-size="16" fill="#F3D27A" text-anchor="middle">鉴</text>
+<g font-size="17" fill="#2A1A10">
+<text x="24" y="440">· 对手扣下的牌在背面上半透明翻开，角上挂“鉴定”放大镜标记</text>
+<text x="24" y="464">· 只给玩家看；对手人物照常做起手动作</text>
+<text x="24" y="488">· 本回合剩下的交锋都这样；回合结束标记消失</text>
+<text x="24" y="512">· “真伪立辨”同样效果，另加对手这张牌被划掉作废</text>
+</g>
+</g>
+
+<!-- C 恩斯特推演四选一 -->
+<g transform="translate(0,540)">
+<rect x="8" y="8" width="944" height="524" fill="#9DB7CC"/>
+<rect x="8" y="200" width="944" height="332" fill="#C9B08A"/>
+<text x="24" y="40" font-size="24" fill="#2A1A10">C　恩斯特“推演”：四选一（H4）</text>
+<rect x="200" y="80" width="560" height="230" rx="10" fill="#3B2416" stroke="#E8C478" stroke-width="4"/>
+<text x="480" y="122" font-size="22" fill="#F0E2C4" text-anchor="middle">推演：对手下一次交锋出——</text>
+<g font-size="22" fill="#F0E2C4" text-anchor="middle">
+<rect x="226" y="150" width="116" height="116" rx="10" fill="#7A2E22" stroke="#F3D27A" stroke-width="4"/>
+<text x="284" y="200">剑</text><text x="284" y="246">攻</text>
+<rect x="356" y="150" width="116" height="116" rx="10" fill="#2E5A4E" stroke="#E8C478" stroke-width="2"/>
+<text x="414" y="200">盾</text><text x="414" y="246">守</text>
+<rect x="486" y="150" width="116" height="116" rx="10" fill="#7A6A2E" stroke="#E8C478" stroke-width="2"/>
+<text x="544" y="200">星</text><text x="544" y="246">技</text>
+<rect x="616" y="150" width="116" height="116" rx="10" fill="#4A4038" stroke="#E8C478" stroke-width="2"/>
+<text x="674" y="200">—</text><text x="674" y="246">不出</text>
+</g>
+<text x="480" y="296" font-size="15" fill="#BEAC8C" text-anchor="middle">取消返回选牌</text>
+<g font-size="17" fill="#2A1A10">
+<text x="24" y="440">· 选中推演卡点“扣下”后弹出；图标沿用三类卡的角标（剑、盾、罗盘星）</text>
+<text x="24" y="464">· 猜的类别以小签挂在玩家交锋槽下一列，亮牌时翻成“中”或“失”</text>
+<text x="24" y="488">· 猜中：对手那张牌上盖半透明裂纹，表示伤害与格挡减半</text>
+<text x="24" y="512">· 推演有据：猜中时气宝珠亮一颗、手牌飞入一张</text>
+</g>
+</g>
+
+<!-- D 奥义特写 -->
+<g transform="translate(960,540)">
+<rect x="8" y="8" width="944" height="524" fill="#2A1A10"/>
+<text x="24" y="40" font-size="24" fill="#F0E2C4">D　奥义特写（H3，约 1.5 秒）</text>
+<g stroke="#E8C478" stroke-width="2" opacity="0.5">
+<line x1="480" y1="280" x2="20" y2="80"/><line x1="480" y1="280" x2="20" y2="480"/>
+<line x1="480" y1="280" x2="940" y2="80"/><line x1="480" y1="280" x2="940" y2="480"/>
+<line x1="480" y1="280" x2="480" y2="60"/><line x1="480" y1="280" x2="200" y2="520"/>
+</g>
+<rect x="90" y="90" width="300" height="420" rx="16" fill="#6B8BA8"/>
+<text x="240" y="300" font-size="22" fill="#fff" text-anchor="middle">人物半身特写立绘</text>
+<rect x="430" y="210" width="470" height="120" fill="#3B2416" stroke="#F3D27A" stroke-width="4"/>
+<text x="665" y="290" font-size="52" fill="#F3D27A" text-anchor="middle">祭司王之剑</text>
+<text x="665" y="370" font-size="18" fill="#F0E2C4" text-anchor="middle">招名大字＋金边；背景速度线；之后切回侧视对砍</text>
+<text x="665" y="400" font-size="18" fill="#F0E2C4" text-anchor="middle">演出速度为 0 时跳过</text>
+</g>
+
+<!-- E 卡面结构 -->
+<g transform="translate(0,1080)">
+<rect x="8" y="8" width="944" height="524" fill="#3B2416"/>
+<text x="24" y="40" font-size="24" fill="#F0E2C4">E　卡面结构（A5、H5）</text>
+<g font-size="15" fill="#2A1A10" text-anchor="middle">
+<rect x="40" y="70" width="180" height="250" rx="10" fill="#7A2E22" stroke="#E8C478" stroke-width="3"/>
+<rect x="56" y="104" width="148" height="110" fill="#C9A06A"/><text x="130" y="164">插画区</text>
+<circle cx="62" cy="92" r="18" fill="#4A2C7A" stroke="#E8C478" stroke-width="2"/>
+<text x="62" y="98" fill="#fff" font-size="18">1</text>
+<circle cx="198" cy="92" r="16" fill="#3B2416" stroke="#E8C478"/><text x="198" y="98" fill="#F0E2C4">剑</text>
+<rect x="76" y="222" width="108" height="26" fill="#2A1A10" stroke="#E8C478"/><text x="130" y="241" fill="#F0E2C4">劈刺</text>
+<circle cx="76" cy="282" r="22" fill="#2A1A10" stroke="#E8C478" stroke-width="2"/><text x="76" y="289" fill="#F3D27A" font-size="18">14</text>
+<text x="150" y="288" fill="#F0E2C4">引擎写说明</text>
+<text x="130" y="346" fill="#F0E2C4">基础卡：红铜 / 青铜 / 鎏金</text>
+
+<rect x="270" y="70" width="180" height="250" rx="10" fill="#2E4A7A" stroke="#C0C8D8" stroke-width="5"/>
+<rect x="286" y="104" width="148" height="110" fill="#C9A06A"/><text x="360" y="164">本人摆招</text>
+<rect x="306" y="222" width="108" height="26" fill="#2A1A10" stroke="#C0C8D8"/><text x="360" y="241" fill="#F0E2C4">十字斩</text>
+<text x="360" y="346" fill="#F0E2C4">主角专属卡框：各人一色</text>
+
+<rect x="500" y="70" width="180" height="250" rx="10" fill="#5A3A10" stroke="#F3D27A" stroke-width="8"/>
+<rect x="516" y="104" width="148" height="110" fill="#C9A06A"/><text x="590" y="164">奥义插画</text>
+<rect x="536" y="222" width="108" height="26" fill="#2A1A10" stroke="#F3D27A"/><text x="590" y="241" fill="#F3D27A">祭司王之剑</text>
+<text x="590" y="346" fill="#F0E2C4">奥义卡框：金，带“每局一次”角标</text>
+
+<rect x="730" y="70" width="180" height="250" rx="10" fill="#8C7B5A" stroke="#E8C478" stroke-width="3"/>
+<text x="820" y="200">罗盘星纹</text>
+<text x="820" y="346" fill="#F0E2C4">卡背（沿用乙版）</text>
+</g>
+<g font-size="17" fill="#F0E2C4">
+<text x="24" y="400">· 数字徽章：攻招写每段伤害，多段写“8×2”；守招写格挡；技巧牌带伤害的照写</text>
+<text x="24" y="424">· 说明文字由引擎按卡表生成（中文字体），插画不画字</text>
+<text x="24" y="448">· 三态：常态、选中（金描边上浮）、气不够（压暗，字 #968A74，不用白字）</text>
+<text x="24" y="472">· 交锋槽里用缩小版：只留插画、类别角标与名字条</text>
+</g>
+</g>
+
+<!-- F 起手动作对比 -->
+<g transform="translate(960,1080)">
+<rect x="8" y="8" width="944" height="524" fill="#C9B08A"/>
+<text x="24" y="40" font-size="24" fill="#2A1A10">F　起手动作 T1–T3（只在人物身上）</text>
+<g font-size="18" fill="#2A1A10" text-anchor="middle">
+<rect x="90" y="90" width="150" height="260" rx="20" fill="#A85A50"/>
+<text x="165" y="380">tell_attack</text><text x="165" y="406">重心后移、剑尖微抬</text>
+<rect x="390" y="90" width="150" height="260" rx="20" fill="#A85A50"/>
+<text x="465" y="380">tell_guard</text><text x="465" y="406">前手内收、剑身微横</text>
+<rect x="690" y="90" width="150" height="260" rx="20" fill="#A85A50"/>
+<text x="765" y="380">tell_skill</text><text x="765" y="406">肩头一沉、停住呼吸</text>
+</g>
+<g font-size="17" fill="#2A1A10">
+<text x="24" y="460">· 以 idle 为底，只在 4 到 6 帧里有细微差别，约 16 帧，末帧可循环</text>
+<text x="24" y="484">· 交付三段并排对比录像，验收“需要留意才看得出”</text>
+<text x="24" y="508">· 界面不加任何提示：没有图标、印记、文字</text>
+</g>
+</g>
+</svg>

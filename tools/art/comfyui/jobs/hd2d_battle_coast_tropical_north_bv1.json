@@ -1,0 +1,33 @@
+{
+  "_comment": "HD-2D 海战海岸绘制图 tropical/north v1（第二套：密/疏/自然，房屋多样），种子 22584 起（#246）。由 art_source/hd2d/battle_coast/make_jobs.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "coast_tropical_north_bv1_a",
+      "params": {
+        "seed": 22584,
+        "width": 2176,
+        "height": 1024,
+        "refs": [
+          "art_source/hd2d/battle_coast/guides/tropical_north_bv1_oblique.png"
+        ],
+        "prompt": "Edit image 1. Image 1 is a colour layout map. Repaint image 1 as a hot humid Southeast Asian coast in the 16th century: turquoise-green sea, white foam, pale sand, dense mangroves along the water, coconut palms, lush layered rainforest, and a distant slope of jungle painted with the same detail. The land is at the TOP and the sea runs along the BOTTOM: from bottom to top a narrow strip of sea, rocks and foam at the foot of a tall cliff face that faces the viewer directly (the main subject of the picture, showing its full height with strata, ledges and cracks), then the land behind the shore, forest, and the distant slope along the top edge. This version has a densely built village of wooden stilt houses on posts with steep thatched palm-leaf roofs, raised longhouses, a temple with three tiers of dark roofs and a golden spire on a stone base, timber storehouses, coconut palms and banana plants between them., seen from the SOUTH looking NORTH at a 34 degree downward angle in orthographic projection (no perspective shrinking, no vanishing point): every building shows its south-facing wall below its roof; the rocky shore shows a cliff face with real height; rocks, towers and trees are three-dimensional with shadows falling to the lower right. Keep EXACTLY the positions and widths of every colour band of image 1, keep each building, tower and pier where its block is at the same size, and do NOT add any houses where image 1 has none. No horizon, no sky, no clouds, no ships on the water, no people, no grid lines, no hexagons, no text, no frame. A hand-PAINTED illustration, not a photograph: highly detailed painted aerial view in the style of a premium HD-2D strategy game map, rich saturated natural colours, crisp painterly detail, sunlight from the upper left with soft shadows falling to the lower right."
+      }
+    },
+    {
+      "id": "coast_tropical_north_bv1_b",
+      "params": {
+        "seed": 22585,
+        "width": 2176,
+        "height": 1024,
+        "refs": [
+          "art_source/hd2d/battle_coast/guides/tropical_north_bv1_oblique.png"
+        ],
+        "prompt": "Edit image 1. Image 1 is a colour layout map. Repaint image 1 as a hot humid Southeast Asian coast in the 16th century: turquoise-green sea, white foam, pale sand, dense mangroves along the water, coconut palms, lush layered rainforest, and a distant slope of jungle painted with the same detail. The land is at the TOP and the sea runs along the BOTTOM: from bottom to top a narrow strip of sea, rocks and foam at the foot of a tall cliff face that faces the viewer directly (the main subject of the picture, showing its full height with strata, ledges and cracks), then the land behind the shore, forest, and the distant slope along the top edge. This version has a densely built village of wooden stilt houses on posts with steep thatched palm-leaf roofs, raised longhouses, a temple with three tiers of dark roofs and a golden spire on a stone base, timber storehouses, coconut palms and banana plants between them., seen from the SOUTH looking NORTH at a 34 degree downward angle in orthographic projection (no perspective shrinking, no vanishing point): every building shows its south-facing wall below its roof; the rocky shore shows a cliff face with real height; rocks, towers and trees are three-dimensional with shadows falling to the lower right. Keep EXACTLY the positions and widths of every colour band of image 1, keep each building, tower and pier where its block is at the same size, and do NOT add any houses where image 1 has none. No horizon, no sky, no clouds, no ships on the water, no people, no grid lines, no hexagons, no text, no frame. A hand-PAINTED illustration, not a photograph: highly detailed painted aerial view in the style of a premium HD-2D strategy game map, rich saturated natural colours, crisp painterly detail, sunlight from the upper left with soft shadows falling to the lower right."
+      }
+    }
+  ]
+}

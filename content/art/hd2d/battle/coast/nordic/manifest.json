@@ -1,0 +1,329 @@
+{
+  "spec": "docs/art/hd2d-battle-coast-paintings.md",
+  "path_basis": "manifest_directory",
+  "biome": "nordic",
+  "assets": {
+    "east_v1": {
+      "id": "hd2d:battle:coast:nordic:east:v1",
+      "direction": "east",
+      "variant": "v1",
+      "file": "east_v1.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "6e798f5b2029fa81a3418dca63acf13356109d0e954d71924b922eefed30d2f9",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_nordic_east_bv1_a_s22524.png",
+        "sha256": "c969c86e06254f71b9bee328278177f822ced7d5fe4f93008cac3b9f9dc20f47",
+        "seed": 22524,
+        "guide": "art_source/hd2d/battle_coast/guides/nordic_east_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": -0.125
+    },
+    "east_v2": {
+      "id": "hd2d:battle:coast:nordic:east:v2",
+      "direction": "east",
+      "variant": "v2",
+      "file": "east_v2.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "daf48b7f00b33408d2aa3c1fcc9711c8a2d3312bf61d6aab491f074a9e19d7be",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_nordic_east_bv2_b_s22527.png",
+        "sha256": "f5097193617b7410fd1db77d7f9c8e5f22668c7a2ad2a5c5a106bb9dd53957df",
+        "seed": 22527,
+        "guide": "art_source/hd2d/battle_coast/guides/nordic_east_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": 0.375
+    },
+    "east_v3": {
+      "id": "hd2d:battle:coast:nordic:east:v3",
+      "direction": "east",
+      "variant": "v3",
+      "file": "east_v3.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "df8128afa4277cb0b0d3da546132e612caaf61fe1771f5a1af2b9fb5cee67754",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_nordic_east_bv3_a_s22528.png",
+        "sha256": "b89512a71928234fd200683fcd451dc4a52cbb4e91bf16efe2cfd7a8bec39a8e",
+        "seed": 22528,
+        "guide": "art_source/hd2d/battle_coast/guides/nordic_east_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": 0.0
+    },
+    "north_v1": {
+      "id": "hd2d:battle:coast:nordic:north:v1",
+      "direction": "north",
+      "variant": "v1",
+      "file": "north_v1.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "c2a705d6d1ab61d3041c38cd29f3d40026a0e4e7060a6ce0774a7b1958b76fd1",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_nordic_north_bv1_a_s22536.png",
+        "sha256": "443fe02c84f1b7ed71d7a012e5b7920b1a8c0aba12e1ae07fbfbbf8437835993",
+        "seed": 22536,
+        "guide": "art_source/hd2d/battle_coast/guides/nordic_north_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "north_v2": {
+      "id": "hd2d:battle:coast:nordic:north:v2",
+      "direction": "north",
+      "variant": "v2",
+      "file": "north_v2.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "affad4eba0c25558acd426646e20fb3f6093db5f2d7d54fd960be243cbce771b",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_nordic_north_bv2_a_s22538.png",
+        "sha256": "0f4563725d073b172ba9980d19e394937024c638c3bfc0ebef5c02d7eeb93ca4",
+        "seed": 22538,
+        "guide": "art_source/hd2d/battle_coast/guides/nordic_north_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": 0.0
+    },
+    "north_v3": {
+      "id": "hd2d:battle:coast:nordic:north:v3",
+      "direction": "north",
+      "variant": "v3",
+      "file": "north_v3.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "5fa6878776a9c6b8b8da01cbfca6b2f3f2162647756b09d8b53e7c35224950d4",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_nordic_north_bv3_a_s22540.png",
+        "sha256": "0053c0b2a6a95b830a958727c4f8c2a0baaddd1f6855b0e32cc8bac199fc5937",
+        "seed": 22540,
+        "guide": "art_source/hd2d/battle_coast/guides/nordic_north_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": 0.0
+    },
+    "south_v1": {
+      "id": "hd2d:battle:coast:nordic:south:v1",
+      "direction": "south",
+      "variant": "v1",
+      "file": "south_v1.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "1a9052c311fa839fc083c7fa3d64ac8d78ade7bd6bfb85a28d4a07414d00dcbd",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_nordic_south_bv1_b_s22543.png",
+        "sha256": "0dfba0fc1dbad12567ee9c675e1f7cbc2e166f66d7c4759d15f3c771d33f7c08",
+        "seed": 22543,
+        "guide": "art_source/hd2d/battle_coast/guides/nordic_south_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v2": {
+      "id": "hd2d:battle:coast:nordic:south:v2",
+      "direction": "south",
+      "variant": "v2",
+      "file": "south_v2.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "ce15819c7e6541eddacac05ef21dc9b764265b37deb714bf7d4705f1cb6ab677",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_nordic_south_bv2_a_s22544.png",
+        "sha256": "ba794bdecb361c54db62b888121e1d94f1c7b183d3ea7a4432058bd94191b18d",
+        "seed": 22544,
+        "guide": "art_source/hd2d/battle_coast/guides/nordic_south_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": 0.0
+    },
+    "south_v3": {
+      "id": "hd2d:battle:coast:nordic:south:v3",
+      "direction": "south",
+      "variant": "v3",
+      "file": "south_v3.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "e15c49ce9fc4ad6af033452a609e2f258f8f9ff6066d37f5d60690a1310d9d97",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_nordic_south_bv3_a_s22546.png",
+        "sha256": "dd748cc3f58a761c813c68c3c0dea9fa21971953f712e2a86d2b1fb76f4cf7a3",
+        "seed": 22546,
+        "guide": "art_source/hd2d/battle_coast/guides/nordic_south_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": 0.25
+    },
+    "west_v1": {
+      "id": "hd2d:battle:coast:nordic:west:v1",
+      "direction": "west",
+      "variant": "v1",
+      "file": "west_v1.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "7b9ef38c863d92134a24ed0353c2d8303a6f5808547dd7c41cccdfc34cba07ba",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_nordic_west_bv1_a_s22530.png",
+        "sha256": "269df34704c85543717fe5489611a1eee26a53fa87238f77325d13be8f7d2d19",
+        "seed": 22530,
+        "guide": "art_source/hd2d/battle_coast/guides/nordic_west_bv1_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": -0.375
+    },
+    "west_v2": {
+      "id": "hd2d:battle:coast:nordic:west:v2",
+      "direction": "west",
+      "variant": "v2",
+      "file": "west_v2.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "dc333575557884346c5a3c335e49921bad0307c3d7120da700a4b742fad07769",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_nordic_west_bv2_a_s22532.png",
+        "sha256": "5ed9e516540b4b7e62df1fb273a29f118377df67df5611034a492a8185f3f3a1",
+        "seed": 22532,
+        "guide": "art_source/hd2d/battle_coast/guides/nordic_west_bv2_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": 1.5
+    },
+    "west_v3": {
+      "id": "hd2d:battle:coast:nordic:west:v3",
+      "direction": "west",
+      "variant": "v3",
+      "file": "west_v3.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "d88bc77d808b8d03e4881d6ce6e20465f01c2b4e8245b40977a017f6e2916dc5",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_nordic_west_bv3_b_s22535.png",
+        "sha256": "84ebe4c9e7650612d886a2c65f50a02005e055b3cad866f45e4bf8b33752aa5b",
+        "seed": 22535,
+        "guide": "art_source/hd2d/battle_coast/guides/nordic_west_bv3_oblique.png"
+      },
+      "view": "34° oblique from the south, orthographic",
+      "shore_start_cells": 1.125
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；室内HD-2D场景尚未交付"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa1_5",
+      "note": "卡特琳娜回忆圣多明各火攻",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 1,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:000085A7",
+      "transition": "crossfade"
+    },
+    {
+      "cue": "text",
+      "note": "舰队红十字旗的证言",
+      "speaker": {
+        "face": 1,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00008613"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "若昂陈述当年没有私设舰队",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 0,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:000086D8"
+    },
+    {
+      "cue": "text",
+      "note": "卡特琳娜追问真正仇敌",
+      "speaker": {
+        "face": 1,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00008798"
+    },
+    {
+      "cue": "text",
+      "note": "若昂愿意调查冒名者",
+      "speaker": {
+        "face": 0,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR1.MES:byte:00008817"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR1:00002AEF",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

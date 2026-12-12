@@ -1,0 +1,56 @@
+{
+  "channels": 1,
+  "origin": "project-owned procedural synthesis; no external samples or original instrument",
+  "sample_bits": 16,
+  "sample_rate": 48000,
+  "sounds": [
+    {
+      "attack_ms": 4,
+      "duration_ms": 35,
+      "file": "cursor.wav",
+      "frequency_end": 1100,
+      "frequency_start": 900,
+      "gain": 0.12,
+      "id": "cursor",
+      "release_ms": 20,
+      "sha256": "b21d98c902c3cb832193d1cefc21b00157518b526eb47a0502c28cf7fa67c3c2",
+      "waveform": "sine"
+    },
+    {
+      "attack_ms": 4,
+      "duration_ms": 90,
+      "file": "confirm.wav",
+      "frequency_end": 990,
+      "frequency_start": 660,
+      "gain": 0.14,
+      "id": "confirm",
+      "release_ms": 20,
+      "sha256": "7262a9fbfd3c2c611b439751b254da242100e740f8010579231f13668b27cce9",
+      "waveform": "sine"
+    },
+    {
+      "attack_ms": 4,
+      "duration_ms": 75,
+      "file": "cancel.wav",
+      "frequency_end": 220,
+      "frequency_start": 440,
+      "gain": 0.14,
+      "id": "cancel",
+      "release_ms": 20,
+      "sha256": "1f7b22f61ff3126baaf0885f3c002cd66400e799b4642ba497c45fd5a22b2f21",
+      "waveform": "sine"
+    },
+    {
+      "attack_ms": 4,
+      "duration_ms": 120,
+      "file": "reject.wav",
+      "frequency_end": 100,
+      "frequency_start": 140,
+      "gain": 0.09,
+      "id": "reject",
+      "release_ms": 20,
+      "sha256": "0c899d094f3344f639ca12bd8c99687e68be7a509af4dbb381c49b4572e2c1e0",
+      "waveform": "square"
+    }
+  ]
+}

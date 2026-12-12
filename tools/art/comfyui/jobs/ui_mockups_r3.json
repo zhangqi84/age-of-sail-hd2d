@@ -1,0 +1,244 @@
+{
+  "_comment": "界面效果图第三轮：标题、设施选单、海战、单挑、存读档、剧情对话框，B 深色木框黄铜、平滑无衬线字体，每画面 3 个种子（11330 起，#246 登记 11300–11399）。由 art_source/ui/mockups/make_jobs_r3.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "width": 1664,
+    "height": 928
+  },
+  "jobs": [
+    {
+      "id": "ui3_title_a",
+      "params": {
+        "seed": 11330,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_title.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Title screen. Scene: the sunny panorama of Lisbon harbour with many sailing ships from image 1. UI: a large game logo in the upper centre reading “大航海时代 II” in bold gold lettering on an ornate dark wood and brass plaque with a small compass rose; below it, in the lower centre, a narrow vertical menu panel listing “新的冒险”, “继续游戏”, “读取进度”, “设置”, “退出游戏”, with “新的冒险” highlighted; a tiny version text “v1.0” at the bottom right corner. Keep most of the scene visible. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_title_b",
+      "params": {
+        "seed": 11331,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_title.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Title screen. Scene: the sunny panorama of Lisbon harbour with many sailing ships from image 1. UI: a large game logo in the upper centre reading “大航海时代 II” in bold gold lettering on an ornate dark wood and brass plaque with a small compass rose; below it, in the lower centre, a narrow vertical menu panel listing “新的冒险”, “继续游戏”, “读取进度”, “设置”, “退出游戏”, with “新的冒险” highlighted; a tiny version text “v1.0” at the bottom right corner. Keep most of the scene visible. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_title_c",
+      "params": {
+        "seed": 11332,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_title.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Title screen. Scene: the sunny panorama of Lisbon harbour with many sailing ships from image 1. UI: a large game logo in the upper centre reading “大航海时代 II” in bold gold lettering on an ornate dark wood and brass plaque with a small compass rose; below it, in the lower centre, a narrow vertical menu panel listing “新的冒险”, “继续游戏”, “读取进度”, “设置”, “退出游戏”, with “新的冒险” highlighted; a tiny version text “v1.0” at the bottom right corner. Keep most of the scene visible. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_facility_a",
+      "params": {
+        "seed": 11333,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_facility.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Scene: the shipyard from image 1 with the shipwright half-body portrait standing on the right side as in image 1. UI layout: a slim top status bar across the full width with “里斯本 - 造船厂”, the date “1522年5月22日” and gold “12,345”. On the LEFT side only a vertical command menu titled “造船厂” listing “购买新船”, “购买二手船”, “出售船只”, “修理”, “改造”, “命名”, “返回” with small icons, “修理” highlighted; beside it on the left half a small ship info panel titled “圣玛丽亚号” with “耐久 62/80” and a progress bar, “修理费 1,200”. Nothing covers the shipwright on the right. At the bottom a wide dialogue box across the full width in front of the shipwright's lower body, with a name tag “工匠” and the line “船伤得不轻啊，要修吗？”. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_facility_b",
+      "params": {
+        "seed": 11334,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_facility.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Scene: the shipyard from image 1 with the shipwright half-body portrait standing on the right side as in image 1. UI layout: a slim top status bar across the full width with “里斯本 - 造船厂”, the date “1522年5月22日” and gold “12,345”. On the LEFT side only a vertical command menu titled “造船厂” listing “购买新船”, “购买二手船”, “出售船只”, “修理”, “改造”, “命名”, “返回” with small icons, “修理” highlighted; beside it on the left half a small ship info panel titled “圣玛丽亚号” with “耐久 62/80” and a progress bar, “修理费 1,200”. Nothing covers the shipwright on the right. At the bottom a wide dialogue box across the full width in front of the shipwright's lower body, with a name tag “工匠” and the line “船伤得不轻啊，要修吗？”. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_facility_c",
+      "params": {
+        "seed": 11335,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_facility.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Scene: the shipyard from image 1 with the shipwright half-body portrait standing on the right side as in image 1. UI layout: a slim top status bar across the full width with “里斯本 - 造船厂”, the date “1522年5月22日” and gold “12,345”. On the LEFT side only a vertical command menu titled “造船厂” listing “购买新船”, “购买二手船”, “出售船只”, “修理”, “改造”, “命名”, “返回” with small icons, “修理” highlighted; beside it on the left half a small ship info panel titled “圣玛丽亚号” with “耐久 62/80” and a progress bar, “修理费 1,200”. Nothing covers the shipwright on the right. At the bottom a wide dialogue box across the full width in front of the shipwright's lower body, with a name tag “工匠” and the line “船伤得不轻啊，要修吗？”. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_battle_a",
+      "params": {
+        "seed": 11336,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_battle.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Naval battle screen. Scene: open sea from a high tilted camera as in image 1, five carracks and galleons facing each other, cannon smoke, a faint square tactical grid on the water, a gold square cursor under one ship. UI: a slim top status bar with “海战 第3回合”, “风向 东北” with a small wind compass, and “我方 3 / 敌方 2”. On the right a vertical command menu titled “指令” listing “移动”, “炮击”, “接舷”, “待机”, “撤退” with “炮击” highlighted. At the bottom left a ship status panel with a square portrait frame on its left (an empty dark portrait slot), the ship name “圣玛丽亚号”, bars “耐久 62/80”, “水手 48/60”, “炮门 12”. At the bottom right a smaller enemy panel titled “敌舰 黑鹰号” with the same bars in red. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_battle_b",
+      "params": {
+        "seed": 11337,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_battle.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Naval battle screen. Scene: open sea from a high tilted camera as in image 1, five carracks and galleons facing each other, cannon smoke, a faint square tactical grid on the water, a gold square cursor under one ship. UI: a slim top status bar with “海战 第3回合”, “风向 东北” with a small wind compass, and “我方 3 / 敌方 2”. On the right a vertical command menu titled “指令” listing “移动”, “炮击”, “接舷”, “待机”, “撤退” with “炮击” highlighted. At the bottom left a ship status panel with a square portrait frame on its left (an empty dark portrait slot), the ship name “圣玛丽亚号”, bars “耐久 62/80”, “水手 48/60”, “炮门 12”. At the bottom right a smaller enemy panel titled “敌舰 黑鹰号” with the same bars in red. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_battle_c",
+      "params": {
+        "seed": 11338,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_battle.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Naval battle screen. Scene: open sea from a high tilted camera as in image 1, five carracks and galleons facing each other, cannon smoke, a faint square tactical grid on the water, a gold square cursor under one ship. UI: a slim top status bar with “海战 第3回合”, “风向 东北” with a small wind compass, and “我方 3 / 敌方 2”. On the right a vertical command menu titled “指令” listing “移动”, “炮击”, “接舷”, “待机”, “撤退” with “炮击” highlighted. At the bottom left a ship status panel with a square portrait frame on its left (an empty dark portrait slot), the ship name “圣玛丽亚号”, bars “耐久 62/80”, “水手 48/60”, “炮门 12”. At the bottom right a smaller enemy panel titled “敌舰 黑鹰号” with the same bars in red. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_duel_a",
+      "params": {
+        "seed": 11339,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_duel.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Sword duel screen. Scene: a harbour pier from image 1, with the small chibi low-poly 3D hero with blond curly hair holding a rapier on the left side exactly as in image 1, facing right; on the right side facing him a chibi low-poly 3D pirate captain in the same rounded toon style with a dark coat and a cutlass, same size. UI: at the top left a name plate “若昂” with a square portrait slot (an empty dark portrait slot) and a long green “体力 86/100” bar; at the top right a mirrored name plate “海盗 罗伯托” with a red “体力 54/100” bar; a small round turn counter “第 4 回合” between them. At the bottom centre a horizontal command bar of four large buttons “攻击”, “防御”, “突击”, “撤退” with “攻击” highlighted. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_duel_b",
+      "params": {
+        "seed": 11340,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_duel.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Sword duel screen. Scene: a harbour pier from image 1, with the small chibi low-poly 3D hero with blond curly hair holding a rapier on the left side exactly as in image 1, facing right; on the right side facing him a chibi low-poly 3D pirate captain in the same rounded toon style with a dark coat and a cutlass, same size. UI: at the top left a name plate “若昂” with a square portrait slot (an empty dark portrait slot) and a long green “体力 86/100” bar; at the top right a mirrored name plate “海盗 罗伯托” with a red “体力 54/100” bar; a small round turn counter “第 4 回合” between them. At the bottom centre a horizontal command bar of four large buttons “攻击”, “防御”, “突击”, “撤退” with “攻击” highlighted. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_duel_c",
+      "params": {
+        "seed": 11341,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_duel.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Sword duel screen. Scene: a harbour pier from image 1, with the small chibi low-poly 3D hero with blond curly hair holding a rapier on the left side exactly as in image 1, facing right; on the right side facing him a chibi low-poly 3D pirate captain in the same rounded toon style with a dark coat and a cutlass, same size. UI: at the top left a name plate “若昂” with a square portrait slot (an empty dark portrait slot) and a long green “体力 86/100” bar; at the top right a mirrored name plate “海盗 罗伯托” with a red “体力 54/100” bar; a small round turn counter “第 4 回合” between them. At the bottom centre a horizontal command bar of four large buttons “攻击”, “防御”, “突击”, “撤退” with “攻击” highlighted. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_save_a",
+      "params": {
+        "seed": 11342,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_save.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Save and load screen. Scene: the Lisbon harbour panorama from image 1, darkened behind the UI. UI: a large centred panel titled “读取进度” with two tabs at its top “存档” and “读档” (“读档” selected), and a list of five save slot rows; each row has a small square portrait slot on its left (an empty dark portrait slot), the slot number “1”–“5”, the port name, the date and the gold, for example “存档 1  里斯本  1522年5月22日  金币 12,345”, “存档 2  塞维利亚  1522年8月3日  金币 20,410”, “存档 3  热那亚  1523年1月17日  金币 35,880”, the last row “存档 5  空”; the second row highlighted. Below the list two buttons “确定” and “返回”. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_save_b",
+      "params": {
+        "seed": 11343,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_save.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Save and load screen. Scene: the Lisbon harbour panorama from image 1, darkened behind the UI. UI: a large centred panel titled “读取进度” with two tabs at its top “存档” and “读档” (“读档” selected), and a list of five save slot rows; each row has a small square portrait slot on its left (an empty dark portrait slot), the slot number “1”–“5”, the port name, the date and the gold, for example “存档 1  里斯本  1522年5月22日  金币 12,345”, “存档 2  塞维利亚  1522年8月3日  金币 20,410”, “存档 3  热那亚  1523年1月17日  金币 35,880”, the last row “存档 5  空”; the second row highlighted. Below the list two buttons “确定” and “返回”. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_save_c",
+      "params": {
+        "seed": 11344,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_save.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Save and load screen. Scene: the Lisbon harbour panorama from image 1, darkened behind the UI. UI: a large centred panel titled “读取进度” with two tabs at its top “存档” and “读档” (“读档” selected), and a list of five save slot rows; each row has a small square portrait slot on its left (an empty dark portrait slot), the slot number “1”–“5”, the port name, the date and the gold, for example “存档 1  里斯本  1522年5月22日  金币 12,345”, “存档 2  塞维利亚  1522年8月3日  金币 20,410”, “存档 3  热那亚  1523年1月17日  金币 35,880”, the last row “存档 5  空”; the second row highlighted. Below the list two buttons “确定” and “返回”. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_story_a",
+      "params": {
+        "seed": 11345,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_story.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Story event scene. Scene: the illustrated story picture from image 1 fills the screen: the blond young man in a turquoise doublet playing a lute on a ship deck at night. UI: only a wide dialogue box across the bottom fifth of the screen, with a square portrait frame on its left (an empty dark portrait slot), a name tag “若昂” on its top edge, two lines of text “今晚的海真安静啊……”, “等我们回到里斯本，就把这支曲子唱给大家听。”, and a small gold triangle at the bottom right showing there is more text. Small round buttons “自动”, “快进”, “记录” at the top right corner of the dialogue box. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_story_b",
+      "params": {
+        "seed": 11346,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_story.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Story event scene. Scene: the illustrated story picture from image 1 fills the screen: the blond young man in a turquoise doublet playing a lute on a ship deck at night. UI: only a wide dialogue box across the bottom fifth of the screen, with a square portrait frame on its left (an empty dark portrait slot), a name tag “若昂” on its top edge, two lines of text “今晚的海真安静啊……”, “等我们回到里斯本，就把这支曲子唱给大家听。”, and a small gold triangle at the bottom right showing there is more text. Small round buttons “自动”, “快进”, “记录” at the top right corner of the dialogue box. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    },
+    {
+      "id": "ui3_story_c",
+      "params": {
+        "seed": 11347,
+        "width": 1664,
+        "height": 928,
+        "refs": [
+          "art_source/ui/mockups/refs/r3_story.png",
+          "art_source/ui/mockups/raw/ui2_market_c_s11320.png"
+        ],
+        "prompt": "A high resolution screenshot of a modern 2D-HD JRPG video game in the style of Octopath Traveler and Triangle Strategy, 16:9, set in the Age of Discovery (16th century maritime trade). Crisp high resolution user interface on top of the scene. All UI text is in Simplified Chinese, clear and legible, rendered in a clean smooth sans-serif Chinese typeface like Source Han Sans (思源黑体), no serif strokes. Story event scene. Scene: the illustrated story picture from image 1 fills the screen: the blond young man in a turquoise doublet playing a lute on a ship deck at night. UI: only a wide dialogue box across the bottom fifth of the screen, with a square portrait frame on its left (an empty dark portrait slot), a name tag “若昂” on its top edge, two lines of text “今晚的海真安静啊……”, “等我们回到里斯本，就把这支曲子唱给大家听。”, and a small gold triangle at the bottom right showing there is more text. Small round buttons “自动”, “快进”, “记录” at the top right corner of the dialogue box. UI style: dark wood and brass. Panels are dark polished walnut wood frames with engraved brass trims and rivets at the corners, deep navy-brown semi-opaque panel interiors, warm cream and gold text, brass icon plates. The picture and characters from image 1 must stay exactly as they are in image 1: same drawing, same colours, same position and size; do not redraw or restyle them. Use image 2 only as the reference for the UI panel style (dark wood frames, brass trims). The UI panels feel integrated with the scene, consistent ornament on every panel. The selected menu item is shown by a warm gold highlight bar with dark brown text and a small gold arrow cursor; no white text anywhere on highlights. Icons are simple flat engraved symbols. No watermark, no extra English text."
+      }
+    }
+  ]
+}

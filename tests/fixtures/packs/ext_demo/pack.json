@@ -1,0 +1,55 @@
+{
+  "files": [
+    {
+      "path": "events/arrival.json",
+      "sha256": "0a3274cad6252b3fa74a7d0f6677a137385026f301a65a10d72ee0b4188bc06d"
+    },
+    {
+      "path": "initial_state.json",
+      "sha256": "9284ae80e953cf2ffe1fca0adb5d7b91e74235bba72fa634df318793c93e7b59"
+    },
+    {
+      "path": "tables/goods.json",
+      "sha256": "46c655c2954cf20fab23d385d4c13066bd400e39c29adf81744a85e42e16daea"
+    },
+    {
+      "path": "tables/items.json",
+      "sha256": "d3e50dffc136ad31a50dbd2a43d8dd197c674889a6189cb70921c8a7de7712bb"
+    },
+    {
+      "path": "tables/persons.json",
+      "sha256": "f9bc495e418fb930ee03369bb5a762b19f5f7128d0c7f3608ad624273614dab7"
+    },
+    {
+      "path": "tables/trade_regions.json",
+      "sha256": "807e970d18e4597371c3dc4b1046f7ac7e799540d34f1fa51d58bf89cc99a5fc"
+    },
+    {
+      "path": "text/zh_hans.json",
+      "sha256": "48060c1ad9e3a8620f35932b8455a86516f4577f58e93172a53a7c6ba5988d5a"
+    },
+    {
+      "path": "text/zh_hant.json",
+      "sha256": "56322e7bb61f303ba6fd9ac1801b7f80d2ebea6a4f5adeb831976149cc2e1cc8"
+    }
+  ],
+  "id": "ext_demo",
+  "id_ranges": {
+    "goods": [
+      1000,
+      1099
+    ],
+    "items": [
+      1000,
+      1099
+    ],
+    "persons": [
+      1000,
+      1099
+    ]
+  },
+  "requires": {
+    "original": "1.0"
+  },
+  "version": "1.0"
+}

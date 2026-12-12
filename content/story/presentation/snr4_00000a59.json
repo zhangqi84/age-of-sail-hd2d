@@ -1,0 +1,88 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "恩斯特发觉当地人与劳拉相貌相近",
+      "speaker": {
+        "face": 3,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR4.MES:byte:00001F1E"
+    },
+    {
+      "cue": "text",
+      "note": "劳拉几乎记不得故乡",
+      "speaker": {
+        "face": 30,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR4.MES:byte:00001FDB"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa4_3",
+      "note": "朦胧的记忆：画面泛黄叠化",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 30,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR4.MES:byte:000020A8"
+    },
+    {
+      "cue": "text",
+      "note": "黄色的海",
+      "speaker": {
+        "face": 30,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR4.MES:byte:000020FA"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "恩斯特相信劳拉",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 3,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR4.MES:byte:00002178"
+    },
+    {
+      "cue": "text",
+      "note": "先打听黄色的海",
+      "speaker": {
+        "face": 39,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR4.MES:byte:000021B8"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR4:00000A59",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

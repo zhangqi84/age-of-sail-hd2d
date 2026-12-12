@@ -1,0 +1,31 @@
+{
+  "_comment": "教会组 4 三清版夜晚（种子 24600–24601）。由 art_source/facilities/20261027_lighting/make_sanqing_jobs.py 生成。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "church_4_night_a",
+      "params": {
+        "seed": 24600,
+        "refs": [
+          "art_source/facilities/20261027_lighting/raw/church_4_patch_c.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the lattice windows and doors, the hall lit by red paper lanterns and by candles and oil lamps on the altar, warm golden light on the red pillars, the statues and the floor, the roof beams fade into soft shadow. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_4_night_b",
+      "params": {
+        "seed": 24601,
+        "refs": [
+          "art_source/facilities/20261027_lighting/raw/church_4_patch_c.png"
+        ],
+        "prompt": "Repaint image 1 as exactly the same scene at a different time of day. Keep the composition, camera angle, framing, horizon height, architecture, furniture, every object and its position exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. Only change the lighting, the sky, shadows, window light and lamps: night: dark blue night outside the lattice windows and doors, the hall lit by red paper lanterns and by candles and oil lamps on the altar, warm golden light on the red pillars, the statues and the floor, the roof beams fade into soft shadow. No people, no text, no letters, no borders."
+      }
+    }
+  ]
+}

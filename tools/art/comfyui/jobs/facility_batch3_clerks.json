@@ -1,0 +1,412 @@
+{
+  "_comment": "设施第 3 批店员换装（#224，facilities.md §4“地域变体先做换装差分”）：组 0 十位店员各出组 1（北欧）与组 2（伊斯兰）服装，以组 0 立绘为参考图保持同一人；组 2 教会为伊玛目（另一人，参考图只统一画风）。各两个种子，种子 8300 段。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "style": "This is an RGBA format image with transparency. Semi-realistic anime character portrait for a historical age-of-sail video game dialogue screen, half-body bust framed from the top of the head down to the hips, the whole head and hair inside the frame with a little margin. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric, leather and metal textures; warm soft lighting from the upper left. The character's body is turned slightly toward the left of the image and the eyes look toward the left of the image.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "clerk_market_1_a",
+      "params": {
+        "seed": 8302,
+        "refs": [
+          "content/art/shared/portraits/clerk_market_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an English Hanseatic merchant's dark brown wool doublet, a black flat cap, a fur-lined black gown, a leather purse and a ring of keys, holding an open ledger. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_market_1_b",
+      "params": {
+        "seed": 8303,
+        "refs": [
+          "content/art/shared/portraits/clerk_market_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an English Hanseatic merchant's dark brown wool doublet, a black flat cap, a fur-lined black gown, a leather purse and a ring of keys, holding an open ledger. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_market_2_a",
+      "params": {
+        "seed": 8304,
+        "refs": [
+          "content/art/shared/portraits/clerk_market_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman merchant's long striped silk kaftan with a sash, a white turban, a leather purse, holding an open ledger. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_market_2_b",
+      "params": {
+        "seed": 8305,
+        "refs": [
+          "content/art/shared/portraits/clerk_market_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman merchant's long striped silk kaftan with a sash, a white turban, a leather purse, holding an open ledger. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_pub_1_a",
+      "params": {
+        "seed": 8312,
+        "refs": [
+          "content/art/shared/portraits/clerk_pub_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a Dutch tavern keeper's linen shirt with rolled sleeves, a dark green wool vest, a leather apron and a knitted cap, drying a pewter beer tankard. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_pub_1_b",
+      "params": {
+        "seed": 8313,
+        "refs": [
+          "content/art/shared/portraits/clerk_pub_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a Dutch tavern keeper's linen shirt with rolled sleeves, a dark green wool vest, a leather apron and a knitted cap, drying a pewter beer tankard. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_pub_2_a",
+      "params": {
+        "seed": 8314,
+        "refs": [
+          "content/art/shared/portraits/clerk_pub_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman coffee house keeper's loose white shirt, an embroidered red vest, a cloth sash and a small fez, holding a copper coffee pot. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_pub_2_b",
+      "params": {
+        "seed": 8315,
+        "refs": [
+          "content/art/shared/portraits/clerk_pub_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman coffee house keeper's loose white shirt, an embroidered red vest, a cloth sash and a small fez, holding a copper coffee pot. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_shipyard_1_a",
+      "params": {
+        "seed": 8322,
+        "refs": [
+          "content/art/shared/portraits/clerk_shipyard_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a Hamburg shipwright's coarse linen shirt, a dark wool jerkin, a leather tool belt with mallet and chisels and a wool cap, holding a rolled plan and a carpenter's square. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_shipyard_1_b",
+      "params": {
+        "seed": 8323,
+        "refs": [
+          "content/art/shared/portraits/clerk_shipyard_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a Hamburg shipwright's coarse linen shirt, a dark wool jerkin, a leather tool belt with mallet and chisels and a wool cap, holding a rolled plan and a carpenter's square. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_shipyard_2_a",
+      "params": {
+        "seed": 8324,
+        "refs": [
+          "content/art/shared/portraits/clerk_shipyard_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman shipwright's loose cotton shirt and vest, a cloth sash, a small white turban, a tool belt, holding a rolled plan and a carpenter's square. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_shipyard_2_b",
+      "params": {
+        "seed": 8325,
+        "refs": [
+          "content/art/shared/portraits/clerk_shipyard_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman shipwright's loose cotton shirt and vest, a cloth sash, a small white turban, a tool belt, holding a rolled plan and a carpenter's square. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_harbor_1_a",
+      "params": {
+        "seed": 8332,
+        "refs": [
+          "content/art/shared/portraits/clerk_harbor_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an English harbor master's black doublet with a white ruff collar, a black cape and a flat cap with a feather, holding a quill and a sealed port register. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_harbor_1_b",
+      "params": {
+        "seed": 8333,
+        "refs": [
+          "content/art/shared/portraits/clerk_harbor_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an English harbor master's black doublet with a white ruff collar, a black cape and a flat cap with a feather, holding a quill and a sealed port register. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_harbor_2_a",
+      "params": {
+        "seed": 8334,
+        "refs": [
+          "content/art/shared/portraits/clerk_harbor_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman harbor master's dark blue kaftan with brass buttons, a red sash and a tall white turban, holding a reed pen and a sealed port register. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_harbor_2_b",
+      "params": {
+        "seed": 8335,
+        "refs": [
+          "content/art/shared/portraits/clerk_harbor_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman harbor master's dark blue kaftan with brass buttons, a red sash and a tall white turban, holding a reed pen and a sealed port register. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_lodge_1_a",
+      "params": {
+        "seed": 8342,
+        "refs": [
+          "content/art/shared/portraits/clerk_lodge_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a Dutch innkeeper's white linen cap, a dark blue bodice, a cream blouse with rolled sleeves and a white apron, holding a ring of iron keys. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_lodge_1_b",
+      "params": {
+        "seed": 8343,
+        "refs": [
+          "content/art/shared/portraits/clerk_lodge_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a Dutch innkeeper's white linen cap, a dark blue bodice, a cream blouse with rolled sleeves and a white apron, holding a ring of iron keys. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_lodge_2_a",
+      "params": {
+        "seed": 8344,
+        "refs": [
+          "content/art/shared/portraits/clerk_lodge_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman innkeeper woman's light headscarf, a long embroidered entari robe with a sash, holding a ring of iron keys. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_lodge_2_b",
+      "params": {
+        "seed": 8345,
+        "refs": [
+          "content/art/shared/portraits/clerk_lodge_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman innkeeper woman's light headscarf, a long embroidered entari robe with a sash, holding a ring of iron keys. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_guild_1_a",
+      "params": {
+        "seed": 8352,
+        "refs": [
+          "content/art/shared/portraits/clerk_guild_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a Hanseatic guild master's black fur-trimmed gown, a dark red flat cap, a gold chain of office, holding a contract with a hanging wax seal. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_guild_1_b",
+      "params": {
+        "seed": 8353,
+        "refs": [
+          "content/art/shared/portraits/clerk_guild_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a Hanseatic guild master's black fur-trimmed gown, a dark red flat cap, a gold chain of office, holding a contract with a hanging wax seal. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_guild_2_a",
+      "params": {
+        "seed": 8354,
+        "refs": [
+          "content/art/shared/portraits/clerk_guild_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman guild elder's fur-trimmed brown kaftan, a white turban, a gold chain, holding a contract with a hanging wax seal. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_guild_2_b",
+      "params": {
+        "seed": 8355,
+        "refs": [
+          "content/art/shared/portraits/clerk_guild_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman guild elder's fur-trimmed brown kaftan, a white turban, a gold chain, holding a contract with a hanging wax seal. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_bank_1_a",
+      "params": {
+        "seed": 8362,
+        "refs": [
+          "content/art/shared/portraits/clerk_bank_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a Flemish banker's black doublet with a wide flat white collar and a black flat cap, holding a quill and a ledger. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_bank_1_b",
+      "params": {
+        "seed": 8363,
+        "refs": [
+          "content/art/shared/portraits/clerk_bank_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a Flemish banker's black doublet with a wide flat white collar and a black flat cap, holding a quill and a ledger. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_bank_2_a",
+      "params": {
+        "seed": 8364,
+        "refs": [
+          "content/art/shared/portraits/clerk_bank_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman money changer's dark green kaftan with a sash and a small white turban, holding a reed pen and a ledger. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_bank_2_b",
+      "params": {
+        "seed": 8365,
+        "refs": [
+          "content/art/shared/portraits/clerk_bank_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman money changer's dark green kaftan with a sash and a small white turban, holding a reed pen and a ledger. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_item_shop_1_a",
+      "params": {
+        "seed": 8372,
+        "refs": [
+          "content/art/shared/portraits/clerk_item_shop_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a northern European shopkeeper's brown wool tunic, a leather belt with pouches and a knitted cap, holding a small brass astrolabe out toward the viewer. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_item_shop_1_b",
+      "params": {
+        "seed": 8373,
+        "refs": [
+          "content/art/shared/portraits/clerk_item_shop_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a northern European shopkeeper's brown wool tunic, a leather belt with pouches and a knitted cap, holding a small brass astrolabe out toward the viewer. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_item_shop_2_a",
+      "params": {
+        "seed": 8374,
+        "refs": [
+          "content/art/shared/portraits/clerk_item_shop_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman shopkeeper's light blue kaftan with a sash and a small fez, holding a small brass astrolabe out toward the viewer. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_item_shop_2_b",
+      "params": {
+        "seed": 8375,
+        "refs": [
+          "content/art/shared/portraits/clerk_item_shop_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: an Ottoman shopkeeper's light blue kaftan with a sash and a small fez, holding a small brass astrolabe out toward the viewer. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_fortune_1_a",
+      "params": {
+        "seed": 8382,
+        "refs": [
+          "content/art/shared/portraits/clerk_fortune_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a deep green hooded cloak with the hood up, a thin silver circlet with a small green jewel, silver earrings. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_fortune_1_b",
+      "params": {
+        "seed": 8383,
+        "refs": [
+          "content/art/shared/portraits/clerk_fortune_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a deep green hooded cloak with the hood up, a thin silver circlet with a small green jewel, silver earrings. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_fortune_2_a",
+      "params": {
+        "seed": 8384,
+        "refs": [
+          "content/art/shared/portraits/clerk_fortune_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a deep blue silk veil and hood, gold coin jewelry across the forehead, gold earrings, an embroidered dark vest. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_fortune_2_b",
+      "params": {
+        "seed": 8385,
+        "refs": [
+          "content/art/shared/portraits/clerk_fortune_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a deep blue silk veil and hood, gold coin jewelry across the forehead, gold earrings, an embroidered dark vest. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_church_1_a",
+      "params": {
+        "seed": 8392,
+        "refs": [
+          "content/art/shared/portraits/clerk_church_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a northern European Catholic priest's black cassock with a white surplice and a simple silver cross pendant, holding a small worn prayer book. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_church_2_a",
+      "params": {
+        "seed": 8394,
+        "refs": [
+          "content/art/shared/portraits/clerk_church_0/bust_512.png"
+        ],
+        "prompt": "Match the art style, lighting and framing of the reference image, but draw a different person: a gentle elderly Ottoman imam in his seventies, long white beard, kind eyes, a white turban wrapped around a cap, a long dark green robe over a white garment, holding a closed book with a plain leather cover. No readable script. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_church_1_b",
+      "params": {
+        "seed": 8393,
+        "refs": [
+          "content/art/shared/portraits/clerk_church_0/bust_512.png"
+        ],
+        "prompt": "The same person as in the reference image: keep exactly the same face, age, hair, skin tone, build, pose and expression. Only the clothing changes: a northern European Catholic priest's black cassock with a white surplice and a simple silver cross pendant, holding a small worn prayer book. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "clerk_church_2_b",
+      "params": {
+        "seed": 8395,
+        "refs": [
+          "content/art/shared/portraits/clerk_church_0/bust_512.png"
+        ],
+        "prompt": "Match the art style, lighting and framing of the reference image, but draw a different person: a gentle elderly Ottoman imam in his seventies, long white beard, kind eyes, a white turban wrapped around a cap, a long dark green robe over a white garment, holding a closed book with a plain leather cover. No readable script. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

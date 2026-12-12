@@ -1,0 +1,51 @@
+{
+  "_comment": "单挑整屏背景第四轮：桅杆重画成连续一根，种子 25627 起（#246）。由 make_jobs_bg.py r4 生成。",
+  "defaults": {
+    "width": 1920,
+    "height": 1088,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "duel_bg_edit4_a",
+      "params": {
+        "seed": 25627,
+        "prompt": "Edit image 1: the tall wooden mast on the left looks cut horizontally in two places in its upper part, where the wood grain jumps sideways and small thin pegs stick out on both sides. Repaint the whole mast as one single continuous round wooden pole with straight unbroken wood grain from the barrel at its foot up past the top edge of the image, evenly spaced iron and rope bands, and no pegs, seams, cuts or offsets. Keep the railing, the deck, the barrel, the cannon, the rope ladder, the camera angle, the sky and everything else exactly the same. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_edit3_b_s25624.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_bg_edit4_b",
+      "params": {
+        "seed": 25628,
+        "prompt": "Edit image 1: the tall wooden mast on the left looks cut horizontally in two places in its upper part, where the wood grain jumps sideways and small thin pegs stick out on both sides. Repaint the whole mast as one single continuous round wooden pole with straight unbroken wood grain from the barrel at its foot up past the top edge of the image, evenly spaced iron and rope bands, and no pegs, seams, cuts or offsets. Keep the railing, the deck, the barrel, the cannon, the rope ladder, the camera angle, the sky and everything else exactly the same. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_edit3_b_s25624.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_bg_edit4_c",
+      "params": {
+        "seed": 25629,
+        "prompt": "Edit image 1: the tall wooden mast on the left looks cut horizontally in two places in its upper part, where the wood grain jumps sideways and small thin pegs stick out on both sides. Repaint the whole mast as one single continuous round wooden pole with straight unbroken wood grain from the barrel at its foot up past the top edge of the image, evenly spaced iron and rope bands, and no pegs, seams, cuts or offsets. Keep the railing, the deck, the barrel, the cannon, the rope ladder, the camera angle, the sky and everything else exactly the same. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_edit3_b_s25624.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_bg_edit4_d",
+      "params": {
+        "seed": 25630,
+        "prompt": "Edit image 1: the tall wooden mast on the left looks cut horizontally in two places in its upper part, where the wood grain jumps sideways and small thin pegs stick out on both sides. Repaint the whole mast as one single continuous round wooden pole with straight unbroken wood grain from the barrel at its foot up past the top edge of the image, evenly spaced iron and rope bands, and no pegs, seams, cuts or offsets. Keep the railing, the deck, the barrel, the cannon, the rope ladder, the camera angle, the sky and everything else exactly the same. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_edit3_b_s25624.png"
+        ]
+      }
+    }
+  ]
+}

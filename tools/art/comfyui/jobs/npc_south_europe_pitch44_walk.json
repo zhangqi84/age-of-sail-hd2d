@@ -1,0 +1,230 @@
+{
+  "_comment": "NPC 44° 本地走路路线试产（docs/art/hd2d-character-walk.md A5）：Blender 44° 走路底图（左向 --big-stride --side-stride，正面 --big-stride）为姿势参考，写法 A（图 2 若昂画风）逐帧重绘；walkb_* 为写法 B 试样（图 1 角色精灵、图 2 姿势）。南欧 walker_a，种子 8710。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_south_europe__walker_a_walk_left_00",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/left/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_left_01",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/left/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_left_02",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/left/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_left_03",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/left/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_left_04",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/left/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_left_05",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/left/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_left_06",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/left/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_left_07",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/left/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_down_00",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_down_01",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/down/frame_001.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_down_02",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/down/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_down_03",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/down/frame_003.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_down_04",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/down/frame_004.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_down_05",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/down/frame_005.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_down_06",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/down/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walk_down_07",
+      "params": {
+        "seed": 8710,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose (a clear walking step: one foot forward and lower, the other foot behind and raised, arms swinging) and its high camera angle (image 1 is seen from about 45 degrees above, so the top of the head and the shoulders are visible and the body looks foreshortened; keep exactly that viewpoint), its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a 16th-century Lisbon townsman: short dark brown hair, a black flat cap, a white linen shirt with long sleeves, an ochre-brown sleeveless doublet, a dark leather belt, dark brown knee breeches, brown leather shoes. The outfit is left-right symmetric (nothing on only one side). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/down/frame_007.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walkb_left_01",
+      "params": {
+        "seed": 8710,
+        "prompt": "Image 1 is a pixel-art game sprite of a character (side view, facing left). Image 2 is a grey 3D mannequin showing one frame of a walking cycle seen from about 45 degrees above. Draw the character of image 1 standing in exactly the leg and arm pose of the mannequin in image 2: copy the mannequin's leg positions (one leg forward, the other back, knee bent) and arm swing exactly; keep image 1's face, cap, clothes, colours, chibi proportions and pixel-art style with clean 1-pixel dark brown outline; keep the mannequin's viewpoint from above. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/redraw44/south_europe/npc_south_europe__walker_a_idle_left_00_s8710.png",
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/left/frame_001.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walkb_left_02",
+      "params": {
+        "seed": 8710,
+        "prompt": "Image 1 is a pixel-art game sprite of a character (side view, facing left). Image 2 is a grey 3D mannequin showing one frame of a walking cycle seen from about 45 degrees above. Draw the character of image 1 standing in exactly the leg and arm pose of the mannequin in image 2: copy the mannequin's leg positions (one leg forward, the other back, knee bent) and arm swing exactly; keep image 1's face, cap, clothes, colours, chibi proportions and pixel-art style with clean 1-pixel dark brown outline; keep the mannequin's viewpoint from above. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/redraw44/south_europe/npc_south_europe__walker_a_idle_left_00_s8710.png",
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/left/frame_002.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walkb_left_03",
+      "params": {
+        "seed": 8710,
+        "prompt": "Image 1 is a pixel-art game sprite of a character (side view, facing left). Image 2 is a grey 3D mannequin showing one frame of a walking cycle seen from about 45 degrees above. Draw the character of image 1 standing in exactly the leg and arm pose of the mannequin in image 2: copy the mannequin's leg positions (one leg forward, the other back, knee bent) and arm swing exactly; keep image 1's face, cap, clothes, colours, chibi proportions and pixel-art style with clean 1-pixel dark brown outline; keep the mannequin's viewpoint from above. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/redraw44/south_europe/npc_south_europe__walker_a_idle_left_00_s8710.png",
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/left/frame_003.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walkb_left_06",
+      "params": {
+        "seed": 8710,
+        "prompt": "Image 1 is a pixel-art game sprite of a character (side view, facing left). Image 2 is a grey 3D mannequin showing one frame of a walking cycle seen from about 45 degrees above. Draw the character of image 1 standing in exactly the leg and arm pose of the mannequin in image 2: copy the mannequin's leg positions (one leg forward, the other back, knee bent) and arm swing exactly; keep image 1's face, cap, clothes, colours, chibi proportions and pixel-art style with clean 1-pixel dark brown outline; keep the mannequin's viewpoint from above. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/redraw44/south_europe/npc_south_europe__walker_a_idle_left_00_s8710.png",
+          "art_source/hd2d/npc/pose44/south_europe/walker_a/walk/left/frame_006.png"
+        ]
+      }
+    }
+  ]
+}

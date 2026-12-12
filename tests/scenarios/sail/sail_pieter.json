@@ -1,0 +1,271 @@
+{
+ "name": "sail_pieter",
+ "mode": "route",
+ "hero": 4,
+ "seed": 231,
+ "travel": "sail",
+ "provenance": "航行自然通关（口径 B，#322 第 9 项）：港口之间全部真实航海，不传送。推进器在第 4 步里斯本造船厂换乘二手 10 型船并装船首像（应对暴风沉船）；远东往返的粮食与修船费以现金构造代替贸易积累（第 4、6、10、12、16 步，原因见各步）。与传送版差异：SNR5:0685 为任意港务所入口，并入第 6 步。",
+ "policy": {},
+ "expect": {},
+ "steps": [
+  {
+   "at": "town",
+   "building": 3,
+   "expect": [
+    "SNR5:0000002E"
+   ],
+   "port": 8
+  },
+  {
+   "at": "town",
+   "building": 1,
+   "expect": [
+    "SNR5:0000002A"
+   ],
+   "port": 8,
+   "stage_after": "0.1"
+  },
+  {
+   "at": "town",
+   "building": 7,
+   "expect": [
+    "SNR5:00000206"
+   ],
+   "port": 0
+  },
+  {
+   "at": "town",
+   "building": 3,
+   "expect": [
+    "SNR5:0000020A"
+   ],
+   "port": 0,
+   "stage_after": "1.0"
+  },
+  {
+   "at": "visit",
+   "port": 0,
+   "building": 2,
+   "answers": {
+    "facility.shipyard": [
+     1,
+     3,
+     4,
+     -1
+    ],
+    "input_name:ui:fleet.ship_name": "Hoorn",
+    "shipyard.used": [
+     "stock_best",
+     -1
+    ],
+    "confirm:ui:shipyard.confirm:194": 0,
+    "input_number:ui:shipyard.message:195": 56000,
+    "shipyard.sell.ship": [
+     4696,
+     -1
+    ],
+    "shipyard.sell.flagship": [
+     4699
+    ],
+    "shipyard.remodel": [
+     0,
+     -1
+    ],
+    "shipyard.remodel.ship": [
+     4699,
+     -1
+    ],
+    "shipyard.figurehead": [
+     6,
+     -1
+    ]
+   },
+   "construct": [
+    {
+     "field": "money",
+     "reason": "1.0 推进要求现金 >= 10000（SNR5:045F 前置）；口径 B 以构造代替贸易积累：买二手 10 型船（报价约 6.6 万，讲价 5.6 万）、装 6 级船首像（1.8 万）并补足横渡大西洋的食水，故取 10 万；提前到里斯本造船厂一步",
+     "value": 100000
+    }
+   ],
+   "note": "推进器策略（主导 A）：买二手 10 型船（载重 800、耐久 80、有防暴风保护），卖掉开局的小旗舰并让主角改乘新船，再给新旗舰装 6 级船首像。二手船按库存现货选（stock_best：只在不怕暴风的船型里挑耐久最高、同耐久取载重大的），前提是本港二手库存里有防暴风船型，没有就如实失败（“本港二手库存无防暴风船型”）：原写死槽号 4，RC-474 修复后第 2 步热那亚→里斯本早到 5 tick，里斯本二手库存（RC-326 起普通港按三港 LRU 维护，未命中才生成）变为 9、18、0、3、0 型，槽号 4 成了 0 型小船；10 型此时无货，里斯本工业 770 也不够新造 10 型（要求 800），本次买到 9 型（50/600，不怕暴风）。暴风每 12 tick 结算一次（DaySchedule.environment），彼得（航海 80、等级 4）每次受损约 7–8（WeatherRules.storm_damage），无防护再 ×5；船首像越高暴风准入越少（WeatherRules.admission_gate）"
+  },
+  {
+   "at": "town",
+   "building": 1,
+   "expect": [
+    "SNR5:0000045F"
+   ],
+   "port": 50,
+   "stage_after": "1.1"
+  },
+  {
+   "answers": {
+    "world.land": [
+     2,
+     0
+    ]
+   },
+   "at": "land",
+   "content": 97,
+   "construct": [
+    {
+     "field": "money",
+     "value": 50000,
+     "reason": "口径 B 以构造代替贸易积累：1.1 登陆发现地点（内容 97，站位在远东）往返 50 号港约 2300 格，需在中途港买足食水；彼得此时现金约 6500，只够十余天"
+    }
+   ],
+   "expect": [
+    "SNR5:00000685"
+   ],
+   "stage_after": "2.0",
+   "note": "SNR5:0685 是任意港务所入口：登陆后在第一个靠港的港务所（航行中途补给港）触发并推进到 2.0；传送版此入口落在 50 号港"
+  },
+  {
+   "at": "town",
+   "building": 7,
+   "expect": [
+    "SNR5:000007C6"
+   ],
+   "port": 0
+  },
+  {
+   "at": "town",
+   "building": 7,
+   "construct": [
+    {
+     "field": "hero_fame.adventure",
+     "reason": "2.0 公爵府第二次来访写 flag_0 要求冒险名声 >= 10000",
+     "value": 10000
+    }
+   ],
+   "expect": [
+    "SNR5:000007C6"
+   ],
+   "port": 0
+  },
+  {
+   "at": "town",
+   "building": 3,
+   "expect": [
+    "SNR5:000007CA"
+   ],
+   "port": 0,
+   "stage_after": "2.1"
+  },
+  {
+   "at": "town",
+   "building": 1,
+   "expect": [
+    "SNR5:00000975"
+   ],
+   "port": 72,
+   "construct": [
+    {
+     "field": "money",
+     "value": 50000,
+     "reason": "口径 B 以构造代替贸易积累：第 6 步远东往返（中途靠港补给、港内等候招募水手）已把现金用到约 4500，2.1 前往 72 号港途中买不起粮"
+    }
+   ]
+  },
+  {
+   "at": "town",
+   "building": 11,
+   "expect": [
+    "SNR5:00000971"
+   ],
+   "port_var": "v16"
+  },
+  {
+   "at": "town",
+   "building": 1,
+   "expect": [
+    "SNR5:00000975"
+   ],
+   "port_var": "v18",
+   "stage_after": "2.2",
+   "construct": [
+    {
+     "field": "money",
+     "value": 50000,
+     "reason": "口径 B 以构造代替贸易积累：第 6–11 步远东往返与公爵府、72/20 号港往返已把现金用尽（剩 2），2.1 前往 77 号港无钱买粮"
+    }
+   ]
+  },
+  {
+   "answers": {
+    "world.land": [
+     2,
+     0
+    ]
+   },
+   "at": "land",
+   "content": 98
+  },
+  {
+   "at": "town",
+   "building": 1,
+   "expect": [
+    "SNR5:00000C54"
+   ],
+   "port": 74,
+   "stage_after": "3.0"
+  },
+  {
+   "at": "town",
+   "building": 3,
+   "construct": [
+    {
+     "field": "hero_fame.adventure",
+     "reason": "SNR5:FBF/FC3冒险名声>=40000",
+     "value": 40000
+    }
+   ],
+   "expect": [
+    "SNR5:00000EFE"
+   ],
+   "port": 0,
+   "stage_after": "3.1"
+  },
+  {
+   "at": "town",
+   "building": 3,
+   "expect": [
+    "SNR5:0000101F"
+   ],
+   "port": 98,
+   "construct": [
+    {
+     "field": "money",
+     "value": 50000,
+     "reason": "口径 B 以构造代替贸易积累：第 12–15 步远东往返的粮食与修船费已把现金用到约 13700，3.1 前往 98 号港（远东）及其后往 48 号港途中买不起粮"
+    }
+   ]
+  },
+  {
+   "at": "town",
+   "building": 3,
+   "expect": [
+    "SNR5:0000101F"
+   ],
+   "port": 99,
+   "stage_after": "3.2"
+  },
+  {
+   "at": "town",
+   "building": 3,
+   "expect": [
+    "SNR5:00001190"
+   ],
+   "port_var": "v16",
+   "stage_after": "3.3"
+  },
+  {
+   "at": "town",
+   "building": 7,
+   "expect": [
+    "SNR5:000014DE"
+   ],
+   "port": 0
+  }
+ ]
+}

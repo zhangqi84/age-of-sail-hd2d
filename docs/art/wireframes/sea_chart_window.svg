@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="sans-serif">
+<rect x="0" y="0" width="1280" height="720" fill="#3E4C5A"/>
+<text x="640" y="30" font-size="17" fill="#DDE6EE" text-anchor="middle">海图窗口（MENU26 第 7 项，测绘进度）——左：全图区块；右：所选区块细图</text>
+<rect x="24" y="44" width="1232" height="44" fill="#EAD9B0" stroke="#3B2416" stroke-width="3"/>
+<text x="44" y="73" font-size="18" fill="#3B2416">海图</text>
+<text x="1180" y="73" font-size="16" fill="#3B2416" text-anchor="end">已测绘 N 区 · 未报告 M 区（WorldState.total_charted / unreported_charted）</text>
+<rect x="24" y="96" width="760" height="540" fill="#EAD9B0" stroke="#3B2416" stroke-width="4"/>
+<text x="40" y="124" font-size="15" fill="#3B2416">全图：90×45 测绘区块（每块 24×24 世界格），按原版 2×2 区块为一个可选单元</text>
+<rect x="40" y="136" width="728" height="364" fill="#C9B07A" stroke="#C8963E" stroke-width="3"/>
+<g fill="#E2CF9F" stroke="#3B2416" stroke-width="1">
+<rect x="104" y="184" width="32" height="32"/><rect x="136" y="184" width="32" height="32"/><rect x="168" y="184" width="32" height="32"/>
+<rect x="104" y="216" width="32" height="32"/><rect x="136" y="216" width="32" height="32"/><rect x="168" y="216" width="32" height="32"/><rect x="200" y="216" width="32" height="32"/>
+<rect x="104" y="248" width="32" height="32"/><rect x="136" y="248" width="32" height="32"/><rect x="168" y="248" width="32" height="32"/>
+</g>
+<text x="250" y="210" font-size="13" fill="#3B2416">已测绘：羊皮纸 + 海岸墨线</text>
+<text x="420" y="330" font-size="13" fill="#3B2416">未测绘：暗色空白（不画海岸，或只画淡轮廓，待研究原版）</text>
+<rect x="136" y="216" width="64" height="64" fill="none" stroke="#C8963E" stroke-width="4"/>
+<polygon points="128,248 120,242 120,254" fill="#C8963E"/>
+<text x="40" y="526" font-size="14" fill="#3B2416">选中单元：金框 + 左侧箭头（ui-m4 选中样式 A）；不能选未测绘单元（规则门 22CCE）</text>
+<text x="40" y="552" font-size="14" fill="#3B2416">打开时光标在旗舰所在单元；查看不增加测绘计数</text>
+<rect x="800" y="96" width="456" height="540" fill="#EAD9B0" stroke="#3B2416" stroke-width="4"/>
+<text x="816" y="124" font-size="15" fill="#3B2416">区域细图（所选 2×2 区块 = 48×48 世界格）</text>
+<rect x="816" y="136" width="424" height="424" fill="#E2CF9F" stroke="#C8963E" stroke-width="3"/>
+<path d="M816 300 q80 -40 120 20 t120 60 q60 -20 90 40 l94 0 l0 104 l-424 0z" fill="#C0A46C" stroke="#3B2416" stroke-width="2"/>
+<circle cx="980" cy="378" r="6" fill="#C8963E" stroke="#3B2416" stroke-width="2"/>
+<rect x="990" y="368" width="70" height="20" fill="#E2CF9F"/><text x="994" y="383" font-size="14" fill="#3B2416">港名</text>
+<text x="1028" y="240" font-size="14" fill="#3B2416" text-anchor="middle">近岸晕线 · 罗盘玫瑰装饰</text>
+<text x="830" y="590" font-size="13" fill="#3B2416">细图与 HD-2D 海图同一份地形；港名在细图里常显（细图只含少数港）</text>
+<rect x="24" y="646" width="1232" height="56" fill="#EAD9B0" stroke="#3B2416" stroke-width="3"/>
+<text x="44" y="680" font-size="15" fill="#3B2416">方向键 / 左摇杆移单元 · 确认看细图 · 取消返回 MENU26；鼠标与触屏直接点单元（热区 ≥ 44pt，桌面版单元太小时先放大）</text>
+</svg>

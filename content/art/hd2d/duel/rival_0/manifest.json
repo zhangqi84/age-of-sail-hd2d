@@ -1,0 +1,145 @@
+{
+  "spec": "docs/art/hd2d-battle.md 第 4.3 节（主导 2026-10-21 第二版：色板索引 L8 单帧文件 + 锚点偏移）",
+  "entity_key": "hd2d:duel:rival_0",
+  "slug": "rival_0",
+  "source": "本地 MiniMax H3 图生视频（h3_video.py cast rival_0，种子 20100–20109，首帧 duel_px_rival_0_a_idle_a_s11580.png）→ states_sheet.py 抠像限色 → export_duel.py --cast rival_0（水平翻转成朝左）",
+  "facing": "left",
+  "height_px": 320,
+  "fps": 24,
+  "frame_format": "每个动作一个 .nkp 资源包（docs/architecture/nkp-format.md 第 7 节，tools/hd2d/duel_pack.py）：包元数据为动作头，条目 palette.rgba（RGBA8 色板）与 000.l8…（deflate 压缩的 L8 逐帧像素），像素值为色板序号，0 为透明",
+  "palette": {
+    "file": "palette.png",
+    "size": [
+      129,
+      1
+    ],
+    "transparent_index": 0,
+    "base": [
+      1,
+      64
+    ],
+    "outline": [
+      65,
+      128
+    ],
+    "outline_rule": "轮廓色序号 = 底色序号 + 64，颜色为底色 ×0.45",
+    "sha256": "ab8bb52a40d4747e280a6d97535454863984ba9245eb7db9f23af13558a57303"
+  },
+  "anchor_rule": "idle 第 1 帧双脚接地中点；offset 为裁剪框左上角相对锚点的位置，接地行下沿 y=0",
+  "states": {
+    "idle": {
+      "asset_key": "hd2d:duel:rival_0:idle",
+      "pack": "idle.nkp",
+      "sha256": "f9c475cad47a2bf8bba0a6ea86c6c9b16b47c93ad0c84e77f75a388506dfe3a9",
+      "frames": 56
+    },
+    "idle_attack": {
+      "asset_key": "hd2d:duel:rival_0:idle_attack",
+      "pack": "idle_attack.nkp",
+      "sha256": "3a7451a48de67d858c263bd2d77a784dc54fd29ce240a99decdf19593b928c32",
+      "frames": 56
+    },
+    "idle_guard": {
+      "asset_key": "hd2d:duel:rival_0:idle_guard",
+      "pack": "idle_guard.nkp",
+      "sha256": "a3ddf230bfe6e3d419c428552ca11ae848075b724ed24bca4c17154ebee3f888",
+      "frames": 56
+    },
+    "idle_skill": {
+      "asset_key": "hd2d:duel:rival_0:idle_skill",
+      "pack": "idle_skill.nkp",
+      "sha256": "cbd3a60412303fbfe214a7de0d59511d62c7bb437811413f83303e88dc0f7c61",
+      "frames": 56
+    },
+    "attack_1": {
+      "asset_key": "hd2d:duel:rival_0:attack_1",
+      "pack": "attack_1.nkp",
+      "sha256": "fa7d09c2daa701acbfa11191078735ba44f7d2afa7676abad693115017387707",
+      "frames": 73
+    },
+    "attack_2": {
+      "asset_key": "hd2d:duel:rival_0:attack_2",
+      "pack": "attack_2.nkp",
+      "sha256": "49419f82e3a2bf5ca4f14cbeea6d141380e038fa8afaa674a5b17a4196ee9c13",
+      "frames": 90
+    },
+    "attack_3": {
+      "asset_key": "hd2d:duel:rival_0:attack_3",
+      "pack": "attack_3.nkp",
+      "sha256": "29fe1a9c3fd50e1050d0b8efee7d333eb0a9b258a53e1a9e75ac8a69bcb96738",
+      "frames": 90
+    },
+    "attack_kick": {
+      "asset_key": "hd2d:duel:rival_0:attack_kick",
+      "pack": "attack_kick.nkp",
+      "sha256": "56bbeed371c370d809e42a6b16b4542be9cebc2d2d30a8dcc7f85e766ca3b377",
+      "frames": 74
+    },
+    "defend_1": {
+      "asset_key": "hd2d:duel:rival_0:defend_1",
+      "pack": "defend_1.nkp",
+      "sha256": "8e7999abb634ed424b021b38bc542680fc92d8a4ff5e747cffbac130d7c0ad0e",
+      "frames": 39
+    },
+    "defend_2": {
+      "asset_key": "hd2d:duel:rival_0:defend_2",
+      "pack": "defend_2.nkp",
+      "sha256": "92ddc416f68a84d0215787710e95371886d84e701a888c6e99e352e5697b4b6d",
+      "frames": 39
+    },
+    "defend_3": {
+      "asset_key": "hd2d:duel:rival_0:defend_3",
+      "pack": "defend_3.nkp",
+      "sha256": "a3ee8e632287b85286bb4176cdf0b7f1d15a3dcd5261f57ef3b76a2f1612b982",
+      "frames": 39
+    },
+    "hit": {
+      "asset_key": "hd2d:duel:rival_0:hit",
+      "pack": "hit.nkp",
+      "sha256": "319dd19e76ccb8ad9a2207681077bbad6d759f55369f2642f1c208624edf1734",
+      "frames": 39
+    },
+    "down": {
+      "asset_key": "hd2d:duel:rival_0:down",
+      "pack": "down.nkp",
+      "sha256": "c526ce93e5c02a59b534ba8abbb2fa647a8e97a4f33a4e28bdf83376321a21c4",
+      "frames": 56
+    },
+    "victory": {
+      "asset_key": "hd2d:duel:rival_0:victory",
+      "pack": "victory.nkp",
+      "sha256": "00bfab4684a37036fcb80df194c291c7252c91576ff0c2a559820f0a81d64b02",
+      "frames": 56
+    },
+    "hit_from_1": {
+      "asset_key": "hd2d:duel:rival_0:hit_from_1",
+      "pack": "hit_from_1.nkp",
+      "sha256": "a3f72822e22055b8504fb3f1905ad4a9c2fce5a379aa26276ef4a34c1a1a56ab",
+      "frames": 4
+    },
+    "hit_from_2": {
+      "asset_key": "hd2d:duel:rival_0:hit_from_2",
+      "pack": "hit_from_2.nkp",
+      "sha256": "8d800f735cfeeadda4c747dccc67dbbb7194598f2bb6aa4f169f5d69f212b890",
+      "frames": 4
+    },
+    "hit_from_3": {
+      "asset_key": "hd2d:duel:rival_0:hit_from_3",
+      "pack": "hit_from_3.nkp",
+      "sha256": "ce81583db232e0e8a2f69d7831bcf47484f26e0fc31c2786659f288c6426e304",
+      "frames": 4
+    },
+    "step_forward": {
+      "asset_key": "hd2d:duel:rival_0:step_forward",
+      "pack": "step_forward.nkp",
+      "sha256": "a2f04134c07b432ad4c3fb21613135145aa377249dabd52d4acc45df45cc0c05",
+      "frames": 19
+    },
+    "hit_heavy": {
+      "asset_key": "hd2d:duel:rival_0:hit_heavy",
+      "pack": "hit_heavy.nkp",
+      "sha256": "1ad31db9bbeb658bf246bfd22a3981956efa5187b82f105b21e1fb15c512705a",
+      "frames": 19
+    }
+  }
+}

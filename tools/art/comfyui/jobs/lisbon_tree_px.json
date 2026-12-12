@@ -1,0 +1,38 @@
+{
+ "_comment": "里斯本开源树模型的像素贴图覆盖（用户 2026-10-19：现成模型 + 本地模型做贴图覆盖）：阔叶簇、柏树叶簇、树皮；种子 8980–8982。",
+ "defaults": {
+  "steps": 40
+ },
+ "jobs": [
+  {
+   "id": "tree_leaves_broad",
+   "params": {
+    "seed": 8980,
+    "width": 1024,
+    "height": 1024,
+    "style": "This is an RGBA format image with transparency. Pixel art game texture for an HD-2D style JRPG, chunky clearly visible square pixels (a low-resolution sprite of about 128 pixels wide scaled up 8x with nearest-neighbour), limited palette of about 16 colours, dark 1-pixel outlines around leaf clusters, hand-placed pixel shading with a soft top-left light, no blur, no anti-aliasing. ",
+    "prompt": "A single dense round cluster of small glossy Mediterranean olive and orange tree leaves seen from the side, filling most of the image, deep olive green with lighter sunlit yellow-green leaves on the upper left and dark shadowed leaves underneath, a few tiny orange fruits, irregular leafy silhouette edge. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "tree_leaves_cypress",
+   "params": {
+    "seed": 8981,
+    "width": 1024,
+    "height": 1024,
+    "style": "This is an RGBA format image with transparency. Pixel art game texture for an HD-2D style JRPG, chunky clearly visible square pixels (a low-resolution sprite of about 128 pixels wide scaled up 8x with nearest-neighbour), limited palette of about 16 colours, dark 1-pixel outlines around leaf clusters, hand-placed pixel shading with a soft top-left light, no blur, no anti-aliasing. ",
+    "prompt": "A single tall flame-shaped spray of dense Italian cypress foliage seen from the side, filling most of the image height, very dark blue-green scale-like leaves arranged in small tufts, lighter green tips on the left, irregular feathery silhouette edge. The image has an alpha channel and a transparent background."
+   }
+  },
+  {
+   "id": "tree_bark",
+   "params": {
+    "seed": 8982,
+    "width": 1024,
+    "height": 1024,
+    "style": "Seamless tileable pixel-art texture for an HD-2D style JRPG, chunky clearly visible square pixels (low-resolution about 128 pixels wide scaled up nearest-neighbour), limited palette, dark 1-pixel outlines, hand-placed pixel shading, flat orthographic view filling the whole image edge to edge, even lighting. ",
+    "prompt": "warm grey-brown Mediterranean tree bark with vertical fissures, twisted olive tree bark ridges, small knots"
+   }
+  }
+ ]
+}

@@ -1,0 +1,335 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C01",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。 Windows 独立 P/V 布局不照搬，版本差即本用例。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/opcode-contracts.json#MOD09:A:opcode:D0-DC；docs/mod09-story-tasks-handoff.md#必须按DOS保留的行为第1条",
+      "status": "covered",
+      "title": "数值写覆盖同槽已捕获引用；引用复制保留实体与视图（DOS 无独立 P bank）"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C02",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/dos-boundary-contracts.json#banks.entry_effects",
+      "status": "covered",
+      "title": "事件入口只清 V63，其余 WORD 槽与旗标保留"
+    },
+    {
+      "dimensions": [
+        2,
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C03",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。 64 是原 bank 容量，不是实体数量。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/dos-boundary-contracts.json#banks；docs/architecture/story-ops.md#共同规则",
+      "status": "covered",
+      "title": "bank 槽边界 v0/v63、WORD 回绕、v64 非原槽；公共与个人 bank 隔离并可存读"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C04",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/opcode-contracts.json#MOD09:A:opcode:D0-DC（D0 index reads low BYTE exactly once）",
+      "status": "covered",
+      "title": "D0 只读一次索引槽低 8 位；绑定后改写索引槽不重选实体"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C05",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/opcode-contracts.json#MOD09:A:opcode:D0-DC；exports/story-code-contract/interpreter-contract.json#special_operations[13]（D4）",
+      "status": "covered",
+      "title": "DC 即时实体捕获后经命名视图写文本字段，保存 text_id 不存当前语言字面串"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C06",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "docs/architecture/story-ops.md#共同规则（BYTE 读入零扩展）；exports/story-code-contract/dos-v1/families/binding/opcode-native-evidence.json#assignment-widths",
+      "status": "covered",
+      "title": "BYTE 字段读入共享槽零扩展；BYTE 写入只改低 8 位并保留其余位"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C07",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "docs/architecture/story-ops.md#有名数值投影（构建阶段）",
+      "status": "covered",
+      "title": "布尔位域按掩码装配，不把 true 当作整数 1"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C08",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "docs/architecture/story-ops.md#共同规则（不匹配候选必须诊断失败）",
+      "status": "covered",
+      "title": "视图不匹配或越类写入诊断失败且不改状态"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C09",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "docs/architecture/story-ops.md#有名数值投影；CH SNR0:27FE",
+      "status": "covered",
+      "title": "同字节静态类别与动态发现旗标组合写：静态位原样带回，改动静态类别拒绝"
+    },
+    {
+      "dimensions": [
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C10",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "docs/architecture/story-ops.md#事件数据格式与执行边界（[length] 不可解引用）",
+      "status": "covered",
+      "title": "命名数组末后游标可比较不可解引用"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C11",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/dos-boundary-contracts.json#name_cells",
+      "status": "covered",
+      "title": "type19 名称引用单元必须显式加载后才能作字符串使用"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C12",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "docs/architecture/story-ops.md#特殊边界与待查（类型18共享上下文不存档）；exports/story-code-contract/dos-v1/families/binding/dos-boundary-contracts.json#ownership",
+      "status": "covered",
+      "title": "type18 殖民地共享临时文本：重载改变旧引用读到的内容，读档不恢复 scratch"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C13",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "docs/architecture/story-ops.md#共同规则；MOD09 persons:2C",
+      "status": "covered",
+      "title": "persons:2C 舰队字节写入：FF 无、FE 预留、槽号解析 UID、无对应槽为悬空"
+    },
+    {
+      "dimensions": [
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C14",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/dos-boundary-contracts.json#banks.cross_event；docs/architecture/story-ops.md#事件数据格式（owner_policy）",
+      "status": "covered",
+      "title": "船/舰队等可复用实体从槽捕获后只保存 UID，不追随槽号复用"
+    },
+    {
+      "dimensions": [
+        1
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C15",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "docs/architecture/story-ops.md#共同规则；requirements.json#REQ-M09-BINDING.content_refs.unknown",
+      "status": "covered",
+      "title": "捕获槽无对应实体时诊断失败，不伪造实体"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C16",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/opcode-contracts.json#MOD09:A:opcode:40/4C；docs/architecture/story-ops.md#arithmetic.reference_cases",
+      "status": "covered",
+      "title": "引用算术只走离线证明的字段迁移并保留捕获所有者；未证位移诊断失败不改槽"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C17",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "docs/architecture/story-ops.md#事件数据格式与执行边界（capture_array_index/select_array_element）",
+      "status": "covered",
+      "title": "数组下标先捕获后选择：WORD 按 32768、BYTE 按 65536 取模，再查实际长度；缺捕获失败"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C18",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/region-sale-domain.json#FF_policy；docs/architecture/story-ops.md#共同规则",
+      "status": "covered",
+      "title": "引用与 FF/FFFF 哨兵比较恒不等；非哨兵数值或非同数组顺序比较诊断失败"
+    },
+    {
+      "dimensions": [
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C19",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "docs/architecture/story-ops.md#共同规则；requirements.json#REQ-M09-BINDING.persistence",
+      "status": "covered",
+      "title": "引用槽随存档持久；旧档无 runtime_slots 兼容；含地址的伪引用拒绝读入"
+    },
+    {
+      "dimensions": [
+        3,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C20",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。 扩展内容单独检验。",
+      "source": "docs/architecture/story-ops.md#事件数据格式（variable 命名）",
+      "status": "covered",
+      "title": "扩展内容命名槽按 bank 隔离并持久，不占原 64 槽"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C21",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "exports/story-code-contract/dos-v1/families/dispatch/stages.json；docs/mod09-story-tasks-handoff.md#已完成的范围",
+      "status": "covered",
+      "title": "真实目录 7 个原版脚本显式登记并按清单 SHA 校验，损坏拒绝加载"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C22",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/binding-validity-ledger.json；docs/mod09-story-tasks-handoff.md#已完成的范围（878 个 D0/DC）",
+      "status": "covered",
+      "title": "真实转换内容 878 个 D0/DC 全部为命名字段视图，执行字段无原版偏移/类型码残留"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C23",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/region-sale-domain.json#records[7]；docs/mod09-story-tasks-handoff.md#必须按DOS保留的行为第5条",
+      "status": "covered",
+      "title": "商品 FF 正常取值域：region7 第 6 槽 FF 原样保留，运输起点 0..41 不在 region7"
+    },
+    {
+      "dimensions": [
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C24",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/dos-boundary-contracts.json#banks.F1",
+      "status": "covered",
+      "title": "章切换只清前 4 字节旗标，WORD bank 与后 4 字节旗标保留"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C25",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "reason": "D0/DC 与字段投影没有随机调用；剧情随机 EB/EC/ED 的域、顺序与次数在 ACC-M09-VM-C31/C32 验证。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/opcode-contracts.json",
+      "status": "not_applicable",
+      "title": "随机维度：绑定与字段投影不消费任何随机源"
+    },
+    {
+      "dimensions": [
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C26",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "reason": "绑定只读写命名字段，不推进日历也不等待；日期选择器在 ACC-M09-VM-C19，宿主计时见 ACC-M09-VM-C52。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/dos-boundary-contracts.json",
+      "status": "not_applicable",
+      "title": "时间维度：绑定与模拟时间、宿主计时无关"
+    },
+    {
+      "dimensions": [
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C27",
+      "notes": "范围：DOS 878 个 D0/DC 绑定与 64 WORD 共享槽；原版固定数量出自研究包，扩展内容按命名槽另验。",
+      "reason": "研究未闭合：handoff“剩余边界”与 tasks/shared-mechanisms.json SH-PUB-OWNER 明确原版完整传递别名闭包未解；跨入口保留输入的完整历史域亦未证（story-ops.md 事件数据格式）。实现只做保守诊断，不能宣称全局别名正确。",
+      "source": "exports/story-code-contract/dos-v1/families/binding/candidate-shared-slot-writers.json；exports/story-code-contract/dos-v1/families/binding/alias-dispositions-current.json；docs/mod09-story-tasks-handoff.md#剩余边界及后续",
+      "status": "blocked",
+      "title": "全程序别名闭包：3872 候选共享槽写者与 599 间接写是否在绑定与消费之间实际覆盖"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M09-BINDING-C28",
+      "notes": "范围：全剧本静态枚举仅 SNR6:158C 一处会走到；地址表只登记 DC 第8类舰队 world_x/world_y。",
+      "source": "中文MAIN 3710B 跳表第8项 371D4..371DF；docs/research/reference-address.md",
+      "status": "covered",
+      "title": "引用算术无匹配分支时按已登记原地址表（base+stride×槽+偏移，u16）换成数值继续运算；未登记类别或字段诊断失败不改槽"
+    }
+  ],
+  "family": "ACC-M09-BINDING"
+}

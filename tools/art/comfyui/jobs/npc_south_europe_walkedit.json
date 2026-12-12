@@ -1,0 +1,94 @@
+{
+  "_comment": "南欧正面、背面走路试样（编辑待机帧）：用户指出逐张、整张重绘都在左右晃或摇摆；改为以该角色已画好的待机帧为唯一参考，只改腿（半抬、全抬两张），另一侧由镜像得到，上半身每帧不变。第 2 轮：第 1 轮抬腿幅度太小、背景变成噪点；加入抬膝底图（pose_march）作参考图 2 指定腿部姿势，并写明保持纯色背景。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_south_europe__walker_a_walkedit_down_half",
+      "params": {
+        "seed": 8710,
+        "prompt": "Edit image 1. Keep the character exactly the same: the same head, face, hair, headwear, body, arms, clothes, colours, size, position and pixel-art style, pixel for pixel, standing upright and not leaning or turning. Only change the legs: the character is walking toward the viewer; the leg on the right side of the image is raised with the knee slightly bent and the foot lifted a little off the ground (about one third of the shin length), the foot a bit higher than the other foot; the other leg stays straight and planted on the ground exactly where it is. Plain flat blue-grey background, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walkedit_down_full",
+      "params": {
+        "seed": 8710,
+        "prompt": "Edit image 1. Keep the character exactly the same: the same head, face, hair, headwear, body, arms, clothes, colours, size, position and pixel-art style, pixel for pixel, standing upright and not leaning or turning. Only change the legs: the character is walking toward the viewer; the leg on the right side of the image is raised with the knee clearly bent and raised forward and the foot lifted well off the ground (about two thirds of the shin length), like a clear walking step; the other leg stays straight and planted on the ground exactly where it is. Plain flat blue-grey background, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walkedit_up_half",
+      "params": {
+        "seed": 8711,
+        "prompt": "Edit image 1. Keep the character exactly the same: the same head, face, hair, headwear, body, arms, clothes, colours, size, position and pixel-art style, pixel for pixel, standing upright and not leaning or turning. Only change the legs: the character is walking away from the viewer, seen from behind; the leg on the right side of the image is raised with the knee slightly bent and the foot lifted a little off the ground (about one third of the shin length), the foot a bit higher than the other foot; the other leg stays straight and planted on the ground exactly where it is. The long skirt moves with the step and the lifted foot peeks out below its hem. Plain flat blue-grey background, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walkedit_up_full",
+      "params": {
+        "seed": 8711,
+        "prompt": "Edit image 1. Keep the character exactly the same: the same head, face, hair, headwear, body, arms, clothes, colours, size, position and pixel-art style, pixel for pixel, standing upright and not leaning or turning. Only change the legs: the character is walking away from the viewer, seen from behind; the leg on the right side of the image is raised with the knee clearly bent and raised forward and the foot lifted well off the ground (about two thirds of the shin length), like a clear walking step; the other leg stays straight and planted on the ground exactly where it is. The long skirt moves with the step and the lifted foot peeks out below its hem. Plain flat blue-grey background, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walkedit2_down_half",
+      "params": {
+        "seed": 8710,
+        "prompt": "Edit image 1. Keep the character exactly the same: the same head, face, hair, headwear, body, arms, clothes, colours, size, position and pixel-art style, pixel for pixel, standing upright, not leaning, not turning. Only redraw the legs and feet so that they match the leg pose of the 3D figure in image 2: one knee bent and lifted, that foot raised off the ground by the same amount as in image 2, the other leg straight and planted on the ground. Keep the plain flat blue-grey background of image 1 (RGB 127,143,160), no texture, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png",
+          "art_source/hd2d/npc/pose_march/south_europe/walker_a/walk/down/frame_001.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_a_walkedit2_down_full",
+      "params": {
+        "seed": 8710,
+        "prompt": "Edit image 1. Keep the character exactly the same: the same head, face, hair, headwear, body, arms, clothes, colours, size, position and pixel-art style, pixel for pixel, standing upright, not leaning, not turning. Only redraw the legs and feet so that they match the leg pose of the 3D figure in image 2: one knee bent and lifted, that foot raised off the ground by the same amount as in image 2, the other leg straight and planted on the ground. Keep the plain flat blue-grey background of image 1 (RGB 127,143,160), no texture, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_a_idle_down_00_s8710.png",
+          "art_source/hd2d/npc/pose_march/south_europe/walker_a/walk/down/frame_002.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walkedit2_up_half",
+      "params": {
+        "seed": 8711,
+        "prompt": "Edit image 1. Keep the character exactly the same: the same head, face, hair, headwear, body, arms, clothes, colours, size, position and pixel-art style, pixel for pixel, standing upright, not leaning, not turning. Only redraw the legs and feet so that they match the leg pose of the 3D figure in image 2: one knee bent and lifted, that foot raised off the ground by the same amount as in image 2, the other leg straight and planted on the ground. The long skirt swings slightly with the step and the lifted shoe shows below its hem. Keep the plain flat blue-grey background of image 1 (RGB 127,143,160), no texture, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png",
+          "art_source/hd2d/npc/pose_march/south_europe/walker_b/walk/up/frame_001.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_south_europe__walker_b_walkedit2_up_full",
+      "params": {
+        "seed": 8711,
+        "prompt": "Edit image 1. Keep the character exactly the same: the same head, face, hair, headwear, body, arms, clothes, colours, size, position and pixel-art style, pixel for pixel, standing upright, not leaning, not turning. Only redraw the legs and feet so that they match the leg pose of the 3D figure in image 2: one knee bent and lifted, that foot raised off the ground by the same amount as in image 2, the other leg straight and planted on the ground. The long skirt swings slightly with the step and the lifted shoe shows below its hem. Keep the plain flat blue-grey background of image 1 (RGB 127,143,160), no texture, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/redraw/south_europe/npc_south_walker_b_idle_up_00_s8711.png",
+          "art_source/hd2d/npc/pose_march/south_europe/walker_b/walk/up/frame_002.png"
+        ]
+      }
+    }
+  ]
+}

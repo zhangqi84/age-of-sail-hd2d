@@ -1,0 +1,766 @@
+{
+  "_comment": "HD-2D C4 新大陆、非洲、南洋第一轮：材质 10、门 2、树 2，每区每键 2 个种子（7000 起，城市 C4 段 7000–7299）。由 art_source/hd2d/c4/make_jobs_r1.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "americas_mat_ground_paving_a",
+      "params": {
+        "seed": 7000,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a colonial town street of packed reddish-brown earth with many scattered rubble stones and gravel, faint cart ruts, warm red-brown and grey tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_ground_paving_b",
+      "params": {
+        "seed": 7001,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a colonial town street of packed reddish-brown earth with many scattered rubble stones and gravel, faint cart ruts, warm red-brown and grey tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_ground_plaza_a",
+      "params": {
+        "seed": 7002,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a Spanish colonial town square paved with large rectangular grey-ochre stone slabs in straight rows, worn edges, thin joints with red dust, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_ground_plaza_b",
+      "params": {
+        "seed": 7003,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a Spanish colonial town square paved with large rectangular grey-ochre stone slabs in straight rows, worn edges, thin joints with red dust, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_ground_dirt_a",
+      "params": {
+        "seed": 7004,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of packed red-brown tropical earth, dry, small pebbles, faint footprints, muted terracotta and brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_ground_dirt_b",
+      "params": {
+        "seed": 7005,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of packed red-brown tropical earth, dry, small pebbles, faint footprints, muted terracotta and brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_ground_grass_a",
+      "params": {
+        "seed": 7006,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of lush short tropical grass with broad blades, medium green with a few yellowish patches, soft variation, no bare soil. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_ground_grass_b",
+      "params": {
+        "seed": 7007,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of lush short tropical grass with broad blades, medium green with a few yellowish patches, soft variation, no bare soil. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_wall_a_a",
+      "params": {
+        "seed": 7008,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a whitewashed adobe wall: thick lime wash over sun-dried mud bricks, slightly uneven, faint brick outlines and small flaked spots showing tan adobe, warm off-white, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_wall_a_b",
+      "params": {
+        "seed": 7009,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a whitewashed adobe wall: thick lime wash over sun-dried mud bricks, slightly uneven, faint brick outlines and small flaked spots showing tan adobe, warm off-white, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_wall_b_a",
+      "params": {
+        "seed": 7010,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a weathered colonial lime plaster wall painted faded ochre-yellow with patches of old terracotta pink showing through, hairline cracks, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_wall_b_b",
+      "params": {
+        "seed": 7011,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a weathered colonial lime plaster wall painted faded ochre-yellow with patches of old terracotta pink showing through, hairline cracks, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_roof_a_a",
+      "params": {
+        "seed": 7012,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of rows of overlapping red terracotta barrel tiles (Spanish tiles), slightly irregular, a few darker and lichen-spotted tiles, warm red-orange tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_roof_a_b",
+      "params": {
+        "seed": 7013,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of rows of overlapping red terracotta barrel tiles (Spanish tiles), slightly irregular, a few darker and lichen-spotted tiles, warm red-orange tones. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_roof_b_a",
+      "params": {
+        "seed": 7014,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a thick roof thatched with layered dried palm fronds, straw-brown and grey, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_roof_b_b",
+      "params": {
+        "seed": 7015,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a thick roof thatched with layered dried palm fronds, straw-brown and grey, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_timber_a",
+      "params": {
+        "seed": 7016,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of horizontal rough-hewn planks of pale tropical wood, light tan, visible grain and adze marks, a few iron nails. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_timber_b",
+      "params": {
+        "seed": 7017,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of horizontal rough-hewn planks of pale tropical wood, light tan, visible grain and adze marks, a few iron nails. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_quay_a",
+      "params": {
+        "seed": 7018,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a harbour wall of rough grey and cream coral stone and limestone blocks about 50 centimeters long, porous texture, salt stains, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_mat_quay_b",
+      "params": {
+        "seed": 7019,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a harbour wall of rough grey and cream coral stone and limestone blocks about 50 centimeters long, porous texture, salt stains, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "americas_decal_door_house_a",
+      "params": {
+        "seed": 7020,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Spanish or Portuguese colonial port town in the Caribbean, Mexico or Brazil (whitewashed adobe houses with red tile roofs): a house door: a heavy wooden plank door painted faded blue-green, iron studs, set in a whitewashed adobe surround with a plain wooden lintel, about 1 meter wide and 2.2 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "americas_decal_door_house_b",
+      "params": {
+        "seed": 7021,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Spanish or Portuguese colonial port town in the Caribbean, Mexico or Brazil (whitewashed adobe houses with red tile roofs): a house door: a heavy wooden plank door painted faded blue-green, iron studs, set in a whitewashed adobe surround with a plain wooden lintel, about 1 meter wide and 2.2 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "americas_decal_door_gate_a",
+      "params": {
+        "seed": 7022,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Spanish or Portuguese colonial port town in the Caribbean, Mexico or Brazil (whitewashed adobe houses with red tile roofs): a large main entrance of a colonial public building: a tall wooden double door with iron studs set in a carved pale stone round arch with plain pilasters and a small cornice, about 2.4 meters wide and 3 meters tall, square overall proportions. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "americas_decal_door_gate_b",
+      "params": {
+        "seed": 7023,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Spanish or Portuguese colonial port town in the Caribbean, Mexico or Brazil (whitewashed adobe houses with red tile roofs): a large main entrance of a colonial public building: a tall wooden double door with iron studs set in a carved pale stone round arch with plain pilasters and a small cornice, about 2.4 meters wide and 3 meters tall, square overall proportions. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "americas_prop_tree_a_a",
+      "params": {
+        "seed": 7024,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century Spanish or Portuguese colonial port town in the Caribbean, Mexico or Brazil (whitewashed adobe houses with red tile roofs): a tall slender palm tree with a straight smooth grey trunk and a crown of long arching green fronds. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "americas_prop_tree_a_b",
+      "params": {
+        "seed": 7025,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century Spanish or Portuguese colonial port town in the Caribbean, Mexico or Brazil (whitewashed adobe houses with red tile roofs): a tall slender palm tree with a straight smooth grey trunk and a crown of long arching green fronds. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "americas_prop_tree_b_a",
+      "params": {
+        "seed": 7026,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century Spanish or Portuguese colonial port town in the Caribbean, Mexico or Brazil (whitewashed adobe houses with red tile roofs): a banana plant about 4 meters tall with several huge torn green leaves and a hanging bunch of green bananas. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "americas_prop_tree_b_b",
+      "params": {
+        "seed": 7027,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century Spanish or Portuguese colonial port town in the Caribbean, Mexico or Brazil (whitewashed adobe houses with red tile roofs): a banana plant about 4 meters tall with several huge torn green leaves and a hanging bunch of green bananas. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "africa_mat_ground_paving_a",
+      "params": {
+        "seed": 7028,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a compacted red laterite earth road with shallow ruts and small embedded pebbles, rust red and brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_ground_paving_b",
+      "params": {
+        "seed": 7029,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a compacted red laterite earth road with shallow ruts and small embedded pebbles, rust red and brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_ground_plaza_a",
+      "params": {
+        "seed": 7030,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a smooth swept rammed-earth square, packed reddish-tan earth with faint broom marks and a few cracks, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_ground_plaza_b",
+      "params": {
+        "seed": 7031,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a smooth swept rammed-earth square, packed reddish-tan earth with faint broom marks and a few cracks, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_ground_dirt_a",
+      "params": {
+        "seed": 7032,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of loose red laterite soil with small red-brown pebbles and dust, rust red tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_ground_dirt_b",
+      "params": {
+        "seed": 7033,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of loose red laterite soil with small red-brown pebbles and dust, rust red tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_ground_grass_a",
+      "params": {
+        "seed": 7034,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of dry savanna grass, short tufts of yellow and pale olive grass with red soil between, sun-bleached. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_ground_grass_b",
+      "params": {
+        "seed": 7035,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of dry savanna grass, short tufts of yellow and pale olive grass with red soil between, sun-bleached. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_wall_a_a",
+      "params": {
+        "seed": 7036,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a wall of sun-dried mud bricks about 30 centimeters long laid in courses with mud mortar, light ochre-tan clay colour, slightly eroded edges, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_wall_a_b",
+      "params": {
+        "seed": 7037,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a wall of sun-dried mud bricks about 30 centimeters long laid in courses with mud mortar, light ochre-tan clay colour, slightly eroded edges, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_wall_b_a",
+      "params": {
+        "seed": 7038,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a smooth hand-plastered mud wall, ochre-brown, with faint hand-smoothing marks and a few hairline cracks, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_wall_b_b",
+      "params": {
+        "seed": 7039,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a smooth hand-plastered mud wall, ochre-brown, with faint hand-smoothing marks and a few hairline cracks, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_roof_a_a",
+      "params": {
+        "seed": 7040,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a thick conical thatched roof of dry grass seen from above in layers, golden-grey straw, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_roof_a_b",
+      "params": {
+        "seed": 7041,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a thick conical thatched roof of dry grass seen from above in layers, golden-grey straw, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_roof_b_a",
+      "params": {
+        "seed": 7042,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of overlapping woven palm-leaf (makuti) panels, faded brown and straw colours, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_roof_b_b",
+      "params": {
+        "seed": 7043,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of overlapping woven palm-leaf (makuti) panels, faded brown and straw colours, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_timber_a",
+      "params": {
+        "seed": 7044,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a row of rough round mangrove poles side by side, grey-brown bark, irregular thickness. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_timber_b",
+      "params": {
+        "seed": 7045,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a row of rough round mangrove poles side by side, grey-brown bark, irregular thickness. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_quay_a",
+      "params": {
+        "seed": 7046,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a wharf front of vertical driven timber piles side by side, weathered grey-brown wood, rope lashings, damp dark lower parts. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_mat_quay_b",
+      "params": {
+        "seed": 7047,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a wharf front of vertical driven timber piles side by side, weathered grey-brown wood, rope lashings, damp dark lower parts. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "africa_decal_door_house_a",
+      "params": {
+        "seed": 7048,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century African coastal trading town of mud-brick and thatch (East or West African coast): a house door: a carved dark wooden door with geometric chip-carved panels and brass studs in a carved wooden frame with a decorated lintel (Swahili coast style), set in a mud wall, about 1 meter wide and 2.2 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "africa_decal_door_house_b",
+      "params": {
+        "seed": 7049,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century African coastal trading town of mud-brick and thatch (East or West African coast): a house door: a carved dark wooden door with geometric chip-carved panels and brass studs in a carved wooden frame with a decorated lintel (Swahili coast style), set in a mud wall, about 1 meter wide and 2.2 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "africa_decal_door_gate_a",
+      "params": {
+        "seed": 7050,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century African coastal trading town of mud-brick and thatch (East or West African coast): a large carved wooden double door of a merchant's house with rows of brass bosses, a heavy carved frame and a richly carved lintel with geometric and rope patterns, about 2.4 meters wide and 3 meters tall, square overall proportions. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "africa_decal_door_gate_b",
+      "params": {
+        "seed": 7051,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century African coastal trading town of mud-brick and thatch (East or West African coast): a large carved wooden double door of a merchant's house with rows of brass bosses, a heavy carved frame and a richly carved lintel with geometric and rope patterns, about 2.4 meters wide and 3 meters tall, square overall proportions. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "africa_prop_tree_a_a",
+      "params": {
+        "seed": 7052,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century African coastal trading town of mud-brick and thatch (East or West African coast): a huge old baobab tree with a massive swollen grey trunk and short bare-looking branches with sparse green leaves at the top. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "africa_prop_tree_a_b",
+      "params": {
+        "seed": 7053,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century African coastal trading town of mud-brick and thatch (East or West African coast): a huge old baobab tree with a massive swollen grey trunk and short bare-looking branches with sparse green leaves at the top. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "africa_prop_tree_b_a",
+      "params": {
+        "seed": 7054,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century African coastal trading town of mud-brick and thatch (East or West African coast): an umbrella thorn acacia tree with a thin dark trunk and a wide flat-topped crown of small green leaves. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "africa_prop_tree_b_b",
+      "params": {
+        "seed": 7055,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century African coastal trading town of mud-brick and thatch (East or West African coast): an umbrella thorn acacia tree with a thin dark trunk and a wide flat-topped crown of small green leaves. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_ground_paving_a",
+      "params": {
+        "seed": 7056,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a packed brown mud road of a tropical port town, dry cracked surface, a few leaves and pebbles, warm brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_ground_paving_b",
+      "params": {
+        "seed": 7057,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a packed brown mud road of a tropical port town, dry cracked surface, a few leaves and pebbles, warm brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_ground_plaza_a",
+      "params": {
+        "seed": 7058,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a floor of weathered wooden planks laid side by side like a boardwalk, gaps between planks, warm grey-brown, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_ground_plaza_b",
+      "params": {
+        "seed": 7059,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a floor of weathered wooden planks laid side by side like a boardwalk, gaps between planks, warm grey-brown, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_ground_dirt_a",
+      "params": {
+        "seed": 7060,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of dark brown-black tropical soil, damp but not muddy, small roots and pebbles, deep brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_ground_dirt_b",
+      "params": {
+        "seed": 7061,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of dark brown-black tropical soil, damp but not muddy, small roots and pebbles, deep brown tones, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_ground_grass_a",
+      "params": {
+        "seed": 7062,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of dense deep green tropical grass with small ferns and broad leaves, rich but not saturated green. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_ground_grass_b",
+      "params": {
+        "seed": 7063,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of dense deep green tropical grass with small ferns and broad leaves, rich but not saturated green. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_wall_a_a",
+      "params": {
+        "seed": 7064,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a wall of woven split-bamboo panels (sasak) in a diagonal twill pattern framed by thin bamboo poles, pale yellow-tan, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_wall_a_b",
+      "params": {
+        "seed": 7065,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a wall of woven split-bamboo panels (sasak) in a diagonal twill pattern framed by thin bamboo poles, pale yellow-tan, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_wall_b_a",
+      "params": {
+        "seed": 7066,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a wall of vertical teak planks with thin battens over the joints, warm brown, visible grain, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_wall_b_b",
+      "params": {
+        "seed": 7067,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of a wall of vertical teak planks with thin battens over the joints, warm brown, visible grain, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_roof_a_a",
+      "params": {
+        "seed": 7068,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof thatched with layered nipa palm leaves (attap), dried brown and grey-brown rows, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_roof_a_b",
+      "params": {
+        "seed": 7069,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof thatched with layered nipa palm leaves (attap), dried brown and grey-brown rows, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_roof_b_a",
+      "params": {
+        "seed": 7070,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of small overlapping wooden shingles in rows, weathered brown-grey, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_roof_b_b",
+      "params": {
+        "seed": 7071,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: top-down view of a roof of small overlapping wooden shingles in rows, weathered brown-grey, clearly textured. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_timber_a",
+      "params": {
+        "seed": 7072,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of thick bamboo poles lashed side by side with rattan, pale green-yellow and tan, nodes visible. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_timber_b",
+      "params": {
+        "seed": 7073,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of thick bamboo poles lashed side by side with rattan, pale green-yellow and tan, nodes visible. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_quay_a",
+      "params": {
+        "seed": 7074,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of the front of a stilted timber jetty: square wooden posts with diagonal cross bracing and a plank edge on top, weathered brown, damp lower parts. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_mat_quay_b",
+      "params": {
+        "seed": 7075,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "Seamless tileable texture covering exactly 2 by 2 meters, straight orthographic view, flat even lighting with no cast shadows and no light direction: front view of the front of a stilted timber jetty: square wooden posts with diagonal cross bracing and a plank edge on top, weathered brown, damp lower parts. Uniform across the whole image, no edges, no borders, no objects. Pixel-art game texture style, hand-painted, limited palette, slightly desaturated natural colours."
+      }
+    },
+    {
+      "id": "southeast_asia_decal_door_house_a",
+      "params": {
+        "seed": 7076,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Southeast Asian port town such as Malacca (bamboo and teak stilt houses with palm-thatch roofs): a house door: a teak plank door with a carved transom panel of floral patterns in a plain teak frame, about 1 meter wide and 2.2 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "southeast_asia_decal_door_house_b",
+      "params": {
+        "seed": 7077,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Southeast Asian port town such as Malacca (bamboo and teak stilt houses with palm-thatch roofs): a house door: a teak plank door with a carved transom panel of floral patterns in a plain teak frame, about 1 meter wide and 2.2 meters tall. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "southeast_asia_decal_door_gate_a",
+      "params": {
+        "seed": 7078,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Southeast Asian port town such as Malacca (bamboo and teak stilt houses with palm-thatch roofs): a large entrance of a Malay merchant's hall: a teak double door with carved floral panels under a carved wooden gable canopy with curved eaves, about 2.4 meters wide and 3 meters tall, square overall proportions. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "southeast_asia_decal_door_gate_b",
+      "params": {
+        "seed": 7079,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Southeast Asian port town such as Malacca (bamboo and teak stilt houses with palm-thatch roofs): a large entrance of a Malay merchant's hall: a teak double door with carved floral panels under a carved wooden gable canopy with curved eaves, about 2.4 meters wide and 3 meters tall, square overall proportions. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "southeast_asia_prop_tree_a_a",
+      "params": {
+        "seed": 7080,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century Southeast Asian port town such as Malacca (bamboo and teak stilt houses with palm-thatch roofs): a tall coconut palm with a gently curved leaning trunk, a crown of feathery green fronds and a cluster of green coconuts. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "southeast_asia_prop_tree_a_b",
+      "params": {
+        "seed": 7081,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century Southeast Asian port town such as Malacca (bamboo and teak stilt houses with palm-thatch roofs): a tall coconut palm with a gently curved leaning trunk, a crown of feathery green fronds and a cluster of green coconuts. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "southeast_asia_prop_tree_b_a",
+      "params": {
+        "seed": 7082,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century Southeast Asian port town such as Malacca (bamboo and teak stilt houses with palm-thatch roofs): a plantain (banana) clump about 4 meters tall with several large glossy green leaves and a purple flower bud hanging down. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "southeast_asia_prop_tree_b_b",
+      "params": {
+        "seed": 7083,
+        "width": 768,
+        "height": 1536,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, seen from a three-quarter top-down view at about 45 degrees from above, soft even lighting, clean shapes, 1-pixel dark brown outline, limited palette, in a 16th-century Southeast Asian port town such as Malacca (bamboo and teak stilt houses with palm-thatch roofs): a plantain (banana) clump about 4 meters tall with several large glossy green leaves and a purple flower bud hanging down. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

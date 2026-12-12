@@ -1,0 +1,155 @@
+{
+  "spec": "docs/art/hd2d-battle.md §4.4；128 像素/米，最近邻过滤",
+  "source": "本地 Qwen-image 2.1（tools/art/comfyui/jobs/duel_stage_r1.json）→ art_source/hd2d/duel_stage/export_stage.py",
+  "path_basis": "manifest_directory",
+  "assets": {
+    "deck": {
+      "id": "hd2d:duel:stage:deck",
+      "file": "deck.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "2972df9038c275dbe2702433fc3ae256ee654cccac7de13d8cb82806275ae00e",
+      "from": [
+        {
+          "file": "duel_stage_deck_a_s20000.png",
+          "seed": 20000
+        }
+      ]
+    },
+    "hull": {
+      "id": "hd2d:duel:stage:hull",
+      "file": "hull.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "8ea26b7ce176dd9328c25d18feef40be2f4a860707b6039af3d9017bde9d880a",
+      "from": [
+        {
+          "file": "duel_stage_hull_a_s20002.png",
+          "seed": 20002
+        }
+      ]
+    },
+    "rail": {
+      "id": "hd2d:duel:stage:rail",
+      "file": "rail.png",
+      "size": [
+        512,
+        128
+      ],
+      "sha256": "cbb742f7f0fd4b06448397c5f9e283e174eb6fe5539461fcb2811bd4ab30c721",
+      "from": [
+        {
+          "file": "duel_stage_rail_a_s20004.png",
+          "seed": 20004
+        }
+      ]
+    },
+    "mast": {
+      "id": "hd2d:duel:stage:mast",
+      "file": "mast.png",
+      "size": [
+        256,
+        512
+      ],
+      "sha256": "d569c38bd60b494a56bcf1df190134b37392a317d823da1c715b045697b1f5e9",
+      "from": [
+        {
+          "file": "duel_stage_mast_b_s20007.png",
+          "seed": 20007
+        }
+      ]
+    },
+    "rigging": {
+      "id": "hd2d:duel:stage:rigging",
+      "file": "rigging.png",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "651a75298617714f1de32ee937a857ffd9bf5d100bdb3118424ea35940ed2680",
+      "from": [
+        {
+          "file": "duel_stage_rigging_a_s20008.png",
+          "seed": 20008
+        }
+      ]
+    },
+    "props": {
+      "id": "hd2d:duel:stage:props",
+      "file": "props.png",
+      "size": [
+        512,
+        128
+      ],
+      "sha256": "e1a0343ad940c698aa6be48a360ba2d1693310092feb37065be9b440021f0f5f",
+      "from": [
+        {
+          "file": "duel_stage_props_barrel_a_s20010.png",
+          "seed": 20010
+        },
+        {
+          "file": "duel_stage_props_rope_a_s20012.png",
+          "seed": 20012
+        },
+        {
+          "file": "duel_stage_props_cannon_b_s20015.png",
+          "seed": 20015
+        },
+        {
+          "file": "duel_stage_props_crate_a_s20016.png",
+          "seed": 20016
+        }
+      ]
+    },
+    "far_ship": {
+      "id": "hd2d:duel:stage:far_ship",
+      "file": "far_ship.png",
+      "size": [
+        1024,
+        256
+      ],
+      "sha256": "82478db15962a1d970dabfcebd2472faf67c3c2357f77ae87e836dffbf5569be",
+      "from": [
+        {
+          "file": "duel_stage_far_ship_c_s24402.png",
+          "seed": 24402,
+          "crop": [
+            84,
+            0,
+            1964,
+            470
+          ]
+        }
+      ],
+      "job": "tools/art/comfyui/jobs/duel_stage_far_ship.json",
+      "export": "art_source/hd2d/duel_stage/export_far_ship.py"
+    },
+    "far_ship_b": {
+      "id": "hd2d:duel:stage:far_ship_b",
+      "file": "far_ship_b.png",
+      "size": [
+        1024,
+        256
+      ],
+      "sha256": "75172836064264a84c4376e3354559de0b02f37fdd9788a48a3f6eedbde11045",
+      "from": [
+        {
+          "file": "duel_stage_far_ship_b_c_s24406.png",
+          "seed": 24406,
+          "crop": [
+            200,
+            0,
+            1800,
+            400
+          ]
+        }
+      ],
+      "job": "tools/art/comfyui/jobs/duel_stage_far_ship.json",
+      "export": "art_source/hd2d/duel_stage/export_far_ship.py"
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "_comment": "若昂 B 方向 attack_1 整段试产：第 0、5、8、13、17 帧各 2 个种子（11550 起；11520–11549 作废，#246 段 11500–11599），第 10 帧沿用 duel_px_joao_keys。由 art_source/hd2d/duel_px/make_jobs_r3.py 生成。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "style": "This is an RGBA format image with transparency. A single full-body character sprite for a modern HD-2D JRPG in the style of Octopath Traveler and Triangle Strategy: refined high-resolution pixel art, crisp clean dark brown outline, three to four tone shading with clear light from the upper left, small highlights, carefully placed detail pixels on the face, buttons, fabric folds and the sword. Not a 3D render, not a plush toy, not chibi unless asked. The image has an alpha channel and a transparent background, no ground, no shadow, no text.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "duel_px_joao_attack_1_000_a",
+      "params": {
+        "seed": 11550,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_fixed_attack_1_000.png",
+          "art_source/hd2d/duel_px/refs/joao_b_ref.png",
+          "content/art/shared/portraits/joao/bust_512.png"
+        ],
+        "prompt": "Exactly the same character as image 2: same face, same bright golden blond hair, same teal doublet with navy collar and gold frog buttons, same white shirt, crimson sash, brown belt, cream trousers, brown boots and gold-hilted rapier, same pixel art style, same proportions of about 4 heads tall and the same scale as image 2. Now he is in a new pose copied from image 1, at the same position and size as the figure in image 1: drawing the rapier back to his waist, knees slightly bent, getting ready to strike. Body facing right and turned about 25 degrees toward the viewer."
+      }
+    },
+    {
+      "id": "duel_px_joao_attack_1_000_b",
+      "params": {
+        "seed": 11551,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_fixed_attack_1_000.png",
+          "art_source/hd2d/duel_px/refs/joao_b_ref.png",
+          "content/art/shared/portraits/joao/bust_512.png"
+        ],
+        "prompt": "Exactly the same character as image 2: same face, same bright golden blond hair, same teal doublet with navy collar and gold frog buttons, same white shirt, crimson sash, brown belt, cream trousers, brown boots and gold-hilted rapier, same pixel art style, same proportions of about 4 heads tall and the same scale as image 2. Now he is in a new pose copied from image 1, at the same position and size as the figure in image 1: drawing the rapier back to his waist, knees slightly bent, getting ready to strike. Body facing right and turned about 25 degrees toward the viewer."
+      }
+    },
+    {
+      "id": "duel_px_joao_attack_1_005_a",
+      "params": {
+        "seed": 11552,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_fixed_attack_1_005.png",
+          "art_source/hd2d/duel_px/refs/joao_b_ref.png",
+          "content/art/shared/portraits/joao/bust_512.png"
+        ],
+        "prompt": "Exactly the same character as image 2: same face, same bright golden blond hair, same teal doublet with navy collar and gold frog buttons, same white shirt, crimson sash, brown belt, cream trousers, brown boots and gold-hilted rapier, same pixel art style, same proportions of about 4 heads tall and the same scale as image 2. Now he is in a new pose copied from image 1, at the same position and size as the figure in image 1: raising the rapier high and diagonally up above his shoulder, leaning back a little, front foot stepping out. Body facing right and turned about 25 degrees toward the viewer."
+      }
+    },
+    {
+      "id": "duel_px_joao_attack_1_005_b",
+      "params": {
+        "seed": 11553,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_fixed_attack_1_005.png",
+          "art_source/hd2d/duel_px/refs/joao_b_ref.png",
+          "content/art/shared/portraits/joao/bust_512.png"
+        ],
+        "prompt": "Exactly the same character as image 2: same face, same bright golden blond hair, same teal doublet with navy collar and gold frog buttons, same white shirt, crimson sash, brown belt, cream trousers, brown boots and gold-hilted rapier, same pixel art style, same proportions of about 4 heads tall and the same scale as image 2. Now he is in a new pose copied from image 1, at the same position and size as the figure in image 1: raising the rapier high and diagonally up above his shoulder, leaning back a little, front foot stepping out. Body facing right and turned about 25 degrees toward the viewer."
+      }
+    },
+    {
+      "id": "duel_px_joao_attack_1_008_a",
+      "params": {
+        "seed": 11554,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_fixed_attack_1_008.png",
+          "art_source/hd2d/duel_px/refs/joao_b_ref.png",
+          "content/art/shared/portraits/joao/bust_512.png"
+        ],
+        "prompt": "Exactly the same character as image 2: same face, same bright golden blond hair, same teal doublet with navy collar and gold frog buttons, same white shirt, crimson sash, brown belt, cream trousers, brown boots and gold-hilted rapier, same pixel art style, same proportions of about 4 heads tall and the same scale as image 2. Now he is in a new pose copied from image 1, at the same position and size as the figure in image 1: slashing the rapier diagonally forward and down, body leaning forward, stepping forward. Body facing right and turned about 25 degrees toward the viewer."
+      }
+    },
+    {
+      "id": "duel_px_joao_attack_1_008_b",
+      "params": {
+        "seed": 11555,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_fixed_attack_1_008.png",
+          "art_source/hd2d/duel_px/refs/joao_b_ref.png",
+          "content/art/shared/portraits/joao/bust_512.png"
+        ],
+        "prompt": "Exactly the same character as image 2: same face, same bright golden blond hair, same teal doublet with navy collar and gold frog buttons, same white shirt, crimson sash, brown belt, cream trousers, brown boots and gold-hilted rapier, same pixel art style, same proportions of about 4 heads tall and the same scale as image 2. Now he is in a new pose copied from image 1, at the same position and size as the figure in image 1: slashing the rapier diagonally forward and down, body leaning forward, stepping forward. Body facing right and turned about 25 degrees toward the viewer."
+      }
+    },
+    {
+      "id": "duel_px_joao_attack_1_013_a",
+      "params": {
+        "seed": 11556,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_fixed_attack_1_013.png",
+          "art_source/hd2d/duel_px/refs/joao_b_ref.png",
+          "content/art/shared/portraits/joao/bust_512.png"
+        ],
+        "prompt": "Exactly the same character as image 2: same face, same bright golden blond hair, same teal doublet with navy collar and gold frog buttons, same white shirt, crimson sash, brown belt, cream trousers, brown boots and gold-hilted rapier, same pixel art style, same proportions of about 4 heads tall and the same scale as image 2. Now he is in a new pose copied from image 1, at the same position and size as the figure in image 1: the end of a deep lunge: front knee bent low, back leg stretched, rapier thrust fully forward and down. Body facing right and turned about 25 degrees toward the viewer."
+      }
+    },
+    {
+      "id": "duel_px_joao_attack_1_013_b",
+      "params": {
+        "seed": 11557,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_fixed_attack_1_013.png",
+          "art_source/hd2d/duel_px/refs/joao_b_ref.png",
+          "content/art/shared/portraits/joao/bust_512.png"
+        ],
+        "prompt": "Exactly the same character as image 2: same face, same bright golden blond hair, same teal doublet with navy collar and gold frog buttons, same white shirt, crimson sash, brown belt, cream trousers, brown boots and gold-hilted rapier, same pixel art style, same proportions of about 4 heads tall and the same scale as image 2. Now he is in a new pose copied from image 1, at the same position and size as the figure in image 1: the end of a deep lunge: front knee bent low, back leg stretched, rapier thrust fully forward and down. Body facing right and turned about 25 degrees toward the viewer."
+      }
+    },
+    {
+      "id": "duel_px_joao_attack_1_017_a",
+      "params": {
+        "seed": 11558,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_fixed_attack_1_017.png",
+          "art_source/hd2d/duel_px/refs/joao_b_ref.png",
+          "content/art/shared/portraits/joao/bust_512.png"
+        ],
+        "prompt": "Exactly the same character as image 2: same face, same bright golden blond hair, same teal doublet with navy collar and gold frog buttons, same white shirt, crimson sash, brown belt, cream trousers, brown boots and gold-hilted rapier, same pixel art style, same proportions of about 4 heads tall and the same scale as image 2. Now he is in a new pose copied from image 1, at the same position and size as the figure in image 1: recovering from the lunge back toward the guard stance, rapier held forward at waist height. Body facing right and turned about 25 degrees toward the viewer."
+      }
+    },
+    {
+      "id": "duel_px_joao_attack_1_017_b",
+      "params": {
+        "seed": 11559,
+        "refs": [
+          "art_source/hd2d/duel_px/refs/pose_fixed_attack_1_017.png",
+          "art_source/hd2d/duel_px/refs/joao_b_ref.png",
+          "content/art/shared/portraits/joao/bust_512.png"
+        ],
+        "prompt": "Exactly the same character as image 2: same face, same bright golden blond hair, same teal doublet with navy collar and gold frog buttons, same white shirt, crimson sash, brown belt, cream trousers, brown boots and gold-hilted rapier, same pixel art style, same proportions of about 4 heads tall and the same scale as image 2. Now he is in a new pose copied from image 1, at the same position and size as the figure in image 1: recovering from the lunge back toward the guard stance, rapier held forward at waist height. Body facing right and turned about 25 degrees toward the viewer."
+      }
+    }
+  ]
+}

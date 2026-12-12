@@ -1,0 +1,388 @@
+{
+  "cases": [
+    {
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "expect_source": "oracle:tests/oracles/city/selection_doors.json",
+      "id": "ACC-M05-CITY-C01",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/resources/map-tile-selectors.json",
+      "status": "covered",
+      "title": "港0..99各自选图与图块组，100..129用map100+tileset3，130拒绝"
+    },
+    {
+      "dimensions": [
+        2,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C02",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/extensions.json",
+      "status": "covered",
+      "title": "扩展港显式map/tileset，不按ID区间推断"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C03",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/resources/threshold-contract.json",
+      "status": "covered",
+      "title": "两脚碰撞：左格<meta[2]，右格<meta[3]且(<meta[1]或≥meta[2])；meta[0]不读；出界阻挡"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C04",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/resources/cities.json",
+      "status": "covered",
+      "title": "图块/头字段/门坏值逐项校验，不被批量校验放过"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "oracle:tests/oracles/city/selection_doors.json",
+      "id": "ACC-M05-CITY-C05",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/resources/doors.json",
+      "status": "covered",
+      "title": "1560个门实例逐项解析到建筑"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C06",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/resources/doors.json",
+      "status": "covered",
+      "title": "门坐标精确首匹配；FF坐标原样保留，不当作出口"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C07",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/city/rules.json#MOD05:CITY:ARRIVAL:IDENTITY",
+      "status": "covered",
+      "title": "进港：Harbor门下一行入口、相机0..72钳制；缺入口拒绝"
+    },
+    {
+      "dimensions": [
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C08",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/city/rules.json#MOD05:CITY:RETURN:DIRECTION",
+      "status": "covered",
+      "title": "走一步与滚屏阈值4/18、相机0..72"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C09",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "docs/research/有效目录/effective/effective-rules.json#MOD-05:EFFECTIVE:R01",
+      "status": "covered",
+      "title": "旁路搜索：最多19格、平手选第二侧、只移一格，方向取实际位移"
+    },
+    {
+      "dimensions": [
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C10",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/hero-phase-contract.json",
+      "status": "covered",
+      "title": "主角相位先XOR 280h再选帧，帧只翻转一次"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "oracle:tests/oracles/city/actors.json",
+      "id": "ACC-M05-CITY-C11",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/resources/initial-actors.json",
+      "status": "covered",
+      "title": "130港1040个初始人物位置全量"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C12",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/resources/initial-actors.json",
+      "status": "covered",
+      "title": "特殊人物四个门条件与港口精确偏移"
+    },
+    {
+      "dimensions": [
+        1,
+        4,
+        5
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C13",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/actor-state-bindings.json",
+      "status": "covered",
+      "title": "人物随机更新：夜间重置不抽、固定人物仅视区内抽、顺序占位与朝向帧"
+    },
+    {
+      "dimensions": [
+        1,
+        2,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C14",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/city-prompt-bindings.json",
+      "status": "covered",
+      "title": "提示门：计数≥10提示先于地形且不移动；<10人物挡路进入旁路；侧前方越界放弃"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C15",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:CITY-INPUT-MOVE（runtime month/day/tick<F0）",
+      "status": "covered",
+      "title": "入港日期门：月/日/tick任一BYTE≥240中断，年份不参与"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "oracle:tests/oracles/city/prompt_index.json",
+      "id": "ACC-M05-CITY-C16",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/city-prompt-bindings.json",
+      "status": "covered",
+      "title": "提示selector映射原MESSAGE稳定ID及港口/日期/船只/人物条件"
+    },
+    {
+      "dimensions": [
+        1,
+        3,
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C17",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/city/rules.json#MOD05:CITY:RETURN:BUILDING、RETURN:CLOSED",
+      "status": "covered",
+      "title": "开放建筑先抽R3+2再下移一格；关闭零成本、不动、不抽"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C18",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v1/city/rules.json#MOD05:CITY:RETURN:BUILDING",
+      "status": "covered",
+      "title": "进港剧情只在会话初始化调用一次；同港设施返回保留会话；门3是设施不直接出海"
+    },
+    {
+      "dimensions": [
+        1,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C19",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/seam-matrix.json#MOD05:INTEGRATION:LOAD-SAVE-UNWIND",
+      "status": "covered",
+      "title": "进港剧情读档中断不进入行走；未接日历时离港跳过时间"
+    },
+    {
+      "dimensions": [
+        3,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C20",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/resources/cities.json",
+      "status": "covered",
+      "title": "城市地图载荷返回副本，SHA篡改拒绝装载"
+    },
+    {
+      "dimensions": [
+        1,
+        4,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C21",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/city-prompt-bindings.json",
+      "status": "covered",
+      "title": "提示退出与输入期读档：不移动、不做人物随机更新"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C22",
+      "notes": "保留稳定编号；状态说明见 reason。",
+      "reason": "画面表现不在M3范围；K06设计（docs/architecture/modules/city.md §8）规定新实现用透明PNG精灵，不照搬原版合成，只保留帧选择规则（C10）。",
+      "source": "exports/city-navigation/dos-v2/resources/character-fragments.json",
+      "status": "not_applicable",
+      "title": "四分块128字节图像+32字节遮罩AND/OR合成与reverse4平面取色"
+    },
+    {
+      "dimensions": [
+        5,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C23",
+      "notes": "保留稳定编号；状态说明见 reason。",
+      "reason": "色表属K15表现层，不在M3规则范围；core仅提供只读get_palette_selection，不推进日程，其画面验收归ACC-M13族。",
+      "source": "exports/city-navigation/dos-v2/resources/palette-select.json",
+      "status": "not_applicable",
+      "title": "5张原色表与144个时刻/选项选择"
+    },
+    {
+      "dimensions": [
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C24",
+      "notes": "保留稳定编号；状态说明见 reason。",
+      "reason": "角色帧资源映射属表现层（K15），M3只覆盖人物位置/朝向/帧序号规则（C11..C14）。",
+      "source": "exports/city-navigation/dos-v2/resources/character-poses.json",
+      "status": "not_applicable",
+      "title": "88个姿态参数组合→72个角色帧/288个四分块的资源映射"
+    },
+    {
+      "dimensions": [
+        3,
+        5,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C25",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "source": "exports/city-navigation/dos-v2/integration/state-ownership.json",
+      "status": "covered",
+      "title": "城市行走不按步消耗时间；漫步会话不存档，reset后从港口入口重新开始"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C26",
+      "notes": "保留稳定编号；状态说明见 reason。",
+      "reason": "现代输入层只产生方向命令（city.md M3-A实施决策），不猜测原版鼠标矩形；英文原件该段不可满足，也不能推及中文版。",
+      "source": "exports/city-navigation/dos-v1/city/input-predicate-correction.json",
+      "status": "not_applicable",
+      "title": "英文DOS 12行鼠标矩形判定（signed Y上下界矛盾）"
+    },
+    {
+      "dimensions": [
+        1,
+        3
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C27",
+      "notes": "范围为共同返回合同，经CityWalkFlow.side_menus注入的测试处理器验证：子菜单OK/CANCELLED及返回值不作方向或城市成本；DI每次进入城镇循环清0，只由合法move改写；返回后先查港号FF、月/日/tick任一BYTE≥240，通过后沿保留方向走一步并照常判门；读档换状态或非OK/CANCELLED结果中断。原版地址来自英文DOS（共同规则载体），中文行8..11到具体菜单的绑定见C30。原版未匹配输入（selector FF且原input非0）同样会沿DI移动，本项目输入层不产生此类命令，未单列。",
+      "source": "exports/city-navigation/dos-v1/city/menu-table.json#MOD05:DOS-EN:MENU:0..3；docs/parallel/mod05-city.md（20BA4..20BD8、20BFD、20C85..20CFB）",
+      "status": "covered",
+      "title": "城市侧栏4个菜单（输入行8..11）返回：AL=FF、方向DI保留、返回后先查港号与F0再移动"
+    },
+    {
+      "dimensions": [
+        4
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C28",
+      "notes": "保留稳定编号；状态说明见 reason。",
+      "reason": "原版首次入场前缀由K13生产，随机预热次数未核实（NR-M3F-02），当前只诊断city.native_entry_prefix_unverified，不猜随机消耗。",
+      "source": "docs/architecture/modules/city.md#M3-F CT-3（NR-M3F-02）",
+      "status": "blocked",
+      "title": "首次入场G/K前缀的随机预热"
+    },
+    {
+      "dimensions": [
+        1,
+        2
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C29",
+      "notes": "未注入的菜单不伪造一次取消返回，因此不调用处理器、不沿保留方向移动；每个漫步会话每个序号只诊断一次city.side_menu_unwired。序号越界（不属输入行8..11）诊断city.command_unsupported。",
+      "source": "exports/city-navigation/dos-v1/city/menu-table.json#MOD05:DOS-EN:MENU:0..3（4行有限分母）",
+      "status": "covered",
+      "title": "侧栏序号0..3未注入处理器或越界时不打开、不移动并诊断"
+    },
+    {
+      "dimensions": [
+        1,
+        6
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C30",
+      "notes": "R5已核中文MAIN行8..11分派为MENU26/27/28/选项，MENU27前三任命与水手入口、第四分船比例接既有流程，第4、5项（舰船销毁、积载分配）与MENU28第3–5项（队形变更、粮食分配、酬金设定）按#317研究接入；MENU28港内前3禁用。外层选项OR0F与内层保存分派分开记录，内层手动存读按用户6253067449禁用。四行生产set_side_menu接线、取消和负向路径见test_city_sidebar_production.gd，#317子流程见test_city_fleet_orders.gd。",
+      "reason": "MENU27/28港内全部子项已接入（#317）；MENU26按用户政策仍关闭，不能将全项标covered。",
+      "source": "docs/research/codex-r5-city-entry-family.md；docs/research/menu27-28-city.md；tests/flows/test_city_sidebar_production.gd；tests/flows/test_city_fleet_orders.gd；#291评论6253067449",
+      "status": "blocked",
+      "title": "中文版城市侧栏4行到MENU26/27/28/选项及子流程的绑定、文案与港内禁用项"
+    },
+    {
+      "dimensions": [
+        1,
+        4,
+        7
+      ],
+      "expect_source": "contract",
+      "id": "ACC-M05-CITY-C31",
+      "notes": "core 只验空闲帧命令的规则面：取用顺序与走步帧的人物更新相同、主角不动、不判门、夜间零随机、UiPort 不另算等待单位。视图按 CityActorRules.IDLE_FRAME_MSEC 发帧由表现层另验。",
+      "source": "docs/research/city-idle-frame.md；中文MAIN 1fea:BAC6、1fea:BC39、1000:6269；FMDRV.COM 01D0..0212、129B..12C2",
+      "status": "covered",
+      "title": "城市空闲帧：主角不动时按帧调用 B469(-1) 更新人物，不走步、不判门"
+    }
+  ],
+  "family": "ACC-M05-CITY"
+}

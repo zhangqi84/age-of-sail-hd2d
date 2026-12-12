@@ -1,0 +1,2321 @@
+{
+  "source_sha256": "6c2739bb452178416472a61940ac67f672e7d8e6a1b6f1d8c25d67cafd60beaf",
+  "evidence_sha256": {
+    "first-round": "ff70b0c15426c9feb7e3821d5576223d7841de37ff4c7d0d08dfb0be3e9d1224",
+    "multiround": "c6447e235bef13d7bda2685a1718534f9133f9097a0fdcfebb2616027d4d7731",
+    "deployment": "50f6b64a256daef8f813f1f972b0d104c49279fc6af96160e96a56caa8d8874d"
+  },
+  "scope": "原冻结bound和before观测；value按已核LCG派生并核下一seed；仅随机链非完整AI回放",
+  "cases": [
+    {
+      "id": "WIN:first-round:8:42",
+      "initial_seed": 748288734,
+      "final_seed": 748288734,
+      "draws": []
+    },
+    {
+      "id": "WIN:first-round:8:7",
+      "initial_seed": 1108745195,
+      "final_seed": 1108745195,
+      "draws": []
+    },
+    {
+      "id": "WIN:first-round:9:42",
+      "initial_seed": 2357710299,
+      "final_seed": 2503222208,
+      "draws": [
+        {
+          "bound": 10,
+          "before": 2357710299,
+          "after": 149786744,
+          "value": 5
+        },
+        {
+          "bound": 35,
+          "before": 149786744,
+          "after": 1677411153,
+          "value": 10
+        },
+        {
+          "bound": 10,
+          "before": 1677411153,
+          "after": 3257173942,
+          "value": 2
+        },
+        {
+          "bound": 42,
+          "before": 3257173942,
+          "after": 4155206839,
+          "value": 17
+        },
+        {
+          "bound": 35,
+          "before": 4155206839,
+          "after": 1000815652,
+          "value": 11
+        },
+        {
+          "bound": 5,
+          "before": 1000815652,
+          "after": 39830413,
+          "value": 2
+        },
+        {
+          "bound": 5,
+          "before": 39830413,
+          "after": 1013541186,
+          "value": 0
+        },
+        {
+          "bound": 19,
+          "before": 1013541186,
+          "after": 33561939,
+          "value": 18
+        },
+        {
+          "bound": 3,
+          "before": 33561939,
+          "after": 2754475664,
+          "value": 0
+        },
+        {
+          "bound": 3,
+          "before": 2754475664,
+          "after": 739380105,
+          "value": 2
+        },
+        {
+          "bound": 3,
+          "before": 739380105,
+          "after": 4163426190,
+          "value": 1
+        },
+        {
+          "bound": 2,
+          "before": 4163426190,
+          "after": 3773119407,
+          "value": 1
+        },
+        {
+          "bound": 2,
+          "before": 3773119407,
+          "after": 841214908,
+          "value": 1
+        },
+        {
+          "bound": 35,
+          "before": 841214908,
+          "after": 1518786373,
+          "value": 4
+        },
+        {
+          "bound": 5,
+          "before": 1518786373,
+          "after": 2774458010,
+          "value": 1
+        },
+        {
+          "bound": 5,
+          "before": 2774458010,
+          "after": 2522080203,
+          "value": 0
+        },
+        {
+          "bound": 19,
+          "before": 2522080203,
+          "after": 1260521384,
+          "value": 6
+        },
+        {
+          "bound": 3,
+          "before": 1260521384,
+          "after": 4022510273,
+          "value": 2
+        },
+        {
+          "bound": 3,
+          "before": 4022510273,
+          "after": 1169967718,
+          "value": 2
+        },
+        {
+          "bound": 2,
+          "before": 1169967718,
+          "after": 2159735207,
+          "value": 0
+        },
+        {
+          "bound": 2,
+          "before": 2159735207,
+          "after": 325318228,
+          "value": 1
+        },
+        {
+          "bound": 10,
+          "before": 325318228,
+          "after": 2408950269,
+          "value": 9
+        },
+        {
+          "bound": 33,
+          "before": 2408950269,
+          "after": 1932699378,
+          "value": 21
+        },
+        {
+          "bound": 10,
+          "before": 1932699378,
+          "after": 211484995,
+          "value": 7
+        },
+        {
+          "bound": 35,
+          "before": 211484995,
+          "after": 2503222208,
+          "value": 3
+        }
+      ]
+    },
+    {
+      "id": "WIN:first-round:9:7",
+      "initial_seed": 1284789748,
+      "final_seed": 2714433656,
+      "draws": [
+        {
+          "bound": 10,
+          "before": 1284789748,
+          "after": 1007755549,
+          "value": 7
+        },
+        {
+          "bound": 39,
+          "before": 1007755549,
+          "after": 3301973906,
+          "value": 27
+        },
+        {
+          "bound": 10,
+          "before": 3301973906,
+          "after": 3005750627,
+          "value": 6
+        },
+        {
+          "bound": 35,
+          "before": 3005750627,
+          "after": 1587207520,
+          "value": 33
+        },
+        {
+          "bound": 10,
+          "before": 1587207520,
+          "after": 262386201,
+          "value": 3
+        },
+        {
+          "bound": 35,
+          "before": 262386201,
+          "after": 2706154206,
+          "value": 19
+        },
+        {
+          "bound": 10,
+          "before": 2706154206,
+          "after": 1559571647,
+          "value": 7
+        },
+        {
+          "bound": 39,
+          "before": 1559571647,
+          "after": 1656778636,
+          "value": 8
+        },
+        {
+          "bound": 10,
+          "before": 1656778636,
+          "after": 2150913749,
+          "value": 2
+        },
+        {
+          "bound": 33,
+          "before": 2150913749,
+          "after": 3330019050,
+          "value": 26
+        },
+        {
+          "bound": 10,
+          "before": 3330019050,
+          "after": 1113183707,
+          "value": 5
+        },
+        {
+          "bound": 35,
+          "before": 1113183707,
+          "after": 2714433656,
+          "value": 5
+        }
+      ]
+    },
+    {
+      "id": "WIN:multiround:8:42",
+      "initial_seed": 748288734,
+      "final_seed": 3552147585,
+      "draws": [
+        {
+          "bound": 15,
+          "before": 748288734,
+          "after": 1303618751,
+          "value": 1
+        },
+        {
+          "bound": 10,
+          "before": 1303618751,
+          "after": 3161032588,
+          "value": 5
+        },
+        {
+          "bound": 35,
+          "before": 3161032588,
+          "after": 3263401685,
+          "value": 17
+        },
+        {
+          "bound": 10,
+          "before": 3263401685,
+          "after": 1967580906,
+          "value": 2
+        },
+        {
+          "bound": 44,
+          "before": 1967580906,
+          "after": 2357710299,
+          "value": 39
+        },
+        {
+          "bound": 10,
+          "before": 2357710299,
+          "after": 149786744,
+          "value": 5
+        },
+        {
+          "bound": 43,
+          "before": 149786744,
+          "after": 1677411153,
+          "value": 10
+        },
+        {
+          "bound": 10,
+          "before": 1677411153,
+          "after": 3257173942,
+          "value": 2
+        },
+        {
+          "bound": 35,
+          "before": 3257173942,
+          "after": 4155206839,
+          "value": 10
+        },
+        {
+          "bound": 10,
+          "before": 4155206839,
+          "after": 1000815652,
+          "value": 1
+        },
+        {
+          "bound": 35,
+          "before": 1000815652,
+          "after": 39830413,
+          "value": 12
+        },
+        {
+          "bound": 10,
+          "before": 39830413,
+          "after": 1013541186,
+          "value": 5
+        },
+        {
+          "bound": 43,
+          "before": 1013541186,
+          "after": 33561939,
+          "value": 39
+        },
+        {
+          "bound": 10,
+          "before": 33561939,
+          "after": 2754475664,
+          "value": 1
+        },
+        {
+          "bound": 43,
+          "before": 2754475664,
+          "after": 739380105,
+          "value": 16
+        },
+        {
+          "bound": 10,
+          "before": 739380105,
+          "after": 4163426190,
+          "value": 0
+        },
+        {
+          "bound": 35,
+          "before": 4163426190,
+          "after": 3773119407,
+          "value": 25
+        },
+        {
+          "bound": 10,
+          "before": 3773119407,
+          "after": 841214908,
+          "value": 5
+        },
+        {
+          "bound": 32,
+          "before": 841214908,
+          "after": 1518786373,
+          "value": 6
+        },
+        {
+          "bound": 10,
+          "before": 1518786373,
+          "after": 2774458010,
+          "value": 6
+        },
+        {
+          "bound": 35,
+          "before": 2774458010,
+          "after": 2522080203,
+          "value": 10
+        },
+        {
+          "bound": 35,
+          "before": 2522080203,
+          "after": 1260521384,
+          "value": 19
+        },
+        {
+          "bound": 5,
+          "before": 1260521384,
+          "after": 4022510273,
+          "value": 0
+        },
+        {
+          "bound": 5,
+          "before": 4022510273,
+          "after": 1169967718,
+          "value": 2
+        },
+        {
+          "bound": 3,
+          "before": 1169967718,
+          "after": 2159735207,
+          "value": 0
+        },
+        {
+          "bound": 2,
+          "before": 2159735207,
+          "after": 325318228,
+          "value": 1
+        },
+        {
+          "bound": 2,
+          "before": 325318228,
+          "after": 2408950269,
+          "value": 1
+        },
+        {
+          "bound": 10,
+          "before": 2408950269,
+          "after": 1932699378,
+          "value": 0
+        },
+        {
+          "bound": 43,
+          "before": 1932699378,
+          "after": 211484995,
+          "value": 2
+        },
+        {
+          "bound": 10,
+          "before": 211484995,
+          "after": 2503222208,
+          "value": 8
+        },
+        {
+          "bound": 35,
+          "before": 2503222208,
+          "after": 3499616505,
+          "value": 16
+        },
+        {
+          "bound": 10,
+          "before": 3499616505,
+          "after": 2202026046,
+          "value": 2
+        },
+        {
+          "bound": 32,
+          "before": 2202026046,
+          "after": 3823267487,
+          "value": 2
+        },
+        {
+          "bound": 10,
+          "before": 3823267487,
+          "after": 4078418924,
+          "value": 3
+        },
+        {
+          "bound": 35,
+          "before": 4078418924,
+          "after": 15014837,
+          "value": 19
+        },
+        {
+          "bound": 10,
+          "before": 15014837,
+          "after": 2465997386,
+          "value": 0
+        },
+        {
+          "bound": 35,
+          "before": 2465997386,
+          "after": 3070842299,
+          "value": 19
+        },
+        {
+          "bound": 10,
+          "before": 3070842299,
+          "after": 2428152536,
+          "value": 2
+        },
+        {
+          "bound": 43,
+          "before": 2428152536,
+          "after": 2056830513,
+          "value": 37
+        },
+        {
+          "bound": 10,
+          "before": 2056830513,
+          "after": 1205999894,
+          "value": 2
+        },
+        {
+          "bound": 43,
+          "before": 1205999894,
+          "after": 2079167127,
+          "value": 34
+        },
+        {
+          "bound": 10,
+          "before": 2079167127,
+          "after": 3734740100,
+          "value": 9
+        },
+        {
+          "bound": 35,
+          "before": 3734740100,
+          "after": 3288992877,
+          "value": 23
+        },
+        {
+          "bound": 10,
+          "before": 3288992877,
+          "after": 3512643746,
+          "value": 0
+        },
+        {
+          "bound": 32,
+          "before": 3512643746,
+          "after": 3194929459,
+          "value": 14
+        },
+        {
+          "bound": 10,
+          "before": 3194929459,
+          "after": 880278768,
+          "value": 1
+        },
+        {
+          "bound": 35,
+          "before": 880278768,
+          "after": 2009596521,
+          "value": 4
+        },
+        {
+          "bound": 10,
+          "before": 2009596521,
+          "after": 1998271726,
+          "value": 1
+        },
+        {
+          "bound": 35,
+          "before": 1998271726,
+          "after": 1590312335,
+          "value": 11
+        },
+        {
+          "bound": 10,
+          "before": 1590312335,
+          "after": 3866621980,
+          "value": 1
+        },
+        {
+          "bound": 39,
+          "before": 3866621980,
+          "after": 2958384165,
+          "value": 10
+        },
+        {
+          "bound": 10,
+          "before": 2958384165,
+          "after": 3221860858,
+          "value": 3
+        },
+        {
+          "bound": 39,
+          "before": 3221860858,
+          "after": 3652658091,
+          "value": 35
+        },
+        {
+          "bound": 10,
+          "before": 3652658091,
+          "after": 2165996040,
+          "value": 2
+        },
+        {
+          "bound": 35,
+          "before": 2165996040,
+          "after": 1940166049,
+          "value": 29
+        },
+        {
+          "bound": 10,
+          "before": 1940166049,
+          "after": 4264620998,
+          "value": 4
+        },
+        {
+          "bound": 32,
+          "before": 4264620998,
+          "after": 4131540871,
+          "value": 2
+        },
+        {
+          "bound": 10,
+          "before": 4131540871,
+          "after": 3621858996,
+          "value": 7
+        },
+        {
+          "bound": 35,
+          "before": 3621858996,
+          "after": 1515449053,
+          "value": 23
+        },
+        {
+          "bound": 10,
+          "before": 1515449053,
+          "after": 3409479250,
+          "value": 6
+        },
+        {
+          "bound": 32,
+          "before": 3409479250,
+          "after": 1969904931,
+          "value": 10
+        },
+        {
+          "bound": 10,
+          "before": 1969904931,
+          "after": 1388085792,
+          "value": 0
+        },
+        {
+          "bound": 35,
+          "before": 1388085792,
+          "after": 1856591833,
+          "value": 14
+        },
+        {
+          "bound": 10,
+          "before": 1856591833,
+          "after": 3249845662,
+          "value": 0
+        },
+        {
+          "bound": 32,
+          "before": 3249845662,
+          "after": 528197759,
+          "value": 27
+        },
+        {
+          "bound": 10,
+          "before": 528197759,
+          "after": 2788663372,
+          "value": 3
+        },
+        {
+          "bound": 35,
+          "before": 2788663372,
+          "after": 4283340949,
+          "value": 5
+        },
+        {
+          "bound": 10,
+          "before": 4283340949,
+          "after": 2134019498,
+          "value": 2
+        },
+        {
+          "bound": 43,
+          "before": 2134019498,
+          "after": 1261194651,
+          "value": 23
+        },
+        {
+          "bound": 10,
+          "before": 1261194651,
+          "after": 3798234424,
+          "value": 8
+        },
+        {
+          "bound": 35,
+          "before": 3798234424,
+          "after": 3788318993,
+          "value": 12
+        },
+        {
+          "bound": 10,
+          "before": 3788318993,
+          "after": 3137591926,
+          "value": 7
+        },
+        {
+          "bound": 32,
+          "before": 3137591926,
+          "after": 3128436855,
+          "value": 24
+        },
+        {
+          "bound": 10,
+          "before": 3128436855,
+          "after": 2223484132,
+          "value": 9
+        },
+        {
+          "bound": 35,
+          "before": 2223484132,
+          "after": 1623868749,
+          "value": 33
+        },
+        {
+          "bound": 10,
+          "before": 1623868749,
+          "after": 4257949698,
+          "value": 3
+        },
+        {
+          "bound": 43,
+          "before": 4257949698,
+          "after": 1765594387,
+          "value": 22
+        },
+        {
+          "bound": 10,
+          "before": 1765594387,
+          "after": 4152669008,
+          "value": 6
+        },
+        {
+          "bound": 35,
+          "before": 4152669008,
+          "after": 3523406153,
+          "value": 29
+        },
+        {
+          "bound": 10,
+          "before": 3523406153,
+          "after": 1170719310,
+          "value": 3
+        },
+        {
+          "bound": 32,
+          "before": 1170719310,
+          "after": 2845159279,
+          "value": 21
+        },
+        {
+          "bound": 10,
+          "before": 2845159279,
+          "after": 2936648828,
+          "value": 1
+        },
+        {
+          "bound": 35,
+          "before": 2936648828,
+          "after": 2416431365,
+          "value": 8
+        },
+        {
+          "bound": 10,
+          "before": 2416431365,
+          "after": 2749478234,
+          "value": 5
+        },
+        {
+          "bound": 43,
+          "before": 2749478234,
+          "after": 2851591051,
+          "value": 36
+        },
+        {
+          "bound": 10,
+          "before": 2851591051,
+          "after": 3380321384,
+          "value": 1
+        },
+        {
+          "bound": 35,
+          "before": 3380321384,
+          "after": 3552147585,
+          "value": 13
+        }
+      ]
+    },
+    {
+      "id": "WIN:multiround:8:7",
+      "initial_seed": 1108745195,
+      "final_seed": 683416215,
+      "draws": [
+        {
+          "bound": 10,
+          "before": 1108745195,
+          "after": 581807432,
+          "value": 7
+        },
+        {
+          "bound": 43,
+          "before": 581807432,
+          "after": 4235126753,
+          "value": 34
+        },
+        {
+          "bound": 10,
+          "before": 4235126753,
+          "after": 3202709766,
+          "value": 1
+        },
+        {
+          "bound": 35,
+          "before": 3202709766,
+          "after": 1396214727,
+          "value": 24
+        },
+        {
+          "bound": 10,
+          "before": 1396214727,
+          "after": 1284789748,
+          "value": 4
+        },
+        {
+          "bound": 26,
+          "before": 1284789748,
+          "after": 1007755549,
+          "value": 11
+        },
+        {
+          "bound": 10,
+          "before": 1007755549,
+          "after": 3301973906,
+          "value": 6
+        },
+        {
+          "bound": 35,
+          "before": 3301973906,
+          "after": 3005750627,
+          "value": 6
+        },
+        {
+          "bound": 15,
+          "before": 3005750627,
+          "after": 1587207520,
+          "value": 8
+        },
+        {
+          "bound": 10,
+          "before": 1587207520,
+          "after": 262386201,
+          "value": 3
+        },
+        {
+          "bound": 35,
+          "before": 262386201,
+          "after": 2706154206,
+          "value": 19
+        },
+        {
+          "bound": 10,
+          "before": 2706154206,
+          "after": 1559571647,
+          "value": 7
+        },
+        {
+          "bound": 44,
+          "before": 1559571647,
+          "after": 1656778636,
+          "value": 24
+        },
+        {
+          "bound": 10,
+          "before": 1656778636,
+          "after": 2150913749,
+          "value": 2
+        },
+        {
+          "bound": 26,
+          "before": 2150913749,
+          "after": 3330019050,
+          "value": 0
+        },
+        {
+          "bound": 10,
+          "before": 3330019050,
+          "after": 1113183707,
+          "value": 5
+        },
+        {
+          "bound": 35,
+          "before": 1113183707,
+          "after": 2714433656,
+          "value": 5
+        },
+        {
+          "bound": 15,
+          "before": 2714433656,
+          "after": 1609599825,
+          "value": 5
+        },
+        {
+          "bound": 10,
+          "before": 1609599825,
+          "after": 1971597238,
+          "value": 4
+        },
+        {
+          "bound": 35,
+          "before": 1971597238,
+          "after": 1821766839,
+          "value": 7
+        },
+        {
+          "bound": 10,
+          "before": 1821766839,
+          "after": 2834506788,
+          "value": 3
+        },
+        {
+          "bound": 44,
+          "before": 2834506788,
+          "after": 476154765,
+          "value": 5
+        },
+        {
+          "bound": 10,
+          "before": 476154765,
+          "after": 2317062466,
+          "value": 7
+        },
+        {
+          "bound": 32,
+          "before": 2317062466,
+          "after": 1326130515,
+          "value": 11
+        },
+        {
+          "bound": 10,
+          "before": 1326130515,
+          "after": 4266679952,
+          "value": 6
+        },
+        {
+          "bound": 35,
+          "before": 4266679952,
+          "after": 2020103049,
+          "value": 24
+        },
+        {
+          "bound": 35,
+          "before": 2020103049,
+          "after": 1926594446,
+          "value": 32
+        },
+        {
+          "bound": 5,
+          "before": 1926594446,
+          "after": 2811806639,
+          "value": 1
+        },
+        {
+          "bound": 5,
+          "before": 2811806639,
+          "after": 2953106364,
+          "value": 2
+        },
+        {
+          "bound": 3,
+          "before": 2953106364,
+          "after": 3925450565,
+          "value": 0
+        },
+        {
+          "bound": 2,
+          "before": 3925450565,
+          "after": 1647183514,
+          "value": 0
+        },
+        {
+          "bound": 2,
+          "before": 1647183514,
+          "after": 146271179,
+          "value": 1
+        },
+        {
+          "bound": 10,
+          "before": 146271179,
+          "after": 2854842280,
+          "value": 3
+        },
+        {
+          "bound": 39,
+          "before": 2854842280,
+          "after": 395963073,
+          "value": 35
+        },
+        {
+          "bound": 10,
+          "before": 395963073,
+          "after": 2220225126,
+          "value": 9
+        },
+        {
+          "bound": 35,
+          "before": 2220225126,
+          "after": 3914824103,
+          "value": 17
+        },
+        {
+          "bound": 10,
+          "before": 3914824103,
+          "after": 2138693204,
+          "value": 3
+        },
+        {
+          "bound": 32,
+          "before": 2138693204,
+          "after": 2979623421,
+          "value": 25
+        },
+        {
+          "bound": 10,
+          "before": 2979623421,
+          "after": 3317616370,
+          "value": 4
+        },
+        {
+          "bound": 35,
+          "before": 3317616370,
+          "after": 3598190915,
+          "value": 16
+        },
+        {
+          "bound": 10,
+          "before": 3598190915,
+          "after": 281054144,
+          "value": 8
+        },
+        {
+          "bound": 35,
+          "before": 281054144,
+          "after": 2735747321,
+          "value": 16
+        },
+        {
+          "bound": 10,
+          "before": 2735747321,
+          "after": 1986455614,
+          "value": 0
+        },
+        {
+          "bound": 39,
+          "before": 1986455614,
+          "after": 579335839,
+          "value": 25
+        },
+        {
+          "bound": 10,
+          "before": 579335839,
+          "after": 1057137644,
+          "value": 0
+        },
+        {
+          "bound": 39,
+          "before": 1057137644,
+          "after": 1452925877,
+          "value": 17
+        },
+        {
+          "bound": 10,
+          "before": 1452925877,
+          "after": 3588573770,
+          "value": 9
+        },
+        {
+          "bound": 35,
+          "before": 3588573770,
+          "after": 780099003,
+          "value": 3
+        },
+        {
+          "bound": 10,
+          "before": 780099003,
+          "after": 2490110680,
+          "value": 8
+        },
+        {
+          "bound": 32,
+          "before": 2490110680,
+          "after": 2329019953,
+          "value": 18
+        },
+        {
+          "bound": 10,
+          "before": 2329019953,
+          "after": 1412808982,
+          "value": 7
+        },
+        {
+          "bound": 35,
+          "before": 1412808982,
+          "after": 683416215,
+          "value": 33
+        }
+      ]
+    },
+    {
+      "id": "WIN:multiround:9:42",
+      "initial_seed": 2357710299,
+      "final_seed": 3486548977,
+      "draws": [
+        {
+          "bound": 10,
+          "before": 2357710299,
+          "after": 149786744,
+          "value": 5
+        },
+        {
+          "bound": 35,
+          "before": 149786744,
+          "after": 1677411153,
+          "value": 10
+        },
+        {
+          "bound": 10,
+          "before": 1677411153,
+          "after": 3257173942,
+          "value": 2
+        },
+        {
+          "bound": 42,
+          "before": 3257173942,
+          "after": 4155206839,
+          "value": 17
+        },
+        {
+          "bound": 35,
+          "before": 4155206839,
+          "after": 1000815652,
+          "value": 11
+        },
+        {
+          "bound": 5,
+          "before": 1000815652,
+          "after": 39830413,
+          "value": 2
+        },
+        {
+          "bound": 5,
+          "before": 39830413,
+          "after": 1013541186,
+          "value": 0
+        },
+        {
+          "bound": 19,
+          "before": 1013541186,
+          "after": 33561939,
+          "value": 18
+        },
+        {
+          "bound": 3,
+          "before": 33561939,
+          "after": 2754475664,
+          "value": 0
+        },
+        {
+          "bound": 3,
+          "before": 2754475664,
+          "after": 739380105,
+          "value": 2
+        },
+        {
+          "bound": 3,
+          "before": 739380105,
+          "after": 4163426190,
+          "value": 1
+        },
+        {
+          "bound": 2,
+          "before": 4163426190,
+          "after": 3773119407,
+          "value": 1
+        },
+        {
+          "bound": 2,
+          "before": 3773119407,
+          "after": 841214908,
+          "value": 1
+        },
+        {
+          "bound": 35,
+          "before": 841214908,
+          "after": 1518786373,
+          "value": 4
+        },
+        {
+          "bound": 5,
+          "before": 1518786373,
+          "after": 2774458010,
+          "value": 1
+        },
+        {
+          "bound": 5,
+          "before": 2774458010,
+          "after": 2522080203,
+          "value": 0
+        },
+        {
+          "bound": 19,
+          "before": 2522080203,
+          "after": 1260521384,
+          "value": 6
+        },
+        {
+          "bound": 3,
+          "before": 1260521384,
+          "after": 4022510273,
+          "value": 2
+        },
+        {
+          "bound": 3,
+          "before": 4022510273,
+          "after": 1169967718,
+          "value": 2
+        },
+        {
+          "bound": 2,
+          "before": 1169967718,
+          "after": 2159735207,
+          "value": 0
+        },
+        {
+          "bound": 2,
+          "before": 2159735207,
+          "after": 325318228,
+          "value": 1
+        },
+        {
+          "bound": 10,
+          "before": 325318228,
+          "after": 2408950269,
+          "value": 9
+        },
+        {
+          "bound": 33,
+          "before": 2408950269,
+          "after": 1932699378,
+          "value": 21
+        },
+        {
+          "bound": 10,
+          "before": 1932699378,
+          "after": 211484995,
+          "value": 7
+        },
+        {
+          "bound": 35,
+          "before": 211484995,
+          "after": 2503222208,
+          "value": 3
+        },
+        {
+          "bound": 10,
+          "before": 2503222208,
+          "after": 3499616505,
+          "value": 1
+        },
+        {
+          "bound": 35,
+          "before": 3499616505,
+          "after": 2202026046,
+          "value": 27
+        },
+        {
+          "bound": 10,
+          "before": 2202026046,
+          "after": 3823267487,
+          "value": 0
+        },
+        {
+          "bound": 42,
+          "before": 3823267487,
+          "after": 4078418924,
+          "value": 21
+        },
+        {
+          "bound": 10,
+          "before": 4078418924,
+          "after": 15014837,
+          "value": 9
+        },
+        {
+          "bound": 35,
+          "before": 15014837,
+          "after": 2465997386,
+          "value": 30
+        },
+        {
+          "bound": 10,
+          "before": 2465997386,
+          "after": 3070842299,
+          "value": 9
+        },
+        {
+          "bound": 38,
+          "before": 3070842299,
+          "after": 2428152536,
+          "value": 26
+        },
+        {
+          "bound": 10,
+          "before": 2428152536,
+          "after": 2056830513,
+          "value": 4
+        },
+        {
+          "bound": 33,
+          "before": 2056830513,
+          "after": 1205999894,
+          "value": 21
+        },
+        {
+          "bound": 10,
+          "before": 1205999894,
+          "after": 2079167127,
+          "value": 5
+        },
+        {
+          "bound": 35,
+          "before": 2079167127,
+          "after": 3734740100,
+          "value": 34
+        },
+        {
+          "bound": 15,
+          "before": 3734740100,
+          "after": 3288992877,
+          "value": 3
+        },
+        {
+          "bound": 10,
+          "before": 3288992877,
+          "after": 3512643746,
+          "value": 0
+        },
+        {
+          "bound": 35,
+          "before": 3512643746,
+          "after": 3194929459,
+          "value": 22
+        },
+        {
+          "bound": 10,
+          "before": 3194929459,
+          "after": 880278768,
+          "value": 1
+        },
+        {
+          "bound": 44,
+          "before": 880278768,
+          "after": 2009596521,
+          "value": 40
+        },
+        {
+          "bound": 10,
+          "before": 2009596521,
+          "after": 1998271726,
+          "value": 1
+        },
+        {
+          "bound": 39,
+          "before": 1998271726,
+          "after": 1590312335,
+          "value": 8
+        },
+        {
+          "bound": 10,
+          "before": 1590312335,
+          "after": 3866621980,
+          "value": 1
+        },
+        {
+          "bound": 35,
+          "before": 3866621980,
+          "after": 2958384165,
+          "value": 18
+        },
+        {
+          "bound": 10,
+          "before": 2958384165,
+          "after": 3221860858,
+          "value": 3
+        },
+        {
+          "bound": 35,
+          "before": 3221860858,
+          "after": 3652658091,
+          "value": 7
+        },
+        {
+          "bound": 10,
+          "before": 3652658091,
+          "after": 2165996040,
+          "value": 2
+        },
+        {
+          "bound": 38,
+          "before": 2165996040,
+          "after": 1940166049,
+          "value": 2
+        },
+        {
+          "bound": 10,
+          "before": 1940166049,
+          "after": 4264620998,
+          "value": 4
+        },
+        {
+          "bound": 32,
+          "before": 4264620998,
+          "after": 4131540871,
+          "value": 2
+        },
+        {
+          "bound": 10,
+          "before": 4131540871,
+          "after": 3621858996,
+          "value": 7
+        },
+        {
+          "bound": 35,
+          "before": 3621858996,
+          "after": 1515449053,
+          "value": 23
+        },
+        {
+          "bound": 10,
+          "before": 1515449053,
+          "after": 3409479250,
+          "value": 6
+        },
+        {
+          "bound": 35,
+          "before": 3409479250,
+          "after": 1969904931,
+          "value": 28
+        },
+        {
+          "bound": 10,
+          "before": 1969904931,
+          "after": 1388085792,
+          "value": 0
+        },
+        {
+          "bound": 38,
+          "before": 1388085792,
+          "after": 1856591833,
+          "value": 19
+        },
+        {
+          "bound": 10,
+          "before": 1856591833,
+          "after": 3249845662,
+          "value": 0
+        },
+        {
+          "bound": 33,
+          "before": 3249845662,
+          "after": 528197759,
+          "value": 7
+        },
+        {
+          "bound": 10,
+          "before": 528197759,
+          "after": 2788663372,
+          "value": 3
+        },
+        {
+          "bound": 35,
+          "before": 2788663372,
+          "after": 4283340949,
+          "value": 5
+        },
+        {
+          "bound": 10,
+          "before": 4283340949,
+          "after": 2134019498,
+          "value": 2
+        },
+        {
+          "bound": 35,
+          "before": 2134019498,
+          "after": 1261194651,
+          "value": 29
+        },
+        {
+          "bound": 10,
+          "before": 1261194651,
+          "after": 3798234424,
+          "value": 8
+        },
+        {
+          "bound": 38,
+          "before": 3798234424,
+          "after": 3788318993,
+          "value": 33
+        },
+        {
+          "bound": 10,
+          "before": 3788318993,
+          "after": 3137591926,
+          "value": 7
+        },
+        {
+          "bound": 38,
+          "before": 3137591926,
+          "after": 3128436855,
+          "value": 34
+        },
+        {
+          "bound": 10,
+          "before": 3128436855,
+          "after": 2223484132,
+          "value": 9
+        },
+        {
+          "bound": 35,
+          "before": 2223484132,
+          "after": 1623868749,
+          "value": 33
+        },
+        {
+          "bound": 10,
+          "before": 1623868749,
+          "after": 4257949698,
+          "value": 3
+        },
+        {
+          "bound": 33,
+          "before": 4257949698,
+          "after": 1765594387,
+          "value": 12
+        },
+        {
+          "bound": 10,
+          "before": 1765594387,
+          "after": 4152669008,
+          "value": 6
+        },
+        {
+          "bound": 35,
+          "before": 4152669008,
+          "after": 3523406153,
+          "value": 29
+        },
+        {
+          "bound": 35,
+          "before": 3523406153,
+          "after": 1170719310,
+          "value": 13
+        },
+        {
+          "bound": 5,
+          "before": 1170719310,
+          "after": 2845159279,
+          "value": 0
+        },
+        {
+          "bound": 5,
+          "before": 2845159279,
+          "after": 2936648828,
+          "value": 1
+        },
+        {
+          "bound": 3,
+          "before": 2936648828,
+          "after": 2416431365,
+          "value": 2
+        },
+        {
+          "bound": 10,
+          "before": 2416431365,
+          "after": 2749478234,
+          "value": 5
+        },
+        {
+          "bound": 42,
+          "before": 2749478234,
+          "after": 2851591051,
+          "value": 33
+        },
+        {
+          "bound": 10,
+          "before": 2851591051,
+          "after": 3380321384,
+          "value": 1
+        },
+        {
+          "bound": 35,
+          "before": 3380321384,
+          "after": 3552147585,
+          "value": 13
+        },
+        {
+          "bound": 10,
+          "before": 3552147585,
+          "after": 2641743142,
+          "value": 1
+        },
+        {
+          "bound": 33,
+          "before": 2641743142,
+          "after": 1091444071,
+          "value": 22
+        },
+        {
+          "bound": 10,
+          "before": 1091444071,
+          "after": 3835827988,
+          "value": 2
+        },
+        {
+          "bound": 35,
+          "before": 3835827988,
+          "after": 2844007357,
+          "value": 23
+        },
+        {
+          "bound": 10,
+          "before": 2844007357,
+          "after": 3739325874,
+          "value": 9
+        },
+        {
+          "bound": 33,
+          "before": 3739325874,
+          "after": 2606049539,
+          "value": 1
+        },
+        {
+          "bound": 10,
+          "before": 2606049539,
+          "after": 2433978496,
+          "value": 1
+        },
+        {
+          "bound": 35,
+          "before": 2433978496,
+          "after": 4267423417,
+          "value": 7
+        },
+        {
+          "bound": 10,
+          "before": 4267423417,
+          "after": 2328845054,
+          "value": 7
+        },
+        {
+          "bound": 35,
+          "before": 2328845054,
+          "after": 645354079,
+          "value": 12
+        },
+        {
+          "bound": 10,
+          "before": 645354079,
+          "after": 2422289580,
+          "value": 3
+        },
+        {
+          "bound": 42,
+          "before": 2422289580,
+          "after": 2155349365,
+          "value": 36
+        },
+        {
+          "bound": 10,
+          "before": 2155349365,
+          "after": 843196682,
+          "value": 6
+        },
+        {
+          "bound": 33,
+          "before": 843196682,
+          "after": 3597186427,
+          "value": 10
+        },
+        {
+          "bound": 10,
+          "before": 3597186427,
+          "after": 3389190040,
+          "value": 6
+        },
+        {
+          "bound": 35,
+          "before": 3389190040,
+          "after": 3486548977,
+          "value": 27
+        }
+      ]
+    },
+    {
+      "id": "WIN:multiround:9:7",
+      "initial_seed": 1284789748,
+      "final_seed": 1490944766,
+      "draws": [
+        {
+          "bound": 10,
+          "before": 1284789748,
+          "after": 1007755549,
+          "value": 7
+        },
+        {
+          "bound": 39,
+          "before": 1007755549,
+          "after": 3301973906,
+          "value": 27
+        },
+        {
+          "bound": 10,
+          "before": 3301973906,
+          "after": 3005750627,
+          "value": 6
+        },
+        {
+          "bound": 35,
+          "before": 3005750627,
+          "after": 1587207520,
+          "value": 33
+        },
+        {
+          "bound": 10,
+          "before": 1587207520,
+          "after": 262386201,
+          "value": 3
+        },
+        {
+          "bound": 35,
+          "before": 262386201,
+          "after": 2706154206,
+          "value": 19
+        },
+        {
+          "bound": 10,
+          "before": 2706154206,
+          "after": 1559571647,
+          "value": 7
+        },
+        {
+          "bound": 39,
+          "before": 1559571647,
+          "after": 1656778636,
+          "value": 8
+        },
+        {
+          "bound": 10,
+          "before": 1656778636,
+          "after": 2150913749,
+          "value": 2
+        },
+        {
+          "bound": 33,
+          "before": 2150913749,
+          "after": 3330019050,
+          "value": 26
+        },
+        {
+          "bound": 10,
+          "before": 3330019050,
+          "after": 1113183707,
+          "value": 5
+        },
+        {
+          "bound": 35,
+          "before": 1113183707,
+          "after": 2714433656,
+          "value": 5
+        },
+        {
+          "bound": 10,
+          "before": 2714433656,
+          "after": 1609599825,
+          "value": 0
+        },
+        {
+          "bound": 35,
+          "before": 1609599825,
+          "after": 1971597238,
+          "value": 19
+        },
+        {
+          "bound": 10,
+          "before": 1971597238,
+          "after": 1821766839,
+          "value": 7
+        },
+        {
+          "bound": 43,
+          "before": 1821766839,
+          "after": 2834506788,
+          "value": 34
+        },
+        {
+          "bound": 10,
+          "before": 2834506788,
+          "after": 476154765,
+          "value": 5
+        },
+        {
+          "bound": 43,
+          "before": 476154765,
+          "after": 2317062466,
+          "value": 7
+        },
+        {
+          "bound": 10,
+          "before": 2317062466,
+          "after": 1326130515,
+          "value": 5
+        },
+        {
+          "bound": 35,
+          "before": 1326130515,
+          "after": 4266679952,
+          "value": 31
+        },
+        {
+          "bound": 10,
+          "before": 4266679952,
+          "after": 2020103049,
+          "value": 4
+        },
+        {
+          "bound": 33,
+          "before": 2020103049,
+          "after": 1926594446,
+          "value": 27
+        },
+        {
+          "bound": 10,
+          "before": 1926594446,
+          "after": 2811806639,
+          "value": 6
+        },
+        {
+          "bound": 35,
+          "before": 2811806639,
+          "after": 2953106364,
+          "value": 7
+        },
+        {
+          "bound": 35,
+          "before": 2953106364,
+          "after": 3925450565,
+          "value": 4
+        },
+        {
+          "bound": 5,
+          "before": 3925450565,
+          "after": 1647183514,
+          "value": 4
+        },
+        {
+          "bound": 5,
+          "before": 1647183514,
+          "after": 146271179,
+          "value": 1
+        },
+        {
+          "bound": 3,
+          "before": 146271179,
+          "after": 2854842280,
+          "value": 2
+        },
+        {
+          "bound": 2,
+          "before": 2854842280,
+          "after": 395963073,
+          "value": 1
+        },
+        {
+          "bound": 2,
+          "before": 395963073,
+          "after": 2220225126,
+          "value": 1
+        },
+        {
+          "bound": 10,
+          "before": 2220225126,
+          "after": 3914824103,
+          "value": 7
+        },
+        {
+          "bound": 33,
+          "before": 3914824103,
+          "after": 2138693204,
+          "value": 29
+        },
+        {
+          "bound": 10,
+          "before": 2138693204,
+          "after": 2979623421,
+          "value": 7
+        },
+        {
+          "bound": 35,
+          "before": 2979623421,
+          "after": 3317616370,
+          "value": 4
+        },
+        {
+          "bound": 10,
+          "before": 3317616370,
+          "after": 3598190915,
+          "value": 6
+        },
+        {
+          "bound": 32,
+          "before": 3598190915,
+          "after": 281054144,
+          "value": 0
+        },
+        {
+          "bound": 10,
+          "before": 281054144,
+          "after": 2735747321,
+          "value": 6
+        },
+        {
+          "bound": 35,
+          "before": 2735747321,
+          "after": 1986455614,
+          "value": 0
+        },
+        {
+          "bound": 35,
+          "before": 1986455614,
+          "after": 579335839,
+          "value": 19
+        },
+        {
+          "bound": 5,
+          "before": 579335839,
+          "after": 1057137644,
+          "value": 0
+        },
+        {
+          "bound": 5,
+          "before": 1057137644,
+          "after": 1452925877,
+          "value": 4
+        },
+        {
+          "bound": 3,
+          "before": 1452925877,
+          "after": 3588573770,
+          "value": 2
+        },
+        {
+          "bound": 10,
+          "before": 3588573770,
+          "after": 780099003,
+          "value": 3
+        },
+        {
+          "bound": 39,
+          "before": 780099003,
+          "after": 2490110680,
+          "value": 2
+        },
+        {
+          "bound": 10,
+          "before": 2490110680,
+          "after": 2329019953,
+          "value": 0
+        },
+        {
+          "bound": 35,
+          "before": 2329019953,
+          "after": 1412808982,
+          "value": 32
+        },
+        {
+          "bound": 10,
+          "before": 1412808982,
+          "after": 683416215,
+          "value": 8
+        },
+        {
+          "bound": 26,
+          "before": 683416215,
+          "after": 2415625348,
+          "value": 9
+        },
+        {
+          "bound": 10,
+          "before": 2415625348,
+          "after": 4069512301,
+          "value": 7
+        },
+        {
+          "bound": 35,
+          "before": 4069512301,
+          "after": 323279010,
+          "value": 32
+        },
+        {
+          "bound": 10,
+          "before": 323279010,
+          "after": 3718105395,
+          "value": 5
+        },
+        {
+          "bound": 35,
+          "before": 3718105395,
+          "after": 4293813488,
+          "value": 25
+        },
+        {
+          "bound": 10,
+          "before": 4293813488,
+          "after": 2632075881,
+          "value": 4
+        },
+        {
+          "bound": 39,
+          "before": 2632075881,
+          "after": 4114341102,
+          "value": 20
+        },
+        {
+          "bound": 10,
+          "before": 4114341102,
+          "after": 4125214095,
+          "value": 7
+        },
+        {
+          "bound": 39,
+          "before": 4125214095,
+          "after": 2532106268,
+          "value": 18
+        },
+        {
+          "bound": 10,
+          "before": 2532106268,
+          "after": 3771474981,
+          "value": 0
+        },
+        {
+          "bound": 35,
+          "before": 3771474981,
+          "after": 1133304314,
+          "value": 2
+        },
+        {
+          "bound": 10,
+          "before": 1133304314,
+          "after": 3200199595,
+          "value": 3
+        },
+        {
+          "bound": 35,
+          "before": 3200199595,
+          "after": 2817909256,
+          "value": 9
+        },
+        {
+          "bound": 10,
+          "before": 2817909256,
+          "after": 1220533665,
+          "value": 3
+        },
+        {
+          "bound": 26,
+          "before": 1220533665,
+          "after": 3133053894,
+          "value": 10
+        },
+        {
+          "bound": 10,
+          "before": 3133053894,
+          "after": 1472386951,
+          "value": 6
+        },
+        {
+          "bound": 26,
+          "before": 1472386951,
+          "after": 3037402804,
+          "value": 7
+        },
+        {
+          "bound": 10,
+          "before": 3037402804,
+          "after": 3118183133,
+          "value": 1
+        },
+        {
+          "bound": 35,
+          "before": 3118183133,
+          "after": 2264444498,
+          "value": 34
+        },
+        {
+          "bound": 10,
+          "before": 2264444498,
+          "after": 3798689059,
+          "value": 5
+        },
+        {
+          "bound": 35,
+          "before": 3798689059,
+          "after": 1016916512,
+          "value": 11
+        },
+        {
+          "bound": 10,
+          "before": 1016916512,
+          "after": 3538264025,
+          "value": 1
+        },
+        {
+          "bound": 26,
+          "before": 3538264025,
+          "after": 2102353310,
+          "value": 21
+        },
+        {
+          "bound": 10,
+          "before": 2102353310,
+          "after": 260386943,
+          "value": 3
+        },
+        {
+          "bound": 26,
+          "before": 260386943,
+          "after": 4055271500,
+          "value": 16
+        },
+        {
+          "bound": 10,
+          "before": 4055271500,
+          "after": 1057448085,
+          "value": 5
+        },
+        {
+          "bound": 35,
+          "before": 1057448085,
+          "after": 2647635370,
+          "value": 1
+        },
+        {
+          "bound": 10,
+          "before": 2647635370,
+          "after": 642143643,
+          "value": 8
+        },
+        {
+          "bound": 35,
+          "before": 642143643,
+          "after": 1256840504,
+          "value": 32
+        },
+        {
+          "bound": 10,
+          "before": 1256840504,
+          "after": 2018144529,
+          "value": 4
+        },
+        {
+          "bound": 26,
+          "before": 2018144529,
+          "after": 2857075318,
+          "value": 11
+        },
+        {
+          "bound": 10,
+          "before": 2857075318,
+          "after": 1630187639,
+          "value": 4
+        },
+        {
+          "bound": 26,
+          "before": 1630187639,
+          "after": 335254756,
+          "value": 19
+        },
+        {
+          "bound": 10,
+          "before": 335254756,
+          "after": 903089485,
+          "value": 0
+        },
+        {
+          "bound": 35,
+          "before": 903089485,
+          "after": 1575309314,
+          "value": 27
+        },
+        {
+          "bound": 10,
+          "before": 1575309314,
+          "after": 1016061203,
+          "value": 3
+        },
+        {
+          "bound": 35,
+          "before": 1016061203,
+          "after": 1850678096,
+          "value": 29
+        },
+        {
+          "bound": 10,
+          "before": 1850678096,
+          "after": 2179019081,
+          "value": 1
+        },
+        {
+          "bound": 26,
+          "before": 2179019081,
+          "after": 2438752846,
+          "value": 24
+        },
+        {
+          "bound": 10,
+          "before": 2438752846,
+          "after": 319895407,
+          "value": 1
+        },
+        {
+          "bound": 42,
+          "before": 319895407,
+          "after": 1813159036,
+          "value": 30
+        },
+        {
+          "bound": 10,
+          "before": 1813159036,
+          "after": 864196869,
+          "value": 6
+        },
+        {
+          "bound": 35,
+          "before": 864196869,
+          "after": 1478024538,
+          "value": 12
+        },
+        {
+          "bound": 10,
+          "before": 1478024538,
+          "after": 597941131,
+          "value": 3
+        },
+        {
+          "bound": 35,
+          "before": 597941131,
+          "after": 841679976,
+          "value": 33
+        },
+        {
+          "bound": 10,
+          "before": 841679976,
+          "after": 1209581697,
+          "value": 6
+        },
+        {
+          "bound": 42,
+          "before": 1209581697,
+          "after": 3791090982,
+          "value": 5
+        },
+        {
+          "bound": 10,
+          "before": 3791090982,
+          "after": 3715278183,
+          "value": 2
+        },
+        {
+          "bound": 42,
+          "before": 3715278183,
+          "after": 1289748244,
+          "value": 23
+        },
+        {
+          "bound": 10,
+          "before": 1289748244,
+          "after": 1485824957,
+          "value": 1
+        },
+        {
+          "bound": 35,
+          "before": 1485824957,
+          "after": 2916466098,
+          "value": 8
+        },
+        {
+          "bound": 10,
+          "before": 2916466098,
+          "after": 226111747,
+          "value": 0
+        },
+        {
+          "bound": 35,
+          "before": 226111747,
+          "after": 2739402880,
+          "value": 1
+        },
+        {
+          "bound": 10,
+          "before": 2739402880,
+          "after": 643563193,
+          "value": 9
+        },
+        {
+          "bound": 42,
+          "before": 643563193,
+          "after": 1490944766,
+          "value": 28
+        }
+      ]
+    }
+  ]
+}

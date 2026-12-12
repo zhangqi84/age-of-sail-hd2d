@@ -1,0 +1,51 @@
+{
+  "_comment": "单挑整屏背景整张生成（去人物、桅杆到顶、甲板到底边），种子 25615 起（#246）。由 art_source/ui/hd2d/duel_cards/make_jobs_bg.py 生成。",
+  "defaults": {
+    "width": 1920,
+    "height": 1088,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "duel_bg_edit2_a",
+      "params": {
+        "seed": 25619,
+        "prompt": "Edit image 1 into one complete, seamless background painting of the same empty stage: remove the two sword fighters entirely and fill in the deck behind them. On the left, the wooden mast is one continuous straight tall pole with rope bands from the deck all the way up past the top edge, with no breaks, seams or offsets. The wooden deck planks continue smoothly down to the very bottom edge of the image, getting slightly larger and darker toward the viewer. Keep the railing with turned balusters, the barrel, the small cannon, the coiled rope and the rope ladder on the right, the camera angle and the colors. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames. The whole sky is one smooth even light blue with no patches, rectangles or color steps, and the deck reaches the left and right edges of the image.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_ref.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_bg_edit2_b",
+      "params": {
+        "seed": 25620,
+        "prompt": "Edit image 1 into one complete, seamless background painting of the same empty stage: remove the two sword fighters entirely and fill in the deck behind them. On the left, the wooden mast is one continuous straight tall pole with rope bands from the deck all the way up past the top edge, with no breaks, seams or offsets. The wooden deck planks continue smoothly down to the very bottom edge of the image, getting slightly larger and darker toward the viewer. Keep the railing with turned balusters, the barrel, the small cannon, the coiled rope and the rope ladder on the right, the camera angle and the colors. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames. The whole sky is one smooth even light blue with no patches, rectangles or color steps, and the deck reaches the left and right edges of the image.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_ref.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_bg_edit2_c",
+      "params": {
+        "seed": 25621,
+        "prompt": "Edit image 1 into one complete, seamless background painting of the same empty stage: remove the two sword fighters entirely and fill in the deck behind them. On the left, the wooden mast is one continuous straight tall pole with rope bands from the deck all the way up past the top edge, with no breaks, seams or offsets. The wooden deck planks continue smoothly down to the very bottom edge of the image, getting slightly larger and darker toward the viewer. Keep the railing with turned balusters, the barrel, the small cannon, the coiled rope and the rope ladder on the right, the camera angle and the colors. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames. The whole sky is one smooth even light blue with no patches, rectangles or color steps, and the deck reaches the left and right edges of the image.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_ref.png"
+        ]
+      }
+    },
+    {
+      "id": "duel_bg_edit2_d",
+      "params": {
+        "seed": 25622,
+        "prompt": "Edit image 1 into one complete, seamless background painting of the same empty stage: remove the two sword fighters entirely and fill in the deck behind them. On the left, the wooden mast is one continuous straight tall pole with rope bands from the deck all the way up past the top edge, with no breaks, seams or offsets. The wooden deck planks continue smoothly down to the very bottom edge of the image, getting slightly larger and darker toward the viewer. Keep the railing with turned balusters, the barrel, the small cannon, the coiled rope and the rope ladder on the right, the camera angle and the colors. HD-2D pixel art in the style of Octopath Traveler, crisp pixels, soft daylight from the upper left, plain light blue sky. No people, no characters, no text, no letters, no user interface, no frames. The whole sky is one smooth even light blue with no patches, rectangles or color steps, and the deck reaches the left and right edges of the image.",
+        "refs": [
+          "art_source/ui/hd2d/duel_cards/raw/duel_bg_ref.png"
+        ]
+      }
+    }
+  ]
+}

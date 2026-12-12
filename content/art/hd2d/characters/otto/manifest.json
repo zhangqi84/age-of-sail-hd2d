@@ -1,0 +1,3896 @@
+{
+  "entity_key": "original:person:2",
+  "person_id": 2,
+  "slug": "otto",
+  "art_set": "hd2d",
+  "canvas": [
+    66,
+    66
+  ],
+  "pixels_per_meter": 32,
+  "pixel_size": 0.03125,
+  "anchor": [
+    32.5,
+    57
+  ],
+  "anchor_convention": {
+    "x": "pixel-center coordinate; canvas geometric center32.5",
+    "y": "pixel-center baseline on grounded last opaque row57",
+    "grounded_last_opaque_y": 57,
+    "grounded_exclusive_bottom_edge_y": 58,
+    "airborne": "preserve source gaps; no paste to57"
+  },
+  "sprite_outline": {
+    "width": 1,
+    "rgb": [
+      66,
+      40,
+      21
+    ],
+    "mode": "inner8neighbor boundary"
+  },
+  "palette_file": "content/art/hd2d/characters/otto/palette.json",
+  "palette_sha256": "22c9475843116b681ca5c99093b49ed37e89e4b5af5b47fd5cf3242ad5a78dd1",
+  "palette_status": "joint_all68_shared_palette_verified",
+  "path_basis": "repository_root",
+  "states": {
+    "idle": {
+      "frames_per_direction": 1,
+      "frame_count": 8,
+      "hold": false,
+      "loop": "time",
+      "playback_driver": "time",
+      "timing_by_direction": {
+        "up": {
+          "frame_count": 1
+        },
+        "up_right": {
+          "frame_count": 1
+        },
+        "right": {
+          "frame_count": 1
+        },
+        "down_right": {
+          "frame_count": 1
+        },
+        "down": {
+          "frame_count": 1
+        },
+        "down_left": {
+          "frame_count": 1
+        },
+        "left": {
+          "frame_count": 1
+        },
+        "up_left": {
+          "frame_count": 1
+        }
+      },
+      "directions": [
+        {
+          "asset_key": "original:person:2:idle:up",
+          "file": "content/art/hd2d/characters/otto/idle/up/frame_000.png",
+          "package_file": "idle/up/frame_000.png",
+          "sha256": "feff3539cc984a74ef31bf63d7a5d1fc5e0fde85f6dbbacac87920022f1c5d4d",
+          "direction": "up",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:idle:up_right",
+          "file": "content/art/hd2d/characters/otto/idle/up_right/frame_000.png",
+          "package_file": "idle/up_right/frame_000.png",
+          "sha256": "b890bdf58ad1b5e960c4927f6f3bc023abfca11829db9b2a2dcfe7a61c4a30cc",
+          "direction": "up_right",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:idle:right",
+          "file": "content/art/hd2d/characters/otto/idle/right/frame_000.png",
+          "package_file": "idle/right/frame_000.png",
+          "sha256": "5d20e1e460dcac04ba4f187fd45e20b9bc9c84e2e95a236e93f68411da3fc07a",
+          "direction": "right",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:idle:down_right",
+          "file": "content/art/hd2d/characters/otto/idle/down_right/frame_000.png",
+          "package_file": "idle/down_right/frame_000.png",
+          "sha256": "4005396193f0386a831dd373c431481615face60c3064e676c293539c326c58e",
+          "direction": "down_right",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:idle:down",
+          "file": "content/art/hd2d/characters/otto/idle/down/frame_000.png",
+          "package_file": "idle/down/frame_000.png",
+          "sha256": "61ec510c68338767545f4695c051f1189664f58d25058d2ddfe59532c45830d6",
+          "direction": "down",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:idle:down_left",
+          "file": "content/art/hd2d/characters/otto/idle/down_left/frame_000.png",
+          "package_file": "idle/down_left/frame_000.png",
+          "sha256": "1975a156a319f2e397b380f712cf7fd774ffa4de5c8ba5700446594d14f18279",
+          "direction": "down_left",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:idle:left",
+          "file": "content/art/hd2d/characters/otto/idle/left/frame_000.png",
+          "package_file": "idle/left/frame_000.png",
+          "sha256": "ebdcd03cbbe693a16bced6eab7f2b4754366a4bf4d72864160247d9f95aacb64",
+          "direction": "left",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:idle:up_left",
+          "file": "content/art/hd2d/characters/otto/idle/up_left/frame_000.png",
+          "package_file": "idle/up_left/frame_000.png",
+          "sha256": "5fd0b417c6e5e000dd9c68b579c926c97d06eee8761104928e597cf3cf3f24d5",
+          "direction": "up_left",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        }
+      ]
+    },
+    "walk": {
+      "frames_per_direction": 12,
+      "frame_count": 96,
+      "hold": false,
+      "loop": "repeat",
+      "playback_driver": "distance (gait.motion_drive); fixed fps fallback; restart at frame 0 on turn",
+      "timing_by_direction": {
+        "up": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "up_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "down_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "down": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "down_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "up_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        }
+      },
+      "directions": [
+        {
+          "asset_key": "original:person:2:walk:up",
+          "file": "content/art/hd2d/characters/otto/walk/up/frame_000.png",
+          "package_file": "walk/up/frame_000.png",
+          "sha256": "5c4c65ff00d926c339898ffe0f1e393cf9499d552d54e9d3b65eb22da84d7538",
+          "direction": "up",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up",
+          "file": "content/art/hd2d/characters/otto/walk/up/frame_001.png",
+          "package_file": "walk/up/frame_001.png",
+          "sha256": "feaba5a56e761b2a3e341a2511132d604fc030717cd88e2c9f4c17fac4d5907b",
+          "direction": "up",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up",
+          "file": "content/art/hd2d/characters/otto/walk/up/frame_002.png",
+          "package_file": "walk/up/frame_002.png",
+          "sha256": "81ea92cdbe86bd3b3eace518ec6312b5e7cbb18a24e49c68f9f0c6b14b9f8b7d",
+          "direction": "up",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up",
+          "file": "content/art/hd2d/characters/otto/walk/up/frame_003.png",
+          "package_file": "walk/up/frame_003.png",
+          "sha256": "a7eefaacd551bb6329024e177b8168a9a7e01cb192ed82b35a4dff452d550c51",
+          "direction": "up",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up",
+          "file": "content/art/hd2d/characters/otto/walk/up/frame_004.png",
+          "package_file": "walk/up/frame_004.png",
+          "sha256": "6caf19cf83f978a1d4887b33611b1f20a4c5c38b41465973dc45bbf9c399d0a3",
+          "direction": "up",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up",
+          "file": "content/art/hd2d/characters/otto/walk/up/frame_005.png",
+          "package_file": "walk/up/frame_005.png",
+          "sha256": "41a30d9f193d14fa3f11f664d9587863d1ecf4001876cda5f983084e0b097c9a",
+          "direction": "up",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up",
+          "file": "content/art/hd2d/characters/otto/walk/up/frame_006.png",
+          "package_file": "walk/up/frame_006.png",
+          "sha256": "e8f66104d77565afe2ee63735a2a354489656b0323e70bff82fef3437b0a8699",
+          "direction": "up",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up",
+          "file": "content/art/hd2d/characters/otto/walk/up/frame_007.png",
+          "package_file": "walk/up/frame_007.png",
+          "sha256": "2df36eb6306daad0511f8120c898cd7dbe23f8fa9a8b452c9bc651fa77553eb2",
+          "direction": "up",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up",
+          "file": "content/art/hd2d/characters/otto/walk/up/frame_008.png",
+          "package_file": "walk/up/frame_008.png",
+          "sha256": "ad2807a1e0756ef314c92e89e054288086f848f35afb0a8ca7b0123869ffbbfe",
+          "direction": "up",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up",
+          "file": "content/art/hd2d/characters/otto/walk/up/frame_009.png",
+          "package_file": "walk/up/frame_009.png",
+          "sha256": "4dd13464898c8b64bfb76a208b230943b4e18c3dfeb05f4d4731cd04e8b8652f",
+          "direction": "up",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up",
+          "file": "content/art/hd2d/characters/otto/walk/up/frame_010.png",
+          "package_file": "walk/up/frame_010.png",
+          "sha256": "3918f16bde90d0187f8ffdae58649b8f23f97157fa9c221fb1fb53a6c80a5e5c",
+          "direction": "up",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up",
+          "file": "content/art/hd2d/characters/otto/walk/up/frame_011.png",
+          "package_file": "walk/up/frame_011.png",
+          "sha256": "981763b7c59d97fafe59fe847779f3e0e480e5d775ddc2fb440ab9d86d02a43c",
+          "direction": "up",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_right",
+          "file": "content/art/hd2d/characters/otto/walk/up_right/frame_000.png",
+          "package_file": "walk/up_right/frame_000.png",
+          "sha256": "f180c2ffdfe91afe94d2f2c6f1f34717e6b33a32c6622b1d93fc64ace48bd54b",
+          "direction": "up_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_right",
+          "file": "content/art/hd2d/characters/otto/walk/up_right/frame_001.png",
+          "package_file": "walk/up_right/frame_001.png",
+          "sha256": "ca48cecb9d9488d17009279d7d23ff5b6ee2167dc4bd1dde3f51c1ef2a976507",
+          "direction": "up_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_right",
+          "file": "content/art/hd2d/characters/otto/walk/up_right/frame_002.png",
+          "package_file": "walk/up_right/frame_002.png",
+          "sha256": "521ee208acfb41347436eae356273f9fc68e65e99dd0ab1e91bf1943c19b3d75",
+          "direction": "up_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_right",
+          "file": "content/art/hd2d/characters/otto/walk/up_right/frame_003.png",
+          "package_file": "walk/up_right/frame_003.png",
+          "sha256": "a1dfcc4850055be3e5d285b504ca375154ecb64484232251fc34e3cd91770fa0",
+          "direction": "up_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_right",
+          "file": "content/art/hd2d/characters/otto/walk/up_right/frame_004.png",
+          "package_file": "walk/up_right/frame_004.png",
+          "sha256": "33ced6c54e3b7593c709edb16cb7704c064493022fce7b78de2ab1a15b87ddfa",
+          "direction": "up_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_right",
+          "file": "content/art/hd2d/characters/otto/walk/up_right/frame_005.png",
+          "package_file": "walk/up_right/frame_005.png",
+          "sha256": "23d60a7fdcf26159ee10dde229e8c3ccf2e7c503bfc3861901517671456d0a36",
+          "direction": "up_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_right",
+          "file": "content/art/hd2d/characters/otto/walk/up_right/frame_006.png",
+          "package_file": "walk/up_right/frame_006.png",
+          "sha256": "47315bc7ff32d7a6fe75a002ead99b5e334ab580951c6be38416e2d671046e3b",
+          "direction": "up_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_right",
+          "file": "content/art/hd2d/characters/otto/walk/up_right/frame_007.png",
+          "package_file": "walk/up_right/frame_007.png",
+          "sha256": "73af9ce2602c44a771732ea3f5ca9148b613fbac8b4e095acc177b17059f982b",
+          "direction": "up_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_right",
+          "file": "content/art/hd2d/characters/otto/walk/up_right/frame_008.png",
+          "package_file": "walk/up_right/frame_008.png",
+          "sha256": "a3bc4d22a8be0888a6351f97b3745a65e0e90064a06f321261d1a033ab86c3fb",
+          "direction": "up_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_right",
+          "file": "content/art/hd2d/characters/otto/walk/up_right/frame_009.png",
+          "package_file": "walk/up_right/frame_009.png",
+          "sha256": "8758f60426db00af01cc53e62de88cfc5771cc650ba9e7c2e3bdafe29b4210a1",
+          "direction": "up_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_right",
+          "file": "content/art/hd2d/characters/otto/walk/up_right/frame_010.png",
+          "package_file": "walk/up_right/frame_010.png",
+          "sha256": "a0994f4511102310f0f9d64a030d3a1dbc6c627f2a19dfe7ebead3515c674f86",
+          "direction": "up_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_right",
+          "file": "content/art/hd2d/characters/otto/walk/up_right/frame_011.png",
+          "package_file": "walk/up_right/frame_011.png",
+          "sha256": "69fb099872d0de3eb26af1e88a1f0ec8896cd1627dc00a2b6064b42653f62421",
+          "direction": "up_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:right",
+          "file": "content/art/hd2d/characters/otto/walk/right/frame_000.png",
+          "package_file": "walk/right/frame_000.png",
+          "sha256": "85c7916126509c100cf04d0adbbf63ac8453781c54d7fde276f37030aadc3289",
+          "direction": "right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:right",
+          "file": "content/art/hd2d/characters/otto/walk/right/frame_001.png",
+          "package_file": "walk/right/frame_001.png",
+          "sha256": "df7bf5ba8f04936774fe20f348cf2a29584f3845f49cdd8731496659fe3fab58",
+          "direction": "right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:right",
+          "file": "content/art/hd2d/characters/otto/walk/right/frame_002.png",
+          "package_file": "walk/right/frame_002.png",
+          "sha256": "111caa70c0174b593a2603bbdf55af5cffd0c8db2386bd20ed23afd74f97ccc2",
+          "direction": "right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:right",
+          "file": "content/art/hd2d/characters/otto/walk/right/frame_003.png",
+          "package_file": "walk/right/frame_003.png",
+          "sha256": "f01d3b0e9775f5494c11285e4a1d95ce74b86febb2ab96f63426887c88f97981",
+          "direction": "right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:right",
+          "file": "content/art/hd2d/characters/otto/walk/right/frame_004.png",
+          "package_file": "walk/right/frame_004.png",
+          "sha256": "578ebbee1a17d96a369d51a30eb000cfc21e04309ed1968414b740cc626f53ac",
+          "direction": "right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:right",
+          "file": "content/art/hd2d/characters/otto/walk/right/frame_005.png",
+          "package_file": "walk/right/frame_005.png",
+          "sha256": "8bfc5aca7b2c7519040345a90a3d4696f9c6a1b2356e24d10b6d669e79d4c32a",
+          "direction": "right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:right",
+          "file": "content/art/hd2d/characters/otto/walk/right/frame_006.png",
+          "package_file": "walk/right/frame_006.png",
+          "sha256": "07f65ace4bd202f19e9b014f0972f27d3e72fc13f65d192c16a431a0e6c3124b",
+          "direction": "right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:right",
+          "file": "content/art/hd2d/characters/otto/walk/right/frame_007.png",
+          "package_file": "walk/right/frame_007.png",
+          "sha256": "be99279ed29acee60803d029e9e6ac74f9c63f771b4631a3733b6ff2f547ac54",
+          "direction": "right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:right",
+          "file": "content/art/hd2d/characters/otto/walk/right/frame_008.png",
+          "package_file": "walk/right/frame_008.png",
+          "sha256": "290e6c67e54f8eeb59f16337ef4acb3e92447602e48dd0068c44e3c79d7e8c4b",
+          "direction": "right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:right",
+          "file": "content/art/hd2d/characters/otto/walk/right/frame_009.png",
+          "package_file": "walk/right/frame_009.png",
+          "sha256": "546b405a7d194e58b0673247564f2380b75159a29a12f6415f00f7dfb5dd93b4",
+          "direction": "right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:right",
+          "file": "content/art/hd2d/characters/otto/walk/right/frame_010.png",
+          "package_file": "walk/right/frame_010.png",
+          "sha256": "348900a3b8c1223ae3a4ee1d95bc215386b566da1a064d4c6ddf08a9c3ec0e2e",
+          "direction": "right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:right",
+          "file": "content/art/hd2d/characters/otto/walk/right/frame_011.png",
+          "package_file": "walk/right/frame_011.png",
+          "sha256": "acb786bdb02a887eb0e7827e36b07665017f7ea78c41cc433bcb44c219756bac",
+          "direction": "right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_right",
+          "file": "content/art/hd2d/characters/otto/walk/down_right/frame_000.png",
+          "package_file": "walk/down_right/frame_000.png",
+          "sha256": "0964d8dbc35e75fe13a7e7fcb1177e7ae310b12bb54420d8e1259084c168143c",
+          "direction": "down_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_right",
+          "file": "content/art/hd2d/characters/otto/walk/down_right/frame_001.png",
+          "package_file": "walk/down_right/frame_001.png",
+          "sha256": "726aa387003680a1418427bceb3f9b773a7edd6f841ec8d3c740a02ccd910d42",
+          "direction": "down_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_right",
+          "file": "content/art/hd2d/characters/otto/walk/down_right/frame_002.png",
+          "package_file": "walk/down_right/frame_002.png",
+          "sha256": "334016f42bf9b07b98c6350f91f8aea0abd829488c7b4807181570d1013c3927",
+          "direction": "down_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_right",
+          "file": "content/art/hd2d/characters/otto/walk/down_right/frame_003.png",
+          "package_file": "walk/down_right/frame_003.png",
+          "sha256": "48432b17aa375b0402d54f2c8d25ace009c45826141246a92099607a4fa3d05d",
+          "direction": "down_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_right",
+          "file": "content/art/hd2d/characters/otto/walk/down_right/frame_004.png",
+          "package_file": "walk/down_right/frame_004.png",
+          "sha256": "d3882d2299d5984c4e527a11b76a546a3fba2244da3bff1ce9c7877072f5cde5",
+          "direction": "down_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_right",
+          "file": "content/art/hd2d/characters/otto/walk/down_right/frame_005.png",
+          "package_file": "walk/down_right/frame_005.png",
+          "sha256": "ddd2973d32f881fe5f893700be454b5d20c0dc4644f6217a05f5ae4741580dea",
+          "direction": "down_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_right",
+          "file": "content/art/hd2d/characters/otto/walk/down_right/frame_006.png",
+          "package_file": "walk/down_right/frame_006.png",
+          "sha256": "90b75dd350a9ed34d7ffb041617ca474f361ffdcc1893aa466f4abcc8354e547",
+          "direction": "down_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_right",
+          "file": "content/art/hd2d/characters/otto/walk/down_right/frame_007.png",
+          "package_file": "walk/down_right/frame_007.png",
+          "sha256": "a0b871220fe16c7a1b100381852f6de551db93819d2f57d8c33ad8256a1856e5",
+          "direction": "down_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_right",
+          "file": "content/art/hd2d/characters/otto/walk/down_right/frame_008.png",
+          "package_file": "walk/down_right/frame_008.png",
+          "sha256": "05013949b153ab2dd59c75cad71c741ed54a91f24d746d3617b8bf1fd7797462",
+          "direction": "down_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_right",
+          "file": "content/art/hd2d/characters/otto/walk/down_right/frame_009.png",
+          "package_file": "walk/down_right/frame_009.png",
+          "sha256": "a0f014a34e8b3bbfb0d788295da04d680f182b9cddd8003a86fc432e8f1b782d",
+          "direction": "down_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_right",
+          "file": "content/art/hd2d/characters/otto/walk/down_right/frame_010.png",
+          "package_file": "walk/down_right/frame_010.png",
+          "sha256": "76a66a28dbc464c6b3669e31044704fccb834bc78b35f0c75fa7eb001637c47c",
+          "direction": "down_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_right",
+          "file": "content/art/hd2d/characters/otto/walk/down_right/frame_011.png",
+          "package_file": "walk/down_right/frame_011.png",
+          "sha256": "de8760ee6921fc9603b9d204fd598fd93692c5e09d68b4dd7a74cddd655eb499",
+          "direction": "down_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down",
+          "file": "content/art/hd2d/characters/otto/walk/down/frame_000.png",
+          "package_file": "walk/down/frame_000.png",
+          "sha256": "0cdbaef3b973b45e94a3cac3245e2365249d0c60b1dfb259f9745cdc2a80b236",
+          "direction": "down",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down",
+          "file": "content/art/hd2d/characters/otto/walk/down/frame_001.png",
+          "package_file": "walk/down/frame_001.png",
+          "sha256": "d44900836d8cb20a9dfa32b9b78dfc69551f84162b7fe514438f38a6ff9876d7",
+          "direction": "down",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down",
+          "file": "content/art/hd2d/characters/otto/walk/down/frame_002.png",
+          "package_file": "walk/down/frame_002.png",
+          "sha256": "36c685fd943e809b72c2f3f7c83ca31a0e9bbf5735779eddb9ea15bac5d52ffc",
+          "direction": "down",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down",
+          "file": "content/art/hd2d/characters/otto/walk/down/frame_003.png",
+          "package_file": "walk/down/frame_003.png",
+          "sha256": "3d323824e31ab87e3c2aae096726431369fd48410680ad9771f4b36f2be495e5",
+          "direction": "down",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down",
+          "file": "content/art/hd2d/characters/otto/walk/down/frame_004.png",
+          "package_file": "walk/down/frame_004.png",
+          "sha256": "5ae8fd2c2a2a8dfede3dfe26e8a4e5df788ae7349ab253bfee5aebd31ecde674",
+          "direction": "down",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down",
+          "file": "content/art/hd2d/characters/otto/walk/down/frame_005.png",
+          "package_file": "walk/down/frame_005.png",
+          "sha256": "6498a93f101bcc8cb493d6466035925761717f90648633bca558fb49df258c7c",
+          "direction": "down",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down",
+          "file": "content/art/hd2d/characters/otto/walk/down/frame_006.png",
+          "package_file": "walk/down/frame_006.png",
+          "sha256": "98199ae21450311529510ee322f93f383e89865f5d5d13486fb492dc2c64444f",
+          "direction": "down",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down",
+          "file": "content/art/hd2d/characters/otto/walk/down/frame_007.png",
+          "package_file": "walk/down/frame_007.png",
+          "sha256": "60adc871b4d29f067c037c9bf1ba64dcabf42f115a83142c3a93be90834a6f53",
+          "direction": "down",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down",
+          "file": "content/art/hd2d/characters/otto/walk/down/frame_008.png",
+          "package_file": "walk/down/frame_008.png",
+          "sha256": "e17c9e9f02cb42b9d7392dedc609e8bd51051ecbcf840dc465c5c89ea7f9ddd9",
+          "direction": "down",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down",
+          "file": "content/art/hd2d/characters/otto/walk/down/frame_009.png",
+          "package_file": "walk/down/frame_009.png",
+          "sha256": "56e7d131ff54596072699648ff703c13c63a23b22d182cc981d21ad18283ac6e",
+          "direction": "down",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down",
+          "file": "content/art/hd2d/characters/otto/walk/down/frame_010.png",
+          "package_file": "walk/down/frame_010.png",
+          "sha256": "ee8589d3b7426d3ead86fa1bbc045b026b472b5a26d1cb84999cb66d83da3e0b",
+          "direction": "down",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down",
+          "file": "content/art/hd2d/characters/otto/walk/down/frame_011.png",
+          "package_file": "walk/down/frame_011.png",
+          "sha256": "75317fe5ce2dd394fc9702423f2baa336e387f6e408991a1104bfd1d8c04664b",
+          "direction": "down",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_left",
+          "file": "content/art/hd2d/characters/otto/walk/down_left/frame_000.png",
+          "package_file": "walk/down_left/frame_000.png",
+          "sha256": "3d835a1b74cb746a55b609c311019c191d59e22ce68aa498ff53d695882f37ad",
+          "direction": "down_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_left",
+          "file": "content/art/hd2d/characters/otto/walk/down_left/frame_001.png",
+          "package_file": "walk/down_left/frame_001.png",
+          "sha256": "33ff6508de8ecd7d00bd5d3db29c3ec82f01d4610fd23fc7338bc6d034625897",
+          "direction": "down_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_left",
+          "file": "content/art/hd2d/characters/otto/walk/down_left/frame_002.png",
+          "package_file": "walk/down_left/frame_002.png",
+          "sha256": "c79fcd4d6e112e2b68e4908e0fe5ff07a35fb071cadc1e0a7fed1b8f6bad4ac5",
+          "direction": "down_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_left",
+          "file": "content/art/hd2d/characters/otto/walk/down_left/frame_003.png",
+          "package_file": "walk/down_left/frame_003.png",
+          "sha256": "ce48d3c0043dfe99c5ada138fcd54316248cc3b1b6d394b0279d67a688f797f4",
+          "direction": "down_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_left",
+          "file": "content/art/hd2d/characters/otto/walk/down_left/frame_004.png",
+          "package_file": "walk/down_left/frame_004.png",
+          "sha256": "9b6ce201c6422464d79791a30eb58e8cb301a6e800fb588ed6c5be0a34578b8a",
+          "direction": "down_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_left",
+          "file": "content/art/hd2d/characters/otto/walk/down_left/frame_005.png",
+          "package_file": "walk/down_left/frame_005.png",
+          "sha256": "5a2f589aa9ee7ac273d2d5d303e3c0c9ce093c831ff3c6409064b16077a0f24a",
+          "direction": "down_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_left",
+          "file": "content/art/hd2d/characters/otto/walk/down_left/frame_006.png",
+          "package_file": "walk/down_left/frame_006.png",
+          "sha256": "631985006c8c26b4f528e446a912ea4d26cfdcb033bd9274a4a8f9467d8ed970",
+          "direction": "down_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_left",
+          "file": "content/art/hd2d/characters/otto/walk/down_left/frame_007.png",
+          "package_file": "walk/down_left/frame_007.png",
+          "sha256": "c7b6586c8573286ccd60d67b20c84a0f2400d849a1da53b06b30e65c5b6e8d02",
+          "direction": "down_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_left",
+          "file": "content/art/hd2d/characters/otto/walk/down_left/frame_008.png",
+          "package_file": "walk/down_left/frame_008.png",
+          "sha256": "d2d697fc6faa224c3ffe2bb4e3a97d72662fd776c2a7c4f86f4d21e834b64385",
+          "direction": "down_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_left",
+          "file": "content/art/hd2d/characters/otto/walk/down_left/frame_009.png",
+          "package_file": "walk/down_left/frame_009.png",
+          "sha256": "1ba001b2307bcc2364225017bde4cf2b523eca9e485f35cbbf444f14effe8179",
+          "direction": "down_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_left",
+          "file": "content/art/hd2d/characters/otto/walk/down_left/frame_010.png",
+          "package_file": "walk/down_left/frame_010.png",
+          "sha256": "6db277f90db77844dea54b6c4de96dc05a0d6a14a6da51be609caf9f44de346f",
+          "direction": "down_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:down_left",
+          "file": "content/art/hd2d/characters/otto/walk/down_left/frame_011.png",
+          "package_file": "walk/down_left/frame_011.png",
+          "sha256": "666e3f193d2047dc747dbea0d638a92a595dbf6c0c04dc2bfbee471b5299935d",
+          "direction": "down_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:left",
+          "file": "content/art/hd2d/characters/otto/walk/left/frame_000.png",
+          "package_file": "walk/left/frame_000.png",
+          "sha256": "834572295778d0afba9be532e76276dbc7a03b96a4e453458808272dbe2a49a7",
+          "direction": "left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:left",
+          "file": "content/art/hd2d/characters/otto/walk/left/frame_001.png",
+          "package_file": "walk/left/frame_001.png",
+          "sha256": "af5b5fa9855a53c03087695916dc4a7a758be74309a304a72ae39bb33fd0820b",
+          "direction": "left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:left",
+          "file": "content/art/hd2d/characters/otto/walk/left/frame_002.png",
+          "package_file": "walk/left/frame_002.png",
+          "sha256": "aa6a6d2dedb1ccf4f83c3eaf1ad50a8827866547e3a4d2ea06c93a74a210fcd2",
+          "direction": "left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:left",
+          "file": "content/art/hd2d/characters/otto/walk/left/frame_003.png",
+          "package_file": "walk/left/frame_003.png",
+          "sha256": "6dc1e15ffdc5a98e11e822a08d8a7ab21e40639750d56f23c648ffae9dd00387",
+          "direction": "left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:left",
+          "file": "content/art/hd2d/characters/otto/walk/left/frame_004.png",
+          "package_file": "walk/left/frame_004.png",
+          "sha256": "e2d59bee9dc34125971370641d04559087fb7e1cbbe40ae5a44f53741e72db6e",
+          "direction": "left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:left",
+          "file": "content/art/hd2d/characters/otto/walk/left/frame_005.png",
+          "package_file": "walk/left/frame_005.png",
+          "sha256": "a8d45a7b236ba407d9d587621b848b1b746406122f4f6e8fcb4f45440899e3b5",
+          "direction": "left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:left",
+          "file": "content/art/hd2d/characters/otto/walk/left/frame_006.png",
+          "package_file": "walk/left/frame_006.png",
+          "sha256": "643679e04cef3d8a1673ed704e0cde0435e65faf144378c12c3c744a6b341dd9",
+          "direction": "left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:left",
+          "file": "content/art/hd2d/characters/otto/walk/left/frame_007.png",
+          "package_file": "walk/left/frame_007.png",
+          "sha256": "dd6af2123732cc08bce15648a63cdb1c035251d017d559a7afea5bb3a2de5f87",
+          "direction": "left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:left",
+          "file": "content/art/hd2d/characters/otto/walk/left/frame_008.png",
+          "package_file": "walk/left/frame_008.png",
+          "sha256": "31e478d61529785bc58f2d61befd839aaf153c61adb0e9fc66967ca339135a85",
+          "direction": "left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:left",
+          "file": "content/art/hd2d/characters/otto/walk/left/frame_009.png",
+          "package_file": "walk/left/frame_009.png",
+          "sha256": "e16c34531e2fef1a301d1509d663b3ba5bb916ea14c77bcde85e15241577df79",
+          "direction": "left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:left",
+          "file": "content/art/hd2d/characters/otto/walk/left/frame_010.png",
+          "package_file": "walk/left/frame_010.png",
+          "sha256": "c30667b91b5ae97588d6579a40d109939b644dbe9cbe295740d8e4aa2f5b2d8b",
+          "direction": "left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:left",
+          "file": "content/art/hd2d/characters/otto/walk/left/frame_011.png",
+          "package_file": "walk/left/frame_011.png",
+          "sha256": "f8295f183f3d7180737810e95f35e7212b8cdf07af2c6226fb0e4db66e71ecab",
+          "direction": "left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_left",
+          "file": "content/art/hd2d/characters/otto/walk/up_left/frame_000.png",
+          "package_file": "walk/up_left/frame_000.png",
+          "sha256": "0e2d1f6a54ec813e1e9b8aa76d46922448e29ce919fe130eb66df240c89f2967",
+          "direction": "up_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_left",
+          "file": "content/art/hd2d/characters/otto/walk/up_left/frame_001.png",
+          "package_file": "walk/up_left/frame_001.png",
+          "sha256": "0938580cdff1894afcdea870f5148f33682f013fee61825350682bc596b93f6a",
+          "direction": "up_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_left",
+          "file": "content/art/hd2d/characters/otto/walk/up_left/frame_002.png",
+          "package_file": "walk/up_left/frame_002.png",
+          "sha256": "34a9b9662486d1bb10f61d0fe3ae5d16425d0fc227d3c091874f2227d2dfaab0",
+          "direction": "up_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_left",
+          "file": "content/art/hd2d/characters/otto/walk/up_left/frame_003.png",
+          "package_file": "walk/up_left/frame_003.png",
+          "sha256": "d590fb54f2a703d3a47795b7841d26a1597cc234b77fb4618222879de2764eb7",
+          "direction": "up_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_left",
+          "file": "content/art/hd2d/characters/otto/walk/up_left/frame_004.png",
+          "package_file": "walk/up_left/frame_004.png",
+          "sha256": "d2172d66bd6547d4800692060f152b435ab3643ed9a2b835101c8ba57c90d121",
+          "direction": "up_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_left",
+          "file": "content/art/hd2d/characters/otto/walk/up_left/frame_005.png",
+          "package_file": "walk/up_left/frame_005.png",
+          "sha256": "558c8e054a438bb6e92388d8cca9d0eb84f20c87de565b7ab73bec27df07b4b6",
+          "direction": "up_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_left",
+          "file": "content/art/hd2d/characters/otto/walk/up_left/frame_006.png",
+          "package_file": "walk/up_left/frame_006.png",
+          "sha256": "a5bd96b19477d1b3476ef230c4ba6bcc008d38e9d94e4d67e1ecc2c779e68755",
+          "direction": "up_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_left",
+          "file": "content/art/hd2d/characters/otto/walk/up_left/frame_007.png",
+          "package_file": "walk/up_left/frame_007.png",
+          "sha256": "56dd454d0b7a483d74506a8c9419cc238887e27e59acd1237c10f2a46fb2fac6",
+          "direction": "up_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_left",
+          "file": "content/art/hd2d/characters/otto/walk/up_left/frame_008.png",
+          "package_file": "walk/up_left/frame_008.png",
+          "sha256": "97f157261eaab464d25b60598906dde33ea5f64e93e250a2b7d1a3614fc3b5b1",
+          "direction": "up_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_left",
+          "file": "content/art/hd2d/characters/otto/walk/up_left/frame_009.png",
+          "package_file": "walk/up_left/frame_009.png",
+          "sha256": "68760a29c612aec607c0a81e1b32aa8705093a0ba3e81e0e6dfb7706c601b803",
+          "direction": "up_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_left",
+          "file": "content/art/hd2d/characters/otto/walk/up_left/frame_010.png",
+          "package_file": "walk/up_left/frame_010.png",
+          "sha256": "eba79eb4600a9d3c38328628b81bdfd14601be7163761e81783b5fef99336fa4",
+          "direction": "up_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:walk:up_left",
+          "file": "content/art/hd2d/characters/otto/walk/up_left/frame_011.png",
+          "package_file": "walk/up_left/frame_011.png",
+          "sha256": "ed504b24100b5c5a95483df55d949878e7c5fee036b81b1ecf6c334b889a01b8",
+          "direction": "up_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        }
+      ]
+    },
+    "run": {
+      "frames_per_direction": 12,
+      "frame_count": 96,
+      "hold": false,
+      "loop": "repeat",
+      "playback_driver": "distance (gait.motion_drive); fixed fps fallback; restart at frame 0 on turn",
+      "timing_by_direction": {
+        "up": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "up_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "down_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "down": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "down_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "up_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        }
+      },
+      "directions": [
+        {
+          "asset_key": "original:person:2:run:up",
+          "file": "content/art/hd2d/characters/otto/run/up/frame_000.png",
+          "package_file": "run/up/frame_000.png",
+          "sha256": "0506f6694494fbcf57d23c45256e8d971a8323b6e0d7baf1d08450eb30f363d0",
+          "direction": "up",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up",
+          "file": "content/art/hd2d/characters/otto/run/up/frame_001.png",
+          "package_file": "run/up/frame_001.png",
+          "sha256": "e8e10869e9a2d59a20daa78ac84088d3ae4d84ff9ef40cc756c10003b38b0d23",
+          "direction": "up",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up",
+          "file": "content/art/hd2d/characters/otto/run/up/frame_002.png",
+          "package_file": "run/up/frame_002.png",
+          "sha256": "45db88dba85f6fc64dca57e945770ad23497e8a707577989fde24422bf4e4eaa",
+          "direction": "up",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up",
+          "file": "content/art/hd2d/characters/otto/run/up/frame_003.png",
+          "package_file": "run/up/frame_003.png",
+          "sha256": "1f9f88d8116308fe194dad6aa03e15fa3f1c63e3dfa79722f1bab926bcbe2faf",
+          "direction": "up",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up",
+          "file": "content/art/hd2d/characters/otto/run/up/frame_004.png",
+          "package_file": "run/up/frame_004.png",
+          "sha256": "cbe78d1035a9bc8f0c0e3c3aabd4cb51645ca9fd5fb0881efb408a05c09a54ed",
+          "direction": "up",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up",
+          "file": "content/art/hd2d/characters/otto/run/up/frame_005.png",
+          "package_file": "run/up/frame_005.png",
+          "sha256": "9a176f250199fa9d5f5c7cd11d0895895a4e96611f3d101b41c3768f84aa4eee",
+          "direction": "up",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up",
+          "file": "content/art/hd2d/characters/otto/run/up/frame_006.png",
+          "package_file": "run/up/frame_006.png",
+          "sha256": "1f1f5433e95679d20599faa4c775500af7a0a090f4582f0617a3a173889ff7b3",
+          "direction": "up",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up",
+          "file": "content/art/hd2d/characters/otto/run/up/frame_007.png",
+          "package_file": "run/up/frame_007.png",
+          "sha256": "96ed85dd219d7c012be9baef6cd18c50365732778fd07b9edb49b9331f2390c8",
+          "direction": "up",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up",
+          "file": "content/art/hd2d/characters/otto/run/up/frame_008.png",
+          "package_file": "run/up/frame_008.png",
+          "sha256": "bc0409651fa68a1dc3badec0196e8def85332f6d7e344725349b5efa02ad7de9",
+          "direction": "up",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up",
+          "file": "content/art/hd2d/characters/otto/run/up/frame_009.png",
+          "package_file": "run/up/frame_009.png",
+          "sha256": "bd975142dd6c071bb6020d65aad24754a19a1a2765d27defbaeadcc5f07dd6a5",
+          "direction": "up",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up",
+          "file": "content/art/hd2d/characters/otto/run/up/frame_010.png",
+          "package_file": "run/up/frame_010.png",
+          "sha256": "8faad7081d633e2d3573b102becea131b6929245e103494236eba01a2d8fc8fb",
+          "direction": "up",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up",
+          "file": "content/art/hd2d/characters/otto/run/up/frame_011.png",
+          "package_file": "run/up/frame_011.png",
+          "sha256": "32346b04d1707e157e4a2f68b609f9273e50fb9b92a2182ab56e2bdabf524f15",
+          "direction": "up",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_right",
+          "file": "content/art/hd2d/characters/otto/run/up_right/frame_000.png",
+          "package_file": "run/up_right/frame_000.png",
+          "sha256": "28a29c28ef5fd3785d60002a3dd90781c6f3719f7c1646ce36562e7e8816b191",
+          "direction": "up_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_right",
+          "file": "content/art/hd2d/characters/otto/run/up_right/frame_001.png",
+          "package_file": "run/up_right/frame_001.png",
+          "sha256": "48ae092f895d0046a740ef977bd6fffc7a27a2cd55420242698d68694c1339c4",
+          "direction": "up_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_right",
+          "file": "content/art/hd2d/characters/otto/run/up_right/frame_002.png",
+          "package_file": "run/up_right/frame_002.png",
+          "sha256": "67477f4551788a821882dc2ad8f58ead15ae01d20537127884f6844e5768d988",
+          "direction": "up_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_right",
+          "file": "content/art/hd2d/characters/otto/run/up_right/frame_003.png",
+          "package_file": "run/up_right/frame_003.png",
+          "sha256": "2bf69588ce49915320bf813a68e2ef9018b3aa22cd05a0dc8fa0e286dfc37282",
+          "direction": "up_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_right",
+          "file": "content/art/hd2d/characters/otto/run/up_right/frame_004.png",
+          "package_file": "run/up_right/frame_004.png",
+          "sha256": "efbb910e146ace214b896100a82e0e0f53ddb130c44cb08fc7b057cbf38e453a",
+          "direction": "up_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_right",
+          "file": "content/art/hd2d/characters/otto/run/up_right/frame_005.png",
+          "package_file": "run/up_right/frame_005.png",
+          "sha256": "1449df40b007f38be2dee7148f81a547b76b9b1c09e91a69a94228d8f46a1b6f",
+          "direction": "up_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_right",
+          "file": "content/art/hd2d/characters/otto/run/up_right/frame_006.png",
+          "package_file": "run/up_right/frame_006.png",
+          "sha256": "7b5f801c20af5f0ae29e6644bff0172dbdecbc2b79b331cec4442b68b804700d",
+          "direction": "up_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_right",
+          "file": "content/art/hd2d/characters/otto/run/up_right/frame_007.png",
+          "package_file": "run/up_right/frame_007.png",
+          "sha256": "1ef6dfaefb523e3088decefd63a9cf61435c524181fe2175855e468748a3b71c",
+          "direction": "up_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_right",
+          "file": "content/art/hd2d/characters/otto/run/up_right/frame_008.png",
+          "package_file": "run/up_right/frame_008.png",
+          "sha256": "954e0375d5aa9a9d43ce550a82c039791f964d0b8fa15e36f75ae12424ad0a89",
+          "direction": "up_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_right",
+          "file": "content/art/hd2d/characters/otto/run/up_right/frame_009.png",
+          "package_file": "run/up_right/frame_009.png",
+          "sha256": "3cb1e5ac4c327fc882bd9a4395a9b2483127af33bba45010c26b097c332953ce",
+          "direction": "up_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_right",
+          "file": "content/art/hd2d/characters/otto/run/up_right/frame_010.png",
+          "package_file": "run/up_right/frame_010.png",
+          "sha256": "3003ca5efb635976a845ddc2ddfa4c017493b69ece0d9983f445fd17e3318805",
+          "direction": "up_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_right",
+          "file": "content/art/hd2d/characters/otto/run/up_right/frame_011.png",
+          "package_file": "run/up_right/frame_011.png",
+          "sha256": "1395877c74310ee06c595fddd4fa81e2cc54df9010efd1da8ca93bdbdbfce1a0",
+          "direction": "up_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:right",
+          "file": "content/art/hd2d/characters/otto/run/right/frame_000.png",
+          "package_file": "run/right/frame_000.png",
+          "sha256": "2210bb72d7881cc24c06ea865564c4bee91da07b8e56cb52665b69ef6534c4fd",
+          "direction": "right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:right",
+          "file": "content/art/hd2d/characters/otto/run/right/frame_001.png",
+          "package_file": "run/right/frame_001.png",
+          "sha256": "ea8ecf5cbdb6f5209c9b196d634bcf1fc97085ea9f421e6ad0fc49443ac92698",
+          "direction": "right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:right",
+          "file": "content/art/hd2d/characters/otto/run/right/frame_002.png",
+          "package_file": "run/right/frame_002.png",
+          "sha256": "e555c5e31113b50bb66c570f3ca1dd9fea754a1c731e3b4d74d797b458afa6ac",
+          "direction": "right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:right",
+          "file": "content/art/hd2d/characters/otto/run/right/frame_003.png",
+          "package_file": "run/right/frame_003.png",
+          "sha256": "fda7113a9031361aeba569db744ef573c9ddaa2862eb6ca225d747488f7c9ea4",
+          "direction": "right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:right",
+          "file": "content/art/hd2d/characters/otto/run/right/frame_004.png",
+          "package_file": "run/right/frame_004.png",
+          "sha256": "da5a4a7a0940277b7b71dba6e7732b30a526d548d7a7d2eadd351c1bd7c4c0dd",
+          "direction": "right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:right",
+          "file": "content/art/hd2d/characters/otto/run/right/frame_005.png",
+          "package_file": "run/right/frame_005.png",
+          "sha256": "c177fc1831115f57820ce8368263bbee8d9266b41d359eddb47dfbc4a54ce45c",
+          "direction": "right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:right",
+          "file": "content/art/hd2d/characters/otto/run/right/frame_006.png",
+          "package_file": "run/right/frame_006.png",
+          "sha256": "614e99754fdcd4ff157713d7317dedad1d6d2c632f9f5fb4246ba389772a9fee",
+          "direction": "right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:right",
+          "file": "content/art/hd2d/characters/otto/run/right/frame_007.png",
+          "package_file": "run/right/frame_007.png",
+          "sha256": "f1711253ec3608b6b1ba7d4963baabb6b0602fe8d8ea41ff88c4054ce6741068",
+          "direction": "right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:right",
+          "file": "content/art/hd2d/characters/otto/run/right/frame_008.png",
+          "package_file": "run/right/frame_008.png",
+          "sha256": "a7e56456e25748011feeda70f3e83eeb43e9feef67b4834292d00d5705e78953",
+          "direction": "right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:right",
+          "file": "content/art/hd2d/characters/otto/run/right/frame_009.png",
+          "package_file": "run/right/frame_009.png",
+          "sha256": "9b1b13617e3606e170bb28662a97c9f1161c34eefaff92bf28517fbbd0734c0c",
+          "direction": "right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:right",
+          "file": "content/art/hd2d/characters/otto/run/right/frame_010.png",
+          "package_file": "run/right/frame_010.png",
+          "sha256": "a147e441cbc1778721e90e37f04db9a8a34035218181b1583128e9ae4a62983c",
+          "direction": "right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:right",
+          "file": "content/art/hd2d/characters/otto/run/right/frame_011.png",
+          "package_file": "run/right/frame_011.png",
+          "sha256": "b487a7c826b095a4eca009dbf1f658fd57a232ae11b837c8ef6411eab33a7643",
+          "direction": "right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_right",
+          "file": "content/art/hd2d/characters/otto/run/down_right/frame_000.png",
+          "package_file": "run/down_right/frame_000.png",
+          "sha256": "48753e1167059a7b61b4b1a07a47e476f95c6f834b71f313935e8bf5ff0d34b2",
+          "direction": "down_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_right",
+          "file": "content/art/hd2d/characters/otto/run/down_right/frame_001.png",
+          "package_file": "run/down_right/frame_001.png",
+          "sha256": "d011caf7085fa4c089a8bdaefb6410baad1822916006c2f76c5c038936820dd7",
+          "direction": "down_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_right",
+          "file": "content/art/hd2d/characters/otto/run/down_right/frame_002.png",
+          "package_file": "run/down_right/frame_002.png",
+          "sha256": "90783ee822d6fb16a8a9bf82660d6de613c2dd1e556dc1959c9ae428bf0b664a",
+          "direction": "down_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_right",
+          "file": "content/art/hd2d/characters/otto/run/down_right/frame_003.png",
+          "package_file": "run/down_right/frame_003.png",
+          "sha256": "bb1dca001e8f607376b2575f4994604ec8fb7e7651ad93390c6c1c75c9b0606c",
+          "direction": "down_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_right",
+          "file": "content/art/hd2d/characters/otto/run/down_right/frame_004.png",
+          "package_file": "run/down_right/frame_004.png",
+          "sha256": "3aabd54660dbcda299ee529a5aa735a2557f89ef96a931c4950519f3b93ddfd0",
+          "direction": "down_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_right",
+          "file": "content/art/hd2d/characters/otto/run/down_right/frame_005.png",
+          "package_file": "run/down_right/frame_005.png",
+          "sha256": "6b3cae2b9e01e9caeb8dfe6277d13fb68e046b20f884c6c66defe82fa911aba7",
+          "direction": "down_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_right",
+          "file": "content/art/hd2d/characters/otto/run/down_right/frame_006.png",
+          "package_file": "run/down_right/frame_006.png",
+          "sha256": "27c391e4ef4ed53c0b50b574b28f654881e3ad78da7d3a2837bb59d60aea03bd",
+          "direction": "down_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_right",
+          "file": "content/art/hd2d/characters/otto/run/down_right/frame_007.png",
+          "package_file": "run/down_right/frame_007.png",
+          "sha256": "8266819afa4f6b70c5bd63bd79e97436ea4e76c44b4189dcf20140fc69c348a9",
+          "direction": "down_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_right",
+          "file": "content/art/hd2d/characters/otto/run/down_right/frame_008.png",
+          "package_file": "run/down_right/frame_008.png",
+          "sha256": "265b84b0ae090859a861d8cbe66d17a65bc5804fddddddbc46e4b3ac2f8f2b2b",
+          "direction": "down_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_right",
+          "file": "content/art/hd2d/characters/otto/run/down_right/frame_009.png",
+          "package_file": "run/down_right/frame_009.png",
+          "sha256": "45ca6409dfcc1e014eb1afe1d04f66f2a7747385b5a7d9489e40442cec52539f",
+          "direction": "down_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_right",
+          "file": "content/art/hd2d/characters/otto/run/down_right/frame_010.png",
+          "package_file": "run/down_right/frame_010.png",
+          "sha256": "21ef84f083adf612ec7408c2de2e54053e6d4fb9c39965d3588b84725729eaa4",
+          "direction": "down_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_right",
+          "file": "content/art/hd2d/characters/otto/run/down_right/frame_011.png",
+          "package_file": "run/down_right/frame_011.png",
+          "sha256": "ecec940cf5f5e0fd907af83bef8653b5ffb5b7e4b92942d5713ce769df3db8fa",
+          "direction": "down_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down",
+          "file": "content/art/hd2d/characters/otto/run/down/frame_000.png",
+          "package_file": "run/down/frame_000.png",
+          "sha256": "79c309f88d5de914c5ab308394a139f25a09c9e93d30e0a7854c2da5b4978496",
+          "direction": "down",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down",
+          "file": "content/art/hd2d/characters/otto/run/down/frame_001.png",
+          "package_file": "run/down/frame_001.png",
+          "sha256": "19d5ef27a32cd5ae71fb3c82a010ad90f777477df5b37bc445c2a0091eeb15c8",
+          "direction": "down",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down",
+          "file": "content/art/hd2d/characters/otto/run/down/frame_002.png",
+          "package_file": "run/down/frame_002.png",
+          "sha256": "8eaa1cae84733d64b18677546707aeddab4f58d36f8892122d672bf78c667ff9",
+          "direction": "down",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down",
+          "file": "content/art/hd2d/characters/otto/run/down/frame_003.png",
+          "package_file": "run/down/frame_003.png",
+          "sha256": "4a5f8aec9a9447fae75dc1a37b83d7eb9fa5729d03ee15f80add1dc00580049d",
+          "direction": "down",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down",
+          "file": "content/art/hd2d/characters/otto/run/down/frame_004.png",
+          "package_file": "run/down/frame_004.png",
+          "sha256": "7014e42b14b6a3eda7719b2813dda9d6f8ee9957091331a0d5a2cff2b4b95799",
+          "direction": "down",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down",
+          "file": "content/art/hd2d/characters/otto/run/down/frame_005.png",
+          "package_file": "run/down/frame_005.png",
+          "sha256": "a2e0f8ae419dd065810528bf6e32e647cca9bc26f6da1cc6d4c16cc03302e29b",
+          "direction": "down",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down",
+          "file": "content/art/hd2d/characters/otto/run/down/frame_006.png",
+          "package_file": "run/down/frame_006.png",
+          "sha256": "d7ec1fc73fbe208deafb348312e54535d8954bd70b884e520a05bdfdbb216ecc",
+          "direction": "down",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down",
+          "file": "content/art/hd2d/characters/otto/run/down/frame_007.png",
+          "package_file": "run/down/frame_007.png",
+          "sha256": "2d2b5d01b973cf4c0852f532a7ed0552eadfeb7d23b5946b9c0ef5f5b7b18d30",
+          "direction": "down",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down",
+          "file": "content/art/hd2d/characters/otto/run/down/frame_008.png",
+          "package_file": "run/down/frame_008.png",
+          "sha256": "cc479b284a1a4257d67b4938c6a5d9d7168f9c4e46ab48bd8edd48c64d183715",
+          "direction": "down",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down",
+          "file": "content/art/hd2d/characters/otto/run/down/frame_009.png",
+          "package_file": "run/down/frame_009.png",
+          "sha256": "e04670962bdf1accc235e3310b7aa5d512cd625cd99e47cb1dd8a407c32a862a",
+          "direction": "down",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down",
+          "file": "content/art/hd2d/characters/otto/run/down/frame_010.png",
+          "package_file": "run/down/frame_010.png",
+          "sha256": "31af30a43cbf155f5dadf68c5d53bd83d9bc3f5309a1192c7e5ad04274cf19df",
+          "direction": "down",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down",
+          "file": "content/art/hd2d/characters/otto/run/down/frame_011.png",
+          "package_file": "run/down/frame_011.png",
+          "sha256": "599a4ae8e4853b7ca87b7fb06ac54e7066c90b2c2dd7dc774e29d3d2d8d5e9d8",
+          "direction": "down",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_left",
+          "file": "content/art/hd2d/characters/otto/run/down_left/frame_000.png",
+          "package_file": "run/down_left/frame_000.png",
+          "sha256": "596856039bd0a4ae9b3e86b7f8e99d748c88cecebe050636d74667b2bc52fefc",
+          "direction": "down_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_left",
+          "file": "content/art/hd2d/characters/otto/run/down_left/frame_001.png",
+          "package_file": "run/down_left/frame_001.png",
+          "sha256": "9ebb5d08888b936aef6c227bcfa8d4270c8a29580473b2fde8de72e090f184cb",
+          "direction": "down_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_left",
+          "file": "content/art/hd2d/characters/otto/run/down_left/frame_002.png",
+          "package_file": "run/down_left/frame_002.png",
+          "sha256": "578ee3016d1240556f36cc063258c848e3c1dcd1a62eb89b9218fe5297956750",
+          "direction": "down_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_left",
+          "file": "content/art/hd2d/characters/otto/run/down_left/frame_003.png",
+          "package_file": "run/down_left/frame_003.png",
+          "sha256": "f70d4c6832f4d2ec50ff453ec3f7256080cf189dcb5fbfb7544e38059d428f5e",
+          "direction": "down_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_left",
+          "file": "content/art/hd2d/characters/otto/run/down_left/frame_004.png",
+          "package_file": "run/down_left/frame_004.png",
+          "sha256": "2b02efa64cb664bbe1a6481911030b63e1e14546880fd728e04818ea39b923a1",
+          "direction": "down_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_left",
+          "file": "content/art/hd2d/characters/otto/run/down_left/frame_005.png",
+          "package_file": "run/down_left/frame_005.png",
+          "sha256": "359b8ebb86a24e8479ae25b88adf4cb24ed8d44174de9455a41a35a82946de1f",
+          "direction": "down_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_left",
+          "file": "content/art/hd2d/characters/otto/run/down_left/frame_006.png",
+          "package_file": "run/down_left/frame_006.png",
+          "sha256": "3c597c1227e3580fb4b4f1d5f6f7f9aadef4a0134db865afbb63228c89f8f399",
+          "direction": "down_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_left",
+          "file": "content/art/hd2d/characters/otto/run/down_left/frame_007.png",
+          "package_file": "run/down_left/frame_007.png",
+          "sha256": "5bcf79519a48fa885e27838a08c5a6901bab0c41d7594d2f0f7de659f233dd14",
+          "direction": "down_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_left",
+          "file": "content/art/hd2d/characters/otto/run/down_left/frame_008.png",
+          "package_file": "run/down_left/frame_008.png",
+          "sha256": "4e117ffa4085fbf456315c856b948a6706266b5f7d62c6a25ea29dd8f3ef6912",
+          "direction": "down_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_left",
+          "file": "content/art/hd2d/characters/otto/run/down_left/frame_009.png",
+          "package_file": "run/down_left/frame_009.png",
+          "sha256": "19e4e899666be288c5d93b48cd94d3d97427042358c08641e6353a2ca0d3ed52",
+          "direction": "down_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_left",
+          "file": "content/art/hd2d/characters/otto/run/down_left/frame_010.png",
+          "package_file": "run/down_left/frame_010.png",
+          "sha256": "c4612b31c5e2608903511bc2d6993e3a89f3d361c69a35d1b18ea1a3663b9fbc",
+          "direction": "down_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:down_left",
+          "file": "content/art/hd2d/characters/otto/run/down_left/frame_011.png",
+          "package_file": "run/down_left/frame_011.png",
+          "sha256": "becade1ff18103a7219abc4e637b8e7c6b02ab6e4e5cf2746c6c0811b177852f",
+          "direction": "down_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:left",
+          "file": "content/art/hd2d/characters/otto/run/left/frame_000.png",
+          "package_file": "run/left/frame_000.png",
+          "sha256": "7cc31de3c445b49b161d77027cf811b0bf17a3f7190aa22286ecd0fc40d86a70",
+          "direction": "left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:left",
+          "file": "content/art/hd2d/characters/otto/run/left/frame_001.png",
+          "package_file": "run/left/frame_001.png",
+          "sha256": "a29a6a8930bfa5d118770034d88406acb16e4102e11644f1fc76bf0c86650756",
+          "direction": "left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:left",
+          "file": "content/art/hd2d/characters/otto/run/left/frame_002.png",
+          "package_file": "run/left/frame_002.png",
+          "sha256": "4549cfdf36a30fc65183f47d728d703887a71c6eb52bda66fbcabd31f2c8ff11",
+          "direction": "left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:left",
+          "file": "content/art/hd2d/characters/otto/run/left/frame_003.png",
+          "package_file": "run/left/frame_003.png",
+          "sha256": "b6ffcce9047a28dc72a2e467878d2d8cfa4826aad1a48d161552cd4dbe291a28",
+          "direction": "left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:left",
+          "file": "content/art/hd2d/characters/otto/run/left/frame_004.png",
+          "package_file": "run/left/frame_004.png",
+          "sha256": "920aaaad0c8f92deb952647d66e588f0719ac2c37065fb8ccc123203a8cc9944",
+          "direction": "left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:left",
+          "file": "content/art/hd2d/characters/otto/run/left/frame_005.png",
+          "package_file": "run/left/frame_005.png",
+          "sha256": "3e876f5aadf4f991b0b82e86b1b36b6705a1aa8fe7acb3bac63345c56d6e6f02",
+          "direction": "left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:left",
+          "file": "content/art/hd2d/characters/otto/run/left/frame_006.png",
+          "package_file": "run/left/frame_006.png",
+          "sha256": "b355b676896d73b760a47fbf229a9d1ff5d8d747eb7dc0a5c846a6cbd8521864",
+          "direction": "left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:left",
+          "file": "content/art/hd2d/characters/otto/run/left/frame_007.png",
+          "package_file": "run/left/frame_007.png",
+          "sha256": "4fc3090f7cb3e3daaf9f36a310e13b6c31122339d2686ba66fd074ce69ae8d59",
+          "direction": "left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:left",
+          "file": "content/art/hd2d/characters/otto/run/left/frame_008.png",
+          "package_file": "run/left/frame_008.png",
+          "sha256": "144aa379510769ca8d51367f0f11c9008ec61f9ff44786d975b8734819df942e",
+          "direction": "left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:left",
+          "file": "content/art/hd2d/characters/otto/run/left/frame_009.png",
+          "package_file": "run/left/frame_009.png",
+          "sha256": "dcf2c8187203a12a2c86942b8538b5178dfb007432b8df525f8f47c67120e80c",
+          "direction": "left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:left",
+          "file": "content/art/hd2d/characters/otto/run/left/frame_010.png",
+          "package_file": "run/left/frame_010.png",
+          "sha256": "229bd8c16c60d78f0cb517397873226052df1352972b0729f92cc3f168579d15",
+          "direction": "left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:left",
+          "file": "content/art/hd2d/characters/otto/run/left/frame_011.png",
+          "package_file": "run/left/frame_011.png",
+          "sha256": "f207f3d0c0bd7fb30a3299c9415e97bf35348d18323bea5fad3acbb62656d836",
+          "direction": "left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_left",
+          "file": "content/art/hd2d/characters/otto/run/up_left/frame_000.png",
+          "package_file": "run/up_left/frame_000.png",
+          "sha256": "58fe0c0e588962dbf47039a54ad4219ccf914d37f69c5fc88fbf78cde7301ccc",
+          "direction": "up_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_left",
+          "file": "content/art/hd2d/characters/otto/run/up_left/frame_001.png",
+          "package_file": "run/up_left/frame_001.png",
+          "sha256": "bad70f787cb0afc54ffe48cffc90903db315a383e5c3b4ebb00a9cc5dc03fc7a",
+          "direction": "up_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_left",
+          "file": "content/art/hd2d/characters/otto/run/up_left/frame_002.png",
+          "package_file": "run/up_left/frame_002.png",
+          "sha256": "786396ee6e626b176c00c5bf16116e3fefa26cf861dc5132b17423fc13378ab4",
+          "direction": "up_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_left",
+          "file": "content/art/hd2d/characters/otto/run/up_left/frame_003.png",
+          "package_file": "run/up_left/frame_003.png",
+          "sha256": "68a25c4e06dabbe7e167f104f746ba02aaade5b57f2d7e338990dafb31ec75e5",
+          "direction": "up_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_left",
+          "file": "content/art/hd2d/characters/otto/run/up_left/frame_004.png",
+          "package_file": "run/up_left/frame_004.png",
+          "sha256": "99da18da021b5d05ed42b904c982243a03377182d294ee7a5d4c1b920cd4aef7",
+          "direction": "up_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_left",
+          "file": "content/art/hd2d/characters/otto/run/up_left/frame_005.png",
+          "package_file": "run/up_left/frame_005.png",
+          "sha256": "93424dfdade91dd0270fdbb6247c7d9a63bf08784b234b350645631970a4003a",
+          "direction": "up_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_left",
+          "file": "content/art/hd2d/characters/otto/run/up_left/frame_006.png",
+          "package_file": "run/up_left/frame_006.png",
+          "sha256": "b9f0229db3375ac349d4f5d655465e61182887fee7c4fd55120289c546eecb1d",
+          "direction": "up_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_left",
+          "file": "content/art/hd2d/characters/otto/run/up_left/frame_007.png",
+          "package_file": "run/up_left/frame_007.png",
+          "sha256": "2ac8369ecd3c6f44893a05edd6109e3b306eb7c9f58840dd41113321856a427d",
+          "direction": "up_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_left",
+          "file": "content/art/hd2d/characters/otto/run/up_left/frame_008.png",
+          "package_file": "run/up_left/frame_008.png",
+          "sha256": "549758cbfb94c93af32e247ef7d301f796442dba932d39f6b1a2f115ce1cb950",
+          "direction": "up_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_left",
+          "file": "content/art/hd2d/characters/otto/run/up_left/frame_009.png",
+          "package_file": "run/up_left/frame_009.png",
+          "sha256": "357d3f80e7bccd3154bfc947fa13d7f74e2e567709605153a3b97327aeb2d9e4",
+          "direction": "up_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_left",
+          "file": "content/art/hd2d/characters/otto/run/up_left/frame_010.png",
+          "package_file": "run/up_left/frame_010.png",
+          "sha256": "84be0b890e57b4238c0d2ae27cce09e19e8f4407645d424f714d40735be1842c",
+          "direction": "up_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:2:run:up_left",
+          "file": "content/art/hd2d/characters/otto/run/up_left/frame_011.png",
+          "package_file": "run/up_left/frame_011.png",
+          "sha256": "3e8c936cc11ee7b579a776d04d9d2a14a7200232761467867e2d15a35e07f285",
+          "direction": "up_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        }
+      ]
+    }
+  },
+  "frame_count": 200,
+  "state_counts": {
+    "idle": 8,
+    "walk": 96,
+    "run": 96
+  },
+  "source_set_manifest": {
+    "file": "art_source/characters/20261016_revision/five_character_batch/otto/revision_20261017_r3_cadence/review_v1/set_manifest.json",
+    "sha256": "b9484100c0a401d2e7adeafdc641cbd7a85e8546be5d8cde7c7bc2d3502589a6",
+    "schema": "groups"
+  },
+  "acceptance_status": "technical_candidate_visual_pending",
+  "user_visual_acceptance": false,
+  "strict_contact_numeric_pass": null,
+  "exceptions": [
+    "真实物理承重身份仍 unknown；设计鞋点数值通过不代替视觉验收",
+    "目标 D40/D64 属于可行集，不是最小漂移最优值；固定末帧最优 D69/71 并列"
+  ],
+  "source_acceptance_record": {
+    "review_comment_id": 6229645771,
+    "decision_comment_id": 6229643311,
+    "issue_number": 151,
+    "meaning": "仅授权奥托步频返工；本次新帧尚未用户视觉验收"
+  },
+  "source_review_status": "independent_technical_pass_claude_and_user_visual_pending",
+  "source_readback_audit": "art_source/characters/20261016_revision/five_character_batch/otto/revision_20261017_r3_cadence/publication/runtime_readback.json",
+  "source_final_visual_acceptance": false,
+  "generated_calls": 2,
+  "image_transformations": 0,
+  "engineering_defaults": {
+    "walk_pixels_per_second": 128,
+    "run_pixels_per_second": 256,
+    "changes_rules": false
+  },
+  "prior_runtime_snapshot": "art_source/characters/20261016_revision/five_character_batch/otto/revision_20261017_r3_cadence/publication/prior_runtime_manifest.json",
+  "compatibility": "states.<state>.directions flattened frame records retained; idle asset_keys unchanged; movement key adds frame index",
+  "revision_44deg": {
+    "source": "art/npc-h3-walk bed505831 art_source/hd2d/npc/h3_walk/heroes/otto/out",
+    "note": "idle 与 walk 换成 44° H3 新帧，四向各自生成不镜像；walk 的每循环像素与 frame_weights 取美术清单。run 未换（城市视图不用 run）。新帧不在 palette.json 共享色板内。"
+  },
+  "downscale": {
+    "from_pixels_per_meter": 64,
+    "from_canvas": [
+      128,
+      128
+    ],
+    "method": "2×2 预乘 alpha 面积平均（四格至少两格不透明）+ 量化回原帧颜色 + 按 outline 色重画 1 像素 8 邻域内描边 + 四周 1 像素透明边（tools/hd2d/halve_city_sprites.py）"
+  },
+  "gait": {
+    "facing_side_bias": 0.35,
+    "run_min_speed_mps": 3.0,
+    "settle_transition_s": 0.08,
+    "motion_drive": true,
+    "eight_directions": true
+  },
+  "run_d_route": {
+    "source": "nk2-art-packs/wip/walk_trial/deliver/D_skel/otto",
+    "decision": "用户 2026-11-25 看实机录像“可以，定稿”",
+    "note": "run 12 帧 1.92 米/循环，transition_frames [2,8]；上身取待机原像素，臂与腿按共用步态表重画；待机北、西北换新头；11-25：正北正南摆臂加大（走 6、跑 9 像素）"
+  },
+  "walk_d_route": {
+    "source": "nk2-art-packs/wip/walk_trial/deliver/D_skel/otto",
+    "decision": "用户 2026-11-25 看实机录像“可以，定稿”",
+    "note": "walk 12 帧 0.8 米/循环，transition_frames [3,9]；北向前摆手放低；11-25：正北正南摆臂加大（走 6、跑 9 像素）"
+  }
+}

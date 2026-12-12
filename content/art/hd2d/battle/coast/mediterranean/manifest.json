@@ -1,0 +1,331 @@
+{
+  "spec": "docs/art/hd2d-battle-coast-paintings.md",
+  "path_basis": "manifest_directory",
+  "biome": "mediterranean",
+  "assets": {
+    "east_v1": {
+      "id": "hd2d:battle:coast:mediterranean:east:v1",
+      "direction": "east",
+      "variant": "v1",
+      "file": "east_v1.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "9fdf9183fbc3e06892cf1b49d2f3e8cd964c84e0829f8bd17ebe640a50d53b1a",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_mediterranean_east_bv1_a_s21600.png",
+        "sha256": "48e5b99fb8efa887e247ba03d73f3f7de8c16596937fa2251e234c2929fbd614",
+        "seed": 21600,
+        "guide": "art_source/hd2d/battle_coast/guides/mediterranean_east_bv1_oblique.png",
+        "style_reference": "art_source/hd2d/battle_coast/refs/ref_mockup_r4_town.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "east_v2": {
+      "id": "hd2d:battle:coast:mediterranean:east:v2",
+      "direction": "east",
+      "variant": "v2",
+      "file": "east_v2.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "d878cffd879519cb5d73a9f9493efe53d23db13ea6142d22a17d535ebc5e7a10",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_mediterranean_east_bv2_a_s21602.png",
+        "sha256": "2d32d5728e937cdccf5915b5c47baf617fb05c9098c730889ac1d53d40ec5ef7",
+        "seed": 21602,
+        "guide": "art_source/hd2d/battle_coast/guides/mediterranean_east_bv2_oblique.png",
+        "style_reference": "art_source/hd2d/battle_coast/refs/ref_mockup_r4_town.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "east_v3": {
+      "id": "hd2d:battle:coast:mediterranean:east:v3",
+      "direction": "east",
+      "variant": "v3",
+      "file": "east_v3.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "bddd5306070d0ab13d9fd4e12bf71f371be30ec9f401c5cd04f969044ae7dd39",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 384,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_mediterranean_east_bv3_r2_a_s21624.png",
+        "sha256": "cab4bf5d4fb6d20c40ea15cb45ae94b932c53cd37d7d4b7c0f5e8fef9fe1af39",
+        "seed": 21624,
+        "guide": "art_source/hd2d/battle_coast/guides/mediterranean_east_bv3_oblique.png",
+        "style_reference": "art_source/hd2d/battle_coast/refs/ref_mockup_r4_town.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "north_v1": {
+      "id": "hd2d:battle:coast:mediterranean:north:v1",
+      "direction": "north",
+      "variant": "v1",
+      "file": "north_v1.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "a23c7fc8dce660fa702f55b31fe7c4af18cbf4acbd65f031d3ade6b08da8524c",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_mediterranean_north_bv1_a_s21612.png",
+        "sha256": "862e7d27cba21c3227c3cd19a9af7029f20ddf1864642a41c2d345b8ab088dd0",
+        "seed": 21612,
+        "guide": "art_source/hd2d/battle_coast/guides/mediterranean_north_bv1_oblique.png",
+        "style_reference": "art_source/hd2d/battle_coast/refs/ref_mockup_r4_town.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "north_v2": {
+      "id": "hd2d:battle:coast:mediterranean:north:v2",
+      "direction": "north",
+      "variant": "v2",
+      "file": "north_v2.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "e13ec39db6b7a2f766d71769b6b1c1c25481d6353db701c725cf94cae465d017",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_mediterranean_north_bv2_b_s21615.png",
+        "sha256": "c71692bbedc4dcc0a6850e20fbde62d9416f2c12346df5cb48b895fa606cc4f0",
+        "seed": 21615,
+        "guide": "art_source/hd2d/battle_coast/guides/mediterranean_north_bv2_oblique.png",
+        "style_reference": "art_source/hd2d/battle_coast/refs/ref_mockup_r4_town.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "north_v3": {
+      "id": "hd2d:battle:coast:mediterranean:north:v3",
+      "direction": "north",
+      "variant": "v3",
+      "file": "north_v3.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "ff24047a829204489cd29f4c9e5dea57e50d6cf6ddabf297c1f694ef6085d891",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 900,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_mediterranean_north_bv3_r2_a_s21628.png",
+        "sha256": "c1eaab90d21d7b8737883f5d39c4d6c2b4c7d6afd1420ef43f5032b02e7920a8",
+        "seed": 21628,
+        "guide": "art_source/hd2d/battle_coast/guides/mediterranean_north_bv3_oblique.png",
+        "style_reference": "art_source/hd2d/battle_coast/refs/ref_mockup_r4_town.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v1": {
+      "id": "hd2d:battle:coast:mediterranean:south:v1",
+      "direction": "south",
+      "variant": "v1",
+      "file": "south_v1.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "d0eb6070cae183960240a7da1013892568e59b6dcdda2cd58e6a42b6d88696d2",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_mediterranean_south_bv1_b_s21619.png",
+        "sha256": "c73aaec04c1e2b56eaf6a9e691adf22c4772595274c527e6dae514f43bc3cce0",
+        "seed": 21619,
+        "guide": "art_source/hd2d/battle_coast/guides/mediterranean_south_bv1_oblique.png",
+        "style_reference": "art_source/hd2d/battle_coast/refs/ref_mockup_r4_town.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v2": {
+      "id": "hd2d:battle:coast:mediterranean:south:v2",
+      "direction": "south",
+      "variant": "v2",
+      "file": "south_v2.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "783fa318ef7b549b63c6b4ad59f01dd0c426c3f20e7410710f5dad5f0443ff92",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_mediterranean_south_bv2_a_s21620.png",
+        "sha256": "dfe0857c673a294a880cf6368a4f55dc0deefacbaa14e151cf63d7099ab887e0",
+        "seed": 21620,
+        "guide": "art_source/hd2d/battle_coast/guides/mediterranean_south_bv2_oblique.png",
+        "style_reference": "art_source/hd2d/battle_coast/refs/ref_mockup_r4_town.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "south_v3": {
+      "id": "hd2d:battle:coast:mediterranean:south:v3",
+      "direction": "south",
+      "variant": "v3",
+      "file": "south_v3.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "mode": "RGB",
+      "sha256": "c755e189847b0a99d61d14c604010c3a7e7c99bd3f85384a14b6a6e84c578059",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 124,
+      "seamless": "horizontal",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_mediterranean_south_bv3_a_s21622.png",
+        "sha256": "14908f7ce76edf2d5ff5ffa3915ef6a411088e92851d5a7d1bba45bf7357bb84",
+        "seed": 21622,
+        "guide": "art_source/hd2d/battle_coast/guides/mediterranean_south_bv3_oblique.png",
+        "style_reference": "art_source/hd2d/battle_coast/refs/ref_mockup_r4_town.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "west_v1": {
+      "id": "hd2d:battle:coast:mediterranean:west:v1",
+      "direction": "west",
+      "variant": "v1",
+      "file": "west_v1.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "f9ec04b520f369fdbdc8e2eaa007bef78acc2d42d8fc931109036172337f548b",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_mediterranean_west_bv1_b_s21607.png",
+        "sha256": "73798b33c12fbc127c50fcaa8ce12465dc810aca1aaf1e6108de45ac4b359df5",
+        "seed": 21607,
+        "guide": "art_source/hd2d/battle_coast/guides/mediterranean_west_bv1_oblique.png",
+        "style_reference": "art_source/hd2d/battle_coast/refs/ref_mockup_r4_town.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "west_v2": {
+      "id": "hd2d:battle:coast:mediterranean:west:v2",
+      "direction": "west",
+      "variant": "v2",
+      "file": "west_v2.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "66219629032016a36b10d679b5b5fd43e207f3df3097a86f3d12214f372a9af3",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_mediterranean_west_bv2_a_s21608.png",
+        "sha256": "59d93c56504f5ddc8de20b797be8f93e320d11ebd463dc5235683da992d22008",
+        "seed": 21608,
+        "guide": "art_source/hd2d/battle_coast/guides/mediterranean_west_bv2_oblique.png",
+        "style_reference": "art_source/hd2d/battle_coast/refs/ref_mockup_r4_town.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    },
+    "west_v3": {
+      "id": "hd2d:battle:coast:mediterranean:west:v3",
+      "direction": "west",
+      "variant": "v3",
+      "file": "west_v3.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "sha256": "61024f7ce5a4f113ee6aedd5d609ec32a9bffc9923f10e6982d4a2f869db40b1",
+      "scale_px_per_cell": {
+        "along_x": 128,
+        "along_y": 72
+      },
+      "nominal_shore_px": 1664,
+      "seamless": "vertical",
+      "seam": "min_cut",
+      "source": {
+        "file": "art_source/hd2d/battle_coast/raw/coast_mediterranean_west_bv3_r2_b_s21627.png",
+        "sha256": "6178b14d74b98fa6094a1a931f1cc21dbdfdb9d44414758f8bcf3686e950e97f",
+        "seed": 21627,
+        "guide": "art_source/hd2d/battle_coast/guides/mediterranean_west_bv3_oblique.png",
+        "style_reference": "art_source/hd2d/battle_coast/refs/ref_mockup_r4_town.png"
+      },
+      "view": "34° oblique from the south, orthographic"
+    }
+  }
+}

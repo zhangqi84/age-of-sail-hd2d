@@ -1,0 +1,21 @@
+{
+  "_comment": "china NPC 补绘：stand_1 被画成金发（画风参考若昂是金发），提示词写明黑发、深褐色眼睛。同种子。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_china__stand_1_idle_down_00",
+      "params": {
+        "seed": 9163,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the viewer (front view, we see the face), and its overall size and position. The character is a Ming dynasty Chinese junk sailor: a woven conical bamboo hat, a short grey-blue cross-collar jacket, loose grey-blue trousers rolled to the calves, bare feet, a weathered face. The character has black hair and dark brown eyes (not blond, not blue-eyed, unlike image 2). Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/china/stand_1/idle/down/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_down.png"
+        ]
+      }
+    }
+  ]
+}

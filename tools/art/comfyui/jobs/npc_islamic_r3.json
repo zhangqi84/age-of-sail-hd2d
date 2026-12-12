@@ -1,0 +1,21 @@
+{
+  "_comment": "伊斯兰 NPC 第 3 轮：walker_b 背面待机第 2 轮仍画成侧脸，提示词再写明完全背向、不画脸和面纱。同种子。姿势底图 pose/islamic/walker_b/idle/up/frame_000.png 头巾下露出的肤色带已涂成头巾色（Qwen 会把它当成侧脸）。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_islamic__walker_b_idle_up_00",
+      "params": {
+        "seed": 9121,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Ottoman townswoman: a long dark teal headscarf covering the hair and shoulders, a long loose dark teal robe to the ankles, a white veil across the lower face, embroidered sleeve cuffs, simple slippers. The outfit is left-right symmetric (nothing on only one side). She stands with her back to the viewer, facing directly away into the picture: we see the back of her dark teal hood as a smooth rounded shape and the back of her long cloak; her face, eyes, nose and white face veil are completely hidden and not drawn at all, not even in profile; the hood is left-right symmetric. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/islamic/walker_b/idle/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    }
+  ]
+}

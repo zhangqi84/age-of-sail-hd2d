@@ -1,0 +1,206 @@
+{
+  "spec": "docs/art/hd2d-city.md",
+  "format": "32³ LUT 横向展开 1024×32：x = 蓝片号 × 32 + 红，y = 绿；恒等表像素为 (x%32, y, x//32) × 255/31",
+  "source": "art_source/hd2d/c1_south_europe/build_luts.py（参数生成，不涉及生成模型与原版素材）",
+  "path_basis": "manifest_directory",
+  "assets": {
+    "day": {
+      "id": "hd2d:light:day",
+      "file": "day.png",
+      "size": [
+        1024,
+        32
+      ],
+      "sha256": "e7bd41ad91f38014b9ae09af69c765ae99a11c3f40bc2baab5d8aa9697718d78",
+      "palette_table": 2,
+      "params": {
+        "exposure": 1.0,
+        "sat": 1.0,
+        "temp": 0.02,
+        "shadow": [
+          [
+            0.2,
+            0.24,
+            0.32
+          ],
+          0.06
+        ],
+        "high": [
+          [
+            1.0,
+            0.96,
+            0.86
+          ],
+          0.05
+        ],
+        "contrast": 1.04
+      },
+      "note": "昼：接近原色，略暖，暗部微冷"
+    },
+    "morning": {
+      "id": "hd2d:light:morning",
+      "file": "morning.png",
+      "size": [
+        1024,
+        32
+      ],
+      "sha256": "623df383f38af5b3bd8aacfe3e2f6ecdc0a64584b5a40bcac5a0ff6edc854d1b",
+      "palette_table": 1,
+      "params": {
+        "exposure": 0.95,
+        "sat": 0.9,
+        "temp": -0.02,
+        "shadow": [
+          [
+            0.3,
+            0.3,
+            0.45
+          ],
+          0.12
+        ],
+        "high": [
+          [
+            1.0,
+            0.86,
+            0.8
+          ],
+          0.12
+        ],
+        "contrast": 0.98
+      },
+      "note": "晨：亮部粉橙、暗部淡紫，略降饱和"
+    },
+    "evening": {
+      "id": "hd2d:light:evening",
+      "file": "evening.png",
+      "size": [
+        1024,
+        32
+      ],
+      "sha256": "7689e527a32756f33ebc542c8560a1328083120dc9f6036514a9ec41a883ea86",
+      "palette_table": 3,
+      "params": {
+        "exposure": 0.88,
+        "sat": 1.05,
+        "temp": 0.08,
+        "shadow": [
+          [
+            0.32,
+            0.18,
+            0.3
+          ],
+          0.14
+        ],
+        "high": [
+          [
+            1.0,
+            0.7,
+            0.4
+          ],
+          0.18
+        ],
+        "contrast": 1.06
+      },
+      "note": "昏：整体暖橙，暗部紫红"
+    },
+    "night": {
+      "id": "hd2d:light:night",
+      "file": "night.png",
+      "size": [
+        1024,
+        32
+      ],
+      "sha256": "70847f7a3e88936e73e19a65e76803df24ae6361ccc825d68676117b12024fcc",
+      "palette_table": 0,
+      "params": {
+        "exposure": 0.42,
+        "sat": 0.55,
+        "temp": -0.1,
+        "shadow": [
+          [
+            0.05,
+            0.1,
+            0.25
+          ],
+          0.3
+        ],
+        "high": [
+          [
+            0.7,
+            0.8,
+            1.0
+          ],
+          0.1
+        ],
+        "contrast": 1.1
+      },
+      "note": "夜：压暗、降饱和、偏蓝；窗灯与油灯靠辉光提亮（贴花与道具的高亮色）"
+    },
+    "fog": {
+      "id": "hd2d:light:fog",
+      "file": "fog.png",
+      "size": [
+        1024,
+        32
+      ],
+      "sha256": "7ae70c0ae11492480b9b7d44265e99a76153ce9429189c54299b637b9b9a3df3",
+      "palette_table": 4,
+      "params": {
+        "exposure": 1.02,
+        "sat": 0.55,
+        "temp": -0.02,
+        "shadow": [
+          [
+            0.62,
+            0.68,
+            0.7
+          ],
+          0.3
+        ],
+        "high": [
+          [
+            0.9,
+            0.92,
+            0.92
+          ],
+          0.1
+        ],
+        "contrast": 0.78
+      },
+      "note": "雾：低对比、暗部抬亮发灰"
+    },
+    "storm": {
+      "id": "hd2d:light:storm",
+      "file": "storm.png",
+      "size": [
+        1024,
+        32
+      ],
+      "sha256": "374175329dc60f96341469c36599958cb0921c03749cf40cb44cb3e25f7dbae1",
+      "palette_table": 0,
+      "params": {
+        "exposure": 0.6,
+        "sat": 0.5,
+        "temp": -0.06,
+        "shadow": [
+          [
+            0.12,
+            0.18,
+            0.2
+          ],
+          0.3
+        ],
+        "high": [
+          [
+            0.7,
+            0.78,
+            0.8
+          ],
+          0.12
+        ],
+        "contrast": 1.12
+      },
+      "note": "暴风：规则选色表 0，画面用专门的阴沉青灰调色，规则输入不变"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "热那亚酒馆的喜剧开场：被讨债",
+      "speaker": {
+        "face": 4,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:0000054F"
+    },
+    {
+      "cue": "text",
+      "note": "卡梅伦找到了资助人",
+      "speaker": {
+        "face": 38,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:000005CA"
+    },
+    {
+      "cue": "text",
+      "note": "法雷尔公爵夫人愿意资助并代还债务",
+      "speaker": {
+        "face": 38,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:000005FA"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:ev5_0",
+      "note": "去还是不去",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 38,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:00000726"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "“好，做吧！”配乐转入冒险主题",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 4,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:0000073B"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR5:0000002A",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

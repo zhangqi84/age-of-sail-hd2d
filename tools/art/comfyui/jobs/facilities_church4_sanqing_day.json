@@ -1,0 +1,51 @@
+{
+  "_comment": "教会组 4 三尊神像改为三清（白天主光照，种子 24578–24581）。由 art_source/facilities/20261027_lighting/make_sanqing_jobs.py 生成。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "church_4_sanqing_a",
+      "params": {
+        "seed": 24578,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/church_4_a_s12016.png"
+        ],
+        "prompt": "Edit image 1: replace only the three identical seated golden statues on the altar with the Three Pure Ones of Daoism, three clearly different seated gilded and painted deity statues of the same size, each with a different face, beard, crown and hand pose. Centre: Yuanshi Tianzun, a dignified middle-aged sage with a long black beard, a tall jewelled crown and red robes, holding a round glowing pearl in his left hand in front of his chest. Right side of the image: Lingbao Tianzun, a sage with a grey-black beard, a lotus crown and blue-green robes, holding a jade ruyi sceptre across his arm. Left side of the image: Daode Tianzun (Taishang Laojun), a kindly old man with long white hair, white eyebrows and a very long white beard, a simple Daoist cap and yellow robes, holding a round palm-leaf fan. Keep the composition, camera angle, framing, the hall, red pillars, lanterns, banners, the altar table with the yin-yang emblem, the incense burner, every other object and the daylight exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_4_sanqing_b",
+      "params": {
+        "seed": 24579,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/church_4_a_s12016.png"
+        ],
+        "prompt": "Edit image 1: replace only the three identical seated golden statues on the altar with the Three Pure Ones of Daoism, three clearly different seated gilded and painted deity statues of the same size, each with a different face, beard, crown and hand pose. Centre: Yuanshi Tianzun, a dignified middle-aged sage with a long black beard, a tall jewelled crown and red robes, holding a round glowing pearl in his left hand in front of his chest. Right side of the image: Lingbao Tianzun, a sage with a grey-black beard, a lotus crown and blue-green robes, holding a jade ruyi sceptre across his arm. Left side of the image: Daode Tianzun (Taishang Laojun), a kindly old man with long white hair, white eyebrows and a very long white beard, a simple Daoist cap and yellow robes, holding a round palm-leaf fan. Keep the composition, camera angle, framing, the hall, red pillars, lanterns, banners, the altar table with the yin-yang emblem, the incense burner, every other object and the daylight exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_4_sanqing_c",
+      "params": {
+        "seed": 24580,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/church_4_a_s12016.png"
+        ],
+        "prompt": "Edit image 1: replace only the three identical seated golden statues on the altar with the Three Pure Ones of Daoism, three clearly different seated gilded and painted deity statues of the same size, each with a different face, beard, crown and hand pose. Centre: Yuanshi Tianzun, a dignified middle-aged sage with a long black beard, a tall jewelled crown and red robes, holding a round glowing pearl in his left hand in front of his chest. Right side of the image: Lingbao Tianzun, a sage with a grey-black beard, a lotus crown and blue-green robes, holding a jade ruyi sceptre across his arm. Left side of the image: Daode Tianzun (Taishang Laojun), a kindly old man with long white hair, white eyebrows and a very long white beard, a simple Daoist cap and yellow robes, holding a round palm-leaf fan. Keep the composition, camera angle, framing, the hall, red pillars, lanterns, banners, the altar table with the yin-yang emblem, the incense burner, every other object and the daylight exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_4_sanqing_d",
+      "params": {
+        "seed": 24581,
+        "refs": [
+          "art_source/facilities/20261022_g456/raw/church_4_a_s12016.png"
+        ],
+        "prompt": "Edit image 1: replace only the three identical seated golden statues on the altar with the Three Pure Ones of Daoism, three clearly different seated gilded and painted deity statues of the same size, each with a different face, beard, crown and hand pose. Centre: Yuanshi Tianzun, a dignified middle-aged sage with a long black beard, a tall jewelled crown and red robes, holding a round glowing pearl in his left hand in front of his chest. Right side of the image: Lingbao Tianzun, a sage with a grey-black beard, a lotus crown and blue-green robes, holding a jade ruyi sceptre across his arm. Left side of the image: Daode Tianzun (Taishang Laojun), a kindly old man with long white hair, white eyebrows and a very long white beard, a simple Daoist cap and yellow robes, holding a round palm-leaf fan. Keep the composition, camera angle, framing, the hall, red pillars, lanterns, banners, the altar table with the yin-yang emblem, the incense burner, every other object and the daylight exactly the same as in image 1; keep the same semi-realistic anime background art style with fine clean line art and three-tone soft shading. No people, no text, no letters, no borders."
+      }
+    }
+  ]
+}

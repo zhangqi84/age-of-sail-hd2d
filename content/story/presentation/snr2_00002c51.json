@@ -1,0 +1,95 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:ev2_2",
+      "note": "马丁内斯的舰队覆灭",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 23,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:0000879F"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:ev2_5",
+      "note": "卡特琳娜告慰兄长与恋人",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 1,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000087C4"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "若昂：你终于达到目的了",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 0,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000087F1"
+    },
+    {
+      "cue": "text",
+      "note": "艾泽格舰队的旗语：下次再会、再战",
+      "speaker": {
+        "face": 34,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:00008873"
+    },
+    {
+      "cue": "text",
+      "note": "纪德的玩笑回信放松节奏",
+      "speaker": {
+        "face": 35,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:0000890E"
+    },
+    {
+      "cue": "text",
+      "note": "淡出接结局",
+      "speaker": {
+        "face": 35,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR2.MES:byte:000089BF"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR2:00002C51",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

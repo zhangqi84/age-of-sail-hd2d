@@ -1,0 +1,595 @@
+{
+  "schema": "deck_duel/1",
+  "note": "甲板读招单挑内容表（docs/design/duel-deck.md）。名称待线 3 审定，数值待模拟校准。",
+  "params": {
+    "start_balance": 100,
+    "max_balance": 200,
+    "start_distance": 3,
+    "max_distance": 3,
+    "hand_size": 10,
+    "push_unit": 9,
+    "escalate_tenths": 1,
+    "momentum_cap": 3,
+    "ultimate_need": 3,
+    "secret_falls_back": 1,
+    "rail_zone": 40,
+    "step_into_extra": 1,
+    "max_exchanges": 30,
+    "single_push_cap": 80,
+    "level_card_every": 15,
+    "weapon_divisor": 20,
+    "armor_divisor": 20,
+    "rating_slope": 80,
+    "rating_min": 52,
+    "rating_max": 166,
+    "standoff_after": 2,
+    "standoff_trigger": 1,
+    "standoff_close": 1,
+    "standoff_pull": 5,
+    "tell_accuracy": 70
+  },
+  "cards": {
+    "thrust": {
+      "name": "ui:duel.deck.card.thrust",
+      "kind": "attack",
+      "speed": 3,
+      "reach": 2,
+      "push": 2,
+      "stab": 1
+    },
+    "slash": {
+      "name": "ui:duel.deck.card.slash",
+      "kind": "attack",
+      "speed": 2,
+      "reach": 1,
+      "push": 3
+    },
+    "heavy": {
+      "name": "ui:duel.deck.card.heavy",
+      "kind": "attack",
+      "speed": 1,
+      "reach": 1,
+      "push": 5,
+      "break": 1,
+      "knockback": 1
+    },
+    "kick": {
+      "name": "ui:duel.deck.card.kick",
+      "kind": "attack",
+      "speed": 2,
+      "reach": 1,
+      "push": 1,
+      "guard_push": 3,
+      "break": 1,
+      "knockback": 1,
+      "kick": 1
+    },
+    "parry": {
+      "name": "ui:duel.deck.card.parry",
+      "kind": "guard",
+      "counter": 2
+    },
+    "dodge": {
+      "name": "ui:duel.deck.card.dodge",
+      "kind": "dodge"
+    },
+    "forward": {
+      "name": "ui:duel.deck.card.forward",
+      "kind": "move",
+      "step": -1
+    },
+    "back": {
+      "name": "ui:duel.deck.card.back",
+      "kind": "move",
+      "step": 1
+    },
+    "ultimate": {
+      "name": "ui:duel.deck.card.ultimate",
+      "kind": "attack",
+      "speed": 4,
+      "reach": 2,
+      "push": 6,
+      "break": 1,
+      "ultimate": 1
+    }
+  },
+  "pool": {
+    "thrust": 4,
+    "slash": 5,
+    "heavy": 3,
+    "kick": 3,
+    "parry": 3,
+    "dodge": 2
+  },
+  "hand_order": [
+    "exclusive",
+    "thrust",
+    "slash",
+    "heavy",
+    "kick",
+    "parry",
+    "dodge"
+  ],
+  "level_card": "thrust",
+  "heroes": {
+    "original:person:0": {
+      "skill": {
+        "name": "ui:duel.deck.hero.0.skill",
+        "level": 10,
+        "active": "reveal",
+        "uses": 1
+      },
+      "exclusive": {
+        "name": "ui:duel.deck.hero.0.exclusive",
+        "level": 20,
+        "kind": "attack",
+        "speed": 3,
+        "reach": 2,
+        "push": 2,
+        "stab": 1,
+        "no_counter": 1,
+        "art": "ex_joao"
+      },
+      "secret": {
+        "name": "ui:duel.deck.hero.0.secret",
+        "level": 30,
+        "kind": "attack",
+        "speed": 4,
+        "reach": 2,
+        "push": 7,
+        "break": 1,
+        "ultimate": 1,
+        "momentum_back": 1,
+        "art": "ult_joao"
+      }
+    },
+    "original:person:1": {
+      "skill": {
+        "name": "ui:duel.deck.hero.1.skill",
+        "level": 10,
+        "lead_stab_bonus": 1
+      },
+      "exclusive": {
+        "name": "ui:duel.deck.hero.1.exclusive",
+        "level": 20,
+        "kind": "attack",
+        "speed": 3,
+        "reach": 2,
+        "push": 2,
+        "stab": 1,
+        "twin": 1,
+        "art": "ex_catalina"
+      },
+      "secret": {
+        "name": "ui:duel.deck.hero.1.secret",
+        "level": 30,
+        "kind": "attack",
+        "speed": 5,
+        "reach": 2,
+        "push": 7,
+        "break": 1,
+        "ultimate": 1,
+        "art": "ult_catalina"
+      }
+    },
+    "original:person:2": {
+      "skill": {
+        "name": "ui:duel.deck.hero.2.skill",
+        "level": 10,
+        "parry_counter": 5
+      },
+      "exclusive": {
+        "name": "ui:duel.deck.hero.2.exclusive",
+        "level": 20,
+        "kind": "attack",
+        "speed": 3,
+        "reach": 1,
+        "push": 4,
+        "break": 1,
+        "art": "ex_otto"
+      },
+      "secret": {
+        "name": "ui:duel.deck.hero.2.secret",
+        "level": 30,
+        "kind": "attack",
+        "speed": 4,
+        "reach": 2,
+        "push": 9,
+        "break": 1,
+        "ultimate": 1,
+        "momentum_back": 2,
+        "art": "ult_otto"
+      }
+    },
+    "original:person:3": {
+      "skill": {
+        "name": "ui:duel.deck.hero.3.skill",
+        "level": 10,
+        "active": "narrow",
+        "uses": 1
+      },
+      "exclusive": {
+        "name": "ui:duel.deck.hero.3.exclusive",
+        "level": 20,
+        "kind": "guard",
+        "counter": 0,
+        "heavy_guard": 1,
+        "guard_lead": 0,
+        "art": "ex_ernst"
+      },
+      "secret": {
+        "name": "ui:duel.deck.hero.3.secret",
+        "level": 30,
+        "kind": "attack",
+        "speed": 4,
+        "reach": 2,
+        "push": 0,
+        "ultimate": 1,
+        "auto": 1,
+        "auto_push": 6,
+        "momentum_back": 1,
+        "art": "ult_ernst"
+      }
+    },
+    "original:person:4": {
+      "skill": {
+        "name": "ui:duel.deck.hero.4.skill",
+        "level": 10,
+        "free_step_in": 1,
+        "card_push": {
+          "kick": 2
+        }
+      },
+      "exclusive": {
+        "name": "ui:duel.deck.hero.4.exclusive",
+        "level": 20,
+        "kind": "attack",
+        "speed": 3,
+        "reach": 2,
+        "push": 3,
+        "stab": 1,
+        "step": 1,
+        "art": "ex_pietro"
+      },
+      "secret": {
+        "name": "ui:duel.deck.hero.4.secret",
+        "level": 30,
+        "kind": "attack",
+        "speed": 4,
+        "reach": 2,
+        "push": 6,
+        "break": 1,
+        "ultimate": 1,
+        "reset_far": 1,
+        "art": "ult_pietro"
+      }
+    },
+    "original:person:5": {
+      "skill": {
+        "name": "ui:duel.deck.hero.5.skill",
+        "level": 10,
+        "card_speed": {
+          "slash": 3
+        },
+        "card_push": {
+          "slash": 2
+        }
+      },
+      "exclusive": {
+        "name": "ui:duel.deck.hero.5.exclusive",
+        "level": 20,
+        "kind": "attack",
+        "speed": 3,
+        "reach": 1,
+        "push": 4,
+        "break": 1,
+        "art": "ex_ali"
+      },
+      "secret": {
+        "name": "ui:duel.deck.hero.5.secret",
+        "level": 30,
+        "kind": "attack",
+        "speed": 4,
+        "reach": 2,
+        "push": 8,
+        "break": 1,
+        "ultimate": 1,
+        "no_parry_next": 1,
+        "art": "ult_ali"
+      }
+    }
+  },
+  "gear": {
+    "original:item:76": {
+      "name": "ui:duel.deck.gear.76",
+      "slot": "weapon",
+      "value": 40,
+      "card_speed": {
+        "heavy": 2
+      }
+    },
+    "original:item:73": {
+      "name": "ui:duel.deck.gear.73",
+      "slot": "weapon",
+      "value": 40,
+      "stab_break": 1
+    },
+    "original:item:11": {
+      "name": "ui:duel.deck.gear.11",
+      "slot": "weapon",
+      "value": 30,
+      "card_reach": {
+        "slash": 2
+      }
+    },
+    "original:item:74": {
+      "name": "ui:duel.deck.gear.74",
+      "slot": "weapon",
+      "value": 40,
+      "ultimate_need": 2
+    },
+    "original:item:77": {
+      "name": "ui:duel.deck.gear.77",
+      "slot": "weapon",
+      "value": 30,
+      "momentum_bonus": 1,
+      "hit_extra": 1
+    },
+    "original:item:26": {
+      "name": "ui:duel.deck.gear.26",
+      "slot": "weapon",
+      "value": 25,
+      "extra_cards": [
+        "slash"
+      ]
+    },
+    "original:item:96": {
+      "name": "ui:duel.deck.gear.96",
+      "slot": "weapon",
+      "value": 40,
+      "ultimate_percent": 150
+    },
+    "original:item:75": {
+      "name": "ui:duel.deck.gear.75",
+      "slot": "armor",
+      "value": 70,
+      "hit_cap": 3
+    },
+    "original:item:78": {
+      "name": "ui:duel.deck.gear.78",
+      "slot": "armor",
+      "value": 55,
+      "rail_halve": 1
+    }
+  },
+  "bosses": {
+    "original:person:60": {
+      "name": "ui:duel.deck.bosses.60",
+      "persona": "cunning",
+      "hero_like": "original:person:1",
+      "level": 20
+    },
+    "original:person:75": {
+      "name": "ui:duel.deck.bosses.75",
+      "persona": "aggressive"
+    },
+    "pirate_leader": {
+      "name": "ui:duel.deck.bosses.pirate_leader",
+      "persona": "aggressive",
+      "gear": [
+        "original:item:77"
+      ],
+      "hero_like": "original:person:5",
+      "level": 30
+    }
+  },
+  "personas": {
+    "balanced": {
+      "attack": 0,
+      "guard": 0,
+      "move": 0,
+      "hold": 0
+    },
+    "aggressive": {
+      "attack": 40,
+      "guard": 0,
+      "move": -20,
+      "hold": 0
+    },
+    "defensive": {
+      "attack": 0,
+      "guard": 40,
+      "move": 0,
+      "hold": 0
+    },
+    "cunning": {
+      "attack": 0,
+      "guard": 0,
+      "move": 20,
+      "hold": 30
+    }
+  },
+  "text": {
+    "notes": {
+      "faster": "ui:duel.deck.notes.faster",
+      "slower": "ui:duel.deck.notes.slower",
+      "trade": "ui:duel.deck.notes.trade",
+      "guard_pierced": "ui:duel.deck.notes.guard_pierced",
+      "heavy_guarded": "ui:duel.deck.notes.heavy_guarded",
+      "guard_broken": "ui:duel.deck.notes.guard_broken",
+      "twin_through": "ui:duel.deck.notes.twin_through",
+      "parried_clean": "ui:duel.deck.notes.parried_clean",
+      "parried": "ui:duel.deck.notes.parried",
+      "dodge_caught": "ui:duel.deck.notes.dodge_caught",
+      "dodged": "ui:duel.deck.notes.dodged",
+      "stepped_into": "ui:duel.deck.notes.stepped_into",
+      "caught_moving": "ui:duel.deck.notes.caught_moving",
+      "out_reached": "ui:duel.deck.notes.out_reached",
+      "both_short": "ui:duel.deck.notes.both_short",
+      "player_short": "ui:duel.deck.notes.player_short",
+      "enemy_short": "ui:duel.deck.notes.enemy_short",
+      "adjust": "ui:duel.deck.notes.adjust",
+      "wait": "ui:duel.deck.notes.wait"
+    },
+    "effects": {
+      "auto": "ui:duel.deck.effects.auto",
+      "heavy_guard": "ui:duel.deck.effects.heavy_guard",
+      "stab_break": "ui:duel.deck.effects.stab_break",
+      "twin_through": "ui:duel.deck.effects.twin_through",
+      "no_counter": "ui:duel.deck.effects.no_counter",
+      "parry_counter": "ui:duel.deck.effects.parry_counter",
+      "free_step_in": "ui:duel.deck.effects.free_step_in",
+      "lead_stab_bonus": "ui:duel.deck.effects.lead_stab_bonus",
+      "ultimate_percent": "ui:duel.deck.effects.ultimate_percent",
+      "hit_extra": "ui:duel.deck.effects.hit_extra",
+      "hit_cap": "ui:duel.deck.effects.hit_cap",
+      "rail_halve_land": "ui:duel.deck.effects.rail_halve_land",
+      "rail_halve": "ui:duel.deck.effects.rail_halve",
+      "momentum_bonus": "ui:duel.deck.effects.momentum_bonus",
+      "momentum_back": "ui:duel.deck.effects.momentum_back",
+      "reset_far": "ui:duel.deck.effects.reset_far",
+      "no_parry_next": "ui:duel.deck.effects.no_parry_next",
+      "standoff": "ui:duel.deck.effects.standoff",
+      "reveal": "ui:duel.deck.effects.reveal",
+      "narrow": "ui:duel.deck.effects.narrow"
+    },
+    "sources": {
+      "skill": "ui:duel.deck.sources.skill",
+      "exclusive": "ui:duel.deck.sources.exclusive",
+      "secret": "ui:duel.deck.sources.secret",
+      "gear": "ui:duel.deck.sources.gear",
+      "rule": "ui:duel.deck.sources.rule"
+    },
+    "tells": {
+      "attack": "ui:duel.deck.tells.attack",
+      "guard": "ui:duel.deck.tells.guard",
+      "move": "ui:duel.deck.tells.move"
+    },
+    "ui": {
+      "distance": [
+        "ui:duel.deck.ui.distance.0",
+        "ui:duel.deck.ui.distance.1",
+        "ui:duel.deck.ui.distance.2"
+      ],
+      "lead": "ui:duel.deck.ui.lead",
+      "opponent_used": "ui:duel.deck.ui.opponent_used",
+      "table": "ui:duel.deck.ui.table",
+      "table_title": "ui:duel.deck.ui.table_title",
+      "table_sub": "ui:duel.deck.ui.table_sub",
+      "table_move": "ui:duel.deck.ui.table_move",
+      "table_you_left": "ui:duel.deck.ui.table_you_left",
+      "table_enemy_left": "ui:duel.deck.ui.table_enemy_left",
+      "table_you": "ui:duel.deck.ui.table_you",
+      "table_enemy": "ui:duel.deck.ui.table_enemy",
+      "table_turns": "ui:duel.deck.ui.table_turns",
+      "table_beats": "ui:duel.deck.ui.table_beats",
+      "table_fears": "ui:duel.deck.ui.table_fears",
+      "skill_button": "ui:duel.deck.ui.skill_button",
+      "boosted": "ui:duel.deck.ui.boosted",
+      "exclusive": "ui:duel.deck.ui.exclusive",
+      "choose": "ui:duel.deck.ui.choose",
+      "deal": "ui:duel.deck.ui.deal",
+      "extras": "ui:duel.deck.ui.extras",
+      "result_win": "ui:duel.deck.ui.result_win",
+      "result_lose": "ui:duel.deck.ui.result_lose",
+      "result_draw": "ui:duel.deck.ui.result_draw",
+      "stats": "ui:duel.deck.ui.stats",
+      "counter": "ui:duel.deck.ui.counter",
+      "vs": "ui:duel.deck.ui.vs",
+      "list_gap": "ui:duel.deck.ui.list_gap",
+      "deal_faces": "ui:duel.deck.ui.deal_faces",
+      "you_play": "ui:duel.deck.ui.you_play",
+      "enemy_play": "ui:duel.deck.ui.enemy_play",
+      "verdict_win": "ui:duel.deck.ui.verdict_win",
+      "verdict_lose": "ui:duel.deck.ui.verdict_lose",
+      "verdict_even": "ui:duel.deck.ui.verdict_even",
+      "pushed_enemy": "ui:duel.deck.ui.pushed_enemy",
+      "pushed_player": "ui:duel.deck.ui.pushed_player",
+      "no_push": "ui:duel.deck.ui.no_push",
+      "exchange_count": "ui:duel.deck.ui.exchange_count",
+      "rail_left_land": "ui:duel.deck.ui.rail_left_land",
+      "rail_left": "ui:duel.deck.ui.rail_left",
+      "rail_right_land": "ui:duel.deck.ui.rail_right_land",
+      "rail_right": "ui:duel.deck.ui.rail_right",
+      "status_you": "ui:duel.deck.ui.status_you",
+      "status_enemy": "ui:duel.deck.ui.status_enemy",
+      "status_gap": "ui:duel.deck.ui.status_gap",
+      "tell_title": "ui:duel.deck.ui.tell_title",
+      "continue": "ui:duel.deck.ui.continue",
+      "opponent_hand": "ui:duel.deck.ui.opponent_hand",
+      "player_used": "ui:duel.deck.ui.player_used",
+      "play": "ui:duel.deck.ui.play",
+      "cancel": "ui:duel.deck.ui.cancel",
+      "used_short": "ui:duel.deck.ui.used_short",
+      "turn": "ui:duel.deck.ui.turn",
+      "momentum": "ui:duel.deck.ui.momentum",
+      "dot_on": "ui:duel.deck.ui.dot_on",
+      "dot_off": "ui:duel.deck.ui.dot_off",
+      "lead_you": "ui:duel.deck.ui.lead_you",
+      "lead_enemy": "ui:duel.deck.ui.lead_enemy",
+      "lead_none": "ui:duel.deck.ui.lead_none",
+      "cant_back_land": "ui:duel.deck.ui.cant_back_land",
+      "cant_back": "ui:duel.deck.ui.cant_back",
+      "unreachable": "ui:duel.deck.ui.unreachable",
+      "unreachable_hint": "ui:duel.deck.ui.unreachable_hint",
+      "detail_attack": "ui:duel.deck.ui.detail_attack",
+      "detail_guard": "ui:duel.deck.ui.detail_guard",
+      "detail_dodge": "ui:duel.deck.ui.detail_dodge",
+      "detail_move": "ui:duel.deck.ui.detail_move",
+      "detail_skill": "ui:duel.deck.ui.detail_skill",
+      "detail_ultimate": "ui:duel.deck.ui.detail_ultimate",
+      "stats_short": "ui:duel.deck.ui.stats_short",
+      "stats_compact": "ui:duel.deck.ui.stats_compact",
+      "counter_short": "ui:duel.deck.ui.counter_short",
+      "hold_hint": "ui:duel.deck.ui.hold_hint",
+      "result_pushes": "ui:duel.deck.ui.result_pushes",
+      "kind_attack": "ui:duel.deck.ui.kind_attack",
+      "kind_guard": "ui:duel.deck.ui.kind_guard",
+      "kind_dodge": "ui:duel.deck.ui.kind_dodge",
+      "kind_move": "ui:duel.deck.ui.kind_move",
+      "ultimate_short": "ui:duel.deck.ui.ultimate_short",
+      "pool_tag": "ui:duel.deck.ui.pool_tag",
+      "shuffle_hint": "ui:duel.deck.ui.shuffle_hint",
+      "shuffle_badge": "ui:duel.deck.ui.shuffle_badge",
+      "counters": {
+        "thrust": "ui:duel.deck.ui.counters.thrust",
+        "slash": "ui:duel.deck.ui.counters.slash",
+        "heavy": "ui:duel.deck.ui.counters.heavy",
+        "kick": "ui:duel.deck.ui.counters.kick",
+        "parry": "ui:duel.deck.ui.counters.parry",
+        "dodge": "ui:duel.deck.ui.counters.dodge"
+      },
+      "weak": {
+        "thrust": "ui:duel.deck.ui.weak.thrust",
+        "slash": "ui:duel.deck.ui.weak.slash",
+        "heavy": "ui:duel.deck.ui.weak.heavy",
+        "kick": "ui:duel.deck.ui.weak.kick",
+        "parry": "ui:duel.deck.ui.weak.parry",
+        "dodge": "ui:duel.deck.ui.weak.dodge"
+      },
+      "beat_line": "ui:duel.deck.ui.beat_line",
+      "speed_words": [
+        "ui:duel.deck.ui.speed_words.0",
+        "ui:duel.deck.ui.speed_words.1",
+        "ui:duel.deck.ui.speed_words.2",
+        "ui:duel.deck.ui.speed_words.3"
+      ],
+      "reach_steps": "ui:duel.deck.ui.reach_steps",
+      "label_speed": "ui:duel.deck.ui.label_speed",
+      "label_reach": "ui:duel.deck.ui.label_reach",
+      "label_push": "ui:duel.deck.ui.label_push",
+      "label_counter": "ui:duel.deck.ui.label_counter",
+      "tag_counter": "ui:duel.deck.ui.tag_counter",
+      "tag_weak": "ui:duel.deck.ui.tag_weak",
+      "mod_change": "ui:duel.deck.ui.mod_change",
+      "mod_flag": "ui:duel.deck.ui.mod_flag",
+      "label_break": "ui:duel.deck.ui.label_break",
+      "title_duel": "ui:duel.deck.ui.title_duel",
+      "title_versus": "ui:duel.deck.ui.title_versus",
+      "title_rule_land": "ui:duel.deck.ui.title_rule_land",
+      "title_rule": "ui:duel.deck.ui.title_rule",
+      "label_effect": "ui:duel.deck.ui.label_effect",
+      "effect_break": "ui:duel.deck.ui.effect_break"
+    }
+  }
+}

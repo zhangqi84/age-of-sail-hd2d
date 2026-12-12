@@ -1,0 +1,92 @@
+{
+ "_comment": "D5 检查标记，种子 31985–31999。由 art_source/ui/hd2d/check/make_jobs.py 生成。",
+ "defaults": {
+  "steps": 40
+ },
+ "jobs": [
+  {
+   "id": "check_ok_a",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 31994,
+    "denoise": 1.0,
+    "width": 1024,
+    "height": 1024,
+    "refs": [
+     "art_source/ui/hd2d/check/raw/ref_card.png"
+    ],
+    "prompt": "Hand-painted game UI icon matching the warm aged parchment UI of image 1: a single bold brush-ink stroke mark with slightly rough dry-brush edges and a thin darker outline, a CHECK MARK (tick) in deep olive green ink (#3E7A2E), short left stroke and long right stroke, thick strokes. Place it alone, centered, on a completely plain flat solid pure white background (#FFFFFF) with no shadow, no glow, no floor, no paper, no other objects. No text, no letters. Seen exactly from the front, flat 2D game icon, filling 75% of the image."
+   }
+  },
+  {
+   "id": "check_ok_b",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 31995,
+    "denoise": 1.0,
+    "width": 1024,
+    "height": 1024,
+    "refs": [
+     "art_source/ui/hd2d/check/raw/ref_card.png"
+    ],
+    "prompt": "Hand-painted game UI icon matching the warm aged parchment UI of image 1: a single bold brush-ink stroke mark with slightly rough dry-brush edges and a thin darker outline, a CHECK MARK (tick) in deep olive green ink (#3E7A2E), short left stroke and long right stroke, thick strokes. Place it alone, centered, on a completely plain flat solid pure white background (#FFFFFF) with no shadow, no glow, no floor, no paper, no other objects. No text, no letters. Seen exactly from the front, flat 2D game icon, filling 75% of the image."
+   }
+  },
+  {
+   "id": "check_ok_c",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 31996,
+    "denoise": 1.0,
+    "width": 1024,
+    "height": 1024,
+    "refs": [
+     "art_source/ui/hd2d/check/raw/ref_card.png"
+    ],
+    "prompt": "Hand-painted game UI icon matching the warm aged parchment UI of image 1: a single bold brush-ink stroke mark with slightly rough dry-brush edges and a thin darker outline, a CHECK MARK (tick) in deep olive green ink (#3E7A2E), short left stroke and long right stroke, thick strokes. Place it alone, centered, on a completely plain flat solid pure white background (#FFFFFF) with no shadow, no glow, no floor, no paper, no other objects. No text, no letters. Seen exactly from the front, flat 2D game icon, filling 75% of the image."
+   }
+  },
+  {
+   "id": "check_warn_a",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 31997,
+    "denoise": 1.0,
+    "width": 1024,
+    "height": 1024,
+    "refs": [
+     "art_source/ui/hd2d/check/raw/ref_card.png"
+    ],
+    "prompt": "Hand-painted game UI icon matching the warm aged parchment UI of image 1: a PERFECTLY CIRCULAR (exact circle, not oval) deep crimson red (#AA1E18) wax-like disc with a slightly darker rim and a soft highlight at upper left, and a bold cream-white EXCLAMATION MARK (one vertical bar and one dot) centred on it. Place it alone, centered, on a completely plain flat solid chroma-key green background (#00B000) with no shadow, no glow, no floor, no paper, no other objects. No text, no letters. Seen exactly from the front, flat 2D game icon, filling 75% of the image."
+   }
+  },
+  {
+   "id": "check_warn_b",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 31998,
+    "denoise": 1.0,
+    "width": 1024,
+    "height": 1024,
+    "refs": [
+     "art_source/ui/hd2d/check/raw/ref_card.png"
+    ],
+    "prompt": "Hand-painted game UI icon matching the warm aged parchment UI of image 1: a PERFECTLY CIRCULAR (exact circle, not oval) deep crimson red (#AA1E18) wax-like disc with a slightly darker rim and a soft highlight at upper left, and a bold cream-white EXCLAMATION MARK (one vertical bar and one dot) centred on it. Place it alone, centered, on a completely plain flat solid chroma-key green background (#00B000) with no shadow, no glow, no floor, no paper, no other objects. No text, no letters. Seen exactly from the front, flat 2D game icon, filling 75% of the image."
+   }
+  },
+  {
+   "id": "check_warn_c",
+   "workflow": "qwen21_i2i.api.json",
+   "params": {
+    "seed": 31999,
+    "denoise": 1.0,
+    "width": 1024,
+    "height": 1024,
+    "refs": [
+     "art_source/ui/hd2d/check/raw/ref_card.png"
+    ],
+    "prompt": "Hand-painted game UI icon matching the warm aged parchment UI of image 1: a PERFECTLY CIRCULAR (exact circle, not oval) deep crimson red (#AA1E18) wax-like disc with a slightly darker rim and a soft highlight at upper left, and a bold cream-white EXCLAMATION MARK (one vertical bar and one dot) centred on it. Place it alone, centered, on a completely plain flat solid chroma-key green background (#00B000) with no shadow, no glow, no floor, no paper, no other objects. No text, no letters. Seen exactly from the front, flat 2D game icon, filling 75% of the image."
+   }
+  }
+ ]
+}

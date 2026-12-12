@@ -1,0 +1,64 @@
+{
+  "_comment": "HD-2D C5 第二轮补图：中国 awning、日本 ornament、印度 awning 重出，每键 2 个种子（11156 起，城市 C5 段 11000–11299）。由 art_source/hd2d/c5/make_jobs_r2b.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "china_decal_awning_c",
+      "params": {
+        "seed": 11156,
+        "width": 1536,
+        "height": 768,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Ming dynasty Chinese port town (grey brick houses with dark grey tile roofs): a short shop canopy: a single row of dark grey clay roof tiles on two small red wooden brackets with a short blue cloth valance hanging below, seen straight from the front. Only this one element floating on a plain background: no house, no door, no wall, no street, no people. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "china_decal_awning_d",
+      "params": {
+        "seed": 11157,
+        "width": 1536,
+        "height": 768,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Ming dynasty Chinese port town (grey brick houses with dark grey tile roofs): a short shop canopy: a single row of dark grey clay roof tiles on two small red wooden brackets with a short blue cloth valance hanging below, seen straight from the front. Only this one element floating on a plain background: no house, no door, no wall, no street, no people. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "japan_decal_ornament_c",
+      "params": {
+        "seed": 11158,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Japanese port town of the Sengoku period (white clay walls, wooden machiya, black tile roofs): a single square dark wooden board with a round carved family crest (kamon) in the middle, a simple flower crest, no text. Only this one element floating on a plain background: no house, no door, no wall, no street, no people. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "japan_decal_ornament_d",
+      "params": {
+        "seed": 11159,
+        "width": 1024,
+        "height": 1024,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Japanese port town of the Sengoku period (white clay walls, wooden machiya, black tile roofs): a single square dark wooden board with a round carved family crest (kamon) in the middle, a simple flower crest, no text. Only this one element floating on a plain background: no house, no door, no wall, no street, no people. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "india_decal_awning_c",
+      "params": {
+        "seed": 11160,
+        "width": 1536,
+        "height": 768,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Indian port town on the Malabar or Gujarat coast (red sandstone and white lime plaster buildings with terracotta tile roofs): a cloth market awning of faded saffron and red stripes stretched flat between two thin bamboo poles, with a scalloped front edge, seen straight from the front. Only this one element floating on a plain background: no house, no door, no wall, no street, no people. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "india_decal_awning_d",
+      "params": {
+        "seed": 11161,
+        "width": 1536,
+        "height": 768,
+        "prompt": "This is an RGBA format image with transparency. Pixel-art game asset for a 2.5D town, straight front orthographic elevation view as if pasted flat onto a building facade, no perspective, flat even lighting, clean shapes, limited palette, in a 16th-century Indian port town on the Malabar or Gujarat coast (red sandstone and white lime plaster buildings with terracotta tile roofs): a cloth market awning of faded saffron and red stripes stretched flat between two thin bamboo poles, with a scalloped front edge, seen straight from the front. Only this one element floating on a plain background: no house, no door, no wall, no street, no people. Only the object itself, cut out exactly at its own outer edge: no surrounding wall, no plaster, no bricks, no stone panel or background around it. Single isolated object, whole object visible with a margin, nothing else in the image, no ground, no cast shadow, no text or letters. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

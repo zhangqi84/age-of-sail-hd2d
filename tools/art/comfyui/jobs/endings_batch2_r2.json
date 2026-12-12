@@ -1,0 +1,60 @@
+{
+  "_comment": "结局插画第二批重跑（用户 2026-10-24）：e3_epilogue、h4 托勒密式古地图，e5_climax 改构图（20438 起，#246）。由 make_jobs.py r2 生成。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "style": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "e3_epilogue_c",
+      "params": {
+        "seed": 20438,
+        "prompt": "Inside a ship's cabin, a large wooden chart table under a hanging lantern: spread out on it is an unfinished hand-drawn map, an early 16th century Ptolemaic style world map: distorted outlines, Europe, Africa and Asia stretched and misshapen, the New World only half drawn as a vague partial coast on the western edge, NO Australia and NO Antarctica, large unknown areas, wind heads and rhumb lines, with big blank areas still to be filled; dividers, a compass, an ink pot and beside it a slender writing brush and a small notebook with neat dates. Warm light through a stern window showing the sea. No people, no readable text. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "e3_epilogue_d",
+      "params": {
+        "seed": 20439,
+        "prompt": "Inside a ship's cabin, a large wooden chart table under a hanging lantern: spread out on it is an unfinished hand-drawn map, an early 16th century Ptolemaic style world map: distorted outlines, Europe, Africa and Asia stretched and misshapen, the New World only half drawn as a vague partial coast on the western edge, NO Australia and NO Antarctica, large unknown areas, wind heads and rhumb lines, with big blank areas still to be filled; dividers, a compass, an ink pot and beside it a slender writing brush and a small notebook with neat dates. Warm light through a stern window showing the sea. No people, no readable text. The lower part of the frame shows only sea, floor or ground, no faces there."
+      }
+    },
+    {
+      "id": "h4_c",
+      "params": {
+        "seed": 20440,
+        "prompt": "A panoramic old world map painted as a grand illustration: an early 16th century Ptolemaic style world map: distorted outlines, Europe, Africa and Asia stretched and misshapen, the New World only half drawn as a vague partial coast on the western edge, NO Australia and NO Antarctica, large unknown areas, wind heads and rhumb lines; mountains, forests and cities drawn in miniature, a few tiny ships on golden sea routes, compass roses and sea monsters in the oceans, aged parchment tones. No readable text or letters on the map."
+      }
+    },
+    {
+      "id": "h4_d",
+      "params": {
+        "seed": 20441,
+        "prompt": "A panoramic old world map painted as a grand illustration: an early 16th century Ptolemaic style world map: distorted outlines, Europe, Africa and Asia stretched and misshapen, the New World only half drawn as a vague partial coast on the western edge, NO Australia and NO Antarctica, large unknown areas, wind heads and rhumb lines; mountains, forests and cities drawn in miniature, a few tiny ships on golden sea routes, compass roses and sea monsters in the oceans, aged parchment tones. No readable text or letters on the map."
+      }
+    },
+    {
+      "id": "e5_climax_c",
+      "params": {
+        "seed": 20442,
+        "prompt": "In front of a newly built white stone orphanage in an Ottoman port town, the young man from the reference image (a lively young Ottoman sailor with short black hair under a red patterned turban cap, a teal vest over a long mustard robe and a red sash) stands in the upper middle of the frame on the orphanage steps, smiling and opening his arms; a group of happy children of different ages gathers around him in the middle ground, seen at a distance, their faces in the middle band of the frame; warm afternoon light, a minaret and the sea behind. The lower part of the frame is an empty stone-paved square with no people.",
+        "refs": [
+          "content/art/shared/portraits/ali/bust_512.png"
+        ]
+      }
+    },
+    {
+      "id": "e5_climax_d",
+      "params": {
+        "seed": 20443,
+        "prompt": "In front of a newly built white stone orphanage in an Ottoman port town, the young man from the reference image (a lively young Ottoman sailor with short black hair under a red patterned turban cap, a teal vest over a long mustard robe and a red sash) stands in the upper middle of the frame on the orphanage steps, smiling and opening his arms; a group of happy children of different ages gathers around him in the middle ground, seen at a distance, their faces in the middle band of the frame; warm afternoon light, a minaret and the sea behind. The lower part of the frame is an empty stone-paved square with no people.",
+        "refs": [
+          "content/art/shared/portraits/ali/bust_512.png"
+        ]
+      }
+    }
+  ]
+}

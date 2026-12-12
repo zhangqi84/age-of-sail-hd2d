@@ -1,0 +1,3888 @@
+{
+  "entity_key": "original:person:1",
+  "person_id": 1,
+  "slug": "catalina",
+  "art_set": "hd2d",
+  "canvas": [
+    66,
+    66
+  ],
+  "pixels_per_meter": 32,
+  "pixel_size": 0.03125,
+  "anchor": [
+    32.5,
+    57
+  ],
+  "anchor_convention": {
+    "x": "pixel-center coordinate; canvas geometric center32.5",
+    "y": "pixel-center baseline on grounded last opaque row57",
+    "grounded_last_opaque_y": 57,
+    "grounded_exclusive_bottom_edge_y": 58,
+    "airborne": "preserve source gaps; no paste to57"
+  },
+  "sprite_outline": {
+    "width": 1,
+    "rgb": [
+      66,
+      40,
+      21
+    ],
+    "mode": "inner8neighbor boundary"
+  },
+  "palette_file": "content/art/hd2d/characters/catalina/palette.json",
+  "palette_sha256": "865f74d54c70fee288a22b0ed6c10bc44c4be490e9867c9a27d531332f7776a5",
+  "palette_status": "joint_all68_shared_palette_verified",
+  "path_basis": "repository_root",
+  "states": {
+    "idle": {
+      "frames_per_direction": 1,
+      "frame_count": 8,
+      "hold": false,
+      "loop": "time",
+      "playback_driver": "time",
+      "timing_by_direction": {
+        "up": {
+          "frame_count": 1
+        },
+        "up_right": {
+          "frame_count": 1
+        },
+        "right": {
+          "frame_count": 1
+        },
+        "down_right": {
+          "frame_count": 1
+        },
+        "down": {
+          "frame_count": 1
+        },
+        "down_left": {
+          "frame_count": 1
+        },
+        "left": {
+          "frame_count": 1
+        },
+        "up_left": {
+          "frame_count": 1
+        }
+      },
+      "directions": [
+        {
+          "asset_key": "original:person:1:idle:up",
+          "file": "content/art/hd2d/characters/catalina/idle/up/frame_000.png",
+          "package_file": "idle/up/frame_000.png",
+          "sha256": "8e48b7450a37fa71ce3b68324d43527db221391a5cd9d868cb2db304f5986c2d",
+          "direction": "up",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:idle:up_right",
+          "file": "content/art/hd2d/characters/catalina/idle/up_right/frame_000.png",
+          "package_file": "idle/up_right/frame_000.png",
+          "sha256": "bb0cc8bf7d6d33926551ab159b3de09dabf578bf417a0e8df1a84815c7c5c6a2",
+          "direction": "up_right",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:idle:right",
+          "file": "content/art/hd2d/characters/catalina/idle/right/frame_000.png",
+          "package_file": "idle/right/frame_000.png",
+          "sha256": "6670878b886b26053ad920e8b17baa586ff4ab96f014a42c9121708a5c327a4a",
+          "direction": "right",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:idle:down_right",
+          "file": "content/art/hd2d/characters/catalina/idle/down_right/frame_000.png",
+          "package_file": "idle/down_right/frame_000.png",
+          "sha256": "f321230bf41d889f2d17b18abc14e89b0069f2151ce75f4a551ba03d91fe58ac",
+          "direction": "down_right",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:idle:down",
+          "file": "content/art/hd2d/characters/catalina/idle/down/frame_000.png",
+          "package_file": "idle/down/frame_000.png",
+          "sha256": "81a70d86570811f2e61745e642456f708b5714002df70b3b368a824b3164efa1",
+          "direction": "down",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:idle:down_left",
+          "file": "content/art/hd2d/characters/catalina/idle/down_left/frame_000.png",
+          "package_file": "idle/down_left/frame_000.png",
+          "sha256": "0f6c08622bdbb89745455a9310afeeb35f00a468b3177f36ae227c4c3a884481",
+          "direction": "down_left",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:idle:left",
+          "file": "content/art/hd2d/characters/catalina/idle/left/frame_000.png",
+          "package_file": "idle/left/frame_000.png",
+          "sha256": "45f5a606091761ae21f341adffbd8d2a033fa94c7915ee33be29bd9b4b1e1dca",
+          "direction": "left",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:idle:up_left",
+          "file": "content/art/hd2d/characters/catalina/idle/up_left/frame_000.png",
+          "package_file": "idle/up_left/frame_000.png",
+          "sha256": "e267f8e859744c78203ce74b51cb845c032be6a204680443b947104024c754c3",
+          "direction": "up_left",
+          "frame_index": 0,
+          "frame_count": 1,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        }
+      ]
+    },
+    "walk": {
+      "frames_per_direction": 12,
+      "frame_count": 96,
+      "hold": false,
+      "loop": "repeat",
+      "playback_driver": "distance (gait.motion_drive); fixed fps fallback; restart at frame 0 on turn",
+      "timing_by_direction": {
+        "up": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "up_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "down_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "down": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "down_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        },
+        "up_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 51.2,
+          "fps": 22.5,
+          "contact_frames": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            11
+          ],
+          "transition_frames": [
+            3,
+            9
+          ]
+        }
+      },
+      "directions": [
+        {
+          "asset_key": "original:person:1:walk:up",
+          "file": "content/art/hd2d/characters/catalina/walk/up/frame_000.png",
+          "package_file": "walk/up/frame_000.png",
+          "sha256": "f9ce295d92f03a2e1f01c2def7d024b3f43faeb06afa0ccbf55c7705aad1608b",
+          "direction": "up",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up",
+          "file": "content/art/hd2d/characters/catalina/walk/up/frame_001.png",
+          "package_file": "walk/up/frame_001.png",
+          "sha256": "0e25ce25a13caf94255022ddf72ca01079c73fb904c46ddac70b0242d7ef86e2",
+          "direction": "up",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up",
+          "file": "content/art/hd2d/characters/catalina/walk/up/frame_002.png",
+          "package_file": "walk/up/frame_002.png",
+          "sha256": "7a9cdc45cc13d3982116e8c9105693a9f4e7a0fbf6eefe4781808b47f9b610ac",
+          "direction": "up",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up",
+          "file": "content/art/hd2d/characters/catalina/walk/up/frame_003.png",
+          "package_file": "walk/up/frame_003.png",
+          "sha256": "ca0677991cd86b5d300e000bdc004ff1a0640946d7473ec0e7fb17ac93d7dc5f",
+          "direction": "up",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up",
+          "file": "content/art/hd2d/characters/catalina/walk/up/frame_004.png",
+          "package_file": "walk/up/frame_004.png",
+          "sha256": "7f39ee5582e3af407a3a764cd9b64083b917a827972bf8e7343b4e8636f062d1",
+          "direction": "up",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up",
+          "file": "content/art/hd2d/characters/catalina/walk/up/frame_005.png",
+          "package_file": "walk/up/frame_005.png",
+          "sha256": "739d08dd6d12904881032586537c67a4e3e3e7aecf74d787b9063353b034e357",
+          "direction": "up",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up",
+          "file": "content/art/hd2d/characters/catalina/walk/up/frame_006.png",
+          "package_file": "walk/up/frame_006.png",
+          "sha256": "1c076f15d3cda4b71307e0e6e0b3a06506380df7ddaeca2750aeb8cc1e897f85",
+          "direction": "up",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up",
+          "file": "content/art/hd2d/characters/catalina/walk/up/frame_007.png",
+          "package_file": "walk/up/frame_007.png",
+          "sha256": "3848ef81a3c8c026445a1145a2c7ab407958bb3bd08fb478c17e43c843301c29",
+          "direction": "up",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up",
+          "file": "content/art/hd2d/characters/catalina/walk/up/frame_008.png",
+          "package_file": "walk/up/frame_008.png",
+          "sha256": "d19aedb4a00e17276119c35b35f10ab92c06141a44b432bf8959b4ebe3d20948",
+          "direction": "up",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up",
+          "file": "content/art/hd2d/characters/catalina/walk/up/frame_009.png",
+          "package_file": "walk/up/frame_009.png",
+          "sha256": "2bc8064cd0e6e51a2f2df13c8cd064cf748ab2aa81ce911c186870f0e688eee0",
+          "direction": "up",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up",
+          "file": "content/art/hd2d/characters/catalina/walk/up/frame_010.png",
+          "package_file": "walk/up/frame_010.png",
+          "sha256": "d3472b78677b8fd4e23020c6f1233a3c5b8e797019c9e4ac8c1a68ed41ca00dd",
+          "direction": "up",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up",
+          "file": "content/art/hd2d/characters/catalina/walk/up/frame_011.png",
+          "package_file": "walk/up/frame_011.png",
+          "sha256": "59fddf1fb22e8f26c54ad520ce54877c8c68e566e65975e96e47e238968c89ec",
+          "direction": "up",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_right",
+          "file": "content/art/hd2d/characters/catalina/walk/up_right/frame_000.png",
+          "package_file": "walk/up_right/frame_000.png",
+          "sha256": "afd06dbd4fcf2e5ba7a105e87aa774ec78b88bbcb951ea8ce5093c4a7d36e8d5",
+          "direction": "up_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_right",
+          "file": "content/art/hd2d/characters/catalina/walk/up_right/frame_001.png",
+          "package_file": "walk/up_right/frame_001.png",
+          "sha256": "353f81579586f435ff5c497ef4649337e3bea5fe4b974a7d7034fa3d888caa92",
+          "direction": "up_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_right",
+          "file": "content/art/hd2d/characters/catalina/walk/up_right/frame_002.png",
+          "package_file": "walk/up_right/frame_002.png",
+          "sha256": "4662757c6f765a878fd9889eb78b66ed96704ab53f66e250ac48b6b89bdeeda7",
+          "direction": "up_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_right",
+          "file": "content/art/hd2d/characters/catalina/walk/up_right/frame_003.png",
+          "package_file": "walk/up_right/frame_003.png",
+          "sha256": "28aabb2ef37b01a9e89776e123512a1bbf48ac41abaa441820f311a2a955ebb7",
+          "direction": "up_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_right",
+          "file": "content/art/hd2d/characters/catalina/walk/up_right/frame_004.png",
+          "package_file": "walk/up_right/frame_004.png",
+          "sha256": "0a1ff06eb1a87683e38cf6ad69c69f017cd80e04b716bda664f4da1cf33bc232",
+          "direction": "up_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_right",
+          "file": "content/art/hd2d/characters/catalina/walk/up_right/frame_005.png",
+          "package_file": "walk/up_right/frame_005.png",
+          "sha256": "5784350f2ce7e28e5cc076000a7676496d52f0e59e3e58fff1fb522c3c5815d7",
+          "direction": "up_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_right",
+          "file": "content/art/hd2d/characters/catalina/walk/up_right/frame_006.png",
+          "package_file": "walk/up_right/frame_006.png",
+          "sha256": "a36c8bbaa0f68d23a54e9b8fd1e0d9804c49c2a9bf699ba62676c0cb557b9680",
+          "direction": "up_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_right",
+          "file": "content/art/hd2d/characters/catalina/walk/up_right/frame_007.png",
+          "package_file": "walk/up_right/frame_007.png",
+          "sha256": "3f3fcc8f492e1d0529cfa962d7639e4b1c0d81a952501ee1019ff5ea03a3c3cc",
+          "direction": "up_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_right",
+          "file": "content/art/hd2d/characters/catalina/walk/up_right/frame_008.png",
+          "package_file": "walk/up_right/frame_008.png",
+          "sha256": "cd13eb310e427bc2f5cde24a9cea7aa81c0fdd2e930b207d6a019a202a8e0449",
+          "direction": "up_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_right",
+          "file": "content/art/hd2d/characters/catalina/walk/up_right/frame_009.png",
+          "package_file": "walk/up_right/frame_009.png",
+          "sha256": "2e3db2193b17fbdf50a56394a18e78f68d7b5cf385d49e762a90092c104e8a53",
+          "direction": "up_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_right",
+          "file": "content/art/hd2d/characters/catalina/walk/up_right/frame_010.png",
+          "package_file": "walk/up_right/frame_010.png",
+          "sha256": "d0a90efdb7c64b39f31341f3ef40210b392b10b386c78fbe48264f43fefafbb0",
+          "direction": "up_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_right",
+          "file": "content/art/hd2d/characters/catalina/walk/up_right/frame_011.png",
+          "package_file": "walk/up_right/frame_011.png",
+          "sha256": "c73f37cb5ef2356692a68052167264206f36b7f7b70c89b864e1b169b3cedb71",
+          "direction": "up_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:right",
+          "file": "content/art/hd2d/characters/catalina/walk/right/frame_000.png",
+          "package_file": "walk/right/frame_000.png",
+          "sha256": "bdd90e2f0d509db3fb7807fb5e63a9bdb6d1aadef6844ab63c67395c92405e68",
+          "direction": "right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:right",
+          "file": "content/art/hd2d/characters/catalina/walk/right/frame_001.png",
+          "package_file": "walk/right/frame_001.png",
+          "sha256": "ace43170154ae3fe1744948eef0150df64c46dd250ec66a1426fc3c05681f845",
+          "direction": "right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:right",
+          "file": "content/art/hd2d/characters/catalina/walk/right/frame_002.png",
+          "package_file": "walk/right/frame_002.png",
+          "sha256": "68d511cc8ca7163ec6ac75ed1daf513213fed8bd5b5d138248a506427b5c31b0",
+          "direction": "right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:right",
+          "file": "content/art/hd2d/characters/catalina/walk/right/frame_003.png",
+          "package_file": "walk/right/frame_003.png",
+          "sha256": "5ab1efcdbfa37c73b8fe4b0cbcae1ace6e90e241c13e592f49890d13d8521613",
+          "direction": "right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:right",
+          "file": "content/art/hd2d/characters/catalina/walk/right/frame_004.png",
+          "package_file": "walk/right/frame_004.png",
+          "sha256": "16b178d47bb1debd918fcb801d8ab7057f1180ed94628186b6d7f526ada4dd28",
+          "direction": "right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:right",
+          "file": "content/art/hd2d/characters/catalina/walk/right/frame_005.png",
+          "package_file": "walk/right/frame_005.png",
+          "sha256": "580af78460311b547b0be6400bed49f5fe575536676de6a6bdee13dba6d54f20",
+          "direction": "right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:right",
+          "file": "content/art/hd2d/characters/catalina/walk/right/frame_006.png",
+          "package_file": "walk/right/frame_006.png",
+          "sha256": "593da90a3c0f053b9550523cea9b7066de964e51de48b0e89285c7a7be451a84",
+          "direction": "right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:right",
+          "file": "content/art/hd2d/characters/catalina/walk/right/frame_007.png",
+          "package_file": "walk/right/frame_007.png",
+          "sha256": "3e901701df9cca0a0e54c60694d6ae58453007633768c9887e3723cb17ab7d74",
+          "direction": "right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:right",
+          "file": "content/art/hd2d/characters/catalina/walk/right/frame_008.png",
+          "package_file": "walk/right/frame_008.png",
+          "sha256": "831c98ee44228bf65f89118a832bd8214d4682e03b3ae82fd88cbdddab6d4e37",
+          "direction": "right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:right",
+          "file": "content/art/hd2d/characters/catalina/walk/right/frame_009.png",
+          "package_file": "walk/right/frame_009.png",
+          "sha256": "f29961c3f43da0959f4dec2f0a4ec513480fbf4f30378f8448fa6e38d3573d96",
+          "direction": "right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:right",
+          "file": "content/art/hd2d/characters/catalina/walk/right/frame_010.png",
+          "package_file": "walk/right/frame_010.png",
+          "sha256": "c2cffc27a1d0146311da1ac9a0f1227907de8254d1e05d8309967de8b2413bf8",
+          "direction": "right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:right",
+          "file": "content/art/hd2d/characters/catalina/walk/right/frame_011.png",
+          "package_file": "walk/right/frame_011.png",
+          "sha256": "ff88ba868c3025d41e1275576df11f9b7e18e73d055010ceedd8a24be9e2c403",
+          "direction": "right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_right",
+          "file": "content/art/hd2d/characters/catalina/walk/down_right/frame_000.png",
+          "package_file": "walk/down_right/frame_000.png",
+          "sha256": "267c856c51d330c6add853dd5054aa76ac9a7c44f4f82a707fe730fe715df228",
+          "direction": "down_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_right",
+          "file": "content/art/hd2d/characters/catalina/walk/down_right/frame_001.png",
+          "package_file": "walk/down_right/frame_001.png",
+          "sha256": "731b76cc8cd240f6f68c7871570a457d9ca3e2150c60710b7d22f626719b163d",
+          "direction": "down_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_right",
+          "file": "content/art/hd2d/characters/catalina/walk/down_right/frame_002.png",
+          "package_file": "walk/down_right/frame_002.png",
+          "sha256": "5ba4d54b322661da2e4c95c9d3bfc191ecb3cd4d38cba54dfbb6a26ada9742d0",
+          "direction": "down_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_right",
+          "file": "content/art/hd2d/characters/catalina/walk/down_right/frame_003.png",
+          "package_file": "walk/down_right/frame_003.png",
+          "sha256": "181a2ed7ae868c19f4577185334aa9364aa9679a8a5b8a477e878ffffbfe1c4c",
+          "direction": "down_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_right",
+          "file": "content/art/hd2d/characters/catalina/walk/down_right/frame_004.png",
+          "package_file": "walk/down_right/frame_004.png",
+          "sha256": "8770eb0d187d25d91b3868d583f2d30a1104ed4a679a1fcd0bd973379e1d2d5a",
+          "direction": "down_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_right",
+          "file": "content/art/hd2d/characters/catalina/walk/down_right/frame_005.png",
+          "package_file": "walk/down_right/frame_005.png",
+          "sha256": "146a9e97fed28c4dc0d741e577bfa42c12b9d237ec6c8c536224f4a61086d090",
+          "direction": "down_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_right",
+          "file": "content/art/hd2d/characters/catalina/walk/down_right/frame_006.png",
+          "package_file": "walk/down_right/frame_006.png",
+          "sha256": "21a268382896f33e8a4a435559551e407d4b4eadee46ed726714c5c5109016d6",
+          "direction": "down_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_right",
+          "file": "content/art/hd2d/characters/catalina/walk/down_right/frame_007.png",
+          "package_file": "walk/down_right/frame_007.png",
+          "sha256": "c9635092ebe6c393a57415d3fd6bd0417e85ff67efa8e547e5179d95d591cdc0",
+          "direction": "down_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_right",
+          "file": "content/art/hd2d/characters/catalina/walk/down_right/frame_008.png",
+          "package_file": "walk/down_right/frame_008.png",
+          "sha256": "ca4e38cc0800f150682f1129c77334891b3390420aec79ba406adffff68f453e",
+          "direction": "down_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_right",
+          "file": "content/art/hd2d/characters/catalina/walk/down_right/frame_009.png",
+          "package_file": "walk/down_right/frame_009.png",
+          "sha256": "ea52a0ebf39ce4ab925eddfd792d698623ad0c27c2cd7416748a1fdb491cb8af",
+          "direction": "down_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_right",
+          "file": "content/art/hd2d/characters/catalina/walk/down_right/frame_010.png",
+          "package_file": "walk/down_right/frame_010.png",
+          "sha256": "f71b022bbb0b6037148964928c99593caef3111914d45a3c5dd1994a02002052",
+          "direction": "down_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_right",
+          "file": "content/art/hd2d/characters/catalina/walk/down_right/frame_011.png",
+          "package_file": "walk/down_right/frame_011.png",
+          "sha256": "23f5db5210203f0a2281bdfb7b4a71d98d8dfb23dfa3263c7cc01860a85082b0",
+          "direction": "down_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down",
+          "file": "content/art/hd2d/characters/catalina/walk/down/frame_000.png",
+          "package_file": "walk/down/frame_000.png",
+          "sha256": "1cf5e5a7634dab5ff48a8ecdb6f58bf9424129edae5a530cd066fb224ffdb575",
+          "direction": "down",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down",
+          "file": "content/art/hd2d/characters/catalina/walk/down/frame_001.png",
+          "package_file": "walk/down/frame_001.png",
+          "sha256": "e0e5a2aed6d725f5037bca1274fcfc7f9627ec3ccbdfb201db171f4cea59f405",
+          "direction": "down",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down",
+          "file": "content/art/hd2d/characters/catalina/walk/down/frame_002.png",
+          "package_file": "walk/down/frame_002.png",
+          "sha256": "a285d590f22fabcd4fbebd03e5d7e8447abc44f7b2c38944d104cc6d33fccccf",
+          "direction": "down",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down",
+          "file": "content/art/hd2d/characters/catalina/walk/down/frame_003.png",
+          "package_file": "walk/down/frame_003.png",
+          "sha256": "3c2965a488ab81c7caa470d621c69922167cf6c42f3254026be329498141b132",
+          "direction": "down",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down",
+          "file": "content/art/hd2d/characters/catalina/walk/down/frame_004.png",
+          "package_file": "walk/down/frame_004.png",
+          "sha256": "1ab391eafb8333d5aa9eef6d33cfc7559087d2ba830fa6a78d8f35f39539aa4d",
+          "direction": "down",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down",
+          "file": "content/art/hd2d/characters/catalina/walk/down/frame_005.png",
+          "package_file": "walk/down/frame_005.png",
+          "sha256": "e4fa8597bb9ef499f98261d38fed62981846d16c2e5539b3578585a1f9ac690f",
+          "direction": "down",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down",
+          "file": "content/art/hd2d/characters/catalina/walk/down/frame_006.png",
+          "package_file": "walk/down/frame_006.png",
+          "sha256": "f2a148afa3fae8a2f64ca2249eef316a63e80aa2dbc37cefe5e2a8076d2f62b5",
+          "direction": "down",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down",
+          "file": "content/art/hd2d/characters/catalina/walk/down/frame_007.png",
+          "package_file": "walk/down/frame_007.png",
+          "sha256": "3f95ccf3e54a955efdd62d5043d6371aceaab2f9fafa23fb6b815149c5d1a99c",
+          "direction": "down",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down",
+          "file": "content/art/hd2d/characters/catalina/walk/down/frame_008.png",
+          "package_file": "walk/down/frame_008.png",
+          "sha256": "81da00b00f40fee7d9f555a348862be9c47430860340df3474c68585fc18bd75",
+          "direction": "down",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down",
+          "file": "content/art/hd2d/characters/catalina/walk/down/frame_009.png",
+          "package_file": "walk/down/frame_009.png",
+          "sha256": "205f82650da6f99a31e211431e8200e103bdeabf7fde951d6891f58f9a8f20cf",
+          "direction": "down",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down",
+          "file": "content/art/hd2d/characters/catalina/walk/down/frame_010.png",
+          "package_file": "walk/down/frame_010.png",
+          "sha256": "b90027fc1862a4955494658297e0fbbf6a92453a2d5f6178756890dd3afdb6fd",
+          "direction": "down",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down",
+          "file": "content/art/hd2d/characters/catalina/walk/down/frame_011.png",
+          "package_file": "walk/down/frame_011.png",
+          "sha256": "bc4f660186682ced077d819fd567c09c19c21f9dd52965fa86dc020e1a1dabc2",
+          "direction": "down",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_left",
+          "file": "content/art/hd2d/characters/catalina/walk/down_left/frame_000.png",
+          "package_file": "walk/down_left/frame_000.png",
+          "sha256": "a20ab18e57d0e8c03e4e5b6573dd10383d6d16044883696f004452f9bbc9daaa",
+          "direction": "down_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_left",
+          "file": "content/art/hd2d/characters/catalina/walk/down_left/frame_001.png",
+          "package_file": "walk/down_left/frame_001.png",
+          "sha256": "0d04d4a4a270bab3398e150a3dcee81f7515d703b8cd7dc2fc8ab03377c8d672",
+          "direction": "down_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_left",
+          "file": "content/art/hd2d/characters/catalina/walk/down_left/frame_002.png",
+          "package_file": "walk/down_left/frame_002.png",
+          "sha256": "6e020fa9992ed80718e536bc0386d3d9fe9cd91900b4292947f87baba49aa913",
+          "direction": "down_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_left",
+          "file": "content/art/hd2d/characters/catalina/walk/down_left/frame_003.png",
+          "package_file": "walk/down_left/frame_003.png",
+          "sha256": "334cb368c61bfb15ef8eadd5c14f631c6d94626a00ed1fb74f7ccf5980fd8d03",
+          "direction": "down_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_left",
+          "file": "content/art/hd2d/characters/catalina/walk/down_left/frame_004.png",
+          "package_file": "walk/down_left/frame_004.png",
+          "sha256": "e0162cb71147a72d3ae8833b6fe75a628da1411611d1c661d4441fd7e75daf18",
+          "direction": "down_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_left",
+          "file": "content/art/hd2d/characters/catalina/walk/down_left/frame_005.png",
+          "package_file": "walk/down_left/frame_005.png",
+          "sha256": "a9c0bd00874ada2b4ff21251eb7d31531a880cadbe536b4449664fe765bc51f7",
+          "direction": "down_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_left",
+          "file": "content/art/hd2d/characters/catalina/walk/down_left/frame_006.png",
+          "package_file": "walk/down_left/frame_006.png",
+          "sha256": "b9f5261ecaaa11987126f40f1a0c2f5e290155ce9f3b1ae5fc449d9aeb788fbe",
+          "direction": "down_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_left",
+          "file": "content/art/hd2d/characters/catalina/walk/down_left/frame_007.png",
+          "package_file": "walk/down_left/frame_007.png",
+          "sha256": "ce2b90712659663086d91b121eec5f1a40066f4ce50cdaf1cd3ce6b238aa6a43",
+          "direction": "down_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_left",
+          "file": "content/art/hd2d/characters/catalina/walk/down_left/frame_008.png",
+          "package_file": "walk/down_left/frame_008.png",
+          "sha256": "f71723c01770586c20e14c591f61da460e69717ccdc88c1cab2d999b31c5b383",
+          "direction": "down_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_left",
+          "file": "content/art/hd2d/characters/catalina/walk/down_left/frame_009.png",
+          "package_file": "walk/down_left/frame_009.png",
+          "sha256": "c39d3c904d2b51878907cb01a124cc677431a1946cc1736900cf78f89c9d5bdb",
+          "direction": "down_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_left",
+          "file": "content/art/hd2d/characters/catalina/walk/down_left/frame_010.png",
+          "package_file": "walk/down_left/frame_010.png",
+          "sha256": "324b980cd73f90950a39b690029edd8ca5b327b2133f95a787b3e1c21a5a5a67",
+          "direction": "down_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:down_left",
+          "file": "content/art/hd2d/characters/catalina/walk/down_left/frame_011.png",
+          "package_file": "walk/down_left/frame_011.png",
+          "sha256": "6751fc4c83aafedc25e3b5ac5f73bdd30dbb585835452533c1ec4ecbffa07cfd",
+          "direction": "down_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:left",
+          "file": "content/art/hd2d/characters/catalina/walk/left/frame_000.png",
+          "package_file": "walk/left/frame_000.png",
+          "sha256": "fa316972b3c61c4eb347390f898401b81220a215ec58d48e1d8d094313ff7107",
+          "direction": "left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:left",
+          "file": "content/art/hd2d/characters/catalina/walk/left/frame_001.png",
+          "package_file": "walk/left/frame_001.png",
+          "sha256": "76bb48d6f9d0e8cf2751b22ebb33ec1f22ac4eea5ff734d6e17bf2a71bcb5177",
+          "direction": "left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:left",
+          "file": "content/art/hd2d/characters/catalina/walk/left/frame_002.png",
+          "package_file": "walk/left/frame_002.png",
+          "sha256": "a67c619d57752f71459557384d727768afa3e1c2247db396f20e3e257ea9cea7",
+          "direction": "left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:left",
+          "file": "content/art/hd2d/characters/catalina/walk/left/frame_003.png",
+          "package_file": "walk/left/frame_003.png",
+          "sha256": "9607cb698d195288c34b759072b74a995b8bed27e4f40caf25035e021ffb4849",
+          "direction": "left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:left",
+          "file": "content/art/hd2d/characters/catalina/walk/left/frame_004.png",
+          "package_file": "walk/left/frame_004.png",
+          "sha256": "71f537c2b263d2684ccd5a164ec4c7502f974f2de38b9ba185b759cd65b34a2d",
+          "direction": "left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:left",
+          "file": "content/art/hd2d/characters/catalina/walk/left/frame_005.png",
+          "package_file": "walk/left/frame_005.png",
+          "sha256": "61901498f6b08f285eb90f69479c615131ba8bcc58b2121e2f8d61b081b61a35",
+          "direction": "left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:left",
+          "file": "content/art/hd2d/characters/catalina/walk/left/frame_006.png",
+          "package_file": "walk/left/frame_006.png",
+          "sha256": "921b614e2921163737eb9cd3869ac76bc28e2357cc4b9a3ec2028027c7a82579",
+          "direction": "left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:left",
+          "file": "content/art/hd2d/characters/catalina/walk/left/frame_007.png",
+          "package_file": "walk/left/frame_007.png",
+          "sha256": "c99eaf806b0c536245877f0e5b342f929c1d099148aa5f3b3a38f41b1be75192",
+          "direction": "left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:left",
+          "file": "content/art/hd2d/characters/catalina/walk/left/frame_008.png",
+          "package_file": "walk/left/frame_008.png",
+          "sha256": "a91830a1fca67602a5b4300998487ce74df3531b7511de816511cb70361ace6b",
+          "direction": "left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:left",
+          "file": "content/art/hd2d/characters/catalina/walk/left/frame_009.png",
+          "package_file": "walk/left/frame_009.png",
+          "sha256": "5aeb25d918ed3b912ca80e73454b3cc34583116d7341e19e594ec855e0371438",
+          "direction": "left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:left",
+          "file": "content/art/hd2d/characters/catalina/walk/left/frame_010.png",
+          "package_file": "walk/left/frame_010.png",
+          "sha256": "5c51e0858775fad9c53349474b7f418ce39982d4031bcc6e9ab8660df4af4b2b",
+          "direction": "left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:left",
+          "file": "content/art/hd2d/characters/catalina/walk/left/frame_011.png",
+          "package_file": "walk/left/frame_011.png",
+          "sha256": "05fda7a6c88f57de7c306faacaa769d493f1c6bb8c35e1f634c923ecde1e23df",
+          "direction": "left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_left",
+          "file": "content/art/hd2d/characters/catalina/walk/up_left/frame_000.png",
+          "package_file": "walk/up_left/frame_000.png",
+          "sha256": "51dfb39868be76328af0dcb9af4a5a8a79a403d758fa48dc1a7f6a383eb0b011",
+          "direction": "up_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_left",
+          "file": "content/art/hd2d/characters/catalina/walk/up_left/frame_001.png",
+          "package_file": "walk/up_left/frame_001.png",
+          "sha256": "ed70b7ffc532865741625423260e77b07daa63f9d908457df9e221ecb02caffb",
+          "direction": "up_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_left",
+          "file": "content/art/hd2d/characters/catalina/walk/up_left/frame_002.png",
+          "package_file": "walk/up_left/frame_002.png",
+          "sha256": "30aeb6f22dd33ba337d4ae493c56c08cb696fab13bcb4422816f5997c53c40fe",
+          "direction": "up_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_left",
+          "file": "content/art/hd2d/characters/catalina/walk/up_left/frame_003.png",
+          "package_file": "walk/up_left/frame_003.png",
+          "sha256": "40c065270f6e5d1c53c946331f2de7478295fc6986a878078273ccf5e0e69bd8",
+          "direction": "up_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_left",
+          "file": "content/art/hd2d/characters/catalina/walk/up_left/frame_004.png",
+          "package_file": "walk/up_left/frame_004.png",
+          "sha256": "326ad23817343c10108e728b31abcaace4283af1dd14f6cbd9501127c186b4d9",
+          "direction": "up_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_left",
+          "file": "content/art/hd2d/characters/catalina/walk/up_left/frame_005.png",
+          "package_file": "walk/up_left/frame_005.png",
+          "sha256": "f6a97656801045b5e1e3c8dc4a2e78b084640697e4a7fc7fbff6901e2326186c",
+          "direction": "up_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_left",
+          "file": "content/art/hd2d/characters/catalina/walk/up_left/frame_006.png",
+          "package_file": "walk/up_left/frame_006.png",
+          "sha256": "9616fff4815bbb8b38cb2ab2a8b4154f3074836294112113d56949c1a8b11110",
+          "direction": "up_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_left",
+          "file": "content/art/hd2d/characters/catalina/walk/up_left/frame_007.png",
+          "package_file": "walk/up_left/frame_007.png",
+          "sha256": "06cbc535ed63d96b987d727121052d9f73b42a63067915af7ffefc8676bc2804",
+          "direction": "up_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_left",
+          "file": "content/art/hd2d/characters/catalina/walk/up_left/frame_008.png",
+          "package_file": "walk/up_left/frame_008.png",
+          "sha256": "a34a3e1b7ad33c3e662445f995c35d314c6e6f0babeae262024eb5ad04fd39d3",
+          "direction": "up_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_left",
+          "file": "content/art/hd2d/characters/catalina/walk/up_left/frame_009.png",
+          "package_file": "walk/up_left/frame_009.png",
+          "sha256": "70bbebf2006bd3c963cd9575f4cc92d8d6f9d2b7b68f9d5bb23581b39ec8e7ed",
+          "direction": "up_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_left",
+          "file": "content/art/hd2d/characters/catalina/walk/up_left/frame_010.png",
+          "package_file": "walk/up_left/frame_010.png",
+          "sha256": "f9644c90e957dd3a6243f29505d3af85dd1b68b59112a493cccb9f591a5910b4",
+          "direction": "up_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:walk:up_left",
+          "file": "content/art/hd2d/characters/catalina/walk/up_left/frame_011.png",
+          "package_file": "walk/up_left/frame_011.png",
+          "sha256": "3a519ced93694a97fb65083cd1a8b0fe934a56304d8dc7ef9ef455a025cd1dbb",
+          "direction": "up_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        }
+      ]
+    },
+    "run": {
+      "frames_per_direction": 12,
+      "frame_count": 96,
+      "hold": false,
+      "loop": "repeat",
+      "playback_driver": "distance (gait.motion_drive); fixed fps fallback; restart at frame 0 on turn",
+      "timing_by_direction": {
+        "up": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "up_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "down_right": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "down": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "down_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        },
+        "up_left": {
+          "frame_count": 12,
+          "distance_per_cycle_px": 122.88,
+          "fps": 20.8333,
+          "contact_frames": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7,
+            9,
+            10,
+            11
+          ],
+          "transition_frames": [
+            2,
+            8
+          ]
+        }
+      },
+      "directions": [
+        {
+          "asset_key": "original:person:1:run:up",
+          "file": "content/art/hd2d/characters/catalina/run/up/frame_000.png",
+          "package_file": "run/up/frame_000.png",
+          "sha256": "313a454e2267cadb969b9f1f5616c83fb71d96f0e0db899f5d9ac502e3015ba8",
+          "direction": "up",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up",
+          "file": "content/art/hd2d/characters/catalina/run/up/frame_001.png",
+          "package_file": "run/up/frame_001.png",
+          "sha256": "6c03d397bea80cd1a63ee57a21a33b99f93dffeb0f263abec3ba6810b0cd41bc",
+          "direction": "up",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up",
+          "file": "content/art/hd2d/characters/catalina/run/up/frame_002.png",
+          "package_file": "run/up/frame_002.png",
+          "sha256": "86a944c713d8a3d5d9970d7b58b259b31210f0ec2bdb1b8400ce1db794d03b0d",
+          "direction": "up",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up",
+          "file": "content/art/hd2d/characters/catalina/run/up/frame_003.png",
+          "package_file": "run/up/frame_003.png",
+          "sha256": "0188cc1c40b9a8ce98a7ab7365855de5f6326e202358613113a41ba3467e8082",
+          "direction": "up",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up",
+          "file": "content/art/hd2d/characters/catalina/run/up/frame_004.png",
+          "package_file": "run/up/frame_004.png",
+          "sha256": "f484019316abb4eb30a01ac66e3498f8db11448d32bf7ece2d12a54a9986d698",
+          "direction": "up",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up",
+          "file": "content/art/hd2d/characters/catalina/run/up/frame_005.png",
+          "package_file": "run/up/frame_005.png",
+          "sha256": "e08898af6bb236c433269b9fb981d2ac3fe45cf36e6c1e8086b10c332ff8ba12",
+          "direction": "up",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up",
+          "file": "content/art/hd2d/characters/catalina/run/up/frame_006.png",
+          "package_file": "run/up/frame_006.png",
+          "sha256": "b657b4d31282db2349bafb89eb6ef34bab716d0a626cd7c437e4618a34e52186",
+          "direction": "up",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up",
+          "file": "content/art/hd2d/characters/catalina/run/up/frame_007.png",
+          "package_file": "run/up/frame_007.png",
+          "sha256": "429330a23c5b65222fef88493981397fbb040fe88a9e95be0b0f185f008a42a2",
+          "direction": "up",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up",
+          "file": "content/art/hd2d/characters/catalina/run/up/frame_008.png",
+          "package_file": "run/up/frame_008.png",
+          "sha256": "9d3a38a8b7aa3bc90c5cc1bc381633474850b2fd038358fff0a933323a789ab4",
+          "direction": "up",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up",
+          "file": "content/art/hd2d/characters/catalina/run/up/frame_009.png",
+          "package_file": "run/up/frame_009.png",
+          "sha256": "f11051c748807bfabf8c32d62eff860ea8a317bb345acf60c891544bc7416e47",
+          "direction": "up",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up",
+          "file": "content/art/hd2d/characters/catalina/run/up/frame_010.png",
+          "package_file": "run/up/frame_010.png",
+          "sha256": "f032e1caccbf3650d87f43b7a231e24c02ddb76f38e5cfa5998c1d143100e5b8",
+          "direction": "up",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up",
+          "file": "content/art/hd2d/characters/catalina/run/up/frame_011.png",
+          "package_file": "run/up/frame_011.png",
+          "sha256": "f1b0b3715e805c8bc198429f3d094b583d5fef3f5478ab00671d3fbc0dcd3961",
+          "direction": "up",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_right",
+          "file": "content/art/hd2d/characters/catalina/run/up_right/frame_000.png",
+          "package_file": "run/up_right/frame_000.png",
+          "sha256": "0a78c50a7e4e6ed70b83aef7827179e28362787517bf76b9fedbc22b9ee4af33",
+          "direction": "up_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_right",
+          "file": "content/art/hd2d/characters/catalina/run/up_right/frame_001.png",
+          "package_file": "run/up_right/frame_001.png",
+          "sha256": "5323c6d81b1edfb2f170140a296ba874db2a77a252cb659af70c403cfdec9570",
+          "direction": "up_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_right",
+          "file": "content/art/hd2d/characters/catalina/run/up_right/frame_002.png",
+          "package_file": "run/up_right/frame_002.png",
+          "sha256": "ca500c8ac3b3848bdc6039b08447ce215e98487027816473725e150c25b1dd5d",
+          "direction": "up_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_right",
+          "file": "content/art/hd2d/characters/catalina/run/up_right/frame_003.png",
+          "package_file": "run/up_right/frame_003.png",
+          "sha256": "96e708399c1709493a315dde47fa0001318289717dc2c9d72724e13ea5c5d0a3",
+          "direction": "up_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_right",
+          "file": "content/art/hd2d/characters/catalina/run/up_right/frame_004.png",
+          "package_file": "run/up_right/frame_004.png",
+          "sha256": "f10a05db0416e856b135c78e3450d7bf54d52f7de18dfe8af57339a18e69941a",
+          "direction": "up_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_right",
+          "file": "content/art/hd2d/characters/catalina/run/up_right/frame_005.png",
+          "package_file": "run/up_right/frame_005.png",
+          "sha256": "c60bad6933014ec91c7921ff7719aa3b9b9ebe83cbe56d9dcdee52059f6c0bfd",
+          "direction": "up_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_right",
+          "file": "content/art/hd2d/characters/catalina/run/up_right/frame_006.png",
+          "package_file": "run/up_right/frame_006.png",
+          "sha256": "99b5ca381cd076834f431337e887580bf0329bcc2100ab9a30c1b91c6d9cd720",
+          "direction": "up_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_right",
+          "file": "content/art/hd2d/characters/catalina/run/up_right/frame_007.png",
+          "package_file": "run/up_right/frame_007.png",
+          "sha256": "d9921686c053a4de324c3d9a74e83b8390114aeed7accefdb2454b29a89d21f5",
+          "direction": "up_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_right",
+          "file": "content/art/hd2d/characters/catalina/run/up_right/frame_008.png",
+          "package_file": "run/up_right/frame_008.png",
+          "sha256": "5027ef4523ea3a9999b650b5881965954c088e330100998d3a0d1044085eb2c3",
+          "direction": "up_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_right",
+          "file": "content/art/hd2d/characters/catalina/run/up_right/frame_009.png",
+          "package_file": "run/up_right/frame_009.png",
+          "sha256": "12e7e47ba8ba959c59e6ade3af3f29834ebeccc622ea73e1b3e32988ba2954fc",
+          "direction": "up_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_right",
+          "file": "content/art/hd2d/characters/catalina/run/up_right/frame_010.png",
+          "package_file": "run/up_right/frame_010.png",
+          "sha256": "873f8f691595d2c19fa90acdf9227c2389f6bf927da2eac748afdeeeb5aa156f",
+          "direction": "up_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_right",
+          "file": "content/art/hd2d/characters/catalina/run/up_right/frame_011.png",
+          "package_file": "run/up_right/frame_011.png",
+          "sha256": "418299592ead0faddb2ea4b6176e983012f8ef5e5ab291634d0ea8cefed0b096",
+          "direction": "up_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:right",
+          "file": "content/art/hd2d/characters/catalina/run/right/frame_000.png",
+          "package_file": "run/right/frame_000.png",
+          "sha256": "e4d91e549663badbad87e640c3dc15acfa4c0b1034675c09606decaf6b9383e5",
+          "direction": "right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:right",
+          "file": "content/art/hd2d/characters/catalina/run/right/frame_001.png",
+          "package_file": "run/right/frame_001.png",
+          "sha256": "d10a27292b05ace0261895857325ee6bb915fd9a7ba18550d58a7d6bab0eadc5",
+          "direction": "right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:right",
+          "file": "content/art/hd2d/characters/catalina/run/right/frame_002.png",
+          "package_file": "run/right/frame_002.png",
+          "sha256": "c9aed81f345c112ba670a2c82465fd6576b0061581172b2cc2da8643c7fad6af",
+          "direction": "right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:right",
+          "file": "content/art/hd2d/characters/catalina/run/right/frame_003.png",
+          "package_file": "run/right/frame_003.png",
+          "sha256": "e844cfb7cc2dc1562d66bc0b7e28382fdd92c35937afead93dbbedc9c6d1190d",
+          "direction": "right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:right",
+          "file": "content/art/hd2d/characters/catalina/run/right/frame_004.png",
+          "package_file": "run/right/frame_004.png",
+          "sha256": "d02b2a127d8c0c119bac1240843322cab4b6313cb3f2323b37a3d98c671c7079",
+          "direction": "right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:right",
+          "file": "content/art/hd2d/characters/catalina/run/right/frame_005.png",
+          "package_file": "run/right/frame_005.png",
+          "sha256": "1d6a3bf57c28b45aa60e82e5230f5033d0f40cbad9db0104daae48c1ba39c807",
+          "direction": "right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:right",
+          "file": "content/art/hd2d/characters/catalina/run/right/frame_006.png",
+          "package_file": "run/right/frame_006.png",
+          "sha256": "f5f83982cb01c94823f4dc956470fd22ef89a5e164155f82e550f1bd83fbd6cd",
+          "direction": "right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:right",
+          "file": "content/art/hd2d/characters/catalina/run/right/frame_007.png",
+          "package_file": "run/right/frame_007.png",
+          "sha256": "1271c8b528a5929e6ae6429ec077b5a94857f853bc442589393136161d829ad8",
+          "direction": "right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:right",
+          "file": "content/art/hd2d/characters/catalina/run/right/frame_008.png",
+          "package_file": "run/right/frame_008.png",
+          "sha256": "757ced6764031f7e3a1f17fc7d712506ee5ecc0f13cba8a5036952414812157f",
+          "direction": "right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:right",
+          "file": "content/art/hd2d/characters/catalina/run/right/frame_009.png",
+          "package_file": "run/right/frame_009.png",
+          "sha256": "eb331e6834582a796e287ba832acb79bb379fc49c58c6e9327a218b144bf09a8",
+          "direction": "right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:right",
+          "file": "content/art/hd2d/characters/catalina/run/right/frame_010.png",
+          "package_file": "run/right/frame_010.png",
+          "sha256": "9e8e5621284677f17407ade5635153f9373d8e8a9ab1366daa783838ee3e23e0",
+          "direction": "right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:right",
+          "file": "content/art/hd2d/characters/catalina/run/right/frame_011.png",
+          "package_file": "run/right/frame_011.png",
+          "sha256": "d7807259f3678cbeb838456728fa2f0a74817953c64da9cedc5f6e7c93169ef9",
+          "direction": "right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_right",
+          "file": "content/art/hd2d/characters/catalina/run/down_right/frame_000.png",
+          "package_file": "run/down_right/frame_000.png",
+          "sha256": "2ec8a790b20387a51bb68573fb88065ee99501c168e515606fc53ebfe20abeeb",
+          "direction": "down_right",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_right",
+          "file": "content/art/hd2d/characters/catalina/run/down_right/frame_001.png",
+          "package_file": "run/down_right/frame_001.png",
+          "sha256": "f6fa8e7f1f4dae76bbe0da13eb618fd5246eadd3ec75eb3a67f0d4b869141145",
+          "direction": "down_right",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_right",
+          "file": "content/art/hd2d/characters/catalina/run/down_right/frame_002.png",
+          "package_file": "run/down_right/frame_002.png",
+          "sha256": "c28a3dec10d3e85c64ee918528d9b66ee8a92e2a24d46b423b1e4b914e015310",
+          "direction": "down_right",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_right",
+          "file": "content/art/hd2d/characters/catalina/run/down_right/frame_003.png",
+          "package_file": "run/down_right/frame_003.png",
+          "sha256": "b6ac798bfa13da2080cc7b02e504b3a75cf794fe2e7869ad6a914c2623e4a049",
+          "direction": "down_right",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_right",
+          "file": "content/art/hd2d/characters/catalina/run/down_right/frame_004.png",
+          "package_file": "run/down_right/frame_004.png",
+          "sha256": "3deed408f664c614dcb97d1530547f368f05c009e3225637e34fa35d4ebf666a",
+          "direction": "down_right",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_right",
+          "file": "content/art/hd2d/characters/catalina/run/down_right/frame_005.png",
+          "package_file": "run/down_right/frame_005.png",
+          "sha256": "16ee87f776788ecafc2792698e54c8ce5d6565ee6bf368cad8bb921782f60e4e",
+          "direction": "down_right",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_right",
+          "file": "content/art/hd2d/characters/catalina/run/down_right/frame_006.png",
+          "package_file": "run/down_right/frame_006.png",
+          "sha256": "46b2f148c663c4948315ef6fe1450ca3498e08881227a5db2f88b4079b0afff0",
+          "direction": "down_right",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_right",
+          "file": "content/art/hd2d/characters/catalina/run/down_right/frame_007.png",
+          "package_file": "run/down_right/frame_007.png",
+          "sha256": "ce1c611631fe4ee722a7f56c97200ac20750214c31c2a546c0b0f03e07783d85",
+          "direction": "down_right",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_right",
+          "file": "content/art/hd2d/characters/catalina/run/down_right/frame_008.png",
+          "package_file": "run/down_right/frame_008.png",
+          "sha256": "c9a2fe8e14b1c67c2630162e768f259ffbfdd6d03ea29ae81d197d31a01653f9",
+          "direction": "down_right",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_right",
+          "file": "content/art/hd2d/characters/catalina/run/down_right/frame_009.png",
+          "package_file": "run/down_right/frame_009.png",
+          "sha256": "f4524daa716a258ad4b42eeb04da0997d165201f05df71e4434ae785b10c93ed",
+          "direction": "down_right",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_right",
+          "file": "content/art/hd2d/characters/catalina/run/down_right/frame_010.png",
+          "package_file": "run/down_right/frame_010.png",
+          "sha256": "c238e71c15c20dc953afdedb55d5812e8c038a548d6ec86e38a4cb83b82e1bb0",
+          "direction": "down_right",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_right",
+          "file": "content/art/hd2d/characters/catalina/run/down_right/frame_011.png",
+          "package_file": "run/down_right/frame_011.png",
+          "sha256": "440195ade4ada309fd3d5e1eac7e9941e84e6665f87a72722e53ddc7409757bd",
+          "direction": "down_right",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down",
+          "file": "content/art/hd2d/characters/catalina/run/down/frame_000.png",
+          "package_file": "run/down/frame_000.png",
+          "sha256": "77a4bc07a5a96bab7b433881922d891b7a5cddf61b92da2769c185576811a2c5",
+          "direction": "down",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down",
+          "file": "content/art/hd2d/characters/catalina/run/down/frame_001.png",
+          "package_file": "run/down/frame_001.png",
+          "sha256": "2ed561ff05c4afa824f80cf9cd1ab5d1df368bf53c98e2ea952d211dd921a3a6",
+          "direction": "down",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down",
+          "file": "content/art/hd2d/characters/catalina/run/down/frame_002.png",
+          "package_file": "run/down/frame_002.png",
+          "sha256": "99c2faeb69f99a5a22fec6fd36b521d26a2d6eb7e660514ae02dc02a65755cdd",
+          "direction": "down",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down",
+          "file": "content/art/hd2d/characters/catalina/run/down/frame_003.png",
+          "package_file": "run/down/frame_003.png",
+          "sha256": "0be8816f0836945c6249aa5f3297912d63105fbe40372b855eaefd2db86fe857",
+          "direction": "down",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down",
+          "file": "content/art/hd2d/characters/catalina/run/down/frame_004.png",
+          "package_file": "run/down/frame_004.png",
+          "sha256": "0a459ffffd038a5f1420615279820db9f95cc4fae31a8d1da58a9b10a3409e41",
+          "direction": "down",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down",
+          "file": "content/art/hd2d/characters/catalina/run/down/frame_005.png",
+          "package_file": "run/down/frame_005.png",
+          "sha256": "d9f7194ed28b282a406a7c4a69993e99ee58cb7cc91fea8a75705c22aea8205f",
+          "direction": "down",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down",
+          "file": "content/art/hd2d/characters/catalina/run/down/frame_006.png",
+          "package_file": "run/down/frame_006.png",
+          "sha256": "81f79a01b5591ee4b730134fe9fcabcdd2a544c778e823d4ada3f0d2f84a8486",
+          "direction": "down",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down",
+          "file": "content/art/hd2d/characters/catalina/run/down/frame_007.png",
+          "package_file": "run/down/frame_007.png",
+          "sha256": "7144eeebcf78213fc00ed6a1c58725a60e76914b38d0204c7a77a76bc2cf29d9",
+          "direction": "down",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down",
+          "file": "content/art/hd2d/characters/catalina/run/down/frame_008.png",
+          "package_file": "run/down/frame_008.png",
+          "sha256": "a894b44f79f84cfa3e71e11d95c50d5d51ef4f25943d0a48e4320403dd418d9e",
+          "direction": "down",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down",
+          "file": "content/art/hd2d/characters/catalina/run/down/frame_009.png",
+          "package_file": "run/down/frame_009.png",
+          "sha256": "56dfd7f96f75d49625372642eeed7bbcaf689f29a737f940b2eed8d9c03b0783",
+          "direction": "down",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down",
+          "file": "content/art/hd2d/characters/catalina/run/down/frame_010.png",
+          "package_file": "run/down/frame_010.png",
+          "sha256": "ce85249b97f864dc791f38f38384eb21a5edd2ab9f8d9f5da3278ad63a538622",
+          "direction": "down",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down",
+          "file": "content/art/hd2d/characters/catalina/run/down/frame_011.png",
+          "package_file": "run/down/frame_011.png",
+          "sha256": "bc7808848e7896cfb00cf47a6af9e01ef1b8f089a3be70595a287f8b3aae513c",
+          "direction": "down",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_left",
+          "file": "content/art/hd2d/characters/catalina/run/down_left/frame_000.png",
+          "package_file": "run/down_left/frame_000.png",
+          "sha256": "eee6145686aa8cc375026052f69c69db6df0eb35b10164237eb6625b8384c86a",
+          "direction": "down_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_left",
+          "file": "content/art/hd2d/characters/catalina/run/down_left/frame_001.png",
+          "package_file": "run/down_left/frame_001.png",
+          "sha256": "08660efb828a68cb59a2caefbc1e63537525b5cd6460c4348a0c5a489cee634b",
+          "direction": "down_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_left",
+          "file": "content/art/hd2d/characters/catalina/run/down_left/frame_002.png",
+          "package_file": "run/down_left/frame_002.png",
+          "sha256": "7ad210d185d14e1f6424ace695fe478312fb0d421659460a35e6ea17336e511e",
+          "direction": "down_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_left",
+          "file": "content/art/hd2d/characters/catalina/run/down_left/frame_003.png",
+          "package_file": "run/down_left/frame_003.png",
+          "sha256": "6b1ff29e57de31b0ac6184ade00e326d25d8bbe7f0bc3df899a7b7b339bdc37d",
+          "direction": "down_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_left",
+          "file": "content/art/hd2d/characters/catalina/run/down_left/frame_004.png",
+          "package_file": "run/down_left/frame_004.png",
+          "sha256": "19b1ea33b6f90035cee6bc34f5226ed627591f722f2fd6104372f55b2184a7c9",
+          "direction": "down_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_left",
+          "file": "content/art/hd2d/characters/catalina/run/down_left/frame_005.png",
+          "package_file": "run/down_left/frame_005.png",
+          "sha256": "21d16c13c3246dd09e9771c0415a492433b20740c4a6f0410851a85db90dbd7c",
+          "direction": "down_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_left",
+          "file": "content/art/hd2d/characters/catalina/run/down_left/frame_006.png",
+          "package_file": "run/down_left/frame_006.png",
+          "sha256": "929312f8615dcbe632a2877b8fd4ba03f0404781df177df1f34987501103a726",
+          "direction": "down_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_left",
+          "file": "content/art/hd2d/characters/catalina/run/down_left/frame_007.png",
+          "package_file": "run/down_left/frame_007.png",
+          "sha256": "b7f9e52f253d0ba4f61c499da1861df59535dea80c37a72cb107ceeb8c19ff7c",
+          "direction": "down_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_left",
+          "file": "content/art/hd2d/characters/catalina/run/down_left/frame_008.png",
+          "package_file": "run/down_left/frame_008.png",
+          "sha256": "1dab4e1b98f1797c7948e109e4af1437ead4e551d057987dfededd5311de8749",
+          "direction": "down_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_left",
+          "file": "content/art/hd2d/characters/catalina/run/down_left/frame_009.png",
+          "package_file": "run/down_left/frame_009.png",
+          "sha256": "36ce5fb407c835fb89c5fe768a0ccf36579a697db16da53bdce7b44f479ae5ff",
+          "direction": "down_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_left",
+          "file": "content/art/hd2d/characters/catalina/run/down_left/frame_010.png",
+          "package_file": "run/down_left/frame_010.png",
+          "sha256": "6c2105e28b8444756e1e6d965c7118941d9db24581dbcb8d95edb0fbc1122288",
+          "direction": "down_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:down_left",
+          "file": "content/art/hd2d/characters/catalina/run/down_left/frame_011.png",
+          "package_file": "run/down_left/frame_011.png",
+          "sha256": "44911ad8a11043d88ef0650ee0aca04235559c762e80f14eeaad0f1f7ff3a4d8",
+          "direction": "down_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:left",
+          "file": "content/art/hd2d/characters/catalina/run/left/frame_000.png",
+          "package_file": "run/left/frame_000.png",
+          "sha256": "b18cf1c128b0def30a28216072b51b4c2b51b19dd2cfc0844a23c60a11dd0503",
+          "direction": "left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:left",
+          "file": "content/art/hd2d/characters/catalina/run/left/frame_001.png",
+          "package_file": "run/left/frame_001.png",
+          "sha256": "8b89dd67e1fee39be18fa7392fc8b5b9cc0366f192adb40b5249ebfcd82d1332",
+          "direction": "left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:left",
+          "file": "content/art/hd2d/characters/catalina/run/left/frame_002.png",
+          "package_file": "run/left/frame_002.png",
+          "sha256": "711485a8a2f2ced969f90c69a8ebde139480b6d54f2a9a0b5ed269e1fe3ca149",
+          "direction": "left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:left",
+          "file": "content/art/hd2d/characters/catalina/run/left/frame_003.png",
+          "package_file": "run/left/frame_003.png",
+          "sha256": "96b30840b1be3ecbde0120b2ddc7132483e8f2b0ba7753b019e801644f937798",
+          "direction": "left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:left",
+          "file": "content/art/hd2d/characters/catalina/run/left/frame_004.png",
+          "package_file": "run/left/frame_004.png",
+          "sha256": "8eee0d8979dd83830471dcdf0541512bb5846f1c9a2189706a858e4146a4252e",
+          "direction": "left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:left",
+          "file": "content/art/hd2d/characters/catalina/run/left/frame_005.png",
+          "package_file": "run/left/frame_005.png",
+          "sha256": "26ebc5881c3015b266da97c8486297f31c60ef505ffe82301c1822d935ddbf97",
+          "direction": "left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:left",
+          "file": "content/art/hd2d/characters/catalina/run/left/frame_006.png",
+          "package_file": "run/left/frame_006.png",
+          "sha256": "d0daba083ffdffa2f58e8d2976fbaca960c1dcc1e9e9b9505c2c9f36a494cd60",
+          "direction": "left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:left",
+          "file": "content/art/hd2d/characters/catalina/run/left/frame_007.png",
+          "package_file": "run/left/frame_007.png",
+          "sha256": "fb1a72a61f031250a3606364d7b546c91515276bc7689af65c42bd002a0b1712",
+          "direction": "left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:left",
+          "file": "content/art/hd2d/characters/catalina/run/left/frame_008.png",
+          "package_file": "run/left/frame_008.png",
+          "sha256": "95609e74cf04ed9c78f22aaaaa0c63242d92debde4b99c7cf5cce79d3fa99e67",
+          "direction": "left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:left",
+          "file": "content/art/hd2d/characters/catalina/run/left/frame_009.png",
+          "package_file": "run/left/frame_009.png",
+          "sha256": "0e8b3ff5a4309dc6c7dcc427eed546ca7b201f9ef2e7f5f423cab4b0df78cc0a",
+          "direction": "left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:left",
+          "file": "content/art/hd2d/characters/catalina/run/left/frame_010.png",
+          "package_file": "run/left/frame_010.png",
+          "sha256": "6f233fecc466e7f9d429721c9ae5cf7d0fca9c54ff436802c9f7838a9ba398c4",
+          "direction": "left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:left",
+          "file": "content/art/hd2d/characters/catalina/run/left/frame_011.png",
+          "package_file": "run/left/frame_011.png",
+          "sha256": "13ce1c66b35ac053183af5bbf4893ec8b7e3da669d06495657e6fb794da0eb84",
+          "direction": "left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_left",
+          "file": "content/art/hd2d/characters/catalina/run/up_left/frame_000.png",
+          "package_file": "run/up_left/frame_000.png",
+          "sha256": "14f95ce29aaf75a966935f3a4e93d0bdf04da2c0f42480d4bd2f4e70188df339",
+          "direction": "up_left",
+          "frame_index": 0,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_left",
+          "file": "content/art/hd2d/characters/catalina/run/up_left/frame_001.png",
+          "package_file": "run/up_left/frame_001.png",
+          "sha256": "1060f909cee954e2c8865c27a25dad75ecdca32fbc8b4696c6129bb065464442",
+          "direction": "up_left",
+          "frame_index": 1,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_left",
+          "file": "content/art/hd2d/characters/catalina/run/up_left/frame_002.png",
+          "package_file": "run/up_left/frame_002.png",
+          "sha256": "ca686f5967eadcd5487db549bd3a2e9bfe3c376b43be86f58c49108ee37bf707",
+          "direction": "up_left",
+          "frame_index": 2,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_left",
+          "file": "content/art/hd2d/characters/catalina/run/up_left/frame_003.png",
+          "package_file": "run/up_left/frame_003.png",
+          "sha256": "03eb681029700718420a2149d8afc3786b53d35820bb5d7f9c0bdad3fc30af8d",
+          "direction": "up_left",
+          "frame_index": 3,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_left",
+          "file": "content/art/hd2d/characters/catalina/run/up_left/frame_004.png",
+          "package_file": "run/up_left/frame_004.png",
+          "sha256": "6c89859373d647d52a821de0cb4ed39fd3f8d85ee2397e453447668c8104b57e",
+          "direction": "up_left",
+          "frame_index": 4,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_left",
+          "file": "content/art/hd2d/characters/catalina/run/up_left/frame_005.png",
+          "package_file": "run/up_left/frame_005.png",
+          "sha256": "ae5c6ecd553c969f7faefb6a99b73422ce841381f18e6f9b4e093b62530b9975",
+          "direction": "up_left",
+          "frame_index": 5,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_left",
+          "file": "content/art/hd2d/characters/catalina/run/up_left/frame_006.png",
+          "package_file": "run/up_left/frame_006.png",
+          "sha256": "edc5f130e10981a2a80ed07b375559360e10d176df345b3d7caac01fb2c1ccf4",
+          "direction": "up_left",
+          "frame_index": 6,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_left",
+          "file": "content/art/hd2d/characters/catalina/run/up_left/frame_007.png",
+          "package_file": "run/up_left/frame_007.png",
+          "sha256": "5d6972594eed9f42a94e9e651287f24354f8915bbbfd533e31b3fc6150e83b8c",
+          "direction": "up_left",
+          "frame_index": 7,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_left",
+          "file": "content/art/hd2d/characters/catalina/run/up_left/frame_008.png",
+          "package_file": "run/up_left/frame_008.png",
+          "sha256": "55909ca09a010bc1ffaa1c396b30ce8f016de7a0824d80fc124d76e21dede872",
+          "direction": "up_left",
+          "frame_index": 8,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_left",
+          "file": "content/art/hd2d/characters/catalina/run/up_left/frame_009.png",
+          "package_file": "run/up_left/frame_009.png",
+          "sha256": "c581cbda323edd1cc8fe1d1caa96cef4c34ab995e6a813c2927f065e2fcc08c4",
+          "direction": "up_left",
+          "frame_index": 9,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_left",
+          "file": "content/art/hd2d/characters/catalina/run/up_left/frame_010.png",
+          "package_file": "run/up_left/frame_010.png",
+          "sha256": "079bb3c4e7bd6e5ce4dceee49d407230d2086533d5bf22d95a063131cfeea1b3",
+          "direction": "up_left",
+          "frame_index": 10,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        },
+        {
+          "asset_key": "original:person:1:run:up_left",
+          "file": "content/art/hd2d/characters/catalina/run/up_left/frame_011.png",
+          "package_file": "run/up_left/frame_011.png",
+          "sha256": "7237e4b0c9eeeb50fcae02031a677ad49694fb2d8db68c59686b9bdf19865141",
+          "direction": "up_left",
+          "frame_index": 11,
+          "frame_count": 12,
+          "anchor": [
+            32.5,
+            57
+          ],
+          "canvas": [
+            66,
+            66
+          ]
+        }
+      ]
+    }
+  },
+  "frame_count": 200,
+  "state_counts": {
+    "idle": 8,
+    "walk": 96,
+    "run": 96
+  },
+  "source_set_manifest": {
+    "file": "art_source/characters/20261016_revision/five_character_batch/catalina/review_20261017_v2/set_manifest.json",
+    "sha256": "33368b81af312056ea48c197a976ec399829bb4b6074267d53174ffa0e6ba50e",
+    "schema": "groups"
+  },
+  "acceptance_status": "technical_candidate_visual_pending",
+  "user_visual_acceptance": false,
+  "strict_contact_numeric_pass": null,
+  "exceptions": [],
+  "source_acceptance_record": null,
+  "source_review_status": "design_phase_technical_selfcheck_pass_visual_pending",
+  "source_readback_audit": null,
+  "source_final_visual_acceptance": false,
+  "generated_calls": 0,
+  "image_transformations": 0,
+  "engineering_defaults": {
+    "walk_pixels_per_second": 128,
+    "run_pixels_per_second": 256,
+    "changes_rules": false
+  },
+  "prior_runtime_snapshot": "art_source/characters/20261017_runtime_exports_remaining/catalina/snapshots/catalina/inventory.json",
+  "compatibility": "states.<state>.directions flattened frame records retained; idle asset_keys unchanged; movement key adds frame index",
+  "revision_44deg": {
+    "source": "art/npc-h3-walk bed505831 art_source/hd2d/npc/h3_walk/heroes/catalina/out",
+    "note": "idle 与 walk 换成 44° H3 新帧，四向各自生成不镜像；walk 的每循环像素与 frame_weights 取美术清单。run 未换（城市视图不用 run）。新帧不在 palette.json 共享色板内。"
+  },
+  "downscale": {
+    "from_pixels_per_meter": 64,
+    "from_canvas": [
+      128,
+      128
+    ],
+    "method": "2×2 预乘 alpha 面积平均（四格至少两格不透明）+ 量化回原帧颜色 + 按 outline 色重画 1 像素 8 邻域内描边 + 四周 1 像素透明边（tools/hd2d/halve_city_sprites.py）"
+  },
+  "gait": {
+    "facing_side_bias": 0.35,
+    "run_min_speed_mps": 3.0,
+    "settle_transition_s": 0.08,
+    "motion_drive": true,
+    "eight_directions": true
+  },
+  "run_d_route": {
+    "source": "nk2-art-packs/wip/walk_trial/deliver/D_skel/catalina",
+    "decision": "用户 2026-11-25 看实机录像“可以，定稿”",
+    "note": "run 12 帧 1.92 米/循环，transition_frames [2,8]；上身取待机原像素，臂与腿按共用步态表重画；11-25：正北正南摆臂加大（走 6、跑 9 像素）"
+  },
+  "walk_d_route": {
+    "source": "nk2-art-packs/wip/walk_trial/deliver/D_skel/catalina",
+    "decision": "用户 2026-11-25 看实机录像“可以，定稿”",
+    "note": "walk 12 帧 0.8 米/循环，transition_frames [3,9]；南北向亮暗交替；11-25：正北正南摆臂加大（走 6、跑 9 像素）"
+  }
+}

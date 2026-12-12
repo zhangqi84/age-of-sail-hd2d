@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  大航海时代Ⅱ RE 正式版 macOS 签名用的 entitlements（hardened runtime，不沙盒，不走 App Store）。
+  最小集为空：依据 Godot 官方文档 tutorials/export/exporting_for_macos.html 对各项的说明逐项判断（线 7，2026-12-09）。
+  - cs.allow-jit / cs.allow-unsigned-executable-memory / cs.allow-dyld-environment-variables：
+    文档说只有带动态或自修改原生代码的插件才需要（Mono 导出另行常开）。本作纯 GDScript，不用 C#、不用 GDExtension，不开。
+  - cs.disable-library-validation：文档说用 GDExtension、外部插件或 ad-hoc 签名时开。正式版用 Developer ID 签名，
+    包内 Frameworks 为空、不加载第三方动态库，不开。（候选包走临时签名，不用这份文件。）
+  - device.audio-input / device.camera / personal-information.location：游戏不录音、不用摄像头、不定位，不开。
+  - personal-information.addressbook / calendars / photos-library、automation.apple-events：
+    文档说 Godot 本身不支持，只有插件需要时才开，不开。
+  - get-task-allow（debugging）：文档要求正式导出关闭，公证也不允许打开，不开。
+  - app-sandbox：只在 App Store 发行时需要，不开。
+  这份文件为空字典；改动必须先在本机试签并启动到标题验证（make_installers.py 的 sign-identity 参数）。
+-->
+<plist version="1.0">
+<dict>
+</dict>
+</plist>

@@ -1,0 +1,28 @@
+{
+ "_comment": "里斯本 Q 版树（KayKit）像素贴图覆盖：无缝树叶贴图 2 种；种子 8990–8991。",
+ "defaults": {
+  "steps": 40
+ },
+ "jobs": [
+  {
+   "id": "tree_foliage_tile",
+   "params": {
+    "seed": 8990,
+    "width": 1024,
+    "height": 1024,
+    "style": "Seamless tileable pixel-art texture for an HD-2D style JRPG, chunky clearly visible square pixels (low-resolution about 64 pixels wide scaled up 16x nearest-neighbour), limited palette of about 10 colours, dark 1-pixel outlines, hand-placed pixel shading, flat orthographic view filling the whole image edge to edge, even lighting. ",
+    "prompt": "dense cartoon tree foliage made of many small rounded leaf clumps, fresh medium green with lighter yellow-green highlights on top of each clump and darker green gaps between them, cute storybook style"
+   }
+  },
+  {
+   "id": "tree_foliage_tile_b",
+   "params": {
+    "seed": 8991,
+    "width": 1024,
+    "height": 1024,
+    "style": "Seamless tileable pixel-art texture for an HD-2D style JRPG, chunky clearly visible square pixels (low-resolution about 64 pixels wide scaled up 16x nearest-neighbour), limited palette of about 10 colours, dark 1-pixel outlines, hand-placed pixel shading, flat orthographic view filling the whole image edge to edge, even lighting. ",
+    "prompt": "dense cartoon olive tree foliage made of small pointed leaves in little clusters, sage and olive green with pale highlights and darker gaps, cute storybook style"
+   }
+  }
+ ]
+}

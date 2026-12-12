@@ -1,0 +1,43 @@
+{
+  "_comment": "伊斯兰 NPC 补绘：walker_a 左向走路第 3、7 帧弯腰使头顶低 3–4 像素；walker_b 背面待机画成了侧脸（正面、背面走路的上半身取自该帧）。同种子，只改提示词。",
+  "defaults": {
+    "steps": 40,
+    "width": 1024,
+    "height": 1024
+  },
+  "jobs": [
+    {
+      "id": "npc_islamic__walker_a_walk_left_02",
+      "params": {
+        "seed": 9120,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Ottoman townsman: a full black beard, a white wrapped turban, a long white cotton robe to the ankles with a dark red open sleeveless vest over it, a striped sash at the waist, soft red leather slippers. The outfit is left-right symmetric (nothing on only one side). Upright walking posture with the back straight and the head held high, a moderate step, the same height as when standing. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/islamic/walker_a/walk/left/frame_002.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_islamic__walker_a_walk_left_06",
+      "params": {
+        "seed": 9120,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction toward the left of the image (side view), and its overall size and position. The character is a 16th-century Ottoman townsman: a full black beard, a white wrapped turban, a long white cotton robe to the ankles with a dark red open sleeveless vest over it, a striped sash at the waist, soft red leather slippers. The outfit is left-right symmetric (nothing on only one side). Upright walking posture with the back straight and the head held high, a moderate step, the same height as when standing. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/islamic/walker_a/walk/left/frame_006.png",
+          "art_source/hd2d/npc_c1/style/style_joao_left.png"
+        ]
+      }
+    },
+    {
+      "id": "npc_islamic__walker_b_idle_up_00",
+      "params": {
+        "seed": 9121,
+        "prompt": "Convert image 1 into a pixel-art game sprite drawn in exactly the art style of image 2 (chibi JRPG hero sprite: large head with expressive anime face, clean 1-pixel dark brown outline, cel shading, crisp pixels). Do not keep the 3D plastic look of image 1 at all; only keep its pose, its facing direction away from the viewer (back view: we see only the back of the head and the back of the body, the face is NOT visible; anything worn only on the front, such as an apron, is NOT visible from behind), and its overall size and position. The character is a 16th-century Ottoman townswoman: a long dark teal headscarf covering the hair and shoulders, a long loose dark teal robe to the ankles, a white veil across the lower face, embroidered sleeve cuffs, simple slippers. The outfit is left-right symmetric (nothing on only one side). Seen exactly from behind: only the back of the hood and the long cloak are visible, no face, no face veil, no profile. Plain flat blue-grey background, no text, no ground shadow.",
+        "refs": [
+          "art_source/hd2d/npc/pose/islamic/walker_b/idle/up/frame_000.png",
+          "art_source/hd2d/npc_c1/style/style_joao_up.png"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "萨莎第一次叫他哥哥",
+      "speaker": {
+        "face": 127,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:0000841D"
+    },
+    {
+      "cue": "text",
+      "note": "“哥哥”一声的特写",
+      "speaker": {
+        "face": 5,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:0000842C"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:xa6_3",
+      "note": "萨莎牵着孤儿芦斯姆",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 127,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:000084F1"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "萨莎请求照顾这孩子",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 127,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00008536"
+    },
+    {
+      "cue": "text",
+      "note": "萨达姆提议在伊斯坦布尔买房，全员同框",
+      "speaker": {
+        "face": 40,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:000085BA"
+    },
+    {
+      "cue": "text",
+      "note": "决定为孤儿建设施",
+      "speaker": {
+        "face": 5,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:00008635"
+    },
+    {
+      "cue": "text",
+      "note": "芦斯姆成为家人",
+      "speaker": {
+        "face": 5,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR6.MES:byte:000086A9"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR6:0000272A",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

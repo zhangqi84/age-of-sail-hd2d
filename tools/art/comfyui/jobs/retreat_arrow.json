@@ -1,0 +1,89 @@
+{
+  "_comment": "海战撤退方向箭头候选，种子 30101–30106（#1397）。由 art_source/ui/hd2d/retreat_arrow/make_jobs.py 生成。",
+  "jobs": [
+    {
+      "id": "retreat_arrow_a_line_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30101,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 768,
+        "refs": [
+          "content/art/shared/ui_hd2d/battle_menu/frame.png"
+        ],
+        "prompt": "Use only the material, colours and lighting of image 1 (polished antique gold metal with fine engraved edge, like the gold trim of image 1). Make one single game UI arrow icon pointing straight to the LEFT, horizontal, seen exactly from above, completely flat, no perspective, no tilt. The arrow is perfectly symmetric top to bottom, lit evenly from straight above so the upper and lower halves have identical shading and there is no directional highlight. Wide shape, aspect 2:1, filling 88% of the width, centered. Place it alone on a completely plain flat solid chroma-key green background (#00B000) with no shadow, no glow, no floor, no water, no ship, no other objects. No text, no letters, no numbers. The arrow is: an elegant slender arrow drawn as a thin polished gold metal outline with a hollow interior filled with deep dark navy blue enamel, a gently swept arrowhead with slightly curved barbs and a tapering shaft, refined and light, like fine gold inlay"
+      }
+    },
+    {
+      "id": "retreat_arrow_a_line_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30102,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 768,
+        "refs": [
+          "content/art/shared/ui_hd2d/battle_menu/frame.png"
+        ],
+        "prompt": "Use only the material, colours and lighting of image 1 (polished antique gold metal with fine engraved edge, like the gold trim of image 1). Make one single game UI arrow icon pointing straight to the LEFT, horizontal, seen exactly from above, completely flat, no perspective, no tilt. The arrow is perfectly symmetric top to bottom, lit evenly from straight above so the upper and lower halves have identical shading and there is no directional highlight. Wide shape, aspect 2:1, filling 88% of the width, centered. Place it alone on a completely plain flat solid chroma-key green background (#00B000) with no shadow, no glow, no floor, no water, no ship, no other objects. No text, no letters, no numbers. The arrow is: an elegant slender arrow drawn as a thin polished gold metal outline with a hollow interior filled with deep dark navy blue enamel, a gently swept arrowhead with slightly curved barbs and a tapering shaft, refined and light, like fine gold inlay"
+      }
+    },
+    {
+      "id": "retreat_arrow_b_relief_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30103,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 768,
+        "refs": [
+          "content/art/shared/ui_hd2d/battle_menu/frame.png"
+        ],
+        "prompt": "Use only the material, colours and lighting of image 1 (polished antique gold metal with fine engraved edge, like the gold trim of image 1). Make one single game UI arrow icon pointing straight to the LEFT, horizontal, seen exactly from above, completely flat, no perspective, no tilt. The arrow is perfectly symmetric top to bottom, lit evenly from straight above so the upper and lower halves have identical shading and there is no directional highlight. Wide shape, aspect 2:1, filling 88% of the width, centered. Place it alone on a completely plain flat solid chroma-key green background (#00B000) with no shadow, no glow, no floor, no water, no ship, no other objects. No text, no letters, no numbers. The arrow is: a thick solid embossed gold arrow with a bevelled raised rim and a raised central ridge running along the shaft into the arrowhead, a short broad shaft and a large bold arrowhead, heavy and sturdy like a cast brass ship fitting, engraved border line"
+      }
+    },
+    {
+      "id": "retreat_arrow_b_relief_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30104,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 768,
+        "refs": [
+          "content/art/shared/ui_hd2d/battle_menu/frame.png"
+        ],
+        "prompt": "Use only the material, colours and lighting of image 1 (polished antique gold metal with fine engraved edge, like the gold trim of image 1). Make one single game UI arrow icon pointing straight to the LEFT, horizontal, seen exactly from above, completely flat, no perspective, no tilt. The arrow is perfectly symmetric top to bottom, lit evenly from straight above so the upper and lower halves have identical shading and there is no directional highlight. Wide shape, aspect 2:1, filling 88% of the width, centered. Place it alone on a completely plain flat solid chroma-key green background (#00B000) with no shadow, no glow, no floor, no water, no ship, no other objects. No text, no letters, no numbers. The arrow is: a thick solid embossed gold arrow with a bevelled raised rim and a raised central ridge running along the shaft into the arrowhead, a short broad shaft and a large bold arrowhead, heavy and sturdy like a cast brass ship fitting, engraved border line"
+      }
+    },
+    {
+      "id": "retreat_arrow_c_ribbon_a",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30105,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 768,
+        "refs": [
+          "content/art/shared/ui_hd2d/battle_menu/frame.png"
+        ],
+        "prompt": "Use only the material, colours and lighting of image 1 (polished antique gold metal with fine engraved edge, like the gold trim of image 1). Make one single game UI arrow icon pointing straight to the LEFT, horizontal, seen exactly from above, completely flat, no perspective, no tilt. The arrow is perfectly symmetric top to bottom, lit evenly from straight above so the upper and lower halves have identical shading and there is no directional highlight. Wide shape, aspect 2:1, filling 88% of the width, centered. Place it alone on a completely plain flat solid chroma-key green background (#00B000) with no shadow, no glow, no floor, no water, no ship, no other objects. No text, no letters, no numbers. The arrow is: a polished gold arrowhead with an engraved rim at the left, trailing behind it to the right a short flowing swallow-tailed ribbon banner of deep navy blue cloth edged with thin gold, the ribbon waving gently but symmetric top and bottom like a ship's wake"
+      }
+    },
+    {
+      "id": "retreat_arrow_c_ribbon_b",
+      "workflow": "qwen21_i2i.api.json",
+      "params": {
+        "seed": 30106,
+        "denoise": 1.0,
+        "width": 1536,
+        "height": 768,
+        "refs": [
+          "content/art/shared/ui_hd2d/battle_menu/frame.png"
+        ],
+        "prompt": "Use only the material, colours and lighting of image 1 (polished antique gold metal with fine engraved edge, like the gold trim of image 1). Make one single game UI arrow icon pointing straight to the LEFT, horizontal, seen exactly from above, completely flat, no perspective, no tilt. The arrow is perfectly symmetric top to bottom, lit evenly from straight above so the upper and lower halves have identical shading and there is no directional highlight. Wide shape, aspect 2:1, filling 88% of the width, centered. Place it alone on a completely plain flat solid chroma-key green background (#00B000) with no shadow, no glow, no floor, no water, no ship, no other objects. No text, no letters, no numbers. The arrow is: a polished gold arrowhead with an engraved rim at the left, trailing behind it to the right a short flowing swallow-tailed ribbon banner of deep navy blue cloth edged with thin gold, the ribbon waving gently but symmetric top and bottom like a ship's wake"
+      }
+    }
+  ]
+}

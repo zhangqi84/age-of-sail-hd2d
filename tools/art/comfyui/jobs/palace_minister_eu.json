@@ -1,0 +1,54 @@
+{
+  "_comment": "RC-351 欧洲王宫大臣样张 3 方向 × 2 种子，种子 32010–32015。由 art_source/facilities/20261121_palace_minister/make_jobs.py 生成。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "style": "This is an RGBA format image with transparency. Semi-realistic anime character portrait for a historical age-of-sail video game dialogue screen, half-body bust framed from the top of the head down to the hips, the whole head and hair inside the frame with a little margin. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric, leather and metal textures; warm soft lighting from the upper left. Early 16th-century Western European royal court clothing (Portuguese, Spanish and English court fashion), modest and fully clothed. The character's body is turned slightly toward the left of the image and the eyes look toward the left of the image.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "palace_minister_eu_a_chancellor_1",
+      "params": {
+        "seed": 32010,
+        "prompt": "A venerable royal chancellor in his late sixties, pale skin, a long neatly combed white beard, deep-set wise eyes, a black velvet flat cap, a long black velvet gown with a wide dark brown fur collar over a black doublet, a heavy gold chain of office with a pendant, holding a folded royal decree sealed with red wax ribbons. No crown. No text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "palace_minister_eu_a_chancellor_2",
+      "params": {
+        "seed": 32011,
+        "prompt": "A venerable royal chancellor in his late sixties, pale skin, a long neatly combed white beard, deep-set wise eyes, a black velvet flat cap, a long black velvet gown with a wide dark brown fur collar over a black doublet, a heavy gold chain of office with a pendant, holding a folded royal decree sealed with red wax ribbons. No crown. No text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "palace_minister_eu_b_secretary_1",
+      "params": {
+        "seed": 32012,
+        "prompt": "A shrewd royal secretary of state in his fifties, light skin, dark hair greying at the temples, a short trimmed grey beard, a calm measuring gaze, a dark crimson wool gown with a brown marten fur collar over a black doublet, a thin gold chain, a black flat cap, holding a leather-bound state ledger and a quill. No crown. No text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "palace_minister_eu_b_secretary_2",
+      "params": {
+        "seed": 32013,
+        "prompt": "A shrewd royal secretary of state in his fifties, light skin, dark hair greying at the temples, a short trimmed grey beard, a calm measuring gaze, a dark crimson wool gown with a brown marten fur collar over a black doublet, a thin gold chain, a black flat cap, holding a leather-bound state ledger and a quill. No crown. No text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "palace_minister_eu_c_steward_1",
+      "params": {
+        "seed": 32014,
+        "prompt": "A stern, upright lord high steward of the royal household in his sixties, weathered light skin, short white hair and a short white beard, a high-collared deep navy blue robe with gold-embroidered edges and a sable fur collar, a gold chain with a small medallion, holding a long white wooden staff of office topped with a small gold finial. No crown. No text or letters. The image has an alpha channel and a transparent background."
+      }
+    },
+    {
+      "id": "palace_minister_eu_c_steward_2",
+      "params": {
+        "seed": 32015,
+        "prompt": "A stern, upright lord high steward of the royal household in his sixties, weathered light skin, short white hair and a short white beard, a high-collared deep navy blue robe with gold-embroidered edges and a sable fur collar, a gold chain with a small medallion, holding a long white wooden staff of office topped with a small gold finial. No crown. No text or letters. The image has an alpha channel and a transparent background."
+      }
+    }
+  ]
+}

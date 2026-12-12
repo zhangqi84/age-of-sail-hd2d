@@ -1,0 +1,173 @@
+{
+  "family": "ACC-X-SAVE-RECOVER",
+  "cases": [
+    {
+      "id": "ACC-X-SAVE-RECOVER-C01",
+      "title": "自动槽坏JSON/未来版本/缺内容包三分类及菜单禁用/轮换一致",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/product-decisions.md#DEC-SAVE-POINT",
+      "expect_source": "hand:M5-B-159自动槽轮换与迁移工作包",
+      "status": "covered",
+      "notes": "新增独立边界验收；内存与user目录矩阵保持原件，迁移故障用内存可控失败点。"
+    },
+    {
+      "id": "ACC-X-SAVE-RECOVER-C02",
+      "title": "无效旧auto保留原件及备份且列表不显示",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/product-decisions.md#DEC-SAVE-POINT",
+      "expect_source": "hand:M5-B-159自动槽轮换与迁移工作包",
+      "status": "covered",
+      "notes": "新增独立边界验收；内存与user目录矩阵保持原件，迁移故障用内存可控失败点。"
+    },
+    {
+      "id": "ACC-X-SAVE-RECOVER-C03",
+      "title": "auto1存在时无论有效性均保留旧auto/备份/目标字节",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/product-decisions.md#DEC-SAVE-POINT",
+      "expect_source": "hand:M5-B-159自动槽轮换与迁移工作包",
+      "status": "covered",
+      "notes": "新增独立边界验收；内存与user目录矩阵保持原件，迁移故障用内存可控失败点。"
+    },
+    {
+      "id": "ACC-X-SAVE-RECOVER-C04",
+      "title": "迁移写入/读回/删auto失败保留原件与备份",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/product-decisions.md#DEC-SAVE-POINT",
+      "expect_source": "hand:M5-B-159自动槽轮换与迁移工作包",
+      "status": "covered",
+      "notes": "原严格删除两文件合同RED已保留；批准6230864539后只删除auto，auto.bak永久保留；失败阶段不再包含禁止执行的删bak。"
+    },
+    {
+      "id": "ACC-X-SAVE-RECOVER-C05",
+      "title": "自动槽时间并列按槽顺序，手动槽时间/内容不参与轮换",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/product-decisions.md#DEC-SAVE-POINT",
+      "expect_source": "hand:M5-B-159自动槽轮换与迁移工作包",
+      "status": "covered",
+      "notes": "新增独立边界验收；内存与user目录矩阵保持原件，迁移故障用内存可控失败点。"
+    },
+    {
+      "id": "ACC-X-SAVE-RECOVER-C06",
+      "title": "本自动槽子族之外的手动恢复与其他异常生命周期",
+      "dimensions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": "docs/research/有效目录/spec/验收矩阵.json#ACC-X-SAVE-RECOVER",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "手动槽坏JSON/空文件/未来版本分类为存在但无效且不隐藏其他有效槽；写失败与配额不足保留原字节；有效保存可覆盖恢复坏槽；不从.bak自动恢复；非法槽名拒绝。内存后端故障注入。"
+    },
+    {
+      "id": "ACC-X-SAVE-RECOVER-C07",
+      "title": "成功迁移保留孤立auto.bak，列表隐藏且不从孤立bak恢复",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/validation/m5-b.md",
+      "expect_source": "hand:Issue159批准6230864539",
+      "status": "covered",
+      "notes": "内存故障注入与隔离user目录向量；不增加后端方法，目标相同还必须完整_decode通过才能删原auto。"
+    },
+    {
+      "id": "ACC-X-SAVE-RECOVER-C08",
+      "title": "删除auto失败后重启仅重试删除，不再次写已校验auto1",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/validation/m5-b.md",
+      "expect_source": "hand:Issue159批准6230864539",
+      "status": "covered",
+      "notes": "内存故障注入与隔离user目录向量；不增加后端方法，目标相同还必须完整_decode通过才能删原auto。"
+    },
+    {
+      "id": "ACC-X-SAVE-RECOVER-C09",
+      "title": "相同无效auto/auto1不能证明已迁移，原件继续保留",
+      "dimensions": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "source": "docs/validation/m5-b.md",
+      "expect_source": "hand:Issue159批准6230864539",
+      "status": "covered",
+      "notes": "内存故障注入与隔离user目录向量；不增加后端方法，目标相同还必须完整_decode通过才能删原auto。"
+    },
+    {
+      "id": "ACC-X-SAVE-RECOVER-C10",
+      "title": "真实存储上的断电中断与原子替换恢复",
+      "dimensions": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "source": "docs/research/有效目录/spec/验收矩阵.json#ACC-X-SAVE-RECOVER",
+      "expect_source": "contract",
+      "status": "blocked",
+      "reason": "写入中途断电或进程被杀后的文件状态只能在桌面与移动真机的文件系统上实测，内存后端无法模拟，见真机清单。",
+      "notes": "C06只证明接口层的失败保留，不证明平台原子重命名行为。"
+    },
+    {
+      "id": "ACC-X-SAVE-RECOVER-C11",
+      "title": "港内存读档列表停着时关窗：写城内保护档并展开等待链退出",
+      "dimensions": [
+        1,
+        3,
+        6
+      ],
+      "source": "docs/product-decisions.md#DEC-CITY-SAVE",
+      "expect_source": "hand:主导10-31派活（#812未做项）",
+      "status": "covered",
+      "notes": "存档、读档两种列表各一遍；保护档resume_point=city且站位与关窗前一致；状态与随机不变，graceful退出。"
+    }
+  ]
+}

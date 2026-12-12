@@ -1,0 +1,68 @@
+{
+  "upstream": "adobe-fonts/source-han-sans",
+  "release": "2.005R",
+  "license": "OFL-1.1",
+  "reserved_font_name": "Source",
+  "renamed_to": [
+    "NK2 Han Sans SC",
+    "NK2 Han Sans TC"
+  ],
+  "archives": [
+    {
+      "name": "09_SourceHanSansSC.zip",
+      "url": "https://github.com/adobe-fonts/source-han-sans/releases/download/2.005R/09_SourceHanSansSC.zip",
+      "size": 95177106,
+      "sha256": "ef7364f7ac2564be1ae9c1d74276de2653fe38b73449070398c4fc0b7e032ff1"
+    },
+    {
+      "name": "10_SourceHanSansTC.zip",
+      "url": "https://github.com/adobe-fonts/source-han-sans/releases/download/2.005R/10_SourceHanSansTC.zip",
+      "size": 95332943,
+      "sha256": "28058dc7d729560c5fa5c850e7298905cac8de55c1e33cfd5cb13e3d7408989e"
+    }
+  ],
+  "charset": {
+    "file": "charset.txt",
+    "count": 9978,
+    "sha256": "5582303f1ea22e60cac8cd53d9d58ee0e1e5f20924316de414911a28c0ae1db4"
+  },
+  "files": [
+    {
+      "file": "ofl.txt",
+      "archive_path": "LICENSE.txt",
+      "sha256": "fcac737e761ec63dbfbdce11030a1780161920d80315edba9c8beff1c2bac5a2"
+    },
+    {
+      "file": "nk2_han_sans_sc_medium.otf",
+      "archive": "09_SourceHanSansSC.zip",
+      "archive_path": "OTF/SimplifiedChinese/SourceHanSansSC-Medium.otf",
+      "source_sha256": "1df61d31687d04fd2f928a3bb6ca6cd61f0e988cc267cf317f32406edbb49f70",
+      "sha256": "16a9210fd7b53947398409b64336e2b189e2e1c7e77495a8a7aa389fed15a40a",
+      "size": 5025816
+    },
+    {
+      "file": "nk2_han_sans_sc_bold.otf",
+      "archive": "09_SourceHanSansSC.zip",
+      "archive_path": "OTF/SimplifiedChinese/SourceHanSansSC-Bold.otf",
+      "source_sha256": "df2b90f5bcc6d01dfc964cec5f6d535d6b6aebd26ed7fd79a9c1b3f2112fcb6b",
+      "sha256": "647444c4980bf6c6b000ba663ef39547be63ce034d7f8e21153d2821d6a8d1d0",
+      "size": 5159668
+    },
+    {
+      "file": "nk2_han_sans_tc_medium.otf",
+      "archive": "10_SourceHanSansTC.zip",
+      "archive_path": "OTF/TraditionalChinese/SourceHanSansTC-Medium.otf",
+      "source_sha256": "bd70262de8795ffd38f7f8320efca63c7b6c3a0b8b5cc559bbc961b6f6e92750",
+      "sha256": "009db93927fb71d5e5c3f65a465b6ab7cb7eee156dd3a45c4aefb79dd5c0532c",
+      "size": 5024236
+    },
+    {
+      "file": "nk2_han_sans_tc_bold.otf",
+      "archive": "10_SourceHanSansTC.zip",
+      "archive_path": "OTF/TraditionalChinese/SourceHanSansTC-Bold.otf",
+      "source_sha256": "179452727f1fc3b4e6a558b577e826f024d822787844a3d4e3c9a59d2c2e0476",
+      "sha256": "d851b70d2f30bb147f057ffc97c38b4a23dbb6d7b60752a9263a30f04a6e00ab",
+      "size": 5158100
+    }
+  ]
+}

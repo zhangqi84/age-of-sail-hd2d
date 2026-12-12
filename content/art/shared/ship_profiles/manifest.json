@@ -1,0 +1,693 @@
+{
+  "spec": "docs/art/ui-hd2d.md §6.5.1",
+  "path_basis": "manifest_directory",
+  "decision": "用户 2026-11-01 定酒馆水手分配 C 版打磨 V2：羊皮纸剖面图上标驾驶、瞭望、甲板三个岗位",
+  "size": [
+    1024,
+    400
+  ],
+  "display_size_1920": [
+    640,
+    250
+  ],
+  "anchors_basis": "成品画布上的 0–1 比例坐标 [x, y]；drive 驾驶（船尾楼顶舵位）、lookout 瞭望（主桅上部）、deck 甲板（船身中段舷墙顶）",
+  "source_file": "art_source/ui/hd2d/crew/build_profiles.py",
+  "render_file": "art_source/ui/hd2d/crew/render_profiles.py",
+  "assets": {
+    "0": {
+      "file": "0.png",
+      "id": "original:ship_type:0:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "2c4f8587a460b19a55a0c65cce94fbea1f902ec94b5f59d7aee53b88e3d14a81",
+      "anchors": {
+        "drive": [
+          0.7084,
+          0.7084
+        ],
+        "lookout": [
+          0.4708,
+          0.2979
+        ],
+        "deck": [
+          0.4828,
+          0.7384
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_00.glb",
+        "sha256": "a1f445d5b06e5b4c3dbd9de58dc7a5c70f37010d47a1f045f63f5e7c6470c966"
+      }
+    },
+    "1": {
+      "file": "1.png",
+      "id": "original:ship_type:1:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "00b7df3d685d9f56c3a99a61a44345aefd6755eae58370d33be185a70aebe55c",
+      "anchors": {
+        "drive": [
+          0.6671,
+          0.6815
+        ],
+        "lookout": [
+          0.4709,
+          0.2979
+        ],
+        "deck": [
+          0.4836,
+          0.7394
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_01.glb",
+        "sha256": "85a7294716fe34708af0698176843b1e739c25679dbfd05405d662e671cfc2d6"
+      }
+    },
+    "2": {
+      "file": "2.png",
+      "id": "original:ship_type:2:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "710f5d4fbf6ceee366c41cada14c0c80bf644da6196c0df529ab2be204986b55",
+      "anchors": {
+        "drive": [
+          0.7025,
+          0.7385
+        ],
+        "lookout": [
+          0.4263,
+          0.3092
+        ],
+        "deck": [
+          0.4834,
+          0.7685
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_02.glb",
+        "sha256": "9830e70271ebb66a1f133b0091c11e7853e3b06990489621ce142505ffe95931"
+      }
+    },
+    "3": {
+      "file": "3.png",
+      "id": "original:ship_type:3:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "fe50096939d13e00100307951ad3193e5d71c1ee43340aecddcc3fa04110986f",
+      "anchors": {
+        "drive": [
+          0.6624,
+          0.6847
+        ],
+        "lookout": [
+          0.5148,
+          0.2894
+        ],
+        "deck": [
+          0.4825,
+          0.7159
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_03.glb",
+        "sha256": "1ca16d575aef94298aa68eff99ee16a7c410c85839833add3ad901a9d1e32dbc"
+      }
+    },
+    "4": {
+      "file": "4.png",
+      "id": "original:ship_type:4:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "898cb9bdfb1c05045fcb5788f325aaf319c7b6a1b7d7a4d0423f9a2eaf60f13f",
+      "anchors": {
+        "drive": [
+          0.6959,
+          0.6945
+        ],
+        "lookout": [
+          0.3943,
+          0.2979
+        ],
+        "deck": [
+          0.4811,
+          0.7374
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_04.glb",
+        "sha256": "bc08723236e6707112390ec57a448268206343e639d50ce4b2e3ddf743990455"
+      }
+    },
+    "5": {
+      "file": "5.png",
+      "id": "original:ship_type:5:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "4b30fa549177974cec93d6a7e8ae89348dd02b008b959abef9654abac2fdbd80",
+      "anchors": {
+        "drive": [
+          0.6861,
+          0.6746
+        ],
+        "lookout": [
+          0.4863,
+          0.2979
+        ],
+        "deck": [
+          0.4722,
+          0.7374
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_05.glb",
+        "sha256": "26ceeb8aafba0c3f9e676edea71ec142c5af47bc8da799e6bfc4df5b5acbe275"
+      }
+    },
+    "6": {
+      "file": "6.png",
+      "id": "original:ship_type:6:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "34925487a951aa9fb17074ead50980272b8b74e5b496ffaa2be96623c80112f6",
+      "anchors": {
+        "drive": [
+          0.7142,
+          0.6867
+        ],
+        "lookout": [
+          0.506,
+          0.3017
+        ],
+        "deck": [
+          0.5042,
+          0.7479
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_06.glb",
+        "sha256": "01a05e1b055bd1818073f079a48f3b1aec884fde5249103f661996b59528c5aa"
+      }
+    },
+    "7": {
+      "file": "7.png",
+      "id": "original:ship_type:7:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "83bbfc5690cb5deb93d978cc81e9ca934cd3330645a43a03f154cd4f72dd1d06",
+      "anchors": {
+        "drive": [
+          0.7027,
+          0.7177
+        ],
+        "lookout": [
+          0.5948,
+          0.3058
+        ],
+        "deck": [
+          0.509,
+          0.7595
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_07.glb",
+        "sha256": "c8e22bdd2ea085781876d031a0199208bdfaf45de4442780cddbf518066cd44d"
+      }
+    },
+    "8": {
+      "file": "8.png",
+      "id": "original:ship_type:8:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "e0b4fa174b189706b90d49f7669e54c09d3e55f3fc43fc29219150fe0f110ff1",
+      "anchors": {
+        "drive": [
+          0.6893,
+          0.6282
+        ],
+        "lookout": [
+          0.5147,
+          0.2929
+        ],
+        "deck": [
+          0.4978,
+          0.7255
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_08.glb",
+        "sha256": "bda37672359962d23bfdc2f07b9821f786d8453d714b395459cbce7b1f978507"
+      }
+    },
+    "9": {
+      "file": "9.png",
+      "id": "original:ship_type:9:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "a379eb50e6b7f34d536a2e624e0d870f45d5695ab659c8c25c0a0f527494f7e6",
+      "anchors": {
+        "drive": [
+          0.6886,
+          0.6024
+        ],
+        "lookout": [
+          0.5009,
+          0.2917
+        ],
+        "deck": [
+          0.4986,
+          0.7223
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_09.glb",
+        "sha256": "cc931ecb29c5d907f751fd45e627f6d218c311edce484a87c8b37494e19f0664"
+      }
+    },
+    "10": {
+      "file": "10.png",
+      "id": "original:ship_type:10:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "28300c0a936602b17704e2760a0cfe88f26d4cdb730e890807b16644999ee9e5",
+      "anchors": {
+        "drive": [
+          0.6961,
+          0.5581
+        ],
+        "lookout": [
+          0.4757,
+          0.2999
+        ],
+        "deck": [
+          0.4889,
+          0.7432
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_10.glb",
+        "sha256": "4d46d31fdfea0e7111577ecfa504e4f2596970222b9aaaccf73bcbfbd67a08e3"
+      }
+    },
+    "11": {
+      "file": "11.png",
+      "id": "original:ship_type:11:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "d914f698d009cab0aea201a26e9ba751785abd302155b18092ae61141d55565f",
+      "anchors": {
+        "drive": [
+          0.6909,
+          0.7449
+        ],
+        "lookout": [
+          0.4881,
+          0.3129
+        ],
+        "deck": [
+          0.4907,
+          0.7775
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_11.glb",
+        "sha256": "7b92d0dc11c1f353779f2098ae29e56695064861a7c0828a5c80947bd184c61f"
+      }
+    },
+    "12": {
+      "file": "12.png",
+      "id": "original:ship_type:12:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "33b31377f8869a02315d46be8aa07d8e1c88f3c154c83a9b2a20c1be037d2f21",
+      "anchors": {
+        "drive": [
+          0.7336,
+          0.708
+        ],
+        "lookout": [
+          0.4358,
+          0.2979
+        ],
+        "deck": [
+          0.523,
+          0.7379
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_12.glb",
+        "sha256": "7af7d78ca2657cb4cf11157415310ef3235e932ee9daf7bf1dfed8e2916363d6"
+      }
+    },
+    "13": {
+      "file": "13.png",
+      "id": "original:ship_type:13:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "1bc2f6481a315e08a9128d2374ae1e2f403fcb0b573bd7c7d456e185c5b717eb",
+      "anchors": {
+        "drive": [
+          0.7385,
+          0.7413
+        ],
+        "lookout": [
+          0.5132,
+          0.3099
+        ],
+        "deck": [
+          0.5386,
+          0.7713
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_13.glb",
+        "sha256": "8543bea4283013f550ef9544b7c7b703ffbb531439c364451a29811c7aff1302"
+      }
+    },
+    "14": {
+      "file": "14.png",
+      "id": "original:ship_type:14:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "b6b45976eeaf2f79e651ba293c5f66e31c5649569eb3a5d7ac72731f5aff5c5a",
+      "anchors": {
+        "drive": [
+          0.7177,
+          0.718
+        ],
+        "lookout": [
+          0.5077,
+          0.3041
+        ],
+        "deck": [
+          0.5212,
+          0.7549
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_14.glb",
+        "sha256": "cbe81f35aef9834cc850fbf3a77a6f25caa7c2c8824abbc6c786b56efbf7acf3"
+      }
+    },
+    "15": {
+      "file": "15.png",
+      "id": "original:ship_type:15:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "fdfd020798b390be52e5c255adc3bd5a3ada27e6a12ec0c6b0dcd4f797c0c2b9",
+      "anchors": {
+        "drive": [
+          0.7093,
+          0.558
+        ],
+        "lookout": [
+          0.4953,
+          0.3021
+        ],
+        "deck": [
+          0.5051,
+          0.7492
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_15.glb",
+        "sha256": "053e3a10a2cdeb113ee4dfe721cc52ef76c9678377197325774c24b2fd7292b7"
+      }
+    },
+    "16": {
+      "file": "16.png",
+      "id": "original:ship_type:16:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "5672143334b92ce89784c586e71eb288bab87b0f04422180e0c6b8d9bd312106",
+      "anchors": {
+        "drive": [
+          0.7136,
+          0.5339
+        ],
+        "lookout": [
+          0.4923,
+          0.3016
+        ],
+        "deck": [
+          0.4993,
+          0.7471
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_16.glb",
+        "sha256": "d17e8cf825ad07683f064c7727d9fa39d7ba2961d1ea9f137e7dd4a455f810d6"
+      }
+    },
+    "17": {
+      "file": "17.png",
+      "id": "original:ship_type:17:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "21e159f832e421f8eb8517677effb9e8f87ff2a2adf31048e2a0460205334363",
+      "anchors": {
+        "drive": [
+          0.6788,
+          0.6334
+        ],
+        "lookout": [
+          0.4959,
+          0.2993
+        ],
+        "deck": [
+          0.4829,
+          0.7421
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_17.glb",
+        "sha256": "2d1e600f313831c1b2392d4cab275c1011979dfbf372909eb5f4db0b98cf2baa"
+      }
+    },
+    "18": {
+      "file": "18.png",
+      "id": "original:ship_type:18:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "3d80a0005130c91e68a98ffcab5690e6967d727ee9cdb1d31630481e18cfd8b4",
+      "anchors": {
+        "drive": [
+          0.6895,
+          0.742
+        ],
+        "lookout": [
+          0.4387,
+          0.3103
+        ],
+        "deck": [
+          0.484,
+          0.772
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_18.glb",
+        "sha256": "617b6261762e751665fcb55a9d1ba4aba667db282592dc73d38a97a006651dab"
+      }
+    },
+    "19": {
+      "file": "19.png",
+      "id": "original:ship_type:19:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "fb4593a150f8a53e945873ae5eb658ef6c3f19ae131604ca172239161eb346e6",
+      "anchors": {
+        "drive": [
+          0.6916,
+          0.664
+        ],
+        "lookout": [
+          0.5056,
+          0.3068
+        ],
+        "deck": [
+          0.5057,
+          0.7624
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_19.glb",
+        "sha256": "8dbe6af448944373d2eaf51372bce7769cea2711b00b5735f610f5db070735d7"
+      }
+    },
+    "20": {
+      "file": "20.png",
+      "id": "original:ship_type:20:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "d2493656842aa67693eb4ca3b0b06d4b2e0a35a023deab871d4c2b4fa5a49956",
+      "anchors": {
+        "drive": [
+          0.7607,
+          0.7024
+        ],
+        "lookout": [
+          0.4943,
+          0.3191
+        ],
+        "deck": [
+          0.4753,
+          0.7891
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_20.glb",
+        "sha256": "0dabea673ff8f614846739d389822969b7d14da71de506b52364ea8713b2221f"
+      }
+    },
+    "21": {
+      "file": "21.png",
+      "id": "original:ship_type:21:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "d8122fa2e33bf6f065233237f4219a3f60acb737716587567a408272f2b15ef5",
+      "anchors": {
+        "drive": [
+          0.7298,
+          0.696
+        ],
+        "lookout": [
+          0.4084,
+          0.3096
+        ],
+        "deck": [
+          0.5045,
+          0.7673
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_21.glb",
+        "sha256": "1ef8b055c003a6d61485a31b6fb26d7a171780b7b596d2ce80c8bed20a441246"
+      }
+    },
+    "22": {
+      "file": "22.png",
+      "id": "original:ship_type:22:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "612a3f03f1ff5c6590b6f61b5da6677e758e534afd3b2f6321e72648801f7d9b",
+      "anchors": {
+        "drive": [
+          0.8575,
+          0.5851
+        ],
+        "lookout": [
+          0.4356,
+          0.2903
+        ],
+        "deck": [
+          0.469,
+          0.7087
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_22.glb",
+        "sha256": "3118b6fa155055eba66fe03c88b2f04d0b174cc2d384add5a2d71fd6d6559570"
+      }
+    },
+    "23": {
+      "file": "23.png",
+      "id": "original:ship_type:23:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "17f152fd46c92f3ca20ccf457c693f6a83bc2ca032115762e7e590a047727cae",
+      "anchors": {
+        "drive": [
+          0.7214,
+          0.5915
+        ],
+        "lookout": [
+          0.4302,
+          0.2932
+        ],
+        "deck": [
+          0.4764,
+          0.7221
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_23.glb",
+        "sha256": "67db7c8eb8a4c08f5d005c2bf70045691621b749ee453b752c02bbda5e6e078e"
+      }
+    },
+    "24": {
+      "file": "24.png",
+      "id": "original:ship_type:24:profile",
+      "size": [
+        1024,
+        400
+      ],
+      "sha256": "955f55ff050ad492a3437ff2db808a63c87687e289becb5bf3ddebe1c78cd12a",
+      "anchors": {
+        "drive": [
+          0.715,
+          0.6386
+        ],
+        "lookout": [
+          0.4323,
+          0.2977
+        ],
+        "deck": [
+          0.4767,
+          0.7338
+        ]
+      },
+      "source": {
+        "file": "art_source/hd2d/sea/s1/sea/models/ships/ship_24.glb",
+        "sha256": "c5b2f27bf92c24c127aba79cb9e083c113313b9f4e132a697bc743c2897d6678"
+      }
+    }
+  }
+}

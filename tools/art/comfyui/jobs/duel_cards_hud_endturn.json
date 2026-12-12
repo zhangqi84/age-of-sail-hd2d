@@ -1,0 +1,36 @@
+{
+  "_comment": "单挑卡牌界面件（气宝珠、推进数圆章、余额条），与整卡生成同一套渲染，种子 25600 起（#246）。由 art_source/ui/hd2d/duel_cards/make_jobs_hud.py 生成。",
+  "defaults": {
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "hud_endturn_a",
+      "params": {
+        "seed": 25612,
+        "width": 1024,
+        "height": 512,
+        "prompt": "A single wide horizontal oval end-turn button from a high-end trading card game like Hearthstone, the same ornate metal craftsmanship as the card frames: a raised glossy dark teal-green enamel face with a soft top highlight, set in a thick polished brass and bronze bezel with engraved filigree, small spiked flourishes at the left and right ends and tiny rivets. Empty face with nothing written on it, isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "hud_endturn_b",
+      "params": {
+        "seed": 25613,
+        "width": 1024,
+        "height": 512,
+        "prompt": "A single wide horizontal oval end-turn button from a high-end trading card game like Hearthstone, the same ornate metal craftsmanship as the card frames: a raised glossy dark teal-green enamel face with a soft top highlight, set in a thick polished brass and bronze bezel with engraved filigree, small spiked flourishes at the left and right ends and tiny rivets. Empty face with nothing written on it, isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    },
+    {
+      "id": "hud_endturn_c",
+      "params": {
+        "seed": 25614,
+        "width": 1024,
+        "height": 512,
+        "prompt": "A single wide horizontal oval end-turn button from a high-end trading card game like Hearthstone, the same ornate metal craftsmanship as the card frames: a raised glossy dark teal-green enamel face with a soft top highlight, set in a thick polished brass and bronze bezel with engraved filigree, small spiked flourishes at the left and right ends and tiny rivets. Empty face with nothing written on it, isolated on a plain flat dark charcoal background, front view, perfectly centered, game UI asset, no text, no letters, no numbers."
+      }
+    }
+  ]
+}

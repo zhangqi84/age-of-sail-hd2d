@@ -1,0 +1,79 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "cue": "text",
+      "note": "夜港：远处是最新式战舰",
+      "speaker": {
+        "face": 2,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00001A6A"
+    },
+    {
+      "cue": "text",
+      "note": "醉醺醺的马修现身",
+      "speaker": {
+        "face": 36,
+        "window": 1
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00001B1F"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:ev3_4",
+      "note": "无敌舰队的最新式战舰",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 2,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00001B5D"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "卫兵去追捕叛逃的女军官（呼应卡特琳娜线）",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 36,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00001B84"
+    },
+    {
+      "cue": "text",
+      "note": "奥托下令立即离港",
+      "speaker": {
+        "face": 2,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR3.MES:byte:00001C60"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR3:0000043A",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

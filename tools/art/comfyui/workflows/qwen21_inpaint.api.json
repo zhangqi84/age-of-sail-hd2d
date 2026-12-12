@@ -1,0 +1,14 @@
+{
+ "_comment": "Qwen-image-2.1 局部重绘（单挑修帧第二批）：ref1 是要修的帧（放大后的裁剪），同时作初始图像；遮罩 {{mask}} 经 SetLatentNoiseMask 只在遮罩内加噪重绘；ref2 起为参考帧，只作文本编码条件。参考图节点由 comfy_run.py 的 attach_references 挂接。",
+ "1": {"class_type": "UNETLoader", "inputs": {"unet_name": "{{unet}}", "weight_dtype": "default"}},
+ "2": {"class_type": "QwenImage21Cache", "inputs": {"model": ["1", 0], "device": "auto", "dtype": "default"}},
+ "3": {"class_type": "CLIPLoader", "inputs": {"clip_name": "{{clip}}", "type": "qwen_image", "device": "default"}},
+ "4": {"class_type": "VAELoader", "inputs": {"vae_name": "{{vae}}"}},
+ "5": {"class_type": "TextEncodeQwenImage21", "inputs": {"clip": ["3", 0], "prompt": "{{prompt}}", "negative_prompt": "{{negative}}", "resolution": 1024}},
+ "6": {"class_type": "VAEEncode", "inputs": {"pixels": ["ref1", 0], "vae": ["4", 0]}},
+ "10": {"class_type": "LoadImageMask", "inputs": {"image": "{{mask}}", "channel": "red"}},
+ "11": {"class_type": "SetLatentNoiseMask", "inputs": {"samples": ["6", 0], "mask": ["10", 0]}},
+ "7": {"class_type": "KSampler", "inputs": {"model": ["2", 0], "positive": ["5", 0], "negative": ["5", 1], "latent_image": ["11", 0], "seed": "{{seed}}", "steps": "{{steps}}", "cfg": "{{cfg}}", "sampler_name": "{{sampler}}", "scheduler": "{{scheduler}}", "denoise": "{{denoise}}"}},
+ "8": {"class_type": "VAEDecode", "inputs": {"samples": ["7", 0], "vae": ["4", 0]}},
+ "9": {"class_type": "SaveImage", "inputs": {"images": ["8", 0], "filename_prefix": "{{prefix}}"}}
+}

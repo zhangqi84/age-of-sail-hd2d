@@ -1,0 +1,70 @@
+{
+  "beats": [
+    {
+      "camera": {
+        "kind": "hold"
+      },
+      "cue": "start",
+      "note": "沿用当前舞台；HD-2D 场景尚未交付"
+    },
+    {
+      "camera": {
+        "kind": "push_in",
+        "seconds": 5.0,
+        "to_scale": 1.04
+      },
+      "cue": "text",
+      "illustration": "story:ev5_4",
+      "note": "终于找到圣人手杖",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 4,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:0000274B"
+    },
+    {
+      "camera": {
+        "kind": "hold",
+        "to_scale": 1.0
+      },
+      "cue": "text",
+      "hide_illustration": true,
+      "note": "若昂道谢",
+      "seconds": 0.6,
+      "speaker": {
+        "face": 0,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:0000276A"
+    },
+    {
+      "cue": "text",
+      "note": "皮耶特只请他留意黄金之国的消息",
+      "speaker": {
+        "face": 4,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:0000278F"
+    },
+    {
+      "cue": "text",
+      "note": "轻松收尾",
+      "speaker": {
+        "face": 4,
+        "window": 2
+      },
+      "text_id": "dos-zh:SNR5.MES:byte:000027E9"
+    },
+    {
+      "cue": "end",
+      "hide_illustration": true,
+      "note": "结束淡回当前舞台",
+      "seconds": 0.6
+    }
+  ],
+  "event": "SNR5:00000C54",
+  "format": 1,
+  "skippable": true,
+  "tier": "A"
+}

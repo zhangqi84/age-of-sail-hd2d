@@ -1,0 +1,2301 @@
+{
+  "$defs": {
+    "access_case": {
+      "additionalProperties": false,
+      "properties": {
+        "projection": {
+          "$ref": "#/$defs/projection"
+        },
+        "when_fields": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "when_fields",
+        "projection"
+      ],
+      "type": "object"
+    },
+    "entity": {
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "not": {
+            "required": [
+              "capture_id"
+            ]
+          },
+          "required": [
+            "_id"
+          ]
+        },
+        {
+          "not": {
+            "required": [
+              "_id"
+            ]
+          },
+          "required": [
+            "capture_id"
+          ]
+        }
+      ],
+      "properties": {
+        "_id": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "capture_id": {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "variable"
+            },
+            "name": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "truncate_bits": {
+              "const": 8
+            }
+          },
+          "required": [
+            "kind",
+            "name",
+            "truncate_bits"
+          ],
+          "type": "object"
+        },
+        "kind": {
+          "enum": [
+            "colony",
+            "discovery",
+            "fleet",
+            "fleet_ship",
+            "goods",
+            "hero",
+            "item",
+            "nation",
+            "notable",
+            "party",
+            "person",
+            "player",
+            "port",
+            "pub_npc",
+            "ship",
+            "ship_inventory",
+            "ship_type",
+            "trade_region",
+            "used_ship_stock"
+          ]
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "expression": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "literal"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "variable"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "name"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "flag"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "name"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "state"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "name"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "reference_value"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "variable",
+              "cases",
+              "on_unmatched"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "cases": {
+          "items": {
+            "$ref": "#/$defs/access_case"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "kind": {
+          "enum": [
+            "literal",
+            "variable",
+            "flag",
+            "state",
+            "reference_value"
+          ]
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "on_unmatched": {
+          "const": "diagnostic_error"
+        },
+        "value": {
+          "type": "integer"
+        },
+        "variable": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "type": "object"
+    },
+    "node": {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "assign"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "target",
+              "value",
+              "width_bits",
+              "value_width_bits"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "assign_text"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "target",
+              "value"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "arithmetic"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "target",
+              "operator",
+              "value",
+              "width_bits",
+              "signed"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "if"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "condition"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "jump"
+              }
+            }
+          },
+          "then": {
+            "required": []
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "end"
+              }
+            }
+          },
+          "then": {
+            "required": []
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "command",
+              "args"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "capture_array_index"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "target",
+              "index",
+              "array",
+              "initial_index",
+              "index_modulus",
+              "guard",
+              "capture_key"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "select_array_element"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "target",
+              "index",
+              "array",
+              "initial_index",
+              "index_modulus",
+              "guard"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "say"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "text_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "choose"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options",
+              "target"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "call_service"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "service",
+              "method",
+              "args"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "if"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "successors": {
+                "maxItems": 2,
+                "minItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "end"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "successors": {
+                "maxItems": 0,
+                "minItems": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "jump"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "successors": {
+                "maxItems": 1,
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "c0"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "presentation": {
+                    "maximum": 255,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "presentation"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "semantics",
+              "diagnostic"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "c3"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            },
+            "required": [
+              "semantics",
+              "diagnostic"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "c4"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "c7"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "c8"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "text_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text_id"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "c9"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "destination": {
+                    "$ref": "#/$defs/variable"
+                  },
+                  "text_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "destination",
+                  "text_id"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "ca"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "track": {
+                    "maximum": 255,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "track"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "cb"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "argument": {
+                    "maximum": 255,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "first_value": {
+                    "maximum": 65535,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "second_value": {
+                    "maximum": 65535,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "first_value",
+                  "second_value",
+                  "argument"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "semantics",
+              "diagnostic"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "cc"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "maximum": 65535,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "value"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "semantics",
+              "diagnostic"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "cd"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/variable"
+                  }
+                },
+                "required": [
+                  "value"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "semantics",
+              "diagnostic"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "d0"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "entity": {
+                    "$ref": "#/$defs/entity"
+                  },
+                  "target": {
+                    "$ref": "#/$defs/variable"
+                  },
+                  "view": {
+                    "$ref": "#/$defs/view"
+                  }
+                },
+                "required": [
+                  "target",
+                  "entity",
+                  "view"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "d1"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "entity": {
+                    "$ref": "#/$defs/variable"
+                  }
+                },
+                "required": [
+                  "entity"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "semantics",
+              "diagnostic"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "d4"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "text_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "text_id"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "dc"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "entity": {
+                    "$ref": "#/$defs/entity"
+                  },
+                  "target": {
+                    "$ref": "#/$defs/variable"
+                  },
+                  "view": {
+                    "$ref": "#/$defs/view"
+                  }
+                },
+                "required": [
+                  "target",
+                  "entity",
+                  "view"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "e2"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "amount": {
+                    "$ref": "#/$defs/variable"
+                  },
+                  "goods": {
+                    "$ref": "#/$defs/variable"
+                  }
+                },
+                "required": [
+                  "goods",
+                  "amount"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "semantics",
+              "diagnostic"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "e3"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "amount": {
+                    "$ref": "#/$defs/variable"
+                  },
+                  "goods": {
+                    "$ref": "#/$defs/variable"
+                  }
+                },
+                "required": [
+                  "goods",
+                  "amount"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "semantics",
+              "diagnostic"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "e4"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/variable"
+                  }
+                },
+                "required": [
+                  "value"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "e6"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/variable"
+                  }
+                },
+                "required": [
+                  "value"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "e7"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/variable"
+                  }
+                },
+                "required": [
+                  "value"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "e8"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "scenario": {
+                    "maximum": 255,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "scenario"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "e9"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "flag": {
+                    "maximum": 255,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "flag"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "ea"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "destination": {
+                    "$ref": "#/$defs/variable"
+                  }
+                },
+                "required": [
+                  "destination"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "semantics",
+              "diagnostic"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "eb"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "destination": {
+                    "$ref": "#/$defs/variable"
+                  },
+                  "upper_bound": {
+                    "maximum": 65535,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "destination",
+                  "upper_bound"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "ec"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "$ref": "#/$defs/variable"
+                  }
+                },
+                "required": [
+                  "value"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "ed"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "destination": {
+                    "$ref": "#/$defs/variable"
+                  }
+                },
+                "required": [
+                  "destination"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "ee"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "destination": {
+                    "$ref": "#/$defs/variable"
+                  }
+                },
+                "required": [
+                  "destination"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "f0"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "f1"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "f4"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "hero": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/entity"
+                      },
+                      {
+                        "properties": {
+                          "kind": {
+                            "const": "hero"
+                          }
+                        },
+                        "required": [
+                          "_id"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "hero"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "f8"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "f9"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "ship_type": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/entity"
+                      },
+                      {
+                        "properties": {
+                          "kind": {
+                            "const": "ship_type"
+                          }
+                        },
+                        "required": [
+                          "_id"
+                        ]
+                      }
+                    ]
+                  },
+                  "unused_argument": {
+                    "maximum": 255,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "ship_type",
+                  "unused_argument"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "semantics",
+              "diagnostic"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "fa"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "text_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "unused_argument": {
+                    "maximum": 255,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "unused_argument",
+                  "text_id"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "command": {
+                "const": "fb"
+              },
+              "op": {
+                "const": "native"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "additionalProperties": false,
+                "properties": {
+                  "person": {
+                    "allOf": [
+                      {
+                        "$ref": "#/$defs/entity"
+                      },
+                      {
+                        "properties": {
+                          "kind": {
+                            "const": "person"
+                          }
+                        },
+                        "required": [
+                          "_id"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "person"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        }
+      ],
+      "dependentRequired": {
+        "reference_cases": [
+          "reference_policy"
+        ],
+        "reference_policy": [
+          "reference_cases"
+        ]
+      },
+      "properties": {
+        "args": {
+          "type": "object"
+        },
+        "array": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "capture_key": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "command": {
+          "enum": [
+            "c0",
+            "c3",
+            "c4",
+            "c7",
+            "c8",
+            "c9",
+            "ca",
+            "cb",
+            "cc",
+            "cd",
+            "d0",
+            "d1",
+            "d4",
+            "dc",
+            "e2",
+            "e3",
+            "e4",
+            "e6",
+            "e7",
+            "e8",
+            "e9",
+            "ea",
+            "eb",
+            "ec",
+            "ed",
+            "ee",
+            "f0",
+            "f1",
+            "f4",
+            "f8",
+            "f9",
+            "fa",
+            "fb"
+          ]
+        },
+        "condition": {
+          "additionalProperties": false,
+          "properties": {
+            "left": {
+              "$ref": "#/$defs/expression"
+            },
+            "left_width_bits": {
+              "enum": [
+                8,
+                16
+              ]
+            },
+            "operator": {
+              "enum": [
+                "equal",
+                "not_equal",
+                "greater_or_equal",
+                "less_or_equal"
+              ]
+            },
+            "right": {
+              "$ref": "#/$defs/expression"
+            },
+            "right_width_bits": {
+              "enum": [
+                8,
+                16
+              ]
+            },
+            "signed": {
+              "const": false
+            },
+            "width_bits": {
+              "enum": [
+                1,
+                8,
+                16
+              ]
+            }
+          },
+          "required": [
+            "operator",
+            "left",
+            "right",
+            "width_bits",
+            "signed"
+          ],
+          "type": "object"
+        },
+        "diagnostic": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "guard": {
+          "const": "integer_index_and_actual_array_bounds"
+        },
+        "index": {
+          "$ref": "#/$defs/expression"
+        },
+        "index_modulus": {
+          "enum": [
+            32768,
+            65536
+          ]
+        },
+        "initial_index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "metadata": {
+          "type": "object"
+        },
+        "method": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "assign",
+            "assign_text",
+            "arithmetic",
+            "if",
+            "jump",
+            "end",
+            "native",
+            "capture_array_index",
+            "select_array_element",
+            "say",
+            "choose",
+            "call_service"
+          ]
+        },
+        "operator": {
+          "enum": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide",
+            "bit_or",
+            "bit_and"
+          ]
+        },
+        "options": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "text_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "text_id",
+              "value"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "paired": {
+          "const": true
+        },
+        "reference_cases": {
+          "items": {
+            "$ref": "#/$defs/shift_case"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "reference_policy": {
+          "const": "retain_captured_owner_or_diagnostic_error"
+        },
+        "semantics": {
+          "const": "needs-research"
+        },
+        "service": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "signed": {
+          "const": false
+        },
+        "successors": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "target": {
+          "$ref": "#/$defs/writable"
+        },
+        "text_id": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "value": {
+          "$ref": "#/$defs/expression"
+        },
+        "value_width_bits": {
+          "enum": [
+            8,
+            16
+          ]
+        },
+        "width_bits": {
+          "enum": [
+            1,
+            8,
+            16
+          ]
+        }
+      },
+      "required": [
+        "op",
+        "successors"
+      ],
+      "type": "object"
+    },
+    "projection": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "field_bits"
+            },
+            "mask": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "parts": {
+              "items": {
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "encoding": {
+                          "const": "enum"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "codes"
+                      ]
+                    }
+                  }
+                ],
+                "properties": {
+                  "codes": {
+                    "additionalProperties": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "minProperties": 1,
+                    "type": "object"
+                  },
+                  "diagnostic": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "encoding": {
+                    "enum": [
+                      "integer",
+                      "boolean",
+                      "enum"
+                    ]
+                  },
+                  "field": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "mask": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "semantics": {
+                    "const": "needs-research"
+                  },
+                  "shift": {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "field",
+                  "mask",
+                  "shift",
+                  "encoding"
+                ],
+                "type": "object"
+              },
+              "minItems": 0,
+              "type": "array"
+            },
+            "signed": {
+              "const": false
+            },
+            "width_bits": {
+              "enum": [
+                8,
+                16
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "parts",
+            "mask",
+            "width_bits",
+            "signed"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "field_update"
+            },
+            "parts": {
+              "items": {
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "encoding": {
+                          "const": "enum"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "codes"
+                      ]
+                    }
+                  }
+                ],
+                "properties": {
+                  "codes": {
+                    "additionalProperties": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "minProperties": 1,
+                    "type": "object"
+                  },
+                  "diagnostic": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "encoding": {
+                    "enum": [
+                      "integer",
+                      "boolean",
+                      "enum"
+                    ]
+                  },
+                  "field": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "mask": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "preserve_mask": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "semantics": {
+                    "const": "needs-research"
+                  },
+                  "shift": {
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "field",
+                  "mask",
+                  "shift",
+                  "encoding",
+                  "preserve_mask"
+                ],
+                "type": "object"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            "width_bits": {
+              "enum": [
+                8,
+                16
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "parts",
+            "width_bits"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "const": "field_text"
+            },
+            "parts": {
+              "items": {
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "else": {
+                      "required": [
+                        "width_bits"
+                      ]
+                    },
+                    "if": {
+                      "properties": {
+                        "value_kind": {
+                          "enum": [
+                            "text",
+                            "text_reference",
+                            "array_end"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "value_kind"
+                      ]
+                    }
+                  }
+                ],
+                "properties": {
+                  "bit_array_count": {
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "codes": {
+                    "additionalProperties": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "minProperties": 1,
+                    "type": "object"
+                  },
+                  "diagnostic": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "field": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "mask": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "semantics": {
+                    "const": "needs-research"
+                  },
+                  "shift": {
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "signed": {
+                    "type": "boolean"
+                  },
+                  "value_kind": {
+                    "enum": [
+                      "integer",
+                      "boolean",
+                      "enum",
+                      "text",
+                      "text_reference",
+                      "array_end"
+                    ]
+                  },
+                  "width_bits": {
+                    "enum": [
+                      8,
+                      16,
+                      32
+                    ]
+                  }
+                },
+                "required": [
+                  "field"
+                ],
+                "type": "object"
+              },
+              "minItems": 1,
+              "type": "array"
+            }
+          },
+          "required": [
+            "kind",
+            "parts"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "shift_case": {
+      "additionalProperties": false,
+      "properties": {
+        "operand": {
+          "type": "integer"
+        },
+        "select_view": {
+          "$ref": "#/$defs/view"
+        },
+        "when_fields": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "when_fields",
+        "operand",
+        "select_view"
+      ],
+      "type": "object"
+    },
+    "variable": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "variable"
+        },
+        "name": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "name"
+      ],
+      "type": "object"
+    },
+    "view": {
+      "additionalProperties": false,
+      "properties": {
+        "owner_policy": {
+          "enum": [
+            "shared_loaded_colony",
+            "goods_name_reference_cell",
+            "capture_fleet_or_reserve_slot",
+            "singleton",
+            "capture_entity",
+            "retain_captured_owner"
+          ]
+        },
+        "parts": {
+          "items": {
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "else": {
+                  "required": [
+                    "width_bits"
+                  ]
+                },
+                "if": {
+                  "properties": {
+                    "value_kind": {
+                      "enum": [
+                        "text",
+                        "text_reference",
+                        "array_end"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "value_kind"
+                  ]
+                }
+              }
+            ],
+            "properties": {
+              "bit_array_count": {
+                "minimum": 1,
+                "type": "integer"
+              },
+              "codes": {
+                "additionalProperties": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "minProperties": 1,
+                "type": "object"
+              },
+              "diagnostic": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "field": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "mask": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "semantics": {
+                "const": "needs-research"
+              },
+              "shift": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "signed": {
+                "type": "boolean"
+              },
+              "value_kind": {
+                "enum": [
+                  "integer",
+                  "boolean",
+                  "enum",
+                  "text",
+                  "text_reference",
+                  "array_end"
+                ]
+              },
+              "width_bits": {
+                "enum": [
+                  8,
+                  16,
+                  32
+                ]
+              }
+            },
+            "required": [
+              "field"
+            ],
+            "type": "object"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "owner_policy",
+        "parts"
+      ],
+      "type": "object"
+    },
+    "writable": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/expression"
+        },
+        {
+          "properties": {
+            "cases": {
+              "items": {
+                "properties": {
+                  "projection": {
+                    "properties": {
+                      "kind": {
+                        "enum": [
+                          "field_update",
+                          "field_text"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "kind": {
+              "enum": [
+                "variable",
+                "flag",
+                "reference_value"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "$id": "https://newkoukai2.local/schemas/event-script.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "entries": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "chapter": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "scope": {
+            "enum": [
+              "public",
+              "personal"
+            ]
+          },
+          "section": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "start": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "trigger": {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "params": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "kind",
+              "params"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "trigger",
+          "scope",
+          "chapter",
+          "section",
+          "start"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "format_version": {
+      "const": 1
+    },
+    "nodes": {
+      "additionalProperties": {
+        "$ref": "#/$defs/node"
+      },
+      "type": "object"
+    },
+    "script": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "format_version",
+    "script",
+    "entries",
+    "nodes"
+  ],
+  "title": "项目事件脚本",
+  "type": "object"
+}

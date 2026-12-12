@@ -1,0 +1,7 @@
+# C2 第 3 组：测试里直接发 hud.command / view.picked / 手牌 picked 等作答信号的存量文件。
+# 只减不增：迁到真实点击、按键或点格子（tests/support/battle_input.gd、RealInput）后，在同一个 PR 里删掉对应行；
+# lint（tools/ci/lint.py）会核对。确实在测信号本身的行，在行尾加注释“lint: allow-emit-signal 原因”。
+# 单挑手牌：单击、双击、按住确认走 picked(card, double)，连同双击与按住的真实输入，列为后续（主导 11-26）。
+tests/game/test_hd_duel_deck_board.gd
+# 海上视图选点（线 7）。
+tests/game/test_hd2d_sea_idle_and_pick.gd

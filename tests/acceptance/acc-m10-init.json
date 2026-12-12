@@ -1,0 +1,351 @@
+{
+  "family": "ACC-M10-INIT",
+  "cases": [
+    {
+      "id": "ACC-M10-INIT-C01",
+      "title": "四侧各10潜在槽：只投影活动描述符、按原槽升序；第11个活动描述符拒绝且不抽随机",
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#units（中文145DD 24字节节点）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C02",
+      "title": "单位初值：玩家战斗份额u8(100-副-帆)、电脑帆25/桨50；状态取uid副本不改世界",
+      "dimensions": [
+        2,
+        3
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#units（+17 combat share）",
+      "expect_source": "hand:100-0-101按BYTE=255",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C03",
+      "title": "炮型0..7射程与五个火力BYTE（d1恒0、d2..5倍数10/9/8/7）及中文静态炮表",
+      "dimensions": [
+        2,
+        6
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#coefficients（中文14459、3DB3C/3DB4C）",
+      "expect_source": "oracle:tests/oracles/combat/zh_tables.json",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C04",
+      "title": "接舷系数逐步无符号除法后BYTE截断，旗舰或玩家k3、其余k2",
+      "dimensions": [
+        2
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#coefficients（中文145B4..145D4）",
+      "expect_source": "hand:650+127=777→BYTE9",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C05",
+      "title": "电脑弹药：R(max/5)无条件调用，帆船非商人加基数；界限0不推进",
+      "dimensions": [
+        2,
+        4
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#coefficients（中文14544、9FC4）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C06",
+      "title": "初始命令：R50且勇气≥roll为3否则2；弹药非零且帆船OR10；非海盗商船OR8",
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#orders（中文142C6）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C07",
+      "title": "旗舰选择：电脑按最大耐久严格>、平手先者；玩家按主角船长；不读船员与当前耐久",
+      "dimensions": [
+        1,
+        2
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#flagship（中文1433F）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C08",
+      "title": "旗舰重排：链头为选中船、其余保持原槽序、序号改写为战斗序号，旗舰命令0x22覆盖",
+      "dimensions": [
+        3
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#flagship（+0D低四位两阶段）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C09",
+      "title": "无可选旗舰（原槽0不活动、无严格最大或主角缺席）不伪选活动首船并诊断；原槽0为缺省链头",
+      "dimensions": [
+        1,
+        2
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#flagship.unknown（No-active-slot fallback）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C10",
+      "title": "地形：6×6样本≥0x34为陆84否则1；全海/全陆展开不抽随机",
+      "dimensions": [
+        2,
+        4
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#terrain（中文14005..14222）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C11",
+      "title": "混合地形：海块4格边距覆写、移位列怪癖与陆格R2逐次重抽的完整随机链",
+      "dimensions": [
+        2,
+        4
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#terrain",
+      "expect_source": "oracle:tests/oracles/combat/mixed_initial_trace.json",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C12",
+      "title": "海岸256掩码全量映射到85..8C或保持84（中文与英文1/4/32/128差异）",
+      "dimensions": [
+        2,
+        6
+      ],
+      "source": "exports/combat/dos-v1/rules/coast-mask-table.json（中文13E77..13FDC）",
+      "expect_source": "oracle:tests/oracles/combat/zh_initial_tables.json",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C13",
+      "title": "初始化随机顺序：各侧单位（命令/弹药）→地图→风强R8+1→风向R8×5÷7→部署",
+      "dimensions": [
+        4
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#units/positions（中文14A4D..14A92）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C14",
+      "title": "部署锚点：x=8*clamp(dx+2,0,4)+10、y=8*(clamp(dy+2,0,4)+1)；朝向(heading*5//7)%6全8值",
+      "dimensions": [
+        2
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#positions（中文1483B）",
+      "expect_source": "hand:0..7→0,0,1,2,2,3,4,5",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C15",
+      "title": "部署失败无重试上限：旗舰R16-8先x后y成对重抽，护卫围绕旗舰R8-4；数百次失败仍继续",
+      "dimensions": [
+        1,
+        2,
+        4
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#positions（No retry cap）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C16",
+      "title": "海岸转换先于部署；占位OR20/40，陆与海岸格不可占",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#coast（runs before ship placement）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C17",
+      "title": "援军扫描：原70记录域、活动、未停泊、非主角，切比雪夫距离≤2；扩展槽不混入",
+      "dimensions": [
+        1,
+        2,
+        6
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#nearby（中文181EA）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C18",
+      "title": "援军选择：主角海盗拒绝；排除双方提督；人物所链舰队余数≥5；同国先防守后攻击",
+      "dimensions": [
+        1,
+        3
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#support（中文16068..1617E）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C19",
+      "title": "援军提示按选中顺序等待且先于全部初始化随机；等待中读档替换终止初始化",
+      "dimensions": [
+        1,
+        4,
+        5
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#support（中文16120..1616D）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C20",
+      "title": "援军提示等待（199AB）的间接UI随机消费",
+      "dimensions": [
+        4
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#support.unknown",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "中文199AB闭包1305条指令（含54CB/91E0两张跳表与883E INT桩）不调用1000:4DC4/4D92，也不读写种子BD88/BD8A。"
+    },
+    {
+      "id": "ACC-M10-INIT-C21",
+      "title": "悬空船/人物/型号引用拒绝整场初始化，且不以少一次随机伪造有效战斗",
+      "dimensions": [
+        1,
+        4
+      ],
+      "source": "exports/combat/dos-v1/rules/remaining.json#MOD10:LIMIT:PLATFORM_BAD_STATE",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C22",
+      "title": "无效入口（同队、玩家不在任一侧）在随机与写入前拒绝",
+      "dimensions": [
+        1
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-INIT",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C23",
+      "title": "极边/跨缝6×6地形样本落在活动72窗外时仍开战，越窗格按真实世界格取（产品差异）",
+      "dimensions": [
+        2,
+        6
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#terrain.unknown（World map loading/origin offsets）；docs/research/battle-terrain-window.md",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C24",
+      "title": "舰队实力写入fleet+28与初始化随机均先于个人/公共A1",
+      "dimensions": [
+        3,
+        4,
+        5
+      ],
+      "source": "exports/combat/dos-v1/outcomes/contracts.json#M10-B-PRE-ROUTES（中文147C0→1D499）",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C25",
+      "title": "初始化只建临时BattleState：世界状态与日历逐字段不变，单位为副本",
+      "dimensions": [
+        3,
+        5
+      ],
+      "source": "docs/research/有效目录/spec/requirements.json#REQ-M10-INIT",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C26",
+      "title": "战斗状态不进存档：海战结束后清空临时状态，无新增合法存档入口",
+      "dimensions": [
+        7
+      ],
+      "source": "docs/architecture/modules/combat.md#3",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C27",
+      "title": "援军提示文案779/780及嵌套援军姓名引用",
+      "dimensions": [
+        6
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#support",
+      "expect_source": "contract",
+      "status": "covered",
+      "notes": "仅对应标题与实际断言；covered是函数映射，不代表全族、全边界或真实设备已验收。"
+    },
+    {
+      "id": "ACC-M10-INIT-C28",
+      "title": "bit20在全程序无读者（上游全局不存在性候选）",
+      "dimensions": [
+        3
+      ],
+      "source": "exports/combat/dos-v1/integration.json#remaining MOD10:LIMIT:BIT20_GLOBAL",
+      "expect_source": "contract",
+      "status": "blocked",
+      "notes": "G组M3收尾：非covered不计入覆盖，原因见reason。",
+      "reason": "研究只核了生产与覆盖，未证明全程序无读者；实现保留旗舰OR20写入，不据此删除任何读取。见 #152。"
+    },
+    {
+      "id": "ACC-M10-INIT-C29",
+      "title": "未活动槽+17残留值",
+      "dimensions": [
+        3
+      ],
+      "source": "exports/combat/dos-v1/rules/contracts.json#units.unknown（Inactive +17 opaque）",
+      "expect_source": "contract",
+      "status": "not_applicable",
+      "notes": "G组M3收尾：非covered不计入覆盖，原因见reason。",
+      "reason": "现代投影不为未活动描述符建单位节点，不存在可读的残留字节；原版残留只在资格判定后被消费，属内存布局而非玩法语义。"
+    }
+  ]
+}

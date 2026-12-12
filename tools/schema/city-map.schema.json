@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "collision_meta": {
+      "items": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 4,
+      "minItems": 4,
+      "type": "array"
+    },
+    "doors": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "building_id": {
+            "maximum": 11,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "x": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "y": {
+            "maximum": 255,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "building_id",
+          "x",
+          "y"
+        ],
+        "type": "object"
+      },
+      "maxItems": 12,
+      "minItems": 12,
+      "type": "array"
+    },
+    "height": {
+      "const": 96
+    },
+    "id": {
+      "maximum": 2147483647,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "map_id": {
+      "maximum": 2147483647,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "schema": {
+      "const": "city_map"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "tiles": {
+      "items": {
+        "maximum": 255,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "maxItems": 9216,
+      "minItems": 9216,
+      "type": "array"
+    },
+    "tileset_id": {
+      "maximum": 2147483647,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "width": {
+      "const": 96
+    }
+  },
+  "required": [
+    "schema",
+    "schema_version",
+    "id",
+    "map_id",
+    "tileset_id",
+    "width",
+    "height",
+    "tiles",
+    "collision_meta",
+    "doors"
+  ],
+  "type": "object"
+}

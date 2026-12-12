@@ -1,0 +1,31 @@
+{
+  "_comment": "教会组 4 元始天尊双手缩到正常比例（白天主光照，种子 24590–24591）。由 art_source/facilities/20261027_lighting/make_sanqing_jobs.py 生成。",
+  "defaults": {
+    "width": 2560,
+    "height": 1440,
+    "steps": 40,
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "church_4_scale_a",
+      "params": {
+        "seed": 24590,
+        "refs": [
+          "art_source/facilities/20261027_lighting/raw/church_4_hands_c_s24586.png"
+        ],
+        "prompt": "Edit image 1: redraw only the two hands of the central statue (Yuanshi Tianzun, red robes, long black beard, jewelled crown) at a natural, smaller size: each hand is only as long as his face from chin to hairline and no bigger than the hands of the two side statues, with slender proportionate fingers. The hand on the right side of the image (his own left hand) is raised only to the middle of his chest, in front of the beard, with the thumb and middle finger tips lightly touching and nothing between them. The hand on the left side of the image (his own right hand) rests low in front of his belly, just out of the sleeve cuff, palm up and gently cupped, completely empty. Both hands are empty, no pearl, no ball, no object. Keep his face, beard, crown, robes, sleeves, size and seated pose, the two side statues with their fan and jade ruyi, the hall, the altar, every other object and the daylight exactly the same as in image 1; keep the same semi-realistic anime background art style. No people, no text, no letters, no borders."
+      }
+    },
+    {
+      "id": "church_4_scale_b",
+      "params": {
+        "seed": 24591,
+        "refs": [
+          "art_source/facilities/20261027_lighting/raw/church_4_hands_c_s24586.png"
+        ],
+        "prompt": "Edit image 1: redraw only the two hands of the central statue (Yuanshi Tianzun, red robes, long black beard, jewelled crown) at a natural, smaller size: each hand is only as long as his face from chin to hairline and no bigger than the hands of the two side statues, with slender proportionate fingers. The hand on the right side of the image (his own left hand) is raised only to the middle of his chest, in front of the beard, with the thumb and middle finger tips lightly touching and nothing between them. The hand on the left side of the image (his own right hand) rests low in front of his belly, just out of the sleeve cuff, palm up and gently cupped, completely empty. Both hands are empty, no pearl, no ball, no object. Keep his face, beard, crown, robes, sleeves, size and seated pose, the two side statues with their fan and jade ruyi, the hall, the altar, every other object and the daylight exactly the same as in image 1; keep the same semi-realistic anime background art style. No people, no text, no letters, no borders."
+      }
+    }
+  ]
+}

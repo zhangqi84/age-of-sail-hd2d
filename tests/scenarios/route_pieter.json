@@ -1,0 +1,51 @@
+{
+  "expect": {
+    "blocked": {},
+    "constructs": [
+      {"field": "money", "legal": "0..2^31-1（PlayerState.money 值域 0..2^32-1，付款判定按有符号 32 位）", "new": 30000, "old": 5000, "reason": "1.0 推进要求现金 >= 10000", "step": 4},
+      {"field": "hero_fame.adventure", "legal": "0..65535（HeroFame.adventure 字段值域）", "new": 10000, "old": 1000, "reason": "2.0 公爵府第二次来访写 flag_0 要求冒险名声 >= 10000", "step": 8},
+      {"field": "hero_fame.adventure", "legal": "0..65535（HeroFame.adventure 字段值域）", "new": 40000, "old": 15000, "reason": "SNR5:FBF/FC3冒险名声>=40000", "step": 15}
+    ],
+    "digest": "8a1d927cab0b95d9200c7a3b76889a8cb6bac71f7f234b98aede08bab15b6c81",
+    "ending": {"kind": 4, "node": "000014EE", "returned_to_title": true, "save": {"dangling_admiral_fleets": [], "hero_ok": true, "invalid_ship_types": [], "load_reason": "", "loaded": true, "personal_story_off": true, "phase_ok": true, "save_error": 0, "save_kind": "ending", "slot": "slot_01", "written": true}, "stage": "3.3", "started": "main"},
+    "entries": [
+      "SNR0:0000005E", "SNR5:0000002E", "SNR0:0000005E", "SNR5:0000002A", "SNR0:0000005E", "SNR5:00000206",
+      "SNR0:0000005E", "SNR5:0000020A", "SNR0:0000005E", "SNR5:0000045F", "SNR0:0000005E", "SNR5:00000685",
+      "SNR0:0000005E", "SNR5:000007C6", "SNR0:0000005E", "SNR5:000007C6", "SNR0:0000005E", "SNR5:000007CA",
+      "SNR0:0000005E", "SNR5:00000975", "SNR0:0000005E", "SNR5:00000971", "SNR0:0000005E", "SNR5:00000975",
+      "SNR0:0000005E", "SNR5:00000C54", "SNR0:0000005E", "SNR5:00000EFE", "SNR0:0000005E", "SNR5:0000101F",
+      "SNR0:0000005E", "SNR5:0000101F", "SNR0:0000005E", "SNR5:00001190", "SNR0:0000005E", "SNR5:000014DE"
+    ],
+    "final_personal_flags": [0],
+    "final_phase": "3.3",
+    "status": "ending"
+  },
+  "hero": 4,
+  "mode": "route",
+  "name": "route_pieter",
+  "policy": {},
+  "provenance": "路线推进器回归（#231/#252/#264），非原版自然通关或oracle；2.1由剧情给item88地图，2.2真实登陆content98由既有宝物替换得到item98，在74酒馆交付；3.0合法构造冒险名声40000，3.1到98/99港口，3.2按台词变量v16到港口，3.3里斯本王宫触发结局并真实保存读回。传送/合法构造逐条登记actions/constructs。",
+  "seed": 231,
+  "steps": [
+    {"at": "town", "building": 3, "expect": ["SNR5:0000002E"], "port": 8},
+    {"at": "town", "building": 1, "expect": ["SNR5:0000002A"], "port": 8, "stage_after": "0.1"},
+    {"at": "town", "building": 7, "expect": ["SNR5:00000206"], "port": 0},
+    {"at": "town", "building": 3, "expect": ["SNR5:0000020A"], "port": 0, "stage_after": "1.0"},
+    {"at": "town", "building": 1, "construct": [{"field": "money", "reason": "1.0 推进要求现金 >= 10000", "value": 30000}], "expect": ["SNR5:0000045F"], "port": 50, "stage_after": "1.1"},
+    {"answers": {"world.land": [2, 0]}, "at": "land", "content": 97},
+    {"at": "town", "building": 3, "expect": ["SNR5:00000685"], "port": 50, "stage_after": "2.0"},
+    {"at": "town", "building": 7, "expect": ["SNR5:000007C6"], "port": 0},
+    {"at": "town", "building": 7, "construct": [{"field": "hero_fame.adventure", "reason": "2.0 公爵府第二次来访写 flag_0 要求冒险名声 >= 10000", "value": 10000}], "expect": ["SNR5:000007C6"], "port": 0},
+    {"at": "town", "building": 3, "expect": ["SNR5:000007CA"], "port": 0, "stage_after": "2.1"},
+    {"at": "town", "building": 1, "expect": ["SNR5:00000975"], "port": 72},
+    {"at": "town", "building": 11, "expect": ["SNR5:00000971"], "port_var": "v16"},
+    {"at": "town", "building": 1, "expect": ["SNR5:00000975"], "port_var": "v18", "stage_after": "2.2"},
+    {"answers": {"world.land": [2, 0]}, "at": "land", "content": 98},
+    {"at": "town", "building": 1, "expect": ["SNR5:00000C54"], "port": 74, "stage_after": "3.0"},
+    {"at": "town", "building": 3, "construct": [{"field": "hero_fame.adventure", "reason": "SNR5:FBF/FC3冒险名声>=40000", "value": 40000}], "expect": ["SNR5:00000EFE"], "port": 0, "stage_after": "3.1"},
+    {"at": "town", "building": 3, "expect": ["SNR5:0000101F"], "port": 98},
+    {"at": "town", "building": 3, "expect": ["SNR5:0000101F"], "port": 99, "stage_after": "3.2"},
+    {"at": "town", "building": 3, "expect": ["SNR5:00001190"], "port_var": "v16", "stage_after": "3.3"},
+    {"at": "town", "building": 7, "expect": ["SNR5:000014DE"], "port": 0}
+  ]
+}

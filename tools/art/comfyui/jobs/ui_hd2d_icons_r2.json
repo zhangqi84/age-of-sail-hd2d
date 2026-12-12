@@ -1,0 +1,54 @@
+{
+  "_comment": "HD-2D 界面图标第二轮：用户验收后重画 sea.formation 与 verb.meet，各 3 个种子，11670 起。由 art_source/ui/hd2d/icons/make_jobs.py --r2 生成。",
+  "defaults": {
+    "width": 1024,
+    "height": 1024,
+    "steps": 40,
+    "style": "This is an RGBA format image with transparency. A single small game UI icon for a historical Age of Sail JRPG in the style of Octopath Traveler menus: one object cast in polished brass, embossed relief with strong volume, light from the upper left, bright gold highlights and deep brown shadows in the recesses, a clean dark brown outline, bold simple silhouette that stays readable when shrunk to 48 pixels, centered, filling most of the canvas. No round medallion or coin base unless asked, no frame, no text, no letters, no numbers, no background, no ground, no shadow. The image has an alpha channel and a transparent background.",
+    "negative": ""
+  },
+  "jobs": [
+    {
+      "id": "icon_sea_formation_c",
+      "params": {
+        "seed": 11670,
+        "prompt": "The icon shows three small sailing ships seen from above at an angle, arranged in a wedge formation with one ship in front and two behind on either side."
+      }
+    },
+    {
+      "id": "icon_sea_formation_d",
+      "params": {
+        "seed": 11671,
+        "prompt": "The icon shows three small sailing ships seen from above at an angle, arranged in a wedge formation with one ship in front and two behind on either side."
+      }
+    },
+    {
+      "id": "icon_sea_formation_e",
+      "params": {
+        "seed": 11672,
+        "prompt": "The icon shows three small sailing ships seen from above at an angle, arranged in a wedge formation with one ship in front and two behind on either side."
+      }
+    },
+    {
+      "id": "icon_verb_meet_c",
+      "params": {
+        "seed": 11673,
+        "prompt": "The icon shows the head and shoulders busts of two gentlemen facing each other, each lifting his hat in greeting, no round base."
+      }
+    },
+    {
+      "id": "icon_verb_meet_d",
+      "params": {
+        "seed": 11674,
+        "prompt": "The icon shows the head and shoulders busts of two gentlemen facing each other, each lifting his hat in greeting, no round base."
+      }
+    },
+    {
+      "id": "icon_verb_meet_e",
+      "params": {
+        "seed": 11675,
+        "prompt": "The icon shows the head and shoulders busts of two gentlemen facing each other, each lifting his hat in greeting, no round base."
+      }
+    }
+  ]
+}

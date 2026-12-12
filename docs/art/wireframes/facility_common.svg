@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="sans-serif">
+<rect x="0" y="0" width="1280" height="720" fill="#5B6F84"/>
+<text x="640" y="300" font-size="26" fill="#DDE6EE" text-anchor="middle">设施高清背景（室内纵深，焦点在柜台/店员）</text>
+<text x="640" y="334" font-size="18" fill="#DDE6EE" text-anchor="middle">左 1/3 为低细节区（墙面、货架虚化），菜单叠在上面仍可读</text>
+<rect x="24" y="16" width="1232" height="52" fill="#EAD9B0" stroke="#3B2416" stroke-width="3" opacity="0.92"/>
+<text x="44" y="50" font-size="20" fill="#3B2416">港名 · 设施名</text>
+<text x="1236" y="50" font-size="20" fill="#3B2416" text-anchor="end">日期　时刻　持有金</text>
+<rect x="40" y="88" width="380" height="404" fill="#EAD9B0" stroke="#3B2416" stroke-width="4"/>
+<text x="60" y="120" font-size="18" fill="#3B2416">命令菜单（原版顺序，2–6 项）</text>
+<rect x="56" y="136" width="348" height="64" fill="#F6EBC8" stroke="#3B2416" stroke-width="2"/>
+<text x="76" y="176" font-size="20" fill="#3B2416">▶ 命令 1（选中）</text>
+<rect x="56" y="208" width="348" height="64" fill="none" stroke="#8A5A1E" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="76" y="248" font-size="20" fill="#3B2416">命令 2</text>
+<rect x="56" y="280" width="348" height="64" fill="none" stroke="#8A5A1E" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="76" y="320" font-size="20" fill="#9A8A6A">命令 3（禁用：灰字）</text>
+<rect x="56" y="352" width="348" height="64" fill="none" stroke="#8A5A1E" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="76" y="392" font-size="20" fill="#3B2416">命令 4</text>
+<rect x="56" y="424" width="348" height="52" fill="none" stroke="#8A5A1E" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="76" y="458" font-size="18" fill="#3B2416">离开（取消键同效）</text>
+<text x="230" y="508" font-size="15" fill="#FFD24A" text-anchor="middle">每行热区 ≥44pt（虚线），行距不小于热区</text>
+<rect x="820" y="110" width="400" height="560" fill="#8FA3B8" stroke="#2E3E50" stroke-width="3"/>
+<text x="1020" y="300" font-size="20" fill="#fff" text-anchor="middle">店员半身立绘</text>
+<text x="1020" y="328" font-size="16" fill="#fff" text-anchor="middle">bust_512，脸在 y 140–330</text>
+<text x="1020" y="352" font-size="16" fill="#fff" text-anchor="middle">视线朝左（朝向菜单与玩家）</text>
+<rect x="40" y="518" width="1200" height="180" fill="#EAD9B0" stroke="#3B2416" stroke-width="4" opacity="0.96"/>
+<rect x="60" y="498" width="200" height="40" fill="#F6EBC8" stroke="#3B2416" stroke-width="3"/>
+<text x="160" y="525" font-size="16" fill="#3B2416" text-anchor="middle">名牌（店员名）</text>
+<text x="80" y="580" font-size="20" fill="#3B2416">对话框：问候、确认、结果文字（原版文案）</text>
+<text x="80" y="616" font-size="18" fill="#3B2416">说话时出现；只显示菜单时可收起，背景下方 28% 仍按被遮挡处理</text>
+<text x="1200" y="680" font-size="20" fill="#3B2416" text-anchor="end">▼</text>
+<rect x="0" y="518" width="1280" height="202" fill="none" stroke="#FF8A8A" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="460" y="512" font-size="15" fill="#FF8A8A">下方 28%：对话框区，背景重点与人物脸不放这里</text>
+<rect x="0" y="65" width="1280" height="590" fill="none" stroke="#FFD24A" stroke-width="3" stroke-dasharray="12 8"/>
+<text x="1270" y="650" font-size="15" fill="#FFD24A" text-anchor="end">背景裁切：手机 19.5:9 填满宽度时的可见区（中间 82%）</text>
+<rect x="24" y="16" width="1232" height="688" fill="none" stroke="#9FE0FF" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="440" y="86" font-size="15" fill="#9FE0FF">界面安全区：四边 ≥24px，异形屏再按系统安全区内缩</text>
+</svg>

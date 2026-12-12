@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "events": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "event": {
+            "pattern": "^SNR[0-9]:[0-9A-F]{8}$",
+            "type": "string"
+          },
+          "hero": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "tier": {
+            "const": "A"
+          },
+          "title": {
+            "pattern": "^story:gallery\\.title\\.snr[0-9]_[0-9a-f]{8}$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event",
+          "hero",
+          "tier",
+          "title"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "format": {
+      "const": 1
+    },
+    "heroes": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "hero": {
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string"
+          },
+          "name": {
+            "pattern": "^story:gallery\\.hero\\.[a-z0-9_]+$",
+            "type": "string"
+          },
+          "script": {
+            "pattern": "^SNR[0-9]$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "hero",
+          "name",
+          "script"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "format",
+    "heroes",
+    "events"
+  ],
+  "title": "A 级事件元数据（content/story/tiers.json，#220；依据 docs/story/presentation-tiers.md 第 3 节）",
+  "type": "object"
+}

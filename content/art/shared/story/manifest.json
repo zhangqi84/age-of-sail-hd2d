@@ -1,0 +1,2276 @@
+{
+  "spec": "docs/art/story.md",
+  "path_basis": "manifest_directory",
+  "safe_area": {
+    "phone_visible_vertical": [
+      0.09,
+      0.91
+    ],
+    "push_pull_margin": 0.06,
+    "overlay_bottom": 0.28,
+    "note": "主体在纵向中间 82%；四周留 6% 推拉余量；底部 28% 被对话框或旁白覆盖，不放人脸"
+  },
+  "status": "accepted_batch1_and_batch2a_batch3_spot_check",
+  "art_specification_pass": null,
+  "user_visual_acceptance": true,
+  "assets": {
+    "ev1_0": {
+      "id": "story:ev1_0",
+      "file": "ev1_0.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "e84241c2eba0b6d778c8b7e9afb9986f8d15279f62accc398c033ee5be91f2f2",
+      "original_member": "MOD01:DOS:EVENT1.DAT:RECORD:0",
+      "event_keys": [
+        "SNR1:000009CD"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch1/raw/ev1_0_protocol_b.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "0f453fed60d04a596c182a32eca1ff597596fc032f7b0519171b0921ecfbc9ec",
+        "generation_record": "../../../../art_source/story/20261018_batch1/raw/ev1_0_protocol_b.json",
+        "generation_record_sha256": "940f8b77cd6f82d55a19ae06431416fd61680c6ea2685d1be9b7e726b4b99c75"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 5101,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wide narrative shot of a Lisbon wooden shipyard at night, immediately after a tense sword confrontation, as seen by Joao standing off screen. The red-haired woman from the reference image stands on a raised wooden working platform in the middle distance, slightly right of center, staring angrily toward the viewer and pointing a slender rapier outward. Preserve her short wavy vivid red bob, stern fair young face, red sleeveless fitted vest over a dark navy bodice, ivory puffed sleeves, brown leather waist belt, plain opaque dark trousers and leather boots. Her expression combines wounded grief and newly declared hatred; she is not smiling. Her natural sword hand firmly grips the hilt, fingers closed correctly, the other hand hangs relaxed. Entire head, sword arm and boots occupy a compact silhouette only one quarter of the picture height, well inside the middle band. The wide environment is the main composition: heavy wooden ship ribs under construction in the left background, timber beams, coils of rope, dim lanterns and a moonlit harbor beyond, no other foreground characters. Camera far away and slightly elevated, showing a large expanse of textured wooden dock boards in the foreground that leads toward her. Her boots end near two thirds of picture height; the bottom third is only continuous empty dock boards and quiet lantern shadows, no limbs or sword crossing into it. Important face, sword and platform inside6 percent margins and the vertical middle82 percent. A seamless complete painted environment, no blank strip or cropped panels. No readable text, plaques, modern naval uniforms, modern brands, watermark or UI.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/catalina/bust_512.png",
+            "sha256": "3b389bd41dd686f26dab443be07302290d5962e80fcbc5958476ab96c241f333"
+          }
+        ]
+      },
+      "root_review_status": "face_clear_but_boots_overlap_strict_lower_background_guidance",
+      "root_notes": "Root viewed: Catalina original project costume retained, red bob, stern expression and rapier in shipyard at night. Sword and face clear, no face in subtitle zone. Boots extend into bottom28percent, so stricter background-only guidance remains unmet. Hand/hilt details and full style need independent review.",
+      "user_visual_acceptance": true
+    },
+    "ev1_1": {
+      "id": "story:ev1_1",
+      "file": "ev1_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "90803b5f018bb7b32203208e1aafeed6190f5b13eb584b3c4044edf2226d12c5",
+      "original_member": "MOD01:DOS:EVENT1.DAT:RECORD:1",
+      "event_keys": [
+        "SNR1:000035A3"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch1/raw/ev1_1_role_r2_b.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "16af660969a2aaea6eb9bf24621b7f87b564f1b014e8291532ff574306669151",
+        "generation_record": "../../../../art_source/story/20261018_batch1/raw/ev1_1_role_r2_b.json",
+        "generation_record_sha256": "e676d8607c3317d5fc2027498ee3eb68e1ffecc8a44edebf80d6fcefbbe60c27"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 5311,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Repaint reference image1 keeping the same calm negotiation on a16thcentury Spanish flagship deck, the same wide viewpoint, harbor coast, distant ships and wooden bench. Replace ONLY the admiral on the right with the ELDERLY SPANISH HIGH COMMANDER from image2: weathered broad face, silver-grey hair and trimmed grey beard, dark steel breastplate over black doublet, burgundy shoulder cloak, small ivory pleated ruff and full opaque dark trousers. His advanced age and rank must be clear. The red-haired woman from image3 keeps her red vest, ivory sleeves and navy trousers; her fully SHEATHED rapier lies flat ON the wooden bench, and her relaxed hand rests near the hilt. He turns his body and face toward her and LISTENS seriously, she explains calmly. No raised blade and no confrontation. Preserve two distinct natural adults, full bodies and boots, clear separate hands. Keep heads inside middle82percent and6percent margins; large continuous foreground deck boards and no faces in lower28percent. No text, letters, blur panels, extra people or modern uniforms.",
+        "references": [
+          {
+            "file": "art_source/story/20261018_batch1/raw/ev1_1_negotiation_a.png",
+            "sha256": "04f999d22d5cbab63522b798591e524c03139be82ce91de71b133edcac678110"
+          },
+          {
+            "file": "art_source/story/20261018_batch1/production/native_candidates_v2/portrait_25/bust_512.png",
+            "sha256": "e95cd4f6c3535779c8af76439905b1b9222b37ff6eac64d28ace91a6c2745d3e"
+          },
+          {
+            "file": "content/art/shared/portraits/catalina/bust_512.png",
+            "sha256": "3b389bd41dd686f26dab443be07302290d5962e80fcbc5958476ab96c241f333"
+          }
+        ]
+      },
+      "root_review_status": "root_source_viewed_r2_rereview_pending",
+      "root_notes": "Root viewed both: elderly silver-haired grey-bearded admiral in breastplate, burgundy cloak and ruff; B face/body turns toward Catalina. Sheathed sword remains on bench, complete bodies and faces phone safe. No claim all user aesthetics accepted.",
+      "user_visual_acceptance": true
+    },
+    "ev1_3": {
+      "id": "story:ev1_3",
+      "file": "ev1_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "ee3e701c7070bc5895b949d1bc5d39181e8c185d1a5e3d89f09791620a4250d1",
+      "original_member": "MOD01:DOS:EVENT1.DAT:RECORD:3",
+      "event_keys": [
+        "SNR1:00002010"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch1/raw/ev1_3_role_r2_b.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "1bf5576ebb75dd102779e32037a169cb0f7e83aeee9f4fd761214c7b5260c5f9",
+        "generation_record": "../../../../art_source/story/20261018_batch1/raw/ev1_3_role_r2_b.json",
+        "generation_record_sha256": "8a57211a6696f97c792a41d8f004462c4e19afe28283585af6299fff24689895"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 5331,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Repaint reference image1 as the same dim arched mansion interior and the same two-person revelation, but correct BOTH characters to ETHIOPIAN EAST AFRICAN appearance. The frail elderly king is the man in image2: very dark brown skin, short tightly curled white hair and white beard, deeply lined tired face, white royal headwrap, traditional white cotton SHAMMA around shoulders over an ivory robe, small wooden cross pendant. He leans with obvious weakness on an ORDINARY WOODEN WALKING STAFF as he comes from the inner doorway. The attendant behind him is an adult EAST AFRICAN man with dark brown skin, short tightly curled black hair, angular stern face and strong brows, wearing a plain muted ochre attendant tunic with dark green shoulder wrap and cloth sash. The attendant turns back toward the king with startled eyes, hands clearly separate. Neither man is East Asian, no Chinese robes. Preserve the partially cloth-covered small cross in a shadowed wall corner without making it a centerpiece. Two complete bodies in middle distance, heads safely below phone top9percent and inside6percent margins; foreground only continuous stone floor. No lettering, brands, watermarks, blank strips or modern objects.",
+        "references": [
+          {
+            "file": "art_source/story/20261018_batch1/raw/ev1_3_protocol_a.png",
+            "sha256": "9449404ba2d2e46c858f439e8ec972820c990ead2ecf8bea4cc3b035c02a196e"
+          },
+          {
+            "file": "art_source/story/20261018_batch1/production/native_candidates_v2/portrait_94/bust_512.png",
+            "sha256": "40b6c980bc6e83db07a5822e51b54b1a94832e3ccdbda6faf7f2fd69ed5661f0"
+          }
+        ]
+      },
+      "root_review_status": "root_source_viewed_r2_rereview_pending",
+      "root_notes": "Root viewed both: deep-brown-skinned white-bearded frail king in white shamma/headwrap matches new94; attendant short tightly curled hair, dark skin and ochre/green clothing, alarmed turn. B complete bodies and sharper adult stern attendant. Cross remains partly cloth-covered, no letters. Detailed hands and performance pending review.",
+      "user_visual_acceptance": true
+    },
+    "ev1_4": {
+      "id": "story:ev1_4",
+      "file": "ev1_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "2fd16453930eda810ddc24322e1a47713304a681d0c4ea21fe88d5507e6593e6",
+      "original_member": "MOD01:DOS:EVENT1.DAT:RECORD:4",
+      "event_keys": [
+        "SNR1:000037B8"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch1/raw/ev1_4_protocol_a.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "a29b3cfe8fd01535dd03bc3c562689871da763057954d5ea34519d1ecf9f6891",
+        "generation_record": "../../../../art_source/story/20261018_batch1/raw/ev1_4_protocol_a.json",
+        "generation_record_sha256": "c09b7345d38d8e9a340c893858dfc45c8325db04bbc9691c3ff147fb3f95103e"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 5140,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. The aftermath of the decisive battle off the Amazon river mouth in the early16th century. A broad panoramic view across green-blue tropical coastal water. In the middle distance, the enemy wooden flagship is visibly heeling over and sinking, its hull leaning to one side, one broken mast fallen across its damaged deck, torn square sails and restrained orange fire. It is a timber sailing vessel with ropes and wooden stern galleries, no steel hull, no modern engines. Far beyond the wreck, a low dense jungle shoreline stretches along the horizon; a column of dark smoke rises from a damaged stone fortress barely visible among trees. The sea battle is over, a solemn moment rather than explosions everywhere. No identifiable faces or foreground sailors, no body injuries. Main wreck centered slightly left and entirely in the middle band, mast fragments below the upper safety margin; important wreck, fire and smoke inside6 percent margins and central82 percent height. The bottom28 percent is continuous softly rippling open water and subdued reflection, free of wreckage or foreground ship parts. One coherent uninterrupted painted scene without panel divisions or blank strips. No readable flags, letters, logos, UI, watermarks or signature.",
+        "references": []
+      },
+      "root_review_status": "candidate_pending_independent_review",
+      "root_notes": "Root viewed both sources: sinking burning timber flagship, broken mast clearer in A, distant jungle fortress smoke, continuous foreground water. B keeps more masts intact. Tiny water debris and detailed ship rendering remain review points. No identifiable faces or readable text.",
+      "user_visual_acceptance": true
+    },
+    "xa1_1": {
+      "id": "story:xa1_1",
+      "file": "xa1_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "0b5820e574795cc18ae0bdc0951fffba4551aa45ebd6db1e680acd34b2d8787c",
+      "original_member": null,
+      "event_keys": [
+        "SNR1:00000032"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch1/raw/xa1_1_distant_b.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "f9b4aa9a8f9cfe9b1fb02578cf73e272c324161f404e66a1cc80ffc78b5fd3df",
+        "generation_record": "../../../../art_source/story/20261018_batch1/raw/xa1_1_distant_b.json",
+        "generation_record_sha256": "141c591b26b6907bdfe160cddb62bb97fc417dd657fc6391ac3b964d02f144d9"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 6311,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Repaint the full courtyard scene in reference image1 from a camera positioned much farther away and a little higher. Reference image2 identifies the same blond hero and his turquoise doublet, navy high collar with gold trim, white puffed sleeves, leather belt and rapier. Keep the warm dawn, pale stone mansion gate to the left and Lisbon harbor behind, but now the hero is a SMALL DISTANT full figure walking away and turning his head toward the mansion, carrying his brown travel bag. His total height from hair to boots is only about one quarter of the entire picture; his head is near40 percent of picture height and his boots near65 percent. The foreground is a large expanse of naturally detailed stone courtyard paving, with perspective lines leading from the bottom edge toward his distant boots. The entire lower third is the same continuous textured stone paving, free of people or body parts. He must stand far away in the scene, rather than being a large foreground portrait. Keep his whole silhouette, bag and sword comfortably inside the middle82percent vertical band and6percent margins. Maintain a single continuous painting, no blank strips, no horizontal panels or sudden changes in texture. No letters, readable text, UI, watermark, signature or modern brand.",
+        "references": [
+          {
+            "file": "art_source/story/20261018_batch1/raw/xa1_1_continuous_b.png",
+            "sha256": "1ef01d9e0f1fc9214167411d8a33b6c3dca8489c40f3bb58447a7e483befe561"
+          },
+          {
+            "file": "content/art/shared/portraits/joao/bust_512.png",
+            "sha256": "908b65873a5a09de35a6ee1cb0c5eabd54a1b57dea190d06074b64fabf0848be"
+          }
+        ]
+      },
+      "root_review_status": "root_checked_small_hero_above_lower28percent_independent_review_pending",
+      "root_notes": "Root viewed: own-scene layout reference reduced hero size; continuous ground and departing/backward-looking action retained. Whole hero ends above y0.72. B preferred with boots near y0.61; A boots near y0.69. Independent art/style and user review pending.",
+      "user_visual_acceptance": true
+    },
+    "xa1_2": {
+      "id": "story:xa1_2",
+      "file": "xa1_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "a324a3fa12d20e391f08bb75a4d9ab50d976fc7de6e88c49c7f00d2d76cd8a93",
+      "original_member": null,
+      "event_keys": [
+        "SNR1:00000D8E"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch1/raw/xa1_2_protocol_b.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "e3831dfe3add0be111c9db3ed07b48bf98024f967786569991cc23b2e77697b7",
+        "generation_record": "../../../../art_source/story/20261018_batch1/raw/xa1_2_protocol_b.json",
+        "generation_record_sha256": "a9ddf35a78a8be0d3396f66d676c71298ea7a38cba6b81add42680ce40cf8f8a"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 6121,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A tense aftermath scene inside the Farell mansion corridor at night, early16th century. The broad old sailor from reference image2 stands protectively in front of the wounded young blond man from reference image1. The sailor has a very large full reddish beard to his chest, broad heavy face, reddish swept-back hair, teal simple shirt, ochre sleeveless vest, brown trousers and belt; he holds a plain steel sword down and outward, firmly guarding the passage, not stabbing anyone. The young blond man behind him has shoulder-length wavy golden hair, turquoise doublet with navy gold-trimmed high collar, white puffed sleeves and leather belt; he steadies himself against the stone wall with one hand, pale and shaken after fighting, with a small non-graphic stain on a sleeve but no open wound or gore. Two clearly distinct figures, not duplicated identities; protective sailor in front left and Joao slightly behind to the right. Natural hands and correct sword grip. Stone arches, wooden wall panels, dim lanterns and an open dark doorway frame the corridor. The moment is after the confrontation; no attacker or additional body is required. The camera is far back and slightly elevated, showing an expansive continuous foreground floor before the small full-length characters in the middle distance. The group occupies the middle band; faces and hands are clearly separated, feet near two thirds of frame height, leaving the bottom28percent only continuous textured floor or deck and soft shadows, without any person crossing it. All important faces and narrative objects inside6percent margins and vertical central82percent. A seamless painted environment without blank strips, panels or abrupt changes of texture. No letters, readable signs, modern brands, signature, watermark or UI.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/joao/bust_512.png",
+            "sha256": "908b65873a5a09de35a6ee1cb0c5eabd54a1b57dea190d06074b64fabf0848be"
+          },
+          {
+            "file": "art_source/story/20261018_batch1/production/native_candidates_v1/portrait_31/bust_512.png",
+            "sha256": "fa7d08411ac1fd6365745bb1f403988bcb323c4a6d68f728f74fb47bd2fae437"
+          }
+        ]
+      },
+      "root_review_status": "candidate_pending_independent_review",
+      "root_notes": "Root viewed both: Rocco and Joao remain distinct. B has outward lowered sword, Rocco guarding in front, worried Joao steadies himself against wall; small knee stains instead of requested sleeve stain. Both whole figures above lower28percent, continuous corridor floor, no gore. B preferred; hand/sword detail and injury readability remain independent review.",
+      "user_visual_acceptance": true
+    },
+    "xa1_3": {
+      "id": "story:xa1_3",
+      "file": "xa1_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "67d105e52d32c9cd7eece4d67b3f0af0370f5190ad5b6858f972155a80a4987c",
+      "original_member": null,
+      "event_keys": [
+        "SNR1:00000D96"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch1/raw/xa1_3_role_r2_b.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "a1b93edc101ad4818faa48735c1c58df8a0e0daaa80cad12e9bfddf71e6cb26e",
+        "generation_record": "../../../../art_source/story/20261018_batch1/raw/xa1_3_role_r2_b.json",
+        "generation_record_sha256": "36183040a1ade2f6ade6fe50e1b9c161915e202a8eb38eed3ed770b9b795451c"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 6531,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Repaint reference image1 as exactly the same royal trial in Lisbon palace with THREE DISTINCT MEN. Preserve the seated red-bearded king in center and the black-haired thin-moustached marquis from image3 on right. Change the duke on LEFT to the mature prime minister/navy minister from image2, about55years old, chestnut wavy hair with clearly grey temples, grey pointed goatee and moustache, lined thoughtful face, dark navy doublet with blue ministerial cape, ivory collar and restrained chain of office. He stands silent and dignified, never youthful. Keep the king BOTH hands resting on his own LAP with elbows tucked, and the marquis gestures with a natural hand near HIS OWN chest on the right. Empty space separates all arms; no hands crossing between people. King sternly judges, marquis accuses, duke remains silent. Preserve complete bodies, exact three-person story and the wide architectural space. All heads inside middle82percent and6percent margins; large continuous stone foreground, no face in lower28percent. No writing, modern badges, extra people, blurred strips or merged fingers.",
+        "references": [
+          {
+            "file": "art_source/story/20261018_batch1/raw/xa1_3_hands_b.png",
+            "sha256": "79fea3a72d8a66acc2b8c82614e4804df4c5313b292c575001e15cc8bdad59f8"
+          },
+          {
+            "file": "art_source/story/20261018_batch1/production/native_candidates_v2/portrait_18/bust_512.png",
+            "sha256": "c2c1f04f6f09d8c359fa0e2cd5825cf3860ecf3047ec2da49a427fbfa9d68f7d"
+          },
+          {
+            "file": "art_source/story/20261018_batch1/production/native_candidates_v1/portrait_23/bust_512.png",
+            "sha256": "ea42268c92941b998f0af33328790de67c57f05bd3d2322e384a8ee426350ae7"
+          }
+        ]
+      },
+      "root_review_status": "root_source_viewed_r2_rereview_pending",
+      "root_notes": "Root viewed both: grey temples, grey goatee, lined mature duke and navy ministerial costume synchronized; king hands on own lap, marquis gesture separate near own chest, three identities unchanged. B mature sideface and clear spatial hands preferred. Fine fingers remain independent visual review.",
+      "user_visual_acceptance": true
+    },
+    "xa1_4": {
+      "id": "story:xa1_4",
+      "file": "xa1_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "bed20bb2d08f8ea6cd0aea9ce2d4fc4330f122c57587e437bfb8828c61cbff61",
+      "original_member": null,
+      "event_keys": [
+        "SNR1:00002010",
+        "SNR5:000007C6"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch1/raw/xa1_4_protocol_b.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "855709eb69cc65d047a9a2473236f327ffc0c3649cbe20e438f215bdf50be5f8",
+        "generation_record": "../../../../art_source/story/20261018_batch1/raw/xa1_4_protocol_b.json",
+        "generation_record_sha256": "f0b4e59b73962a7151eb0dacc6c0b0fd36e8e2d474a12fc78ec583d4a7a9c7b7"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 6141,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. An evocative historical memory of the lost kingdom of Aksum on the Red Sea coast, seen as a broad panoramic landscape, warm faded ochre and muted blue palette. A fictional ancient Christian royal city rises on a rocky coastal terrace: layered pale stone defensive walls, a compact palace, a modest basilica with a simple carved stone cross, square towers, flat-roofed houses and a path down to a small harbor. Distant dry hills beyond, Red Sea glimmering to the right. This is an artistic memory of a vanished kingdom, not a modern city or a photograph. There are no kings, no portrait figures and no foreground people. Architecture is the narrative subject, grouped across the middle of the frame, its principal roofs and towers comfortably below the top margin. The foreground is a natural continuous rocky sandy shoreline sloping toward the water, with subtle worn stones and soft shadows reaching the very bottom edge. All important architecture is inside6 percent side margins and the middle82 percent of height; lower28 percent is only continuous shore and water. A single seamless environment, without panels, dividers or blank strips. No readable letters, labels, modern buildings, logos, signatures or interface.",
+        "references": []
+      },
+      "root_review_status": "root_source_and_phone_viewed_independent_review_pending",
+      "root_notes": "Root viewed source: continuous foreground shore/water; principal roof/cross inside central safe band; no visible faces/readable text. B preferred for clearer church, harbor and city silhouette. Artistic/independent review still pending; fictional city not historical reconstruction.",
+      "user_visual_acceptance": true
+    },
+    "xa1_5": {
+      "id": "story:xa1_5",
+      "file": "xa1_5.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "acf32aa85908a32f57acdf06443b944c8986b34f6736ae40720be8754015d4f1",
+      "original_member": null,
+      "event_keys": [
+        "SNR1:00002AEF",
+        "SNR2:0000232B"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch1/raw/xa1_5_protocol_a.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "e8fe000cf0ae026878ddca7c01ccc6e98d5a0a696eaf9316049cc61689c0af4f",
+        "generation_record": "../../../../art_source/story/20261018_batch1/raw/xa1_5_protocol_a.json",
+        "generation_record_sha256": "64cef4934960beba566a21fdf638f7e46cfd81094f01a7d12945ed95286a2cef"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 6150,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A tragic memory of a night attack in the harbor of Santo Domingo in1522. A panoramic view from low over the outer harbor water toward a small Spanish supply fleet at anchor, timber hulls and early16th century square-rigged sailing ships, not modern warships. Two supply ships burn in the middle distance, orange fire climbing their rigging, smoke rising diagonally into a deep indigo night sky. An attacking wooden sailing vessel approaches from the left behind them, its masthead flying a small pale flag bearing a simple red cross without letters. The red cross is a period story clue, not a brand. Distant low colonial waterfront buildings glow dimly beyond. No identifiable people or portraits, no modern machinery. The dramatic ships and flags lie in the middle band of the frame; masts and smoke remain comfortably inside6 percent margins and the central82 percent height. The lower28 percent is uninterrupted dark harbor water, carrying subdued ripples and broken fire reflections, with no ship hull or foreground object occupying this foreground water. One continuous painted night scene with natural darkness and no black blank strip or panel. Fine clean animated-film drawing and softly painted firelight. No readable letters, captions, symbols other than the stated period red cross, no UI, watermark, signature or modern brand.",
+        "references": []
+      },
+      "root_review_status": "root_source_viewed_independent_style_review_pending",
+      "root_notes": "Root viewed source: night supply fleet fire, period red cross flags visible, lower region uninterrupted water, no identifiable faces or text. A preferred for clearer burning supply ships. Detailed rendering and fleet/rigging remain independent style review pending, not accepted.",
+      "user_visual_acceptance": true
+    },
+    "xa1_6": {
+      "id": "story:xa1_6",
+      "file": "xa1_6.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "20da5bd226594094c1989456d92f3df67203f8cd286b5f4a1ec85d04abe17eab",
+      "original_member": null,
+      "event_keys": [
+        "SNR1:000031AD"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch1/raw/xa1_6_hostage_r2_b.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "9f679d75b107f0d861f517780ca6eb548dea9d39757dc75bf702ab440d2605b4",
+        "generation_record": "../../../../art_source/story/20261018_batch1/raw/xa1_6_hostage_r2_b.json",
+        "generation_record_sha256": "29b8ce737967fda3ccc75a40c9f0038538c4caeda2ade9ef9bab3e82e3835d50"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 6461,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Repaint reference image1 as the same wide tavern scene with exactly three adults, keeping their identities, clothing and the warm painted environment. Image2 is the blond hostage in a rose bodice and long closed blue skirt; image3 is the red-bobbed swordswoman in a red vest with ivory sleeves. CORRECT the pirates dagger direction so the hostage threat is unmistakable: the brown-coated reddish-moustached pirate stands immediately behind the blond woman. His LEFT hand holds her upper arm. His RIGHT forearm crosses in front of her upper chest. His right fist and dagger handle are on the VIEWERS RIGHT of her neck. A short horizontal steel blade extends FROM THAT RIGHT FIST TOWARD THE LEFT, with the sharp edge facing INWARD toward the side of her neck, stopping just beside it with a small visible air gap. Blade and hand remain clearly separate from skin, no injury or blood. The blade is NOT pointing away into the room and NOT threatening the swordswoman. One short dagger only, correct natural grip with fingers around the handle and blade emerging past the guard. The hostage raises her chin slightly away from the blade, brows drawn with fear, lips tense, eyes looking toward her rescuer; not smiling. The red-haired swordswoman on the left looks directly at the pirate and hostage, holding her rapier low while assessing the danger. Keep the complete three-person group small in the middle distance, heads below y=20percent and feet above y=70percent. Preserve large continuous foreground floor, all heads safely inside the vertical middle82percent,6percent margins. No extra people, no text, no blank or blurred bands, no hands fused to blades.",
+        "references": [
+          {
+            "file": "art_source/story/20261018_batch1/raw/xa1_6_distant_b.png",
+            "sha256": "c2f504ab6cd93d2c0ebb4301aefba780576f214ded26c11e0d081fb5c19d8258"
+          },
+          {
+            "file": "art_source/story/20261018_batch1/production/native_candidates_v1/portrait_98/bust_512.png",
+            "sha256": "a47c23b9deba4aca7305abe7f6d48dbc22282b4412712ba04ed852252234074f"
+          },
+          {
+            "file": "content/art/shared/portraits/catalina/bust_512.png",
+            "sha256": "3b389bd41dd686f26dab443be07302290d5962e80fcbc5958476ab96c241f333"
+          }
+        ]
+      },
+      "root_review_status": "root_source_viewed_r2_rereview_pending",
+      "root_notes": "Root viewed both originals: dagger now crosses in front of neck rather than pointing outward; B shorter blade beside neck with small gap, tense hostage brows and rescuer looking at captor. Actual model mirrors requested fist-side, but inward hostage-threat relationship is readable. No blood/skin injury. Detailed hilt/fingers and visual acceptance pending.",
+      "user_visual_acceptance": true
+    },
+    "xa1_7": {
+      "id": "story:xa1_7",
+      "file": "xa1_7.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "31c2c76b6c6c8ee45341ba28fe36fbeb7ec2fcb7d5bdda6868e765e6929782d2",
+      "original_member": null,
+      "event_keys": [
+        "SNR1:00003382",
+        "SNR2:000025AB"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch1/raw/xa1_7_protocol_a.png",
+        "size": [
+          2560,
+          1440
+        ],
+        "sha256": "bd056cbc97cd3188f1fbccda7ff07d206b471c6d742d9f5b6353ba1cefdd1ca9",
+        "generation_record": "../../../../art_source/story/20261018_batch1/raw/xa1_7_protocol_a.json",
+        "generation_record_sha256": "54e84f8166a681e1125cb8db674166da7a3d388d30ae7a659cf4400a32247ad4"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 6170,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wide elevated establishing view into the deep Amazon rainforest, revealing a false holy kingdom concealed among tropical trees. A fictional compact stone fortress occupies a clearing in the middle distance, surrounded by a rough timber stockade, stone storehouses and an unfinished ceremonial building used as a disguise for exploitation. A few small adult workers of the local community in simple practical woven cotton tunics and trousers carry baskets of stones along a work path under the watch of two distant armed mercenary guards; their body language is weary, not a festive gathering. People are anonymous small scene figures, no close-up faces, no extravagant feather costumes, no nudity and no invented tribal emblems. Dense layered jungle, humid green light, weathered masonry and a narrow river beyond. The narrative is a secret fortified labor compound masquerading as a sacred place, not an accurate reconstruction of a real indigenous culture. Buildings and workers lie across the middle of the frame, all people finish above y0.68. Principal roofline and walls are inside6 percent margins and central82 percent height. The bottom28 percent is only continuous foreground jungle foliage, roots and earth, with no people. One seamless painted environment with no blank strip or divider. No text, readable signs, modern brands, watermark or UI.",
+        "references": []
+      },
+      "root_review_status": "candidate_pending_independent_review",
+      "root_notes": "Root viewed both sources: hidden stone compound, baskets and coerced labor under armed guards read clearly. A better foreground margin; B stepped structure reads more as a ceremonial facade. Workers are drawn bare-chested in short wraps rather than the requested tunics/trousers; costume variety and stereotype risk remain independent review points, not claimed fulfilled.",
+      "user_visual_acceptance": true
+    },
+    "ev2_0": {
+      "id": "story:ev2_0",
+      "file": "ev2_0.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "849ce620ce2ca745bf0fac17de688e778f2253ee58d2c37cbda91cd5cb834888",
+      "original_member": "MOD01:DOS:EVENT2.DAT:RECORD:0",
+      "event_keys": [
+        "SNR2:00000E4D",
+        "SNR2:00000E51"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch2/raw/ev2_0_encounter_safe_a.png",
+        "sha256": "5d8120f6d6fcb784c8e12ba1054affd30fd6723fd6a2f41d8b77f34eda5188f3",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261018_batch2/raw/ev2_0_encounter_safe_a.json",
+        "generation_record_sha256": "4f7113a4ce10f7bf28c87ad11eb1f045819fa1aa7947f7358d9b1ce81e8a3a49"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 5700,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Repaint image1 with a clearly WIDER MORE DISTANT CAMERA, preserving its story and accepted character identities. Joao from image2, blond hair, turquoise doublet with gold closures and ivory puff sleeves, holds the complete wooden lute with its neck and both hands visible. Keep his unsuspecting grateful expression directed toward Catalina. Only Catalinas hand/ivory sleeve and lowered rapier hilt enter the lower-left corner; no second full woman and no extra young man. CRITICAL: all complete heads including every strand of hair must stay BELOW y23percent, well inside the image, with a broad visible band of scenery above them. The entire character group occupies only the central45percent of picture height, heads at y26percent, hands and important objects above y65percent. Do not make a large foreground portrait. Keep coherent full bodies at middle distance, enough headroom to survive a phone crop removing top9percent. Expand surrounding lantern-lit shipyard or timber deck naturally with continuous texture; no pasted frame, blur, letterbox or blank panel. Preserve all face shapes and outfits, natural five-finger hands and physical prop grips. No text, letters, logos, UI, signature or watermark.",
+        "references": [
+          {
+            "sha256": "4bace78febb2f1624d722fcde52fc371979449c0fd0702df4a24eb0b135bf4bb",
+            "archived_file": "art_source/story/20261018_batch2/raw/ev2_0_encounter_a1_a.png",
+            "archive": "本机 <external-art-archive> 返工瘦身时移出仓库，SHA 不变）"
+          },
+          {
+            "file": "content/art/shared/portraits/joao/bust_512.png",
+            "sha256": "908b65873a5a09de35a6ee1cb0c5eabd54a1b57dea190d06074b64fabf0848be"
+          }
+        ]
+      },
+      "source_batch": "20261018_batch2",
+      "root_review_status": "user_accepted",
+      "root_notes": "见批2a审阅记录与已知问题",
+      "art_specification_pass": null,
+      "user_visual_acceptance": true,
+      "user_acceptance": {
+        "date": "2026-10-20",
+        "source": "用户在剧情2a返工会话中通过选择题验收（2026-10-20）"
+      }
+    },
+    "ev2_1": {
+      "id": "story:ev2_1",
+      "file": "ev2_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "225d7f90d9a9a19d047e5beefdac8a69a4f4eb79ea1eb1e352d76a602e03e404",
+      "original_member": "MOD01:DOS:EVENT2.DAT:RECORD:1",
+      "event_keys": [
+        "SNR2:00002AAF"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch2/raw/ev2_1_alliance_safe_b.png",
+        "sha256": "19d8a9b952bc4bc136cad671fa65c3afa85a54dad6412581b336c2db85d1f485",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261018_batch2/raw/ev2_1_alliance_safe_b.json",
+        "generation_record_sha256": "1d34096c4f0ce23c2d4f3a2fd0e952cce9428781d5181c3a7508f49848f20c26"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 5711,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Repaint image1 with a clearly WIDER MORE DISTANT CAMERA, preserving its story and accepted character identities. Catalina from image2, short red curly bob and red vest with ivory sleeves, stands at left before the anonymous sailors. The old grey-haired grey-bearded admiral from image3 in steel armor, burgundy cloak and ivory ruff stands at right with his back toward viewer looking to the jungle shore. Preserve the cautious alliance story, her rapier sheathed. CRITICAL: all complete heads including every strand of hair must stay BELOW y23percent, well inside the image, with a broad visible band of scenery above them. The entire character group occupies only the central45percent of picture height, heads at y26percent, hands and important objects above y65percent. Do not make a large foreground portrait. Keep coherent full bodies at middle distance, enough headroom to survive a phone crop removing top9percent. Expand surrounding lantern-lit shipyard or timber deck naturally with continuous texture; no pasted frame, blur, letterbox or blank panel. Preserve all face shapes and outfits, natural five-finger hands and physical prop grips. No text, letters, logos, UI, signature or watermark.",
+        "references": [
+          {
+            "sha256": "19d61df92d4f87ebd6716a4ce341a4de6531d61465ea5ddd8797c68db5c768ae",
+            "archived_file": "art_source/story/20261018_batch2/raw/ev2_1_alliance_a1_a.png",
+            "archive": "本机 <external-art-archive> 返工瘦身时移出仓库，SHA 不变）"
+          },
+          {
+            "file": "content/art/shared/portraits/catalina/bust_512.png",
+            "sha256": "3b389bd41dd686f26dab443be07302290d5962e80fcbc5958476ab96c241f333"
+          },
+          {
+            "file": "content/art/shared/portraits/portrait_25/bust_512.png",
+            "sha256": "e95cd4f6c3535779c8af76439905b1b9222b37ff6eac64d28ace91a6c2745d3e"
+          }
+        ]
+      },
+      "source_batch": "20261018_batch2",
+      "root_review_status": "user_accepted",
+      "root_notes": "见批2a审阅记录与已知问题",
+      "art_specification_pass": null,
+      "user_visual_acceptance": true,
+      "user_acceptance": {
+        "date": "2026-10-20",
+        "source": "用户在剧情2a返工会话中通过选择题验收（2026-10-20）"
+      }
+    },
+    "ev2_2": {
+      "id": "story:ev2_2",
+      "file": "ev2_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "95d8fdec1f0808a6fc8a73a458ed2856f80ad1e063af56fb9e8cfe3da6b2c29f",
+      "original_member": "MOD01:DOS:EVENT2.DAT:RECORD:2",
+      "event_keys": [
+        "SNR2:00002C51"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch2/raw/ev2_2_sea_a1_b.png",
+        "sha256": "e802dc4446fe71307e3458596e9bad2aba77f7f28cfe11598c95684ed48adec3",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261018_batch2/raw/ev2_2_sea_a1_b.json",
+        "generation_record_sha256": "aeeb60c9fd255dcc9f67d72f32ac759ed01125ec8db0abeb95ad592f67004d12"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 5521,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Create a NEW camera view of the same aftermath naval battle shown in image1, from aboard Catalinas wooden ship the Rebel. In the close foreground along the lower LEFT corner show a modest diagonal wooden gunwale, rope and weathered rail of the Rebel, framing the view rather than filling the picture. Across the calm blue-green Amazon estuary water in the middle distance, the enemy flagship is SINKING while burning: a dark timber hull tilted and half submerged, broken mainmast leaning into water, torn sails trailing smoke, flames low amid the wreck. Distant tropical jungle coast and a damaged stone river fortress release thin black smoke. Daylight after the battle, smoke dispersing into warm clouded sky. The sinking ship and coast occupy middle band, horizon near y35percent, important broken mast below y15percent and within6percent edges. The foreground is continuous textured reflective sea with gentle waves, and the small rail remains only in the corner, not a horizontal panel. No visible characters, no faces, no human distress closeup, no readable text, no modern ships, no steel hulls, no blank bands. Match the accepted painted anime scene rather than photographic detail.",
+        "references": [
+          {
+            "file": "art_source/story/20261018_batch1/raw/ev1_4_protocol_a.png",
+            "sha256": "a29b3cfe8fd01535dd03bc3c562689871da763057954d5ea34519d1ecf9f6891"
+          }
+        ]
+      },
+      "source_batch": "20261018_batch2",
+      "root_review_status": "user_accepted",
+      "root_notes": "见批2a审阅记录与已知问题",
+      "art_specification_pass": null,
+      "user_visual_acceptance": true,
+      "user_acceptance": {
+        "date": "2026-10-20",
+        "source": "用户在剧情2a返工会话中通过选择题验收（2026-10-20）"
+      }
+    },
+    "ev2_4": {
+      "id": "story:ev2_4",
+      "file": "ev2_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "1e48346e22f2b741b13811d744ef24738198e50a302e510b21a9ba61e7810293",
+      "original_member": "MOD01:DOS:EVENT2.DAT:RECORD:4",
+      "event_keys": [
+        "SNR2:000009A7"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch2/raw/ev2_4_sea_a1_a.png",
+        "sha256": "f8e8ed1b36d5abef03f73d1ffe396b29a8aedde7f759cf459bc7fbc2786afaf9",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261018_batch2/raw/ev2_4_sea_a1_a.json",
+        "generation_record_sha256": "d84ddccd02f9dbe9dfd9a9b2ae514e8169ece22f4ce7ff49aa3fc3a8ce72454f"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 5540,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A very wide high-angle cinematic NIGHT SEA BATTLE, early16thcentury wooden sailing ships. A dense horseshoe formation of SPANISH WARSHIPS surrounds a single smaller rebel vessel near the left opening. At the CENTER of the surrounding Spanish formation, exactly three small FIRE SHIPS have ignited between the larger warships: bright orange flames at water level and climbing timber masts, smoke and scattered reflected firelight cause chaos and open a clear gap. The smaller rebel ship at left turns its bow toward that gap to escape; curved wake makes the change of course readable. Ships carry period cream sails with restrained red cross motifs, never letters or modern emblems. Distinct complete wooden hull silhouettes separated by water, not ships fused into one mass. No human closeups and no identifiable people. Tall burning masts stay within y15-60percent; entire main formation fits inside6percent side margins. Moonlit navy clouds, warm burning centers, soft painted anime wood/water treatment matching the endings style. Foreground lower28percent is naturally continuous dark rippled sea and broken orange reflections, no blank strip, no overlay or horizontal division, no text, UI, signature or watermarks.",
+        "references": []
+      },
+      "source_batch": "20261018_batch2",
+      "root_review_status": "user_accepted",
+      "root_notes": "见批2a审阅记录与已知问题",
+      "art_specification_pass": null,
+      "user_visual_acceptance": true,
+      "user_acceptance": {
+        "date": "2026-10-20",
+        "source": "用户在剧情2a返工会话中通过选择题验收（2026-10-20）"
+      }
+    },
+    "ev2_5": {
+      "id": "story:ev2_5",
+      "file": "ev2_5.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "88f6c47576d417d8176bf58fed8076d992df745b3d78d9f9c7be270038f00ab3",
+      "original_member": "MOD01:DOS:EVENT2.DAT:RECORD:5",
+      "event_keys": [
+        "SNR2:00002C51"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch2/raw/ev2_5_farewell_safe_a.png",
+        "sha256": "557c157e0607380f4eb1f5d635ac275c7427ebd9789b6853ce2a9e32675a2a34",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261018_batch2/raw/ev2_5_farewell_safe_a.json",
+        "generation_record_sha256": "150039c56ef756e6eb1d4b31769efa81c1a74b3aa728e806da247365e9778672"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 5750,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Repaint image1 as the same emotional close scene of Catalina at the STERN after victory, matching image2 identity: short red curly bob, red vest dark blue front ivory sleeves. Correct the camera and gaze: her COMPLETE HEAD including all hair must be inside x30-65percent y22-45percent, with a broad visible SKY GAP above it. Her face remains clearly legible as a waist-up emotional portrait but must not touch the image edges. Turn her face to a soft THREE-QUARTER PROFILE and tilt her chin slightly upward, eyes visibly looking ABOVE THE HORIZON INTO THE SKY with grief softening into resolve, not looking at the viewer. She remembers her dead brother and lover. Keep a SINGLE inherited straight sword held POINT DOWN beside her waist, one leather hilt and one crossguard, hands naturally wrapping only the hilt, no sharp blade between her fingers. Hands and hilt at y55-65percent, blade extends downward away from her body. Stern rail curves behind, smoke dissolves over sea, no bow figurehead. Place her whole waist-up composition only in the central55percent of image HEIGHT, not a giant foreground head. Lower28percent continuous sea/stern timber, no face or important hands there. Phone crop removes upper9percent so preserve large sky gap. No text letters logos UI signature, no blank or blurred border.",
+        "references": [
+          {
+            "sha256": "f4db61b5dd1b64b503da6844a7aed8b3e832e74c03130a4c9f1601ad46b9917d",
+            "archived_file": "art_source/story/20261018_batch2/raw/ev2_5_farewell_a1_a.png",
+            "archive": "本机 <external-art-archive> 返工瘦身时移出仓库，SHA 不变）"
+          },
+          {
+            "file": "content/art/shared/portraits/catalina/bust_512.png",
+            "sha256": "3b389bd41dd686f26dab443be07302290d5962e80fcbc5958476ab96c241f333"
+          }
+        ]
+      },
+      "source_batch": "20261018_batch2",
+      "root_review_status": "user_accepted",
+      "root_notes": "见批2a审阅记录与已知问题",
+      "art_specification_pass": null,
+      "user_visual_acceptance": true,
+      "user_acceptance": {
+        "date": "2026-10-20",
+        "source": "用户在剧情2a返工会话中通过选择题验收（2026-10-20）"
+      }
+    },
+    "ev3_1": {
+      "id": "story:ev3_1",
+      "file": "ev3_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "dce7fe7eb5d39fed9941e2bfbcc540ca6d21f24b38b5f6ea8bb6f292043af90a",
+      "original_member": "MOD01:DOS:EVENT3.DAT:RECORD:1",
+      "event_keys": [
+        "SNR3:00000A9B"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch2/raw/ev3_1_tavern_a1_b.png",
+        "sha256": "d58452ca70c27963c6b4b83627a73824fab287d1627e5d3573a59be81d7f7d0a",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261018_batch2/raw/ev3_1_tavern_a1_b.json",
+        "generation_record_sha256": "13a00af4d16228fb287f76ecf253085935014187b077d10f6a6a54967387d4f0"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 5611,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Inside a warm old port tavern, Catalina from image1 steps through the open doorway at center-left, backlit by cool harbor daylight, red bob and red vest with ivory sleeves recognizable. Otto from image2, silver short swept hair and CLEAN-SHAVEN square face, dark navy buttoned doublet and red waist sash, sits at a wooden table at center-right and lifts his head to look directly at her. Matthew from image3, dark swept-back short hair CLEAN-SHAVEN face, brick-red waistcoat ivory shirt and dark green neck cloth, turns toward the doorway holding one plain wooden tankard low against the tabletop. Exactly three distinct foreground adults, no identity swaps, no weapons drawn or drunk slapstick. Anonymous patrons only tiny distant silhouettes. Wide room with continuous wood floor in foreground. Preserve the exact individual facial identities and costumes from the corresponding project reference images. Never exchange faces between characters. Compose a cinematic wide scene with the character group clearly legible in the middle distance, all complete heads and important hands within x8-92percent and y16-64percent. Keep heads comfortably inside vertical middle82percent for phone cropping; bottom28percent continuous detailed floor/deck/water without any faces or hands, no empty/blurred panel. Natural separate five-finger hands, physically coherent grips and props. No readable writing, letters, words, numbers, modern logos, interface, signature or border. Use a WIDE MASTER SHOT, not a bust portrait: complete standing figures or seated groups occupy at most45percent of frame HEIGHT. Their complete hair tops are at y25percent, their feet or chair bottoms at y70percent; show a broad band of continuous architecture above them and continuous floor or water below. Every named person appears ONCE only. No duplicate reference characters. Keep narrative faces legible but leave generous headroom.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/catalina/bust_512.png",
+            "sha256": "3b389bd41dd686f26dab443be07302290d5962e80fcbc5958476ab96c241f333"
+          },
+          {
+            "file": "content/art/shared/portraits/otto/bust_512.png",
+            "sha256": "9cc77c8c2cad736c2663ba024f771260c19507aff4825a740d114106aeca8e37"
+          },
+          {
+            "file": "art_source/story/20261018_batch2/production/native_candidates_v1/portrait_36/bust_512.png",
+            "sha256": "bc6c3ab454a197bef4c5b9962472973874a4fc9b61b2e1118eeab861a1782152"
+          }
+        ]
+      },
+      "source_batch": "20261018_batch2",
+      "root_review_status": "user_accepted",
+      "root_notes": "根已看a/b三人叙事，B暂优选；手机/手部细节仍待最终复核",
+      "art_specification_pass": null,
+      "user_visual_acceptance": true,
+      "user_acceptance": {
+        "date": "2026-10-20",
+        "source": "用户在剧情2a返工会话中通过选择题验收（2026-10-20）"
+      }
+    },
+    "ev3_2": {
+      "id": "story:ev3_2",
+      "file": "ev3_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "be05119821abe09133afa2311cea1bc7a1f144c46281659b56a2c19bcf43b36d",
+      "original_member": "MOD01:DOS:EVENT3.DAT:RECORD:2",
+      "event_keys": [
+        "SNR3:00001513",
+        "SNR3:00001E16"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch2/raw/ev3_2_departure_distant_b.png",
+        "sha256": "d1da808e17b2089de0be15c1c241d7fb25850c4f69afecac9f2b0519f83999b0",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261018_batch2/raw/ev3_2_departure_distant_b.json",
+        "generation_record_sha256": "7fd2978c0988a0ebb80a5d481a57acab85b1295c7199abf50e9e5ec8a391e655"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 5821,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Repaint image1 with a MUCH MORE DISTANT CAMERA. The same English fleet departing the harbor in image1, leading captured Spanish-built galleon with white SaintGeorge cross flags, seven ships overall and stone port receding. The COMPLETE silhouette of the lead ship, from its highest FLAG TIP to its keel, must occupy only45percent of image HEIGHT, fully contained between y25percent and y70percent. Shrink the ship and all masts together without changing their proportions. Show a broad band of continuous sky above every mast and flag; every flag stays BELOW y22percent and INSIDE x10-90percent. Preserve recognizable solid timber hulls, three distinct masts and coherent pale sails, matching the original painted style. The ship is a small middle-distance subject, not a huge foreground object. Surrounding continuous harbor architecture, distant water and sky fill the enlarged view, not a pasted border or blurred extension. Lower28percent continuous textured water, no blank panels. No identifiable people, text, letters, words, UI, signature or watermark. Phone crop removes top/bottom9percent, so all flags and mast tips must remain well below that line.",
+        "references": [
+          {
+            "sha256": "7ef13938bbfd61b50a1ecef1a5bc25af140ad51242af248ba1a474cc8eaccc1f",
+            "archived_file": "art_source/story/20261018_batch2/raw/ev3_2_departure_a1_b.png",
+            "archive": "本机 <external-art-archive> 返工瘦身时移出仓库，SHA 不变）"
+          }
+        ]
+      },
+      "source_batch": "20261018_batch2",
+      "root_review_status": "user_accepted",
+      "root_notes": "实际查看手机2532裁切，完整主旗/桅顶/舰体保留，技术候选待审",
+      "art_specification_pass": null,
+      "user_visual_acceptance": true,
+      "user_acceptance": {
+        "date": "2026-10-20",
+        "source": "用户在剧情2a返工会话中通过选择题验收（2026-10-20）"
+      }
+    },
+    "ev3_3": {
+      "id": "story:ev3_3",
+      "file": "ev3_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "a20e60700100603583d3e31df67e5720084a9ebe4ccbc9025c1da3e74ecea964",
+      "original_member": "MOD01:DOS:EVENT3.DAT:RECORD:3",
+      "event_keys": [
+        "SNR3:000018BA"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch2/raw/ev3_3_headroom_r2_a.png",
+        "sha256": "525bee71c3938873796f35ddb32ca1ed49d331a4516d8bdcf08b057747419acf",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261018_batch2/raw/ev3_3_headroom_r2_a.json",
+        "generation_record_sha256": "d17e4e782fce33061bf71a8bc8d691ca452db18ccc4016b95856a13e5e2fcd44"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 5830,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Use image1 as an EXACT CAMERA-FRAMING GUIDE. Its central existing scene has already been mechanically reduced to68percent on a larger canvas. KEEP that reduced size and the exact positions of all heads; DO NOT zoom into the central scene. Replace the flat outer canvas ONLY with naturally continuous matching walls, ceiling and floor, and repaint seamlessly into one complete illustration with no borders or blank panels. Keep the complete hair and hats comfortably below y20percent. Reframe image1 into a substantially WIDER tavern master shot. Preserve the seated grey-bearded old admiral at his corner table and silver-haired CLEAN-SHAVEN Otto approaching him, using image2 for the old admiral identity and image3 for Otto. Keep their existing distinct faces and navy coat/red sash versus brown traveling cloak. Pull the camera back so ALL of Otto including his entire hair silhouette is a small complete figure contained in the rectangle x60-78percent, y28-66percent. Place the old admiral seated within x42-57percent, y34-62percent. Show a large continuous band of tavern timber walls and ceiling ABOVE both men, fully visible floor below. All hair begins below the horizontal line y28percent, not merely the faces. Neither man should touch any image border or occupy the foreground. The old man is half in shadow, his wine cup on the table, no parade breastplate exposed. Each named man appears only once. Other patrons remain anonymous muted silhouettes, different clothing. Continuous detailed floor across bottom28percent. No text, numbers, letters, border, empty panels or blurred bands. A cinematic small-figure long shot with generous architectural headroom.",
+        "references": [
+          {
+            "sha256": "72862762ab7cd104d3c096241558f2b1c3027ef531cfb44eb0b13d85e1b7f215",
+            "archived_file": "art_source/story/20261018_batch2/production/composition_guides/ev3_3.png",
+            "archive": "本机 <external-art-archive> 返工瘦身时移出仓库，SHA 不变）"
+          },
+          {
+            "file": "content/art/shared/portraits/portrait_25/bust_512.png",
+            "sha256": "e95cd4f6c3535779c8af76439905b1b9222b37ff6eac64d28ace91a6c2745d3e"
+          },
+          {
+            "file": "content/art/shared/portraits/otto/bust_512.png",
+            "sha256": "9cc77c8c2cad736c2663ba024f771260c19507aff4825a740d114106aeca8e37"
+          }
+        ]
+      },
+      "source_batch": "20261018_batch2",
+      "root_review_status": "user_accepted",
+      "root_notes": "已看guide修正a/b原源与A实际2532手机：完整头顶保留，模型生成连续酒馆外缘、人物缩小有效；年龄/细手/画法待独审用户",
+      "art_specification_pass": null,
+      "user_visual_acceptance": true,
+      "user_acceptance": {
+        "date": "2026-10-20",
+        "source": "用户在剧情2a返工会话中通过选择题验收（2026-10-20）"
+      }
+    },
+    "ev3_4": {
+      "id": "story:ev3_4",
+      "file": "ev3_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "405de83fa14141c28bcf089f63c02781b6611f6c540c67d7a133598caf215c2d",
+      "original_member": "MOD01:DOS:EVENT3.DAT:RECORD:4",
+      "event_keys": [
+        "SNR3:0000043A"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch2/raw/ev3_4_quay_r4_a.png",
+        "sha256": "3e1eee6c2829e06c757e2e2194fa92baf333c21c317a9e926862e4a8ec8b846c",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261018_batch2/raw/ev3_4_quay_r4_a.json",
+        "generation_record_sha256": "a9418f91bc4325736a646cfa6c8d27fa9f17c62b0268c976fe1d80b0679c67a9"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "summary": "采用设计师 2026-10-19 续作 ev3_4_quay_r4_a（种子 5850，Qwen 文生图，参考奥托、马修立绘）：机位抬到码头顶面，前景石墙只剩底边一条。",
+        "workflow": "见 generation_record（完整 API 工作流、提示词、种子、输入 SHA）"
+      },
+      "source_batch": "20261018_batch2",
+      "root_review_status": "user_accepted",
+      "root_notes": "PR305 返工：去掉占半幅的石墙，奥托与马修约占画高 46%；两名坐地西班牙卫兵手腕、脚踝可见绳索，站立者为看守水手。奥托发顶在 8.5%，手机 9% 线会裁掉几像素发梢（桌面版不受影响）。仍待用户视觉验收。",
+      "art_specification_pass": null,
+      "user_visual_acceptance": true,
+      "user_acceptance": {
+        "date": "2026-10-20",
+        "source": "用户在剧情2a返工会话中逐张选择“通过”（改前/改后联系表）"
+      }
+    },
+    "xa2_1": {
+      "id": "story:xa2_1",
+      "file": "xa2_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "2ea033ebc106f9501063295a77ba850743bfebc0090829c62b10cb87ed05793e",
+      "original_member": null,
+      "event_keys": [
+        "SNR2:0000004C"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch2/raw/xa2_1_memorial_r2_b.png",
+        "sha256": "6a4c201b8a26c91f09c850a12d5744608b4337a5aadf11228fa06c06ff1a86aa",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261018_batch2/raw/xa2_1_memorial_r2_b.json",
+        "generation_record_sha256": "5f3683e05d0dfb9fdccf97e6e30bb93f78cc836ea99f74859bdd6d17378ab2fd"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 6811,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. An intimate cinematic still-life inside a sober early16thcentury Spanish naval headquarters at early morning. A heavy dark oak desk holds the memorial objects of a fallen officer: one elegant sheathed rapier belonging to Catalina brother Miguel, its worn brass hilt and leather scabbard resting diagonally across the desk; beside it a folded deep red and muted gold naval command pennant with a simple period heraldic emblem, no letters or readable writing. These TWO objects are the central narrative subjects. The sword is fully sheathed, nobody is wielding it. A plain leather glove and an unlit candle sit away at the desk edge. Soft morning window light falls on the hilt and folded flag, conveying bereavement and shock. Empty stone walls and a subdued dark window behind, no character, no door-knocking action, no portrait on walls. The entire sword from pommel to scabbard tip and the folded flag lie inside x18-82percent and y25-62percent; leave continuous desk surface toward the foreground and generous quiet room above. The lower28percent contains only the wooden desk front, floor and soft shadows. Composition survives a wide phone crop without cutting either meaningful object. Fine coherent perspective of the desk, historically inspired hand-painted anime illustration, no text, letters, numbers, modern logos, UI or border. View the desk from a slightly elevated front three-quarter angle, emphasizing the quietly folded command flag.",
+        "references": []
+      },
+      "source_batch": "20261018_batch2",
+      "root_review_status": "user_accepted",
+      "root_notes": "已实看B手机，遗剑和旗完整保留，剑鞘尾靠右边、字幕遮尾端及时代纹章细节待审；原敲门稿题材错误仅诊断",
+      "art_specification_pass": null,
+      "user_visual_acceptance": true,
+      "user_acceptance": {
+        "date": "2026-10-20",
+        "source": "用户在剧情2a返工会话中通过选择题验收（2026-10-20）"
+      }
+    },
+    "xa2_2": {
+      "id": "story:xa2_2",
+      "file": "xa2_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "5a38b16581323baaf3a70694e87436ffb3c325a1aa838516ef1dda229f38385d",
+      "original_member": null,
+      "event_keys": [
+        "SNR2:000004A7"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch2/raw/xa2_2_escape_distant_a.png",
+        "sha256": "9afb2665aaef622c93cda5026773bf483495848d958b66d6334d5bda8b074d96",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261018_batch2/raw/xa2_2_escape_distant_a.json",
+        "generation_record_sha256": "3f72089a24961b53b6e5cc7b896de338b161f30fc98f5bbd9b755febce672191"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 6820,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Repaint image1 with a MUCH MORE DISTANT CAMERA. The same single Rebel sailing ship silently leaving the lantern-lit Seville river harbor at night in image1, one main ship and smaller distant moored silhouettes; discreet escape, no battle. The COMPLETE silhouette of the lead ship, from its highest FLAG TIP to its keel, must occupy only45percent of image HEIGHT, fully contained between y25percent and y70percent. Shrink the ship and all masts together without changing their proportions. Show a broad band of continuous sky above every mast and flag; every flag stays BELOW y22percent and INSIDE x10-90percent. Preserve recognizable solid timber hulls, three distinct masts and coherent pale sails, matching the original painted style. The ship is a small middle-distance subject, not a huge foreground object. Surrounding continuous harbor architecture, distant water and sky fill the enlarged view, not a pasted border or blurred extension. Lower28percent continuous textured water, no blank panels. No identifiable people, text, letters, words, UI, signature or watermark. Phone crop removes top/bottom9percent, so all flags and mast tips must remain well below that line.",
+        "references": [
+          {
+            "sha256": "3b09c84230b1a73d54ad625a1653cc49eefdbd42d7b6e160ffe8ecb80b5ff0c0",
+            "archived_file": "art_source/story/20261018_batch2/raw/xa2_2_escape_a1_b.png",
+            "archive": "本机 <external-art-archive> 返工瘦身时移出仓库，SHA 不变）"
+          }
+        ]
+      },
+      "source_batch": "20261018_batch2",
+      "root_review_status": "user_accepted",
+      "root_notes": "实际查看手机2532裁切，完整桅顶/旗/船体保留，夜色细节待审",
+      "art_specification_pass": null,
+      "user_visual_acceptance": true,
+      "user_acceptance": {
+        "date": "2026-10-20",
+        "source": "用户在剧情2a返工会话中通过选择题验收（2026-10-20）"
+      }
+    },
+    "xa2_3": {
+      "id": "story:xa2_3",
+      "file": "xa2_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "667857e7237085b7bfdbfe30ec9080ac2eca077b59f3a35c68e8c2b9dc901da6",
+      "original_member": null,
+      "event_keys": [
+        "SNR2:00001B3B"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch2/raw/xa2_3_readable_r4_a.png",
+        "sha256": "109abbbbd78a3577e5a4588ba31c86f3be662429b305eaee606a0f17ddadcabe",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261018_batch2/raw/xa2_3_readable_r4_a.json",
+        "generation_record_sha256": "d327be2bbbd00d11f4e62dbf1e4f3ae883c26157556c8b3b24f0edc9a4a57743"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "summary": "采用设计师 2026-10-19 续作 xa2_3_readable_r4_a（种子 6840，Qwen 文生图，参考 portrait_23 侯爵立绘）：中景双人，人物占画面 x24–76%，脸部受灯光照亮，暗部收窄。",
+        "workflow": "见 generation_record（完整 API 工作流、提示词、种子、输入 SHA）"
+      },
+      "source_batch": "20261018_batch2",
+      "root_review_status": "user_accepted",
+      "root_notes": "PR305 返工：人物放大、四周暗部压缩；两人头顶在 9% 线以下，脸在字幕区以上，手部自然。仍待用户视觉验收。",
+      "art_specification_pass": null,
+      "user_visual_acceptance": true,
+      "user_acceptance": {
+        "date": "2026-10-20",
+        "source": "用户在剧情2a返工会话中逐张选择“通过”（改前/改后联系表）"
+      }
+    },
+    "xa3_1": {
+      "id": "story:xa3_1",
+      "file": "xa3_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "a9c852778db29b10ba25717655677293eee0a68abe361ca4e934b883ddcd2abc",
+      "original_member": null,
+      "event_keys": [
+        "SNR3:00000036"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch2/raw/xa3_1_sword_r9_final.png",
+        "sha256": "dfb942b2b67876078240b1eca78062e0795116efe7590bf90bc2832f63f41ce8",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261018_batch2/raw/xa3_1_sword_r9_final.json",
+        "generation_record_sha256": "5b0baad897d164682181fe282a9893e056bb143bb09c343f7220f892ea120c5b"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "summary": "底图为设计师续作 xa3_1_facing_r8_a（种子 6990，用户确认的面对面构图）；按 #246 修法以机械剑形引导 + 局部重绘（种子 9200，降噪 0.45）改剑，蒙版外与底图逐像素一致。",
+        "workflow": "见 generation_record（完整 API 工作流、提示词、种子、输入 SHA）"
+      },
+      "source_batch": "20261018_batch2",
+      "root_review_status": "user_accepted",
+      "root_notes": "PR305 返工：国王右手握单一直剑，剑身平压奥托近侧肩顶，剑尖越过肩后约一掌；只有一个护手，剑柄后无多余剑身；接触点在字幕区和手机裁切内。国王帽顶在画面 5%，落在 6% 推拉余量内（外扩加头顶空间两轮失败，未采用）。仍待用户视觉验收。",
+      "art_specification_pass": null,
+      "user_visual_acceptance": true,
+      "user_acceptance": {
+        "date": "2026-10-20",
+        "source": "用户在剧情2a返工会话中逐张选择“通过”（改前/改后联系表）"
+      }
+    },
+    "xa3_2": {
+      "id": "story:xa3_2",
+      "file": "xa3_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "b12d60b211b772625817a2f7543b03753c7daf0cd3877f6b30b8ef505eb2895e",
+      "original_member": null,
+      "event_keys": [
+        "SNR3:00001297"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch2/raw/xa3_2_geo_r3_b.png",
+        "sha256": "02a5ce0c80b1ee3c0756fc87777e686089e625ba05d700fb3826732cf44672c2",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261018_batch2/raw/xa3_2_geo_r3_b.json",
+        "generation_record_sha256": "e2259ded3ab438582d6bf4a24fae789f319099e55d452d92a2c83a6451626ec1"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "seed": 6941,
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Repaint image1 into a complete cinematic historical naval war-room still-life: a parchment sea chart lying flat on an oak table under warm candle light. Image1 contains ACCURATE GEOGRAPHIC COASTLINE DATA and EXACTLY THREE red location dots. Preserve the coastline shape and the three locations precisely. Keep north at the top, Brittany and Biscay above the Iberian peninsula, Portugal on the western edge, Cadiz below Portugal. Replace each red dot with ONE small RED CARVED WOODEN GALLEON fleet marker, exactly three markers total, never add a fourth. Each marker represents one fleet: upper Loire coast, middle Gironde coast, lower Cadiz coast. Keep each marker on the sea side at its original dot location. The chart contains ONLY coast outlines and those three wooden markers; every area of land and sea is otherwise BLANK, no lettering, no handwriting, no calligraphy, no legend, no compass labels, no numbers, no tiny printed scribbles. Turn the flat reference colours into natural aged parchment and wood with subtle hand-painted lighting, continuously extend ocean on the left and land on the right of the reference into one unified chart. Keep its coastline geometry recognizable, do not invent extra land or coast. Keep the whole chart and three markers in the central band of the canvas and plain oak tabletop along the lower28percent. No people or hands. The reference is a mechanical layout only: the final scene must be completely repainted by the model, no rectangles, panel divisions or blank surround. CRITICAL COUNT CORRECTION: exactly TWO red wooden ships near western FRANCE (Loire and Gironde) and exactly ONE red wooden ship near CADIZ, southern SPAIN. The entire western coast of PORTUGAL MUST BE EMPTY: no ship near Lisbon, no ship near Porto, no ship halfway down Portugal. Three ships total across the entire image. Do not add a Portuguese fleet. France two plus Cadiz one equals three.",
+        "references": [
+          {
+            "sha256": "0fd2d839bc80234229132c1b9948d6ab55a05085a390b9b7d8995ac9e7993d68",
+            "archived_file": "art_source/story/20261018_batch2/production/composition_guides/atlantic_geography.png",
+            "archive": "本机 <external-art-archive> 返工瘦身时移出仓库，SHA 不变）"
+          }
+        ]
+      },
+      "source_batch": "20261018_batch2",
+      "root_review_status": "user_accepted",
+      "root_notes": "根实看geoR3B原源、2532手机及1280字幕：恰3个红木舰标、未见文字；法国西岸两标、加的斯湾一标均完整，字幕条未遮舰标。海岸可辨但非测绘精度，位置为区域舰队标记；具体地理偏移与新增内陆线待规格独审。A仍有第四标仅诊断。",
+      "art_specification_pass": null,
+      "user_visual_acceptance": true,
+      "user_acceptance": {
+        "date": "2026-10-20",
+        "source": "用户在剧情2a返工会话中通过选择题验收（2026-10-20）"
+      }
+    },
+    "xa3_3": {
+      "id": "story:xa3_3",
+      "file": "xa3_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "a3056894bd4da4d22dad2fbb56f9e8aa49242dd0bed4e0e63a302e5b0443cd57",
+      "original_member": null,
+      "event_keys": [
+        "SNR3:00001E2E"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261018_batch2/raw/xa3_3_rowers_r3_final.png",
+        "sha256": "5a7454303d7f9f3e8925cf2909201273ae05663dfb41522e0f6966ce3524c754",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261018_batch2/raw/xa3_3_rowers_r3_final.json",
+        "generation_record_sha256": "27e62ea6f85973418d31d5cb9b813b1267e84f0893732c081fa0f4b566d2369d"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "version": "Qwen-image-2.1 UC fp8",
+        "comfyui_version": "0.38.0",
+        "steps": 40,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "summary": "底图 xa3_3_frame_r2_a；两名桨手按用户 10-20 决定局部重绘为背对镜头、面朝船尾的正确划法（种子 9210、9213，无参考图文字条件），蒙版外与底图逐像素一致。",
+        "workflow": "见 generation_record（完整 API 工作流、提示词、种子、输入 SHA）"
+      },
+      "source_batch": "20261018_batch2",
+      "root_review_status": "user_accepted",
+      "root_notes": "PR305 返工：桨手背向船头划桨，老将坐船尾面朝船头；奥托、甲板、远舰未动。仍待用户视觉验收。",
+      "art_specification_pass": null,
+      "user_visual_acceptance": true,
+      "user_acceptance": {
+        "date": "2026-10-20",
+        "source": "用户在剧情2a返工会话中逐张选择“通过”（改前/改后联系表）"
+      }
+    },
+    "ev4_0": {
+      "id": "story:ev4_0",
+      "file": "ev4_0.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "e15d4fd3c0f9702235bd4a1ea92e0e03939b90d7fb2e3fe15925965ceb02e784",
+      "original_member": "MOD01:DOS:EVENT4.DAT:RECORD:0",
+      "event_keys": [
+        "SNR4:00000276"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/ev4_0_a_s24300.png",
+        "sha256": "ee96a3533c907e11b03fc199ec3690c0330b33709ee411f8e6d24f8c5251ca2b",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/ev4_0_a_s24300.json",
+        "generation_record_sha256": "eb03bbc662d51e258fe6ae697c90957ab09f1fecbf805ec37df48e98d153ec9b"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24300,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. The busy harbour of Amsterdam in the early morning: brick gabled warehouses, windmills on the skyline, a three-masted merchant ship about to sail with its gangplank still down. At the foot of the gangplank the girl from image 1 (a fourteen-year-old East Asian girl with a short black bob haircut under a dark slate beret and a light blue mandarin-collar jacket), holding a small travel bag, has run up breathlessly, and the old sailor from image 2 (an old cheerful sailor with a short grey beard, a white sailor's cap, a blue and white striped shirt, an olive coat and a red neckerchief) stretches out an arm to stop her, half amused. Both in the middle of the frame, seen from the side. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/portrait_30/bust_512.png",
+            "sha256": "8ada3a2c91a1f2bbb753a1f94bf1eb7fe543314365da60318e4cfbb8896af02f"
+          },
+          {
+            "file": "content/art/shared/portraits/portrait_39/bust_512.png",
+            "sha256": "33e2e75f4c923523a16a67ba4aaa473b039c4008f8d62c334d81a1f722292974"
+          }
+        ],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "ev4_1": {
+      "id": "story:ev4_1",
+      "file": "ev4_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "2e6ddb2b9f989f6aa58a4dcdcc557b5375311a6520c00e0cfe21d10b1353cdd1",
+      "original_member": "MOD01:DOS:EVENT4.DAT:RECORD:1",
+      "event_keys": [
+        "SNR4:00000C68"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/ev4_1_a_s24302.png",
+        "sha256": "d08cf7c2bdd82a9f2185728d452eabdef6263b5fca70dbe28de42713d104dce8",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/ev4_1_a_s24302.json",
+        "generation_record_sha256": "1957aaf65eb64bc3b176492ca552809b4fd1548b53c98caf0e5bff01ca0829bf"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24302,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. The vast muddy-yellow mouth of the Yellow River in China, so wide the far bank cannot be seen, the turbid water rushing in one direction toward the sea under a hazy sky. A European sailing ship lies at anchor in the river mouth; at its bow, small in the middle of the frame, stands the girl from the reference image (a fourteen-year-old East Asian girl with a short black bob haircut under a dark slate beret and a light blue mandarin-collar jacket), gazing at the yellow water. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/portrait_30/bust_512.png",
+            "sha256": "8ada3a2c91a1f2bbb753a1f94bf1eb7fe543314365da60318e4cfbb8896af02f"
+          }
+        ],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "ev4_3": {
+      "id": "story:ev4_3",
+      "file": "ev4_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "46a8bd68b839c96de5906f1eaabe4f2ec3a4ef19166d5d81d7eaab0373e2eca0",
+      "original_member": "MOD01:DOS:EVENT4.DAT:RECORD:3",
+      "event_keys": [
+        "SNR4:00000E4F"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/ev4_3_b_s24305.png",
+        "sha256": "7db64848c837fecca3a4e8accc2e9590042288bbe56294807e1d5ebb07c77a05",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/ev4_3_b_s24305.json",
+        "generation_record_sha256": "7fa37963409298a2712d4b8706e2592d2144c88ee62f7ff231e3583e2c4ccd2a"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24305,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. In front of the gate of a traditional Ming-dynasty courtyard house in Chang'an: grey tiled roofs, a red lacquered gate with brass studs, a willow tree. The girl from image 1 (a fourteen-year-old East Asian girl with a short black bob haircut under a dark slate beret and a light blue mandarin-collar jacket) stands at the open gate in the middle of the frame; from inside a middle-aged Chinese couple in Ming clothing have just stepped out and stop, stunned with recognition. Further back on the street stand the young scholar from image 2 (a calm young Dutch scholar with long straight pale blond hair, an ochre long coat over a navy waistcoat) and an old sailor (an old cheerful sailor with a short grey beard, a white sailor's cap, a blue and white striped shirt, an olive coat and a red neckerchief), watching quietly. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/portrait_30/bust_512.png",
+            "sha256": "8ada3a2c91a1f2bbb753a1f94bf1eb7fe543314365da60318e4cfbb8896af02f"
+          },
+          {
+            "file": "content/art/shared/portraits/ernst/bust_512.png",
+            "sha256": "f1992c800fdc514e89deea70cd570c87c6b996a38b52e8c14cf5022b7706a110"
+          }
+        ],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "ev4_4": {
+      "id": "story:ev4_4",
+      "file": "ev4_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "56b1cf0c4f06ac6aaafe1dee0c10845590e6bc3a8a07400d8dc1c47d85d3635b",
+      "original_member": "MOD01:DOS:EVENT4.DAT:RECORD:4",
+      "event_keys": [
+        "SNR4:00000A55"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/ev4_4_a_s24306.png",
+        "sha256": "ea4ff7f91d056d04fdb144b9c1f8b24e1ae9e1e86ef03a89f724af1c2d04ca03",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/ev4_4_a_s24306.json",
+        "generation_record_sha256": "a76a0a60e036e026552da0d1bef9a84450459685af62df871edd9816f6541853"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24306,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A modest, peaceful Japanese port town in the 16th century: a wooden pier, simple wooden houses with thatched and shingled roofs, fishing boats, pine trees and green hills, a calm grey-blue sea. On the pier in the middle right of the frame the old sailor from the reference image (an old cheerful sailor with a short grey beard, a white sailor's cap, a blue and white striped shirt, an olive coat and a red neckerchief) shades his eyes and looks around searching for gold, puzzled and a little disappointed. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/portrait_39/bust_512.png",
+            "sha256": "33e2e75f4c923523a16a67ba4aaa473b039c4008f8d62c334d81a1f722292974"
+          }
+        ],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "ev5_0": {
+      "id": "story:ev5_0",
+      "file": "ev5_0.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "21b940503ba282da657ae17837b564d672adc4f2b514c2b1036f04d5c1c23532",
+      "original_member": "MOD01:DOS:EVENT5.DAT:RECORD:0",
+      "event_keys": [
+        "SNR5:0000002A"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/ev5_0_a_s24308.png",
+        "sha256": "88e20e37ddf5528c6b9bab8d7833b833ce804f91aa2000b3bcc57bda07467f6d",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/ev5_0_a_s24308.json",
+        "generation_record_sha256": "43335bbb1dbb9f1a0d517f0e87fbc9d9291f84ad11e633dcff22b096d701f20b"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24308,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A small dim tavern in the port of Genoa: rough wooden table, wine cups, candlelight. The debt-ridden adventurer from image 1 (a rugged Italian adventurer with curly dark auburn hair and stubble, a rust red leather jerkin over a white shirt) sits on the left and his friend from image 2 (a young man with tousled brown hair under a brown flat cap, a green neckerchief, a white shirt with rolled sleeves and a brown leather vest with a shoulder strap), just back from a voyage, sits across the table leaning forward with good news. Through the window behind them the harbour of Genoa with masts and the hillside city. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/pietro/bust_512.png",
+            "sha256": "125205c8e11a63ba935f47d6f5d1f03708a3c6ef5a70d281e4d6dff43b33798a"
+          },
+          {
+            "file": "content/art/shared/portraits/portrait_38/bust_512.png",
+            "sha256": "b9049287c624243ee74a0c00ee612f9a8c8c2373437f21d187ebff0eafbc7e67"
+          }
+        ],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "ev5_1": {
+      "id": "story:ev5_1",
+      "file": "ev5_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "c5ded95a75403df3b94a4b97be846958d42fe2ef169cbd93d6ec885d0fe63c53",
+      "original_member": "MOD01:DOS:EVENT5.DAT:RECORD:1",
+      "event_keys": [
+        "SNR5:00000685"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/ev5_1_a_s24310.png",
+        "sha256": "990679d0dcd712d26de6c167a1699f3ad609f4378963a802858cf24ea12274fb",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/ev5_1_a_s24310.json",
+        "generation_record_sha256": "474855cc35a9a76401184a85617f50a95a4e0199ae14d171dfd5087d8c196647"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24310,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Close-up of a finely crafted golden medal made from the ornaments of a lost golden city, with intricate sun and feather motifs, resting on the open calloused palm of a man's hand; his rust red leather sleeve is visible at the edge. The background is a softly blurred harbour with masts in warm light. Shallow depth of field, the medal in the centre of the frame. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/pietro/bust_512.png",
+            "sha256": "125205c8e11a63ba935f47d6f5d1f03708a3c6ef5a70d281e4d6dff43b33798a"
+          }
+        ],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "ev5_2": {
+      "id": "story:ev5_2",
+      "file": "ev5_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "7a9459849b3115fe366fd8555c55eb99853b2ac3e5cb5b4821b4bbe68e70c508",
+      "original_member": "MOD01:DOS:EVENT5.DAT:RECORD:2",
+      "event_keys": [
+        "SNR5:00000206"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/ev5_2_a_s24312.png",
+        "sha256": "2016f93c3743e182146358e86631b414d3141a52dd85941a421d540abc6e1a9f",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/ev5_2_a_s24312.json",
+        "generation_record_sha256": "2b6bacdabed7373e8cdfd67ffb7c66e5f163dd5b5c9f3e5d774d553b0f0fe5c2"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24312,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. The exterior of a grand Portuguese noble mansion in Lisbon: a whitewashed facade with azulejo tile panels, wrought iron balconies, a courtyard behind an arched stone gateway, orange trees. At the gate the butler from the reference image (a dignified butler with shoulder-length brown hair in a black doublet with a white collar) bows to welcome two visitors seen from behind: an adventurer (a rugged Italian adventurer with curly dark auburn hair and stubble, a rust red leather jerkin over a white shirt) and his friend (a young man with tousled brown hair under a brown flat cap, a green neckerchief, a white shirt with rolled sleeves and a brown leather vest with a shoulder strap). The figures in the middle band of the frame. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/portrait_6/bust_512.png",
+            "sha256": "90ad0db826e1691ef35758fc1dbdf43b2c2e4e47746d9d5e4b171803fb245c25"
+          }
+        ],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "ev5_3": {
+      "id": "story:ev5_3",
+      "file": "ev5_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "8bcaaffcaecdd58da20d322ce0630eef87f7ee8382cde8287b9d8a1368351fcc",
+      "original_member": "MOD01:DOS:EVENT5.DAT:RECORD:3",
+      "event_keys": [
+        "SNR5:00001190"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/ev5_3_a_s24314.png",
+        "sha256": "06321d725ea98158902525cee7f90d7971183efdd1f18b18cad1309cc10f1394",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/ev5_3_a_s24314.json",
+        "generation_record_sha256": "de940dd130860e34a27464f5c208dd2daaaa4f963787dfe7050c7898388e6ce9"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24314,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A shallow sandy shore on the coast of South America with tropical jungle behind and gentle surf. An old man like the one in image 1 (a gaunt old man with a grey beard and long grey hair, in a ragged brown vest and torn grey shirt) lies unconscious in the shallows, clinging to a piece of driftwood. The adventurer from image 2 (a rugged Italian adventurer with curly dark auburn hair and stubble, a rust red leather jerkin over a white shirt) and his friend (a young man with tousled brown hair under a brown flat cap, a green neckerchief, a white shirt with rolled sleeves and a brown leather vest with a shoulder strap) wade through the water toward him from a rowing boat, in the middle of the frame. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/portrait_22/bust_512.png",
+            "sha256": "e8794527571168d32fdc9a4d834820de60ecbfbf0518883c5d68ceedcccb1213"
+          },
+          {
+            "file": "content/art/shared/portraits/pietro/bust_512.png",
+            "sha256": "125205c8e11a63ba935f47d6f5d1f03708a3c6ef5a70d281e4d6dff43b33798a"
+          }
+        ],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "ev5_4": {
+      "id": "story:ev5_4",
+      "file": "ev5_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "2bcf469baab6780d22646ff92a246a03e4b8432d89f17e6806c02e459154c0da",
+      "original_member": "MOD01:DOS:EVENT5.DAT:RECORD:4",
+      "event_keys": [
+        "SNR5:00000C54",
+        "SNR5:00000C5C",
+        "SNR5:00000C60"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/ev5_4_a_s24316.png",
+        "sha256": "5b9e22736f6db01271c2054b36a8ce32dc8d58219b0f26de5931e91bf0f261a1",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/ev5_4_a_s24316.json",
+        "generation_record_sha256": "0a40e70527cb81d8b503b9d53f9da81547b7241cc7668a543beaec5c2f3d25ee"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24316,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Close-up of an ancient holy staff, a sceptre of dark wood and worn gold whose head combines a Christian cross with East African patterns, carved ivory and small coloured stones, lying across an old unrolled hand-drawn map of the Red Sea and East Africa on a wooden table, warm lamplight, dust in the air. No people. Any map in the picture has no readable lettering. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "ev6_1": {
+      "id": "story:ev6_1",
+      "file": "ev6_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "7d820583f15b3015d642675dfe797b8f0716a7b39f130abcc5a7715fffad1551",
+      "original_member": "MOD01:DOS:EVENT6.DAT:RECORD:1",
+      "event_keys": [
+        "SNR6:00000664",
+        "SNR6:00000668",
+        "SNR6:0000066C",
+        "SNR6:00000670"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/ev6_1_a_s24318.png",
+        "sha256": "1ef240218dcf5d85d9bd6482db3af1f0be92d5a5b0d8ecc297043893b4e47616",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/ev6_1_a_s24318.json",
+        "generation_record_sha256": "7397f285a71d0e135d2a821685d69d5a44c9ad8e29cd9abd657cd55ff52d60ac"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24318,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Close-up on a wooden counter: neat stacks of gold coins and several heavy leather coin purses being pushed forward across the counter by a young man's hands; his teal vest and mustard sleeve and red sash are visible, his face out of frame or only the lower edge. A neutral warm interior background, softly blurred, that could be a tavern, a bank or a shipyard office. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/ali/bust_512.png",
+            "sha256": "90a24483f801637688792aae2adfa18abfb926dcf39d87d1680c0b913c8deafa"
+          }
+        ],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "ev6_2": {
+      "id": "story:ev6_2",
+      "file": "ev6_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "bfe66eb5c6b70d6f963cc44606487761aca715d8471d30ce82f48cc5f523706a",
+      "original_member": "MOD01:DOS:EVENT6.DAT:RECORD:2",
+      "event_keys": [
+        "SNR6:000015C4"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/ev6_2_a_s24320.png",
+        "sha256": "2a26ae1dec0eb7069400589dd24c634b5902401d5274c1e9c46125726cdf7b3f",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/ev6_2_a_s24320.json",
+        "generation_record_sha256": "c93d961f11bbfddce5010a0d05a79e1bdd4615871a5429221fbab379e062f80b"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24320,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A run-down tavern in a declining port deep in the Persian Gulf: whitewashed mud walls, faded rugs, low cushions, a few weary sailors, hot hazy light through a latticed window. The girl from the reference image (a sixteen-year-old Ottoman girl with long dark hair under a red headscarf, an ochre dress with a teal bodice and a red waist cinch, her eyes resembling her brother's) carries a tray with cups and looks back over her shoulder toward the viewer, in the middle of the frame. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/portrait_127/bust_512.png",
+            "sha256": "0ae74a58401683502ac48e47d0e422b99f568e7ad29e5ddc7b05e13513a46d47"
+          }
+        ],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "ev6_3": {
+      "id": "story:ev6_3",
+      "file": "ev6_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "83574c4ea0e2fdf3c30bd7a9487cf90cefd8f77a93fa5d405d144de0c076d9af",
+      "original_member": "MOD01:DOS:EVENT6.DAT:RECORD:3",
+      "event_keys": [
+        "SNR6:00000DBA",
+        "SNR6:000022D9"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/ev6_3_a_s24322.png",
+        "sha256": "ec01b3d2b1392b7f3e25b0f8272d819d989f4249c4135bc8712945cddb88de99",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/ev6_3_a_s24322.json",
+        "generation_record_sha256": "f22e770f6e9bbeec43076045ce8ef5ea2c4974c306d47f600e025e0b50ceb8b5"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24322,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. The audience hall of the Topkapi palace in Istanbul: a domed ceiling with gilded patterns, Iznik tile walls, rich carpets. The sultan from image 1 (Suleiman the Magnificent, a bearded Ottoman sultan in a tall white turban with a jewelled plume and a golden embroidered kaftan) sits on a low golden throne on a raised platform in the upper middle of the frame; below him the young sailor from image 2 (a lively young Ottoman sailor with short black hair under a red patterned turban cap, a teal vest over a long mustard robe and a red sash) kneels respectfully, seen from behind and the side; guards stand at the sides. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/portrait_29/bust_512.png",
+            "sha256": "40df7d24c7f7492e6c6ac0feb802bbb73ad18da5b573dd38dfd31c735cd85c92"
+          },
+          {
+            "file": "content/art/shared/portraits/ali/bust_512.png",
+            "sha256": "90a24483f801637688792aae2adfa18abfb926dcf39d87d1680c0b913c8deafa"
+          }
+        ],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "xa4_1": {
+      "id": "story:xa4_1",
+      "file": "xa4_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "b2a5363192a1be020ca505ada178a1085015bb11fdcfd8d688e32c4468683d08",
+      "original_member": null,
+      "event_keys": [
+        "SNR4:0000002E"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/xa4_1_a_s24324.png",
+        "sha256": "d43dc904a3d34148fd7458e081420c7acff416bcb67498e661dbe6c4b49294c2",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/xa4_1_a_s24324.json",
+        "generation_record_sha256": "155315cb98240cac23ca30ef28a4461955d8f2dbf045981b3eebd5fbe83c2eac"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24324,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. The study of an elderly university geographer: walls covered with maps and charts, shelves of books, a globe, dividers and quills; on the desk a large hand-drawn world map with wide blank uncharted areas, under the light of a tall window. No people. Any map in the picture has no readable lettering. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "xa4_2": {
+      "id": "story:xa4_2",
+      "file": "xa4_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "2b372c387add6931f52fa885a50bbe4fac86d6c1b103b582c7297c025ba68ea3",
+      "original_member": null,
+      "event_keys": [
+        "SNR4:00000276"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/xa4_2_a_s24326.png",
+        "sha256": "74c872a3494f2d4d250fc673301cabe93f9c4555bd93c78a2c99e0225073c141",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/xa4_2_a_s24326.json",
+        "generation_record_sha256": "6def4aee1a44bfdd707392f76164ac90dbf1fc5e9b42bf40ef52488f3ee3b96a"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24326,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A memory scene in soft faded colours: a crowded market in Seville with stalls of fruit and cloth; a lost four-year-old East Asian girl in simple clothes stands crying, and a kind European merchant crouches down to take her small hand. Dreamlike soft edges. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "xa4_3": {
+      "id": "story:xa4_3",
+      "file": "xa4_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "3f5dda0dad73c58b4f9eee72d6ed4152afdd479f1ee1b0d46e5f8a7f9b244669",
+      "original_member": null,
+      "event_keys": [
+        "SNR4:00000A59"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/xa4_3_a_s24328.png",
+        "sha256": "08b6e7bd558532bd7c0453572fa94ca634b95d47b27bd2fb58ba13d3765f55af",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/xa4_3_a_s24328.json",
+        "generation_record_sha256": "39bf604f11a26654dd7deaae8287e928479d9e7ab6d44b58fa9717871b818ab3"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24328,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A hazy childhood memory: a wide muddy-yellow river surface stretching away under a pale sky, reeds and a low earthen bank in the foreground, a small wooden boat far away; soft, washed-out dreamlike colours and blurred edges. No people. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "xa5_1": {
+      "id": "story:xa5_1",
+      "file": "xa5_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "479b0f2c18ef7408ba5c5e189f89831a47487477f0e634be95ce96ebe8f44cfb",
+      "original_member": null,
+      "event_keys": [
+        "SNR5:00000206"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/xa5_1_a_s24330.png",
+        "sha256": "e7f4b172d34ed7a7a0da90fc952c430cbaf4c1fe16358c3abd3bdca1097c0635",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/xa5_1_a_s24330.json",
+        "generation_record_sha256": "97d93094eb59404228b639033170222ff5e387c000b93768deb8c69fcab02aa2"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24330,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Close-up still life: an old brass telescope and a brass sextant, worn from long use, lying on a dark polished wooden desk beside a folded sea chart and a leather glove, warm window light, in a noble family's study. No people. Any map in the picture has no readable lettering. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "xa5_2": {
+      "id": "story:xa5_2",
+      "file": "xa5_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "2c753fac716a23dfac299edfbad479acc7e529aea7c1d107d7f8ae25466c9a4b",
+      "original_member": null,
+      "event_keys": [
+        "SNR5:00001190"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/xa5_2_a_s24332.png",
+        "sha256": "f674c7d1a5757991c89c8522a7042f904481811429acd2fd409fc4ef2b736bb5",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/xa5_2_a_s24332.json",
+        "generation_record_sha256": "e2ba2eb5df47379668334518fe52c29f10278eb307530a2ce86763dee43de739"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24332,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A memory scene in golden light: at the end of a dense South American jungle the lost golden city of El Dorado shines, stepped temples and walls covered in gold glittering in the sun, mist and vines in the foreground. Slightly dreamlike, warm colours. No people. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "xa6_1": {
+      "id": "story:xa6_1",
+      "file": "xa6_1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "eb2d838a303060f4e2a23dd42f85d0c201fc2c153a7bf7099d103f0dff5dc8e5",
+      "original_member": null,
+      "event_keys": [
+        "SNR6:00000044"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/xa6_1_a_s24334.png",
+        "sha256": "205af5cc8b1687993a4d5bcedddfed3491516ef6206459c5607e0b1d01f158f5",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/xa6_1_a_s24334.json",
+        "generation_record_sha256": "8fe032419ab9c170d825dd061dacbbb3f9e00786f5e1893644d9cf20ee84188f"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24334,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. The shipyard of Istanbul on the Golden Horn: on a wooden slipway rests a damaged lateen-rigged sailing ship with broken planks and a torn triangular sail, scaffolding and timber around it, shipwrights' tools, minarets and domes of the city across the water. No people in the foreground. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "xa6_2": {
+      "id": "story:xa6_2",
+      "file": "xa6_2.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "d1c683b837689e4005aba8db818505542514a08249d4ed5b022237cbf3c19114",
+      "original_member": null,
+      "event_keys": [
+        "SNR6:00002545"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/xa6_2_a_s24336.png",
+        "sha256": "0990a01baed54918c09e161a01058ae787e896f72109abe6f82c7869440bd41b",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/xa6_2_a_s24336.json",
+        "generation_record_sha256": "77ff4f27a245c1615827084f1b9e63cf80bcb5f89c34bcaa4546cb4f72c00ddb"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24336,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A wartime Ottoman port: an almost empty quay after the young men have been conscripted, a departing galley far out on the water, a few women, old men and children left on the pier waving goodbye, some seen from behind; grey overcast light, a sad quiet mood. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "xa6_3": {
+      "id": "story:xa6_3",
+      "file": "xa6_3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "2eb033755aa9965c6629b7df564c035a456772835d91c92cae163a970c2eafa3",
+      "original_member": null,
+      "event_keys": [
+        "SNR6:0000272A"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/xa6_3_a_s24338.png",
+        "sha256": "54a6bfafa6e1ddf224be60f84485777cb9a64a070cefe634bd98e1bc1aaf29f6",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/xa6_3_a_s24338.json",
+        "generation_record_sha256": "d78bfc2059ef62d2204431c304edb24f67a45ec759342dd85529a3c7fc1ffa48"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24338,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. Inside the same humble Persian Gulf tavern with whitewashed walls and faded rugs: the girl from the reference image (a sixteen-year-old Ottoman girl with long dark hair under a red headscarf, an ochre dress with a teal bodice and a red waist cinch, her eyes resembling her brother's) holds the hand of a small thin orphan boy of about six in simple patched clothes, smiling down at him gently; warm evening light, in the middle of the frame. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/portrait_127/bust_512.png",
+            "sha256": "0ae74a58401683502ac48e47d0e422b99f568e7ad29e5ddc7b05e13513a46d47"
+          }
+        ],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    },
+    "xa6_4": {
+      "id": "story:xa6_4",
+      "file": "xa6_4.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "mode": "RGB",
+      "sha256": "4705edbf5e9925051a7d090e95adfaf9883cb0b812825a1a0083efbe63477e23",
+      "original_member": null,
+      "event_keys": [
+        "SNR6:00002C83"
+      ],
+      "source": {
+        "file": "../../../../art_source/story/20261025_batch3/raw/xa6_4_a_s24340.png",
+        "sha256": "fbc957e76fbe5a26ec1bc47396550e82e53f69d13c362056aa463235a67e58bb",
+        "size": [
+          2560,
+          1440
+        ],
+        "generation_record": "../../../../art_source/story/20261025_batch3/raw/xa6_4_a_s24340.json",
+        "generation_record_sha256": "918afae3460c45741221b65d8601ef33b3d2e8901b55052dd575ab1dc863b43a"
+      },
+      "generator": {
+        "model": "qwen-image-2.1-UC-fp8.safetensors",
+        "seed": 24340,
+        "steps": 40,
+        "cfg": 1.0,
+        "workflow": "qwen21_t2i.api.json",
+        "prompt": "Semi-realistic anime illustration for a historical age-of-sail video game, cinematic wide 16:9 composition, hand-painted anime film background art rather than photorealism. Fine, clean, thin line art; three-tone soft shading (light, mid-tone and shadow) with gentle gradients; subtle fabric and wood textures and soft metallic highlights; warm painterly lighting; detailed but uncluttered background. Set in the early 16th century. No text, no letters, no logos, no signatures, no user interface, no borders. A narrow street in Istanbul: the large wooden gate of an old empty house stands wide open onto an overgrown courtyard. The young sailor from the reference image (a lively young Ottoman sailor with short black hair under a red patterned turban cap, a teal vest over a long mustard robe and a red sash) and two companions walk in through the gate, seen from behind, in the middle of the frame; late afternoon light. The lower part of the frame shows only sea, floor, ground or table surface, no faces there.",
+        "references": [
+          {
+            "file": "content/art/shared/portraits/ali/bust_512.png",
+            "sha256": "90a24483f801637688792aae2adfa18abfb926dcf39d87d1680c0b913c8deafa"
+          }
+        ],
+        "job_file": "tools/art/comfyui/jobs/story_batch3.json"
+      },
+      "source_batch": "20261025_batch3",
+      "processing": "等比 LANCZOS 2560×1440 → 1920×1080，不裁切",
+      "user_visual_acceptance": "spot_check",
+      "user_acceptance": {
+        "date": "2026-10-26",
+        "source": "主导转达用户：美术按规则代选，用户抽查总览图（RC1 素材阻塞项）"
+      }
+    }
+  },
+  "revision": "review_r2",
+  "review_request_source": 6247693647,
+  "acceptance_evidence": {
+    "date": "2026-10-18",
+    "specification_comment": 6248600024,
+    "user_decision_comment": 6248611458,
+    "pr": 257,
+    "approved_revision": "4abdaec5",
+    "merge_commit": "ca1f607130fb1b92e7e404d5e1b407255723e25f"
+  },
+  "batch_acceptance": {
+    "20261018_batch1": {
+      "art_specification_pass": true,
+      "user_visual_acceptance": true,
+      "evidence_comments": [
+        6248600024,
+        6248611458
+      ]
+    },
+    "20261018_batch2": {
+      "art_specification_pass": null,
+      "user_visual_acceptance": false
+    }
+  }
+}
