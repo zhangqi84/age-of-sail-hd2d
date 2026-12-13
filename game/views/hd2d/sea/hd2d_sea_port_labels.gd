@@ -20,6 +20,8 @@ var show_cells: float = 8.0
 var hide_cells: float = 9.5
 ## 被点选的港是选点光标指着的（正在选目的地）：不受接近距离限制；是航行目的地时照样要接近才显示。
 var cursor_pick: bool = false
+## 鼠标悬停中的远处港口编号（拉远缩放时悬停徽标临时浮现该港名牌）；-1 为无。
+var hovered_port_id: int = -1
 ## 名牌文字：TextRef → 字符串（界面层 GameUi.label）；未给时显示文本 ID。
 var labeler: Callable
 var resolver: ArtResolver
@@ -30,6 +32,7 @@ var _anchors: Dictionary = {}
 var _shown: Dictionary = {}
 ## 港口编号 → 名牌所指的世界格（已按旗舰就近折回经度）。
 var _cells: Dictionary = {}
+var _hover_key: Array = []
 
 
 ## 名牌不接点击：点港口徽标仍落到海面拾取。
@@ -65,7 +68,8 @@ static func choose(
 	near_in: float = -1.0,
 	near_out: float = -1.0,
 	shown: Dictionary = {},
-	pick_exempt: bool = true
+	pick_exempt: bool = true,
+	hovered: int = -1
 ) -> Array[int]:
 	var ranked: Array = []
 	for entry: Dictionary in ports:
@@ -83,10 +87,11 @@ static func choose(
 			and cell.y < origin.y + window
 			and near
 		)
-		if not inside and not (id == picked and (pick_exempt or near)):
+		var by_hover: bool = not picked_only and hovered >= 0 and id == hovered
+		if not inside and not by_hover and not (id == picked and (pick_exempt or near)):
 			continue
-		# 被点选的港排在最前，不会被数量上限挤掉。
-		ranked.append([0 if id == picked else 1, dx * dx + dy * dy, id])
+		# 被点选或悬停的港排在最前，不会被数量上限挤掉。
+		ranked.append([0 if id == picked or by_hover else 1, dx * dx + dy * dy, id])
 	ranked.sort()
 	var result: Array[int] = []
 	for row: Array in ranked:
@@ -145,7 +150,8 @@ func update(
 		show_cells,
 		hide_cells,
 		_shown,
-		cursor_pick
+		cursor_pick,
+		hovered_port_id
 	)
 	var texts: Dictionary = {}
 	var anchors: Dictionary = {}
@@ -236,6 +242,31 @@ func hit_cell(point: Vector2) -> Vector2i:
 		if Rect2(plate.position, plate.size).grow(4.0).has_point(point):
 			return _cells[id]
 	return Vector2i(-1, -1)
+
+
+## 鼠标移动、镜头位移或缩放变化时检测是否悬停在远处港口徽标或名牌上；悬停目标变化时返回 true。
+func sync_hover(view: Hd2dSeaView) -> bool:
+	var viewport: Viewport = view.get_viewport() if view != null else null
+	if viewport == null or view.stage == null or view.controls == null or view.controls.paused:
+		_hover_key = []
+		if hovered_port_id != -1:
+			hovered_port_id = -1
+			return true
+		return false
+	var mouse: Vector2 = viewport.get_mouse_position()
+	var hovered_ui: Control = viewport.gui_get_hovered_control()
+	var ui_blocked: bool = (
+		hovered_ui != null and hovered_ui.mouse_filter != Control.MOUSE_FILTER_IGNORE
+	)
+	var key: Array = [mouse, view.stage.camera().global_position, view._view_cells, ui_blocked]
+	if key == _hover_key:
+		return false
+	_hover_key = key
+	var found: int = Hd2dSeaClick.hovered_port_id(view, mouse)
+	if found == hovered_port_id:
+		return false
+	hovered_port_id = found
+	return true
 
 
 func shown_ids() -> Array[int]:

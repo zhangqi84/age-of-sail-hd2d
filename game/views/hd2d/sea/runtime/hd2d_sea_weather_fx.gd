@@ -77,6 +77,18 @@ func configure(
 	_apply()
 
 
+## 海上镜头缩放时同步调整雨粒子发射盒与裁剪包围盒，避免拉远后边缘无雨。
+func set_view_cells(view_cells: float) -> void:
+	_view_cells = maxf(10.0, view_cells)
+	if _rain == null:
+		return
+	var half: float = maxf(40.0, _view_cells * 0.85)
+	_rain.visibility_aabb = AABB(Vector3(-half, -10, -half), Vector3(half * 2.0, 30, half * 2.0))
+	var pm: ParticleProcessMaterial = _rain.process_material as ParticleProcessMaterial
+	if pm != null:
+		pm.emission_box_extents = Vector3(_view_cells * 0.7, 0.5, _view_cells * 0.6)
+
+
 func _build_rain(textures: Dictionary, view_cells: float) -> void:
 	# 雨：镜头上方一层粒子，随焦点移动
 	_rain = GPUParticles3D.new()

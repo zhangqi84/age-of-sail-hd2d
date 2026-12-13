@@ -266,3 +266,13 @@ func test_rc420_deal_click_survives_scale_announce() -> void:
 	assert_eq(answers.size(), 1, "按着时来的倍率通知不吞点击")
 	if not answers.is_empty():
 		assert_eq(answers[0].value, TradeDeskSpec.DEAL)
+
+
+func test_hover_changes_goods_without_dealing() -> void:
+	var desk: TradeDeskSpec = _desk()
+	var answers: Array[Choice] = await _open(desk)
+	var row: Control = host.trade_desk.find_child("TradeRow1", true, false) as Control
+	await RealInput.move(get_tree(), get_viewport(), row.get_global_rect().get_center())
+	assert_eq(desk.selected, 1)
+	assert_eq(desk.quantity, 3)
+	assert_true(answers.is_empty())

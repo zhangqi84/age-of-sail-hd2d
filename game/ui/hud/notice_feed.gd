@@ -62,6 +62,8 @@ func content(ctx: FlowContext, label: Callable, event: GameEvent) -> Dictionary:
 			card = _fee(label, data)
 		&"world.report_rewarded":
 			card = _report(ctx, label, data)
+		&"world.lookout_notice":
+			card = _lookout(ctx, label, data)
 		&"persist.saved":
 			card = _saved(ctx, label, data)
 		&"fleet.supplies_low":
@@ -250,6 +252,27 @@ func _port(ctx: FlowContext, label: Callable, data: Dictionary) -> Dictionary:
 	detail.append([nation, true])
 	detail.append([_s(label, TextRef.ui("notice.port.%s_tail" % key)), false])
 	return NoteCardPainter.make(title, detail, "ally")
+
+
+func _lookout(ctx: FlowContext, label: Callable, data: Dictionary) -> Dictionary:
+	var is_port: bool = data.get("port", false)
+	if is_port:
+		var port_id: int = data.get("id", -1)
+		var port_name: String = _s(label, TaskUi.port(ctx, port_id)) if port_id >= 0 else ""
+		var title: String = label.call(TextRef.ui("notice.lookout.port"))
+		var detail: Array = (
+			[[_s(label, TextRef.ui("notice.lookout.port_detail")) + " ", false], [port_name, true]]
+			if not port_name.is_empty()
+			else [[_s(label, TextRef.ui("notice.lookout.port_fallback")), false]]
+		)
+		var made: Dictionary = NoteCardPainter.make(title, detail, "report")
+		made["merge"] = "lookout_port"
+		return made
+	var village_title: String = label.call(TextRef.ui("notice.lookout.village"))
+	var village_detail: Array = [[_s(label, TextRef.ui("notice.lookout.village_detail")), false]]
+	var village_card: Dictionary = NoteCardPainter.make(village_title, village_detail, "report")
+	village_card["merge"] = "lookout_village"
+	return village_card
 
 
 func _report(ctx: FlowContext, label: Callable, data: Dictionary) -> Dictionary:

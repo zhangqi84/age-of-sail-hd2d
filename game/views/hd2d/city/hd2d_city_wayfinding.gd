@@ -68,6 +68,9 @@ var _street_msec: int = 0
 ## 进了门或剧情开了头：整层收着，直到城市流程下一次要走路输入（leave_street／back_on_street，RC-347）；
 ## 不看 controls.waiting（剧情第一屏那一帧它还可能没落下）。
 var _off_street: bool = false
+var _doors_map: CityMapDef
+var _doors_cache: Array[Vector2i] = []
+var _overlay_dirty: bool = true
 
 
 ## 城市视图是否建本节点：总开关开着。
@@ -96,6 +99,7 @@ func set_art(art: ArtResolver) -> void:
 	if overlay != null:
 		overlay.set_art(art)
 	_icons.clear()
+	_overlay_dirty = true
 	if _ring != null:
 		_ring.material_override = _ground_material(&"wayfind.target.ok")
 
@@ -166,17 +170,26 @@ func _exit_tree() -> void:
 		_door_cursor = false
 
 
-## 每帧填叠层：悬停门描边；名签（悬停、走近、目标）；目标在安全框外时的指引标。
+## 每帧填叠层：悬停门描边；名签（悬停、走近、目标）；目标在安全框外时的指引标。内容无变化时跳过重绘。
 func _fill_overlay() -> void:
 	var hero: Vector2i = view.walk.position()
 	var goals: Array[Vector2i] = target_doors(view)
 	var shown: Array[Vector2i] = []
 	if hovered.x >= 0:
 		shown.append(hovered)
-	for door: Vector2i in valid_doors(view):
+	for door: Vector2i in _valid_doors():
 		var near: bool = near_tags and door_distance(hero, door) <= NEAR_CELLS
 		if not shown.has(door) and (goals.has(door) or near):
 			shown.append(door)
+	if (
+		not _overlay_dirty
+		and shown.is_empty()
+		and hovered.x < 0
+		and overlay.tags.is_empty()
+		and overlay.markers.is_empty()
+		and overlay.outline.is_empty()
+	):
+		return
 	var screen: Vector2 = view.get_viewport().get_visible_rect().size
 	var safe: Rect2 = safe_rect(screen)
 	var k: float = Hd2dCityWayfindingOverlay.scale_k()
@@ -210,10 +223,28 @@ func _fill_overlay() -> void:
 				Hd2dCityWayfindingOverlay.arrow_reach(k)
 			)
 			markers.append(entry)
+	var outline: PackedVector2Array = (
+		door_outline(view, hovered) if hovered.x >= 0 else PackedVector2Array()
+	)
+	if (
+		not _overlay_dirty
+		and tags == overlay.tags
+		and markers == overlay.markers
+		and outline == overlay.outline
+	):
+		return
+	_overlay_dirty = false
 	overlay.tags = tags
 	overlay.markers = markers
-	overlay.outline = door_outline(view, hovered) if hovered.x >= 0 else PackedVector2Array()
+	overlay.outline = outline
 	overlay.queue_redraw()
+
+
+func _valid_doors() -> Array[Vector2i]:
+	if view.walk.map != _doors_map:
+		_doors_map = view.walk.map
+		_doors_cache = valid_doors(view)
+	return _doors_cache
 
 
 ## 主角格到门的距离（格）：门占两格宽（x、x+1），两脚站在门格或门下一行，取切比雪夫距离。

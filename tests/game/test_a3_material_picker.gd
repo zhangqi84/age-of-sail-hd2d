@@ -133,3 +133,15 @@ func test_rc420_back_click_survives_scale_announce() -> void:
 	if not answer.is_empty():
 		var choice: Choice = answer[0]
 		assert_true(choice.cancelled)
+
+
+func test_hover_previews_material_and_enter_confirms() -> void:
+	var answer: Array = []
+	var view: MaterialPickerView = await _open(answer)
+	await RealInput.move(get_tree(), get_viewport(), view.cards()[2].get_global_rect().get_center())
+	assert_eq(view.current(), 2)
+	assert_false(view.compare_text().is_empty())
+	assert_true(answer.is_empty())
+	await _key(KEY_ENTER)
+	var choice: Choice = answer[0]
+	assert_eq(choice.value, 2)

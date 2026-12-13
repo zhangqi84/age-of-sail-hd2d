@@ -87,6 +87,12 @@ func follow(cell: Vector2i, center: Vector2, heading: Vector2) -> void:
 		placeholder.set_heading(heading)
 
 
+## 海上缩放时同步更新区块的大西洋接缝边距与预载触发距离。
+func set_view_half_width(half_width: float) -> void:
+	if terrain != null:
+		terrain.view_half_width = half_width
+
+
 ## 旗舰的航迹与船首浪（正式海面）；速度为 0–1。ship_center 记最近一次给的位置（格），用例核对船首浪跟画面船位。
 func set_ship(center: Vector2, heading: Vector2, speed01: float) -> void:
 	ship_center = center

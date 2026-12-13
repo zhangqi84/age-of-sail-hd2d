@@ -1,7 +1,7 @@
 # A3 ③ T2 名单＋详情卡（定稿帧 05、06、13）：中间羊皮纸名单，右侧详情卡随焦点换；设施根层命令列的快照
 # 留在左边（HdNumberGhost）。接管 PickListSpec；缺切图时退回文字菜单。
-# 操作：↑↓ 换行（换行即换卡）；确认键选这一行；←→ 在名单与卡内动作钮之间切换；鼠标点一行切卡，
-# 再点同一行选它（RC-239：点下就切，不靠悬停）；取消交回 GameUi。各批用 register(detail, fill) 填卡。
+# 操作：↑↓ 换行（换行即换卡）；确认键选这一行；←→ 在名单与卡内动作钮之间切换；鼠标悬停预览，
+# 点一行选定，再点同一行提交；取消交回 GameUi。各批用 register(detail, fill) 填卡。
 class_name HdPickList
 extends UiScreen
 
@@ -40,7 +40,8 @@ var _card: HdPickCard
 var _rows: Array[Button] = []
 var _action_buttons: Array[Button] = []
 var _current: int = -1
-var _pressed_from: int = -1
+## 悬停只预览，不代替原本的第一次点击。
+var _armed: int = -1
 ## 作答后留在画面上（lingers）期间为真：不重建、不抢焦点。
 var _held: bool = false
 ## 打开时要预选的行（PickListSpec.focus_value 对应的下标，-1 为第一可选行）；首次排版时用。
@@ -326,12 +327,11 @@ func _row(index: int, k: float) -> Button:
 	row._trail = (
 		null if data.get("muted", false) == true else head.get_node_or_null(^"Value") as Label
 	)
-	# 点下时视口先给焦点、再发 button_down：焦点换卡延到帧末，button_down 记下的是点之前选着的行。
-	row.focus_entered.connect(func() -> void: _show_if_moved.call_deferred(index))
-	row.button_down.connect(func() -> void: _pressed_from = _current)
+	MenuFocus.follow_pointer(row)
+	row.focus_entered.connect(_show_if_moved.bind(index))
 	row.pressed.connect(
 		func() -> void:
-			if _pressed_from == index:
+			if _armed == index:
 				_submit_row(index)
 			else:
 				_focus_row(index)
@@ -355,6 +355,7 @@ func _row_picture(data: Dictionary) -> Texture2D:
 func _focus_row(index: int) -> void:
 	if index < 0 or index >= _rows.size():
 		return
+	_armed = index
 	_rows[index].grab_focus()
 	# 无头或没进树时 grab_focus 不发信号，直接换卡。
 	if _current != index:
@@ -422,6 +423,7 @@ func _build_actions(option: MenuOption) -> void:
 		button.disabled = not option.enabled or not action.enabled
 		var value: int = action.value
 		button.pressed.connect(func() -> void: _submit_row(_current, value))
+		MenuFocus.follow_pointer(button)
 		button.focus_entered.connect(_mark_actions)
 		button.focus_exited.connect(_mark_actions)
 		_card.actions.add_child(button)

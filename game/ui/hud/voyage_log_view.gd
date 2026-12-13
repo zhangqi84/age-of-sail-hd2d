@@ -505,6 +505,7 @@ func _turn_button(node: String, words: String, delta: int) -> Button:
 	button.add_theme_color_override(&"font_disabled_color", ParchmentSkin.OFF)
 	# 钮宽固定在书页角上，字万一比钮长就裁掉，不把钮撑出书页。
 	button.clip_text = true
+	MenuFocus.follow_pointer(button)
 	button.pressed.connect(turn.bind(delta))
 	_root.add_child(button)
 	return button
@@ -533,6 +534,7 @@ func _footer() -> void:
 	_back.focus_mode = Control.FOCUS_ALL
 	ParchmentSkin.button(_back, _art, "primary", TextFit.font_size(26, _scale))
 	_back.add_theme_stylebox_override(&"focus", HdKeyCell.frame(_scale, 4.0))
+	MenuFocus.follow_pointer(_back)
 	_back.pressed.connect(_go_back)
 	_root.add_child(_back)
 	_put(_back, Rect2(BOOK.end.x - 252.0, top, BACK.x, BACK.y))

@@ -176,14 +176,11 @@ def test_stage_macos_layout(mi, tmp_path):
     assert (
         stage / mi.APPLICATIONS_LINK
     ).is_symlink() and mi.APPLICATIONS_LINK == "应用程序"
-    assert (stage / mi.OPEN_NOTE).read_text(encoding="utf-8") == "how-to-open.txt"
-    assert (stage / mi.DMG_MORE_DIR / "licenses/godot.txt").is_file()
-    assert set(mi.ICON_POS) == {
-        mi.APP_NAME,
-        mi.APPLICATIONS_LINK,
-        *mi.DMG_TOP,
-        mi.DMG_MORE_DIR,
-    }
+    visible = {p.name for p in stage.iterdir() if not p.name.startswith(".")}
+    assert visible == {mi.APP_NAME, mi.APPLICATIONS_LINK}, (
+        "DMG 窗口只保留游戏应用与应用程序替身，不放说明文档"
+    )
+    assert set(mi.ICON_POS) == {mi.APP_NAME, mi.APPLICATIONS_LINK}
 
 
 def test_finder_script_places_every_icon(mi):
@@ -318,6 +315,7 @@ def test_dmg_manifest_rewritten_for_signed_app(mi, tmp_path):
     plan = _plan(mi, _fake_dist(tmp_path, mi))
     stage = mi.stage_macos(plan.dist / "macos", tmp_path / "stage", None, None)
     target = mi.rewrite_dmg_manifest(stage, plan)
+    assert stage not in target.parents, "签名清单写到工作目录，不放进 DMG 窗口"
     head, rows = mi.read_manifest(target.parent)
     assert head["platform"] == "macos-dmg" and head["version"] == "0.9.0-rc30"
     assert any(r[2] == f"{mi.APP_NAME}/Contents/MacOS/NewKoukai2" for r in rows)

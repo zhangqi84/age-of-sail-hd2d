@@ -10,8 +10,6 @@ const STABLE_FRAMES: int = 3
 const LOADING_FRAME_CAP: int = 900
 ## 7 号门：设施名是学者/收藏家，开局剧情里是公爵府、司令部这类府邸。
 const RESIDENCE_DOOR: int = 7
-## 城市视图的“菜单让位”接口名（线 1 提供；以线 1 通知为准）。
-const MENU_YIELD: StringName = &"set_menu_yield"
 @export var content_directory: String = DEFAULT_CONTENT
 var injected_data: GameData
 var injected_interaction: Interaction
@@ -223,7 +221,6 @@ func _ready() -> void:
 	add_child(map_panel)
 	interaction.map_panel = map_panel
 	presentation.map_open = map_panel.is_open
-	presentation.menu_yield = _menu_yield
 	ui.facility_view.gamble.labeler = ui.label
 	interaction.presenting.connect(ui.facility_view.gamble.observe)
 	# #204：剧情演出层叠在当前舞台上，不随阶段切换舞台；导演组件按事件分发。
@@ -285,15 +282,6 @@ func _open_map_fragment(fragment: Dictionary) -> void:
 
 
 ## 情报第 9 项海港地图（core InfoMenuFlow._harbor_map）：整张城市图、现行设施名与玩家站位，只读。
-## A2（主导 11-12 定②）：港内命令列展开时城市镜头把主角让到画面左 1/4、收起挪回；接口由线 1 的城市视图提供，
-## 没有时（线 1 的 PR 未合入、或当前舞台不是城市）什么都不做。
-func _menu_yield(open: bool) -> void:
-	# 舞台根下的 View 才是城市视图（interaction.city_view）；海上等其他舞台为 null，不调。
-	var view: Node = interaction.city_view if interaction != null else null
-	if is_instance_valid(view) and view.has_method(MENU_YIELD):
-		view.call(MENU_YIELD, open)
-
-
 func _open_harbor_map() -> void:
 	if map_panel == null or session == null or session.ctx.services.city == null:
 		return
@@ -565,9 +553,7 @@ func _chapter_closed() -> void:
 	_lock_stage(false)
 
 
-## 新游戏确认后的加载遮罩（新游戏引导规格 §2.5）：舞台搭完（HD-2D 城市后台搭建结束）后，
-## 再等渲染管线编译停下来（连续 STABLE_FRAMES 帧没有新编译）才收起，免得首帧地面没画出来就露给玩家
-## （线 5 发现：着色器刚改过时，同进程第一个场景的地表整片缺失）。最多等 LOADING_FRAME_CAP 帧。
+## 加载遮罩：舞台搭完并经全城管线预热、连续 STABLE_FRAMES 帧无新编译才收起，最多等 LOADING_FRAME_CAP 帧。
 func _hide_loading_when_stage_ready() -> void:
 	if not is_inside_tree():
 		return
@@ -575,8 +561,7 @@ func _hide_loading_when_stage_ready() -> void:
 	_loading_compiled = _pipeline_compilations()
 	_loading_stable = 0
 	_loading_frames = 0
-	# 不用 await：测试里本节点可能在等待途中被释放，挂起的协程恢复时引擎会报错。
-	# 连到 process_frame 的方法在本节点释放时随之断开。
+	# 连到 process_frame 而不用 await：节点中途释放时自动断开，避免协程恢复报错。
 	if not get_tree().process_frame.is_connected(_on_loading_frame):
 		get_tree().process_frame.connect(_on_loading_frame)
 
@@ -584,7 +569,7 @@ func _hide_loading_when_stage_ready() -> void:
 func _on_loading_frame() -> void:
 	_loading_frames += 1
 	var view: Node = stage.get_node_or_null("View") if is_instance_valid(stage) else null
-	if view != null and view.has_method("is_building") and view.call("is_building"):
+	if Hd2dCityPipelinePrewarm.pending(view):
 		_loading_stable = 0
 	else:
 		var now: int = _pipeline_compilations()
@@ -592,6 +577,7 @@ func _on_loading_frame() -> void:
 		_loading_compiled = now
 	if _loading_stable < STABLE_FRAMES and _loading_frames < LOADING_FRAME_CAP:
 		return
+	Hd2dCityPipelinePrewarm.finish(view)
 	get_tree().process_frame.disconnect(_on_loading_frame)
 	presentation.loading.hide()
 	_curtain.hide()

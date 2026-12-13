@@ -230,7 +230,7 @@ func _panel(name_text: String, left: Vector2, origin: Vector2, k: float) -> VBox
 	return list
 
 
-## 人事子菜单（刚才作答的那份）照原样留在左边：行首图标、所选项金底；只看不点。
+## 人事子菜单（刚才作答的那份）照原样留在左边：行首图标、所选项金底，鼠标可改选其他可用项。
 func _side_column(menu: MenuSpec, chosen: int, origin: Vector2, k: float) -> void:
 	var list: VBoxContainer = _panel("Side", SIDE, origin, k)
 	var icons: Array = UiSkinHd.MENU_ICONS.get(String(menu.id), [])
@@ -240,7 +240,7 @@ func _side_column(menu: MenuSpec, chosen: int, origin: Vector2, k: float) -> voi
 		row.name = "Side%d" % index
 		row.custom_minimum_size.y = SIDE_ROW * k
 		row.focus_mode = Control.FOCUS_NONE
-		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_bind_parent(row, menu, option, chosen)
 		var box: HBoxContainer = row.get_child(0)
 		_clear(box)
 		box.offset_left = 40 * k
@@ -259,7 +259,14 @@ func _side_column(menu: MenuSpec, chosen: int, origin: Vector2, k: float) -> voi
 		list.add_child(row)
 
 
-## 一栏名单。live 为真时是当前作答的一栏（行可点、可聚焦）；否则是上一层，只把 chosen 那行金底留着。
+func _bind_parent(row: HdListRow, menu: MenuSpec, option: MenuOption, chosen: int) -> void:
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if option.enabled and option.value != chosen:
+		row.mouse_filter = Control.MOUSE_FILTER_STOP
+		row.pressed.connect(host.navigation.select_parent.bind(menu.id, option.value))
+
+
+## 键盘和手柄焦点留在当前作答栏，鼠标可改选上一级。
 func _list_column(
 	menu: RosterPickSpec, place: Vector2, live: bool, origin: Vector2, k: float, chosen: int
 ) -> void:
@@ -273,7 +280,7 @@ func _list_column(
 			_rows.append(row)
 		else:
 			row.focus_mode = Control.FOCUS_NONE
-			row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_bind_parent(row, menu, menu.options[index], chosen)
 			row.selected = menu.options[index].value == chosen
 		list.add_child(row)
 	var panel: PanelContainer = list.get_parent() as PanelContainer

@@ -82,6 +82,8 @@ var city_items: bool = false
 ## DEC-MOVE-CONTINUOUS（RC-095）：城市连续移动。方向键、手柄只记下按住的方向（move_vector 每帧读），
 ## 不再一按就交一步；格界由视图里的 Hd2dCityWalker 按画面位置交给规则。
 var continuous: bool = false
+## 可选实时拦截（func() -> bool）：城内主栏或菜单打开期间阻断未消费移动输入与摇杆回中，不影响菜单导航与侧栏提交。
+var move_blocked: Callable
 ## RC-056（RCW-0013）：航行中两步之间不在等待输入，侧栏按钮点下去会被丢掉、要连点几次才开。
 ## 侧栏动作先记下，下一次开始等待输入时补交（只记最后一个）；暂停、地图模式、停路径时清掉。
 ## 海上点海面、Esc 与右键（取消即开航海菜单）同样先记下（RC-056 复查：委任自动航行时每步大半时间在播
@@ -254,6 +256,8 @@ func action_pressed(action: StringName) -> void:
 	# 港内侧栏四行（中文20B3D城市选择器第8..11行，键码同海上 / * + =）提交 side_menu 0..3。
 	var side: int = SIDEBAR.find(action)
 	if not sea and side >= 0:
+		# RCW-0265（同 RC-132）：城内直开侧栏菜单时松键会被菜单截走，先清按住方向避免关菜单后继续行走。
+		release_held()
 		submit(&"side_menu", side)
 		return
 	submit(&"menu" if sea and action == &"cancel" else action, 0)
@@ -354,11 +358,25 @@ func release_held() -> void:
 	_stick = Vector2.ZERO
 	_stick_run = false
 	_trigger_run = false
+	_right_armed = false
+
+
+func _movement_blocked() -> bool:
+	return move_blocked.is_valid() and move_blocked.call()
+
+
+func _block_unhandled(event: InputEvent) -> bool:
+	if not _movement_blocked():
+		return false
+	# 主栏/菜单占着输入期间，阻断摇杆回中与新移动输入，但放行按键/手柄松开以防残键。
+	if (event is InputEventKey or event is InputEventJoypadButton) and not event.is_pressed():
+		update_direction(event)
+	return true
 
 
 ## 连续移动的方向输入（单位向量，静止为零）：按住的方向键、手柄十字键与摇杆之和；快慢另看 running。暂停、地图模式时为零。
 func move_vector() -> Vector2:
-	if paused or _map_mode:
+	if paused or _map_mode or _movement_blocked():
 		return Vector2.ZERO
 	var vector: Vector2 = Vector2.ZERO
 	if _stick.length() >= STICK_DEAD_ZONE:
@@ -432,7 +450,7 @@ func set_destination(start: Vector2i, target: Vector2i, passable: Callable) -> b
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if paused or _city_walk() and _walk_run_pointer(event):
+	if paused or _block_unhandled(event) or _city_walk() and _walk_run_pointer(event):
 		return
 	if event is InputEventScreenTouch or event is InputEventMouseButton:
 		_press_armed = _press_armed or event.is_pressed()

@@ -86,3 +86,14 @@ func test_left_then_return_answers_yes() -> void:
 	assert_eq(answers.size(), 1)
 	if answers.size() == 1:
 		assert_eq(answers[0].value, 1, "答“是”")
+
+
+func test_mouse_motion_moves_gold_choice_without_submitting() -> void:
+	await _ask()
+	assert_same(_focused(), host._buttons[1])
+	var yes: Button = host._buttons[0]
+	await RealInput.move(get_tree(), get_viewport(), yes.get_global_rect().get_center())
+	assert_same(_focused(), yes)
+	assert_true(answers.is_empty())
+	await _key(KEY_ENTER)
+	assert_eq(answers[0].value, 1)

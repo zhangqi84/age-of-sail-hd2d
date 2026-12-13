@@ -438,6 +438,8 @@ func _goods_row(index: int, data: Dictionary, k: float) -> Control:
 		func(event: InputEvent) -> void:
 			if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
 				_set_row(index)
+			elif MenuFocus.is_hover_motion(event):
+				_hover_row(index)
 	)
 	var name: String = (
 		host.label(_spec.item_names[index]) if index < _spec.item_names.size() else ""
@@ -462,6 +464,7 @@ func _goods_row(index: int, data: Dictionary, k: float) -> Control:
 	unload.position = Vector2(UNLOAD_X - COIN * 0.5, (ROW_HEIGHT - COIN) * 0.5) * k
 	unload.disabled = amount <= 0
 	_dim_when_disabled(unload)
+	MenuFocus.follow_pointer(unload, Callable(), _hover_row.bind(index))
 	unload.pressed.connect(func() -> void: _move(index, false))
 	line.add_child(unload)
 	_unload.append(unload)
@@ -470,6 +473,7 @@ func _goods_row(index: int, data: Dictionary, k: float) -> Control:
 	var limit: int = data.get("limit", -1)
 	load.disabled = pending <= 0 or limit <= amount
 	_dim_when_disabled(load)
+	MenuFocus.follow_pointer(load, Callable(), _hover_row.bind(index))
 	load.pressed.connect(func() -> void: _move(index, true))
 	line.add_child(load)
 	_load.append(load)
@@ -554,6 +558,12 @@ func _wood_plate(target: Button) -> void:
 	for ink: StringName in [&"font_color", &"font_hover_color", &"font_pressed_color"]:
 		target.add_theme_color_override(ink, SECONDARY_INK)
 	target.add_theme_color_override(&"font_focus_color", SECONDARY_INK)
+
+
+## 输入数量期间不能因路过另一行而销毁正在编辑的输入框。
+func _hover_row(index: int) -> void:
+	if index != _row and host.active and host.menu_id == _spec.id and not _box.has_focus():
+		_set_row(index)
 
 
 ## 焦点行：金底，两钮之间放数量框（本次搬运数量）。

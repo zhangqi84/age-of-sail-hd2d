@@ -58,7 +58,9 @@ static func run(ctx: FlowContext, port_id: int) -> FlowResult:
 				# 扩展类别的中间页仍逐页等待，InfoCardSpec 与 show_text 同为只读等待。
 				var card: InfoCardSpec = InfoCardSpec.card(title)
 				page.attach(card, selected.value)
-				await ctx.ui.choose(card)
+				var reply: Choice = await ctx.ui.choose(card)
+				if reply.cancelled and reply.return_menu == LedgerSpec.MARKET:
+					break
 			else:
 				await ctx.ui.show_text(_page(part, said))
 			if ctx.state != owner or ctx.services.economy != economy:

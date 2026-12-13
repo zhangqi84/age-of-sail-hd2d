@@ -61,9 +61,15 @@ static func auto_port(ctx: FlowContext, _voyage: VoyageService) -> FlowResult:
 	var answer: Choice = await ctx.ui.choose(menu)
 	if ctx.state != owner or ctx.services != services or not calendar.owns(ctx):
 		return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
+	if answer.cancelled and answer.return_menu in [&"sea.29", &"sea.46"]:
+		var result: FlowResult = FlowResult.make()
+		result.data["return_menu"] = answer.return_menu
+		return result
 	if answer.cancelled or not ids.has(answer.value):
 		return FlowResult.make()
 	var port: PortDef = ctx.data.port(answer.value)
+	if _voyage != null:
+		_voyage.auto_landing_cell = Vector2i(-1, -1)
 	AutoPilotRules.select_target(
 		owner.player_fleet(), owner.voyage, Vector2i(port.world_x, port.world_y), false
 	)
@@ -94,34 +100,81 @@ static func destination(ctx: FlowContext, voyage: VoyageService) -> FlowResult:
 				)
 			)
 	var answer: Choice = await ctx.ui.pick_on_map(pick)
-	if ctx.state != owner or ctx.services != services or not calendar.owns(ctx):
-		return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
-	var x: int = answer.value % 24
-	var y: int = IntOps.div_trunc(answer.value, 24)
-	if answer.cancelled or answer.value < 0 or x > 22 or y > 22:
+	if (
+		ctx.state != owner
+		or ctx.services != services
+		or not calendar.owns(ctx)
+		or not calendar.can_continue()
+	):
+		return calendar.replaced()
+	if MapPickSpec.is_seam_handoff(answer):
+		if voyage != null:
+			voyage.auto_landing_cell = Vector2i(-1, -1)
+		var handoff: FlowResult = FlowResult.make()
+		handoff.data["seam_handoff"] = true
+		return handoff
+	var direct: Vector2i = MapPickSpec.world_cell(answer)
+	var target: Vector2i = direct
+	if direct.x < 0:
+		var x: int = answer.value % 24
+		var y: int = IntOps.div_trunc(answer.value, 24)
+		if answer.cancelled or answer.value < 0 or x > 22 or y > 22:
+			return FlowResult.make()
+		target = origin + Vector2i(x, y)
+	elif answer.cancelled:
 		return FlowResult.make()
-	var target: Vector2i = origin + Vector2i(x, y)
 	var map: WorldMapDef = ctx.data.world_map()
 	if target.x < 0 or target.y < 0 or target.x >= map.width or target.y >= map.height:
 		return FlowResult.make()
 	# CH36445..36496：只对港口top-left做12偏移；临时投影复用resolve，不改objective。
+	# 远距直接点港超出当前 72×72 窗口时，同样按 PORT_OFFSETS 取邻近可通行的泊位格。
 	var tile: int = map.tile(target)
+	var landing_village: Vector2i = Vector2i(-1, -1)
 	if tile >= 0x74 and tile <= 0x7b:
-		var copy: Fleet = Fleet.from_dict(fleet.to_dict())
-		copy.target_x = target.x
-		copy.target_y = target.y
-		copy.exact_target = true
-		copy.objective = 0
-		target = NpcRouteRules.resolve(
-			copy, ctx.data.npc_graph(), map, NpcRules.window(NpcRules.position(fleet))
-		)
+		var area: Rect2i = NpcRules.window(NpcRules.position(fleet))
+		if NpcRules.inside(target, area):
+			var copy: Fleet = Fleet.from_dict(fleet.to_dict())
+			copy.target_x = target.x
+			copy.target_y = target.y
+			copy.exact_target = true
+			copy.objective = 0
+			target = NpcRouteRules.resolve(copy, ctx.data.npc_graph(), map, area)
+		else:
+			for offset: Vector2i in NpcLocalRoute.PORT_OFFSETS:
+				var berth: Vector2i = target + offset
+				if MoveRules.passable(map, berth):
+					target = berth
+					break
+	elif tile >= 0x7c and tile <= 0x7f:
+		# 现代化交互（DEC-SEA-VILLAGE-DISCOVERY）：点到已发现村落时与点港口一致，自动折算到最近的可达泊位，
+		# 到达后弹出村落登陆确认；未发现或本局排除的空位不走此折算。
+		var village_cell: Vector2i = ArrivalRules.village_origin(target, map)
+		if ArrivalRules.visible_village_at(village_cell, owner, ctx.data) >= 0:
+			var berth: Vector2i = ArrivalRules.village_berth(
+				village_cell,
+				NpcRules.position(fleet),
+				map,
+				func(cell: Vector2i) -> bool: return reachable(ctx, fleet, cell)
+			)
+			if berth.x >= 0:
+				target = berth
+				landing_village = village_cell
 	# RC-286（按 DEC-MODERNIZE）：原版点到船开不进的格（陆地、窄水道）也先启航，第一步寻路失败才停船提示；
 	# 改为先用舰队副本走一遍第一步寻路，到不了就直接提示、留在入口置锚，不启航。
 	if not reachable(ctx, fleet, target):
 		await ctx.ui.show_text(TextRef.ui("voyage.point_unreachable"))
+		if (
+			ctx.state != owner
+			or ctx.services != services
+			or not calendar.owns(ctx)
+			or not calendar.can_continue()
+		):
+			return calendar.replaced()
 		return FlowResult.make()
 	# 中文DS1005 bit80只在261F0手动/停船、368E4到达、3691E寻路失败、39F3A/3A044登陆待机清除；
 	# 遇敌、暴风、缺粮都不停自动航行（入港20F2C/2126E只置锚，368B4先查C0）。
+	if voyage != null:
+		voyage.auto_landing_cell = landing_village
 	AutoPilotRules.select_target(fleet, owner.voyage, target, true)
 	return FlowResult.make()
 

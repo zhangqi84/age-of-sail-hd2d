@@ -147,6 +147,7 @@ func _set_menu(menu: CombatHudMenu, holder: Container, framed: bool) -> void:
 			button.theme_type_variation = &"HdFramedButton"
 		var action: StringName = option.action
 		var value: int = option.value
+		MenuFocus.follow_pointer(button, func() -> bool: return _waiting and not paused)
 		button.pressed.connect(func() -> void: _emit(action, value))
 		holder.add_child(button)
 		buttons.append(button)

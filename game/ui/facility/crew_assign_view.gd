@@ -89,6 +89,7 @@ var _confirm: Button
 var _back: Button
 ## 点击区（设计单位）与对应动作：[Rect2, Callable]。
 var _hits: Array[Array] = []
+var _hover_rows: Dictionary[Rect2, int] = {}
 ## 本次排版用的剖面图与锚点（比例坐标），换船时重取。
 var _profile: Texture2D
 var _anchors: Array[Vector2] = []
@@ -257,9 +258,22 @@ func _pointer(event: InputEvent) -> void:
 				action.call()
 				_canvas.accept_event()
 				return
-	elif event is InputEventMouseMotion and _dragging:
-		_drag_to(point.x)
-		_canvas.accept_event()
+	elif event is InputEventMouseMotion:
+		if _dragging:
+			_drag_to(point.x)
+			_canvas.accept_event()
+		elif MenuFocus.is_hover_motion(event) and host.active:
+			# 自绘的整行与加减钮热区有重叠，悬停只选行，不能触发调配。
+			for area: Rect2 in _hover_rows:
+				if area.has_point(point):
+					if _row != _hover_rows[area]:
+						_select(_hover_rows[area])
+					break
+
+
+func _register_row(area: Rect2, index: int) -> void:
+	_hover_rows[area] = index
+	_hits.append([area, _select.bind(index)])
 
 
 func _drag_to(x: float) -> void:
@@ -340,6 +354,7 @@ func _draw_screen() -> void:
 	if _spec == null or _art == null:
 		return
 	_hits.clear()
+	_hover_rows.clear()
 	_canvas.draw_style_box(UiSkinHd.panel(_art), _screen(PANEL))
 	_draw_header()
 	_draw_parchment()
@@ -416,8 +431,8 @@ func _draw_parchment() -> void:
 		_draw_tag(tag, index, counts[index])
 		_medal(pin, 48, index)
 		var medal: Rect2 = Rect2(pin - Vector2(24, 24), Vector2(48, 48))
-		_hits.append([tag, _select.bind(index + 1)])
-		_hits.append([medal, _select.bind(index + 1)])
+		_register_row(tag, index + 1)
+		_register_row(medal, index + 1)
 
 
 func _draw_tag(tag: Rect2, index: int, count: int) -> void:
@@ -603,7 +618,7 @@ func _draw_total_card() -> void:
 		if texture != null:
 			_canvas.draw_texture_rect(texture, _screen(area), false)
 		_hits.append([area, _step_total.bind(delta)])
-	_hits.append([bar, _select.bind(0)])
+	_register_row(bar, 0)
 	_label(
 		Vector2(content.get_center().x, middle),
 		TextRef.ui("pub.crew.assign.people", [_total]),
@@ -669,7 +684,7 @@ func _draw_ratio_card() -> void:
 		var size: Vector2 = Vector2(44, height - 4)
 		_hits.append([Rect2(Vector2(arrows - 88, top + 2), size), _ratio.bind(index, -1)])
 		_hits.append([Rect2(Vector2(arrows + 44, top + 2), size), _ratio.bind(index, 1)])
-		_hits.append([row, _select.bind(index + 1)])
+		_register_row(row, index + 1)
 
 
 ## 卡片：number.field 框，标题行（40 图标加 20 号金色粗体）、标题下分隔线；返回内容区。
@@ -788,6 +803,7 @@ func _button(callback: Callable) -> Button:
 	button.theme_type_variation = &"HdFramedButton"
 	button.clip_text = true
 	button.add_theme_font_override(&"font", UiSkinHd.font())
+	MenuFocus.follow_pointer(button)
 	button.pressed.connect(callback)
 	add_child(button)
 	return button

@@ -174,7 +174,8 @@ func _build() -> void:
 	var start: int = maxi(0, _group_of(_slot))
 	if not _cards.is_empty():
 		_pager.reveal(_row_of(mini(start, _cards.size() - 1)))
-		_cards[mini(start, _cards.size() - 1)].grab_focus.call_deferred()
+		if _action == null:
+			_cards[mini(start, _cards.size() - 1)].grab_focus.call_deferred()
 	if not _groups.is_empty():
 		var first: int = _groups[mini(start, _groups.size() - 1)][0]
 		_show_detail(first)
@@ -282,7 +283,7 @@ func _focus_shown() -> void:
 	if at >= 0 and _row_of(at) >= _pager.first and _row_of(at) <= _pager.last_shown():
 		return
 	var first: int = _pager.first * COLUMNS
-	if first < _cards.size() and not _cards[first].disabled:
+	if _action == null and first < _cards.size() and not _cards[first].disabled:
 		_cards[first].grab_focus()
 
 
@@ -334,11 +335,16 @@ func _card(group: Array, k: float) -> Control:
 		card.add_theme_stylebox_override(state, chosen)
 	for state: StringName in [&"hover", &"hover_pressed"]:
 		card.add_theme_stylebox_override(state, _lifted(chosen, k))
-	card.disabled = not option.enabled or (_action != null and _group_of(_slot) != _cards.size())
+	card.disabled = not option.enabled
 	_shadow(cell, card, k)
-	card.focus_entered.connect(_show_detail.bind(index))
-	card.mouse_entered.connect(_show_detail.bind(index))
-	card.pressed.connect(_pressed.bind(option.value))
+	if _action == null:
+		card.focus_entered.connect(_show_detail.bind(index))
+		MenuFocus.follow_pointer(card)
+		card.pressed.connect(_pressed.bind(option.value))
+	else:
+		card.focus_mode = Control.FOCUS_NONE
+		if _group_of(_slot) != _cards.size():
+			card.pressed.connect(host.navigation.select_parent.bind(_pick.id, option.value))
 	cell.add_child(card)
 	_cards.append(card)
 	var label: Label = HdWidgets.line(cell, _caption(index), 22, ParchmentSkin.INK, k)
@@ -490,6 +496,7 @@ func _row_button(label: TextRef, enabled: bool, action: Callable, k: float) -> B
 	button.add_theme_color_override(&"font_disabled_color", ParchmentSkin.OFF)
 	button.add_theme_font_override(&"font", UiSkinHd.font(true))
 	button.add_theme_font_size_override(&"font_size", TextFit.font_size(26, k))
+	MenuFocus.follow_pointer(button)
 	button.pressed.connect(action)
 	return button
 

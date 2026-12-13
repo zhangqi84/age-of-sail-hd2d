@@ -39,6 +39,8 @@ var _board: Control
 var _amount: Label
 var _slider: HSlider
 var _load: Button
+var _pool_rows: Array[Button] = []
+var _columns: HBoxContainer
 
 
 func covers_dialogue() -> bool:
@@ -124,11 +126,26 @@ func _capture(target: int) -> void:
 
 
 func _pick(index: int) -> void:
-	if index < 0 or index >= _spec.rows.size():
+	if index < 0 or index >= _spec.rows.size() or index == _spec.selected:
 		return
+	# 保留指针下的货物行和滚动位置。换行只更新金底、数量区和右侧装载预览。
+	var previous: int = _spec.selected
 	_spec.selected = index
 	_spec.quantity = _default_quantity()
-	_rebuild()
+	for at: int in [previous, index]:
+		if at < 0 or at >= _pool_rows.size():
+			continue
+		var row: Button = _pool_rows[at]
+		_style_row(row, at == index)
+		for node: Node in row.find_children("*", "Label", true, false):
+			ParchmentSkin.text(node as Label, ParchmentSkin.INK, ceili(28 * _k), at == index)
+	for child: Node in _columns.get_children():
+		if child.name in [&"LootAmount", &"LootFleet"]:
+			_columns.remove_child(child)
+			child.queue_free()
+	_build_middle(_columns, false)
+	_build_fleet(_columns, false)
+	_refresh_amount()
 
 
 func _pick_ship(uid: int) -> void:
@@ -173,6 +190,7 @@ func _rebuild() -> void:
 	if is_instance_valid(_board):
 		remove_child(_board)
 		_board.queue_free()
+	_pool_rows.clear()
 	_amount = null
 	_slider = null
 	_load = null
@@ -310,6 +328,7 @@ func _build_sheet() -> void:
 	var columns: HBoxContainer = HBoxContainer.new()
 	columns.add_theme_constant_override(&"separation", roundi(24 * _k))
 	body.add_child(columns)
+	_columns = columns
 	_build_pool(columns, capturing)
 	_build_middle(columns, capturing)
 	_build_fleet(columns, capturing)
@@ -391,6 +410,9 @@ func _build_pool(columns: HBoxContainer, capturing: bool) -> void:
 		var line: LootDeskRow = _spec.rows[index]
 		var row: Button = _goods_line(line, index, not capturing and index == _spec.selected)
 		row.disabled = capturing
+		_pool_rows.append(row)
+		if not capturing and _spec.ask == null:
+			MenuFocus.follow_pointer(row, func() -> bool: return host.active, _pick.bind(index))
 		row.pressed.connect(_pick.bind(index))
 		rows.add_child(row)
 
@@ -719,6 +741,16 @@ func _row_button(height: float, selected: bool) -> Button:
 	var row: Button = Button.new()
 	row.focus_mode = Control.FOCUS_NONE
 	row.custom_minimum_size.y = height * _k
+	_style_row(row, selected)
+	row.draw.connect(
+		func() -> void:
+			var y: float = row.size.y - 1
+			row.draw_line(Vector2(0, y), Vector2(row.size.x, y), Color(ParchmentSkin.LINE, 0.6))
+	)
+	return row
+
+
+func _style_row(row: Button, selected: bool) -> void:
 	var empty: StyleBoxEmpty = StyleBoxEmpty.new()
 	var chosen: StyleBox = UiSkin.box(_art, &"hd2d.select.bar") if selected else empty
 	for state: StringName in [&"normal", &"pressed", &"disabled", &"focus"]:
@@ -726,12 +758,6 @@ func _row_button(height: float, selected: bool) -> Button:
 	var hover: StyleBoxFlat = StyleBoxFlat.new()
 	hover.bg_color = Color(ParchmentSkin.LINE, 0.18)
 	row.add_theme_stylebox_override(&"hover", chosen if selected else hover)
-	row.draw.connect(
-		func() -> void:
-			var y: float = row.size.y - 1
-			row.draw_line(Vector2(0, y), Vector2(row.size.x, y), Color(ParchmentSkin.LINE, 0.6))
-	)
-	return row
 
 
 func _row_box(row: Button) -> HBoxContainer:

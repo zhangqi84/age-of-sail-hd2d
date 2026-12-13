@@ -129,11 +129,9 @@ func test_lead_follows_zoom() -> void:
 	assert_eq(plain.lead, 0.0, "没写 lead 不挪焦点")
 
 
-## 菜单让位没开时，取景偏移就是 lift（缺省为零，与原来逐值一致）。
-func test_menu_yield_lift() -> void:
-	var yielding: Hd2dCityMenuYield = Hd2dCityMenuYield.new()
-	var rig: Hd2dCameraRig = Hd2dCameraRig.new()
-	add_child_autofree(rig)
-	assert_eq(yielding.offset(rig), Vector3.ZERO)
-	yielding.lift = Vector3(0, 0, -4)
-	assert_eq(yielding.offset(rig), Vector3(0, 0, -4))
+## 换港时清除王宫区的取景偏移。
+func test_new_zone_resets_camera_lead() -> void:
+	var zoom: Hd2dCityCameraZoom = Hd2dCityCameraZoom.new()
+	zoom.lead = 4.0
+	zoom.configure([], 20.0)
+	assert_eq(zoom.lead, 0.0)

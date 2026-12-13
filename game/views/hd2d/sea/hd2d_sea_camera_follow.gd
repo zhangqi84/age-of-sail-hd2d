@@ -1,19 +1,25 @@
-# HD2D-26、APP-16：海上镜头对准规则视窗中心（sea_origin 起 24×24，中心即旗舰在相对 11 格处的 2×2 中心）。
-# 视窗按 core 的 SeaViewRules.follow 以海上移動值（CA9）为边距跟随旗舰；默认边距 0 时视窗与旗舰同步，画面同旧。
-# 本类只算镜头相对旗舰的偏移：目标为视窗中心减旗舰所在处，当前值以一步一格的速度靠向目标。
+# HD2D-26、APP-16：海上表现镜头跟随。
+# 默认表现镜头始终对准旗舰（centered = true），解耦原版 24×24 逻辑视窗与 scroll_range 死区，
+# 避免 16:9 画面下船靠上/靠下偏心及跨 720 格分段时的画面甩偏；规则层 sea_origin 照原版保留。
 class_name Hd2dSeaCameraFollow
 extends RefCounted
 
 const WINDOW_CENTER: Vector2i = Vector2i(11, 11)
+## 为真时镜头始终居中跟随旗舰（偏移恒为零）；仅在显式关闭时退回旧式规则视窗中心跟随。
+var centered: bool = true
 var offset: Vector3 = Vector3.ZERO
 var goal: Vector3 = Vector3.ZERO
 ## 为真时下一次 aim 直接到位（进入海上时置真）。
 var snap: bool = true
 
 
-## 按规则视窗原点与旗舰格重算目标偏移；原点无效时为零。
+## 按规则视窗原点与旗舰格重算目标偏移；居中模式或原点无效时为零。
 func aim(origin: Vector2i, flagship: Vector2i, cell_size: float) -> void:
 	goal = Vector3.ZERO
+	if centered:
+		snap = false
+		offset = Vector3.ZERO
+		return
 	if origin.x >= 0:
 		goal = (
 			Hd2dSeaFleetLayer.ship_point(origin + WINDOW_CENTER, cell_size)

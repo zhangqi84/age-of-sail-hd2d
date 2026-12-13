@@ -64,3 +64,14 @@ func test_step_tops_rise_above_roof() -> void:
 	var middle: float = Hd2dCityHouseStyle.step_top(house, length, length * 0.5)
 	assert_gt(middle, edge, "中间最高")
 	assert_gt(middle, house.eave + house.slope * length * 0.5, "顶级高出屋脊")
+
+
+func test_north_door_notches_repainted_with_street_ground() -> void:
+	var geometry: Hd2dCityGeometry = _city(33)
+	if geometry == null:
+		return
+	var repainted: Dictionary = Hd2dCityPaving.zones(geometry)
+	assert_true(
+		repainted.has(Vector2i(63, 44)) and repainted.has(Vector2i(64, 44)),
+		"阿姆斯特丹府邸门洞凹口改铺街面砖，不露出 wall_a 墙面材质"
+	)

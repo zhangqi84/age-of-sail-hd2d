@@ -51,6 +51,7 @@ func pointer_input() -> bool:
 
 func _init(target: Button, art: ArtResolver, host: Control) -> void:
 	button = target
+	MenuFocus.follow_pointer(button, func() -> bool: return title and not battle)
 	_art = art
 	tip = PanelContainer.new()
 	tip.name = "PreferenceTip"

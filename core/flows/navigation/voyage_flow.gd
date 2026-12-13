@@ -19,6 +19,7 @@ static func run(ctx: FlowContext, voyage: VoyageService) -> VoyageEnd:
 		if not calendar.owns(ctx) or not calendar.can_continue():
 			return VoyageEnd.interrupted(calendar.replaced())
 		var action: StringName = &""
+		var landing_site_value: int = 0
 		if not command.cancelled:
 			match command.action:
 				&"move":
@@ -26,6 +27,7 @@ static func run(ctx: FlowContext, voyage: VoyageService) -> VoyageEnd:
 						ctx.state.voyage, ctx.state.player_fleet(), command.value
 					):
 						continue
+					voyage.auto_landing_cell = Vector2i(-1, -1)
 				&"menu":
 					var menu_result: FlowResult = await SeaMenuFlow.run(ctx, voyage)
 					if menu_result.kind not in [FlowResult.Kind.OK, FlowResult.Kind.CANCELLED]:
@@ -69,6 +71,10 @@ static func run(ctx: FlowContext, voyage: VoyageService) -> VoyageEnd:
 					continue
 				&"port_call", &"landing":
 					action = command.action
+					if command.action == &"port_call":
+						voyage.auto_landing_cell = Vector2i(-1, -1)
+					else:
+						landing_site_value = command.value
 				&"return_title":
 					# 主导 10-27：齿轮菜单“返回标题画面”（已确认），与选项菜单的返回标题同一出口 88h。
 					return VoyageEnd.interrupted(
@@ -78,8 +84,15 @@ static func run(ctx: FlowContext, voyage: VoyageService) -> VoyageEnd:
 					var chosen: FlowResult = await AutoPilotFlow.destination(ctx, voyage)
 					if chosen.kind not in [FlowResult.Kind.OK, FlowResult.Kind.CANCELLED]:
 						return VoyageEnd.interrupted(chosen)
+					if chosen.data.get("seam_handoff", false):
+						# 跨段选点交接：中止旧自动航行与村落意图，本拍不跑旧自动步，直接回 sea_input 取首个跨段步。
+						voyage.auto_landing_cell = Vector2i(-1, -1)
+						ctx.state.voyage.anchored = false
+						ControlRules.toggle_anchor(ctx.state.voyage)
+						continue
 				&"stop":
 					# controls/contracts.json锚位；保留航向，手动改向按合同解除锚位。
+					voyage.auto_landing_cell = Vector2i(-1, -1)
 					ControlRules.toggle_anchor(ctx.state.voyage)
 				_:
 					# TravelInput只产生上列动作；其他值是调用方错误，不推进时钟。
@@ -89,13 +102,18 @@ static func run(ctx: FlowContext, voyage: VoyageService) -> VoyageEnd:
 		var control: VoyageControl = ctx.state.voyage
 		if control.landing_kind != 0 and (not control.anchored or control.auto_navigation):
 			voyage.leave_landing_wait()
+		var was_landed: bool = control.landing_kind != 0
 		var local_result: FlowResult = await run_local_npcs(ctx, voyage)
 		if local_result.kind != FlowResult.Kind.OK:
 			return VoyageEnd.interrupted(local_result)
 		if action == &"port_call":
 			await voyage.port_call(ctx, true)
 		elif action == &"landing":
-			var landing: FlowResult = await SeaLandingFlow.run(ctx, voyage)
+			var landing: FlowResult = (
+				await SeaLandingFlow.run_site(ctx, voyage, landing_site_value - 1)
+				if landing_site_value > 0
+				else await SeaLandingFlow.run(ctx, voyage)
+			)
 			if landing.kind != FlowResult.Kind.OK:
 				return VoyageEnd.interrupted(landing)
 		elif ctx.state.voyage.auto_navigation:
@@ -110,13 +128,14 @@ static func run(ctx: FlowContext, voyage: VoyageService) -> VoyageEnd:
 		var result: FlowResult = await finish_step(ctx, voyage)
 		if result.kind != FlowResult.Kind.OK:
 			return VoyageEnd.interrupted(result)
-		if action == &"landing" and ctx.state.voyage.landing_kind != 0:
+		if (action == &"landing" or not was_landed) and ctx.state.voyage.landing_kind != 0:
 			var landed: VoyageEnd = VoyageEnd.new()
 			landed.kind = VoyageEnd.Kind.LANDED
 			landed.site_id = voyage.landing_site
 			return landed
 		if not voyage.is_at_sea():
 			# RC-429：进港（含待机时点“靠港”红锚）也离开登陆待机，出港后不再挂着远处村落的待机。
+			voyage.auto_landing_cell = Vector2i(-1, -1)
 			voyage.leave_landing_wait()
 			var ending: VoyageEnd = VoyageEnd.new()
 			ending.kind = VoyageEnd.Kind.ARRIVED

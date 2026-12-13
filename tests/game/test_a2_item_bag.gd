@@ -91,7 +91,7 @@ func test_action_step_shows_buttons_and_back_cancels() -> void:
 	assert_true(host.item_bag.visible)
 	assert_not_null(host.item_bag.find_child("Action_1", true, false), "使用钮")
 	assert_false(host.item_bag._body.text.is_empty(), "右栏写说明")
-	assert_true(host.item_bag._cards[1].disabled, "动作步骤里只留选中那张")
+	assert_false(host.item_bag._cards[1].disabled, "动作步骤允许用鼠标直接改选道具")
 	# 主导 11-12：不放深色“返回”钮，返回靠取消键／右键，底边写操作说明。
 	assert_null(host.item_bag.find_child("Back", true, false), "不放返回钮")
 	assert_not_null(host.item_bag.find_child("Footer", true, false), "底边说明")
@@ -146,6 +146,7 @@ func test_hovered_card_lifts_without_layout_change() -> void:
 	var resting: Rect2 = card.get_global_rect()
 	await RealInput.move(get_tree(), get_viewport(), resting.get_center())
 	assert_true(card.is_hovered(), "指针在卡上")
+	assert_true(card.has_focus(), "上移的卡也是确认目标")
 	assert_eq(card.get_global_rect(), resting, "不动布局")
 	var lifted: StyleBoxTexture = card.get_theme_stylebox(&"hover") as StyleBoxTexture
 	var k: float = UiScale.factor / 1.5
@@ -327,3 +328,25 @@ func test_item_bag_hints_use_left_right() -> void:
 	var first: Array = keys[0]
 	var arrows: String = first[1]
 	assert_eq(arrows, "←→")
+
+
+func test_clicking_another_card_cancels_action_before_changing_slot() -> void:
+	var answers: Array[int] = []
+	var run: Callable = func() -> void:
+		for n: int in 2:
+			var item: Choice = await host.choose(_pick())
+			if item.cancelled:
+				return
+			answers.append(item.value)
+			var action: Choice = await host.choose(_action())
+			assert_true(action.cancelled, "切卡不触发装备或使用")
+	run.call()
+	await wait_process_frames(4)
+	await RealInput.press(self, host.item_bag._cards[0])
+	await wait_process_frames(4)
+	await RealInput.press(self, host.item_bag._cards[1])
+	await wait_process_frames(4)
+	assert_eq(answers, [0, 1])
+	assert_eq(host.menu_id, &"item.action")
+	assert_eq(host.item_bag._slot, 1)
+	host.cancel()

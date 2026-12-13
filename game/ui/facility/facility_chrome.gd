@@ -276,7 +276,7 @@ static func dress_panel(ui: GameUi, k: float) -> void:
 		_ink_note(row)
 
 
-## 行尾附注（如酒吧女侍的“每次10金币”）在纸面上用一层深墨小字：撤掉城市子菜单式的浅纸签
+## 行尾附注（如造新船的“可领取”）在纸面上用一层深墨小字：撤掉城市子菜单式的浅纸签
 ## （进设施前先按港内菜单排过一次时留下的），并把深底配色的浅字附注换成深墨（复用同一标签，只换常态色）。
 static func _ink_note(row: Button) -> void:
 	var note: String = row.get_meta(&"note_text", "")

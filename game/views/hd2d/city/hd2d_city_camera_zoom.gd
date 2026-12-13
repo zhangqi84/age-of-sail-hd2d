@@ -38,18 +38,17 @@ var active: int = -1
 var _geometry: Hd2dCityGeometry
 
 
-## 推进 delta 秒；changed 为调用方别的原因（菜单让位）要重新对焦，原样并进返回值。倍数变了返回真。
-func advance(delta: float, view: Hd2dCityView, changed: bool) -> bool:
+## 区域取景变化时通知城市视图重新对焦。
+func advance(delta: float, view: Hd2dCityView) -> bool:
 	if view.stage == null or view.geometry == null or view.hero == null:
-		return changed
+		return false
 	if view.geometry != _geometry:
 		_load(view)
 	if zones.is_empty():
-		return changed
+		return false
 	var cell: Vector2 = Vector2(view.hero.position.x, view.hero.position.z) / view.cell_size
 	if not step(cell, delta):
-		return changed
-	view.menu_yield.lift = Vector3(0.0, 0.0, -lead)
+		return false
 	view.stage.set_distance(base_distance * factor, progress >= 1.0, tilt)
 	return true
 
@@ -146,7 +145,6 @@ func configure(found: Array[Dictionary], distance: float) -> void:
 func _load(view: Hd2dCityView) -> void:
 	if not is_equal_approx(factor, 1.0) and base_distance > 0.0:
 		view.stage.set_distance(base_distance, true, 1.0)
-	view.menu_yield.lift = Vector3.ZERO
 	_geometry = view.geometry
 	var found: Array[Dictionary] = []
 	var raw: Variant = view.geometry.houses.spec.get("camera_zones", [])

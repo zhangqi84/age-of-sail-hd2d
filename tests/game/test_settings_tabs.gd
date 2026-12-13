@@ -143,3 +143,64 @@ func test_selected_rows_and_tabs_use_paper_with_device_hints() -> void:
 	await wait_process_frames(3)
 	assert_eq(str(hints.items()[0][0]), "mouse_left")
 	assert_false(panel.get_global_rect().intersects(hints.get_global_rect()))
+
+
+## RCW-0264：150% 界面缩放下设置列表溢出时，上翻页铆扣透明热区不得压住上方页签；
+## 1080p 与 720p 左键单击各页签中央均可正常切页，且上下翻页铆扣本身仍可滚页。
+func test_tabs_center_clickable_at_150_scale_when_list_overflows() -> void:
+	var saved_size: Vector2i = get_window().size
+	for win: Vector2i in [Vector2i(1920, 1080), Vector2i(1280, 720)]:
+		get_window().size = win
+		await wait_process_frames(2)
+		var view_size: Vector2 = get_viewport().get_visible_rect().size
+		UiScale.configure(1.0, 150, view_size)
+		var panel: PreferencesPanel = PreferencesPanel.new()
+		panel.platform = DesktopPlatformServices.new()
+		add_child_autofree(panel)
+		var doc: Dictionary = AppSettings.defaults()
+		doc["ui_scale_percent"] = 150
+		panel.open(doc, TextService.load_from("res://content/text"))
+		var safe: Rect2 = DisplayLayout.safe_rect(view_size)
+		panel.fit_area(
+			Rect2(safe.position + UiScale.size(16, 60), safe.size - UiScale.size(32, 76))
+		)
+		await wait_process_frames(4)
+		panel._show_page(2)
+		await wait_process_frames(4)
+		var up_rect: Rect2 = panel._frame_scroll.up.get_global_rect()
+		var down_rect: Rect2 = panel._frame_scroll.down.get_global_rect()
+		assert_true(panel._frame_scroll.up.visible, "%s 150%% 画面页应出现翻页铆扣（复现前提）" % [win])
+		for tab: Button in panel._tabs:
+			assert_false(
+				up_rect.intersects(tab.get_global_rect()),
+				"%s 150%% 上铆扣热区 %s 不得压住页签 %s" % [win, up_rect, tab.name]
+			)
+		for footer_btn: Button in [panel._restore, panel._back]:
+			assert_false(
+				down_rect.intersects(footer_btn.get_global_rect()),
+				"%s 150%% 下铆扣热区不得压住底部按钮 %s" % [win, footer_btn.name]
+			)
+		for target: int in [0, 3, 2, 1]:
+			var center: Vector2 = panel._tabs[target].get_global_rect().get_center()
+			await RealInput.click(get_tree(), get_viewport(), center)
+			await wait_process_frames(2)
+			assert_eq(panel.page, target, "%s 150%% 单击页签 %d 中央应立即切页" % [win, target])
+		await RealInput.click(
+			get_tree(), get_viewport(), panel._tabs[2].get_global_rect().get_center()
+		)
+		await wait_process_frames(3)
+		assert_eq(panel.page, 2)
+		await RealInput.click(
+			get_tree(), get_viewport(), panel._frame_scroll.down.get_global_rect().get_center()
+		)
+		await wait_process_frames(3)
+		assert_gt(panel._scroll.scroll_vertical, 0, "%s 150%% 下翻页铆扣仍可向下滚页" % [win])
+		await RealInput.click(
+			get_tree(), get_viewport(), panel._frame_scroll.up.get_global_rect().get_center()
+		)
+		await wait_process_frames(3)
+		assert_eq(panel._scroll.scroll_vertical, 0, "%s 150%% 上翻页铆扣仍可向上滚回顶部" % [win])
+		panel.queue_free()
+		await wait_process_frames(2)
+	get_window().size = saved_size
+	UiScale.configure(1.0, 100, Vector2(saved_size))

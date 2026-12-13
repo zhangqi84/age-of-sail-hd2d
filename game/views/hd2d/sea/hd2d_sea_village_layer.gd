@@ -1,9 +1,10 @@
-# A2 海上村落标记（用户 2026-11-18 定方向 1 茅草屋群；处理与原版一致：始终显示，不分已发现、未发现，
-# 不插旗，不分地域）。每处发现物地点立一张公告板精灵，锚点对准 2×2 占地中心 (world_x + 1, world_y + 1)，
+# A2 海上村落标记（用户 2026-11-18 定方向 1 茅草屋群；DEC-SEA-VILLAGE-DISCOVERY 2026-12-13：回归原版海图 2FD9:2FD2，
+# 仅本局激活且已通过瞭望/传闻或调查发现的村落显示，excluded 空位/宝图挖掘点与未发现村落隐藏为普通海岸）。
+# 每处发现物地点立一张公告板精灵，锚点对准 2×2 占地中心 (world_x + 1, world_y + 1)，
 # 构图按地点 id 取模在 variants 里选；地基层按所在地貌染色，夜晚按地貌乘夜色。
 # 【重要】夜里的柔光画在 2D 层（Hd2dSeaVillageGlow，挂在港口光晕下；用户 11-21 晚定不要窗灯）：夜间 LUT 把 3D 最亮处压成偏蓝灰（约 90,98,109），
 # 3D 里的暖光透不出来（11-21 实测）。本层记下挂出的村落节点，视图每帧调 update_glow 把它们的屏幕矩形交给 2D 层。
-# 不读发现状态（DiscoveryState），只按发现物表的坐标摆；难度 ≤ 0 的条目是原版占位（98、99 号，坐标在地图左上角）不画。
+# 难度 ≤ 0 的条目是原版占位（98、99 号，坐标在地图左上角）不画；未调用 sync_state 时（独立单元测试）默认全显示。
 # 与港口徽标一样挂在区块节点下（随区块显示、东西向环绕时一起平移），由 Hd2dSeaGround.chunk_ready 驱动。
 # 显示层可替换：maker 为 func(placement: Dictionary) -> Node3D，缺省用 make_sprite；摆放与选材都在本层算好。
 # 配置在 sea.json 的 villages 段；enabled 在 sea.json 里已打开（RC-332，美术终稿 #1741 入库）；取不到图时什么都不画。
@@ -55,6 +56,10 @@ var _materials: Dictionary = {}
 var _nodes: Array[Node3D] = []
 ## 每种构图的面片（make_sprite 与柔光层共用）
 var _quads: Dictionary = {}
+## 是否已同步局内发现状态（为假时保留全部地点可见，兼容未挂状态的单元测试）
+var _has_state: bool = false
+## 当前可见的有效村落编号集合（not excluded 且 rumor/discovered）
+var _visible_ids: Dictionary[int, bool] = {}
 
 
 func configure(desc: Dictionary, meters: float) -> void:
@@ -188,7 +193,7 @@ func footprint_of(variant_index: int) -> Array[Vector2]:
 	return result
 
 
-## 区块载好：给核心范围内的每个地点挂标记。关着、没有构图或取不到图时不挂。
+## 区块载好：给本块覆盖范围（含四周边距，不含与大西洋接缝邻块重叠）内的每个地点挂标记。关着、没有构图或取不到图时不挂。
 func attach_chunk(chunk: Hd2dSeaChunk) -> void:
 	if not enabled or chunk == null or variants.is_empty():
 		return
@@ -196,7 +201,7 @@ func attach_chunk(chunk: Hd2dSeaChunk) -> void:
 		var cell: Vector2i = site["cell"]
 		var id: int = site["id"]
 		var center: Vector2 = Vector2(cell) + Vector2.ONE
-		if not chunk.core_has(center):
+		if not _chunk_has(chunk, center):
 			continue
 		var shift: Vector2 = site.get("shift", Vector2.ZERO)
 		var placement: Dictionary = placement_of(site, chunk.ground_local(center + shift))
@@ -205,8 +210,10 @@ func attach_chunk(chunk: Hd2dSeaChunk) -> void:
 			continue
 		node.name = "Village_%d" % id
 		node.set_meta(&"discovery_id", id)
+		node.set_meta(&"cell", cell)
 		var variant_index: int = placement["variant"]
 		node.set_meta(&"variant", variant_index)
+		node.visible = _is_visible(id)
 		chunk.add_child(node)
 		_nodes.append(node)
 
@@ -360,6 +367,68 @@ func update_glow(camera: Camera3D) -> void:
 			entries.append({"anchor": village.global_position, "mesh": quad(variants[index])})
 		_nodes = alive
 	glow.update_glow(camera, entries, cell_meters)
+
+
+## 同步本局村落可见性（原版 2FD9:2FD2：仅激活且已发现/已知传闻的村落显示）；同时刷新已挂载节点。
+func sync_state(state: GameState) -> void:
+	_has_state = state != null
+	_visible_ids.clear()
+	if state != null:
+		for site: DiscoveryState in state.discoveries:
+			if ArrivalRules.village_visible(site):
+				_visible_ids[site.id] = true
+	var alive: Array[Node3D] = []
+	for node: Variant in _nodes:
+		if not is_instance_valid(node):
+			continue
+		var village: Node3D = node
+		alive.append(village)
+		var id: int = village.get_meta(&"discovery_id", -1)
+		village.visible = _is_visible(id)
+	_nodes = alive
+
+
+## 当前挂着、可见且在镜头前方的村落屏幕矩形列表：[{id, cell, rect}]（供点击命中、悬停提示与“登陆”钮挂点共用）。
+func screen_entries(camera: Camera3D) -> Array[Dictionary]:
+	var entries: Array[Dictionary] = []
+	if not enabled or camera == null:
+		return entries
+	var alive: Array[Node3D] = []
+	for node: Variant in _nodes:
+		if not is_instance_valid(node):
+			continue
+		var village: Node3D = node
+		alive.append(village)
+		if not village.is_visible_in_tree():
+			continue
+		var anchor: Vector3 = village.global_position
+		if camera.is_position_behind(anchor):
+			continue
+		var id: int = village.get_meta(&"discovery_id", -1)
+		var cell: Vector2i = village.get_meta(&"cell", Vector2i(-1, -1))
+		var index: int = village.get_meta(&"variant", 0)
+		var rect: Rect2
+		if index >= 0 and index < variants.size():
+			rect = Hd2dSeaVillageGlow.screen_rect(camera, anchor, quad(variants[index]))
+		else:
+			var spot: Vector2 = camera.unproject_position(anchor)
+			rect = Rect2(spot - Vector2(18.0, 18.0), Vector2(36.0, 36.0))
+		entries.append({"id": id, "cell": cell, "rect": rect})
+	_nodes = alive
+	return entries
+
+
+func _is_visible(id: int) -> bool:
+	return true if not _has_state else _visible_ids.get(id, false)
+
+
+## 本区块（含四周边距）在原始世界坐标下是否覆盖点 point；与 Hd2dSeaChunk.ground_local 共用 orig_x 换算，
+## 解决跨区块边界村落（如 25、96 号泊位及 2.2× 远眺）在当前可见块里缺失的问题；大西洋接缝两侧无边距，不会双画。
+static func _chunk_has(chunk: Hd2dSeaChunk, point: Vector2) -> bool:
+	var orig_x: float = (
+		chunk.chunk.x * Hd2dSeaChunkSource.CHUNK_W - (chunk.core.position.x - chunk.rect.position.x)
+	)
+	return Rect2(Vector2(orig_x, chunk.rect.position.y), chunk.rect.size).has_point(point)
 
 
 func _exposure_gain() -> float:

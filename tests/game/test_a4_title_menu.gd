@@ -67,6 +67,10 @@ func test_title_menu_is_parchment_column() -> void:
 	# RC-344（RCW-0202）：换装随排版重跑（改窗口、回标题）；再排几次，“回想”仍在“结束”之前，点哪行进哪行。
 	for again: int in 3:
 		TitleMenu.dress(ui, HdMenuLayout.art, UiScale.factor / 1.5)
+	await RealInput.move(
+		get_tree(), get_viewport(), ui._gallery_button.get_global_rect().get_center()
+	)
+	assert_true(ui._gallery_button.has_focus(), "重排后鼠标悬停选中回想")
 	var gallery_at: int = ui._gallery_button.get_index()
 	assert_eq(gallery_at, ui._buttons[TitleMenu.QUIT].get_index() - 1, "重排后“回想”仍紧在“结束”之前")
 	assert_false(ui._settings_button.visible, "“设置”行收起（右上齿轮）")

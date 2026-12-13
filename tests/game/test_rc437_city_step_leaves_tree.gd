@@ -8,6 +8,15 @@ const HD2D_PORT: PackedScene = preload("res://game/scenes/hd2d/port.tscn")
 const FRAME: float = 1.0 / 60.0
 
 
+class ZoomProbe:
+	extends Hd2dCityCameraZoom
+	var frames: int = 0
+
+	func advance(_delta: float, _view: Hd2dCityView) -> bool:
+		frames += 1
+		return false
+
+
 func before_each() -> void:
 	Hd2dCityView.continuous_default = true
 	TravelInput.default_run = true
@@ -46,16 +55,15 @@ func test_process_stops_after_step_handover_removed_view_from_tree() -> void:
 	wait.call()
 	await get_tree().process_frame
 	# 与组合根 switch_stage 相同：交步的回调里离场并把舞台移出场景树。
-	var seen: Array[float] = []
+	var zoom: ZoomProbe = ZoomProbe.new()
+	view.zoom = zoom
+	var seen: Array[int] = []
 	view.controls.answered.connect(
 		func(_action: StringName, _value: int) -> void:
-			seen.append(view.menu_yield.progress)
+			seen.append(zoom.frames)
 			view.leave()
 			remove_child(stage)
 	)
-	# 让位缓动在途：_process 交步之后若继续往下走，会推进它并去取视口重新对焦。
-	view.menu_yield.target = 1.0
-	view.menu_yield.progress = 0.0
 	var event: InputEventKey = InputEventKey.new()
 	event.keycode = KEY_RIGHT
 	event.physical_keycode = KEY_RIGHT
@@ -63,10 +71,9 @@ func test_process_stops_after_step_handover_removed_view_from_tree() -> void:
 	view.controls._unhandled_input(event)
 	var frames: int = 0
 	while seen.is_empty() and frames < 60:
-		view.menu_yield.progress = 0.0
 		view._process(FRAME)
 		frames += 1
 	assert_eq(seen.size(), 1, "越过格界交了一步")
 	assert_false(view.is_inside_tree(), "交步回调里视图已被移出场景树")
-	assert_eq(view.menu_yield.progress, seen[0], "移出场景树后本帧余下的处理不再执行")
+	assert_eq(zoom.frames, seen[0], "移出场景树后本帧余下的处理不再执行")
 	stage.free()

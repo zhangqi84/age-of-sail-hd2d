@@ -17,6 +17,7 @@
 | 伙伴加入（甲） | `fleet.person_joined` | `id`、`source`（**新增** 酒馆雇用为 `pub`；剧情为 `story`） | 人物进入舰队 |
 | 港口易主 / 同盟港（乙） | `world.port_owner_changed` | `port`、`nation` 新控制国、**新增** `previous` 原控制国、**新增** `ally`（新控制国是主角现属国即为 true）、`cause`（`investment`/`diplomacy`/调用方原因） | 港口控制国变化 |
 | 报告报酬（乙） | **新增** `world.report_rewarded` | `kind`（`discovery` 收藏家报告发现物 / `chart` 制图学者测绘报告）、`site_id`（测绘为 -1）、`money` 实际入账金额、`fame` 冒险名声 | 报告完成、钱和名声入账之后 |
+| 瞭望发现（乙，现代化） | `world.lookout_notice`（已有） | `id` 发现物或港口编号、`port`（`true` 为港口、`false` 为村落） | 海上瞭望首次发现未知港口或激活村落时一次，短讯“发现村落／附近海岸发现了一处村落”或“发现港口／附近海域发现 {港名}”，海面同步刷新显现村落（DEC-SEA-VILLAGE-DISCOVERY，2026-12-13） |
 | 补给不足（乙，现代化） | `fleet.supplies_low`（**载荷改了**） | `kind`（`food`/`water`）、`days` 按当前人数与配给还够几天、`empty` 是否已耗尽 | 每种补给：剩余天数从门槛（3 天）以上降到门槛及以下时一次；耗尽时一次。原载荷 `{food, water}` 已取消（之前没有界面在用） |
 | 存档成功（乙） | `persist.saved` | `slot`、**新增** `kind`（`manual`/`auto`/`ending`/`suspend`）、**新增** `auto`（是否自动槽） | 每次写档成功；自动存档另有 `app.autosaved`（已接角标） |
 | 舰船销毁（乙，现代化） | `fleet.ship_scrapped`（**新增**） | `name` 船名（销毁前取，字符串或文本引用） | 港内、海上“人事→舰船销毁”确认并销毁一条船后一次（A2 城市 11，主导 11-18） |

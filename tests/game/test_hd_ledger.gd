@@ -192,3 +192,49 @@ func test_facility_discovery_lists_only_offer_permitted_ids() -> void:
 		await RealInput.press(self, action)
 		assert_eq(_answers.size(), 1)
 		assert_eq(_answers[0].value, 5)
+
+
+func test_hover_discovery_then_pad_moves_from_hovered_row() -> void:
+	var menu: LedgerSpec = LedgerSpec.new(LedgerSpec.DISCOVERIES, [])
+	for id: int in 3:
+		menu.options.append(MenuOption.make(id, TextRef.ui("ledger.discovery")))
+	await _open(menu)
+	await RealInput.move(get_tree(), get_viewport(), _view.rows()[1].get_global_rect().get_center())
+	assert_eq(_view.current(), 1)
+	assert_true(_answers.is_empty())
+	await _pad(JOY_BUTTON_DPAD_DOWN)
+	assert_eq(_view.current(), 2)
+	await _pad(JOY_BUTTON_A)
+	assert_eq(_answers[0].value, 2)
+
+
+func test_discovery_detail_switches_from_left_column() -> void:
+	var menu: LedgerSpec = LedgerSpec.new(LedgerSpec.DISCOVERIES, [])
+	for id: int in [23, 42]:
+		menu.options.append(MenuOption.make(id, TextRef.ui("ledger.discovery")))
+	var run: Callable = func() -> void:
+		for n: int in 2:
+			var answer: Choice = await _ui.choose(menu)
+			if answer.cancelled:
+				return
+			var detail: InfoPanelSpec = InfoPanelSpec.new()
+			detail.id = &"fleet.information.discovery"
+			detail.title = menu.options[0].label
+			detail.discovery_id = answer.value
+			menu.attach(detail, answer.value)
+			await _ui.choose(detail)
+	run.call()
+	await wait_process_frames(5)
+	await RealInput.press(self, _view.rows()[0])
+	await wait_process_frames(4)
+	var column: Node = (
+		_view.find_child("Choices", true, false).find_children("*", "VBoxContainer", true, false)[0]
+	)
+	await RealInput.press(self, column.get_child(1) as Button)
+	await wait_process_frames(4)
+	assert_eq(_answers.size(), 3)
+	if _answers.size() == 3:
+		assert_true(_answers[1].cancelled)
+		assert_eq(_answers[2].value, 42)
+	assert_eq(_view.current(), 1)
+	_ui.cancel()

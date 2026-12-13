@@ -34,7 +34,7 @@ const STAGES: Dictionary = {
 		&"confirm": ["pub_recruit_confirm", 1],
 		&"number": ["pub_recruit_card", -1, 0, 20],
 	},
-	# A3 酒-10（定稿帧 10）：根菜单停在“酒吧女侍”（行尾“每次 10 金币”），进去拍女侍菜单态。
+	# A3 酒-10（定稿帧 10）：根菜单停在“酒吧女侍”，进去拍女侍菜单态。
 	&"pub_waitress":
 	# 一个进程连拍招募与女侍（主导 11-18：别反复开窗）。同一菜单出现多次时按顺序取（值为阶段列表），
 	{&"facility.pub": ["pub_menu_waitress", 4, 4], &"pub.waitress": ["pub_waitress", -1]},

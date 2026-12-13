@@ -71,6 +71,9 @@ func _init() -> void:
 		for option: int in 2:
 			var button: Button = Button.new()
 			button.focus_mode = Control.FOCUS_ALL
+			MenuFocus.follow_pointer(
+				button, func() -> bool: return open and (host == null or not host.paused)
+			)
 			button.pressed.connect(_press.bind(group, option))
 			pair.add_child(button)
 			buttons.append(button)

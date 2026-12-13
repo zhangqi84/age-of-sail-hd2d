@@ -197,9 +197,9 @@ func test_paper_dialogue_recolors_printed_text() -> void:
 		assert_eq(color, ParchmentSkin.INK, "已印出的常态字换成深墨")
 
 
-## 主导 11-13 评审：酒吧女侍行尾“每次10金币”只留一层深墨小字（不叠浅纸签、浅字）；
+## 酒馆根菜单不再为行尾标价留宽，最长的“与航海者闲聊”也要显示完整。
 ## 主导 11-19：酒馆用标准右侧窄框，提示条留在左下角，不挪到对白框上方。
-func test_pub_note_and_hints() -> void:
+func test_pub_menu_width_and_hints() -> void:
 	get_window().size = Vector2i(1920, 1080)
 	var coordinator: GameUiCoordinator = _build()
 	if coordinator == null:
@@ -210,23 +210,17 @@ func test_pub_note_and_hints() -> void:
 	)
 	coordinator.present_facility(current)
 	var options: Array[MenuOption] = []
-	for index: int in 6:
-		var option: MenuOption = MenuOption.make(index, TextRef.ui("common.yes"))
-		if index == 4:
-			option.note = TextRef.ui("facility.leave")
-		options.append(option)
+	for command: StringName in FacilityMenuFlow.COMMANDS[&"pub"]:
+		options.append(MenuOption.make(options.size(), TextRef.ui("facility.pub.%s" % command)))
 	ui.choose(MenuSpec.make(&"facility.pub", options))
 	for frame: int in 6:
 		await get_tree().process_frame
 	coordinator.present_facility(current)
 	for frame: int in 4:
 		await get_tree().process_frame
-	var row: Button = ui._buttons[4]
-	assert_null(row.get_node_or_null(^"NoteTag"), "不叠浅纸签")
-	var note: Label = row.get_node_or_null(^"Note") as Label
-	assert_not_null(note, "行尾附注")
-	if note != null and not row.has_focus():
-		assert_eq(note.get_theme_color(&"font_color"), ParchmentSkin.INK, "深墨字")
+	assert_null(ui._buttons[4].get_node_or_null(^"NoteTag"))
+	assert_null(ui._buttons[4].get_node_or_null(^"Note"))
+	assert_almost_eq(ui._panel.size.x, 368.0, 1.0)
 	var view: FacilityView = ui.facility_view
 	var strip: Rect2 = view.key_hints.get_global_rect()
 	var dialogue: Rect2 = view.dialogue.get_global_rect()
@@ -236,6 +230,12 @@ func test_pub_note_and_hints() -> void:
 	assert_false(strip.intersects(dialogue), "不压对白框")
 	assert_false(strip.intersects(view.nameplate.get_global_rect()), "不压名牌")
 	assert_false(strip.intersects(ui._panel.get_global_rect()), "不压命令列")
+	# clip_tooltip 仅在图标、文字和两侧边距合计超出行宽时保留提示。
+	for pixels: Vector2i in SIZES:
+		get_window().size = pixels
+		await wait_process_frames(6)
+		for row: Button in ui._buttons:
+			assert_eq(row.tooltip_text, "", "%s 整行显示 %s" % [pixels, row.text])
 	ui.cancel()
 
 

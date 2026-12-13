@@ -10,7 +10,7 @@ const SHIP_CELLS: float = 0.8
 const MARK_CELLS: float = 0.8
 ## 常驻栏占的角（1920 设计值）：左上资源条与菜单钮、左下舰队栏。卡片不压它们。
 const TOP_BAR: Vector2 = Vector2(1130, 150)
-const FLEET_BAR: Vector2 = Vector2(670, 260)
+const FLEET_BAR: Vector2 = Vector2(HdFleetBar.WIDTH + 32.0, HdFleetBar.HEIGHT + 24.0)
 ## 贴着目标放不下时，离远一点再试。
 const REACH: Array[float] = [1.0, 4.0, 8.0]
 ## 靠港的问句（原文与卡片版）；登陆问句贴着旗舰放。

@@ -154,3 +154,32 @@ func test_scrolled_facility_submenu_click_answers_visible_row() -> void:
 			clicked += 1
 		assert_eq(clicked, 2, "%s：滚动后点过两次" % tag)
 		await _close(host)
+
+
+func test_pub_hover_moves_selection_and_keyboard_confirms_same_row() -> void:
+	var host: GameUi = await _host(Vector2i(1280, 720), 100, 1.0)
+	var got: Array[int] = []
+	await _open(host, got, _root_menu())
+	var sounds: Array[StringName] = []
+	host.ui_sound.connect(func(sound: StringName) -> void: sounds.append(sound))
+	for button: Button in [host._buttons[2], host._facility_back, host._buttons[4]]:
+		await RealInput.move(get_tree(), get_viewport(), button.get_global_rect().get_center())
+		assert_true(button.has_focus(), "选中条跟着鼠标到 " + button.text)
+		assert_true(got.is_empty(), "悬停不执行命令")
+	assert_eq(sounds.count(&"cursor"), 2, "两次移入命令行各响一次")
+	var point: Vector2 = host._buttons[4].get_global_rect().get_center()
+	var up: InputEventKey = InputEventKey.new()
+	up.keycode = KEY_UP
+	up.pressed = true
+	get_viewport().push_input(up)
+	await RealInput.move(get_tree(), get_viewport(), point + Vector2(2, 0))
+	assert_true(host._buttons[3].has_focus(), "轻微抖动不抢回键盘焦点")
+	await RealInput.move(get_tree(), get_viewport(), point + Vector2(12, 0))
+	assert_true(host._buttons[4].has_focus(), "行内恢复移动后重新选中")
+	var confirm: InputEventKey = InputEventKey.new()
+	confirm.keycode = KEY_ENTER
+	confirm.pressed = true
+	get_viewport().push_input(confirm)
+	await wait_process_frames(2)
+	assert_eq(got, [4] as Array[int])
+	await _close(host)

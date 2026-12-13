@@ -6,8 +6,6 @@ signal preferences_changed(values: Dictionary)
 signal quit_confirmed
 ## 地图面板是否打开（宿主注入 MapPanel.is_open）：打开时底边提示条让位，地图有自己的说明行。
 var map_open: Callable
-## 命令列展开／收起时通知舞台让位（宿主注入；舞台没有让位接口时什么都不做）。
-var menu_yield: Callable
 var ui: GameUi
 var text_box: GameTextBox
 var session: GameSession
@@ -68,7 +66,6 @@ func configure(
 	_device_scale = UiScale.detected_device()
 	var percent: int = values.get("ui_scale_percent", 100)
 	UiScale.configure(_device_scale, percent, get_viewport().get_visible_rect().size)
-	# 支持已在树中创建的宿主；初次高DPI也走同一逻辑尺寸基线。
 	for root: Node in [host._root, box._panel]:
 		UiScale.rescale_controls(root, UiScale.factor / previous)
 	ui = host
@@ -119,16 +116,21 @@ func configure(
 	overlay.info_requested.connect(_request_information)
 	overlay.sidebar_requested.connect(_request_sidebar)
 	hud = GameHud.new()
+	ui.navigation.coordinator = self
 	add_child(hud)
 	hud.set_skin(theme, resolver)
 	hud.sidebar_requested.connect(_hud_requested)
+	hud.menu_toggled.connect(
+		func(_opened: bool) -> void:
+			if is_instance_valid(view) and view is Hd2dCityView:
+				(view as Hd2dCityView).stop_path(true)
+	)
 	hud.city_menu.busy = _hud_menu_busy
 	hud.city_menu.submenu = func() -> bool:
 		return is_instance_valid(ui) and ui.active and ui._cancel and not text_box.active
 	hud.city_menu.back = ui.cancel
 	hud.city_menu.covered = func() -> bool:
 		return is_instance_valid(ui) and CityMenu.screen_open(ui)
-	hud.menu_toggled.connect(_menu_toggled)
 	hud.gear = func() -> Control: return preference_button
 	ui.device_changed.connect(hud.set_device)
 	ui.device_changed.connect(_facility_device)
@@ -286,6 +288,8 @@ func attach_view(current: Node, phase: int) -> void:
 		_pause_travel(true)  # RC-384：面板开着时换上的新舞台也不接输入
 	overlay.set_info_available(hud == null and phase in [GameFlow.Phase.SEA, GameFlow.Phase.PORT])
 	if hud != null:
+		if current is Hd2dCityView and (current as Hd2dCityView).controls != null:
+			(current as Hd2dCityView).controls.move_blocked = hud.city_menu.blocks_city_move
 		hud.set_phase(phase)
 		_apply_preference_gear(phase == GameFlow.Phase.SEA or ui.menu_id == &"app.title")
 		_layout_preferences()
@@ -348,17 +352,12 @@ func _relabel() -> void:
 
 
 ## 港内入口按钮的输入让位：菜单、文字框或模态面板在场时，右键与 Esc 交给它们逐级返回。
-func _menu_toggled(open: bool) -> void:
-	if menu_yield.is_valid():
-		menu_yield.call(open)
-
-
-func _hud_menu_busy() -> bool:
+func _hud_menu_busy(ignore_menu: bool = false) -> bool:
 	# 宿主可能先于本节点释放（退出、测试里先释放菜单宿主），偏好面板等挂在它下面，一并失效。
 	if not is_instance_valid(ui):
 		return true
 	return (
-		ui.active
+		(ui.active and not ignore_menu)
 		or text_box.active
 		or preferences_panel.visible
 		or help_panel.visible
@@ -413,7 +412,8 @@ func on_event(event: GameEvent) -> void:
 	overlay.on_event(event)
 	if event.type == &"world.port_renamed":
 		_update_port_title()
-	# RC-444：海战事件（一回合几十个，海上 HUD 此时不显示）同 tick 事件一样合到下一帧只刷一次。
+	if event.type in [&"city.moved", &"city.idle"]:
+		return
 	_hud_stale = event.type in GameHud.TICK_EVENTS or String(event.type).begins_with("combat.")
 	if not _hud_stale:
 		_update_hud()
@@ -423,7 +423,6 @@ func _apply_preference_gear(gear: bool) -> void:
 	if preference_gear == null:
 		return
 	preference_gear.set_title(gear, ui.label(TextRef.ui("preferences.open")))
-	# 齿轮在所有菜单的上下循环末尾（不抢默认焦点）；海战时方向键留给指令面板。
 	ui.title_extra = preference_button if not preference_gear.battle else null
 	_layout_preferences()
 

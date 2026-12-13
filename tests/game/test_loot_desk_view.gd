@@ -240,3 +240,16 @@ func test_rc420_capture_click_survives_scale_announce() -> void:
 	assert_eq(answers.size(), 1, "按着时来的倍率通知不吞点击")
 	if answers.size() == 1:
 		assert_eq(answers[0].value, LootDeskSpec.CAPTURE)
+
+
+func test_hover_previews_cargo_without_loading() -> void:
+	var desk: LootDeskSpec = _desk(&"cargo")
+	var answers: Array[Choice] = await _open(desk)
+	host.loot_desk._pick_ship(2)
+	await wait_process_frames(3)
+	var row: Button = _found("Pool2") as Button
+	await RealInput.move(get_tree(), get_viewport(), row.get_global_rect().get_center())
+	assert_eq(desk.selected, 2)
+	assert_eq(desk.quantity, 12)
+	assert_true(answers.is_empty())
+	assert_same(_found("Pool2"), row)

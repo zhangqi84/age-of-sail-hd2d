@@ -75,10 +75,12 @@ var _confirm_pending: Button
 var _rivet_up: FacilityScrollHint
 var _rivet_down: FacilityScrollHint
 var _frame_scroll: FrameScrollController
+@onready var navigation: MenuNavigation = MenuNavigation.new()
 
 
 func _ready() -> void:
 	layer = 10
+	add_child(navigation)
 	GameInputActions.register()
 	_root = Control.new()
 	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -179,11 +181,8 @@ func _button(
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button.disabled = not enabled
 	button.focus_entered.connect(func() -> void: ui_sound.emit(&"cursor"))
-	button.mouse_entered.connect(
-		func() -> void:
-			if active and not button.disabled:
-				ui_sound.emit(&"cursor")
-	)
+	if is_instance_valid(_table_panel) or _kind == &"pick":
+		MenuFocus.follow_pointer(button)
 	UiScale.touch_minimum(button)
 	if callback.is_valid():
 		button.pressed.connect(callback)
@@ -200,6 +199,8 @@ func _finish_build() -> void:
 		back.text = label(TextRef.ui("common.back"))
 		UiScale.touch_minimum(back)
 		back.pressed.connect(cancel)
+		if not _scroll_allowed() and _kind in [&"menu", &"pick"]:
+			MenuFocus.follow_pointer(back)
 		_list.add_child(back)
 		if (
 			facility_view.visible
@@ -437,7 +438,7 @@ func submit(choice: Choice) -> void:
 		return
 	ui_sound.emit(&"cancel" if choice.cancelled else &"confirm")
 	if not choice.cancelled:
-		HdNumberGhost.capture(self)
+		HdNumberGhost.capture(self, choice.value)
 	active = false
 	_panel.hide()
 	SeaSubPanel.leaf_closed(self)  # RC-337
@@ -473,6 +474,8 @@ func _right_click_back(event: InputEvent) -> bool:
 func _input(event: InputEvent) -> void:
 	_track_device(event)
 	if _mapped_menu_key(event):
+		# 映射键在转发整行事件前就被消费，静止鼠标不能立刻抢回焦点。
+		_frame_scroll.hold_hover()
 		get_viewport().set_input_as_handled()
 		return
 	if _facility_touch(event):

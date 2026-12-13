@@ -341,6 +341,7 @@ func _rebuild() -> void:
 		# 选中由下垫的金底表示，不要主题里菜单行的选中条和三角。
 		for state: StringName in [&"normal", &"hover", &"pressed", &"focus", &"hover_pressed"]:
 			cell.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+		MenuFocus.follow_pointer(cell)
 		cell.focus_entered.connect(_select.bind(index))
 		cell.gui_input.connect(_cell_input.bind(cell))
 		cell.pressed.connect(_cell_pressed.bind(cell))
@@ -793,6 +794,7 @@ func _label(alignment: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT) -> Label
 func _button(callback: Callable) -> Button:
 	var button: Button = Button.new()
 	button.clip_text = true
+	MenuFocus.follow_pointer(button)
 	button.pressed.connect(callback)
 	add_child(button)
 	return button

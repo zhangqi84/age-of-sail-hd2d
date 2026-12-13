@@ -22,7 +22,7 @@
 - macOS 签名（改名后最后一步）：
   - 候选包（默认）：临时签名重签，并核对主程序与签名清单和 dist 的 MANIFEST 一致（make_dist 已先签过，结果逐字节相同）。
   - 正式版（--sign-identity，用户 12-09 定用本人的 Developer ID）：hardened runtime、时间戳、installer/entitlements.plist
-    （最小集为空，逐项理由见文件内），包内代码逐个签再签外层，DMG 也签；DMG 里的 MANIFEST 按签名后内容重写。
+    （最小集为空，逐项理由见文件内），包内代码逐个签再签外层，DMG 也签；签名后的 MANIFEST 另写进 installers-work/dmg/MANIFEST.txt。
   - 公证（--notary-profile）：notarytool submit --wait → stapler staple/validate → spctl 验收。凭据由用户本人
     notarytool store-credentials 存进钥匙串，脚本不碰账号密码。正式出包前不上传（用户 12-09）。
 """
@@ -68,47 +68,25 @@ WIN_TEXTS = [
 ZIP_STORED_NAMES = {"art.pck", "audio.pck"}
 MANIFEST_ROW = re.compile(r"^\s*(\d+)\s{2}([0-9a-f]{64}|-)\s{2}(.+)$")
 
-# DMG 里的名字 ← dist/macos 里的名字。窗口里直接看得见的四样，其余收进“更多说明”。
-OPEN_NOTE = "打开说明.txt"
-DMG_TOP = {
-    OPEN_NOTE: "how-to-open.txt",
-    "说明.txt": "README.txt",
-    "已知问题.txt": "known-issues.txt",
-}
-DMG_MORE_DIR = "更多说明"
-DMG_MORE = {
-    "說明（繁體）.txt": "README.zh_hant.txt",
-    "已知問題（繁體）.txt": "known-issues.zh_hant.txt",
-    "MANIFEST.txt": "MANIFEST.txt",
-    "licenses": "licenses",
-}
-
-# DMG 窗口版式（点，1x）：背景图同尺寸，@2x 另出一张，合成多分辨率 TIFF。
-# 大标题上方在示意图的留白之外再多留 TOP_INSET（主导 12-09 嫌实拍贴顶）；12-09 实测本机访达标题栏不压内容，
-# 当时贴顶是左上角的隐藏项把视图撑开所致（见 HIDDEN_POS）。
+# DMG 窗口版式（点，1x）：只放“应用图标 + 应用程序文件夹”两项，拖拽即可安装；背景图同尺寸，@2x 另出一张，合成多分辨率 TIFF。
+# 大标题上方留 TOP_INSET，避免与访达标题栏显得贴顶；隐藏项收纳在窗口内右下角，防止显示隐藏文件时撑开滚动条。
 TOP_INSET = 12
-WINDOW = (640, 500 + TOP_INSET)
+WINDOW = (640, 348 + TOP_INSET)
 WINDOW_ORIGIN = (200, 120)
 ICON_SIZE = 96
 TEXT_SIZE = 13
 ICON_POS = {
-    APP_NAME: (170, 170 + TOP_INSET),
-    APPLICATIONS_LINK: (470, 170 + TOP_INSET),
-    OPEN_NOTE: (110, 382 + TOP_INSET),
-    "说明.txt": (250, 382 + TOP_INSET),
-    "已知问题.txt": (390, 382 + TOP_INSET),
-    DMG_MORE_DIR: (530, 382 + TOP_INSET),
+    APP_NAME: (175, 192 + TOP_INSET),
+    APPLICATIONS_LINK: (465, 192 + TOP_INSET),
 }
-# 隐藏项只在打开“显示隐藏文件”的机器上可见：叠放在窗口内、提示行右侧空白处，不越出窗口，不带出滚动条（主导 12-09）。
+# 隐藏项只在打开“显示隐藏文件”的机器上可见：叠放在窗口内右下角空白处，不越出窗口，不带出滚动条。
 HIDDEN_POS = {
-    ".background": (500, 280 + TOP_INSET),
-    ".VolumeIcon.icns": (500, 280 + TOP_INSET),
+    ".background": (560, 276),
+    ".VolumeIcon.icns": (560, 276),
 }
 TITLE_FONT = "content/fonts/hd_serif/nk2_han_serif_sc_bold.otf"
-BODY_FONT = "content/fonts/hd_serif/nk2_han_serif_sc_medium.otf"
 BACKGROUND_ART = "content/art/shared/title/1920/menu.webp"
 LINE_DRAG = "把游戏拖到“应用程序”文件夹即可安装"
-LINE_FIRST = "首次打开前，请先读《打开说明》"
 
 # Windows 服务器（ssh 别名 win，与 rgut 相同）。
 REMOTE_ROOT = "D:/nk2-run/installer"
@@ -245,7 +223,7 @@ def build_zip(plan: Plan) -> Path:
 
 
 def make_background(repo: Path, folder: Path) -> list[Path]:
-    """背景图：浅羊皮纸底（访达图标文字是黑色，底色必须浅），淡淡叠一层标题油画，中间画拖拽箭头，两行提示。"""
+    """背景图：浅羊皮纸底（访达图标文字是黑色，底色必须浅），淡淡叠一层标题油画，一行提示与拖拽箭头。"""
     from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
     folder.mkdir(parents=True, exist_ok=True)
@@ -272,27 +250,16 @@ def make_background(repo: Path, folder: Path) -> list[Path]:
         draw = ImageDraw.Draw(base)
         ink = (74, 50, 28)
         title = ImageFont.truetype(str(repo / TITLE_FONT), 22 * scale)
-        body = ImageFont.truetype(str(repo / BODY_FONT), 16 * scale)
-        _centered(draw, LINE_DRAG, title, width // 2, (44 + TOP_INSET) * scale, ink)
-        _centered(
-            draw, LINE_FIRST, body, width // 2, (290 + TOP_INSET) * scale, (128, 40, 24)
-        )
+        _centered(draw, LINE_DRAG, title, width // 2, (48 + TOP_INSET) * scale, ink)
         # 箭头：应用图标与“应用程序”替身之间，图标中心高度。
         y = ICON_POS[APP_NAME][1] * scale
-        x0 = (ICON_POS[APP_NAME][0] + 70) * scale
-        x1 = (ICON_POS[APPLICATIONS_LINK][0] - 70) * scale
+        x0 = (ICON_POS[APP_NAME][0] + 74) * scale
+        x1 = (ICON_POS[APPLICATIONS_LINK][0] - 74) * scale
         head = 16 * scale
         draw.line([(x0, y), (x1 - head, y)], fill=ink, width=6 * scale)
         draw.polygon(
             [(x1, y), (x1 - head * 1.4, y - head), (x1 - head * 1.4, y + head)],
             fill=ink,
-        )
-        # 第二行文件上方一条细分隔线。
-        line_y = (312 + TOP_INSET) * scale
-        draw.line(
-            [(60 * scale, line_y), (width - 60 * scale, line_y)],
-            fill=(176, 150, 110),
-            width=scale,
         )
         path = folder / name
         base.save(path, optimize=True)
@@ -328,7 +295,7 @@ def stage_macos(
     icon: Path | None,
     link_applications: bool = True,
 ) -> Path:
-    """DMG 暂存目录：改名后的应用、“应用程序”替身、看得见的三份说明、“更多说明”子文件夹、隐藏的背景与卷图标。"""
+    """DMG 暂存目录：只放改名后的应用、“应用程序”替身，以及隐藏的背景与卷图标。"""
     app = dist_macos / SOURCE_APP
     if not app.is_dir():
         sys.exit(f"缺 {app}，先跑 make_dist.py")
@@ -339,14 +306,6 @@ def stage_macos(
     # hdiutil -srcfolder 会顺着符号链接把整个 /Applications 拷进镜像：出件时改为挂载后再建（link_applications=False）。
     if link_applications:
         (stage / APPLICATIONS_LINK).symlink_to("/Applications")
-    for shown, source in DMG_TOP.items():
-        if not (dist_macos / source).exists():
-            sys.exit(f"缺 {dist_macos / source}")
-        clone(dist_macos / source, stage / shown)
-    for shown, source in DMG_MORE.items():
-        if not (dist_macos / source).exists():
-            sys.exit(f"缺 {dist_macos / source}")
-        clone(dist_macos / source, stage / DMG_MORE_DIR / shown)
     if background is not None:
         (stage / ".background").mkdir()
         shutil.copyfile(background, stage / ".background" / "background.tiff")
@@ -502,7 +461,7 @@ def check_dmg_manifest(stage: Path, plan: Plan) -> None:
 
 
 def rewrite_dmg_manifest(stage: Path, plan: Plan) -> Path:
-    """Developer ID 签名带时间戳，每签一次都不同：DMG 里的 MANIFEST 按签名后的实际内容重写（platform: macos-dmg）。"""
+    """Developer ID 签名带时间戳，每签一次都不同：把签名后的应用清单写到工作目录（platform: macos-dmg），不污染 DMG 窗口。"""
     head, _ = read_manifest(plan.dist / "macos")
     rows = []
     total = 0
@@ -520,7 +479,8 @@ def rewrite_dmg_manifest(stage: Path, plan: Plan) -> Path:
         + "\n".join(rows)
         + f"\n合计 {len(rows)} 个文件，{total} 字节\n"
     )
-    target = stage / DMG_MORE_DIR / "MANIFEST.txt"
+    target = plan.work / "dmg" / "MANIFEST.txt"
+    target.parent.mkdir(parents=True, exist_ok=True)
     target.unlink(missing_ok=True)
     target.write_bytes(b"\xef\xbb\xbf" + text.replace("\n", "\r\n").encode("utf-8"))
     return target

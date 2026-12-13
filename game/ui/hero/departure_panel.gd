@@ -394,6 +394,7 @@ func _button(callback: Callable) -> Button:
 	var button: Button = Button.new()
 	button.theme_type_variation = &"HdFramedButton"
 	button.clip_text = true
+	MenuFocus.follow_pointer(button)
 	button.pressed.connect(callback)
 	add_child(button)
 	return button

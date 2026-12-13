@@ -240,7 +240,7 @@ func test_ratio_parent_continues_after_normal_child_and_stops_for_owner_change()
 	assert_eq(interrupted.kind, FlowResult.Kind.LOAD_REQUESTED)
 
 
-## ACC-M05-CITY：前置守卫经服务注入，拒绝时不调用菜单或沿保留方向移动。
+## ACC-M05-CITY：前置守卫经服务注入，拒绝时不调用菜单；放行后菜单正常返回仍留在原地不自动走步。
 func test_side_menu_guard_blocks_before_handler_and_rebind_clears_policy() -> void:
 	var session: GameSession = session_for(
 		[
@@ -277,7 +277,7 @@ func test_side_menu_guard_blocks_before_handler_and_rebind_clears_policy() -> vo
 	input.bind_context(session.ctx)
 	await service.run_walk(session.ctx, 0)
 	assert_eq(calls.size(), 1)
-	assert_eq(service.get_walk_state().position(), Vector2i(33, 31))
+	assert_eq(service.get_walk_state().position(), Vector2i(32, 31))
 	service.set_side_menu(1, handler, guard)
 	service.set_side_menu(1, Callable())
 	assert_false(service._side_menus.has(1))

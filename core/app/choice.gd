@@ -8,6 +8,8 @@ var wait_units: int = 0
 ## RC-447：界面“返回标题画面”确认后交的回答，只有不认取消的菜单（村落、陆地登陆）认它，直接回标题。
 ## 玩家的取消键不会产生它。
 var leave_title: bool = false
+## 点击可见父栏时，子层仍按取消处理。只在本次退层期间用于回到原选择器。
+var return_menu: StringName
 
 
 static func answer(selected: int = 0, waits: int = 0) -> Choice:

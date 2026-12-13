@@ -73,8 +73,7 @@ var harbor: Hd2dCityHarbor
 var signs: Node3D
 ## A2 视图侧（悬停命中、名签挂点、指引标、落点圈）；Hd2dCityWayfinding.active() 为假（开关关）时为空。
 var wayfinding: Hd2dCityWayfinding
-## A2“菜单让位”：开命令列时主角让到画面左 1/4（set_menu_yield）；王宫区镜头拉远（RC-457，用户 2026-12-05 批准）。
-var menu_yield: Hd2dCityMenuYield = Hd2dCityMenuYield.new()
+## 王宫区镜头拉远（RC-457），菜单开关不改变取景。
 var zoom: Hd2dCityCameraZoom = Hd2dCityCameraZoom.new()
 ## 搭几何时给开窗算牌板范围的挂牌（Hd2dCitySigns.bind_to）；几何在后台线程搭，要一直保住。
 var _slot_maker: Hd2dCitySigns
@@ -349,7 +348,7 @@ func _process(delta: float) -> void:
 	if wayfinding != null:
 		var idle: bool = _active and controls != null and not controls.paused
 		wayfinding.update(get_viewport().get_mouse_position(), idle, idle and controls.waiting)
-	if zoom.advance(delta, self, menu_yield.advance(delta)):
+	if zoom.advance(delta, self):
 		_refocus()
 	if harbor != null and geometry != null:
 		harbor.advance(delta)
@@ -573,11 +572,6 @@ func _step_finished(target: Vector3) -> void:
 	animation_finished.emit()
 
 
-## A2：港内命令列开、关时镜头让位（主角到画面左 1/4，地图边夹住时挪到极限），SECONDS 秒缓动。
-func set_menu_yield(on: bool) -> void:
-	menu_yield.target = 1.0 if on else 0.0
-
-
 func _refocus() -> void:
 	if hero != null and stage != null:
 		_focus(hero.position)
@@ -585,11 +579,11 @@ func _refocus() -> void:
 
 ## 镜头跟随主角，并把主角的屏幕位置交给城市盒体的遮挡半透明与移轴焦带（E6：焦带对准主角身体所在行）。
 func _focus(point: Vector3) -> void:
-	# 取景避让界面（hd2d.md §6）：顶栏、右侧命令列占去的像素不算在主角的安全框里。
+	# 取景避让界面（hd2d.md §6）：常驻栏占去的像素不算在主角的安全框里。
 	stage.rig.insets = Hd2dCameraRig.insets_from(
-		GameHud.reserved_rects(), get_viewport().get_visible_rect().size
+		GameHud.reserved_rects(true), get_viewport().get_visible_rect().size
 	)
-	stage.focus_on(point - Vector3(0, 0, CAMERA_LEAD_M) + menu_yield.offset(stage.rig))
+	stage.focus_on(point - Vector3(0, 0, CAMERA_LEAD_M + zoom.lead))
 	var camera: Camera3D = stage.camera()
 	var size: Vector2 = get_viewport().get_visible_rect().size
 	var body: Vector3 = point + Vector3(0, FADE_CENTER_HEIGHT, 0)
@@ -743,6 +737,8 @@ func request_input() -> CityCommand:
 			return result
 		if answer[0] not in [&"move", &"cancel", &"side_menu", &"return_title", &"idle"]:
 			continue
+		if answer[0] == &"side_menu":
+			stop_path(true)
 		result.cancelled = answer[0] == &"cancel"
 		result.action = answer[0]
 		result.value = answer[1]
@@ -765,6 +761,8 @@ func _continuous_input(result: CityCommand, owner: FlowContext) -> CityCommand:
 			return result
 		if answer[0] not in [&"move", &"cancel", &"side_menu", &"return_title", &"idle"]:
 			continue
+		if answer[0] == &"side_menu":
+			stop_path(true)
 		result.cancelled = answer[0] == &"cancel"
 		result.action = answer[0]
 		result.value = answer[1]
@@ -856,6 +854,7 @@ func _not_passable(cell: Vector2i) -> bool:
 ## #326：港内侧栏（键位 / * + = 与按钮列）→ TravelInput 提交 side_menu（MENU26..29）。
 func request_sidebar(action: StringName) -> void:
 	if _active and controls != null and not controls.paused:
+		stop_path(true)
 		controls.action_pressed(action)
 
 
@@ -905,11 +904,13 @@ func _target(point: Vector2) -> void:
 		controls.answered.emit(&"move", direction)
 
 
-func stop_path() -> void:
+func stop_path(release: bool = false) -> void:
 	_goal = Vector2i(-1, -1)
 	walker.follower.clear()
 	if controls != null:
 		controls.stop_path()
+		if release:
+			controls.release_held()
 
 
 ## 点选寻路能走的格（RC-042）：地形可走、不是别的设施门格，且不在人物的占格里（终点格与所点人物自己的占格除外）。

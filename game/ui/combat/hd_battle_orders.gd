@@ -71,6 +71,9 @@ func _init() -> void:
 		parts[2].size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		parts[2].horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		cells.append_array(parts)
+		MenuFocus.follow_pointer(
+			row, func() -> bool: return open and waiting and (host == null or not host.paused)
+		)
 		row.focus_entered.connect(_tint.bind(index))
 		row.focus_exited.connect(_tint.bind(index))
 		row.mouse_entered.connect(_tint.bind(index))
@@ -81,6 +84,9 @@ func _init() -> void:
 	done_button = Button.new()
 	back_button = Button.new()
 	for button: Button in [done_button, back_button]:
+		MenuFocus.follow_pointer(
+			button, func() -> bool: return open and waiting and (host == null or not host.paused)
+		)
 		button.focus_mode = Control.FOCUS_ALL
 		column.add_child(button)
 	done_button.pressed.connect(_emit.bind(DONE))

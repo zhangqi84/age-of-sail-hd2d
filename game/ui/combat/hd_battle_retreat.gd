@@ -85,6 +85,9 @@ func _init() -> void:
 	yes_button = Button.new()
 	no_button = Button.new()
 	for button: Button in [yes_button, no_button]:
+		MenuFocus.follow_pointer(
+			button, func() -> bool: return asking and (host == null or not host.paused)
+		)
 		button.focus_mode = Control.FOCUS_ALL
 		row.add_child(button)
 	yes_button.pressed.connect(_answer.bind(true))

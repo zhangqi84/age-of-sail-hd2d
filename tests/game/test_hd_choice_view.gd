@@ -217,3 +217,19 @@ func test_equipment_unit_price_follows_option_value() -> void:
 	assert_eq((labels[-1] as Label).text, "697")
 	assert_true(await click_control(view.rows()[0]))
 	assert_eq(answers[0].value, 3)
+
+
+func test_hover_selects_list_rows_and_short_answers() -> void:
+	for id: StringName in [&"sea.attack.target", &"dynamic.script.key"]:
+		var menu: MenuSpec = _menu(id, 2)
+		menu.context["script_choice"] = id == &"dynamic.script.key"
+		await _show(menu)
+		var second: Button = view.rows()[1]
+		await RealInput.move(get_tree(), get_viewport(), second.get_global_rect().get_center())
+		assert_true(second.has_focus(), str(id))
+		assert_eq(view.current(), 1, str(id))
+		if second is HdListRow:
+			assert_true((second as HdListRow).selected)
+			assert_false((view.rows()[0] as HdListRow).selected)
+		await _press(&"app_confirm")
+		assert_eq(answers[-1].value, 1)

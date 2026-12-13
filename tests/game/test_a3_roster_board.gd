@@ -121,7 +121,7 @@ func test_person_stage_keeps_ship_column_with_choice() -> void:
 	assert_not_null(parent, "选人时选船一栏照原样留着")
 	var chosen: HdListRow = parent.find_child("Row1", true, false) as HdListRow
 	assert_true(chosen.selected, "刚选的船金底")
-	assert_eq(board.rows().size(), 3, "只有选人一栏可选")
+	assert_eq(board.rows().size(), 3, "键盘焦点只在选人一栏")
 	assert_string_contains(board.ask_text(), "白鸥号")
 	assert_not_null(board.rows()[1].find_child("Tag", true, false), "现任纸签")
 	assert_null(board.rows()[0].find_child("Tag", true, false), "没职务不挂签")
@@ -236,3 +236,28 @@ func test_rc420_row_click_survives_scale_announce() -> void:
 	if not answer.is_empty():
 		var choice: Choice = answer[0]
 		assert_eq(choice.value, 7)
+
+
+func test_person_can_switch_ship_then_change_personnel_command() -> void:
+	var ships: RosterPickSpec = _ships()
+	var got: Array[int] = []
+	var run: Callable = func() -> void:
+		for n: int in 2:
+			var people: Choice = await host.choose(_people(ships))
+			assert_true(people.cancelled)
+			var ship: Choice = await host.choose(ships)
+			if ship.cancelled:
+				break
+			got.append(ship.value)
+		var action: Choice = await host.choose(ships.side)
+		got.append(action.value)
+	run.call()
+	await wait_process_frames(4)
+	var board: RosterBoard = A3Screens.of(host).roster
+	await RealInput.press(self, board.get_node("Parent").find_child("Row2", true, false) as Button)
+	await wait_process_frames(4)
+	assert_eq(got, [2002])
+	await RealInput.press(self, board.get_node("Side").find_child("Side1", true, false) as Button)
+	await wait_process_frames(4)
+	assert_eq(got, [2002, 1])
+	assert_false(host.active)

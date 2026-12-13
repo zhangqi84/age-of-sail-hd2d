@@ -1,13 +1,13 @@
 # 需求：REQ-M13-PRESENT   验收：ACC-M13-PRESENT
-# 出处：docs/art/hd2d-sea.md §2（视窗随规则的 sea_origin 移动）；MOD-13:EFFECTIVE:R04（CA9 镜头 0..10）；
-# 审计 HD2D-26、APP-16。镜头对准规则视窗中心：旗舰在视窗相对 11 格处时镜头正对旗舰，
-# 视窗按海上移動值留边距跟随时，镜头随视窗偏离旗舰，偏移平滑靠过去。
+# 出处：审计 HD2D-26、APP-16；2026-12-13 现代改进（DEC-MODERNIZE）：海上表现镜头解耦原版 24×24
+# 逻辑视窗与 scroll_range 死区，无论 sea_origin 相对旗舰偏多少格，镜头始终持续居中对准旗舰；
+# 仅在显式关闭 centered 时保留旧式视窗中心跟随。
 extends GutTest
 
 const HD2D_SEA: PackedScene = preload("res://game/scenes/hd2d/sea.tscn")
 
 
-func test_camera_follows_rule_window_center() -> void:
+func test_camera_stays_centered_on_flagship_when_origin_shifts() -> void:
 	var data: GameData = GameData.load_from(SyntheticData.write_package())
 	var session: GameSession = GameSession.new(
 		data, ScriptedInteraction.new([], fail_test), EventBus.new()
@@ -25,14 +25,17 @@ func test_camera_follows_rule_window_center() -> void:
 	view.idle_steps = false
 	view.enter(session.ctx.state)
 	assert_eq(view.stage.rig.focus, view.player.position, "旗舰在视窗中心时镜头正对旗舰")
-	# 边距留出一格：视窗比旗舰偏东一格，镜头随视窗中心偏东。
+	# 逻辑视窗偏离旗舰（模拟原版 scroll_range=5 死区或分段边），表现镜头仍持续对准旗舰。
 	world.sea_origin = Vector2i(4, 2)
 	view.refresh()
 	await _settle()
-	var expected: Vector3 = view.player.position + Vector3(view.cell_size, 0.0, 0.0)
-	assert_almost_eq(view.stage.rig.focus.x, expected.x, 1e-4, "镜头对准视窗中心")
-	assert_almost_eq(view.stage.rig.focus.z, expected.z, 1e-4)
-	# 视窗挪回旗舰处，镜头回到旗舰。
+	assert_almost_eq(view.stage.rig.focus.x, view.player.position.x, 1e-4, "原点东偏时镜头仍居中对准旗舰")
+	assert_almost_eq(view.stage.rig.focus.z, view.player.position.z, 1e-4)
+	world.sea_origin = Vector2i(3, 8)
+	view.refresh()
+	await _settle()
+	assert_almost_eq(view.stage.rig.focus.x, view.player.position.x, 1e-4, "原点南偏时镜头仍居中对准旗舰")
+	assert_almost_eq(view.stage.rig.focus.z, view.player.position.z, 1e-4)
 	world.sea_origin = Vector2i(3, 2)
 	view.refresh()
 	await _settle()

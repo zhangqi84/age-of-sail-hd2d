@@ -60,6 +60,9 @@ func _init() -> void:
 	column.add_child(spacer)
 	back_button = Button.new()
 	back_button.focus_mode = Control.FOCUS_ALL
+	MenuFocus.follow_pointer(
+		back_button, func() -> bool: return open and (host == null or not host.paused)
+	)
 	back_button.pressed.connect(_emit.bind(BACK))
 	column.add_child(back_button)
 	title = Label.new()
@@ -180,6 +183,7 @@ func _row(index: int, entry: Dictionary) -> Button:
 		cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		line.add_child(cell)
 	(line.get_child(1) as Label).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	MenuFocus.follow_pointer(row, func() -> bool: return open and (host == null or not host.paused))
 	row.focus_entered.connect(_tint.bind(row))
 	row.focus_exited.connect(_tint.bind(row))
 	row.mouse_entered.connect(_tint.bind(row))

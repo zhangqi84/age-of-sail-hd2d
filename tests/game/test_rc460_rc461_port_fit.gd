@@ -190,7 +190,9 @@ func test_action_bar_relayouts_on_scale_change() -> void:
 				assert_true(
 					paper_rect.encloses(button.get_global_rect()), "%s：%s 在纸框里" % [tag, name]
 				)
-		assert_true(bag._cards[1].disabled, "%s：仍是动作步骤（只留选中那张）" % tag)
+		assert_eq(bag._slot, 0, "%s：改倍率不换当前道具" % tag)
+		assert_eq(bag._cards[1].focus_mode, Control.FOCUS_NONE, "%s：键盘仍停在动作栏" % tag)
+		assert_false(bag._cards[1].disabled, "%s：其他道具仍可点选" % tag)
 		host.release_for_quit()
 		await wait_process_frames(2)
 

@@ -124,46 +124,53 @@ static func _goods(ctx: FlowContext) -> FlowResult:
 	if entries.is_empty():
 		return FlowResult.make()
 	menu.title = InformationText.menu(OFFSETS[5])
-	var answer: Choice = await ctx.ui.choose(menu)
-	if not _owns(ctx, owner, services, clock):
-		return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
-	if (
-		answer.cancelled
-		or not entries.any(func(entry: MenuOption) -> bool: return entry.value == answer.value)
-	):
-		return FlowResult.make()
-	var definition: GoodsDef = ctx.data.goods(answer.value)
-	var port_id: int = InformationAdviceProjection.best_port(
-		owner, ctx.data, services.economy, answer.value
-	)
-	var port: PortLocation = LookoutFlow.find_port(owner, port_id)
-	if definition == null or port == null:
-		return FlowResult.make()
-	for speaker: Dictionary in InformationAdviceProjection.speakers(owner):
-		var person_id: int = speaker["person_id"]
-		var message_id: int = speaker["message_id"]
-		var person: Person = owner.person(person_id)
-		var args: Array = [definition.name]
-		if message_id != 850:
-			args.append(
-				(
-					port.custom_name
-					if not port.custom_name.is_empty()
-					else TextRef.of(StringName(port.name_text_id))
-				)
-			)
-		var spec: InfoPanelSpec = InfoPanelSpec.new()
-		spec.id = &"fleet.information.advice"
-		spec.title = InformationText.person_name(person)
-		spec.person = person
-		menu.attach(spec, answer.value)
-		spec.fields.append(
-			InformationText.row(&"advice", InformationText.message(message_id, args))
-		)
-		await ctx.ui.choose(spec)
+	while _owns(ctx, owner, services, clock):
+		var answer: Choice = await ctx.ui.choose(menu)
 		if not _owns(ctx, owner, services, clock):
 			return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
-	return FlowResult.make()
+		if (
+			answer.cancelled
+			or not entries.any(func(entry: MenuOption) -> bool: return entry.value == answer.value)
+		):
+			return FlowResult.make()
+		var definition: GoodsDef = ctx.data.goods(answer.value)
+		var port_id: int = InformationAdviceProjection.best_port(
+			owner, ctx.data, services.economy, answer.value
+		)
+		var port: PortLocation = LookoutFlow.find_port(owner, port_id)
+		if definition == null or port == null:
+			return FlowResult.make()
+		var again: bool = false
+		for speaker: Dictionary in InformationAdviceProjection.speakers(owner):
+			var person_id: int = speaker["person_id"]
+			var message_id: int = speaker["message_id"]
+			var person: Person = owner.person(person_id)
+			var args: Array = [definition.name]
+			if message_id != 850:
+				args.append(
+					(
+						port.custom_name
+						if not port.custom_name.is_empty()
+						else TextRef.of(StringName(port.name_text_id))
+					)
+				)
+			var spec: InfoPanelSpec = InfoPanelSpec.new()
+			spec.id = &"fleet.information.advice"
+			spec.title = InformationText.person_name(person)
+			spec.person = person
+			menu.attach(spec, answer.value)
+			spec.fields.append(
+				InformationText.row(&"advice", InformationText.message(message_id, args))
+			)
+			var page: Choice = await ctx.ui.choose(spec)
+			if page.cancelled and page.return_menu == menu.id:
+				again = true
+				break
+			if not _owns(ctx, owner, services, clock):
+				return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
+		if not again:
+			return FlowResult.make()
+	return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
 
 
 static func _discoveries(ctx: FlowContext) -> FlowResult:

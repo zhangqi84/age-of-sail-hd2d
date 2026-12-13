@@ -39,3 +39,16 @@ func test_tick_events_still_coalesce_and_other_events_still_refresh_at_once() ->
 	assert_eq(HudStatus.updates - before, 2, "其他事件照旧立刻刷新")
 	coordinator._process(0)
 	assert_eq(HudStatus.updates - before, 2, "立刻刷过的不再补刷")
+
+
+func test_city_step_and_idle_events_skip_hud_refresh() -> void:
+	coordinator._process(0)
+	var before: int = HudStatus.updates
+	for _i: int in 20:
+		_send(&"city.moved")
+		_send(&"city.idle")
+	assert_eq(HudStatus.updates - before, 0, "城内移动与空闲不触发同步 HUD 刷新")
+	coordinator._process(0)
+	assert_eq(HudStatus.updates - before, 0, "下一帧也不额外重刷")
+	_send(&"city.entered")
+	assert_eq(HudStatus.updates - before, 1, "进城事件仍立刻刷新 HUD")

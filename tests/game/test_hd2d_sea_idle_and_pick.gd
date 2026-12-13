@@ -93,23 +93,19 @@ func test_click_sea_opens_destination_and_selects_cell() -> void:
 	var choice: Choice = await view.pick_on_map(spec)
 	assert_false(choice.cancelled)
 	assert_eq(choice.value, 26, "选点直接落在点过的格")
-	# 选框（origin 起 23×23）外的格：按点击方向收到选框边上那一格，照样进任意点航行（RC-056）。
+	# 选框（origin 起 23×23）外同分段的格：直接经 WORLD_CELL 传入完整目标格，不再截断到选框边上。
 	wait.call()
 	await get_tree().process_frame
 	var outside: Vector2i = view.origin + Vector2i(-1, 0)
 	view._target(view.cell_screen_position(outside))
 	assert_eq(probe.size(), 2, "选框外也进任意点航行")
 	assert_eq(probe[1].action, &"destination")
-	var box: Rect2i = Rect2i(view.origin, Vector2i(Hd2dSeaView.PICK_SPAN, Hd2dSeaView.PICK_SPAN))
-	var edge: Vector2i = Hd2dSeaClick.toward_box(view._position, outside, box)
-	assert_eq(edge.x, view.origin.x, "收到选框西边")
-	var edge_value: int = (edge.y - view.origin.y) * 24 + (edge.x - view.origin.x)
 	spec.options = [
 		MenuOption.make(0, TextRef.ui("voyage.destination.point", [3, 2])),
-		MenuOption.make(edge_value, TextRef.ui("voyage.destination.point", [edge.x, edge.y])),
 	]
 	var edge_choice: Choice = await view.pick_on_map(spec)
-	assert_eq(edge_choice.value, edge_value, "选点落在选框边上朝点击方向的那一格")
+	assert_false(edge_choice.cancelled)
+	assert_eq(MapPickSpec.world_cell(edge_choice), outside, "选框外同段点选保留实际目标格")
 	view.leave()
 
 

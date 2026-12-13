@@ -33,6 +33,9 @@ func test_back_discards_draft_and_rules_untouched() -> void:
 	assert_eq(panel.title.text, "命令·%d号舰" % (unit.ordinal + 1))
 	assert_eq(panel.done_button.text, "完成")
 	assert_eq(panel.back_button.text, "返回")
+	await RealInput.move(get_tree(), get_viewport(), panel.rows[1].get_global_rect().get_center())
+	assert_true(panel.rows[1].has_focus(), "鼠标移到第二行时同步切换命令焦点")
+	assert_true(answers.is_empty(), "悬停不执行命令")
 	# 改三项：策略、战术、对象（对象锁定要在地图上选敌船）。
 	await RealInput.press(self, panel.rows[0])
 	await get_tree().process_frame

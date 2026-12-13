@@ -21,6 +21,8 @@ const CELL_FRACTION: int = 60
 
 var landing_site: int = -1
 var landing_water: int = -1
+## 点击已发现村落开启自动航行时记录的村落 2×2 左上原点（只在本服务内，不进存档）；到达泊位时自动触发登陆确认。
+var auto_landing_cell: Vector2i = Vector2i(-1, -1)
 var _state: GameState
 var _data: GameData
 var _events: EventBus
@@ -82,6 +84,7 @@ func run_voyage(ctx: FlowContext, from_port: int) -> VoyageEnd:
 
 ## MOD05 departure：父层已扣城市成本；不重新摆放、不加SEA_STEP，不重入A0。
 func depart(ctx: FlowContext, port_id: int) -> void:
+	auto_landing_cell = Vector2i(-1, -1)
 	var calendar: CalendarService = ctx.services.calendar
 	_state.party.days_at_sea = 0
 	_state.player_fleet().heading = 8
@@ -218,13 +221,7 @@ func run_auto_step(ctx: FlowContext) -> FlowResult:
 	# 到达即结束：下锚停在目标格（同原版重开选点时 AutoPilotFlow.destination 入口置锚、取消后的状态），
 	# 回到普通海上输入，时间照走、方向键直接开船（手动移动清锚）。点海面与菜单“任意点”两个入口同走这里。
 	if NpcRules.position(fleet) == Vector2i(fleet.target_x, fleet.target_y):
-		await port_call(ctx)
-		if ctx.services != services or not calendar.owns(ctx):
-			return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
-		_state.voyage.auto_navigation = false
-		if is_at_sea():
-			_state.voyage.anchored = true
-		return FlowResult.make()
+		return await _arrive_auto(ctx, services, calendar)
 	# 每步快照已探索图，确保本步揭图/读档后的过滤即时生效；不缓存可变知识。
 	var graph: NpcGraph = AutoPilotRules.player_graph(_data.npc_graph(), _state.world.charted_nodes)
 	var heading: int = AutoPilotRules.next_heading(fleet, _state.voyage, graph, _data.world_map())
@@ -235,9 +232,28 @@ func run_auto_step(ctx: FlowContext) -> FlowResult:
 	if not _state.voyage.auto_navigation:
 		# DEC-AUTOPILOT-FAIL-STOP：原版 3691E 寻路失败只清 80，之后按旧航向继续开；
 		# 产品差异改为停船（锚位，手动改向即解除）并提示。提示走继续标记，不取随机。
+		auto_landing_cell = Vector2i(-1, -1)
 		_state.voyage.anchored = true
 		await ctx.ui.show_text(TextRef.ui("voyage.route_not_found"))
 	return FlowResult.make()
+
+
+func _arrive_auto(ctx: FlowContext, services: Services, calendar: CalendarService) -> FlowResult:
+	var result: FlowResult = FlowResult.make()
+	var village_arrival: bool = auto_landing_cell.x >= 0
+	if village_arrival:
+		var land_cell: Vector2i = auto_landing_cell
+		auto_landing_cell = Vector2i(-1, -1)
+		_state.voyage.anchored = true
+		result = await SeaLandingFlow.run_at(ctx, self, land_cell)
+	else:
+		await port_call(ctx)
+	if ctx.services != services or not calendar.owns(ctx):
+		return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
+	_state.voyage.auto_navigation = false
+	if not village_arrival and is_at_sea():
+		_state.voyage.anchored = true
+	return result
 
 
 ## RC-398/RC-430：离当前要去的点的格距超过预算没缩短，先丢掉旧航点从当前格重算一次，重算后仍不缩短就清自动航行

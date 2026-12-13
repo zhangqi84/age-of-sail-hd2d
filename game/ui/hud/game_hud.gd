@@ -5,7 +5,7 @@
 class_name GameHud
 extends CanvasLayer
 signal sidebar_requested(action: StringName)
-## 港内命令列展开／收起（A2：宿主让城市镜头把主角让到画面左侧，菜单不盖人）。
+## 港内命令列展开／收起，保持街景取景不动。
 signal menu_toggled(open: bool)
 
 const LAYER: int = 10
@@ -57,8 +57,10 @@ const SEA_ICONS: Array[String] = ["status.date", "status.gold", "status.food", "
 const BUTTON_GAP: float = 8.0
 ## 主命令图标（§4.2 command 组），与 ACTIONS 同序；第四个港内为“行动”，海上为“航海”。
 const COMMAND_ICONS: Array[String] = ["command.info", "command.personnel", "command.order"]
-## 海上舰队栏，锚定左下（定稿帧 01：左、下各留 8）。
-const FLEET_BAR: Rect2 = Rect2(8, 836, HdFleetBar.WIDTH, 236)
+## 海上舰队栏，锚定左下（左、下各留 8，紧缩版 432×138，可一键折叠为极简条）。
+const FLEET_BAR: Rect2 = Rect2(
+	8, 1080.0 - 8.0 - HdFleetBar.HEIGHT, HdFleetBar.WIDTH, HdFleetBar.HEIGHT
+)
 ## 海上子菜单全关之后隔这么多帧再收指令列（接着开下一层菜单的那一两帧不闪）。
 const SEA_CLEAR_FRAMES: int = 3
 ## 海上“停船 / 出航”（下锚 / 起锚）的文案键：未下锚时显示 29 号菜单的“停船”，下锚后显示 46 号的“出航”。
@@ -148,6 +150,7 @@ func _ready() -> void:
 	add_child(command_panel)
 	fleet_bar = HdFleetBar.new()
 	fleet_bar.chart_requested.connect(func() -> void: sidebar_requested.emit(&"chart"))
+	fleet_bar.collapse_changed.connect(func(_c: bool) -> void: _layout())
 	add_child(fleet_bar)
 	sea_menu = SeaMenu.new(self)
 	sea_menu.button.pressed.connect(func() -> void: set_sea_open(not sea_menu.open))
@@ -283,7 +286,7 @@ func _refresh_sea_bar() -> void:
 	var safe: Rect2 = DisplayLayout.safe_rect(get_viewport().get_visible_rect().size)
 	var k: float = UiScale.factor / 1.5
 	_layout_sea_bar(safe, k, PreferenceGear.slot_width())
-	fleet_bar.size = FLEET_BAR.size * k
+	fleet_bar.place_in(safe, k)
 
 
 ## 开局目标：goal 为 null 时不显示；只在港内显示（海上没有顶栏）。label 为 GameUi.label。
@@ -417,16 +420,16 @@ func _exit_tree() -> void:
 		_current = null
 
 
-## 当前 HUD 的占用区（全局坐标）；没有 HUD 或 HUD 隐藏时为空。城市视图取景时据此避让（hd2d.md §6）。
-static func reserved_rects() -> Array[Rect2]:
+## 当前 HUD 的占用区（全局坐标）；没有 HUD 或 HUD 隐藏时为空。城市镜头只避让常驻栏，弹层和名签仍避让所有控件。
+static func reserved_rects(permanent_only: bool = false) -> Array[Rect2]:
 	var result: Array[Rect2] = []
 	if is_instance_valid(_current):
-		result = _current.occupied_rects()
+		result = _current.occupied_rects(permanent_only)
 	return result
 
 
 ## 命令列占用区（全局坐标），供事件图片、文字框等避让。
-func occupied_rects() -> Array[Rect2]:
+func occupied_rects(permanent_only: bool = false) -> Array[Rect2]:
 	var result: Array[Rect2] = []
 	if not visible:
 		return result
@@ -437,7 +440,7 @@ func occupied_rects() -> Array[Rect2]:
 		result.append(gear_button.get_global_rect())
 	if goal_strip.visible:
 		result.append(goal_strip.get_global_rect())
-	if key_hints.visible and key_hints.modulate.a > 0.0:
+	if not permanent_only and key_hints.visible and key_hints.modulate.a > 0.0:
 		result.append(key_hints.get_global_rect())
 	if is_sea() and fleet_bar.visible:
 		# 海上左下角的舰队卡：文字框从它右侧开始（TextBoxFit）。
@@ -448,7 +451,7 @@ func occupied_rects() -> Array[Rect2]:
 			return result
 	if not is_sea():
 		result.append(city_menu.button.get_global_rect())
-		if not city_menu.open:
+		if permanent_only or not city_menu.open:
 			return result
 	# RC-056：只并入看得见的命令键。港内第五键（随身物，#1254）出海时隐藏但仍停在港内版式的右下角，
 	# 并进来会把命令列撑成大半个屏幕，文字框按它让位后整块落到屏幕右外，玩家看不到提示却在等确认。
@@ -493,10 +496,7 @@ func _layout() -> void:
 	sea_menu.layout(safe, k, caption, sea_open)
 	fleet_bar.visible = sea
 	fleet_bar.fit(k)
-	fleet_bar.position = Vector2(
-		safe.position.x + FLEET_BAR.position.x * k, safe.end.y - (1080.0 - FLEET_BAR.position.y) * k
-	)
-	fleet_bar.size = FLEET_BAR.size * k
+	fleet_bar.place_in(safe, k)
 	anchor_button.visible = sea_open
 	_refresh_anchor()
 	# 港口命令列贴右下：按到右缘、下缘的距离换算，非 16:9 时多出的宽度留在左侧场景里。
@@ -874,6 +874,8 @@ func set_menu_open(value: bool) -> void:
 
 
 func _command_pressed(index: int) -> void:
+	if city_menu.busy.is_valid() and city_menu.busy.call():
+		return
 	if not is_sea():
 		active_command = index
 		HdMenuLayout.port_title = command_buttons[index].text
@@ -881,10 +883,8 @@ func _command_pressed(index: int) -> void:
 	sidebar_requested.emit(CITY_ACTIONS[index] if not is_sea() else ACTIONS[index])
 
 
-## 压暗层：点空白处（左键或右键）收起。
 ## 港内街景压暗：命令列打开，或系统确认框、居中确认卡、舰队人事面板在场。
 func _street_dimmed() -> bool:
-	# 命令列那档不动；确认卡或舰队人事面板在场时用定稿帧 15 的量（主导 11-20：舰队四帧沿用确认卡那套）。
 	var card: bool = city_menu.card_open()
 	city_menu.dim.color.a = CityMenu.CARD_DIM if card or not city_menu.open else CityMenu.DIM
 	return not is_sea() and (city_menu.open or card)

@@ -770,6 +770,12 @@
 - 不变：走、跑只改画面上的移动快慢（走路每格 0.6 秒，`Hd2dCityStroll.CELL_S`；跑步沿用 DEC-MOVE-CONTINUOUS 的每格 0.3 秒），规则仍按格结算，时间、路人与遭遇照原版；不取随机，不进存档。
 - 实施：视图点选线 1（`Hd2dCityWalker`），输入层与界面线 4（`TravelInput`、`GameInputActions`、偏好 `city_default_run`）。
 
+### DEC-CITY-SIDEMENU-STAY 城内侧栏子菜单关闭后停在原地，不再沿上次行走方向多走一步（交互差异，RCW-0265，2026-12-13 按 DEC-MODERNIZE 修订）
+
+- 原版：DOS 城内循环（`20BA4..20BD8`、`20BFD`）在侧栏菜单返回后会复用寄存器 `DI` 记录的上次移动方向继续执行一步移动。重制版早期按原版实现后，玩家在城内走动停步再开关「情报」「系统」「人事」等子菜单，或并列直切父栏菜单时，角色会在无行走输入的情况下沿上次方向自行多走 1 格（街景跳移约 63–96 px，门前还会误进设施，RC39 实机报 `RCW-0265`）。
+- 决定：侧栏子菜单正常返回后留在原地继续等待输入，不再自动执行走步、不额外触发路人随机与门判定；仍保留 `AL=FF`（子菜单返回值不作方向或城市成本）、港号 `FF` 退出、非法日期字节（`>= 240`）退出及读档/终态中断契约。同步在城内展开主命令列（`hud.menu_toggled`）与提交城内侧栏菜单时调用 `stop_path(true)` / `release_held()`，避免吞掉松键或保留旧点地路径导致菜单下或关菜单后继续行走误进门（同 `RC-132` 进门清键原则）。
+- 实施：`core/flows/city/city_walk_flow.gd`、`game/ui/game_ui_coordinator.gd`、`game/views/hd2d/city/hd2d_city_view.gd`、`game/input/travel_input.gd`。用例 `tests/flows/test_city_side_menu.gd`、`tests/game/test_hd2d_city_menu_yield.gd`。
+
 ## 单挑（线 5）
 
 ### DEC-DUEL-DECK 单挑改为“甲板读招·公开牌池”（玩法改动，按 DEC-MODERNIZE；2026-11-09 用户定，2026-12-09 补登记）
@@ -778,3 +784,23 @@
 - 玩法摘要：开局亮出整副 20 张牌（刺 4、劈 5、重劈 3、踹 3、架 3、闪 2），洗牌后各发 10 张，另按战斗等级、专属牌与名器加牌；每次交锋对手先摆起手动作，双方暗出一张牌或进退一步，同时翻开，按速度、距离和克制结算，推动双方之间的余额；气势攒满可放奥义。余额到 0 或 200 当场分胜负；手牌打完或交锋满 30 次，按余额偏向判胜负，正好 100 为平。
 - 不变：余额 0～200、起点 100 与结果码（1 胜、-1 负、0 平，剧情单挑平按输）的接口照旧，原版剧情按余额的分支（SNR1、SNR2 三处“≥100”，SNR1 0FB9 一处“≤40”）照旧可用；单挑的发起条件与人数门（DEC-DUEL-BLOCKED-CLICK）照原版，胜负对海战与剧情的影响也照原版。
 - 实施：线 5（`core/rules/combat/deck_duel_*.gd`，内容表 `content/duel/deck_duel.json`）。
+
+## 城市地图补丁
+
+### DEC-AMSTERDAM-RESIDENCE-CLEAR 阿姆斯特丹府邸正南遮挡民居改为平地（产品差异，2026-12-13 用户定，DEC-MODERNIZE）
+
+- 背景：阿姆斯特丹（地图 33）府邸（7 号门，坐标 `(63,43)`，建筑 `x62–71、y37–44`）正南仅隔 4 格窄街（`y45–48`）立着一整块无任何设施功能的 11×8 装饰性民居（`x62–72、y49–56`，带西侧阴影带 `x61、y52–56`），在 HD-2D 44° 俯视镜头下其陡坡屋顶与烟囱完全挡住府邸大门。
+- 决定（用户 2026-12-13）：“在阿姆斯特丹，把遮挡府邸的那个前面那栋房子直接去掉，改成平地就可以了。”
+- 实施：原版导入数据（`data/maps/city/033.json`）不改，在 `content/maps/city_patches.json` 增加地图 33 补丁，由 `CityMapPatches` 在 `GameData.city_map` 取副本时把 `x61–72、y49–56` 清成砖地（图块 `5`），府邸门位 `(63,43)` 不变。规则通行、HD-2D 画面与海港地图共用同一份补丁后地图。用例 `tests/data/test_city_map_patches.gd`。
+
+## 海上探索与村落登陆
+
+### DEC-SEA-VILLAGE-DISCOVERY 海上村落回归原版发现制并支持点村自动航行与快捷登陆（体验改进，2026-12-13 用户定方案 A，DEC-MODERNIZE）
+
+- 背景：原版海图（`2FD9:2FD2`）对 98 处发现物坐标（`0x7c..0x7f`）只在地点 `bit6`（`site.rumor`）置位时保留村落图块，其余（含本局 `ExplorationInit` 排除的 48 处空位/宝图挖掘点与尚未经瞭望/传闻发现的村落）均抹成普通陆地；此前 HD-2D `Hd2dSeaVillageLayer` 忽略 `DiscoveryState`，把全部 98 处一律画成茅草屋群，导致玩家看到“村落”点击后既无法像港口一样自动驶往旁侧登陆，手动登陆排除位又总进“无人陆地”，且缺少接近发现的提示反馈。
+- 决定（用户 2026-12-13 选定方案 A）：
+  1. **只显示本局激活且已发现的村落**：仅当 `not site.excluded and (site.rumor or site.discovered)` 时在 HD-2D 海面显示茅草屋群与夜间柔光；48 处 `excluded=true` 空位/宝图挖掘点保持普通海岸（宝图按坐标及无人陆地“搜索”挖掘照原版不变）。
+  2. **恢复接近发现提示**：`LookoutFlow` 触发 `world.lookout_notice` 时，海面视图立即刷新显现新发现村落，同时在右上短讯卡弹出“发现村落／附近海岸发现了一处村落”（港口为“发现港口／附近海域发现 {港名}”），保留原版冒险名声 +50 与对话框提示，不改原版瞭望判定与随机序列。
+  3. **点击已发现村落自动驶往泊位并提示登陆**：点海面或任意点选格命中可见村落屋群/图块时，自动折算到 `PORT_NEIGHBORS` 中离船最近的可达泊位；到泊位后自动停船并弹出原版“从村落登陆吗？”确认卡；旗舰停在可见村落邻格时，村落旁浮出快捷“登陆”钮（对标港口“靠港”钮），鼠标悬停远处可见村落时浮出“点击驶往 村落”纸签。
+- 不变：50/48 激活分布、瞭望概率/距离与随机取用、宝图挖掘与村落登陆菜单数值全照原版；自动登陆目标仅存于 `VoyageService` 运行时，不进存档。
+- 实施：`ArrivalRules`、`AutoPilotFlow`、`SeaLandingFlow`、`VoyageService`、`VoyageFlow`、`Hd2dSeaVillageLayer`、`Hd2dSeaClick`、`Hd2dSeaView`、`SeaQuickLink`、`NoticeFeed`。用例 `tests/game/test_sea_village_discovery_and_landing.gd`。

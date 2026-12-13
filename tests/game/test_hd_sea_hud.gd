@@ -11,6 +11,7 @@ var _size: Vector2i
 func before_each() -> void:
 	# 无头测试的根窗口很小，按 1920×1080 排版才能核对左右位置。
 	GameInputActions.register()
+	HdFleetBar.reset_collapsed()
 	_size = get_tree().root.size
 	get_tree().root.size = Vector2i(1920, 1080)
 	_hud = GameHud.new()
@@ -45,7 +46,7 @@ func test_sea_layout_matches_version_b() -> void:
 	var fleet: Rect2 = _hud.fleet_bar.get_global_rect()
 	assert_almost_eq(fleet.position.x, origin.x + 8 * k, 0.5)
 	assert_almost_eq(fleet.end.y, safe.end.y - 8 * k, 0.5, "贴下边留 8")
-	assert_gte(fleet.size.x, 636 * k - 0.5, "至少定稿宽度（内容更宽时由截图核对）")
+	assert_gte(fleet.size.x, HdFleetBar.WIDTH * k - 0.5, "至少紧缩定稿宽度")
 	assert_eq(_hud.fleet_bar.weather_label.text, "东北风 3 · 无海流")
 	var rects: Array[Rect2] = _hud.occupied_rects()
 	assert_true(rects.has(menu), "菜单钮算占用区")

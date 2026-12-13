@@ -48,6 +48,8 @@ static func run(
 			continue
 		var action: StringName = ACTIONS[choice.value]
 		if action == &"anchor":
+			if voyage != null:
+				voyage.auto_landing_cell = Vector2i(-1, -1)
 			ControlRules.toggle_anchor(ctx.state.voyage)
 			return FlowResult.make()
 		if action in [&"port_call", &"landing"]:
@@ -71,6 +73,8 @@ static func run(
 				return child
 		elif action == &"auto":
 			child = await AutoPilotFlow.auto_port(ctx, voyage)
+			if child.data.get("return_menu") == menu.id:
+				continue
 		else:
 			# TODO(needs-research): 设置父服务未装配；空接缝零随机无写入。
 			voyage.warn_once(StringName("voyage.%s_unwired" % action))

@@ -235,7 +235,7 @@ func _rows() -> void:
 	_first.name = "Locale"
 	_cycle("text_speed", [0, 1, 2, 4], 0).name = "TextSpeed"
 	_cycle("anim_speed", [0, 1, 2, 4], 0).name = "AnimSpeed"
-	_save_row("scroll_range", "SeaFollow", 0)
+	# 海上表现镜头已改为持续居中跟随旗舰（DEC-MODERNIZE），隐藏旧“镜头跟船”行；scroll_range 字段仍保留兼容存档。
 	_save_row("sea_delay", "SeaSpeed", 0)
 	_save_row("enabled_option_2", "MusicSwitch", 1)
 	_nested_cycle(
@@ -364,6 +364,7 @@ func _footer_button(line: HBoxContainer, node: String, key: String, action: Call
 	var button: Button = Button.new()
 	button.name = node
 	button.text = _label(key)
+	MenuFocus.follow_pointer(button, _frame_scroll_live)
 	button.pressed.connect(action)
 	_watch_cursor(button)
 	line.add_child(button)
@@ -540,12 +541,7 @@ func _row(note: String, on_page: int, kind: StringName, title: String = "") -> B
 		button, title if not title.is_empty() else _label("preferences.name." + note), kind, _art
 	)
 	button.focus_entered.connect(func() -> void: _note.text = _label(str(button.get_meta(&"note"))))
-	# 鼠标悬停即选中。
-	button.mouse_entered.connect(
-		func() -> void:
-			if visible and not button.disabled:
-				button.grab_focus()
-	)
+	# 整行悬停由 FrameScrollController 统一处理，恢复默认等弹窗在场时不接管。
 	_watch_cursor(button)
 	_column.add_child(button)
 	return button
@@ -605,6 +601,8 @@ func _show_page(index: int, focus: bool = true) -> void:
 			first = row
 	_fit_rows()
 	_scroll.scroll_vertical = 0
+	if is_instance_valid(_frame_scroll):
+		_frame_scroll.refresh.call_deferred()
 	if first != null:
 		_note.text = _label(str(first.get_meta(&"note")))
 		if focus:
@@ -822,6 +820,8 @@ func fit_area(area: Rect2) -> void:
 			tab.custom_minimum_size.y = UiScale.target((58 if tight else 76) / 1.5)
 	size = wanted.min(room)
 	position = area.position + ((room - size) * 0.5).max(Vector2.ZERO)
+	if is_instance_valid(_frame_scroll):
+		_frame_scroll.refresh.call_deferred()
 	_place_overlays()
 
 
@@ -848,11 +848,6 @@ func _place_overlays() -> void:
 
 func _watch_cursor(button: Button) -> void:
 	button.focus_entered.connect(func() -> void: ui_sound.emit(&"cursor"))
-	button.mouse_entered.connect(
-		func() -> void:
-			if visible and not button.disabled and not button.has_focus():
-				ui_sound.emit(&"cursor")
-	)
 
 
 func _bindings_open() -> bool:

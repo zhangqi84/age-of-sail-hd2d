@@ -109,9 +109,6 @@ static func _loop(ctx: FlowContext, facility: StringName, port_id: int) -> FlowR
 			)
 			if not option.enabled:
 				option.hint = FacilityLockReason.of(ctx, facility, command, port_id)
-			if facility == &"pub" and command == &"waitress":
-				# RC-173 现代化改动（DEC-MODERNIZE）：女侍每次进门收费，入口先标出价钱。
-				option.note = TextRef.ui("pub.waitress_price", [PubWaitressFlow.ENTRY_FEE])
 			if (
 				facility == &"shipyard"
 				and command == &"new_ship"

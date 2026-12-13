@@ -75,8 +75,13 @@ func open(
 	show()
 	for button: TextureButton in buttons:
 		if not button.disabled:
-			button.grab_focus.call_deferred()
+			_focus_later.call_deferred(button)
 			break
+
+
+func _focus_later(button: TextureButton) -> void:
+	if is_instance_valid(button) and button.is_inside_tree() and visible:
+		button.grab_focus()
 
 
 ## 各钮中心：先按船下方（船在屏幕下半时上方）排，压住 blocks 时试着翻面、横移，取压得最少的一种；整环收在 safe 内。

@@ -127,6 +127,8 @@ func _at_sea() -> bool:
 	session.phase = GameFlow.Phase.SEA
 	session.sea_input_ready = true
 	main.switch_stage(GameFlow.Phase.SEA)
+	# 缩略图冷却按墙钟等待。固定在同一航海步，避免无头快跑时漂航补间占满等待菜单的帧数。
+	(main.presentation.view as Hd2dSeaView).idle_steps = false
 	_run_sea()
 	var elapsed: float = 0.0
 	while elapsed < 20.0:
@@ -142,3 +144,24 @@ func _run_sea() -> void:
 	main.shutdown.flow_running = true
 	_sea_result = await SeaPhaseFlow.run(session)
 	main.shutdown.flow_running = false
+
+
+## 真实航海步输入：左栏直接连切，旧子流程退出后新命令只执行一次，期间不消耗航海步。
+func test_sea_sidebar_changes_submenu_in_same_voyage_step() -> void:
+	if not await _at_sea():
+		return
+	var hud: GameHud = main.presentation.hud
+	var view: SeaViewBase = main.presentation.view as SeaViewBase
+	view.request_sidebar(&"info")
+	assert_true(await _menu_open())
+	var tick: int = session.ctx.state.calendar.tick
+	var ids: Array[StringName] = [&"fleet.information", &"sea.menu27", &"sea.menu28"]
+	for index: int in [1, 2, 0]:
+		await wait_process_frames(4)
+		var button: Button = hud.command_buttons[index]
+		assert_true(button.is_visible_in_tree())
+		await RealInput.press(self, button)
+		assert_true(await _menu_open())
+		assert_eq(main.ui.menu_id, ids[index])
+		assert_eq(session.ctx.state.calendar.tick, tick)
+	main.ui.cancel()

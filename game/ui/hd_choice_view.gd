@@ -116,6 +116,8 @@ func relabel() -> void:
 		_back.focus_entered.connect(_highlight.bind(_rows.size()))
 		if _scroll != null:
 			_scroll.footer = _back
+		else:
+			MenuFocus.follow_pointer(_back, _active)
 	_place(safe)
 	move_child(_hints, -1)
 	if _focus < 0:
@@ -157,6 +159,8 @@ func _build_list(main: HBoxContainer) -> void:
 
 
 func _wire(button: Button, option: MenuOption) -> void:
+	if _side_by_side:
+		MenuFocus.follow_pointer(button, _active)
 	button.disabled = not option.enabled
 	DisabledHint.watch(button, option, host)
 	button.focus_entered.connect(_highlight.bind(_rows.size()))

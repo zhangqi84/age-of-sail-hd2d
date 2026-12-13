@@ -11,8 +11,10 @@ extends RefCounted
 const NONE: Vector2i = Vector2i(-1, -1)
 ## 跨段后最多再走几格等目标进新选框。
 const AFTER_CROSS: int = 3
-## 一次点击最多替玩家走几格（缝边到新选框最多二十来格）。
-const MAX_CELLS: int = 40
+## 一次点击最多替玩家走几格（拉远缩放跨 720 格分段接缝时留足余量）。
+const MAX_CELLS: int = 80
+## 跨段后目标在新段内、离旗舰不超过该格距（格）时直接交还自动航行接管。
+const HANDOFF_REACH: int = 60
 ## 连续多少拍船格不变就算卡住（最慢的船一格约十来拍）。
 const STALL_TICKS: int = 60
 
@@ -41,26 +43,43 @@ func clear() -> void:
 
 
 ## 直接点海面：点到别的段时记下远目标并交出第一步（返回 NONE，调用方不再走任意点航行）；
-## 同段照旧返回 Hd2dSeaClick.destination_cell 的结果。
+## 同段照旧返回 Hd2dSeaClick.screen_destination_cell 的结果。
 func aim(view: Hd2dSeaView, point: Vector2, cell: Vector2i) -> Vector2i:
 	clear()
 	var map: WorldMapDef = _map(view)
 	if cell == NONE or map == null:
-		return Hd2dSeaClick.destination_cell(view, point, cell)
+		return Hd2dSeaClick.screen_destination_cell(view, point, cell)
 	var wrapped: Vector2i = Vector2i(posmod(cell.x, map.width), cell.y)
 	if strip(wrapped.x, map) == strip(view._position.x, map) or wrapped.y < 0:
-		return Hd2dSeaClick.destination_cell(view, point, cell)
+		return Hd2dSeaClick.screen_destination_cell(view, point, cell)
+	if arm(view, point, wrapped):
+		var command: SeaCommand = next(view)
+		if command != null:
+			view.controls.waiting = false
+			_emitting = true
+			view.controls.answered.emit(command.action, command.value)
+			_emitting = false
+	return NONE
+
+
+## 仅挂起跨段远目标（不立即发航行命令）：供选点态退出 pick 后由 Hd2dSeaView.request_input 接管，
+## 按最短环绕方向逐步过段，过段后再交还任意点航行与村落泊位折算。
+func arm(view: Hd2dSeaView, point: Vector2, wrapped: Vector2i) -> bool:
+	clear()
+	var map: WorldMapDef = _map(view)
+	if map == null or wrapped.y < 0 or wrapped.y >= map.height:
+		return false
+	var ship: Vector2i = view._position
+	var heading: int = heading_to(ship, wrapped, map.width)
+	if heading < 0 or not movable(map, ship, heading):
+		if view.stage != null:
+			Hd2dCityClick.mark_refused(view.stage, point)
+		return false
 	target = wrapped
 	_point = point
-	_start_strip = strip(view._position.x, map)
-	_last = view._position
-	var command: SeaCommand = next(view)
-	if command != null:
-		view.controls.waiting = false
-		_emitting = true
-		view.controls.answered.emit(command.action, command.value)
-		_emitting = false
-	return NONE
+	_start_strip = strip(ship.x, map)
+	_last = ship
+	return true
 
 
 ## 等待循环收到玩家的命令（不是本类交出的那一步）时清掉远目标：按键、停船、开菜单都算玩家接手。
@@ -88,7 +107,15 @@ func next(view: Hd2dSeaView) -> SeaCommand:
 	_last = ship
 	var box: Rect2i = Rect2i(view.origin, Vector2i(Hd2dSeaView.PICK_SPAN, Hd2dSeaView.PICK_SPAN))
 	var result: SeaCommand = SeaCommand.new()
-	if box.has_point(target) and strip(ship.x, map) != _start_strip:
+	var dx: int = posmod(target.x - ship.x + map.width / 2, map.width) - map.width / 2
+	var in_reach: bool = (
+		box.has_point(target) or maxi(absi(dx), absi(target.y - ship.y)) <= HANDOFF_REACH
+	)
+	if (
+		strip(ship.x, map) == strip(target.x, map)
+		and strip(ship.x, map) != _start_strip
+		and in_reach
+	):
 		view._queued_pick = target
 		clear()
 		result.action = &"destination"

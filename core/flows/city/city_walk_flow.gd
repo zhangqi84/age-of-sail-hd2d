@@ -1,7 +1,8 @@
 # MOD-05 R01–R04：输入为方向命令，设施业务及出港授权由K13父层负责。
 # #189 侧栏：menu-table.json#MOD05:DOS-EN:MENU:0..3（输入行8..11）共同返回合同。
-# 侧栏wrapper 20BA4..20BD8保存DI、调用后强制AL=FF并还原DI：不取子菜单返回值作城市成本，
-# 也不覆写保留方向；20C97港号FF、20CA2 F0先退出，过后原input非0且DI非0才move(DI−1)再判门。
+# 侧栏 wrapper 20BA4..20BD8 不取子菜单返回值作城市成本或方向；20C97 港号 FF、20CA2 F0 先退出。
+# RCW-0265（DEC-MODERNIZE）：原版 DOS 侧栏返回后还会沿保留方向 DI 自动走一步，导致城内停步开关子菜单后角色自行位移；
+# 现代交互下侧栏正常返回停在原地继续等输入，不再自动走步或误触门。
 # #291 中文20B3D/47992：行8..11对应MENU26/27/28/选项，应用父层注入；
 # 港内MENU26继续关闭，菜单缺失时仍诊断不打开。
 class_name CityWalkFlow
@@ -31,8 +32,6 @@ func run(ctx: FlowContext, state: CityWalkState) -> CityExit:
 
 func _walk_loop(ctx: FlowContext, state: CityWalkState) -> CityExit:
 	var owner: GameState = ctx.state
-	# 20BFD：DI每次进入城镇循环只清0一次；方向行命中才改写，侧栏返回保留。
-	var held_direction: int = -1
 	while true:
 		var command: CityCommand = await ctx.ui.city_input()
 		if ctx.state != owner:
@@ -44,31 +43,26 @@ func _walk_loop(ctx: FlowContext, state: CityWalkState) -> CityExit:
 			# #273：中文版取消键尚无明确合同；按工作包裁定忽略，继续等待方向。
 			# owner 检查仍在前，读档/平台退出必须先展开旧输入链。
 			continue
-		var direction: int = command.value
 		if command.action == &"side_menu":
 			if not _side_menu_ready(command.value):
 				continue
 			var returned: CityExit = await _run_side_menu(ctx, owner, command.value)
 			if returned != null:
 				return returned
-			if held_direction < 0:
-				continue
-			direction = held_direction
-		elif command.action == &"move":
-			if direction >= 0 and direction < 4:
-				held_direction = direction
-		elif command.action == &"idle":
+			# RCW-0265（DEC-MODERNIZE）：关闭城内侧栏子菜单后留在原地，不再沿上次行走方向自动走步。
+			continue
+		if command.action == &"move":
+			var exit: CityExit = await _step(ctx, owner, state, command.value)
+			if exit != null:
+				return exit
+			continue
+		if command.action == &"idle":
 			_idle(ctx, state)
 			continue
-		elif command.action == &"return_title":
+		if command.action == &"return_title":
 			# 主导 10-27：齿轮菜单“返回标题画面”（玩家已在确认窗答“是”），与功能菜单第 4 项同一出口 88h。
 			return CityExit.interrupted(FlowResult.make(FlowResult.Kind.RETURN_TO_TITLE, 0x88))
-		else:
-			Diagnostics.warn(&"city.command_unsupported", {"action": command.action})
-			continue
-		var exit: CityExit = await _step(ctx, owner, state, direction)
-		if exit != null:
-			return exit
+		Diagnostics.warn(&"city.command_unsupported", {"action": command.action})
 	return CityExit.interrupted(FlowResult.make(FlowResult.Kind.CANCELLED))
 
 
@@ -89,14 +83,14 @@ func _side_menu_ready(index: int) -> bool:
 	return false
 
 
-## 返回null表示照常进入保留方向的移动判定；否则为城市循环的出口。
+## 返回 null 表示留原地继续等待城市输入；否则为城市循环的出口。
 func _run_side_menu(ctx: FlowContext, owner: GameState, index: int) -> CityExit:
 	var result: FlowResult = await side_menus[index].call(ctx)
 	if ctx.state != owner:
 		return CityExit.interrupted(FlowResult.make(FlowResult.Kind.LOAD_REQUESTED))
 	if result != null and result.kind not in [FlowResult.Kind.OK, FlowResult.Kind.CANCELLED]:
 		return CityExit.interrupted(result)
-	# AL=FF：子菜单的OK/CANCELLED及返回值都不作城市成本，也不改保留方向。
+	# AL=FF：子菜单的 OK/CANCELLED 及返回值都不作城市成本，也不触发走步。
 	if ctx.state.world.current_port_id == -1:
 		return CityExit.interrupted(FlowResult.make(FlowResult.Kind.CANCELLED))
 	var calendar: Calendar = ctx.state.calendar

@@ -31,6 +31,10 @@ var shared: Hd2dSeaShared = null
 var tier: int = Hd2dSeaQuality.HIGH
 var focus: Vector2 = Vector2.ZERO
 var heading: Vector2 = Vector2(1, 0)
+## 当前镜头可视半宽（格）：拉远缩放时同步扩大接缝并排与预载半径（不超过 40 格区块边距）。
+var view_half_width: float = READY_MARGIN:
+	set(value):
+		view_half_width = clampf(value, READY_MARGIN, 39.0)
 ## 本帧做过的重活（挂载、切换、卸载），供性能统计打印
 var last_event: String = ""
 ## 已释放全部区块、暂停载入（海战、单挑叠层盖住海上舞台时）；resume() 后按焦点重新载入。
@@ -190,16 +194,16 @@ func loaded_chunks() -> int:
 ## 船 2×2 占地的中心、已换到下一块，原来只认旗舰格所在的块（已隐藏）就一直盖着遮罩，航行中整屏深蓝 20 秒。
 func is_ready_at(cell: Vector2i) -> bool:
 	var k: Vector2i = Hd2dSeaChunkSource.chunk_of(Vector2(cell))
-	if (
-		_chunks.has(k)
-		and _chunks[k]["state"] == "ready"
-		and _chunk(k).visible
-		and _seam_covered(k, Vector2(cell) + Vector2(0.5, 0.5))
-	):
-		return true
 	var p: Vector2 = Vector2(cell) + Vector2(0.5, 0.5)
+	if _chunks.has(k) and _chunks[k]["state"] == "ready" and _chunk(k).visible:
+		if _seam_covered(k, p):
+			return true
+		if seam_partner(k, p, view_half_width).x >= 0:
+			return false
 	for c: Hd2dSeaChunk in visible_chunks():
-		var inner: Rect2 = c.rect.grow(-READY_MARGIN)
+		if not _seam_covered(c.chunk, p):
+			continue
+		var inner: Rect2 = c.rect.grow(-view_half_width)
 		for shift: float in [0.0, Hd2dSeaChunkSource.WORLD_W, -Hd2dSeaChunkSource.WORLD_W]:
 			if inner.has_point(p + Vector2(shift, 0.0)):
 				return true
@@ -209,7 +213,7 @@ func is_ready_at(cell: Vector2i) -> bool:
 ## RC-145：第 0 列、第 8 列在大西洋接缝一侧没有边距，点离接缝不到 READY_MARGIN 格时，接缝另一侧的同行区块也要
 ## 在显示，否则镜头露出区块外的背景（浅青色）。那一块缺文件或已判缺块时不等它。
 func _seam_covered(k: Vector2i, p: Vector2) -> bool:
-	var partner: Vector2i = seam_partner(k, p)
+	var partner: Vector2i = seam_partner(k, p, view_half_width)
 	if partner.x < 0 or (source != null and not source.has(partner)):
 		return true
 	if not _chunks.has(partner):
@@ -218,12 +222,12 @@ func _seam_covered(k: Vector2i, p: Vector2) -> bool:
 	return state == "missing" or (state == "ready" and _chunk(partner).visible)
 
 
-## 点 p（世界格）离区块 k 的大西洋接缝一侧不到 READY_MARGIN 格时，返回接缝另一侧的同行区块，否则 (-1, -1)。
-static func seam_partner(k: Vector2i, p: Vector2) -> Vector2i:
+## 点 p（世界格）离区块 k 的大西洋接缝一侧不到 margin 格时，返回接缝另一侧的同行区块，否则 (-1, -1)。
+static func seam_partner(k: Vector2i, p: Vector2, margin: float = READY_MARGIN) -> Vector2i:
 	var local: float = posmod(p.x, Hd2dSeaChunkSource.WORLD_W) - k.x * Hd2dSeaChunkSource.CHUNK_W
-	if k.x == 0 and local < READY_MARGIN:
+	if k.x == 0 and local < margin:
 		return Vector2i(Hd2dSeaChunkSource.COLS - 1, k.y)
-	if k.x == Hd2dSeaChunkSource.COLS - 1 and local > Hd2dSeaChunkSource.CHUNK_W - READY_MARGIN:
+	if k.x == Hd2dSeaChunkSource.COLS - 1 and local > Hd2dSeaChunkSource.CHUNK_W - margin:
 		return Vector2i(0, k.y)
 	return Vector2i(-1, -1)
 
@@ -535,7 +539,7 @@ func _wanted() -> Array[Vector2i]:
 	var tt: Vector2i = Hd2dSeaChunkSource.chunk_of(focus)
 	var lx: float = posmod(focus.x, Hd2dSeaChunkSource.WORLD_W) - tt.x * cw
 	var ly: float = focus.y - tt.y * ch
-	var pre: float = Hd2dSeaQuality.PRELOAD[tier]
+	var pre: float = maxf(Hd2dSeaQuality.PRELOAD[tier], view_half_width + 4.0)
 	var dxs: Array[int] = [0]
 	var dys: Array[int] = [0]
 	if lx < pre:

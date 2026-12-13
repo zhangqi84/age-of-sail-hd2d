@@ -7,6 +7,8 @@ extends GutTest
 const SUPPLY_MAP: int = 100
 const OLD_DOOR: Vector2i = Vector2i(62, 54)
 const NEW_DOOR: Vector2i = Vector2i(44, 54)
+const AMSTERDAM_MAP: int = 33
+const AMSTERDAM_RESIDENCE_DOOR: Vector2i = Vector2i(63, 43)
 
 
 func after_each() -> void:
@@ -97,3 +99,25 @@ func test_game_data_applies_patch_to_all_supply_ports() -> void:
 		var map: CityMapDef = data.city_map(port_id)
 		assert_eq(CityMapRules.door_at(map, NEW_DOOR), 3, "港 %d 港口门已对调" % port_id)
 	assert_eq(supply, 30, "补给港 30 个")
+
+
+## DEC-AMSTERDAM-RESIDENCE-CLEAR（用户 2026-12-13）：阿姆斯特丹府邸（7 号门，(63,43)）正南遮挡民居整块清成平地。
+func test_amsterdam_residence_front_building_cleared() -> void:
+	var map: CityMapDef = _raw(AMSTERDAM_MAP)
+	if map == null:
+		return
+	assert_eq(CityMapRules.door_at(map, AMSTERDAM_RESIDENCE_DOOR), 7, "原版府邸门在 (63,43)")
+	assert_eq(CityMapPatches.apply(map), 1, "阿姆斯特丹地图套了一条补丁")
+	assert_eq(CityMapRules.door_at(map, AMSTERDAM_RESIDENCE_DOOR), 7, "府邸门位不变")
+	assert_true(Hd2dCitySigns.is_valid_door(map, AMSTERDAM_RESIDENCE_DOOR, 7), "府邸门位合法")
+	for y: int in range(49, 57):
+		for x: int in range(61, 73):
+			assert_eq(_tile(map, Vector2i(x, y)), 5, "遮挡建筑 (%d,%d) 清成砖地" % [x, y])
+	for y: int in range(49, 56):
+		for x: int in range(61, 72):
+			assert_false(CityMapRules.is_blocked(map, Vector2i(x, y)), "平地 (%d,%d) 可通行" % [x, y])
+	var directory: String = OS.get_environment("NEWKOUKAI2_DATA")
+	var data: GameData = GameData.load_from(directory)
+	assert_not_null(data)
+	var loaded: CityMapDef = data.city_map(AMSTERDAM_MAP)
+	assert_eq(_tile(loaded, Vector2i(65, 52)), 5, "GameData.city_map 自动套用阿姆斯特丹补丁")

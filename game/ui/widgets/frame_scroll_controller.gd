@@ -35,7 +35,8 @@ var _faded: Array[Control] = []
 ## 远程桌面等会在鼠标没动时补发移动事件，停在第 3 行的光标曾把高亮第 1 行的读档焦点抢走。
 var _hover_anchor: Vector2 = Vector2.INF
 var _hover_live: bool = false
-## 鼠标所在的纯文字行（mouse_entered 记下、mouse_exited 清掉）；悬停生效那一刻让它取得焦点。
+var _last_mouse: Vector2 = Vector2.INF
+## 鼠标所在的菜单行（mouse_entered 记下、mouse_exited 清掉）；悬停生效那一刻让它取得焦点。
 var _hovered: Button = null
 ## RC-392：跳首末与按住铆扣连翻（与 RivetPager 共用判定）。
 var _keys: RivetInput = RivetInput.new()
@@ -87,6 +88,7 @@ func layout(scale_factor: float, uniform_pitch: float = 0.0) -> void:
 
 
 func reset_pointer() -> void:
+	MenuPress.end(_pressed)
 	_pointer = -1
 	_dragged = false
 	_pressed = null
@@ -188,7 +190,8 @@ func _restore_departed() -> void:
 ## 6257374057：整行列表仅焦点画审定A框，普通/按压/禁用保留同边距纯文字。
 func _plain_row(button: Button) -> void:
 	_style_row(button)
-	if not button.get_theme_stylebox(&"focus") is MenuSelectionStyle:
+	# 金底、羊皮纸列表和带框的返回钮都按焦点选中，不能用皮肤类型决定是否接鼠标。
+	if button.has_meta(OWN_CLICK):
 		return
 	if not button.mouse_entered.is_connected(_hover_focus.bind(button)):
 		button.mouse_entered.connect(_hover_focus.bind(button))
@@ -255,20 +258,29 @@ func _sync_hover_ink(button: Button) -> void:
 ## 行在静止的鼠标下换了位置（重建、滚动、键盘移动）后，要等鼠标再动才让悬停改焦点。
 func hold_hover() -> void:
 	_hover_live = false
-	_hover_anchor = get_viewport().get_mouse_position() if is_inside_tree() else Vector2.INF
+	# 取同一条输入流的坐标。子视口转发事件时，系统光标位置不一定是最后一次移动的落点。
+	_hover_anchor = _last_mouse
+	if not _hover_anchor.is_finite() and is_inside_tree():
+		_hover_anchor = get_viewport().get_mouse_position()
 
 
 func _track_hover(event: InputEvent) -> void:
+	if event is InputEventMouse:
+		_last_mouse = (event as InputEventMouse).position
 	if event is InputEventMouseMotion:
-		var point: Vector2 = (event as InputEventMouseMotion).position
+		if not MenuFocus.is_hover_motion(event):
+			hold_hover()
+			return
 		if not _hover_anchor.is_finite():
-			_hover_anchor = point
-		elif point.distance_to(_hover_anchor) >= HOVER_SLOP and not _hover_live:
+			_hover_anchor = _last_mouse
+		elif _last_mouse.distance_to(_hover_anchor) >= HOVER_SLOP and not _hover_live:
 			_hover_live = true
 			# 鼠标在行内动起来时 mouse_entered 不会再发：此刻就让鼠标下那一行取得焦点（画选中条）。
-			_focus_hovered()
+			# 跨行时由新行的 mouse_entered 接管，不先闪回刚离开的旧行。
+			if is_instance_valid(_hovered) and _hovered.get_global_rect().has_point(_last_mouse):
+				_hover_focus(_hovered)
 	elif event is InputEventMouseButton:
-		_hover_live = true
+		hold_hover()
 	elif (
 		(
 			event is InputEventKey
@@ -278,11 +290,6 @@ func _track_hover(event: InputEvent) -> void:
 		and event.is_pressed()
 	):
 		hold_hover()
-
-
-func _focus_hovered() -> void:
-	if is_instance_valid(_hovered):
-		_hover_focus(_hovered)
 
 
 func _leave_hover(button: Button) -> void:
@@ -295,9 +302,8 @@ func _hover_focus(button: Button) -> void:
 	if (
 		_hover_live
 		and allowed()
-		and button.is_visible_in_tree()
-		and not button.disabled
-		and button.modulate.a > 0
+		and button.focus_mode != Control.FOCUS_NONE
+		and MenuFocus.can_hover(button)
 	):
 		button.grab_focus()
 
@@ -359,7 +365,7 @@ func _refresh_hints() -> void:
 		image_center = image_center.clamp(safe.position + half_image, safe.end - half_image)
 		point.x = clampf(point.x, safe.position.x, safe.end.x - hit_size.x)
 		point.y = clampf(point.y, safe.position.y, safe.end.y - hit_size.y)
-		# RCW-0263：高 DPI 下 44*device_factor 的透明翻页热区不得侵入页脚或列表外按钮（如回想页「返回」）。
+		# RCW-0263 / RCW-0264：高 DPI 或高界面缩放下透明翻页热区不得侵入页脚、页签或同面板其他按钮。
 		var clipped: Rect2 = _avoid_external_buttons(Rect2(point, hit_size), is_down)
 		button.project(
 			art,
@@ -374,13 +380,7 @@ func _refresh_hints() -> void:
 func _avoid_external_buttons(area: Rect2, is_down: bool) -> Rect2:
 	var top_limit: float = area.position.y
 	var bottom_limit: float = area.end.y
-	var external: Array[Button] = []
-	if is_instance_valid(footer):
-		external.append(footer)
-	for extra: Button in extra_buttons:
-		if is_instance_valid(extra):
-			external.append(extra)
-	for other: Button in external:
+	for other: BaseButton in _external_buttons():
 		if not other.is_visible_in_tree():
 			continue
 		var box: Rect2 = other.get_global_rect()
@@ -392,6 +392,33 @@ func _avoid_external_buttons(area: Rect2, is_down: bool) -> Rect2:
 			top_limit = maxf(top_limit, box.end.y)
 	var height: float = maxf(0.0, bottom_limit - top_limit)
 	return Rect2(area.position.x, top_limit, area.size.x, height)
+
+
+func _external_buttons() -> Array[BaseButton]:
+	var external: Array[BaseButton] = []
+	if is_instance_valid(footer):
+		external.append(footer)
+	for extra: Button in extra_buttons:
+		if is_instance_valid(extra) and not external.has(extra):
+			external.append(extra)
+	var owner: Node = get_parent()
+	if owner is Control:
+		_collect_external_buttons(owner as Control, external)
+	return external
+
+
+func _collect_external_buttons(root: Control, out: Array[BaseButton]) -> void:
+	for child: Node in root.get_children():
+		if child == self or child == scroll or child == up or child == down:
+			continue
+		if child is Control and (child as Control).top_level:
+			continue
+		if child is BaseButton:
+			var button: BaseButton = child as BaseButton
+			if button.mouse_filter != Control.MOUSE_FILTER_IGNORE and not out.has(button):
+				out.append(button)
+		if child is Control:
+			_collect_external_buttons(child as Control, out)
 
 
 func _anchors() -> Array[int]:
@@ -467,7 +494,6 @@ func _geometry_changed() -> void:
 func _input(event: InputEvent) -> void:
 	# pressed可同步重建并移出本节点；先保存viewport，禁止回树查询悬空宿主。
 	var viewport: Viewport = get_viewport()
-	_track_hover(event)
 	if handle_event(event):
 		if is_instance_valid(viewport):
 			viewport.set_input_as_handled()
@@ -477,6 +503,8 @@ func handle_event(event: InputEvent) -> bool:
 	if not allowed():
 		reset_pointer()
 		return false
+	# GameUi 关闭了本节点的 _input 并直接转发到这里，两条输入路径都要更新悬停。
+	_track_hover(event)
 	if event is InputEventScreenTouch:
 		var touch: InputEventScreenTouch = event as InputEventScreenTouch
 		return _touch(touch)
@@ -550,6 +578,9 @@ func _mouse_button(mouse: InputEventMouseButton) -> bool:
 			refresh()
 			return true
 	if mouse.button_index == MOUSE_BUTTON_LEFT:
+		if mouse.canceled and _pointer == -2:
+			reset_pointer()
+			return true
 		return _point(mouse.position, mouse.pressed, -2)
 	return false
 
@@ -592,6 +623,7 @@ func _point(point: Vector2, pressed: bool, pointer: int) -> bool:
 		_drag(point, pointer)
 	_pointer = -1
 	var selected: Button = _pressed
+	MenuPress.end(selected)
 	var refused: Button = _refused
 	_pressed = null
 	_refused = null
@@ -643,6 +675,7 @@ func _begin_point(point: Vector2, pointer: int) -> bool:
 		return false
 	InputDiag.note("scroll", "press_taken candidate=%s" % InputDiag.describe(candidate))
 	_pressed = candidate
+	MenuPress.begin(candidate)
 	_refused = button_at(point, true) if candidate == null else null
 	_pointer = pointer
 	_start = point
@@ -672,6 +705,7 @@ func _drag(point: Vector2, pointer: int) -> bool:
 	if pointer != _pointer:
 		return false
 	if point.distance_to(_start) > 6 * UiScale.device_factor:
+		MenuPress.end(_pressed)
 		_dragged = true
 	scroll.scroll_vertical = _snap(_scroll_start - (point.y - _start.y))
 	refresh()

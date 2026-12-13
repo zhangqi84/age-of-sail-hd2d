@@ -459,8 +459,3 @@ func _watch_cursor(button: Button) -> void:
 			if is_instance_valid(_frame_scroll):
 				_frame_scroll.reveal(button)
 	)
-	button.mouse_entered.connect(
-		func() -> void:
-			if visible and not button.disabled:
-				ui_sound.emit(&"cursor")
-	)

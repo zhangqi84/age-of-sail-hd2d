@@ -174,6 +174,13 @@ func handle_input(event: InputEvent) -> bool:
 	return false
 
 
+func select_value(value: int) -> void:
+	for i: int in _sheet.options.size():
+		if _sheet.options[i].value == value:
+			_pick(i)
+			return
+
+
 func _pick(i: int) -> void:
 	if not visible or _detail != null:
 		return
@@ -289,7 +296,12 @@ func _choices(parent: Control, area: Rect2, split: bool) -> void:
 		var option: MenuOption = options[i]
 		var row: Button = _row(column, height, -1 if locked else i)
 		var active: bool = option.value == _sheet.selected_ship if choosing_goods else i == _current
-		_style(row, active, locked)
+		if locked and not active and option.enabled:
+			# 副栏点击只申请换选，选择权仍在原父流程。
+			var parent_id: StringName = LedgerSpec.SHIPS if choosing_goods else _sheet.id
+			row.mouse_filter = Control.MOUSE_FILTER_STOP
+			row.pressed.connect(host.navigation.select_parent.bind(parent_id, option.value))
+		_style(row, active, locked and active)
 		if active:
 			chosen = row
 		_option(row, i, option, area.size.x, height, active and locked)
@@ -375,6 +387,7 @@ func _row(parent: Control, height: float, i: int) -> Button:
 		row.name = "Option%d" % i
 		row.set_meta(&"option", _sheet.options[i])
 		row.disabled = not _sheet.options[i].enabled
+		MenuFocus.follow_pointer(row, _can_hover, _focus.bind(i))
 		row.pressed.connect(_pick.bind(i))
 		_rows.append(row)
 	else:
@@ -387,6 +400,10 @@ func _style(row: Button, selected: bool, locked: bool = false) -> void:
 	row.add_theme_stylebox_override(&"normal", normal)
 	row.add_theme_stylebox_override(&"hover", normal if selected or locked else _hover)
 	row.add_theme_stylebox_override(&"pressed", _picked)
+
+
+func _can_hover() -> bool:
+	return visible and host.active
 
 
 func _focus(index: int) -> void:
@@ -451,6 +468,7 @@ func _render_bag() -> void:
 		# 图 11 中“使用”在左，保留原菜单的回答值与默认焦点。
 		var position_index: int = actions.options.size() - 1 - i
 		var button: Button = card.action_button(option, position_index, actions.options.size())
+		MenuFocus.follow_pointer(button, _can_hover, _focus_action.bind(i))
 		button.pressed.connect(host.submit.bind(Choice.answer(option.value)))
 		button.set_meta(&"option", option)
 		_rows.append(button)
@@ -463,10 +481,15 @@ func _move_action(step: int) -> void:
 	for i: int in range(1, _rows.size()):
 		var index: int = posmod(_action + step * i, _rows.size())
 		if not _rows[index].disabled:
-			_action = index
-			_style_actions()
-			host.ui_sound.emit(&"move")
+			_focus_action(index)
 			return
+
+
+func _focus_action(index: int) -> void:
+	if _action != index:
+		_action = index
+		_style_actions()
+		host.ui_sound.emit(&"move")
 
 
 func _style_actions() -> void:

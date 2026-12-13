@@ -76,6 +76,8 @@ var desc_reader: Hd2dSceneDesc = Hd2dSceneDesc.new()
 var origin: Vector2i = Vector2i.ZERO
 ## RC-416：点到别的 720 格段时替玩家逐步开过去的远目标。
 var seam: Hd2dSeaSeamClick = Hd2dSeaSeamClick.new()
+## 滚轮平滑缩放（0.7×–2.2×，中键或 Home 复位 1.0×）。
+var zoom: Hd2dSeaZoom = Hd2dSeaZoom.new()
 ## 舰队外观查询替身 func(uid) -> Dictionary（ship_type、nation、affiliation），测试注入；空时用 fleet_look。
 var look: Callable = Callable()
 ## NAV-8：等待输入超时后交空命令（core 当无输入步：续航、锚泊过时、自动航行一步）；截图等可关。
@@ -187,6 +189,7 @@ func _ready() -> void:
 	_scene_fog = Hd2dSceneDesc.section(scene_desc, "fog")
 	_dof = Hd2dSceneDesc.section(Hd2dSceneDesc.section(scene_desc, "post"), "dof")
 	_view_cells = Hd2dSceneDesc.number(_weather_desc, "view_cells", _view_cells)
+	zoom.configure(_view_cells)
 	Hd2dSeaShadow.configure(stage, Hd2dSceneDesc.section(scene_desc, "shadow"), _view_cells)
 	_ships_desc = Hd2dSceneDesc.section(scene_desc, "ships")
 	player = Hd2dSeaShip.new()
@@ -285,7 +288,11 @@ func enter(_state: GameState) -> void:
 	_camera.snap = true
 	_yaw_snap = true
 	_pace.reset()
+	if ground != null and ground.surface != null:
+		ground.surface.reset_trail()
+	zoom.configure(zoom.base_view_cells)
 	refresh()
+	zoom.apply(self)
 
 
 ## 还盖着载入遮罩（GameMain 据此挂“读取中”，叠层整屏盖着时不算）。
@@ -325,6 +332,7 @@ func refresh(snap_ship: bool = true) -> void:
 		_ports_data = session.ctx.data
 		ports.build(_ports_data)
 		villages.build(_ports_data)
+	villages.sync_state(session.ctx.state)
 	_position = session.ctx.services.voyage.get_player_position()
 	ground.build(Hd2dSeaGround.chunk_root(chunk_root, resolver), world, _position)
 	_configure_weather()
@@ -555,6 +563,7 @@ func _process(delta: float) -> void:
 		_light_now = Hd2dSeaBiomeLight.blend(_light_now, _light_goal, k)
 		_write_light()
 	_update_daylight(delta)
+	zoom.step(self, delta)
 	if _camera.step(delta, _pace.period(step_duration()), cell_size):
 		_aim_camera()
 	_update_destination()
@@ -562,6 +571,9 @@ func _process(delta: float) -> void:
 	weather_fx.place_fog_clear(stage.camera())
 	if port_labels != null:
 		port_labels.place(stage.camera())
+		if port_labels.sync_hover(self):
+			_update_port_labels()
+			port_labels.place(stage.camera())
 	_update_cover()
 	if _active and not presented and _is_presentable():
 		presented = true
@@ -655,9 +667,9 @@ func _place_ship(point: Vector3) -> void:
 func pick_cell(screen_pos: Vector2) -> Vector2i:
 	if stage == null:
 		return Vector2i(-1, -1)
-	var span: int = WINDOW + MARGIN * 2
-	var bounds: Rect2i = Rect2i(origin - Vector2i(MARGIN, MARGIN), Vector2i(span, span))
-	return Hd2dPicker.pick_square(stage.camera(), screen_pos, bounds, cell_size)
+	return Hd2dPicker.pick_square(
+		stage.camera(), screen_pos, Hd2dSeaClick.pick_bounds(self), cell_size
+	)
 
 
 func cell_screen_position(cell: Vector2i) -> Vector2:
@@ -706,23 +718,7 @@ func request_input() -> SeaCommand:
 			_pace.begin_tick(step_duration() + drift, clock.now_usec())
 			result.cancelled = true
 			return result
-		if (
-			answer[0]
-			not in [
-				&"move",
-				&"menu",
-				&"info",
-				&"organization",
-				&"command",
-				&"port_call",
-				&"landing",
-				&"destination",
-				&"stop",
-				&"chart",
-				&"fleet_command",
-				&"return_title"
-			]
-		):
+		if answer[0] not in Hd2dSeaClick.SEA_ACTIONS:
 			continue
 		seam.observe()
 		_idle_token += 1
@@ -761,24 +757,24 @@ func idle_seconds() -> float:
 func _target(point: Vector2) -> void:
 	if controls.paused:
 		return
-	var cell: Vector2i = pick_cell(point)
-	# 点到港名牌（徽标）就按那个港的格算（主导 2026-10-27：只用鼠标能玩通）；名牌浮在港口上方，直接拾取会落到北边的海面。
+	# 点到港名牌（徽标）或可见村落屋群优先按对应格算；名牌/屋群浮在地面上方，直接拾取可能落偏。
 	var port: Vector2i = port_labels.hit_cell(point) if port_labels != null else Vector2i(-1, -1)
-	if port.x >= 0:
-		cell = port
 	if _pick != null:
 		if _pick.id == &"voyage.destination":
-			Hd2dSeaClick.pick_destination(self, point, cell)
+			Hd2dSeaClick.pick_destination(self, point, Hd2dSeaClick.point_cell(self, point, port))
 			return
 		# RC-118（RCW-0209）：按下即从这里作答，也先按船体命中（原来点停港船报看不见船）；名牌优先。
 		var hit: Fleet = Hd2dSeaFleetPick.fleet_at(self, point) if port.x < 0 else null
-		_select_pointer_cell(NpcRules.position(hit) if hit != null else cell, hit)
+		var picked_cell: Vector2i = (
+			NpcRules.position(hit) if hit != null else (port if port.x >= 0 else pick_cell(point))
+		)
+		_select_pointer_cell(picked_cell, hit)
 		return
 	if not controls.waiting or session == null:
 		return
 	# NAV-18（用户 2026-10-19 定 Q4-A，world-map.md §4.5）：点选框内的海面等于“打开任意点航行 + 选中这一格”，
-	# 走原版 AutoPilotFlow.destination（入口置锚、港口格偏移、到达后靠港）。
-	cell = seam.aim(self, point, cell)  # RC-416：点到别的 720 格段时由 seam 逐步开过去
+	# 走原版 AutoPilotFlow.destination（入口置锚、港口/村落格偏移、到达后靠港或登陆确认）。
+	var cell: Vector2i = seam.aim(self, point, Hd2dSeaClick.point_cell(self, point, port))
 	if cell.x < 0:
 		return
 	_queued_pick = cell
@@ -807,20 +803,16 @@ func on_event(event: GameEvent) -> void:
 		var heading: int = event.data.get("heading", _heading)
 		if previous.x < 0:
 			shown = _flagship_point()
-		_play_points(shown, _pace.goal_for(_flagship_point(), cell_size * 2.0), heading)
+		_play_points(
+			shown,
+			_pace.goal_for(_flagship_point(), cell_size * Hd2dSeaSurface.CONTINUOUS_CELLS),
+			heading
+		)
 	elif event.type == &"world.sea_view":
 		refresh()
-	elif (
-		event.type
-		in [
-			&"world.sea_event",
-			&"world.discovered",
-			&"world.port_discovered",
-			&"combat.preparing",
-			&"combat.started",
-			&"voyage.arrived"
-		]
-	):
+	elif event.type in Hd2dSeaClick.STOP_EVENTS:
+		if event.type in [&"voyage.arrived", &"voyage.landed"]:
+			seam.clear()
 		stop_path()
 		refresh()
 	FrameLog.lap(&"sea_view_moved" if event.type == &"voyage.moved" else &"sea_view_event", started)
@@ -874,7 +866,7 @@ func pick_on_map(spec: MapPickSpec) -> Choice:
 	_set_cursor(_position - origin if _position.x >= 0 else Vector2i.ZERO)
 	if markers.pointer:
 		markers.hide_cursor()
-	var result: Choice = _take_queued_pick(spec)
+	var result: Choice = Hd2dSeaClick.take_queued_pick(self, spec)
 	if result == null:
 		result = await picked
 	if session.ctx != owner:
@@ -884,23 +876,6 @@ func pick_on_map(spec: MapPickSpec) -> Choice:
 	markers.hide_cursor()
 	_update_port_labels()
 	return result
-
-
-## 点海面排好的格（NAV-18）：只给任意点航行的选点用，取一次即清；对不上选项时返回 null，照常等玩家选。
-func _take_queued_pick(spec: MapPickSpec) -> Choice:
-	var cell: Vector2i = _queued_pick
-	_queued_pick = Vector2i(-1, -1)
-	if cell.x < 0 or spec.id != &"voyage.destination":
-		return null
-	for option: MenuOption in spec.options:
-		if not option.enabled or option.label == null or option.label.args.size() < 2:
-			continue
-		var x: int = option.label.args[0]
-		var y: int = option.label.args[1]
-		if cell == Vector2i(x, y):
-			_set_cursor(cell - origin)
-			return Choice.answer(option.value)
-	return null
 
 
 ## fleet_uid ≥ 0 时作答带上 MapPickSpec.FLEET 前缀的舰队 uid（侦察认点中的那艘）。
@@ -944,6 +919,8 @@ func _map_cancel() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if zoom.handle_input(self, event):
+		return
 	if _pick == null or controls.paused:
 		return
 	if event is InputEventMouseMotion:

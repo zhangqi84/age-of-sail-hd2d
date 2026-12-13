@@ -133,3 +133,21 @@ func test_street_dims_while_centered_card_open() -> void:
 	await get_tree().process_frame
 	assert_false(_hud.city_menu.dim.visible, "海上不压")
 	ConfirmCardView.centered_open = false
+
+
+func test_hover_moves_city_command_focus_only_at_root() -> void:
+	_hud.set_menu_open(true)
+	await _hud.city_menu._unfold.finished
+	var buttons: Array[Button] = _hud.command_buttons
+	await RealInput.move(get_tree(), get_viewport(), buttons[4].get_global_rect().get_center())
+	assert_true(buttons[4].has_focus())
+	assert_true(_requested.is_empty())
+	_busy = true
+	await RealInput.move(get_tree(), get_viewport(), buttons[2].get_global_rect().get_center())
+	assert_true(buttons[4].has_focus(), "子菜单打开时主命令不能抢焦点")
+	_busy = false
+	_key(KEY_ENTER)
+	assert_eq(_requested, [&"system"] as Array[StringName])
+	await RealInput.move(get_tree(), get_viewport(), buttons[1].get_global_rect().get_center())
+	assert_true(buttons[1].has_focus())
+	assert_eq(_hud.active_command, -1, "回到根层改选后撤掉上次命令的金底")

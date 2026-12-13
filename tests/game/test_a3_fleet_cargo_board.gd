@@ -219,3 +219,17 @@ func test_rc420_load_click_survives_scale_announce() -> void:
 	assert_eq(answers.size(), 1, "按着时来的倍率通知不吞点击")
 	if not answers.is_empty():
 		assert_eq(CargoBoardSpec.command(answers[0]), CargoBoardSpec.Command.SET)
+
+
+func test_hover_changes_cargo_row_without_loading_or_interrupting_edit() -> void:
+	var answers: Array[Choice] = []
+	await _ask(_spec(), answers)
+	var board: FleetCargoBoard = _board()
+	var row: Control = board.find_child("Row1", true, false) as Control
+	await RealInput.move(get_tree(), get_viewport(), row.get_global_rect().get_center())
+	assert_eq(board.focus_row(), 1)
+	board.step_box().grab_focus()
+	var other: Control = board.find_child("Row2", true, false) as Control
+	await RealInput.move(get_tree(), get_viewport(), other.get_global_rect().get_center())
+	assert_eq(board.focus_row(), 1)
+	assert_true(answers.is_empty())

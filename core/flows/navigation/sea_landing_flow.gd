@@ -69,6 +69,63 @@ static func run(ctx: FlowContext, voyage: VoyageService) -> FlowResult:
 		await ctx.ui.show_text(TextRef.ui("world.message", [441]))
 		if not calendar.owns(ctx):
 			return calendar.replaced()
+	return await _enter_site(ctx, voyage, world, point, tile)
+
+
+## 直接从旗舰邻格（OFFSETS）向指定村落原点发起登陆（点击村落自动导航到达、或点村落旁快捷“登陆”钮共用）；
+## 船不在该村落邻格时不触发远程登陆。同时复核目标村落仍处于可见状态；expected_site_id >= 0 时须匹配该编号。
+static func run_at(
+	ctx: FlowContext, voyage: VoyageService, village_origin: Vector2i, expected_site_id: int = -1
+) -> FlowResult:
+	if not ctx.services.world is WorldService or ctx.data.world_map() == null:
+		Diagnostics.error(&"voyage.landing_world_missing")
+		return FlowResult.make()
+	var world: WorldService = ctx.services.world
+	var visible_id: int = ArrivalRules.visible_village_at(village_origin, ctx.state, ctx.data)
+	if visible_id < 0 or (expected_site_id >= 0 and visible_id != expected_site_id):
+		return FlowResult.make()
+	var map: WorldMapDef = ctx.data.world_map()
+	var ship: Vector2i = voyage.get_player_position()
+	for offset: Vector2i in OFFSETS:
+		var point: Vector2i = ship + offset
+		if map.width > 0:
+			point.x = posmod(point.x, map.width)
+		var delta: Vector2i = point - village_origin
+		if map.width > 0:
+			delta.x = posmod(delta.x, map.width)
+		if delta.x not in [0, 1] or delta.y not in [0, 1]:
+			continue
+		var tile: int = map.tile(point)
+		if not ArrivalRules.land_tile(tile):
+			continue
+		if ctx.state.voyage.landing_kind != 0 and voyage.landing_site == visible_id:
+			if voyage.landing_water < 0:
+				voyage.warn_once(&"voyage.saved_landing_water_pending")
+				return FlowResult.make()
+			return await LandingFlow.new(ctx, world, voyage.landing_site, voyage.landing_water).run(
+				false
+			)
+		return await _enter_site(ctx, voyage, world, point, tile)
+	return FlowResult.make()
+
+
+## 按发现物编号向指定村落发起直接登陆（供海面“登陆”快捷钮调用）；复核本局可见性与邻接关系。
+static func run_site(ctx: FlowContext, voyage: VoyageService, site_id: int) -> FlowResult:
+	if ctx.data == null or site_id < 0:
+		return FlowResult.make()
+	var definition: DiscoveryDef = ctx.data.discovery(site_id)
+	if definition == null or definition.difficulty <= 0:
+		return FlowResult.make()
+	return await run_at(ctx, voyage, Vector2i(definition.world_x, definition.world_y), site_id)
+
+
+static func _enter_site(
+	ctx: FlowContext, voyage: VoyageService, world: WorldService, point: Vector2i, tile: int
+) -> FlowResult:
+	var calendar: CalendarService = ctx.services.calendar
+	var had_wait: bool = ctx.state.voyage.landing_kind != 0
+	var old_site: int = ctx.state.voyage.current_landing_site_id
+	var old_water: int = ctx.state.voyage.current_landing_water
 	var sites: Dictionary[int, Vector2i] = {}
 	for site: DiscoveryState in ctx.state.discoveries:
 		var definition: DiscoveryDef = ctx.data.discovery(site.id)
@@ -76,12 +133,21 @@ static func run(ctx: FlowContext, voyage: VoyageService) -> FlowResult:
 			sites[site.id] = Vector2i(definition.world_x, definition.world_y)
 	var identifier: int = ArrivalRules.landing_site_at(point, sites)
 	var water: int = 0 if tile == 0x59 else 1
+	ctx.state.voyage.current_landing_water = -1
 	var result: FlowResult = await LandingFlow.new(ctx, world, identifier, water).run()
-	if (
-		calendar.owns(ctx)
-		and result.kind == FlowResult.Kind.OK
-		and ctx.state.voyage.landing_kind != 0
-	):
+	if not calendar.owns(ctx):
+		return result
+	var entered: bool = ctx.state.voyage.current_landing_water >= 0
+	if entered:
+		voyage.auto_landing_cell = Vector2i(-1, -1)
+		var anchored_now: bool = ctx.state.voyage.anchored
+		ctx.state.voyage.anchored = false
+		ControlRules.toggle_anchor(ctx.state.voyage)
+		ctx.state.voyage.anchored = anchored_now
+	elif had_wait and ctx.state.voyage.landing_kind != 0:
+		ctx.state.voyage.current_landing_site_id = old_site
+		ctx.state.voyage.current_landing_water = old_water
+	if entered and result.kind == FlowResult.Kind.OK and ctx.state.voyage.landing_kind != 0:
 		voyage.landing_site = identifier
 		voyage.landing_water = water
 		ctx.events.emit(&"voyage.landed", {"site_id": identifier})

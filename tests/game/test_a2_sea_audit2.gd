@@ -56,9 +56,10 @@ func _left(control: Control) -> float:
 
 
 func _bar(durability: Vector2i, crew: Vector2i) -> HdFleetBar:
+	HdFleetBar.reset_collapsed()
 	var bar: HdFleetBar = HdFleetBar.new()
 	add_child_autofree(bar)
 	bar.fit(1.0)
-	bar.size = Vector2(HdFleetBar.WIDTH, 236)
+	bar.size = Vector2(HdFleetBar.WIDTH, HdFleetBar.HEIGHT)
 	bar.show_ship(null, "圣克鲁斯号", [durability, crew], ["耐久", "水手"])
 	return bar

@@ -1,5 +1,5 @@
-# L2 落点规则 B（用户 10-26 选定）：设施里打开数量输入时，刚才的菜单留在原位（当时画面的静态快照，
-# 选中条照旧），数量面板紧贴它的右侧、顶边对齐。只改表现，作答仍由数量面板负责。
+# L2 落点规则 B（用户 10-26 选定）：设施里打开数量输入时，刚才的菜单留在原位（保留排好版的可见行，
+# 选中条照旧），数量面板紧贴它的右侧、顶边对齐。父栏可改选，数量面板照常取消。
 # A2 城市 09、12、16：港内子菜单作答时同样拍下留在原位（根层命令列左侧），接着打开的表格、配给、存档面板
 # 贴它左侧、底边对齐；下一个是一般子菜单、或离开港内时撤掉。快照只在面板显示时显示。
 class_name HdNumberGhost
@@ -19,15 +19,13 @@ const THROUGH_ROOT: Array[StringName] = [&"guild.country"]
 
 ## 设施菜单作答时调用（面板收起之前）：拍下菜单面板留在原位。真实流程是“选项 → 店员台词 → 数量输入”，
 ## 等到建数量输入时菜单早已收起，所以在作答这一刻拍。
-static func capture(ui: GameUi) -> void:
+static func capture(ui: GameUi, value: int = -1) -> void:
 	if _port_menu(ui) or SeaSubPanel.root_open(ui):
 		_remember_choice(ui)
-		_capture_port(ui)
+		_capture_port(ui, value)
 		return
 	if (
-		# 无头运行没有画面可取（取视口图会报 texture 为空）。
-		DisplayServer.get_name() == "headless"
-		or ui._kind != &"menu"
+		ui._kind != &"menu"
 		or not ui.active
 		or not is_instance_valid(ui.facility_view)
 		or not ui.facility_view.visible
@@ -36,34 +34,25 @@ static func capture(ui: GameUi) -> void:
 		return
 	if ui.menu_id in THROUGH_ROOT and _root_like_ghost(ui):
 		return
-	var rect: Rect2 = ui._panel.get_global_rect()
-	var image: Image = ui.get_viewport().get_texture().get_image()
-	if image == null or image.is_empty():
+	var ghost: HdMenuSnapshot = HdMenuSnapshot.take(ui, value)
+	if ghost == null:
 		return
-	var region: Rect2i = Rect2i(rect).intersection(Rect2i(Vector2i.ZERO, image.get_size()))
-	if not region.has_area():
-		return
-	# 只有拍到新菜单才替换旧快照；确认框作答不清掉它（交易所：商品 → 价格确认 → 议价数量）。
 	release(ui)
 	_drop_stash(ui)
-	var ghost: TextureRect = TextureRect.new()
 	ghost.name = NAME
-	ghost.texture = ImageTexture.create_from_image(image.get_region(region))
-	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ghost.position = Vector2(region.position)
-	ghost.size = Vector2(region.size)
 	_follow_scale(ghost)
 	# A3 ⑥ 王-05（定稿帧 03）：晋见菜单选“势力状况”后菜单停在原位，势力板摆在它右侧。
 	ghost.set_meta(&"root_like", FacilityChrome.is_root(ui))
 	ui.facility_view.add_child(ghost)
-	back_hit(ui, ghost)
+	if is_instance_valid(ui._facility_back) and ui._facility_back.is_visible_in_tree():
+		back_hit(ui, ghost)
 	_follow_facility(ui, ghost)
 
 
-## RC-354（主导 11-22）：快照里菜单末行（“离开”／“退下”）照旧画着，叠透明热区，点了等同右键返回。
+## RC-354（主导 11-22）：快照里菜单末行（“离开”／“退下”／“返回”）照旧画着，叠透明热区，点了等同右键返回。
 ## 在收起菜单面板之前调用（要量末行位置）；ghost 已按面板位置摆好。
 static func back_hit(ui: GameUi, ghost: Control) -> Control:
-	var last: Control = _last_row(ui)
+	var last: Control = ui._facility_back if is_instance_valid(ui._facility_back) else _last_row(ui)
 	if last == null:
 		return null
 	var at: Rect2 = last.get_global_rect()
@@ -92,7 +81,7 @@ static func _follow_facility(ui: GameUi, ghost: TextureRect) -> void:
 	)
 
 
-## 快照是拍下的像素：窗口改尺寸（界面倍率变了）时按新旧倍率等比缩放位置与大小，不然会停在旧尺寸
+## 快照保留可见行：窗口改尺寸（界面倍率变了）时按新旧倍率等比缩放位置与大小，不然会停在旧尺寸
 ## （A3 码-03：1280 档拍下的命令列在 1920 档只剩一半大）。快照撤掉时退订。
 static func _follow_scale(ghost: TextureRect) -> void:
 	ghost.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -197,27 +186,19 @@ static func _port_menu(ui: GameUi) -> bool:
 	)
 
 
-static func _capture_port(ui: GameUi) -> void:
-	if DisplayServer.get_name() == "headless":
+static func _capture_port(ui: GameUi, value: int) -> void:
+	# 海上只有“航海→委任”并列，港内仅系统、指令及人事可能打开并列叶子。
+	if (
+		ui.menu_id == &"fleet.information"
+		or (not HdMenuLayout.bottom_align and (ui.menu_id not in SeaSubPanel.SAIL or value != 0))
+	):
 		return
-	var rect: Rect2 = ui._panel.get_global_rect()
-	if is_instance_valid(ui._title) and ui._title.is_visible_in_tree():
-		# 卷轴标题压在面板顶边上方，一起拍。
-		rect = rect.merge(ui._title.get_global_rect())
-	var image: Image = ui.get_viewport().get_texture().get_image()
-	if image == null or image.is_empty():
-		return
-	var region: Rect2i = Rect2i(rect).intersection(Rect2i(Vector2i.ZERO, image.get_size()))
-	if not region.has_area():
+	var ghost: HdMenuSnapshot = HdMenuSnapshot.take(ui, value)
+	if ghost == null:
 		return
 	release_port(ui)
 	var host: Node = ui._panel.get_parent()
-	var ghost: TextureRect = TextureRect.new()
 	ghost.name = PORT_NAME
-	ghost.texture = ImageTexture.create_from_image(image.get_region(region))
-	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ghost.position = Vector2(region.position)
-	ghost.size = Vector2(region.size)
 	ghost.hide()
 	host.add_child(ghost)
 	host.move_child(ghost, ui._panel.get_index())

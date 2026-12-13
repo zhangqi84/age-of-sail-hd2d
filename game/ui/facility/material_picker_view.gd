@@ -39,6 +39,7 @@ var _pick: Button
 var _back: Button
 var _compare: Label
 var _current: int = 0
+var _armed: int = -1
 
 
 func _ready() -> void:
@@ -173,11 +174,13 @@ func _rebuild() -> void:
 		buttons, _art, host.label(TextRef.ui("shipyard.material.pick")), &"primary", k, BUTTON
 	)
 	_pick.name = "Pick"
+	MenuFocus.follow_pointer(_pick)
 	_pick.pressed.connect(_submit)
 	_back = HdWidgets.button(
 		buttons, _art, host.label(TextRef.ui("common.back")), &"quiet", k, BUTTON
 	)
 	_back.name = "Back"
+	MenuFocus.follow_pointer(_back)
 	_back.pressed.connect(func() -> void: host.cancel())
 	HdWorkbench.place(self, PANEL, k)
 	_focus(clampi(_current, 0, maxi(0, _cards.size() - 1)))
@@ -281,13 +284,15 @@ func _material_card(index: int, k: float) -> Button:
 	)
 	sturdy.name = "Durability"
 	sturdy.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	MenuFocus.follow_pointer(card)
 	card.focus_entered.connect(_on_card_focus.bind(index))
-	# 鼠标：点一下选中，再点已选中的那张即选定。
-	card.button_down.connect(func() -> void: card.set_meta(&"was_current", _current == index))
+	# 悬停预览比较结果，不代替第一次点击。
 	card.pressed.connect(
 		func() -> void:
-			if card.get_meta(&"was_current", false) == true:
+			if _armed == index:
 				_submit()
+			else:
+				_focus(index)
 	)
 	return card
 
@@ -361,6 +366,7 @@ func _card_box(chosen: bool, k: float) -> StyleBoxFlat:
 func _focus(index: int) -> void:
 	if index < 0 or index >= _cards.size():
 		return
+	_armed = index
 	_cards[index].grab_focus()
 	_on_card_focus(index)
 

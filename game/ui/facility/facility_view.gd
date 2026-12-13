@@ -857,7 +857,9 @@ func menu_area(sub: bool) -> Rect2:
 	if sub:
 		return Rect2(design.position + Vector2(16, 136) * k, Vector2(560, 448) * k)
 	if facility == &"pub":
-		return Rect2(design.position + Vector2(40, 136) * k, Vector2(488, 560) * k)
+		# 根菜单去掉女侍标价后按七字长项收窄，保留女侍、赌博等子层原有的排版空间。
+		var width: float = 368.0 if current_menu == &"facility.pub" else 488.0
+		return Rect2(design.position + Vector2(40, 136) * k, Vector2(width, 560) * k)
 	return Rect2(design.position + Vector2(24, 128) * k, Vector2(368, 704) * k)
 
 

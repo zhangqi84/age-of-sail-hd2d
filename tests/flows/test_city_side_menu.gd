@@ -60,7 +60,7 @@ func moved_count(ctx: FlowContext) -> int:
 
 
 ## ACC-M05-CITY-C27
-func test_menu_return_keeps_held_direction_and_moves_once() -> void:
+func test_menu_return_stays_in_place_without_moving() -> void:
 	var ctx: FlowContext = context(
 		[
 			{"expect": "city_input", "action": "move", "choose": 1},
@@ -71,13 +71,18 @@ func test_menu_return_keeps_held_direction_and_moves_once() -> void:
 	)
 	var state: CityWalkState = walk(ctx)
 	var flow: CityWalkFlow = flow_with([0, 2])
+	var seed_after_move: Array[int] = []
+	mutate = func(c: FlowContext) -> void:
+		if seed_after_move.is_empty():
+			seed_after_move.append(c.rng.main.seed_state)
 	var result: CityExit = await flow.run(ctx, state)
 	assert_eq(result.kind, CityExit.Kind.INTERRUPTED)
 	assert_eq(calls, [2, 0] as Array[int])
-	# 子菜单CANCELLED/返回值0xFF都不清方向：每次返回各沿东向再走一格。
-	assert_eq(state.position(), Vector2i(33, 31))
+	# RCW-0265（DEC-MODERNIZE）：走动停步后反复开关侧栏子菜单不再沿上次方向多走格，也不额外抽随机。
+	assert_eq(state.position(), Vector2i(31, 31))
 	assert_eq(state.direction, 1)
-	assert_eq(moved_count(ctx), 3)
+	assert_eq(moved_count(ctx), 1)
+	assert_eq(ctx.rng.main.seed_state, seed_after_move[0])
 
 
 ## ACC-M05-CITY-C27
@@ -93,8 +98,9 @@ func test_ok_return_value_is_not_city_cost_or_direction() -> void:
 	var state: CityWalkState = walk(ctx)
 	var tick: int = ctx.state.calendar.tick
 	await flow_with([3]).run(ctx, state)
-	assert_eq(state.position(), Vector2i(28, 31), "AL=FF：返回值3不作方向，仍沿西向")
+	assert_eq(state.position(), Vector2i(29, 31), "AL=FF：返回值 3 不作方向，也不沿西向多走一步")
 	assert_eq(state.direction, 3)
+	assert_eq(moved_count(ctx), 1)
 	assert_eq(ctx.state.calendar.tick, tick, "城市循环不把子菜单返回值当成本")
 
 
@@ -116,7 +122,7 @@ func test_no_held_direction_means_no_move_and_no_random() -> void:
 
 
 ## ACC-M05-CITY-C27
-func test_invalid_move_value_does_not_replace_held_direction() -> void:
+func test_invalid_move_value_does_not_move_or_trigger_step_after_side_menu() -> void:
 	var ctx: FlowContext = context(
 		[
 			{"expect": "city_input", "action": "move", "choose": 2},
@@ -127,7 +133,8 @@ func test_invalid_move_value_does_not_replace_held_direction() -> void:
 	)
 	var state: CityWalkState = walk(ctx)
 	await flow_with([0]).run(ctx, state)
-	assert_eq(state.position(), Vector2i(30, 33), "方向行只产生1..4，越界值不改DI")
+	assert_eq(state.position(), Vector2i(30, 32), "越界方向与侧栏返回都不应产生额外移动")
+	assert_eq(state.direction, 2)
 
 
 ## ACC-M05-CITY-C27
@@ -162,33 +169,40 @@ func test_any_f0_date_byte_exits_before_move() -> void:
 		var result: CityExit = await flow_with([1]).run(ctx, state)
 		assert_eq(result.flow_result.kind, FlowResult.Kind.CANCELLED, field)
 		assert_eq(state.position(), Vector2i(31, 31), field)
-	# 239仍为有效BYTE，照常移动。
+	# 239 仍为有效 BYTE：菜单返回停在原地，后续显式移动仍照常推进。
 	mutate = func(c: FlowContext) -> void: c.state.calendar.day = 239
 	var valid: FlowContext = context(
 		[
 			{"expect": "city_input", "action": "move", "choose": 1},
 			{"expect": "city_input", "action": "side_menu", "choose": 1},
+			{"expect": "city_input", "action": "move", "choose": 1},
 			{"expect": "city_input", "stop_walk": true}
 		]
 	)
 	var moved: CityWalkState = walk(valid)
 	await flow_with([1]).run(valid, moved)
 	assert_eq(moved.position(), Vector2i(32, 31))
+	assert_eq(moved_count(valid), 2)
+	assert_eq((valid.ui._interaction as ScriptedInteraction).remaining(), 0)
 
 
 ## ACC-M05-CITY-C27
-func test_move_after_menu_still_checks_door() -> void:
+func test_side_menu_in_front_of_door_stays_until_explicit_move() -> void:
 	var ctx: FlowContext = context(
 		[
 			{"expect": "city_input", "action": "move", "choose": 0},
-			{"expect": "city_input", "action": "side_menu", "choose": 3}
+			{"expect": "city_input", "action": "side_menu", "choose": 3},
+			{"expect": "city_input", "action": "move", "choose": 0}
 		]
 	)
 	var state: CityWalkState = walk(ctx, Vector2i(30, 32))
 	var result: CityExit = await flow_with([3]).run(ctx, state)
+	assert_eq(calls, [3] as Array[int])
 	assert_eq(result.kind, CityExit.Kind.BUILDING)
 	assert_eq(result.building_id, 3)
 	assert_eq(state.position(), Vector2i(30, 30))
+	assert_eq(moved_count(ctx), 2, "菜单返回留在门前不自动进门，显式上移才触发门判定")
+	assert_eq((ctx.ui._interaction as ScriptedInteraction).remaining(), 0, "必须消费菜单后的显式上移指令")
 
 
 ## ACC-M05-CITY-C27
@@ -261,7 +275,7 @@ func test_service_injects_handlers_into_walk() -> void:
 	await service.run_walk(ctx, 0)
 	assert_eq(calls, [2] as Array[int])
 	var start: Vector2i = CityWalkRules.enter(ctx.data.city_map(0), 0).position()
-	assert_eq(service.get_walk_state().position(), start + Vector2i(0, 2))
+	assert_eq(service.get_walk_state().position(), start + Vector2i(0, 1))
 	service.set_side_menu(2, Callable())
 	calls.clear()
 	var input: WalkInput = WalkInput.new(

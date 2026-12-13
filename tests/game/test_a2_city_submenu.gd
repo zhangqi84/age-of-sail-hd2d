@@ -249,7 +249,7 @@ func test_hud_goal_on_map_flag() -> void:
 	assert_false(hud.goal_on_map, "没有目标时不跳地图")
 
 
-# A2（主导 11-12 定②）：港内命令列展开／收起时 HUD 发 menu_toggled，宿主据此让城市镜头把主角让到左侧。
+# A2（主导 11-12 定②）：港内命令列展开／收起时 HUD 发 menu_toggled，只通知开关状态。
 func test_hud_menu_toggled_signal() -> void:
 	var hud: GameHud = GameHud.new()
 	add_child_autofree(hud)

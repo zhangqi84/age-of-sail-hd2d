@@ -50,6 +50,7 @@ func _build() -> void:
 	_next = Button.new()
 	_done = Button.new()
 	for button: Button in [_previous, _next, _done]:
+		MenuFocus.follow_pointer(button)
 		button.focus_entered.connect(func() -> void: ui_sound.emit(&"cursor"))
 		button.custom_minimum_size.y = UiScale.target()
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL

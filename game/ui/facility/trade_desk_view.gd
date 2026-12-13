@@ -340,6 +340,8 @@ func _goods_row(index: int, line: TradeDeskRow) -> Button:
 	var bar: StyleBox = UiSkin.box(_art, &"hd2d.select.bar")
 	for state: StringName in [&"normal", &"hover", &"pressed", &"focus", &"hover_pressed"]:
 		row.add_theme_stylebox_override(state, bar if chosen else clear)
+	if line.enabled and _spec.stage == &"trade":
+		MenuFocus.follow_pointer(row, func() -> bool: return host.active, _pick.bind(index))
 	row.pressed.connect(_pick.bind(index))
 	if not chosen:
 		row.draw.connect(

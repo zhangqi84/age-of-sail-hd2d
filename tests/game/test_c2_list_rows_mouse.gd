@@ -59,6 +59,9 @@ func _answer_by_click(menu: MenuSpec, pick: Callable) -> int:
 	assert_not_null(row, "%s 找到要点的行" % menu.id)
 	if row == null:
 		return -1
+	await RealInput.move(get_tree(), get_viewport(), row.get_global_rect().get_center())
+	assert_true(row.has_focus(), "%s 单纯移动就选中目标行" % menu.id)
+	assert_true(got.is_empty())
 	assert_true(await click_control(row), "%s 行可见" % menu.id)
 	await wait_process_frames(4)
 	return got[0] if not got.is_empty() else -1
@@ -105,5 +108,9 @@ func test_combat_overlay_row_click_selects_command() -> void:
 	for index: int in 4:
 		overlay.add_button("指令 %d" % index, &"command", 10 + index)
 	await wait_process_frames(4)
+	var point: Vector2 = overlay.buttons[2].get_global_rect().get_center()
+	await RealInput.move(get_tree(), get_viewport(), point)
+	assert_true(overlay.buttons[2].has_focus())
+	assert_true(seen.is_empty())
 	assert_true(await click_control(overlay.buttons[2]), "指令行可见")
 	assert_eq(seen, [[&"command", 12]], "点哪行回答哪行")

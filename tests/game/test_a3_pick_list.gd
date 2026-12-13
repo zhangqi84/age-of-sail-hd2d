@@ -281,3 +281,16 @@ func test_rc420_card_action_click_survives_scale_announce() -> void:
 	if not answer.is_empty():
 		var choice: Choice = answer[0]
 		assert_eq(PickListSpec.action_of(choice), 2)
+
+
+func test_hover_previews_card_but_first_click_still_only_selects() -> void:
+	var answer: Array = []
+	var view: HdPickList = await _open(_spec(), answer)
+	await RealInput.move(get_tree(), get_viewport(), view.rows()[1].get_global_rect().get_center())
+	assert_eq(view.current(), 1)
+	assert_eq(_last(), 22)
+	assert_true(answer.is_empty())
+	await _click(view.rows()[1])
+	assert_true(answer.is_empty())
+	await _click(view.rows()[1])
+	assert_eq(answer.size(), 1)

@@ -51,6 +51,10 @@ var _hiding: bool = false
 
 func _init(host: Node) -> void:
 	_host = host
+	if host is GameHud:
+		for command: Button in (host as GameHud).command_buttons:
+			MenuFocus.follow_pointer(command, _at_root)
+			command.focus_entered.connect(_focus_command.bind(command))
 	dim = ColorRect.new()
 	dim.name = "CityMenuDim"
 	dim.color = Color(0, 0, 0, DIM)
@@ -75,6 +79,20 @@ func _init(host: Node) -> void:
 	host.add_child(tip)
 	button.mouse_entered.connect(_show_tip.bind(true))
 	button.mouse_exited.connect(_show_tip.bind(false))
+
+
+func _at_root() -> bool:
+	return open and not (busy.is_valid() and busy.call())
+
+
+## 子菜单占用期间保留所属命令的金底。回到根层后改选其他命令时撤掉旧金底。
+func _focus_command(command: Button) -> void:
+	var hud: GameHud = _host as GameHud
+	if not _at_root() or hud.is_sea() or hud.active_command < 0:
+		return
+	if hud.command_buttons[hud.active_command] != command:
+		hud.active_command = -1
+		hud._layout()
 
 
 ## 悬停提示文字（按最近一次输入的设备换说法，GameHud.set_device）。
@@ -243,3 +261,14 @@ static func screen_open(ui: GameUi) -> bool:
 	if HdConfirmLayout.showing() == ui and ui != null:
 		return true
 	return ui.active and ui._screens().any(func(screen: UiScreen) -> bool: return screen.visible)
+
+
+## RCW-0265：城内主栏或菜单/弹窗占着输入时为真，供 TravelInput 阻断摇杆回中与移动输入；
+## 实时读取 open 与 busy，主栏被直接隐藏而不发信号时也会立即恢复，不长久锁死输入。
+func blocks_city_move() -> bool:
+	if not is_instance_valid(_host):
+		return false
+	var hud: GameHud = _host as GameHud
+	if hud == null or hud.is_sea():
+		return false
+	return open or (busy.is_valid() and busy.call())

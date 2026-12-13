@@ -155,6 +155,13 @@ func _rebuild() -> void:
 	)
 	_cancel.name = "Cancel"
 	_cancel.pressed.connect(func() -> void: host.cancel())
+	for button: Button in [_ok, _cancel]:
+		MenuFocus.follow_pointer(button)
+		button.focus_entered.connect(func() -> void: _row = 2)
+	for button: Button in [_crew.minus, _crew.plus, _guns.minus, _guns.plus]:
+		MenuFocus.follow_pointer(button)
+		var index: int = 0 if button in [_crew.minus, _crew.plus] else 1
+		button.focus_entered.connect(func() -> void: _row = index)
 	_crew.changed.connect(func(_value: int) -> void: _refresh())
 	_guns.changed.connect(func(_value: int) -> void: _refresh())
 	HdWorkbench.place(self, PANEL, k)

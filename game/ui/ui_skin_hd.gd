@@ -857,6 +857,7 @@ static func style_choices_by_focus(buttons: Array[Button], scale: float) -> void
 	var group: Array[Button] = buttons.duplicate()
 	for button: Button in group:
 		if not button.has_meta(&"choice_scale"):
+			MenuFocus.follow_pointer(button)
 			button.focus_entered.connect(_restyle_choices.bind(group))
 			button.focus_exited.connect(_restyle_choices.bind(group))
 		button.set_meta(&"choice_scale", scale)

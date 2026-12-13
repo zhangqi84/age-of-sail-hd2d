@@ -598,6 +598,7 @@ func _button(callback: Callable) -> Button:
 	button.theme_type_variation = &"HdFramedButton"
 	button.clip_text = true
 	button.add_theme_font_override(&"font", UiSkinHd.font())
+	MenuFocus.follow_pointer(button)
 	button.pressed.connect(callback)
 	add_child(button)
 	return button

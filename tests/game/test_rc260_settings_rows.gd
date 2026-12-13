@@ -42,25 +42,21 @@ func test_rows_sit_on_game_and_sound_pages_with_plain_ends() -> void:
 	var follow: Button = _row("SeaFollow")
 	var speed: Button = _row("SeaSpeed")
 	var music: Button = _row("MusicSwitch")
-	assert_not_null(follow)
+	assert_null(follow, "海上镜头已持续居中，设置面板隐藏旧镜头跟船行")
 	assert_not_null(speed)
 	assert_not_null(music)
-	if follow == null or speed == null or music == null:
+	if speed == null or music == null:
 		return
-	assert_eq(_page(follow), 0, "镜头跟船在“游戏”页")
 	assert_eq(_page(speed), 0, "自动航行快慢在“游戏”页")
 	assert_eq(_page(music), 1, "背景音乐在“声音”页")
-	assert_eq(_end(follow, "Low"), _text("tight"))
-	assert_eq(_end(follow, "High"), _text("loose"))
 	assert_eq(_end(speed, "Low"), _text("fast"), "用户定稿：快 ↔ 慢")
 	assert_eq(_end(speed, "High"), _text("slow"))
-	for row: Button in [follow, speed]:
+	for row: Button in [speed]:
 		var texts: Array = row.find_children("*", "Label", true, false).map(
 			func(node: Node) -> String: return (node as Label).text
 		)
 		for text: String in texts:
 			assert_false(text.is_valid_int(), "不显示内部数值：%s" % text)
-	assert_almost_eq(_fill(follow), 0.3, 0.001, "镜头跟船 3：条三成")
 	assert_almost_eq(_fill(speed), 0.2, 0.001, "sea_delay 2：条两成，越满越慢")
 	_panel()._close()
 
@@ -73,15 +69,11 @@ func test_steps_write_save_through_rules() -> void:
 	ctx.state.settings.sea_delay = 2
 	main.presentation._open_preferences()
 	await get_tree().process_frame
-	var follow: Button = _row("SeaFollow")
 	var speed: Button = _row("SeaSpeed")
 	var music: Button = _row("MusicSwitch")
-	if follow == null or speed == null or music == null:
+	if speed == null or music == null:
 		fail_test("缺行")
 		return
-	var step: Callable = follow.get_meta(&"adjust")
-	step.call(1, false)
-	assert_eq(ctx.state.settings.scroll_range, 4, "往右更松")
 	var slower: Callable = speed.get_meta(&"adjust")
 	slower.call(1, false)
 	assert_eq(ctx.state.settings.sea_delay, 3, "往右更慢：每步等得更久")

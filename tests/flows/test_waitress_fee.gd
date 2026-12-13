@@ -1,5 +1,5 @@
 # 需求：REQ-M06-SERVICE   验收：ACC-M06-SERVICE
-# RC-173 现代化改动（DEC-MODERNIZE）：女侍每次进门收 10 金币照原版；入口标价，扣钱后说明花了多少。
+# RC-173 现代化改动（DEC-MODERNIZE）：女侍每次进门收 10 金币照原版；菜单不附标价，扣钱后说明花了多少。
 # A3 酒-10（主导 11-18）：花了多少改走左下短讯（economy.fee_paid），菜单下对白框是女侍的问候。
 # 主导 11-21：进门先说原版 146（92h），再收钱；原版有现成台词就不用现代句替换。
 extends GutTest
@@ -23,7 +23,7 @@ func context() -> FlowContext:
 	return ctx
 
 
-func test_entry_fee_is_labelled_and_said_after_paying_every_visit() -> void:
+func test_entry_fee_is_paid_and_reported_every_visit() -> void:
 	var ctx: FlowContext = context()
 	assert_not_null(ctx.services.economy.pub_session(0).waitress, "夹具：本港有女侍")
 	ctx.state.player.money = 25
@@ -58,15 +58,12 @@ func test_entry_fee_is_labelled_and_said_after_paying_every_visit() -> void:
 	assert_eq(before.id, PubText.message(146).id, "钱不够也先说 146，照原版")
 
 
-func test_pub_menu_notes_waitress_fee() -> void:
+func test_pub_menu_omits_waitress_price() -> void:
 	var ctx: FlowContext = context()
 	ctx.services.economy.end_pub()
 	await FacilityMenuFlow.run(ctx, &"pub", 0)
 	var menu: MenuSpec = ui.menus[0]
 	var commands: Array = FacilityMenuFlow.COMMANDS[&"pub"]
 	var waitress: MenuOption = menu.options[commands.find(&"waitress")]
-	assert_eq(waitress.note.id, &"ui:pub.waitress_price")
-	assert_eq(waitress.note.args, [PubWaitressFlow.ENTRY_FEE])
-	for option: MenuOption in menu.options:
-		if option != waitress:
-			assert_null(option.note, "只有女侍入口标价")
+	assert_eq(waitress.label.id, &"ui:facility.pub.waitress")
+	assert_null(waitress.note, "酒吧女侍入口不附标价")

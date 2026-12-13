@@ -328,10 +328,10 @@
       ],
       "expect_source": "contract",
       "id": "ACC-M05-CITY-C27",
-      "notes": "范围为共同返回合同，经CityWalkFlow.side_menus注入的测试处理器验证：子菜单OK/CANCELLED及返回值不作方向或城市成本；DI每次进入城镇循环清0，只由合法move改写；返回后先查港号FF、月/日/tick任一BYTE≥240，通过后沿保留方向走一步并照常判门；读档换状态或非OK/CANCELLED结果中断。原版地址来自英文DOS（共同规则载体），中文行8..11到具体菜单的绑定见C30。原版未匹配输入（selector FF且原input非0）同样会沿DI移动，本项目输入层不产生此类命令，未单列。",
-      "source": "exports/city-navigation/dos-v1/city/menu-table.json#MOD05:DOS-EN:MENU:0..3；docs/parallel/mod05-city.md（20BA4..20BD8、20BFD、20C85..20CFB）",
+      "notes": "范围为共同返回合同，经CityWalkFlow.side_menus注入的测试处理器验证：子菜单OK/CANCELLED及返回值不作方向或城市成本；返回后先查港号FF、月/日/tick任一BYTE≥240，读档换状态或非OK/CANCELLED结果中断。原版DOS（20BA4..20BD8、20BFD）会在侧栏返回后沿保留方向DI再走一步，导致城内停步开关子菜单后角色自行位移（RCW-0265）；按DEC-MODERNIZE（DEC-CITY-SIDEMENU-STAY）改为正常返回留在原地继续等待输入，不自动走步、不额外抽随机、不误触门。原版地址来自英文DOS（共同规则载体），中文行8..11到具体菜单的绑定见C30。",
+      "source": "exports/city-navigation/dos-v1/city/menu-table.json#MOD05:DOS-EN:MENU:0..3；docs/parallel/mod05-city.md（20BA4..20BD8、20BFD、20C85..20CFB）；docs/product-decisions.md（DEC-CITY-SIDEMENU-STAY）",
       "status": "covered",
-      "title": "城市侧栏4个菜单（输入行8..11）返回：AL=FF、方向DI保留、返回后先查港号与F0再移动"
+      "title": "城市侧栏4个菜单（输入行8..11）返回：AL=FF、先查港号与F0、正常返回留原地不自动走步"
     },
     {
       "dimensions": [

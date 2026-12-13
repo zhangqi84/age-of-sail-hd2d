@@ -105,9 +105,10 @@ func row_rect(index: int, safe: Rect2, k: float, squeeze: float = 1.0) -> Rect2:
 	)
 
 
-## 舰队栏上沿（全局 y），按 GameHud.FLEET_BAR 与倍率算，不等舰队栏排版（主导 12-07）。
+## 舰队栏上沿（全局 y）：按设计与倍率算，海上舰队栏实际在场且更高时取真实顶边（避免大字号下压住纸签）。
 static func fleet_top(safe: Rect2, k: float) -> float:
-	return safe.end.y - (1080.0 - GameHud.FLEET_BAR.position.y) * k
+	var planned: float = safe.end.y - (1080.0 - GameHud.FLEET_BAR.position.y) * k
+	return minf(planned, HdFleetBar.bar_top) if HdFleetBar.bar_top < INF else planned
 
 
 ## 指令列 count 行排在舰队栏之上、给纸签留出 TAG_ROOM 时，行高与行距要压到几成。

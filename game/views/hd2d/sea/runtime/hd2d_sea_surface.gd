@@ -12,6 +12,8 @@ const VISUAL_SKEW: float = 0.3367
 ## 航迹记录间隔（秒）与保留时长（秒）
 const TRAIL_STEP: float = 0.12
 const TRAIL_LIFE: float = 2.0
+## 与旗舰位置平滑共用的连续移动上限（格）。只比较相邻帧，正常快速航行可在一次采样间隔内走得更远。
+const CONTINUOUS_CELLS: float = 2.0
 ## 海上浪整体抬高振幅和的这么多倍，浪谷不低于静水面（同城市港内 RC-113）：暴风浪谷原先沉到浅海海底下面，
 ## 露出海底纯色的硬边块（RC-352）。近岸按离岸距离衰减到 0，岸线不动。
 const SWELL_REST: float = 1.0
@@ -24,6 +26,7 @@ var wind_dir: Vector2 = Vector2(1, 0)
 var wind01: float = 0.4  # 着色器的 wind（0–1）
 var storm: float = 0.0
 var glare_color: Color = Color(1.0, 0.85, 0.6)
+var _has_ship: bool = false
 var _ship_pos: Vector2 = Vector2.ZERO
 var _ship_fwd: Vector2 = Vector2(1, 0)
 var _ship_len: float = 2.0
@@ -68,8 +71,18 @@ func set_glare_color(c: Color) -> void:
 	_dirty = true
 
 
+## 换场或直接落位时从新船位重新采样，不把停留时间以内的两段航路连起来。
+func reset_trail() -> void:
+	_has_ship = false
+	_trail.clear()
+	_trail_t = 0.0
+
+
 ## 船：cell_point 为船中心的世界格坐标，heading 为航向单位向量（+x 东、+z 南），length_cells 船长（格），speed01 速度比 0–1
 func set_ship(cell_point: Vector2, heading: Vector2, length_cells: float, speed01: float) -> void:
+	if _ship_pos.distance_squared_to(cell_point) > CONTINUOUS_CELLS * CONTINUOUS_CELLS:
+		reset_trail()
+	_has_ship = true
 	_ship_pos = cell_point
 	if heading.length_squared() > 1e-6:
 		_ship_fwd = heading.normalized()
@@ -116,7 +129,7 @@ func _process_body(delta: float) -> void:
 func advance(delta: float) -> void:
 	swell.time += delta
 	_trail_t -= delta
-	if _trail_t <= 0.0:
+	if _has_ship and _trail_t <= 0.0:
 		_trail_t = TRAIL_STEP
 		_trail.push_front(Vector4(_ship_pos.x, _ship_pos.y, swell.time, _ship_speed))
 		while _trail.size() > Hd2dSeaQuality.TRAIL_POINTS[tier]:
