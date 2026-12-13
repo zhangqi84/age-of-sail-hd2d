@@ -4,7 +4,6 @@ import json
 import re
 from pathlib import Path
 from collections import defaultdict
-from opencc import OpenCC
 from .evidence import Evidence, destination, json_bytes
 from .sources import sha
 from ..text.review import merge_into_build as merge_review
@@ -271,7 +270,7 @@ def restore_ending_newlines(text: str, raw: bytes, tokens: list[dict]) -> str:
     return "".join(output)
 
 
-def simplify(text: str, converter: OpenCC, glossary: dict) -> str:
+def simplify(text: str, converter, glossary: dict) -> str:
     if JAPANESE_KANA.search(text):
         return text
     # 专名按最长匹配原子处理；占位符绕过词表与OpenCC。
@@ -572,6 +571,8 @@ def build_text(
     glossary = json.loads(
         (repo / "content/text/glossary.json").read_text(encoding="utf-8")
     )["terms"]
+    from opencc import OpenCC
+
     converter = OpenCC("t2s")
     approved_names = ApprovedNames.read(repo / "docs/text/glossary.json")
     compat = load_glyph_compat(repo / "content/text/glyph_compat.json")
