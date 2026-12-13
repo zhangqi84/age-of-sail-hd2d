@@ -395,16 +395,22 @@ def merge_into_build(
                     if folder != "ui" or is_reviewable_ui(v)
                 }
             )
+    records = load_records(review_dir / "records")
     plan_path = review_dir / "batches.json"
     membership, plan_state = (
         None,
         {"outdated_batches": [], "unbatched": sorted(entries)},
     )
     if plan_path.is_file():
+        batch_ids = list(entries) + [
+            tid
+            for tid in records
+            if tid.startswith("image-text:") and tid not in entries
+        ]
         membership, plan_state = resolve_batches(
-            json.loads(plan_path.read_text(encoding="utf-8")), list(entries)
+            json.loads(plan_path.read_text(encoding="utf-8")), batch_ids
         )
-    stats = apply_review(entries, load_records(review_dir / "records"), membership)
+    stats = apply_review(entries, records, membership)
     hant = load_hant_rewrites(review_dir)
     if hant:
         stats["zh_hant_rewritten"] = apply_hant_rewrites(

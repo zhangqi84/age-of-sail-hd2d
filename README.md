@@ -66,10 +66,11 @@ python3 tools/fetch_assets.py
 # 安装构建依赖
 pip install pillow jsonschema opencc-python-reimplemented
 
-# 一键构建全部运行时数据（零私有研究目录依赖，仅需您的正版 DOS 中文版原件目录）
+# 一键构建并校验全部运行时数据（零私有研究目录依赖，仅需您的正版 DOS 中文版原件目录）
 python3 tools/build_content.py \
     --project . \
-    --original /path/to/your-dos-original-files
+    --original /path/to/your-dos-original-files \
+    --verify
 
 # 导入资源并启动游戏
 godot --headless --path . --editor --import
@@ -79,6 +80,28 @@ godot --path .
 上述构建命令会自动核对您本地 DOS 原件的完整性（比对 `docs/inputs/original-files.sha256`），基于仓库内置纯技术规格（`tools/content/specs/`）一次性生成完整的 `data/` 运行时目录（包含全部数据表、初始状态、130 座城市地图与世界海图、图像与字库、7,377 条简体/繁体文本、结局序列、6 位主角剧情脚本、扩展包、11 首纯原创交响配乐以及 `data/manifest.json`）。
 
 > 若需重新全量构建，请先删除旧的 `data/` 与 `build/` 目录再执行上述命令。开发运行也支持通过 `godot --path . -- --data=/path/to/data` 或环境变量 `NEWKOUKAI2_DATA` 指定运行时数据目录。
+
+### 导出独立可执行文件（Windows `.exe` / macOS `.app`）
+
+完成上述 3 步并安装 Godot `4.7.2.stable` 官方导出模板后，可直接打包出独立运行包（含 `art.pck`、`audio.pck`、`licenses/` 与打开说明）：
+
+```bash
+# 导出 Windows x86_64 可执行程序
+python3 tools/export_game.py \
+    --project . \
+    --godot godot \
+    --preset "Windows Desktop" \
+    --output dist/windows/AgeOfSailHD2D.exe \
+    --release
+
+# 导出 macOS Universal .app 应用包
+python3 tools/export_game.py \
+    --project . \
+    --godot godot \
+    --preset "macOS" \
+    --output dist/macos/AgeOfSailHD2D.app \
+    --release
+```
 
 ### 可选：补全本地交响重编配乐与原版 FM 效果音
 

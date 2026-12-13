@@ -553,7 +553,7 @@ def build_sfx(
         if not os.environ.get("MUSIC_TOOL", "").strip():
             empty = {
                 "schema": "newkoukai2-sfx/v1",
-                "verified": False,
+                "verified": verify,
                 "build_mode": "skipped_no_music_tool",
                 "counts": {"sfx": 0, "voices_validated": 0},
                 "tracks": [],
