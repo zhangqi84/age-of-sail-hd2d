@@ -27,51 +27,55 @@ ORIGINAL_FEMALE_HEROES = frozenset({1})
 
 
 def read_inputs(
-    original: Path, research: Path, repo: Path, verify: bool
+    original: Path, research: Path | None, repo: Path, verify: bool
 ) -> tuple[bytes, bytes, dict]:
     expected = read_hashes(repo / "docs/inputs/original-files.sha256")
     sources = {name: expected[name] for name in ("MAIN.EXE", "DATA1.LZW")}
     check_hashes(original, sources)
-    research_sources = {
-        name.removeprefix("exports/"): digest
-        for name, digest in read_hashes(
-            repo / "docs/inputs/research-exports.sha256"
-        ).items()
-        if name.startswith("exports/state-catalog/dos-v")
-    }
-    check_hashes(research, research_sources)
     template = decode((original / "DATA1.LZW").read_bytes())[15].data
-    contract = json.loads(
-        (
-            research / "state-catalog/dos-v1/lifecycle/initial-template-contract.json"
-        ).read_text(encoding="utf-8")
-    )
-    if len(template) != contract["bytes"] or sha(template) != contract["sha256"]:
-        raise ValueError("初态模板与生命周期合同不一致")
-    if verify:
-        records = json.loads(
-            (research / "state-catalog/dos-v1/state/records.json").read_text(
-                encoding="utf-8"
-            )
+    if research is not None:
+        research_sources = {
+            name.removeprefix("exports/"): digest
+            for name, digest in read_hashes(
+                repo / "docs/inputs/research-exports.sha256"
+            ).items()
+            if name.startswith("exports/state-catalog/dos-v")
+        }
+        check_hashes(research, research_sources)
+        contract = json.loads(
+            (
+                research
+                / "state-catalog/dos-v1/lifecycle/initial-template-contract.json"
+            ).read_text(encoding="utf-8")
         )
-        for record in records:
-            expected_bytes = bytes.fromhex(record["M015_raw_hex"])
-            offset = record["M015_offset"]
-            if template[offset : offset + len(expected_bytes)] != expected_bytes:
-                raise ValueError(f"研究初态记录不一致：{record['DS_offset']}")
-        layouts = json.loads(
-            (research / "state-catalog/dos-v1/state/schemas.json").read_text(
-                encoding="utf-8"
+        if len(template) != contract["bytes"] or sha(template) != contract["sha256"]:
+            raise ValueError("初态模板与生命周期合同不一致")
+        if verify:
+            records = json.loads(
+                (research / "state-catalog/dos-v1/state/records.json").read_text(
+                    encoding="utf-8"
+                )
             )
+            for record in records:
+                expected_bytes = bytes.fromhex(record["M015_raw_hex"])
+                offset = record["M015_offset"]
+                if template[offset : offset + len(expected_bytes)] != expected_bytes:
+                    raise ValueError(f"研究初态记录不一致：{record['DS_offset']}")
+            layouts = json.loads(
+                (research / "state-catalog/dos-v1/state/schemas.json").read_text(
+                    encoding="utf-8"
+                )
+            )
+            for family, layout in layouts.items():
+                if LAYOUTS[family] != (
+                    layout["DS_base"],
+                    layout["count"],
+                    layout["stride"],
+                ):
+                    raise ValueError(f"记录布局与研究不一致：{family}")
+        sources.update(
+            {"exports/" + key: value for key, value in research_sources.items()}
         )
-        for family, layout in layouts.items():
-            if LAYOUTS[family] != (
-                layout["DS_base"],
-                layout["count"],
-                layout["stride"],
-            ):
-                raise ValueError(f"记录布局与研究不一致：{family}")
-    sources.update({"exports/" + key: value for key, value in research_sources.items()})
     return template, (original / "MAIN.EXE").read_bytes(), sources
 
 
@@ -356,7 +360,7 @@ def source_fingerprints(repo: Path) -> dict[str, str]:
 
 
 def write_documents(
-    project: Path, original: Path, research: Path, documents: dict[str, dict]
+    project: Path, original: Path, research: Path | None, documents: dict[str, dict]
 ) -> None:
     project = project.resolve()
     for relative in documents:
@@ -367,6 +371,7 @@ def write_documents(
             destination.is_relative_to(source.resolve())
             or source.resolve().is_relative_to(destination)
             for source in (original, research)
+            if source is not None
         ):
             raise ValueError("输出与只读来源重叠")
     for relative, document in documents.items():

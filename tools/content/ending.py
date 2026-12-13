@@ -66,14 +66,22 @@ def sequences(uses: list[dict]) -> dict:
 
 
 def build_ending(
-    project: Path, original: Path, research: Path, verify: bool, repo: Path
+    project: Path, original: Path, research: Path | None, verify: bool, repo: Path
 ) -> dict:
+    import json
+
     evidence = Evidence(original, research, repo)
-    catalog = sequences(evidence.document("text-catalog/dos-v1/uses.json"))
+    if research is not None:
+        catalog = sequences(evidence.document("text-catalog/dos-v1/uses.json"))
+    else:
+        spec_path = repo / "tools/content/specs/ending_sequences.json"
+        catalog = json.loads(spec_path.read_text(encoding="utf-8"))
+        evidence.source("END.EXE")
     Draft202012Validator(schemas()["ending_sequences"]).validate(catalog)
-    destination(
-        project, "data/tables/ending_sequences.json", (original, research)
-    ).write_bytes(json_bytes(catalog))
+    protected = tuple(p for p in (original, research) if p is not None)
+    destination(project, "data/tables/ending_sequences.json", protected).write_bytes(
+        json_bytes(catalog)
+    )
     return {
         "verified": verify,
         "errors": [],

@@ -23,7 +23,6 @@ from tools.content.music_remaster import (
     validate_pool,
     validate_remaster,
 )
-from tools.content.remaster import arrange2, loopcut, mix, mml2midi
 
 OPENING_MUSIC_END_SEC = 60.36
 OPENING_TOTAL_SEC = 65.20
@@ -93,6 +92,8 @@ def synthesize_remaster(
     tracks: list[int] | None = None,
 ) -> tuple[dict, list[dict]]:
     """在本地用 D2.MML + FluidSynth + SoundFont 合成 22+1 首交响曲，并合并仓库纯原创曲。"""
+    from tools.content.remaster import arrange2, loopcut, mix, mml2midi
+
     lut_path = repo / "tools/content/specs/opl_lut.json"
     tables = json.loads(lut_path.read_text(encoding="utf-8"))["tables"]
     selected = list(range(22)) if tracks is None else list(tracks)
@@ -272,9 +273,37 @@ def main() -> int:
         else None
     )
     dest = args.project / "data/music/remaster"
-    merged, _ = synthesize_remaster(
+    merged, music_index_rows = synthesize_remaster(
         d2_mml, args.soundfont, repo, dest, tracks=track_list
     )
+    music_index_path = args.project / "data/music/index.json"
+    if (
+        music_index_path.is_file()
+        and track_list is None
+        and len(music_index_rows) == 22
+    ):
+        music_index = json.loads(music_index_path.read_text(encoding="utf-8"))
+        for idx, row in enumerate(music_index.get("tracks", [])):
+            if idx < len(music_index_rows):
+                rem = music_index_rows[idx]
+                row["remaster"] = rem
+                if not row.get("file"):
+                    row["file"] = rem["file"]
+                    row["frames"] = rem["frames"]
+                    row["loop_available"] = rem["loop_available"]
+                    row["loop_start_frame"] = rem["loop_start_frame"]
+                    row["loop_end_frame"] = rem["loop_end_frame"]
+        music_index_path.write_text(
+            json.dumps(music_index, ensure_ascii=False, sort_keys=True, indent=2)
+            + "\n",
+            encoding="utf-8",
+        )
+    if (args.project / "data/manifest.json").is_file():
+        from tools.content.manifest import refresh_manifest
+
+        refreshed = refresh_manifest(args.project)
+        if refreshed is not None:
+            print(f"已刷新 data/manifest.json（{refreshed['files']} 个文件）")
     print(f"本地交响合成完成：{len(merged['tracks'])} 首曲目已输出到 {dest}")
     return 0
 

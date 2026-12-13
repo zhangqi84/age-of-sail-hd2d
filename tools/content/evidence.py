@@ -7,10 +7,14 @@ from .sources import read_hashes, sha
 
 
 class Evidence:
-    def __init__(self, original: Path, research: Path, repo: Path):
+    def __init__(self, original: Path, research: Path | None, repo: Path):
         self.original, self.research, self.repo = original, research, repo
         self.original_hashes = read_hashes(repo / "docs/inputs/original-files.sha256")
-        self.research_hashes = read_hashes(repo / "docs/inputs/research-exports.sha256")
+        self.research_hashes = (
+            read_hashes(repo / "docs/inputs/research-exports.sha256")
+            if research is not None
+            else {}
+        )
         self.used: dict[str, str] = {}
 
     def _read(self, path: Path, expected: str, key: str) -> bytes:
@@ -52,6 +56,8 @@ def destination(project: Path, relative: str, protected: tuple[Path, ...] = ()) 
     if path.resolve() != path or path.exists():
         raise ValueError(f"输出已存在或经过链接：{relative}")
     for source in protected:
+        if source is None:
+            continue
         if path.is_relative_to(source.resolve()) or source.resolve().is_relative_to(
             path
         ):

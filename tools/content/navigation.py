@@ -25,7 +25,8 @@ def navigation(main: bytes) -> dict:
 def build_navigation(project, original, research, repo) -> dict:
     evidence = Evidence(original, research, repo)
     result = navigation(evidence.source("MAIN.EXE"))
-    destination(
-        project, "data/tables/navigation.json", (original, research)
-    ).write_bytes(json_bytes(result))
+    protected = tuple(p for p in (original, research) if p is not None)
+    destination(project, "data/tables/navigation.json", protected).write_bytes(
+        json_bytes(result)
+    )
     return evidence.used

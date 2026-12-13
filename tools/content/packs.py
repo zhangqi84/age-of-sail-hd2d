@@ -376,7 +376,9 @@ def build_packs(
             target.exists()
             or target.resolve() != target
             or any(
-                target.is_relative_to(p.resolve()) for p in (source, original, research)
+                target.is_relative_to(p.resolve())
+                for p in (source, original, research)
+                if p is not None
             )
         ):
             raise ValueError("包输出覆盖或与来源重叠")

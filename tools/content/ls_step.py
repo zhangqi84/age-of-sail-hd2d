@@ -24,9 +24,10 @@ def verify_member(member: Member, row: dict) -> str | None:
 
 
 def build_ls(
-    project: Path, original: Path, research: Path, verify: bool, repo: Path
+    project: Path, original: Path, research: Path | None, verify: bool, repo: Path
 ) -> dict:
-    project, original, research = (p.resolve() for p in (project, original, research))
+    project, original = project.resolve(), original.resolve()
+    research = research.resolve() if research is not None else None
     # 防止输出路径通过链接写入只读材料，或者覆盖以前的产物。
     destination = project / "build" / "members"
     if destination.resolve() != destination or destination.exists():
@@ -34,6 +35,7 @@ def build_ls(
     if any(
         destination.is_relative_to(p) or p.is_relative_to(destination)
         for p in (original, research)
+        if p is not None
     ):
         raise ValueError("输出与只读来源重叠")
     hashes = {
@@ -47,28 +49,32 @@ def build_ls(
     if actual != set(hashes):
         raise ValueError("LZW 文件集合与原版 SHA 清单不同")
     check_hashes(original, hashes)
-    prefix = "exports/resource-catalog/dos-v1/"
-    research_hashes = {
-        name.removeprefix("exports/"): value
-        for name, value in read_hashes(
-            repo / "docs/inputs/research-exports.sha256"
-        ).items()
-        if name.startswith(prefix)
-    }
-    if not research_hashes:
-        raise ValueError("研究来源清单为空")
-    check_hashes(research, research_hashes)
-    catalog = json.loads(
-        (research / "resource-catalog/dos-v1/catalog.json").read_text(encoding="utf-8")
-    )
-    catalog_members = {}
-    for row in catalog["resources"]:
-        selector = row.get("selector", {})
-        if row.get("file") in hashes and set(selector) == {"member"}:
-            key = (row["file"], selector["member"])
-            if key in catalog_members:
-                raise ValueError(f"研究目录成员重复：{key}")
-            catalog_members[key] = row
+    research_hashes: dict[str, str] = {}
+    catalog_members: dict[tuple[str, int], dict] = {}
+    if research is not None:
+        prefix = "exports/resource-catalog/dos-v1/"
+        research_hashes = {
+            name.removeprefix("exports/"): value
+            for name, value in read_hashes(
+                repo / "docs/inputs/research-exports.sha256"
+            ).items()
+            if name.startswith(prefix)
+        }
+        if not research_hashes:
+            raise ValueError("研究来源清单为空")
+        check_hashes(research, research_hashes)
+        catalog = json.loads(
+            (research / "resource-catalog/dos-v1/catalog.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        for row in catalog["resources"]:
+            selector = row.get("selector", {})
+            if row.get("file") in hashes and set(selector) == {"member"}:
+                key = (row["file"], selector["member"])
+                if key in catalog_members:
+                    raise ValueError(f"研究目录成员重复：{key}")
+                catalog_members[key] = row
     oracle_path = repo / "tests/oracles/content/ls_members.json"
     oracle_bytes = oracle_path.read_bytes()
     oracle = json.loads(oracle_bytes)
@@ -80,7 +86,11 @@ def build_ls(
             raise ValueError(f"原始成员期望值重复或来源不一致：{key}")
         if row["directory_offset"] != 0x110 + row["member"] * 12:
             raise ValueError(f"期望值目录位置不一致：{key}")
-        if row["file"] == "OPGRAPH.LZW" and row["unpacked_sha256"] is None:
+        if (
+            row["file"] == "OPGRAPH.LZW"
+            and row["unpacked_sha256"] is None
+            and key in catalog_members
+        ):
             catalog_row = catalog_members[key]
             if (row["packed_offset"], row["packed_bytes"], row["unpacked_bytes"]) != (
                 catalog_row["locator"]["offset"],
@@ -107,7 +117,15 @@ def build_ls(
                 issue = (
                     verify_member(member, expected[key])
                     if key in expected
-                    else "研究目录缺少成员"
+                    and (
+                        research is not None
+                        or expected[key].get("unpacked_sha256") is not None
+                    )
+                    else (
+                        None
+                        if research is None and key in expected
+                        else "研究目录缺少成员"
+                    )
                 )
                 if key in expected and expected[key]["magic"] != signature:
                     issue = "文件签名不一致"

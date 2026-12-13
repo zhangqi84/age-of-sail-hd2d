@@ -37,8 +37,8 @@
 ### 环境要求
 
 - **Godot Engine**：`4.7.2.stable` 标准版（无需 .NET/C#）
-- **Python**：`3.11+`
-- **可选（用于本地交响配乐与效果音构建）**：`FluidSynth`、`ffmpeg`、MIT 授权音色库 `MuseScore_General.sf3`
+- **Python**：`3.11+`（构建 `data/` 需要 `pillow`、`jsonschema`、`opencc-python-reimplemented`）
+- **可选（用于本地交响配乐与原版 FM 效果音补全）**：`FluidSynth`、`ffmpeg`、MIT 授权音色库 `MuseScore_General.sf3`、C 编译器
 
 ### 第 1 步：克隆开源源码仓库（零 LFS）
 
@@ -60,21 +60,31 @@ python3 tools/fetch_assets.py
 > python3 tools/fetch_assets.py --local-dir ./releases
 > ```
 
-### 第 3 步：在本地从正版 DOS 原件构建运行时数据与音频
+### 第 3 步：在本地从正版 DOS 原件一键构建完整 `data/` 并启动
 
-1. **本地合成 8 个原版 FM 效果音**（仅需正版 `MAIN.EXE` 与 `FMDRV.COM`）：
-   ```bash
-   # 先编译本机 OPL 离线渲染工具（需要 C 编译器）
-   python3 tools/build_music_tool.py
-   # 设置 MUSIC_TOOL 环境变量后在本地合成到 data/sfx/
-   MUSIC_TOOL=/path/to/opl-render python3 tools/build_content.py \
-       --only sfx \
-       --project . \
-       --original /path/to/your-dos-original-files \
-       --verify
-   ```
+```bash
+# 安装构建依赖
+pip install pillow jsonschema opencc-python-reimplemented
 
-2. **本地交响重编 22+1 首原版背景音乐与片头配乐分轨**（仅需正版 `D2.MML` + FluidSynth + MIT `MuseScore_General.sf3`）：
+# 一键构建全部运行时数据（零私有研究目录依赖，仅需您的正版 DOS 中文版原件目录）
+python3 tools/build_content.py \
+    --project . \
+    --original /path/to/your-dos-original-files
+
+# 导入资源并启动游戏
+godot --headless --path . --editor --import
+godot --path .
+```
+
+上述构建命令会自动核对您本地 DOS 原件的完整性（比对 `docs/inputs/original-files.sha256`），基于仓库内置纯技术规格（`tools/content/specs/`）一次性生成完整的 `data/` 运行时目录（包含全部数据表、初始状态、130 座城市地图与世界海图、图像与字库、7,377 条简体/繁体文本、结局序列、6 位主角剧情脚本、扩展包、11 首纯原创交响配乐以及 `data/manifest.json`）。
+
+> 若需重新全量构建，请先删除旧的 `data/` 与 `build/` 目录再执行上述命令。开发运行也支持通过 `godot --path . -- --data=/path/to/data` 或环境变量 `NEWKOUKAI2_DATA` 指定运行时数据目录。
+
+### 可选：补全本地交响重编配乐与原版 FM 效果音
+
+完成第 3 步后游戏已可完整运行（使用仓库自带的 11 首纯原创地域/航海/港口交响配乐）。如需进一步还原原版 22+1 首交响改编配乐、片头配乐与 8 个原版 FM 效果音，可任选以下方式（构建脚本会自动更新 `data/manifest.json`）：
+
+1. **本地交响重编 22+1 首原版背景音乐与片头配乐分轨**（仅需正版 `D2.MML` + `FluidSynth` + `ffmpeg` + MIT `MuseScore_General.sf3`）：
    ```bash
    pip install mido numpy soundfile pedalboard pyloudnorm
    python3 -m tools.content.remaster.pipeline \
@@ -82,15 +92,20 @@ python3 tools/fetch_assets.py
        --soundfont /path/to/MuseScore_General.sf3 \
        --project .
    ```
-   生成完成后，将在 `data/music/remaster/` 中输出 22 首原版交响改编曲、剧情配乐 `story_joao_opening.ogg`、片头配乐分轨 `opening_music.ogg`，并自动合并仓库自带的 11 首纯原创地域/航海/港口交响配乐。
+   （也可在第 3 步直接带上环境变量 `REMASTER_SOUNDFONT=/path/to/MuseScore_General.sf3` 一次完成。）
 
-3. **导入资源并启动游戏**：
+2. **本地合成 8 个原版 FM 效果音**（仅需正版 `MAIN.EXE` 与 `FMDRV.COM`）：
    ```bash
-   godot --headless --path . --editor --import
-   godot --path .
+   # 先编译本机 OPL 离线渲染工具（需要 C 编译器）
+   python3 tools/build_music_tool.py
+   # 增量补全 data/sfx/ 并自动刷新 data/manifest.json
+   MUSIC_TOOL=/path/to/opl-render python3 tools/build_content.py \
+       --only sfx \
+       --project . \
+       --original /path/to/your-dos-original-files \
+       --verify
    ```
-
-> 开发运行支持通过 `godot --path . -- --data=/path/to/data` 或环境变量 `NEWKOUKAI2_DATA` 指定运行时数据目录。
+   （也可在第 3 步直接带上环境变量 `MUSIC_TOOL=/path/to/opl-render` 一次完成。）
 
 ---
 

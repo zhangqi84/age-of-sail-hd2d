@@ -118,19 +118,33 @@ def expand_world(
 
 
 def build_maps(
-    project: Path, original: Path, research: Path, verify: bool, repo: Path
+    project: Path, original: Path, research: Path | None, verify: bool, repo: Path
 ) -> dict:
     evidence = Evidence(original, research, repo)
-    catalog = {
-        r["resource_id"]: r
-        for r in evidence.document("resource-catalog/dos-v1/catalog.json")["resources"]
-    }
-    cities = evidence.document("city-navigation/dos-v2/resources/cities.json")
-    doors = evidence.document("city-navigation/dos-v2/resources/doors.json")
-    palettes = evidence.document("city-navigation/dos-v2/resources/palettes.json")
-    palette_select = evidence.document(
-        "city-navigation/dos-v2/resources/palette-select.json"
-    )
+    if research is not None:
+        catalog = {
+            r["resource_id"]: r
+            for r in evidence.document("resource-catalog/dos-v1/catalog.json")[
+                "resources"
+            ]
+        }
+        cities = evidence.document("city-navigation/dos-v2/resources/cities.json")
+        doors = evidence.document("city-navigation/dos-v2/resources/doors.json")
+        palettes = evidence.document("city-navigation/dos-v2/resources/palettes.json")
+        palette_select = evidence.document(
+            "city-navigation/dos-v2/resources/palette-select.json"
+        )
+    else:
+        catalog = {}
+        cities = []
+        doors = []
+        spec = json.loads(
+            (repo / "tools/content/specs/maps_palettes.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        palettes = spec["palettes"]
+        palette_select = spec["palette_select"]
     for selection_row in palette_select:
         selection_row["variant_id"] = (
             selection_row["palette_id"] + ":INVERT:" + str(selection_row["DAC_invert"])
@@ -146,7 +160,7 @@ def build_maps(
     selection, za = evidence.source("CHIP_NO.DAT"), evidence.source("ZA_DAT.DAT")
     world = decode(evidence.source("WORLDMAP.LZW"))
     data = decode(evidence.source("DATA1.LZW"))
-    protected = (original, research)
+    protected = tuple(p for p in (original, research) if p is not None)
     city_schema = json.loads(
         (repo / "tools/schema/city-map.schema.json").read_text("utf-8")
     )
@@ -156,7 +170,11 @@ def build_maps(
     for group in range(7):
         pixels = planar(chips[group * 2].data, 256, 4)
         rid = f"MOD01:DOS-CH:PORTCHIP.LZW:M{group * 2:03}"
-        if verify and sha(pixels) != catalog[rid]["representation"]["sha256"]:
+        if (
+            verify
+            and catalog
+            and sha(pixels) != catalog[rid]["representation"]["sha256"]
+        ):
             raise ValueError("图块像素与研究不一致")
         atlas = bytes(
             pixels[((y // 16) * 16 + x // 16) * 256 + (y % 16) * 16 + x % 16]
@@ -204,7 +222,7 @@ def build_maps(
             x, y = za[map_id * 24 + building * 2 : map_id * 24 + building * 2 + 2]
             # 门号即设施分派号，包括码头设施；是否出海由设施流程决定。
             entry["doors"].append({"building_id": building, "x": x, "y": y})
-            if verify:
+            if verify and doors:
                 expected = doors[port * 12 + building]
                 if (
                     expected["port_id"],
@@ -213,9 +231,13 @@ def build_maps(
                     expected["y"],
                 ) != (port, building, x, y):
                     raise ValueError("门选择与研究不一致")
-        if verify and (
-            sha(grid) != cities[port]["map"]["decoded_member_sha256"]
-            or list(meta) != cities[port]["threshold_values"]
+        if (
+            verify
+            and cities
+            and (
+                sha(grid) != cities[port]["map"]["decoded_member_sha256"]
+                or list(meta) != cities[port]["threshold_values"]
+            )
         ):
             raise ValueError("城市地图与研究不一致")
         Draft202012Validator(city_schema).validate(entry)
@@ -229,7 +251,7 @@ def build_maps(
     for member in world:
         grid = decode_world(member.data)
         rid = f"MOD01:DOS-CH:WORLDMAP.LZW:M{member.index:03}"
-        if verify and sha(grid) != catalog[rid]["representation"]["sha256"]:
+        if verify and catalog and sha(grid) != catalog[rid]["representation"]["sha256"]:
             raise ValueError("世界元图块与研究不一致")
         terrain = expand_world(grid, 360, 540, data[18].data, data[10].data)
         if verify and sha(terrain) != expected_world[member.index]:

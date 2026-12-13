@@ -112,3 +112,84 @@ def test_audit_catches_forbidden_files_and_personal_paths(tmp_path):
     assert any(banned_file in e for e in errors)
     assert any(banned_id in e for e in errors)
     assert any("/Users/" in e for e in errors)
+
+
+def test_clean_room_specs_have_no_original_text():
+    from pathlib import Path
+
+    repo = Path(__file__).resolve().parents[2]
+    specs_dir = repo / "tools/content/specs"
+    required = {
+        "dos_charset.json",
+        "text_layout.json",
+        "ending_sequences.json",
+        "maps_palettes.json",
+        "images_catalog.json",
+        "music_id_map.json",
+        "font_anomalies.json",
+        "opl_lut.json",
+        "original-sfx.json",
+    }
+    for name in required:
+        assert (specs_dir / name).is_file(), f"缺少纯技术规格：{name}"
+
+    charset = json.loads((specs_dir / "dos_charset.json").read_text(encoding="utf-8"))
+    assert len(charset) >= 2300
+    assert all(
+        len(ch) == 1 or ch.startswith(("<", "⟦CODE:")) for ch in charset.values()
+    )
+
+    text_layout_raw = (specs_dir / "text_layout.json").read_text(encoding="utf-8")
+    assert "verified_transcription_text" not in text_layout_raw
+    text_layout = json.loads(text_layout_raw)
+    assert len(text_layout["entries"]) >= 7300
+    allowed_keys = {
+        "text_id",
+        "source",
+        "offset",
+        "length",
+        "member",
+        "record_index",
+        "controls",
+        "terminator",
+        "line_break_count",
+        "prefix",
+        "suffix",
+    }
+    for row in text_layout["entries"]:
+        assert "raw_hex" not in row
+        assert set(row.keys()) <= allowed_keys
+
+
+def test_decode_dos_raw_and_refresh_manifest(tmp_path):
+    from tools.content.manifest import refresh_manifest
+    from tools.content.text import _decode_dos_raw
+
+    charset = {"8140": "大", "8141": "海"}
+    raw = bytes.fromhex("8140814121")
+    assert _decode_dos_raw(raw, [], charset) == "大海!"
+    raw_ctrl = bytes.fromhex("81400a8141")
+    ctrls = [
+        {"entry_byte_offset": 2, "raw_hex": "0a", "kind": "byte", "display": "\\n"}
+    ]
+    assert _decode_dos_raw(raw_ctrl, ctrls, charset) == "大\n海"
+
+    data_dir = tmp_path / "data"
+    (data_dir / "sfx").mkdir(parents=True)
+    (data_dir / "sfx/index.json").write_text('{"tracks": []}\n', encoding="utf-8")
+    manifest = {
+        "schema": "manifest",
+        "schema_version": 1,
+        "data_version": "m2-000000000000000000000000",
+        "verified": True,
+        "sources": {},
+        "files": [],
+        "exceptions": [],
+        "limitations": [],
+    }
+    (data_dir / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    refreshed = refresh_manifest(tmp_path)
+    assert refreshed is not None
+    assert refreshed["files"] == 1
+    updated = json.loads((data_dir / "manifest.json").read_text(encoding="utf-8"))
+    assert [f["path"] for f in updated["files"]] == ["sfx/index.json"]

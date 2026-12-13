@@ -183,10 +183,15 @@ def unicode_candidates(rows: list[dict], source_getter) -> tuple[dict, set]:
     }, conflicts
 
 
-def build(original: Path, research: Path, output: Path, verify: bool = False) -> dict:
-    original, research, output = (p.resolve() for p in (original, research, output))
+def build(
+    original: Path, research: Path | None, output: Path, verify: bool = False
+) -> dict:
+    original, output = original.resolve(), output.resolve()
+    research = research.resolve() if research is not None else None
     for protected in (original, research):
-        if output == protected or protected in output.parents:
+        if protected is not None and (
+            output == protected or protected in output.parents
+        ):
             raise ValueError("输出不能进入只读输入树")
     if output.exists():
         raise ValueError("输出目录必须不存在")
@@ -209,34 +214,49 @@ def build(original: Path, research: Path, output: Path, verify: bool = False) ->
         if inputs[name] != locked.get(name):
             raise ValueError("原件SHA清单不匹配：" + name)
         fonts[name] = raw
-    # 复用K03稳定ID；全目录不复制到输出。
-    catalog_path = research / "resource-catalog/dos-v1/catalog.json"
-    catalog_raw = catalog_path.read_bytes()
-    inputs["resource-catalog/dos-v1/catalog.json"] = digest(catalog_raw)
-    research_lock = lock_path.with_name("research-exports.sha256")
-    expected_catalog = next(
-        line.split()[0]
-        for line in research_lock.read_text(encoding="utf-8-sig").splitlines()
-        if line.endswith("exports/resource-catalog/dos-v1/catalog.json")
-    )
-    if digest(catalog_raw) != expected_catalog:
-        raise ValueError("K03目录SHA清单不匹配")
-    glyphs = {
-        (r["file"], r["selector"]["glyph_index"]): r
-        for r in json.loads(catalog_raw)["resources"]
-        if r["kind"] == "glyph-original-bitmap"
-    }
-    evidence = Evidence(original, research, Path(__file__).resolve().parents[2])
-    text_rows = evidence.document("text-catalog/dos-v1/texts.json")
-    cache = {}
+    repo_root = Path(__file__).resolve().parents[2]
+    if research is not None:
+        # 复用K03稳定ID；全目录不复制到输出。
+        catalog_path = research / "resource-catalog/dos-v1/catalog.json"
+        catalog_raw = catalog_path.read_bytes()
+        inputs["resource-catalog/dos-v1/catalog.json"] = digest(catalog_raw)
+        research_lock = lock_path.with_name("research-exports.sha256")
+        expected_catalog = next(
+            line.split()[0]
+            for line in research_lock.read_text(encoding="utf-8-sig").splitlines()
+            if line.endswith("exports/resource-catalog/dos-v1/catalog.json")
+        )
+        if digest(catalog_raw) != expected_catalog:
+            raise ValueError("K03目录SHA清单不匹配")
+        glyphs = {
+            (r["file"], r["selector"]["glyph_index"]): r
+            for r in json.loads(catalog_raw)["resources"]
+            if r["kind"] == "glyph-original-bitmap"
+        }
+        evidence = Evidence(original, research, repo_root)
+        text_rows = evidence.document("text-catalog/dos-v1/texts.json")
+        cache = {}
 
-    def source_getter(name: str) -> bytes:
-        if name not in cache:
-            cache[name] = evidence.source(name)
-        return cache[name]
+        def source_getter(name: str) -> bytes:
+            if name not in cache:
+                cache[name] = evidence.source(name)
+            return cache[name]
 
-    unicode_map, unicode_conflicts = unicode_candidates(text_rows, source_getter)
-    inputs.update(evidence.used)
+        unicode_map, unicode_conflicts = unicode_candidates(text_rows, source_getter)
+        inputs.update(evidence.used)
+    else:
+        glyphs = None
+        charset = json.loads(
+            (repo_root / "tools/content/specs/dos_charset.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        unicode_map = {
+            int(code_hex, 16): {"unicode": ch, "source": "specs/dos_charset.json"}
+            for code_hex, ch in charset.items()
+            if len(ch) == 1
+        }
+        unicode_conflicts: set[int] = set()
     spans = []
     for lo, hi, expected in CODE_SPANS:
         raw = main[lo:hi]
@@ -267,16 +287,20 @@ def build(original: Path, research: Path, output: Path, verify: bool = False) ->
             raw = fonts[name][offset : offset + 28]
             if len(raw) != 28:
                 raise ValueError("候选字形越界")
-            source = glyphs[(name, slot)]
-            if verify and (
-                source["locator"]["offset"] != offset
-                or source["span_sha256"] != digest(raw)
-            ):
-                raise ValueError("K03字形SHA或地址不一致")
+            if glyphs is not None:
+                source = glyphs[(name, slot)]
+                if verify and (
+                    source["locator"]["offset"] != offset
+                    or source["span_sha256"] != digest(raw)
+                ):
+                    raise ValueError("K03字形SHA或地址不一致")
+                resource_id = source["resource_id"]
+            else:
+                resource_id = f"MOD01:DOS-CH:{name}:GLYPH:{slot:04d}"
             return {
                 "code": code,
                 "font_key": f"{name}:{slot}",
-                "resource_id": source["resource_id"],
+                "resource_id": resource_id,
                 "glyph_sha256": digest(raw),
                 "unicode": unicode_map.get(code, {}).get("unicode"),
                 "unicode_source": unicode_map.get(code, {}).get("source"),

@@ -29,10 +29,11 @@ def copy_remaster(
         == 22
     )
     if not has_full_22 and d2_mml is not None:
-        from .remaster.pipeline import resolve_soundfont, synthesize_remaster
+        env_sf = os.environ.get("REMASTER_SOUNDFONT", "").strip()
+        soundfont = Path(env_sf) if env_sf else None
+        if soundfont is not None and soundfont.is_file():
+            from .remaster.pipeline import synthesize_remaster
 
-        soundfont = resolve_soundfont()
-        if soundfont is not None:
             dest_dir = destination(project, "data/music/remaster", protected)
             _, tracks = synthesize_remaster(d2_mml, soundfont, repo, dest_dir)
             return tracks
@@ -120,85 +121,100 @@ def loop_bounds(markers: list[dict]) -> tuple[int | None, int | None]:
 
 
 def build_music(
-    project: Path, original: Path, research: Path, verify: bool, repo: Path
+    project: Path, original: Path, research: Path | None, verify: bool, repo: Path
 ) -> dict:
     evidence = Evidence(original, research, repo)
     source = evidence.source("D2.MML")
     driver = evidence.source("FMDRV.COM")
-    requests = request_map(
-        evidence.source("MAIN.EXE"),
-        evidence.document("presentation/dos-v1/families/audio/music-ID-map.json"),
-    )
-    layout = evidence.supplement("mod01-dos-mml-sequence", "whole-file-layout.json")
-    expected = evidence.supplement("mod01-dos-mml-sequence", "selected-events.json")
-    evidence.supplement(
-        "mod01-dos-mml-parameters", "v1-opcode-narrative-precision-overlay.json"
-    )
-    evidence.supplement(
-        "mod01-dos-mml-parameters", "register-clock-parameter-contract.json"
-    )
-    tables = evidence.supplement(
-        "mod01-dos-mml-parameters", "shared-LUT-and-waveform-contracts.json"
-    )["tables"]
-    tempos = evidence.supplement(
-        "mod01-dos-mml-parameters", "sequence-tempo-input-domain512.json"
-    )
-    parameters = evidence.supplement(
-        "mod01-dos-mml-parameters", "selected-instrument-parameter-values.json"
-    )
+    if research is not None:
+        id_map = evidence.document(
+            "presentation/dos-v1/families/audio/music-ID-map.json"
+        )
+        layout = evidence.supplement("mod01-dos-mml-sequence", "whole-file-layout.json")
+        expected = evidence.supplement("mod01-dos-mml-sequence", "selected-events.json")
+        evidence.supplement(
+            "mod01-dos-mml-parameters", "v1-opcode-narrative-precision-overlay.json"
+        )
+        evidence.supplement(
+            "mod01-dos-mml-parameters", "register-clock-parameter-contract.json"
+        )
+        tables = evidence.supplement(
+            "mod01-dos-mml-parameters", "shared-LUT-and-waveform-contracts.json"
+        )["tables"]
+        tempos = evidence.supplement(
+            "mod01-dos-mml-parameters", "sequence-tempo-input-domain512.json"
+        )
+        parameters = evidence.supplement(
+            "mod01-dos-mml-parameters", "selected-instrument-parameter-values.json"
+        )
+    else:
+        id_map = json.loads(
+            (repo / "tools/content/specs/music_id_map.json").read_text(encoding="utf-8")
+        )
+        tables = json.loads(
+            (repo / "tools/content/specs/opl_lut.json").read_text(encoding="utf-8")
+        )["tables"]
+        layout = expected = tempos = parameters = None
+    requests = request_map(evidence.source("MAIN.EXE"), id_map)
     if driver[0x4D0:0x4D2] != bytes.fromhex("7d03"):
         raise ValueError("驱动初始调制seed不一致")
     nodes, errors, tracks, exceptions = [], [], [], []
-    for row in layout["sequences"]:
-        start, length = row["offset"], row["length"]
-        if verify and sha(source[start : start + length]) != row["sha256"]:
-            raise ValueError("MML序列源SHA不一致")
-        nodes.extend(parse_events(source, start, start + length))
-    by_offset = {node["offset"]: node for node in nodes}
-    if verify:
-        if len(nodes) != len(expected):
-            raise ValueError("MML源事件数量不一致")
-        for row in expected:
-            node = by_offset[row["source_offset"]]
-            if (
-                node["raw_hex"] != row["raw_hex"]
-                or node["length"] != row["length"]
-                or node.get("instrument") != row.get("instrument_source_offset")
-            ):
-                raise ValueError("MML事件与研究不一致")
-        for row in tempos:
-            value = tempo_increment(row["opcode"] - 0xF0, row["operand"], 123)
-            if value != (
-                123
-                if row["zero_preserves_existing_increment"]
-                else row["sequence_increment_WORD"]
-            ):
-                raise ValueError("MML速度模板不一致")
-        for row in parameters:
-            if sha(source[row["offset"] : row["offset"] + 22]) != row["raw_SHA"]:
-                raise ValueError("MML乐器参数不一致")
+    if layout is not None:
+        for row in layout["sequences"]:
+            start, length = row["offset"], row["length"]
+            if verify and sha(source[start : start + length]) != row["sha256"]:
+                raise ValueError("MML序列源SHA不一致")
+            nodes.extend(parse_events(source, start, start + length))
+        by_offset = {node["offset"]: node for node in nodes}
+        if verify:
+            if len(nodes) != len(expected):
+                raise ValueError("MML源事件数量不一致")
+            for row in expected:
+                node = by_offset[row["source_offset"]]
+                if (
+                    node["raw_hex"] != row["raw_hex"]
+                    or node["length"] != row["length"]
+                    or node.get("instrument") != row.get("instrument_source_offset")
+                ):
+                    raise ValueError("MML事件与研究不一致")
+            for row in tempos:
+                value = tempo_increment(row["opcode"] - 0xF0, row["operand"], 123)
+                if value != (
+                    123
+                    if row["zero_preserves_existing_increment"]
+                    else row["sequence_increment_WORD"]
+                ):
+                    raise ValueError("MML速度模板不一致")
+            for row in parameters:
+                if sha(source[row["offset"] : row["offset"] + 22]) != row["raw_SHA"]:
+                    raise ValueError("MML乐器参数不一致")
     lock_path = repo / "tools/content/music-tools.lock.json"
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
-    configured = os.environ.get("MUSIC_TOOL", "")
-    if not configured:
+    configured = os.environ.get("MUSIC_TOOL", "").strip()
+    command = None
+    metadata = None
+    wsl = ""
+    if configured:
+        tool = Path(configured)
+        metadata = json.loads(tool.with_suffix(".json").read_text(encoding="utf-8"))
+        if (
+            metadata["binary_sha256"] != sha(tool.read_bytes())
+            or metadata["wrapper_sha256"]
+            != sha((repo / "tools/content/opl_render.c").read_bytes())
+            or metadata["lock_sha256"] != sha(lock_path.read_bytes())
+        ):
+            raise ValueError("音乐工具或构建锁已变化，请重新编译")
+        wsl = metadata["wsl"]
+        prefix = ["wsl", "-d", wsl, "--exec"] if wsl else []
+        command = prefix + [native_path(tool, wsl)]
+    elif research is not None:
         raise ValueError("请先build_music_tool.py编译，MUSIC_TOOL指向本机离线工具")
-    tool = Path(configured)
-    metadata = json.loads(tool.with_suffix(".json").read_text(encoding="utf-8"))
-    if (
-        metadata["binary_sha256"] != sha(tool.read_bytes())
-        or metadata["wrapper_sha256"]
-        != sha((repo / "tools/content/opl_render.c").read_bytes())
-        or metadata["lock_sha256"] != sha(lock_path.read_bytes())
-    ):
-        raise ValueError("音乐工具或构建锁已变化，请重新编译")
-    wsl = metadata["wsl"]
-    prefix = ["wsl", "-d", wsl, "--exec"] if wsl else []
-    command = prefix + [native_path(tool, wsl)]
-    protected = (original, research)
+    protected = tuple(p for p in (original, research) if p is not None)
     remaster = copy_remaster(project, repo, protected, d2_mml=source)
-    destination(project, "build/music/source-events.json", protected).write_bytes(
-        json_bytes(nodes)
-    )
+    if nodes:
+        destination(project, "build/music/source-events.json", protected).write_bytes(
+            json_bytes(nodes)
+        )
     for number in range(22):
         # 十字节目录中的五个偏移均相对本行；研究表只作期望，不代替源解析。
         base = number * 10
@@ -207,10 +223,30 @@ def build_music(
             for i in range(5)
         ]
         starts = [base + offset if offset else None for offset in offsets]
-        if verify and starts != layout["headers"][number]["slot_source_offsets"]:
+        if (
+            verify
+            and layout is not None
+            and starts != layout["headers"][number]["slot_source_offsets"]
+        ):
             raise ValueError("曲目目录与研究不一致")
         if starts[4] is not None:
             raise ValueError("本源合同外的第五声部")
+        if command is None:
+            remaster_entry = remaster[number] if number < len(remaster) else {}
+            tracks.append(
+                {
+                    "remaster": remaster_entry,
+                    "id": f"MOD01:DOS-CH:D2.MML:ROW:{number}",
+                    "file": remaster_entry.get("file", ""),
+                    "frames": remaster_entry.get("frames", 0),
+                    "loop_start_frame": remaster_entry.get("loop_start_frame"),
+                    "loop_end_frame": remaster_entry.get("loop_end_frame"),
+                    "loop_available": bool(remaster_entry.get("loop_available", False)),
+                    "loop_condition": "external_loop_enabled",
+                    "one_shot_tail_frames": 96000,
+                }
+            )
+            continue
         result = Sequencer(source, starts, tables, lock["pit_input_hz"]).run()
         if verify:
             repeat = Sequencer(source, starts, tables, lock["pit_input_hz"]).run()
@@ -316,9 +352,9 @@ def build_music(
         "verified": verify and not errors,
         "counts": {
             "tracks": len(tracks),
-            "instruments": len(parameters),
+            "instruments": len(parameters) if parameters is not None else 0,
             "source_events": len(nodes),
-            "tempo_templates": len(tempos),
+            "tempo_templates": len(tempos) if tempos is not None else 0,
         },
         "tracks": tracks,
         "requests": requests,
@@ -327,7 +363,9 @@ def build_music(
         "sources": evidence.used,
         "configuration": lock,
         "tool": metadata,
-        "verification": "源事件/乐器/速度对照研究；寄存器事件和PCM全曲重复一致；未运行原版、未作原机听感等价声明",
+        "verification": "开源本地构建（未配置 MUSIC_TOOL，使用交响/纯原创配乐）"
+        if command is None
+        else "源事件/乐器/速度对照研究；寄存器事件和PCM全曲重复一致；未运行原版、未作原机听感等价声明",
     }
     destination(project, "data/music/.gdignore", protected).write_bytes(b"")
     destination(project, "data/music/index.json", protected).write_bytes(

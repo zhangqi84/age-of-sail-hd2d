@@ -446,13 +446,97 @@ def referenced_supplement(source: bytes, spec: dict, rows: list[dict]) -> list[d
     return supplemental_rows(source, {**spec, "entries": entries}, rows)
 
 
+def _decode_dos_raw(raw: bytes, ctrls: list[dict], charset: dict[str, str]) -> str:
+    """仅依据原版字节流、控制码偏移表与纯单字编码表，洁净室实时解码 DOS 中文版原文。"""
+    ctrl_map: dict[int, tuple[int, str]] = {}
+    for token in ctrls:
+        off = token["entry_byte_offset"]
+        blen = len(bytes.fromhex(token["raw_hex"]))
+        kind, disp, rhex = token["kind"], token["display"], token["raw_hex"]
+        if kind in ("percent", "dollar"):
+            sym = "⟦FMT:" + disp + "⟧"
+        elif kind == "escape":
+            sym = "⟦ESC:" + rhex[2:].upper() + "⟧"
+        else:
+            sym = {"0a": "\n", "0d": "\r", "09": "\t"}.get(
+                rhex, "⟦BYTE:" + rhex.upper() + "⟧"
+            )
+        ctrl_map[off] = (blen, sym)
+    out: list[str] = []
+    i = 0
+    n = len(raw)
+    while i < n:
+        if i in ctrl_map:
+            blen, sym = ctrl_map[i]
+            out.append(sym)
+            i += blen
+            continue
+        b = raw[i]
+        if b == 0 and i == n - 1:
+            break
+        if b >= 0x80 and i + 1 < n:
+            code = f"{(b << 8) | raw[i + 1]:04x}"
+            out.append(charset.get(code, f"⟦CODE:{code.upper()}⟧"))
+            i += 2
+        else:
+            out.append(chr(b))
+            i += 1
+    return "".join(out)
+
+
+def _load_clean_room_texts(
+    evidence: Evidence, repo: Path
+) -> tuple[list[dict], list[dict], list[dict]]:
+    """无私有 research 目录时，由玩家本地 DOS 原件实时解码全部文本条目与控制标记。"""
+    layout = json.loads(
+        (repo / "tools/content/specs/text_layout.json").read_text(encoding="utf-8")
+    )
+    charset = json.loads(
+        (repo / "tools/content/specs/dos_charset.json").read_text(encoding="utf-8")
+    )
+    source_cache: dict[str, bytes] = {}
+    rows: list[dict] = []
+    tokens: list[dict] = []
+    for entry in layout["entries"]:
+        src_name = entry["source"]
+        if src_name not in source_cache:
+            source_cache[src_name] = evidence.source(src_name)
+        raw = source_cache[src_name][
+            entry["offset"] : entry["offset"] + entry["length"]
+        ]
+        ctrls = entry.get("controls", [])
+        decoded = _decode_dos_raw(raw, ctrls, charset)
+        rows.append(
+            {
+                "text_id": entry["text_id"],
+                "source": src_name,
+                "offset": entry["offset"],
+                "length": entry["length"],
+                "raw_hex": raw.hex(),
+                "span_sha256": sha(raw),
+                "source_file_sha256": evidence.used[src_name],
+                "corpus_layer": "byte-text",
+                "verified_transcription_text": decoded,
+            }
+        )
+        for token in ctrls:
+            tokens.append({"text_id": entry["text_id"], **token})
+    return rows, tokens, layout.get("editorial_typos", [])
+
+
 def build_text(
-    project: Path, original: Path, research: Path, verify: bool, repo: Path
+    project: Path, original: Path, research: Path | None, verify: bool, repo: Path
 ) -> dict:
     evidence = Evidence(original, research, repo)
-    rows = evidence.document("text-catalog/dos-v1/texts.json")
-    import json
-
+    if research is not None:
+        rows = evidence.document("text-catalog/dos-v1/texts.json")
+        tokens = evidence.document("text-catalog/dos-v1/dos-controls.json")
+        evidence.document("text-catalog/dos-v1/control-contract.json")
+        issues = evidence.document(
+            "text-catalog/dos-v1/glyph-review/editorial_annotations.json"
+        )
+    else:
+        rows, tokens, issues = _load_clean_room_texts(evidence, repo)
     supplement = json.loads(
         (repo / "content/text_supplements/pub_drinks.json").read_text(encoding="utf-8")
     )
@@ -468,11 +552,6 @@ def build_text(
         referenced_supplement(evidence.source(city_spec["source"]), city_spec, rows)
     )
     name_parts = name_part_index(evidence.source("NAME.TBL"), rows)
-    tokens = evidence.document("text-catalog/dos-v1/dos-controls.json")
-    evidence.document("text-catalog/dos-v1/control-contract.json")
-    issues = evidence.document(
-        "text-catalog/dos-v1/glyph-review/editorial_annotations.json"
-    )
     by_id = defaultdict(list)
     for token in tokens:
         by_id[token["text_id"]].append(token)
@@ -490,8 +569,6 @@ def build_text(
             ("zh_Hans", "zh_Hant"),
         )
     }
-    import json
-
     glossary = json.loads(
         (repo / "content/text/glossary.json").read_text(encoding="utf-8")
     )["terms"]
@@ -518,7 +595,8 @@ def build_text(
         ordered = sorted(by_id[identifier], key=lambda t: t["entry_byte_offset"])
         try:
             if (
-                name == "END.EXE"
+                research is not None
+                and name == "END.EXE"
                 and raw is not None
                 and any(t["raw_hex"] == "0a" for t in ordered)
             ):
@@ -613,12 +691,13 @@ def build_text(
                     package["entries"][key] = entry
                     hans_changes.extend(normalized)
     review_stats = merge_review(text_source / "review", packages, extra_packages)
+    protected = tuple(p for p in (original, research) if p is not None)
     for locale, package in packages.items():
         destination(
-            project, "data/text/" + locale.lower() + ".json", (original, research)
+            project, "data/text/" + locale.lower() + ".json", protected
         ).write_bytes(json_bytes(package))
     for relative, package in extra_packages.items():
-        destination(project, "data/text/" + relative, (original, research)).write_bytes(
+        destination(project, "data/text/" + relative, protected).write_bytes(
             json_bytes(package)
         )
     result = {
@@ -646,7 +725,7 @@ def build_text(
         "errors": errors,
         "sources": evidence.used,
     }
-    destination(project, "data/text/index.json", (original, research)).write_bytes(
+    destination(project, "data/text/index.json", protected).write_bytes(
         json_bytes(result)
     )
     return result

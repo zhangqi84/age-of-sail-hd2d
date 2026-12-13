@@ -27,26 +27,29 @@ def drinks(main: bytes) -> list[dict]:
     ]
 
 
-def catalog(main: bytes, rows: list[dict]) -> dict:
+def catalog(main: bytes, rows: list[dict] | None) -> dict:
     result = {
         "schema": "facilities",
         "schema_version": 1,
         "drinks": drinks(main),
         "guns": guns(main),
     }
-    for key, family, count, width in (
-        ("used", "stock-local-models", 11, 8),
-        ("build", "build-yard-models", 11, 8),
-        ("shared", "stock-shared-models", 1, 18),
-    ):
+    specs = (
+        ("used", "stock-local-models", 11, 8, 0x479CE),
+        ("build", "build-yard-models", 11, 8, 0x485B8),
+        ("shared", "stock-shared-models", 1, 18, 0x479CE + 88),
+    )
+    for key, family, count, width, offset in specs:
         entries = []
         for i in range(count):
             stable = f"MOD06:SHIPYARD:DOS-EN:{family}:{i:02d}"
-            matches = [r for r in rows if r["id"] == stable]
-            if len(matches) != 1 or len(matches[0]["values"]) != width:
-                raise ValueError("船厂候选目录缺项：" + stable)
-            row = matches[0]
-            values = row["values"]
+            if rows is not None:
+                matches = [r for r in rows if r["id"] == stable]
+                if len(matches) != 1 or len(matches[0]["values"]) != width:
+                    raise ValueError("船厂候选目录缺项：" + stable)
+                values = matches[0]["values"]
+            else:
+                values = list(main[offset + i * width : offset + (i + 1) * width])
             if any(type(v) is not int or v not in [*range(25), 255] for v in values):
                 raise ValueError("船厂候选越界")
             entries.append({"id": i, "source_id": stable, "values": values})
@@ -97,11 +100,14 @@ def guns(main: bytes) -> list[dict]:
 
 def build_facilities(project, original, research, repo) -> dict:
     evidence = Evidence(original, research, repo)
-    result = catalog(
-        evidence.source("MAIN.EXE"),
-        evidence.document("economy-facilities/dos-v1/shipyard/tables.json"),
+    rows = (
+        evidence.document("economy-facilities/dos-v1/shipyard/tables.json")
+        if research is not None
+        else None
     )
-    destination(
-        project, "data/tables/facilities.json", (original, research)
-    ).write_bytes(json_bytes(result))
+    result = catalog(evidence.source("MAIN.EXE"), rows)
+    protected = tuple(p for p in (original, research) if p is not None)
+    destination(project, "data/tables/facilities.json", protected).write_bytes(
+        json_bytes(result)
+    )
     return evidence.used

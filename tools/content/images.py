@@ -19,11 +19,15 @@ def brg4_palette(raw: bytes, invert: int) -> list[list[int]]:
     ]
 
 
-def graph_palettes(evidence: Evidence) -> dict:
+def graph_palettes(evidence: Evidence, palette_contracts: dict | None = None) -> dict:
     main = evidence.source("MAIN.EXE")
-    cases = evidence.supplement("mod01-dos-graph-import", "palette-contracts.json")[
-        "cases"
-    ]
+    cases = (
+        palette_contracts["cases"]
+        if palette_contracts is not None
+        else evidence.supplement("mod01-dos-graph-import", "palette-contracts.json")[
+            "cases"
+        ]
+    )
     result = {}
     for table, offset, label in ((0, 0x45F86, "DS8C36-init"), (1, 0x475FC, "DSA2AC")):
         raw = main[offset : offset + 48]
@@ -239,11 +243,31 @@ def decode_view(row: dict, raw: bytes) -> tuple[int, int, bytes, bytes | None]:
 
 
 def build_images(
-    project: Path, original: Path, research: Path, verify: bool, repo: Path
+    project: Path, original: Path, research: Path | None, verify: bool, repo: Path
 ) -> dict:
     evidence = Evidence(original, research, repo)
-    catalog = evidence.document("resource-catalog/dos-v1/catalog.json")["resources"]
-    palettes = evidence.document("city-navigation/dos-v2/resources/palettes.json")
+    if research is not None:
+        catalog = evidence.document("resource-catalog/dos-v1/catalog.json")["resources"]
+        palettes = evidence.document("city-navigation/dos-v2/resources/palettes.json")
+        portrait_recipe = evidence.supplement(
+            "mod01-dos-ls-import", "raw-five-layer-interface.json"
+        )
+        palette_contracts = None
+    else:
+        img_spec = json.loads(
+            (repo / "tools/content/specs/images_catalog.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        pal_spec = json.loads(
+            (repo / "tools/content/specs/maps_palettes.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        catalog = img_spec["resources"]
+        palettes = pal_spec["palettes"]
+        portrait_recipe = img_spec["portrait_recipe"]
+        palette_contracts = img_spec["palette_contracts"]
     day = palettes[2]
     palette = [
         [(v << 2) | (v >> 4) for v in rgb]
@@ -251,9 +275,6 @@ def build_images(
     ]
     originals, members = {}, {}
     assets, views, exceptions, errors, raw_components = [], [], [], [], []
-    portrait_recipe = evidence.supplement(
-        "mod01-dos-ls-import", "raw-five-layer-interface.json"
-    )
     kinds = {
         "compressed-image",
         "indexed-mask-frame",
@@ -266,8 +287,8 @@ def build_images(
         "binary-index-view",
         "raw-component",
     }
-    protected = (original, research)
-    graph = graph_palettes(evidence)
+    protected = tuple(p for p in (original, research) if p is not None)
+    graph = graph_palettes(evidence, palette_contracts)
     for row in catalog:
         if row["kind"] not in kinds:
             continue

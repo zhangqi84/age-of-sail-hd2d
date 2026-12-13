@@ -549,8 +549,33 @@ def build_sfx(
             raise ValueError(
                 "开源仓库不含原版FM音效成品，请通过 --original 提供含 MAIN.EXE 与 FMDRV.COM 的目录以在本地合成"
             )
-        rendered = _synthesize_sfx(project, original, research, verify, repo)
         protected = tuple(p for p in (original, research) if p is not None)
+        if not os.environ.get("MUSIC_TOOL", "").strip():
+            empty = {
+                "schema": "newkoukai2-sfx/v1",
+                "verified": False,
+                "build_mode": "skipped_no_music_tool",
+                "counts": {"sfx": 0, "voices_validated": 0},
+                "tracks": [],
+                "exceptions": [],
+                "errors": [],
+                "sources": {},
+                "verification": "未设置 MUSIC_TOOL，跳过原版 FM 音效离线合成；编译 tools/build_music_tool.py 后设置 MUSIC_TOOL 重跑 --only sfx 即可补全",
+            }
+            destination(project, "data/sfx/.gdignore", protected).write_bytes(b"")
+            destination(project, "data/sfx/index.json", protected).write_bytes(
+                json_bytes(empty)
+            )
+            return empty
+        existing_index = project.resolve() / "data/sfx/index.json"
+        if existing_index.is_file():
+            existing_meta = json.loads(existing_index.read_text(encoding="utf-8"))
+            if existing_meta.get("build_mode") == "skipped_no_music_tool":
+                existing_index.unlink()
+                existing_gdignore = project.resolve() / "data/sfx/.gdignore"
+                if existing_gdignore.is_file():
+                    existing_gdignore.unlink()
+        rendered = _synthesize_sfx(project, original, research, verify, repo)
         for row in rendered["tracks"]:
             stem = f"sfx_{row['id']}"
             raw = (project.resolve() / f"build/sfx/{stem}.rendered.ogg").read_bytes()

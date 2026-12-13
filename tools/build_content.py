@@ -26,7 +26,7 @@ from tools.content.text import build_text
 from tools.content.ending import build_ending
 from tools.content.music import build_music
 from tools.content.sfx import build_sfx
-from tools.content.manifest import finalize
+from tools.content.manifest import finalize, refresh_manifest
 from tools.story.convert_snr import build_story
 from tools.content.packs import build_packs
 
@@ -59,6 +59,22 @@ def build(project: Path, original: Path, research: Path, verify: bool) -> dict:
     return build_ls(project, original, research, verify, REPO)
 
 
+ALL_STEPS = (
+    "ls",
+    "tables",
+    "initial",
+    "maps",
+    "images",
+    "font",
+    "text",
+    "ending",
+    "music",
+    "sfx",
+    "story",
+    "packs",
+)
+
+
 def run_steps(
     names: str,
     project: Path,
@@ -67,14 +83,14 @@ def run_steps(
     verify: bool,
     packs: Path | None = None,
 ) -> dict:
-    selected = names.split(",")
+    selected = list(ALL_STEPS) if names.strip().lower() == "all" else names.split(",")
     if len(set(selected)) != len(selected) or any(
         name not in STEPS for name in selected
     ):
         raise ValueError("未知或重复步骤：" + names)
-    if selected != ["sfx"] and (original is None or research is None):
+    if selected != ["sfx"] and original is None:
         raise ValueError(
-            "只有单独sfx步骤可省略原件/研究目录；其他步骤需要--original和--research"
+            "只有单独sfx步骤可省略--original；其余步骤必须提供正版DOS原件目录"
         )
     reports = {}
     for name in selected:
@@ -104,6 +120,14 @@ def run_steps(
         and not any(r.get("errors", r.get("exceptions")) for r in reports.values())
     ):
         reports["manifest"] = finalize(project, REPO, reports)
+    elif (
+        len(reports) == len(selected)
+        and not any(r.get("errors", r.get("exceptions")) for r in reports.values())
+        and (project.resolve() / "data/manifest.json").is_file()
+    ):
+        refreshed = refresh_manifest(project)
+        if refreshed is not None:
+            reports["manifest"] = refreshed
     return reports
 
 
@@ -112,9 +136,15 @@ def main() -> int:
     parser.add_argument("--project", type=Path, required=True)
     parser.add_argument("--original", type=Path, help="DOS原件目录；单独sfx步骤可省略")
     parser.add_argument(
-        "--research", type=Path, help="研究 exports 目录；单独sfx成品复制可省略"
+        "--research",
+        type=Path,
+        help="可选：私有研究 exports 目录；省略时使用仓库内置纯技术规格（tools/content/specs/）完成开源本地构建",
     )
-    parser.add_argument("--only", default="ls", help="逗号分隔的步骤名称")
+    parser.add_argument(
+        "--only",
+        default="all",
+        help="逗号分隔的步骤名称，或使用 all 运行完整 12 步（默认 all）",
+    )
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--packs", type=Path, default=REPO / "content/packs")
     args = parser.parse_args()

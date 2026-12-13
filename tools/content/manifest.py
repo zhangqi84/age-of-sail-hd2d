@@ -68,6 +68,27 @@ def finalize(project: Path, repo: Path, reports: dict) -> dict:
     }
 
 
+def refresh_manifest(project: Path) -> dict | None:
+    """增量更新已有 data/manifest.json 的 files 校验表（供可选音频追加步骤调用）。"""
+    directory = project.resolve() / "data"
+    manifest_path = directory / "manifest.json"
+    if not manifest_path.is_file():
+        return None
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    files = payload_files(directory)
+    manifest["files"] = files
+    Draft202012Validator(schemas()["manifest"]).validate(manifest)
+    manifest_path.write_bytes(json_bytes(manifest))
+    return {
+        "verified": manifest["verified"],
+        "errors": [],
+        "exceptions": [],
+        "data_version": manifest["data_version"],
+        "files": len(files),
+        "sha256": sha(manifest_path.read_bytes()),
+    }
+
+
 VERSION_EXCLUDED = {"initial_state.json", "music/index.json", "sfx/index.json"}
 
 

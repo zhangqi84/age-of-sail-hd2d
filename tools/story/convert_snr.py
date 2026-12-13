@@ -38,7 +38,7 @@ def colony_names(raw: bytes, texts: dict) -> list[dict]:
 
 
 def build_story(
-    project: Path, original: Path, research: Path, verify: bool, repo: Path
+    project: Path, original: Path, research: Path | None, verify: bool, repo: Path
 ) -> dict:
     evidence = Evidence(original, research, repo)
     text_path = project / "data/text/zh_hant_original.json"
@@ -46,7 +46,7 @@ def build_story(
     inventory = inspect_sources(evidence, set(texts))
     scripts, audit = compile_inventory(inventory)
     errors = list(audit["errors"])
-    if verify:
+    if verify and research is not None:
         errors.extend(
             verify_research(
                 evidence,
@@ -55,18 +55,19 @@ def build_story(
                 inventory["bindings"],
             )
         )
-    # 使用过的字段/流程语义合同也纳入最终 data_version 来源链。
-    for relative in (
-        "story-code-contract/dos-v1/families/dispatch/contracts.json",
-        "story-code-contract/dos-v1/families/binding/opcode-native-evidence.json",
-        "story-code-contract/dos-v1/families/binding/binding-validity-ledger.json",
-        "story-code-contract/dos-v1/families/tasks/shared-mechanisms.json",
-        "state-catalog/dos-v5/fields/units.json",
-        "story-code-contract/callee-reconciliation/operations.json",
-        "people-fleet/dos-v1/families/people/contracts.json",
-        "people-fleet/dos-v1/families/ships/contracts.json",
-    ):
-        evidence.document(relative)
+    # 使用过的字段/流程语义合同也纳入最终 data_version 来源链（仅研究模式）。
+    if research is not None:
+        for relative in (
+            "story-code-contract/dos-v1/families/dispatch/contracts.json",
+            "story-code-contract/dos-v1/families/binding/opcode-native-evidence.json",
+            "story-code-contract/dos-v1/families/binding/binding-validity-ledger.json",
+            "story-code-contract/dos-v1/families/tasks/shared-mechanisms.json",
+            "state-catalog/dos-v5/fields/units.json",
+            "story-code-contract/callee-reconciliation/operations.json",
+            "people-fleet/dos-v1/families/people/contracts.json",
+            "people-fleet/dos-v1/families/ships/contracts.json",
+        ):
+            evidence.document(relative)
     exceptions = []
     for script in scripts.values():
         validate_script(script)
@@ -105,19 +106,20 @@ def build_story(
     # C4：说话人表随剧本一起进数据目录，核心 StageResolver 只读这一份。
     result["stage"] = "events/stage.json"
     if not errors:
-        destination(
-            project, "data/events/stage.json", (original, research)
-        ).write_bytes(json_bytes(build_stage(repo)))
+        protected = tuple(p for p in (original, research) if p is not None)
+        destination(project, "data/events/stage.json", protected).write_bytes(
+            json_bytes(build_stage(repo))
+        )
         for name, script in scripts.items():
-            destination(
-                project, f"data/events/{name}.json", (original, research)
-            ).write_bytes(json_bytes(script))
-        destination(
-            project, "data/events/index.json", (original, research)
-        ).write_bytes(json_bytes(result))
-        destination(
-            project, "build/story-field-audit.json", (original, research)
-        ).write_bytes(json_bytes(audit))
+            destination(project, f"data/events/{name}.json", protected).write_bytes(
+                json_bytes(script)
+            )
+        destination(project, "data/events/index.json", protected).write_bytes(
+            json_bytes(result)
+        )
+        destination(project, "build/story-field-audit.json", protected).write_bytes(
+            json_bytes(audit)
+        )
     return result
 
 

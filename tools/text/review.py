@@ -335,6 +335,8 @@ def apply_review(
     for text_id, record in sorted(records.items()):
         entry = entries.get(text_id)
         if entry is None:
+            if text_id.startswith("image-text:"):
+                continue
             raise ValueError(f"复核记录指向不存在的文本：{text_id}")
         if membership is not None and batch_of.get(text_id) != record["batch"]:
             misfiled.append(text_id)

@@ -48,35 +48,62 @@ def glyph_pixels(raw: bytes) -> bytes:
 
 
 def build_font(
-    project: Path, original: Path, research: Path, verify: bool, repo: Path
+    project: Path, original: Path, research: Path | None, verify: bool, repo: Path
 ) -> dict:
+    import json
+
     evidence = Evidence(original, research, repo)
-    catalog = evidence.document("resource-catalog/dos-v1/catalog.json")["resources"]
-    review = evidence.document(
-        "text-catalog/dos-v1/glyph-review/original-glyph-evidence.json"
-    )
-    checks = evidence.document("text-catalog/dos-v1/glyph-source-checks.json")
-    anomalies = evidence.document(
-        "text-catalog/dos-v1/glyph-review/six-original-encoding-anomalies.json"
-    )
+    if research is not None:
+        catalog = evidence.document("resource-catalog/dos-v1/catalog.json")["resources"]
+        review = evidence.document(
+            "text-catalog/dos-v1/glyph-review/original-glyph-evidence.json"
+        )
+        checks = evidence.document("text-catalog/dos-v1/glyph-source-checks.json")
+        anomalies = evidence.document(
+            "text-catalog/dos-v1/glyph-review/six-original-encoding-anomalies.json"
+        )
+    else:
+        catalog = None
+        review = []
+        checks = []
+        anomalies = json.loads(
+            (repo / "tools/content/specs/font_anomalies.json").read_text(
+                encoding="utf-8"
+            )
+        )
     files = {name: evidence.source(name) for name in ("1.PAT", "2.PAT")}
+    protected = tuple(p for p in (original, research) if p is not None)
     glyphs, atlases, errors, exceptions = {}, [], [], []
     for name, data in files.items():
-        entries = [
-            x
-            for x in catalog
-            if x["kind"] == "glyph-original-bitmap" and x["file"] == name
-        ]
         count = 6086 if name == "1.PAT" else 7650
-        if len(entries) != count:
-            raise ValueError("研究字形数量不一致")
+        if catalog is not None:
+            entries = [
+                x
+                for x in catalog
+                if x["kind"] == "glyph-original-bitmap" and x["file"] == name
+            ]
+            if len(entries) != count:
+                raise ValueError("研究字形数量不一致")
+        else:
+            entries = [
+                {
+                    "resource_id": f"MOD01:DOS-CH:{name}:GLYPH:{slot:04d}",
+                    "selector": {"glyph_index": slot},
+                    "locator": {"offset": (slot - 1) * 28 + (slot - 1) // 18 * 8},
+                }
+                for slot in range(1, count + 1)
+            ]
         atlas = Image.new("RGBA", (64 * 16, ((count + 63) // 64) * 14))
         for row in entries:
             slot = row["selector"]["glyph_index"]
             offset = (slot - 1) * 28 + (slot - 1) // 18 * 8
             raw = data[offset : offset + 28]
-            if verify and (
-                offset != row["locator"]["offset"] or sha(raw) != row["span_sha256"]
+            if (
+                verify
+                and catalog is not None
+                and (
+                    offset != row["locator"]["offset"] or sha(raw) != row["span_sha256"]
+                )
             ):
                 errors.append(row["resource_id"])
             pixels = glyph_pixels(raw)
@@ -90,9 +117,7 @@ def build_font(
                 "size": [16, 14],
                 "raw_sha256": sha(raw),
             }
-        path = destination(
-            project, f"data/font/original/{name[0]}.png", (original, research)
-        )
+        path = destination(project, f"data/font/original/{name[0]}.png", protected)
         atlas.save(path)
         atlases.append(
             {
@@ -101,7 +126,7 @@ def build_font(
                 "glyphs": count,
             }
         )
-    if verify:
+    if verify and research is not None:
         for row in checks:
             raw = files[row["file"]][row["offset"] : row["offset"] + 28]
             if sha(raw) != row["raw_sha256"]:
@@ -152,16 +177,16 @@ def build_font(
         "errors": errors,
         "sources": evidence.used,
     }
-    destination(
-        project, "data/font/original/index.json", (original, research)
-    ).write_bytes(json_bytes(result))
+    destination(project, "data/font/original/index.json", protected).write_bytes(
+        json_bytes(result)
+    )
     # #129：3543C..35473的字类范围与35771当前页缓冲分开；原字码不作编码猜测。
     from .research_129 import build as build_name_tables
 
     name_output = project / "build/research_129"
     names = build_name_tables(original, research, name_output, verify)
     destination(
-        project, "data/font/original/name_selectors.json", (original, research)
+        project, "data/font/original/name_selectors.json", protected
     ).write_bytes((name_output / "name-selector-tables.json").read_bytes())
     result["name_selectors"] = names["counts"]
     result["sources"].update(
