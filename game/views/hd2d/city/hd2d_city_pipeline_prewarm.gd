@@ -75,6 +75,20 @@ static func finish(view: Node) -> void:
 			state.done = true
 
 
+## 当前城市视图是否正处于全城概览预热态（供 Hd2dCityCameraZoom / _refocus 避让，防止读走概览距离）。
+static func is_active(view: Node) -> bool:
+	if not view is Hd2dCityView:
+		return false
+	var city: Hd2dCityView = view as Hd2dCityView
+	if not city.has_meta(META_KEY):
+		return false
+	var raw: Variant = city.get_meta(META_KEY)
+	if raw is State:
+		var state: State = raw
+		return state.active
+	return false
+
+
 static func _state_of(city: Hd2dCityView) -> State:
 	if city.has_meta(META_KEY):
 		var raw: Variant = city.get_meta(META_KEY)
@@ -86,15 +100,19 @@ static func _state_of(city: Hd2dCityView) -> State:
 
 
 static func _begin(city: Hd2dCityView, state: State) -> void:
+	if state.active:
+		return
+	if city.zoom != null:
+		city.zoom.reset(city)
 	var rig: Hd2dCameraRig = city.stage.rig
 	var map: CityMapDef = city.geometry.map
 	state.bounds = rig.bounds
-	state.distance = rig.distance
+	state.distance = city.stage.base_distance if city.stage.base_distance > 0.0 else rig.distance
 	state.far = rig.camera.far
 	state.frames_left = SWEEP_FRAMES
 	state.active = true
 	var span: float = maxf(float(map.width), float(map.height)) * city.cell_size
-	var overview: float = maxf(rig.distance, span * OVERVIEW_RATIO)
+	var overview: float = maxf(state.distance, span * OVERVIEW_RATIO)
 	rig.bounds = Rect2()
 	rig.distance = overview
 	rig.camera.far = maxf(state.far, overview * 2.0)
@@ -110,8 +128,19 @@ static func _restore(city: Hd2dCityView, state: State) -> void:
 	state.active = false
 	if city.stage != null and city.stage.rig != null:
 		city.stage.rig.bounds = state.bounds
-		city.stage.rig.distance = state.distance
+		if state.distance > 0.0:
+			city.stage.set_distance(state.distance, true, 1.0)
+		else:
+			city.stage.rig.distance = state.distance
 		if city.stage.rig.camera != null:
 			city.stage.rig.camera.far = state.far
 	city.set_hero_light(city._light_name)
-	city._refocus()
+	if (
+		city.is_inside_tree()
+		and city.stage != null
+		and city.stage.is_inside_tree()
+		and city.stage.camera() != null
+		and city.stage.camera().is_inside_tree()
+		and city.get_viewport() != null
+	):
+		city._refocus()

@@ -38,17 +38,23 @@ var active: int = -1
 var _geometry: Hd2dCityGeometry
 
 
-## 区域取景变化时通知城市视图重新对焦。
+## 区域取景变化时通知城市视图重新对焦；全城管线预热期间不读取也不改写镜头距离。
 func advance(delta: float, view: Hd2dCityView) -> bool:
-	if view.stage == null or view.geometry == null or view.hero == null:
+	if (
+		view.stage == null
+		or view.geometry == null
+		or view.hero == null
+		or Hd2dCityPipelinePrewarm.is_active(view)
+	):
 		return false
+	var reset_needed: bool = false
 	if view.geometry != _geometry:
-		_load(view)
+		reset_needed = _load(view)
 	if zones.is_empty():
-		return false
+		return reset_needed
 	var cell: Vector2 = Vector2(view.hero.position.x, view.hero.position.z) / view.cell_size
 	if not step(cell, delta):
-		return false
+		return reset_needed
 	view.stage.set_distance(base_distance * factor, progress >= 1.0, tilt)
 	return true
 
@@ -142,9 +148,32 @@ func configure(found: Array[Dictionary], distance: float) -> void:
 	active = -1
 
 
-func _load(view: Hd2dCityView) -> void:
-	if not is_equal_approx(factor, 1.0) and base_distance > 0.0:
-		view.stage.set_distance(base_distance, true, 1.0)
+## 换城或冷启动预热前重置区域缩放并把镜头还原到舞台基准距离，避免上一港拉远态串进新港。
+func reset(view: Hd2dCityView) -> void:
+	var base: float = _canonical_distance(view)
+	if (
+		view.stage != null
+		and (not is_equal_approx(factor, 1.0) or not is_equal_approx(tilt, 1.0))
+		and base > 0.0
+	):
+		view.stage.set_distance(base, true, 1.0)
+	_geometry = null
+	configure([], base)
+
+
+func _canonical_distance(view: Hd2dCityView) -> float:
+	if view.stage == null:
+		return 0.0
+	if view.stage.base_distance > 0.0:
+		return view.stage.base_distance
+	return view.stage.rig.distance if view.stage.rig != null else 0.0
+
+
+func _load(view: Hd2dCityView) -> bool:
+	var base: float = _canonical_distance(view)
+	var changed: bool = not is_equal_approx(factor, 1.0) or not is_zero_approx(lead)
+	if (not is_equal_approx(factor, 1.0) or not is_equal_approx(tilt, 1.0)) and base > 0.0:
+		view.stage.set_distance(base, true, 1.0)
 	_geometry = view.geometry
 	var found: Array[Dictionary] = []
 	var raw: Variant = view.geometry.houses.spec.get("camera_zones", [])
@@ -153,7 +182,8 @@ func _load(view: Hd2dCityView) -> void:
 		for item: Variant in items:
 			if item is Dictionary:
 				found.append(item)
-	configure(found, view.stage.rig.distance)
+	configure(found, base)
+	return changed
 
 
 func _seconds_of(index: int) -> float:

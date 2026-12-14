@@ -292,11 +292,10 @@ static func door_decals(map: CityMapDef, sign_maker: Hd2dCitySigns) -> Dictionar
 	return decals
 
 
-## 整城几何在主线程同步搭要几百毫秒（进港长帧，docs/release/perf.md）。background_build 时改在
-## WorkerThreadPool 上搭（节点树挂进场景之前可以在线程里建），搭好后由 _process 在主线程挂上，
-## 期间舞台的世界节点先隐藏，只露出背景色。
+## 整城几何后台搭建（background_build）：WorkerThreadPool 搭好后由 _process 主线程挂上，期间隐藏世界节点。
 func _build_geometry() -> void:
 	_drop_pending_build()
+	zoom.reset(self)
 	for child: Node in _geometry.get_children():
 		_geometry.remove_child(child)
 		child.queue_free()
@@ -391,6 +390,7 @@ func _update_sharp_sprites() -> void:
 
 ## 换图、离开港口、视图释放时丢掉仍在后台搭的几何：不等任务，交给弃置清单（见 Hd2dCityBuildJob）。
 func _drop_pending_build() -> void:
+	Hd2dCityPipelinePrewarm.finish(self)
 	if _job == null:
 		return
 	_job.abandon()
@@ -579,6 +579,8 @@ func _refocus() -> void:
 
 ## 镜头跟随主角，并把主角的屏幕位置交给城市盒体的遮挡半透明与移轴焦带（E6：焦带对准主角身体所在行）。
 func _focus(point: Vector3) -> void:
+	if Hd2dCityPipelinePrewarm.is_active(self):
+		return
 	# 取景避让界面（hd2d.md §6）：常驻栏占去的像素不算在主角的安全框里。
 	stage.rig.insets = Hd2dCameraRig.insets_from(
 		GameHud.reserved_rects(true), get_viewport().get_visible_rect().size

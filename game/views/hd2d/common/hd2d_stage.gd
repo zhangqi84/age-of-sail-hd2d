@@ -40,6 +40,8 @@ var tilt_layer: CanvasLayer
 var tilt: ColorRect
 ## 光照 LUT 的来源（hd2d-city.md 第 4.7 节）；为空或素材未到时不做调色。
 var art: ArtResolver
+## configure 定下的镜头基准距离（米）；不受预热概览或区域缩放等临时改动污染。
+var base_distance: float = 0.0
 var _holder: WorldEnvironment
 ## LUT 稳定 ID → 转好的 3D 贴图（解析不到为 null）；混合档位的 ID 为“甲|乙|档”。
 var _luts: Dictionary = {}
@@ -115,6 +117,7 @@ func configure(scene_desc: Dictionary) -> void:
 	LoadingPulse.beat()
 	desc = scene_desc
 	rig.configure(_section("camera"))
+	base_distance = rig.distance
 	var post: Dictionary = _section("post")
 	environment.glow_intensity = Hd2dSceneDesc.number(post, "glow_intensity", 0.55)
 	environment.glow_bloom = Hd2dSceneDesc.number(post, "glow_bloom", 0.0)
