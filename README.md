@@ -81,28 +81,6 @@ godot --path .
 
 > 若需重新全量构建，请先删除旧的 `data/` 与 `build/` 目录再执行上述命令。开发运行也支持通过 `godot --path . -- --data=/path/to/data` 或环境变量 `NEWKOUKAI2_DATA` 指定运行时数据目录。
 
-### 导出独立可执行文件（Windows `.exe` / macOS `.app`）
-
-完成上述 3 步并安装 Godot `4.7.2.stable` 官方导出模板后，可直接打包出独立运行包（含 `art.pck`、`audio.pck`、`licenses/` 与打开说明）：
-
-```bash
-# 导出 Windows x86_64 可执行程序
-python3 tools/export_game.py \
-    --project . \
-    --godot godot \
-    --preset "Windows Desktop" \
-    --output dist/windows/AgeOfSailHD2D.exe \
-    --release
-
-# 导出 macOS Universal .app 应用包
-python3 tools/export_game.py \
-    --project . \
-    --godot godot \
-    --preset "macOS" \
-    --output dist/macos/AgeOfSailHD2D.app \
-    --release
-```
-
 ### 可选：补全本地交响重编配乐与原版 FM 效果音
 
 完成第 3 步后游戏已可完整运行（使用仓库自带的 11 首纯原创地域/航海/港口交响配乐）。如需进一步还原原版 22+1 首交响改编配乐、片头配乐与 8 个原版 FM 效果音，可任选以下方式（构建脚本会自动更新 `data/manifest.json`）：
@@ -129,6 +107,46 @@ python3 tools/export_game.py \
        --verify
    ```
    （也可在第 3 步直接带上环境变量 `MUSIC_TOOL=/path/to/opl-render` 一次完成。）
+
+### 导出独立可执行文件（Windows `.exe` / macOS `.app`）
+
+完成上述步骤并安装 Godot `4.7.2.stable` 官方导出模板后，可直接打包出独立运行包（含 `art.pck`、`audio.pck`、`licenses/` 与打开说明）。
+
+> 若希望将本地合成的 22+1 首原版交响配乐与 8 个 FM 效果音一并打入发布包的 `audio.pck`，请先完成上一节的可选音频补全，再执行下方导出命令。
+
+```bash
+# 导出 Windows x86_64 可执行程序
+python3 tools/export_game.py \
+    --project . \
+    --godot godot \
+    --preset "Windows Desktop" \
+    --output dist/windows/AgeOfSailHD2D.exe \
+    --release
+
+# 导出 macOS Universal .app 应用包
+python3 tools/export_game.py \
+    --project . \
+    --godot godot \
+    --preset "macOS" \
+    --output dist/macos/AgeOfSailHD2D.app \
+    --release
+```
+
+### 从旧版本升级（如 0.9.0 → 0.9.5）
+
+若之前已拉取过旧版本，升级时请同步更新代码、重拉对应版本的 Release 资产包，并清理旧的 `data/` 与 `build/` 后重新构建：
+
+```bash
+git pull
+python3 tools/fetch_assets.py
+rm -rf data build
+python3 tools/build_content.py \
+    --project . \
+    --original /path/to/your-dos-original-files \
+    --verify
+# （可选）按需补全本地交响配乐或 FM 效果音后，再重新导入资源
+godot --headless --path . --editor --import
+```
 
 ---
 
