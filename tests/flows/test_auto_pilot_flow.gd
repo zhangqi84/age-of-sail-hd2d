@@ -372,3 +372,204 @@ func test_only_original_sites_clear_auto_navigation() -> void:
 			"res://core/flows/world/landing_flow.gd": 1,
 		}
 	)
+
+
+## UX-006：远距点中 72×72 窗外已知港口时，大副会测量则自动衔接全球委任航路；
+## 否则按缺测量、超出视野或局部不可达给出区分提示。
+func test_ux006_distant_known_port_uses_global_route_or_reports_specific_reason() -> void:
+	var port_cell: Vector2i = Vector2i(84, 40)
+	var far_sea: Vector2i = Vector2i(88, 40)
+	var near_land: Vector2i = Vector2i(48, 40)
+	var setup_world: Callable = func(ctx: FlowContext) -> void:
+		var tiles: PackedByteArray = []
+		tiles.resize(120 * 100)
+		# 在 72×72 窗口右缘 x=70..71（2 格步长边界）设一道挡住直线截断的半岛，另在 (46..51,38..43) 放一片内陆岛。
+		for y: int in range(34, 47):
+			tiles[y * 120 + 70] = 0x34
+			tiles[y * 120 + 71] = 0x34
+		for y: int in range(38, 44):
+			for x: int in range(46, 52):
+				tiles[y * 120 + x] = 0x34
+		tiles[port_cell.y * 120 + port_cell.x] = 0x74
+		tiles[port_cell.y * 120 + port_cell.x + 1] = 0x75
+		tiles[(port_cell.y + 1) * 120 + port_cell.x] = 0x76
+		tiles[(port_cell.y + 1) * 120 + port_cell.x + 1] = 0x77
+		ctx.data._world_map = WorldMapDef.new(120, 100, tiles)
+		ctx.data.rows_for_test(&"ports")[0]["world_x"] = port_cell.x
+		ctx.data.rows_for_test(&"ports")[0]["world_y"] = port_cell.y
+		NationDomain.location(ctx.state, 0).known = true
+		var graph: NpcGraph = NpcGraph.new()
+		graph.nearest_last = 3
+		graph.nodes = [
+			{"x": 40, "y": 40, "neighbors": [1, 65535, 65535, 65535], "costs": [1, 0, 0, 0]},
+			{"x": 60, "y": 20, "neighbors": [0, 2, 65535, 65535], "costs": [1, 1, 0, 0]},
+			{"x": 84, "y": 20, "neighbors": [1, 3, 65535, 65535], "costs": [1, 1, 0, 0]},
+			{"x": 84, "y": 38, "neighbors": [2, 65535, 65535, 65535], "costs": [1, 0, 0, 0]},
+		]
+		ctx.data._npc_graph = graph
+		ctx.state.world.charted_nodes.fill(true)
+	# 1. 有会测量的大副：点远距已知港口直接衔接全球委任航路（exact_target = false）。
+	var ctx_ok: FlowContext = context(
+		[
+			{
+				"expect": "pick_on_map:voyage.destination",
+				"text": MapPickSpec.encode_world_cell(port_cell),
+			}
+		]
+	)
+	setup_world.call(ctx_ok)
+	await AutoPilotFlow.destination(ctx_ok, ctx_ok.services.voyage)
+	assert_true(ctx_ok.state.voyage.auto_navigation, "有测量大副点窗外已知港应启航")
+	assert_false(ctx_ok.state.player_fleet().exact_target, "衔接全球委任航路")
+	assert_eq(
+		Vector2i(ctx_ok.state.player_fleet().target_x, ctx_ok.state.player_fleet().target_y),
+		port_cell
+	)
+	# 2. 未探索航路 + 旧 route_nodes 槽含节点 0：有测量大副也不得沿旧槽误启航，必须报 point_too_far。
+	var ctx_uncharted: FlowContext = context(
+		[
+			{
+				"expect": "pick_on_map:voyage.destination",
+				"text": MapPickSpec.encode_world_cell(port_cell),
+			},
+			{"expect": "show_text:ui:voyage.point_too_far"},
+		]
+	)
+	setup_world.call(ctx_uncharted)
+	ctx_uncharted.state.world.charted_nodes[1] = false
+	ctx_uncharted.state.player_fleet().route_nodes.fill(0)
+	await AutoPilotFlow.destination(ctx_uncharted, ctx_uncharted.services.voyage)
+	assert_false(ctx_uncharted.state.voyage.auto_navigation, "未探索断路不得沿旧槽误启航")
+	assert_true(ctx_uncharted.state.voyage.anchored)
+	# 3. 缺测量技能：点同一窗外已知港口明确提示需要会测量的大副。
+	var ctx_no_survey: FlowContext = context(
+		[
+			{
+				"expect": "pick_on_map:voyage.destination",
+				"text": MapPickSpec.encode_world_cell(port_cell),
+			},
+			{"expect": "show_text:ui:voyage.point_too_far_no_survey"},
+		]
+	)
+	setup_world.call(ctx_no_survey)
+	ctx_no_survey.state.person(ctx_no_survey.state.party.person_ids[0]).skills = []
+	await AutoPilotFlow.destination(ctx_no_survey, ctx_no_survey.services.voyage)
+	assert_false(ctx_no_survey.state.voyage.auto_navigation)
+	assert_true(ctx_no_survey.state.voyage.anchored)
+	# 3. 窗外非港口远点与窗内近距陆地分别给出对应提示。
+	var ctx_far: FlowContext = context(
+		[
+			{
+				"expect": "pick_on_map:voyage.destination",
+				"text": MapPickSpec.encode_world_cell(far_sea),
+			},
+			{"expect": "show_text:ui:voyage.point_too_far"},
+			{
+				"expect": "pick_on_map:voyage.destination",
+				"text": MapPickSpec.encode_world_cell(near_land),
+			},
+			{"expect": "show_text:ui:voyage.point_unreachable"},
+		]
+	)
+	setup_world.call(ctx_far)
+	await AutoPilotFlow.destination(ctx_far, ctx_far.services.voyage)
+	await AutoPilotFlow.destination(ctx_far, ctx_far.services.voyage)
+	var ui: ScriptedInteraction = ctx_far.ui._interaction
+	assert_eq(ui.remaining(), 0)
+
+
+func test_ceuta_boundary_finds_two_cell_strait() -> void:
+	for goal: Vector2i in [Vector2i(144, 384), Vector2i(146, 384)]:
+		var ctx: FlowContext = context(
+			[
+				{
+					"expect": "pick_on_map:voyage.destination",
+					"text": MapPickSpec.encode_world_cell(goal)
+				}
+			]
+		)
+		var fleet: Fleet = ctx.state.player_fleet()
+		fleet.world_x = 119
+		fleet.world_y = 384
+		ctx.state.person(ctx.state.player.hero_id).skills.clear()
+		var tiles := PackedByteArray()
+		tiles.resize(200 * 450)
+		for y: int in 450:
+			if y not in [382, 383]:
+				tiles[y * 200 + 142] = 0x40
+				tiles[y * 200 + 143] = 0x40
+		for i: int in 4:
+			tiles[(384 + (i >> 1)) * 200 + 144 + (i & 1)] = 0x74 + i
+		ctx.data._world_map = WorldMapDef.new(200, 450, tiles)
+		ctx.data._npc_graph = NpcGraph.new()
+		var pos := Vector2i(119, 384)
+		assert_eq(NpcLocalRoute.clip(pos, goal, NpcRules.window(pos)), Vector2i(142, 384))
+		await AutoPilotFlow.destination(ctx, ctx.services.voyage)
+		assert_true(ctx.state.voyage.auto_navigation)
+		assert_true(
+			AutoPilotRules.prepare(
+				fleet, ctx.state.voyage, ctx.data._npc_graph, ctx.data._world_map
+			)
+		)
+		assert_true(fleet.waypoint_active)
+
+
+func test_outside_port_skips_disconnected_first_berth() -> void:
+	var port := Vector2i(144, 384)
+	var ctx: FlowContext = context(
+		[{"expect": "pick_on_map:voyage.destination", "text": MapPickSpec.encode_world_cell(port)}]
+	)
+	var fleet: Fleet = ctx.state.player_fleet()
+	fleet.world_x = 119
+	fleet.world_y = 384
+	var tiles := PackedByteArray()
+	tiles.resize(200 * 450)
+	tiles[384 * 200 + 144] = 0x74
+	for x: int in range(143, 147):
+		tiles[381 * 200 + x] = 0x40
+	for y: int in range(382, 385):
+		tiles[y * 200 + 146] = 0x40
+	# 北泊位的截点 (142,383) 是水，左、上、下被陆地封住。南泊位下方另有出口。
+	for y: int in range(382, 386):
+		tiles[y * 200 + 141] = 0x40
+	for x: int in [142, 143]:
+		tiles[382 * 200 + x] = 0x40
+		tiles[385 * 200 + x] = 0x40
+	ctx.data._world_map = WorldMapDef.new(200, 450, tiles)
+	ctx.data._npc_graph = NpcGraph.new()
+	assert_true(MoveRules.passable(ctx.data._world_map, Vector2i(144, 382)))
+	assert_true(AutoPilotFlow.reachable(ctx, fleet, Vector2i(144, 382)), "孤立截点可沿边绕过")
+	assert_false(AutoPilotFlow._berth_connected(ctx, fleet, Vector2i(144, 382)), "北泊位仍被隔断")
+	await AutoPilotFlow.destination(ctx, ctx.services.voyage)
+	assert_true(ctx.state.voyage.auto_navigation)
+	assert_eq(Vector2i(fleet.target_x, fleet.target_y), Vector2i(144, 386))
+
+
+func test_sealed_pool_near_next_window_does_not_launch() -> void:
+	var port := Vector2i(144, 384)
+	var ctx: FlowContext = context(
+		[
+			{
+				"expect": "pick_on_map:voyage.destination",
+				"text": MapPickSpec.encode_world_cell(port)
+			},
+			{"expect": "show_text:ui:voyage.point_too_far"}
+		]
+	)
+	var fleet: Fleet = ctx.state.player_fleet()
+	fleet.world_x = 119
+	fleet.world_y = 384
+	ctx.state.person(ctx.state.player.hero_id).skills.clear()
+	var tiles := PackedByteArray()
+	tiles.resize(200 * 450)
+	for y: int in range(381, 396):
+		for x: int in range(143, 155):
+			if x not in [144, 145] or y not in [382, 383]:
+				tiles[y * 200 + x] = 0x40
+	tiles[384 * 200 + 144] = 0x74
+	ctx.data._world_map = WorldMapDef.new(200, 450, tiles)
+	ctx.data._npc_graph = NpcGraph.new()
+	await AutoPilotFlow.destination(ctx, ctx.services.voyage)
+	assert_false(ctx.state.voyage.auto_navigation)
+	assert_true(ctx.state.voyage.anchored)
+	assert_eq(NpcRules.position(fleet), Vector2i(119, 384))

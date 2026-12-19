@@ -18,15 +18,21 @@ static func accept(ctx: FlowContext, service: StoryService, port: int) -> FlowRe
 	var offers: Array[TaskOffer] = TaskRules.offers(owner, port)
 	if offers.is_empty():
 		return FlowResult.make()
+	var last_row: int = -1
 	while true:
 		var options: Array[MenuOption] = []
 		for offer: TaskOffer in offers:
 			options.append(MenuOption.make(offer.row, offer_label(offer)))
-		var answer: Choice = await ctx.ui.choose(TaskOfferMenuSpec.of(options, offers))
+		var spec: TaskOfferMenuSpec = TaskOfferMenuSpec.of(options, offers)
+		# UX-007：拒绝委托或“再看看”回到名单时保留原焦点行，不跳回第一行。
+		if last_row >= 0:
+			spec.focus_value = last_row
+		var answer: Choice = await ctx.ui.choose(spec)
 		if ctx.state != owner or ctx.services != services:
 			return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
 		if answer.cancelled:
 			return FlowResult.make(FlowResult.Kind.CANCELLED)
+		last_row = answer.value
 		# A3 会-03：委托书上的“再看看”只是留在名单。
 		if PickListSpec.action_of(answer) == TaskOfferMenuSpec.BROWSE:
 			continue

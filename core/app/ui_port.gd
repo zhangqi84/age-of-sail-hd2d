@@ -152,10 +152,18 @@ func open_settings() -> Choice:
 
 
 ## DEC-CREW-ASSIGN-SCREEN：水手分配画面里定总人数（含取消）等同原版输数 AB2A，不取随机；
-## 比例箭头等同舰队“水手比例”1fea:F49D 菜单，按 fleet.crew.ratio 取随机。
+## 比例箭头与联动滑条等同舰队“水手比例”1fea:F49D 菜单，按 fleet.crew.ratio 取随机。
 func _answer_kind(menu: MenuSpec, result: Choice) -> StringName:
+	if menu is FleetSupplySpec:
+		return &"input_number"
 	if menu is CrewAssignSpec:
-		if not result.cancelled and not CrewAssignSpec.ratio_of(result.value).is_empty():
+		if (
+			not result.cancelled
+			and (
+				not CrewAssignSpec.ratio_of(result.value).is_empty()
+				or not CrewAssignSpec.ratio_set_of(result.value).is_empty()
+			)
+		):
 			return &"panel_polled"
 		return &"input_number"
 	return _panel_kind(menu)
@@ -172,16 +180,8 @@ func confirm(question: TextRef, card: ConfirmCardSpec = null) -> Choice:
 		result = Choice.new()
 		result.cancelled = true
 	# EN 4529：Esc按否处理；只返回是1/否0，没有取消结果。
-	# A3 码-03：带文字钮的卡另可答 LINK（只有 HD 卡会答出，经典皮肤仍只有是／否）。
-	var linked: bool = (
-		card != null
-		and card.link != null
-		and not result.cancelled
-		and result.value == ConfirmCardSpec.LINK
-	)
-	result.value = (
-		ConfirmCardSpec.LINK if linked else (0 if result.cancelled or result.value == 0 else 1)
-	)
+	if card == null or not card.accepts_link(result):
+		result.value = 0 if result.cancelled or result.value == 0 else 1
 	# A3 船-05：议价卡的“算了”（取消键）保留取消，由议价流程直接退回；值仍是 0，其余卡照旧没有取消。
 	result.cancelled = (
 		result.cancelled and card != null and card.layout == ConfirmCardSpec.LAYOUT_DEAL

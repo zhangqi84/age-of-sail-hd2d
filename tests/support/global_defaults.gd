@@ -35,10 +35,20 @@ func restore() -> void:
 	UiSkinHd.set_locale(_locale)
 	Engine.time_scale = _time_scale
 	Input.mouse_mode = _mouse_mode
-	# 用例里 Input.action_press 没放开的动作、Input.parse_input_event 按下没抬起的键，不带到下一个脚本。
+	# 用例里 Input.action_press 没放开的动作、Input.parse_input_event 按下没抬起的键与鼠标键，不带到下一个脚本。
 	for action: StringName in InputMap.get_actions():
 		if Input.is_action_pressed(action):
 			Input.action_release(action)
+	var released_mouse: bool = false
+	for button: MouseButton in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
+		if Input.is_mouse_button_pressed(button):
+			var lift: InputEventMouseButton = InputEventMouseButton.new()
+			lift.button_index = button
+			lift.pressed = false
+			Input.parse_input_event(lift)
+			released_mouse = true
+	if released_mouse:
+		Input.flush_buffered_events()
 
 
 ## 记下的值与 switches() 一一对应（自检用）。
@@ -101,7 +111,7 @@ static func switches() -> Array[Array]:
 		[ConfirmHold, [&"clock", &"_until", &"_owner"]],
 		[HdDuelDeckBoard, [&"_intro_seen"]],
 		[DisplayLayout, [&"_safe_area_source"]],
-		[UiScale, [&"touch_probe"]],
+		[UiScale, [&"touch_probe", &"_held_since"]],
 		[TravelInput, [&"show_touch_panel", &"default_run"]],
 		[InputDiag, [&"enabled", &"sink"]],
 		[Hd2dCityWayfinding, [&"enabled"]],
@@ -110,7 +120,9 @@ static func switches() -> Array[Array]:
 		[Hd2dCityWalker, [&"facing_hysteresis"]],
 		[Hd2dCityStroll, [&"smooth"]],
 		[Hd2dCityBuildJob, [&"force_thread"]],
+		[Hd2dTaskWait, [&"limit_ms"]],
 		[Hd2dStage, [&"preferred_tier"]],
+		[ModelCpuData, [&"readbacks"]],
 		[
 			Hd2dCharacter,
 			[&"walk_cycle_cap_hz", &"walk_stride_scale", &"walk_bob_px", &"walk_even_frames"]

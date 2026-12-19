@@ -90,3 +90,80 @@ static func _paint_seal(status: Control) -> void:
 	var side: float = SEAL * k
 	var top: float = minf(status.size.y, LINE * k) * 0.5 - side * 0.5
 	status.draw_texture_rect(art, Rect2(-side * 0.35, top, side, side), false)
+
+
+## UX-014：对手气势是否已满可放奥义。
+static func enemy_ult_ready(spec: DeckDuelSpec) -> bool:
+	return (
+		spec != null
+		and spec.momentum.size() >= 2
+		and spec.ultimate_need.size() >= 2
+		and spec.ultimate_need[1] > 0
+		and spec.momentum[1] >= spec.ultimate_need[1]
+	)
+
+
+## UX-014：对手气势文字（满气势附“奥义就绪”警示）。
+static func enemy_momentum_text(
+	spec: DeckDuelSpec, catalog: DeckDuelCatalog, dots: String
+) -> String:
+	var key: String = "momentum_ready" if enemy_ult_ready(spec) else "momentum"
+	return catalog.say("ui", key, [dots])
+
+
+## UX-014：对手气势条与空手牌纸签排版（满气势时向左扩展避免文字换行或越出右缘）。
+static func layout_enemy(
+	momentum: Control,
+	parent: Control,
+	spec: DeckDuelSpec,
+	catalog: DeckDuelCatalog,
+	origin: Vector2,
+	k: float
+) -> void:
+	var width: float = 340.0 if enemy_ult_ready(spec) else 220.0
+	var right_x: float = HdDuelDeckBoard.MOMENTUM_AT.x + 220.0
+	momentum.position = origin + Vector2(right_x - width, HdDuelDeckBoard.MOMENTUM_AT.y) * k
+	momentum.size = Vector2(width, 0.0) * k
+	sync_empty_tag(parent, spec, catalog, origin, k)
+
+
+## UX-014：对手手牌耗尽时的纸签（建于对手扇形区，未打完且手牌归零时明确提醒仍可放奥义/走步）。
+static func sync_empty_tag(
+	parent: Control, spec: DeckDuelSpec, catalog: DeckDuelCatalog, origin: Vector2, k: float
+) -> void:
+	var tag: PanelContainer = parent.get_node_or_null(^"EnemyEmptyTag") as PanelContainer
+	var show_tag: bool = (
+		spec != null and catalog != null and spec.finished == 2 and spec.enemy_hand_count <= 0
+	)
+	if not show_tag:
+		if tag != null:
+			tag.hide()
+		return
+	var label: Label
+	if tag == null:
+		tag = PanelContainer.new()
+		tag.name = "EnemyEmptyTag"
+		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tag.add_theme_stylebox_override(&"panel", HdDuelDeckFrame.flat_paper(6))
+		label = Label.new()
+		label.name = "Text"
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		tag.add_child(label)
+		parent.add_child(tag)
+	else:
+		label = tag.get_node(^"Text") as Label
+	var ult: bool = enemy_ult_ready(spec)
+	label.text = catalog.say("ui", "enemy_empty_ult" if ult else "enemy_empty_move")
+	label.add_theme_font_size_override(&"font_size", maxi(HdDuelDeckBoard.MIN_FONT, roundi(20 * k)))
+	label.add_theme_color_override(
+		&"font_color", HdDuelDeckBoard.LOSE if ult else HdDuelDeckBoard.DARK_INK
+	)
+	tag.show()
+	tag.reset_size()
+	var box_size: Vector2 = tag.get_combined_minimum_size()
+	tag.size = box_size
+	tag.position = (
+		origin + Vector2(FAN.end.x - box_size.x / maxf(k, 0.01), FAN.position.y + 24.0) * k
+	)

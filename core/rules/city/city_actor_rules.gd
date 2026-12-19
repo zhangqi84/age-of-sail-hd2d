@@ -11,6 +11,9 @@ const IDLE_FRAME_MSEC: int = 132
 ## 0.4 秒走一格，画面按散步速度（Hd2dCityStroll.CELL_S 0.45 秒一格）跟不上；放慢到 250 毫秒，路人平均 0.75 秒
 ## 走一格，走走停停照旧。每帧的规则与随机取用顺序不变，只是站着时一秒内的帧数变少。
 const IDLE_FRAME_MODERN_MSEC: int = 250
+## 建筑门前路人禁入半径（切比雪夫，格；DEC-MODERNIZE，用户 2026-12-15 反馈第 2 批选 2-B）。
+const DOOR_KEEP_OUT_RADIUS: int = 2
+const DOOR_CLEAR_BFS_LIMIT: int = 256
 
 
 static func door(map: CityMapDef, id: int) -> Vector2i:
@@ -103,23 +106,144 @@ static func occupied(state: CityWalkState, point: Vector2i, excluded: int = -1) 
 	return actor.selector() if actor != null else 0
 
 
-## 占着这一格（含周边一圈）的首个人物；中文B372：夜间不查人物，槽顺序决定首个。没有返回 null。
+## 有效建筑门判定（不依赖表现层）：在地图内含两脚行、非 (0,0) 占位、且与首匹配一致。
+static func _is_valid_door(map: CityMapDef, cell: Vector2i, building: int) -> bool:
+	if cell.x < 0 or cell.y < 0 or cell.x + 1 >= map.width or cell.y + 1 >= map.height:
+		return false
+	if cell == Vector2i.ZERO:
+		return false
+	return CityMapRules.door_at(map, cell) == building
+
+
+## cell 到最近有效建筑门的切比雪夫距离（格）；地图没有有效门时返回 999。
+static func nearest_door_distance(map: CityMapDef, cell: Vector2i) -> int:
+	var best: int = 999
+	for entry: Dictionary in map.doors:
+		var x: int = entry["x"]
+		var y: int = entry["y"]
+		var building: int = entry["building_id"]
+		var door_cell: Vector2i = Vector2i(x, y)
+		if not _is_valid_door(map, door_cell, building):
+			continue
+		var dist: int = maxi(absi(cell.x - x), absi(cell.y - y))
+		if dist < best:
+			best = dist
+	return best
+
+
+## 进城开局把落在建筑门前 DOOR_KEEP_OUT_RADIUS 格内的漫步路人（0..3 号）挪到最近的可走空地，
+## 不改原版 initial_actors 坐标表，也不动站位人物（4..7 号）和补给港 (0,0) 占位路人；零随机。
+static func clear_door_zones(
+	map: CityMapDef, actors: Array[CityActor], hero: Vector2i = Vector2i(-1, -1)
+) -> void:
+	for actor: CityActor in actors:
+		if actor.slot >= 4:
+			continue
+		var pos: Vector2i = actor.position
+		if pos.x < 0 or pos.y < 0 or pos.x >= 94 or pos.y >= 94:
+			continue
+		var anchor: Vector2i = door(map, PAIRS[actor.slot & 3])
+		if anchor == Vector2i.ZERO and maxi(pos.x, pos.y) <= 3:
+			continue
+		if nearest_door_distance(map, pos) > DOOR_KEEP_OUT_RADIUS:
+			continue
+		var moved: Vector2i = _nearest_clear_cell(map, actors, actor.slot, pos, hero)
+		if moved != pos:
+			actor.position = moved
+			actor.frame = walking_frame(actor.slot, 2, moved)
+
+
+## 城内读档恢复主角站位或转昼避让：仅把与主角同格的 0..3 号漫步路人确定性挪到最近的可走非门区空地；
+## 若其原版初态本就落在门区内，则从原版锚点起搜以与 clear_door_zones 保持落点一致；不动 4..7 号、零随机。
+static func clear_hero_overlap(map: CityMapDef, actors: Array[CityActor], hero: Vector2i) -> void:
+	for actor: CityActor in actors:
+		if actor.slot >= 4 or actor.position != hero:
+			continue
+		var anchor: Vector2i = door(map, PAIRS[actor.slot & 3])
+		if anchor == Vector2i.ZERO and maxi(actor.position.x, actor.position.y) <= 3:
+			continue
+		var base: Vector2i = (
+			anchor
+			if actor.slot == 2
+			else Vector2i(IntOps.u8(anchor.x - 2), IntOps.u8(anchor.y + 1))
+		)
+		var origin: Vector2i = (
+			base
+			if (
+				base.x >= 0
+				and base.y >= 0
+				and base.x < 94
+				and base.y < 94
+				and nearest_door_distance(map, base) <= DOOR_KEEP_OUT_RADIUS
+			)
+			else actor.position
+		)
+		var moved: Vector2i = _nearest_clear_cell(map, actors, actor.slot, origin, hero)
+		if moved == origin and origin != actor.position:
+			moved = _nearest_clear_cell(map, actors, actor.slot, actor.position, hero)
+		if moved != origin and moved != actor.position:
+			actor.position = moved
+			actor.frame = walking_frame(actor.slot, 2, moved)
+
+
+static func _nearest_clear_cell(
+	map: CityMapDef, actors: Array[CityActor], slot: int, origin: Vector2i, hero: Vector2i
+) -> Vector2i:
+	var dirs: Array[Vector2i] = [Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP]
+	var queue: Array[Vector2i] = [origin]
+	var seen: Dictionary[Vector2i, bool] = {origin: true}
+	var head: int = 0
+	while head < queue.size() and seen.size() <= DOOR_CLEAR_BFS_LIMIT:
+		var current: Vector2i = queue[head]
+		head += 1
+		var current_open: bool = not CityMapRules.is_blocked(map, current)
+		if (
+			current != origin
+			and current != hero
+			and current_open
+			and nearest_door_distance(map, current) > DOOR_KEEP_OUT_RADIUS
+			and not _taken_by_other(actors, slot, current)
+		):
+			return current
+		for delta: Vector2i in dirs:
+			var next: Vector2i = current + delta
+			if seen.has(next) or next.x < 0 or next.y < 0 or next.x >= 94 or next.y >= 94:
+				continue
+			if current_open and CityMapRules.is_blocked(map, next):
+				continue
+			seen[next] = true
+			queue.append(next)
+	return origin
+
+
+static func _taken_by_other(actors: Array[CityActor], slot: int, cell: Vector2i) -> bool:
+	for other: CityActor in actors:
+		if other.slot != slot and other.position == cell:
+			return true
+	return false
+
+
+## 占着这一格的首个人物（DEC-MODERNIZE，用户 2026-12-15 选 2-B：由原版 3×3 缩为 1×1 精格碰撞）；
+## 中文B372：夜间不查人物，槽顺序决定首个。没有返回 null。
 static func occupant(state: CityWalkState, point: Vector2i, excluded: int = -1) -> CityActor:
 	if not state.daylight:
 		return null
 	for actor: CityActor in state.actors:
 		if actor.slot == excluded:
 			continue
-		var delta: Vector2i = point - actor.position
-		if absi(delta.x) <= 1 and absi(delta.y) <= 1:
+		if point == actor.position:
 			return actor
 	return null
 
 
 static func update(state: CityWalkState, map: CityMapDef, rng: GameRng) -> void:
 	if not state.daylight:
-		state.actors = initial_actors(map)  # B47B夜间DD3B后直接返回，零随机。
+		if not state.night_actors_settled or state.actors.size() != 8:
+			state.actors = initial_actors(map)  # B47B夜间DD3B后直接返回，零随机。
+			clear_door_zones(map, state.actors, state.position())
+			state.night_actors_settled = true
 		return
+	state.night_actors_settled = false
 	for actor: CityActor in state.actors:
 		if actor.slot >= 4 and visible(state, actor.position):
 			actor.frame = 16 + 2 * actor.type + rng.roll(2, &"city.actor.fixed_phase")
@@ -132,15 +256,21 @@ static func update(state: CityWalkState, map: CityMapDef, rng: GameRng) -> void:
 		var candidate: Vector2i = actor.position
 		if rng.roll(3, &"city.actor.move_gate") == 0:
 			candidate += CityWalkRules.DIRECTIONS[direction]
-		var delta: Vector2i = candidate - state.position()
 		var rejected: bool = (
-			occupied(state, candidate, actor.slot) != 0
-			or (absi(delta.x) <= 1 and absi(delta.y) <= 1)
+			occupied(state, candidate, actor.slot) != 0 or candidate == state.position()
 		)
 		rejected = (
 			rejected or candidate.x < 0 or candidate.y < 0 or candidate.x >= 94 or candidate.y >= 94
 		)
 		rejected = rejected or CityMapRules.is_blocked(map, candidate)
+		if not rejected and candidate != actor.position:
+			var cur_door: int = nearest_door_distance(map, actor.position)
+			var cand_door: int = nearest_door_distance(map, candidate)
+			if (
+				cand_door <= DOOR_KEEP_OUT_RADIUS
+				and (cur_door > DOOR_KEEP_OUT_RADIUS or cand_door <= cur_door)
+			):
+				rejected = true
 		if not rejected:
 			actor.position = candidate
 		# B5EF先按候选方向绘制，拒绝后的额外转向不回写本帧。

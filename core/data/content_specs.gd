@@ -1406,7 +1406,7 @@ const INITIAL: Dictionary = {
 				"next_uid": {"type": "integer", "minimum": 1},
 				"hero": {"type": "integer", "minimum": 0, "maximum": 2147483647},
 				"data_version": {"type": "string"},
-				"rules_version": {"const": "1"},
+				"rules_version": {"enum": ["2", "1"]},
 				"content_packs":
 				{
 					"type": "array",
@@ -1605,7 +1605,7 @@ const DOCUMENTS: Dictionary = {
 					"next_uid": {"type": "integer", "minimum": 1},
 					"hero": {"type": "integer", "minimum": 0, "maximum": 2147483647},
 					"data_version": {"type": "string"},
-					"rules_version": {"const": "1"},
+					"rules_version": {"enum": ["2", "1"]},
 					"content_packs":
 					{
 						"type": "array",
@@ -1725,6 +1725,22 @@ const DOCUMENTS: Dictionary = {
 						"minItems": 2,
 						"maxItems": 2,
 						"items": {"type": "integer", "minimum": 1000, "maximum": 2147483647}
+					}
+				}
+			},
+			"shipyards":
+			{
+				"type": "array",
+				"items":
+				{
+					"type": "object",
+					"additionalProperties": false,
+					"required": ["ship_type_id", "port_id", "panel_model_id"],
+					"properties":
+					{
+						"ship_type_id": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+						"port_id": {"type": "integer", "minimum": 0, "maximum": 2147483647},
+						"panel_model_id": {"type": "integer", "minimum": 0, "maximum": 2147483647}
 					}
 				}
 			},

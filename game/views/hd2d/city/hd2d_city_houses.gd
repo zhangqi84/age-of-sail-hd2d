@@ -78,6 +78,8 @@ class House:
 ## 设施石拱门贴花的实际外框（门格 → Vector2(不透明部分宽, 高)，米），Hd2dCityHouseMesh 搭门时写入；悬停描边
 ## 按它贴着石框外沿画（主导 2026-11-21 A2 重核：写死 2.7×3.3 米时描边比石框窄、拱形对不上）。
 var gate_frames: Dictionary[Vector2i, Vector2] = {}
+## 悬停与点击每帧查门，分户完成后按门格记下凹口后壁，避免逐门遍历全城。
+var notch_backs: Dictionary[Vector2i, float] = {}
 var geometry: Hd2dCityGeometry:
 	get:
 		var source: Hd2dCityGeometry = _geometry.get_ref()
@@ -372,6 +374,11 @@ func chimney_spot(cell: Vector2i) -> Vector3:
 ## 才并进 castle：分户与每户的样式种子（mix 按簇与户序号取）不受影响，改墩不牵动邻近各户（主导 12-07 验收口径）。
 func plan() -> void:
 	_plan()
+	notch_backs.clear()
+	for house: House in houses:
+		for column: int in house.notches:
+			var door: Vector2i = Vector2i(column, house.z1 - 2)
+			notch_backs[door] = (house.z1 - house.notch_depth) * cell_meters
 	castle.merge(Hd2dCityCastleExtras.pier_cells(geometry, spec))
 
 
@@ -679,9 +686,11 @@ func _plan_block(
 				landmark = kind
 	var spans: Array[Vector2i] = (
 		[Vector2i(rect.position.x, rect.end.x)] as Array[Vector2i]
-		if landmark != &"house"
+		if landmark != &"house" or Hd2dSceneDesc.flag(spec, "whole_plot", false)
 		else _split(rect.position.x, rect.end.x, columns)
 	)
+	if landmark == &"house" and Hd2dSceneDesc.flag(spec, "street_split", false):
+		spans = Hd2dCityFrontage.divide(spans, columns)
 	var cluster_key: int = _cluster_key(rect)
 	var wall_height: float = 0.0
 	for x: int in range(rect.position.x, rect.end.x):

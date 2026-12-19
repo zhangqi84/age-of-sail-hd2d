@@ -187,8 +187,7 @@ static func build(geometry: Hd2dCityGeometry, spec: Dictionary) -> Array[MeshIns
 	_add(nodes, kit, "cap", _stone(geometry, tint, cap_shade, cap, cap, tile))
 	var keep_shade: Color = Hd2dSceneDesc.color(castle, "keep_shade", shade)
 	_add(nodes, kit, "white", _stone(geometry, tint, keep_shade, wall, walk, tile))
-	var lead_name: String = Hd2dSceneDesc.text(castle, "slate", "roof_b")
-	var lead: Texture2D = null if lead_name == "none" else geometry.art_texture("mat", lead_name)
+	var lead: Texture2D = Hd2dCityPalaceGate.slate_art(geometry, castle)
 	var slate_shade: Color = Hd2dSceneDesc.color(castle, "slate_shade", Color("7a7f8a"))
 	# slate_color：没有石板贴图（slate 写 none）时的纯色，伦敦白塔穹顶要铅灰不要黑（主导第四版）。
 	var slate_color: Color = Hd2dSceneDesc.color(castle, "slate_color", Color("4a4e55"))
@@ -224,9 +223,7 @@ static func build(geometry: Hd2dCityGeometry, spec: Dictionary) -> Array[MeshIns
 	_add(nodes, kit, "flag", _unshaded(Color.WHITE, _flag_texture(geometry, castle)))
 	Hd2dCityPalaceParts.materials(geometry, nodes, kit, paints, tile)
 	nodes.append_array(Hd2dCityCastleMoat.nodes(geometry, castle))
-	var origin: Vector2i = _origin(geometry)
-	for node: MeshInstance3D in nodes:
-		node.position = -Vector3(origin.x, 0.0, origin.y) * size
+	Hd2dCityFrontage.finish_castle(nodes, geometry, spec, _origin(geometry), size, walk)
 	return nodes
 
 

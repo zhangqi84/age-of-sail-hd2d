@@ -1,5 +1,5 @@
-# 验收：无（A2 海上定稿帧 06、22 对账缺口：暴风雨红签、罗盘乱摆、委任名单地域列与港名牌联动；盘点 2026-11-21）
-# 舰队栏暴风雨签与罗盘、委任目的港名单的地域名、名单当前行取港 id。画面在实拍里核。
+# 验收：无（A2 海上定稿帧 06、22 对账缺口：暴风雨红签、风流读数、委任名单地域列与港名牌联动；盘点 2026-11-21）
+# 舰队栏暴风雨签与微读数、委任目的港名单的地域名、名单当前行取港 id。画面在实拍里核。
 extends GutTest
 
 var _hud: GameHud
@@ -61,32 +61,33 @@ func test_alert_tag_draws_red_ink_and_icon() -> void:
 	assert_eq(plain.find_children("HdTagIcon", "TextureRect", true, false).size(), 0)
 
 
-## 罗盘：晴天指针定在风向；暴风雨时绕风向乱摆（无风也摆），偏角不超过上限；天气结束停摆归位。
-func test_compass_swings_only_in_storm() -> void:
+## 暴风也如实显示八向八级，锚定与零级不染顺逆色。
+func test_all_directions_and_strengths() -> void:
 	var bar: HdFleetBar = _hud.fleet_bar
-	var voyage: VoyageControl = VoyageControl.new()
-	voyage.wind_direction = 2
-	voyage.wind_speed = 3
-	bar.set_weather("", voyage)
-	assert_false(bar.is_processing(), "晴天不逐帧")
-	assert_almost_eq(bar.needle.rotation, 2 * TAU / 8.0, 0.0001)
+	var voyage := VoyageControl.new()
+	var label: Callable = func(ref: TextRef) -> String:
+		return "无风" if ref.id == &"ui:sea.gauge.calm" else "无海流"
 	voyage.anomaly = HudStatus.STORM
-	voyage.wind_speed = 0
-	bar.set_weather("", voyage)
-	assert_true(bar.needle.visible, "暴风雨无风也显示指针")
-	assert_true(bar.is_processing())
-	var limit: float = deg_to_rad(HdFleetBar.SWING_DEGREES) + 0.0001
-	var moved: bool = false
-	for step: int in 60:
-		var offset: float = HdFleetBar.swing(step * 0.05)
-		assert_lte(absf(offset), limit)
-		moved = moved or absf(offset) > deg_to_rad(10.0)
-	assert_true(moved, "确实摆起来")
-	voyage.anomaly = 0
-	voyage.wind_speed = 3
-	bar.set_weather("", voyage)
-	assert_false(bar.is_processing(), "天气结束停摆")
-	assert_almost_eq(bar.needle.rotation, 2 * TAU / 8.0, 0.0001)
+	for direction: int in 8:
+		for level: int in 8:
+			voyage.wind_direction = direction
+			voyage.current_direction = posmod(direction + 4, 8)
+			voyage.wind_speed = level
+			voyage.current_speed = level
+			bar.set_readings(voyage, 4, 6, label)
+			for i: int in 2:
+				var d: int = direction if i == 0 else voyage.current_direction
+				var item: Label = bar.wind_label if i == 0 else bar.current_label
+				var arrow: String = "↑↗→↘↓↙←↖"[d] if level > 0 else ""
+				assert_eq(item.text, ("风" if i == 0 else "流") + arrow + str(level))
+				var ink := Color("2c1d10")
+				if level > 0 and d not in [2, 6]:
+					ink = Color("28624b") if d in [3, 4, 5] else Color("9e2f24")
+				assert_eq(item.get_theme_color(&"font_color"), ink)
+	voyage.anchored = true
+	bar.set_readings(voyage, 4, 6, label)
+	assert_eq(bar.wind_label.get_theme_color(&"font_color"), SeaGauges.NEUTRAL)
+	assert_eq(bar.current_label.get_theme_color(&"font_color"), SeaGauges.NEUTRAL)
 
 
 ## 委任名单每行右侧的地域：取港口交易区名（酒馆女侍同一套原版文本）；没有交易区为空。
@@ -112,4 +113,5 @@ func test_listed_port_outside_list_is_none() -> void:
 	assert_eq(SeaQuickLink.listed_port(null), -1)
 	var ui: GameUi = GameUi.new()
 	add_child_autofree(ui)
+	await wait_process_frames(2)
 	assert_eq(SeaQuickLink.listed_port(ui), -1)

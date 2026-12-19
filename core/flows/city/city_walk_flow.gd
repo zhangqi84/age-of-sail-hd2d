@@ -9,8 +9,9 @@ class_name CityWalkFlow
 extends RefCounted
 
 ## 出处：menu-table.json 4 行，输入行 8..11（0..3）；A2（DEC-MODERNIZE，用户 11-11 批准）追加 4“随身物”、5“系统”
-## 两个直达入口，规则与原四行不变；A2 城市 07 再加 6“海港地图”（点目标条直达情报第 9 项），对账② 加 7“当前委托”。
-const SIDE_MENU_COUNT: int = 8
+## 两个直达入口，规则与原四行不变；A2 城市 07 再加 6“海港地图”（点目标条直达情报第 9 项），对账② 加 7“当前委托”，
+## DEC-FLEET-MENU-SPLIT（用户 12-15 拍板 Q4-A）加 8“舰队”独立指令树。
+const SIDE_MENU_COUNT: int = 9
 const INVALID_DATE_BYTE: int = 240  # 中文2059A..205B5：月/日/tick任一BYTE≥F0
 
 ## 侧栏序号0..3（输入行8..11）→ func(ctx: FlowContext) -> FlowResult。
@@ -33,6 +34,8 @@ func run(ctx: FlowContext, state: CityWalkState) -> CityExit:
 func _walk_loop(ctx: FlowContext, state: CityWalkState) -> CityExit:
 	var owner: GameState = ctx.state
 	while true:
+		if not state.daylight and CityActorRules.daylight(ctx.state.calendar.tick):
+			_sync_daylight(ctx, state)
 		var command: CityCommand = await ctx.ui.city_input()
 		if ctx.state != owner:
 			return CityExit.interrupted(FlowResult.make(FlowResult.Kind.LOAD_REQUESTED))
@@ -106,14 +109,23 @@ func _run_side_menu(ctx: FlowContext, owner: GameState, index: int) -> CityExit:
 ## 中文1fea:BAC6无输入分支：画背景后BC39以AX=FFFF调用B469（1000:6269），只更新人物，不走步、不判门。
 ## 视图每 CityActorRules.IDLE_FRAME_MODERN_MSEC 发一次
 ## （原版 IDLE_FRAME_MSEC，DEC-MODERNIZE-CITY-IDLE）；脚本化用例不发，随机序列不变。
-func _idle(ctx: FlowContext, state: CityWalkState) -> void:
+func _sync_daylight(ctx: FlowContext, state: CityWalkState) -> void:
+	var was_daylight: bool = state.daylight
 	state.daylight = CityActorRules.daylight(ctx.state.calendar.tick)
+	if state.daylight and not was_daylight:
+		state.night_actors_settled = false
+		CityActorRules.clear_door_zones(state.map, state.actors, state.position())
+		CityActorRules.clear_hero_overlap(state.map, state.actors, state.position())
+
+
+func _idle(ctx: FlowContext, state: CityWalkState) -> void:
+	_sync_daylight(ctx, state)
 	CityActorRules.update(state, state.map, ctx.rng.main)
 	ctx.events.emit(&"city.idle", {})
 
 
 func _step(ctx: FlowContext, owner: GameState, state: CityWalkState, direction: int) -> CityExit:
-	state.daylight = CityActorRules.daylight(ctx.state.calendar.tick)
+	_sync_daylight(ctx, state)
 	var moved: bool = CityWalkRules.step(state, direction)
 	if state.prompt_selector != 0:
 		# RC-072：出台词前告诉表现层说话人（只挂名牌，不改台词），出完收起。

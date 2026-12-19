@@ -25,12 +25,21 @@ func _init() -> void:
 
 
 ## 拼一张：line 是整行文字（“获得 免税证”），icons 为道具小图候选资源 id（先专属图后共用图），取第一张已交付的。
-static func make(line: String, icons: Array[StringName]) -> Dictionary:
+static func make(line: String, icons: Array[StringName], fit_line: bool = false) -> Dictionary:
+	var painter: ItemSlipPainter = ItemSlipPainter.new()
+	if fit_line:
+		# UX-046：酒馆请客写全名，长姓名按最小字号放宽短笺，保持图标和纸高不变。
+		var font: Font = UiSkinHd.serif(true)
+		var length: float = (
+			font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, ceili(FONT.y) + 2).x
+		)
+		painter.width = maxf(CARD.x, ICON_LEFT + ICON + TEXT_GAP + length + TEXT_RIGHT)
+		painter.aspect = CARD.y / painter.width
 	return {
 		"title": line,
 		"icons": icons,
 		"merge": "item",
-		"painter": ItemSlipPainter.new(),
+		"painter": painter,
 	}
 
 
@@ -43,7 +52,7 @@ func hold_seconds(content: Dictionary) -> float:
 func paint(card: Control, showing: Dictionary, art: ArtResolver, _settle: float) -> void:
 	if card.size.x < 1.0:
 		return
-	var s: float = card.size.x / CARD.x
+	var s: float = card.size.x / width
 	var area: Rect2 = Rect2(Vector2.ZERO, card.size)
 	var sheet: Texture2D = UiSkinHd.texture(art, paper) if art != null else null
 	if sheet != null:

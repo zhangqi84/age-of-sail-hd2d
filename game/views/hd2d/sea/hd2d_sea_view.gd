@@ -6,6 +6,7 @@
 # 只读 core 的海上状态；可航行判定只来自 VoyageService；输入与侧栏接法同 classic 海上视图（TravelInput 等）。
 class_name Hd2dSeaView
 extends SeaViewBase
+signal course_accepted
 signal picked(choice: Choice)
 signal animation_finished
 ## 画面就绪：进入海上后遮罩已揭、旗舰处地形已载好、地貌光照已到位时发一次（截图、自动化等它再拍）。
@@ -50,6 +51,7 @@ var animation_speed: float = 1.0
 var stage: Hd2dStage
 var controls: TravelInput
 var player: Hd2dSeaShip
+var wind := WindPennant.Wind.new()
 var ground: Hd2dSeaGround
 ## 天气特效；暴风镜头摇晃是偏好项（默认关），由组合根调 weather_fx.set_shake_enabled。
 var weather_fx: Hd2dSeaWeatherFx
@@ -127,7 +129,13 @@ var _fog_factor: float = 1.0
 var _flash_exposure: float = 0.8
 var _glare: ShaderMaterial
 ## 叠层整屏盖住海上舞台（Hd2dOverlayViewport 把主视口 disable_3d）期间区块已释放。
-var _covered: bool = false
+var _covered: bool = false:
+	set(value):
+		_covered = value
+		set_input_paused(_input_paused)
+## 偏好、退出询问与全屏战斗可嵌套，解除其一不能打开另一层的输入门。
+var _input_paused: bool = false
+var _combat_pending: bool = false
 var _reload_started: int = -1
 
 
@@ -146,6 +154,7 @@ func configure(owner: GameSession, art: ArtResolver, speed: float = 1.0) -> void
 func set_tier(value: int) -> void:
 	stage.set_tier(value)
 	ground.set_tier(stage.tier)
+	fleets.configure_wind(wind, player, stage.tier)
 	weather_fx.set_tier(stage.tier)
 	_apply_fog()
 	_apply_shadow()
@@ -204,7 +213,7 @@ func _ready() -> void:
 	controls.sea = true
 	add_child(controls)
 	controls.target_selected.connect(_target)
-	controls.interrupted.connect(_interrupt)
+	controls.interrupted.connect(Hd2dSeaClick.interrupt.bind(self))
 	controls.map_direction.connect(_map_direction)
 	controls.map_confirmed.connect(_map_confirm)
 	controls.map_cancelled.connect(_map_cancel)
@@ -266,6 +275,7 @@ func _configure_art() -> void:
 	if _art_ready or resolver == null:
 		return
 	_art_ready = true
+	Hd2dSeaDaylight.prepare_luts(stage)
 	markers.configure(Hd2dSceneDesc.section(_scene_desc, "markers"), resolver, cell_size)
 	selector = markers.cursor
 	biome.configure(Hd2dSceneDesc.section(_scene_desc, "biome_light"), resolver)
@@ -284,12 +294,14 @@ func set_label_resolver(labeler: Callable) -> void:
 
 func enter(_state: GameState) -> void:
 	_active = true
+	_track_overlay()
+	set_input_paused(_input_paused)
 	presented = false
 	_camera.snap = true
 	_yaw_snap = true
 	_pace.reset()
-	if ground != null and ground.surface != null:
-		ground.surface.reset_trail()
+	if ground != null:
+		ground.reset_ambient()
 	zoom.configure(zoom.base_view_cells)
 	refresh()
 	zoom.apply(self)
@@ -350,14 +362,12 @@ func refresh(snap_ship: bool = true) -> void:
 	fleets.place = _berth_point
 	fleets.ports = ports
 	fleets.step_seconds = _pace.period(step_duration())
+	wind.sync(voyage, ground.surface, fleets, _position)
 	fleets.sync(world)
 	var flagship: Fleet = session.ctx.state.player_fleet()
 	_heading = flagship.heading
 	var info: Dictionary = query.call(flagship.uid)
-	var type_id: int = Hd2dSeaShip.type_of(info, _ships_desc)
-	var flag: Color = Hd2dSceneDesc.color(_ships_desc, "player_flag", PLAYER_COLOR)
-	player.show_type(resolver, _ships_desc, type_id, flag)
-	player.set_heading(_heading, _yaw_snap)
+	player.show_flagship(resolver, _ships_desc, info, wind, _heading, _yaw_snap)
 	ports.player_heading = _heading
 	_yaw_snap = false
 	_camera.aim(origin, _position, cell_size)
@@ -405,7 +415,7 @@ func _aim_light(instant: bool) -> void:
 	var center: Vector2 = Vector2(_position) + Vector2.ONE
 	if player != null and player.is_inside_tree():
 		center = Vector2(player.position.x, player.position.z) / cell_size
-	_light_goal = biome.target(_preset, biome.weights_at(center), _weather)
+	_light_goal = biome.target(_preset, biome.weights_at(center), _weather, daylight)
 	if instant or _light_now.is_empty():
 		_light_now = _light_goal.duplicate()
 		_write_light()
@@ -431,7 +441,8 @@ func _write_light() -> void:
 	_glare.set_shader_parameter("strength", _light_now["glare"])
 	_glare.set_shader_parameter("tint", Vector3(glare_color.r, glare_color.g, glare_color.b))
 	if ground.surface != null:
-		ground.surface.set_glare_color(glare_color)
+		var spark_gain: float = _light_now["spark_gain"]
+		ground.surface.set_reflections(glare_color, spark_gain)
 	var fog: float = _light_now["fog"]
 	if not is_equal_approx(fog, _fog_factor):
 		_fog_factor = fog
@@ -517,7 +528,7 @@ func _follow_point(point: Vector3) -> void:
 	var cell: Vector2i = Vector2i((center - Vector2.ONE).floor())
 	var direction: Vector2 = player.facing()
 	ground.follow(cell, center, direction)
-	ground.set_ship(center, direction, _pace.wake)
+	ground.set_ship(center, direction, _pace.wake, Hd2dSeaGround.ship_length(player, _ships_desc))
 	weather_fx.set_focus_point(point)
 
 
@@ -550,6 +561,7 @@ func _apply_fog() -> void:
 func _process(delta: float) -> void:
 	if weather_fx == null or ground == null:
 		return
+	wind.advance(delta)
 	var shake: Vector3 = weather_fx.camera_shake()
 	if shake != stage.rig.shake_offset:
 		stage.rig.shake_offset = shake
@@ -588,9 +600,12 @@ func _process(delta: float) -> void:
 	if player != null:
 		var center: Vector2 = Vector2(player.position.x, player.position.z) / cell_size
 		var direction: Vector2 = player.facing()
-		player.set_pose(ground.ship_pose(center, direction))
+		var length: float = Hd2dSeaGround.ship_length(player, _ships_desc)
+		player.set_pose(ground.ship_pose(center, direction, length))
+		if _active and presented and not _covered and animation_speed > 0:
+			ground.animate_water(delta, center, direction, ports.night_amount)
 		if _pace.ease_wake(delta, _tween != null and _tween.is_running()):
-			ground.set_ship(center, direction, _pace.wake)
+			ground.set_ship(center, direction, _pace.wake, length)
 
 
 ## 镜头对准旗舰加偏移（偏移靠向规则视窗中心，见 Hd2dSeaCameraFollow）。
@@ -604,7 +619,6 @@ func _berth_point(cell: Vector2i, length_cells: float, key: int = -2, heading: i
 	return ship_point(ports.berth(cell, map, length_cells, key, heading) if ports else cell)
 
 
-## 船只左上格 → 2×2 占地中心（与 classic 的 32 像素船位一致）。
 func ship_point(cell: Vector2i) -> Vector3:
 	return Hd2dSeaFleetLayer.ship_point(cell, cell_size)
 
@@ -636,13 +650,12 @@ func _play_points(start: Vector3, goal: Vector3, heading: int) -> void:
 	player.set_heading(heading, false)
 	if start.distance_to(goal) > Hd2dSeaFleetLayer.STEP_SNAP_CELLS * cell_size:
 		start = goal
-	Hd2dSeaFleetLayer.steer_step(player, start, goal, heading)
+	var move: Callable = Hd2dSeaArc.motion(self, start, goal, heading)
 	_place_ship(start)
 	_tween_goal = goal
 	var seconds: float = _pace.duration(start.distance_to(goal), _pace.period(step_duration()))
 	_pace.shape(start, start.distance_to(goal), seconds, clock.now_usec())
 	_tween = create_tween()
-	var move: Callable = func(w: float) -> void: _place_ship(start.lerp(goal, _pace.ease(w)))
 	_tween.tween_method(move, 0.0, 1.0, seconds)
 	_tween.finished.connect(_step_finished.bind(goal), CONNECT_ONE_SHOT)
 	# RC-180：补走上一段走完后等结算的停顿，船速连续（Hd2dSeaStepPace.carry）
@@ -689,17 +702,22 @@ func request_input() -> SeaCommand:
 	if not _active or owner == null or session.ctx != owner:
 		result.cancelled = true
 		return result
-	var direction: int = controls.next_direction(_position)
-	if direction >= 0:
-		seam.clear()
-	var far: SeaCommand = null if direction >= 0 else seam.next(self)
-	if direction >= 0 or far != null:
-		_pace.begin_tick(step_duration(), clock.now_usec())
-		result.action = &"move" if far == null else far.action
-		result.value = direction if far == null else far.value
-		return result
+	_track_overlay()  # 战斗结束和下一次请求可能在同一帧。
+	var voyage: VoyageControl = owner.state.voyage
+	var free: bool = controls.steering.enabled and not voyage.anchored
+	var blocked: bool = controls.movement_blocked
+	if not blocked and not controls.command_pending and not controls.paused:
+		var direction: int = controls.next_direction(_position)
+		var far: SeaCommand = null if direction >= 0 else seam.next(self)
+		if direction >= 0 or far != null:
+			_pace.begin_input(step_duration(), clock.now_usec(), free and direction >= 0)
+			if direction >= 0:
+				seam.clear()
+				controls.steering.manual(result, _heading, controls.sea_goal(direction), voyage)
+			return result if far == null else far
 	controls.waiting = true  # 先开等待：补间中排队的按键、点击先刷出，再轮到无输入步（_arm_idle）
-	var token: int = _arm_idle(_pace.idle_wait(clock.now_usec()))
+	var wait: float = _pace.idle_wait(clock.now_usec())
+	_arm_idle(maxf(idle_seconds(), PAUSED_RECHECK_SECONDS) if controls.paused or blocked else wait)
 	while true:
 		controls.waiting = true
 		var answer: Array = await controls.answered
@@ -707,24 +725,31 @@ func request_input() -> SeaCommand:
 			result.cancelled = true
 			return result
 		if answer[0] == &"idle":
-			if answer[1] != token:
+			if answer[1] != _idle_token:
 				continue
-			if controls.paused:
-				token = _arm_idle(maxf(idle_seconds(), PAUSED_RECHECK_SECONDS))
+			if controls.paused or controls.movement_blocked:
+				_pace.pause_gap()
+				_arm_idle(maxf(idle_seconds(), PAUSED_RECHECK_SECONDS))
 				continue
 			# 空命令（at-sea.md:408）：自动航行与按住同速（step），松手漂航走整个周期 step + idle。
 			controls.waiting = false
 			var drift: float = 0.0 if session.ctx.state.voyage.auto_navigation else idle_seconds()
 			_pace.begin_tick(step_duration() + drift, clock.now_usec())
-			result.cancelled = true
+			controls.steering.drift(result, _heading, voyage)
 			return result
 		if answer[0] not in Hd2dSeaClick.SEA_ACTIONS:
 			continue
 		seam.observe()
 		_idle_token += 1
-		_pace.begin_tick(step_duration(), clock.now_usec())
 		result.action = answer[0]
 		result.value = answer[1]
+		# 跨段首步由 seam.aim 同步发出，observe 后远目标仍在，不能套手动转舵。
+		var manual: bool = result.action == &"move" and not seam.active()
+		_pace.begin_input(step_duration(), clock.now_usec(), free and manual)
+		if manual:
+			controls.steering.manual(result, _heading, controls.sea_goal(result.value), voyage)
+		elif controls.steering.enabled:
+			controls.release_held()
 		return result
 
 	return result
@@ -772,19 +797,30 @@ func _target(point: Vector2) -> void:
 		return
 	if not controls.waiting or session == null:
 		return
+	if controls.steering.enabled:
+		controls.release_held(true)
 	# NAV-18（用户 2026-10-19 定 Q4-A，world-map.md §4.5）：点选框内的海面等于“打开任意点航行 + 选中这一格”，
 	# 走原版 AutoPilotFlow.destination（入口置锚、港口/村落格偏移、到达后靠港或登陆确认）。
 	var cell: Vector2i = seam.aim(self, point, Hd2dSeaClick.point_cell(self, point, port))
 	if cell.x < 0:
 		return
+	course_accepted.emit()
 	_queued_pick = cell
 	controls.waiting = false
 	controls.answered.emit(&"destination", 0)
 
 
-func stop_path() -> void:
+func stop_path(release: bool = false) -> void:
 	if controls != null:
+		if release:
+			controls.release_held(true)
+		controls.steering.clear()
 		controls.stop_path()
+
+
+## 海上指令列开合：开列清方向、转向目标与旧路径并暂停漂航节奏；收列重设无输入计时。
+func on_menu_toggled(opened: bool) -> void:
+	Hd2dSeaClick.on_menu_toggled(self, opened)
 
 
 func request_sidebar(action: StringName) -> void:
@@ -794,20 +830,25 @@ func request_sidebar(action: StringName) -> void:
 
 func on_event(event: GameEvent) -> void:
 	var started: int = FrameLog.begin()  # RC-443：视图处理事件计时（含 refresh）
+	if event.type in [&"combat.started", &"combat.duel_started"]:
+		_track_overlay()  # 战场已入树，同帧就隔离输入。
+	if event.type in [&"combat.preparing", &"combat.ended"]:
+		_combat_pending = event.type == &"combat.preparing"  # 投降、逃跑可能不经过 started。
+		set_input_paused(_input_paused)
 	if event.type == &"voyage.moved":
 		if event.data.has("moved") and not event.data.get("moved", true):
-			stop_path()
+			# 某个中间方向受阻时，仍允许下一拍转离岸线。
+			if controls != null:
+				controls.stop_path()
 		var previous: Vector2i = _position
 		var shown: Vector3 = player.position
 		refresh(false)
 		var heading: int = event.data.get("heading", _heading)
 		if previous.x < 0:
 			shown = _flagship_point()
-		_play_points(
-			shown,
-			_pace.goal_for(_flagship_point(), cell_size * Hd2dSeaSurface.CONTINUOUS_CELLS),
-			heading
-		)
+		var direct: bool = Hd2dSeaArc.active(self)
+		var snap: float = cell_size * Hd2dSeaSurface.CONTINUOUS_CELLS
+		_play_points(shown, _pace.goal_for(_flagship_point(), snap, direct), heading)
 	elif event.type == &"world.sea_view":
 		refresh()
 	elif event.type in Hd2dSeaClick.STOP_EVENTS:
@@ -819,7 +860,12 @@ func on_event(event: GameEvent) -> void:
 
 
 func leave() -> void:
+	if ground != null:
+		ground.reset_ambient()
 	_active = false
+	_combat_pending = false
+	set_input_paused(false)  # 离场后即使仍在树内也不收输入。
+	seam.clear()
 	if _covered:
 		_covered = false
 		ground.resume()
@@ -828,22 +874,9 @@ func leave() -> void:
 		picked.emit(Choice.cancel())
 	if controls != null:
 		var was_waiting: bool = controls.is_waiting()
-		controls.set_paused(false)
 		controls.set_map_mode(false)
 		if was_waiting:
 			controls.answered.emit(&"cancel", 0)
-	_cancel_animation()
-
-
-## 补间中途收到换向、点海面、下锚（TravelInput.interrupted）：截断这一步，船停在当前显示位置，request_input
-## 当帧交出命令。按住同一航向不截断（照原版每 tick 取一次）；下锚中按方向起锚照样截断。
-func _interrupt(action: StringName, value: int) -> void:
-	if not _active or _tween == null or not _tween.is_running() or _pick != null:
-		return
-	var anchored: bool = session != null and session.ctx.state.voyage.anchored
-	if action == &"move" and value == _heading and not anchored:
-		return
-	_pace.cut(player.position, _tween_goal)
 	_cancel_animation()
 
 
@@ -923,22 +956,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if _pick == null or controls.paused:
 		return
-	if event is InputEventMouseMotion:
-		var mouse: InputEventMouseMotion = event
-		if mouse.button_mask & MOUSE_BUTTON_MASK_LEFT:
-			_hover_pointer_cell(pick_cell(mouse.position))
-	elif event is InputEventMouseButton:
-		var button: InputEventMouseButton = event
-		if GameInputActions.pressed(button, &"app_cancel"):
-			_map_cancel()
-		elif button.button_index == MOUSE_BUTTON_LEFT and not button.pressed:
-			Hd2dSeaClick.release_pick(self, button.position)
-	elif event is InputEventScreenDrag:
-		_hover_pointer_cell(pick_cell((event as InputEventScreenDrag).position))
-	elif event is InputEventScreenTouch:
-		var touch: InputEventScreenTouch = event
-		if not touch.pressed:
-			Hd2dSeaClick.release_pick(self, touch.position)
+	Hd2dSeaClick.handle_pick(self, event)
 
 
 func _hover_pointer_cell(cell: Vector2i) -> void:
@@ -958,7 +976,6 @@ func _select_pointer_cell(cell: Vector2i, fleet: Fleet = null) -> void:
 		controls.waiting = true
 
 
-## 旗舰在屏幕上的区域（协调器避让用，与 classic 同名接口）。
 func player_screen_rect() -> Rect2:
 	if stage == null or not player.is_inside_tree():
 		return Rect2()
@@ -969,8 +986,13 @@ func player_screen_rect() -> Rect2:
 
 
 func set_input_paused(value: bool) -> void:
+	_input_paused = value
 	if controls != null:
-		controls.set_paused(value)
+		var interrupted: bool = _covered or _combat_pending or not _active
+		if interrupted:
+			_queued_pick = Vector2i(-1, -1)
+			controls.steering.clear()
+		controls.set_paused(value or interrupted)
 
 
 func step_duration() -> float:

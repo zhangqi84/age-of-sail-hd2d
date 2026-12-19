@@ -34,6 +34,7 @@ const HEADER_SIZE: int = 32
 const TABLE_FILL: Color = Color("f0e4c8")
 const HEADER_FILL: Color = Color("e6d4ae")
 const FOCUS_FILL: Color = FleetPanelShell.PICKED_FILL
+const HOVER_FILL: Color = Color(ParchmentSkin.LINE, 0.16)
 const GRID: Color = Color("b89a64")
 const SECONDARY_INK: Color = Color("f0e2c4")
 const TABLE_EDGE: Color = Color("8a6a3c")
@@ -58,6 +59,18 @@ var _unload: Array[Button] = []
 var _load: Array[Button] = []
 var _box: LineEdit
 var _load_all: Button
+var _row_scroll: ScrollContainer
+var _rivets: Array[RivetScroll] = []
+var _hovered_row: int = -1
+var _row_scroll_top: int = 0
+var _row_pinned_bottom: bool = false
+var _row_keep_visible: bool = false
+var _row_scroll_pending: bool = false
+var _keep_scroll_ship: int = -1
+var _keep_scroll_uid: int = -1
+var _built_k: float = 1.0
+## 按下“完成”进入退出／丢弃确认期间冻结面板：不再接焦点、点击或快捷键，确认提交后随确认一起收起。
+var _frozen: bool = false
 
 
 func _ready() -> void:
@@ -65,7 +78,9 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shell)
 	shell.done_pressed.connect(_done)
-	UiScale.listen(_rebuild)
+	if host != null and not host.menu_requested.is_connected(_on_menu_requested):
+		host.menu_requested.connect(_on_menu_requested)
+	UiScale.listen(_rescale)
 	hide()
 
 
@@ -76,19 +91,55 @@ func _notification(what: int) -> void:
 			shell.title_bar(null)
 	elif what == NOTIFICATION_EXIT_TREE:
 		FleetPanelShell.open = false
+		_keep_scroll_ship = -1
+		_keep_scroll_uid = -1
 	elif what == NOTIFICATION_PREDELETE:
-		UiScale.unlisten(_rebuild)
+		UiScale.unlisten(_rescale)
+		if is_instance_valid(host) and host.menu_requested.is_connected(_on_menu_requested):
+			host.menu_requested.disconnect(_on_menu_requested)
+
+
+func _on_menu_requested(menu: MenuSpec) -> void:
+	if not menu is CargoBoardSpec:
+		_keep_scroll_ship = -1
+		_keep_scroll_uid = -1
 
 
 func present(menu: MenuSpec) -> bool:
 	if HdMenuLayout.art == null or not menu is CargoBoardSpec:
 		return false
+	if host != null and not host.menu_requested.is_connected(_on_menu_requested):
+		host.menu_requested.connect(_on_menu_requested)
 	var next: CargoBoardSpec = menu as CargoBoardSpec
-	if _spec == null or next.ship != _spec.ship:
+	var kept: bool = (
+		_keep_scroll_uid >= 0
+		and _keep_scroll_uid == next.ship_uid()
+		and _keep_scroll_ship == next.ship
+	)
+	var same_ship: bool = (
+		_spec != null
+		and next.ship == _spec.ship
+		and next.ship_uid() == _spec.ship_uid()
+		and (kept or visible)
+	)
+	_keep_scroll_ship = -1
+	_keep_scroll_uid = -1
+	if same_ship:
+		if not kept:
+			_capture_row_scroll(false)
+	else:
 		_row = 0
 		_step_custom = false
+		_step_key = ""
+		_row_scroll_top = 0
+		_row_pinned_bottom = false
+		_row_keep_visible = false
+		_row_scroll_pending = false
 	_spec = next
 	_art = HdMenuLayout.art
+	_frozen = false
+	_hovered_row = -1
+	shell.modulate = Color.WHITE
 	_row = clampi(_row, 0, maxi(0, _rows_data().size() - 1))
 	show()
 	# 顶栏“港名－来源”（同帧 16、18：人事进写“人事”，船厂交付进写“造船厂”）。
@@ -97,15 +148,128 @@ func present(menu: MenuSpec) -> bool:
 	return true
 
 
-## 每答一次流程都会再问（重算后的积载表），先留着免得闪；取消后流程问丢弃或“可以吗？”，面板垫在确认卡后面。
-func lingers(_choice: Choice) -> bool:
+func _rescale() -> void:
+	if not visible or _spec == null:
+		return
+	_capture_row_scroll(true)
+	_rebuild()
+
+
+func _capture_row_scroll(for_rescale: bool) -> void:
+	if not _row_scroll_pending:
+		_row_pinned_bottom = false
+		_row_keep_visible = false
+		if not is_instance_valid(_row_scroll):
+			_row_scroll_top = 0
+			return
+		var bar: VScrollBar = _row_scroll.get_v_scroll_bar()
+		var top: float = float(_row_scroll.scroll_vertical)
+		var bottom: float = top + _row_scroll.size.y
+		_row_scroll_top = _row_scroll.scroll_vertical
+		_row_pinned_bottom = (
+			bar.max_value > bar.page + 0.5 and bar.value + bar.page >= bar.max_value - 1.0
+		)
+		if not _frozen and _row >= 0 and _row < _rows.size() and is_instance_valid(_rows[_row]):
+			var focused: Control = _rows[_row]
+			_row_keep_visible = (
+				focused.position.y >= top - 0.5
+				and focused.position.y + focused.size.y <= bottom + 0.5
+			)
+	if for_rescale and not _row_pinned_bottom:
+		var old_k: float = _built_k if _built_k > 0.0 else _k()
+		var new_k: float = _k()
+		if not is_equal_approx(old_k, new_k):
+			_row_scroll_top = roundi(float(_row_scroll_top) * new_k / old_k)
+
+
+## 每答一次流程都会再问（重算后的积载表），先留着免得闪；取消后流程问丢弃或“可以吗？”，面板冻结垫在确认卡后面。
+## 确认卡作答后不再续留：选“是”干净退出，选“否”由流程立刻重问 present() 重新展示并解冻。
+func lingers(choice: Choice) -> bool:
 	if host != null:
 		HdNumberGhost.release_port(host)
+	_keep_scroll_ship = -1
+	_keep_scroll_uid = -1
+	if _frozen:
+		var resume_same_ship: bool = _will_resume_after_confirm(choice)
+		_frozen = false
+		shell.modulate = Color.WHITE
+		if resume_same_ship:
+			_keep_scroll_ship = _spec.ship
+			_keep_scroll_uid = _spec.ship_uid()
+			_capture_row_scroll(false)
+		return false
+	if choice.cancelled:
+		_frozen = true
+		_freeze()
+		return true
+	if _spec != null and CargoBoardSpec.command(choice) != CargoBoardSpec.Command.TAB:
+		_keep_scroll_ship = _spec.ship
+		_keep_scroll_uid = _spec.ship_uid()
+		_capture_row_scroll(false)
 	return true
 
 
+## 退出确认作答后是否回到同一积载流程：0xd3 有余货时答否或取消均返回，0xdb 无余货时仅答否返回。
+func _will_resume_after_confirm(choice: Choice) -> bool:
+	if _spec == null:
+		return false
+	if _has_pool_cargo():
+		return choice.cancelled or choice.value != 1
+	return not choice.cancelled and choice.value == 0
+
+
+func _has_pool_cargo() -> bool:
+	if _spec == null:
+		return false
+	for item: Dictionary in _spec.board.get("pool", []):
+		var amount: int = item.get("amount", 0)
+		if amount > 0:
+			return true
+	return false
+
+
 func keeps_for(kind: StringName) -> bool:
+	if kind != &"pick" and not visible:
+		_keep_scroll_ship = -1
+		_keep_scroll_uid = -1
 	return kind == &"confirm"
+
+
+func _freeze() -> void:
+	_hovered_row = -1
+	_paint_rows()
+	shell.modulate = Color(0.68, 0.68, 0.68, 1.0)
+	for node: Node in shell.find_children("*", "BaseButton", true, false):
+		var button: BaseButton = node as BaseButton
+		button.focus_mode = Control.FOCUS_NONE
+		button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for node: Node in shell.find_children("*", "ScrollContainer", true, false):
+		(node as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for row: Control in _rows:
+		if is_instance_valid(row):
+			row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if is_instance_valid(_box):
+		_box.editable = false
+		_box.focus_mode = Control.FOCUS_NONE
+		_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_freeze_rivets()
+	_freeze_rivets.call_deferred()
+	if is_inside_tree():
+		var owner: Control = get_viewport().gui_get_focus_owner()
+		if owner != null and is_ancestor_of(owner):
+			owner.release_focus()
+
+
+func _freeze_rivets() -> void:
+	if not _frozen:
+		return
+	for rivets: RivetScroll in _rivets:
+		if not is_instance_valid(rivets):
+			continue
+		for hint: FacilityScrollHint in [rivets.up, rivets.down]:
+			if is_instance_valid(hint):
+				hint.focus_mode = Control.FOCUS_NONE
+				hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 func spec() -> CargoBoardSpec:
@@ -141,14 +305,30 @@ func focus_row() -> int:
 
 
 func handle_input(event: InputEvent) -> bool:
-	if _spec == null or not visible:
+	if (
+		_frozen
+		or _spec == null
+		or not visible
+		or host == null
+		or not host.active
+		or host.menu_id != _spec.id
+	):
 		return false
+	var digit: String = HdEditableNumber.digit_char(event)
+	if not digit.is_empty() and is_instance_valid(_box) and _box.editable and not _box.has_focus():
+		NameText.focus(_box)
+		_box.text = digit
+		_box.caret_column = 1
+		_on_step_text(digit)
+		return true
+	if digit == "0":
+		return true
 	if is_instance_valid(_box) and _box.has_focus() and event is InputEventKey:
 		return false
 	var action: StringName = _action_of(event)
 	match action:
 		&"app_up", &"app_down":
-			_set_row(_row + (-1 if action == &"app_up" else 1))
+			_set_row(_row + (-1 if action == &"app_up" else 1), true)
 		&"app_left", &"app_right", &"app_confirm":
 			_move(_row, action != &"app_left")
 		&"app_page_up", &"app_page_down":
@@ -196,11 +376,15 @@ func _rebuild() -> void:
 	if not visible or _spec == null:
 		return
 	var k: float = _k()
+	_built_k = k
 	var body: Control = shell.build(_art, host.label(TextRef.ui("fleet.cargo.title")), k)
 	_cards.clear()
 	_rows.clear()
 	_unload.clear()
 	_load.clear()
+	_rivets.clear()
+	_row_scroll = null
+	_hovered_row = -1
 	_box = null
 	_ship_cards(body, k)
 	_table(body, k)
@@ -208,6 +392,8 @@ func _rebuild() -> void:
 	FleetPanelShell.thin_text(body, k)
 	shell.set_done_text(host.label(TextRef.ui("fleet.panel.done")))
 	_set_row(_row)
+	if _frozen:
+		_freeze()
 
 
 ## 上排船卡：线稿、船名、“已用 a / b”、舱位条；选中金底。多于四条时整排可横向滚动。
@@ -224,7 +410,7 @@ func _ship_cards(body: Control, k: float) -> void:
 		body.add_child(scroll)
 		scroll.add_child(row)
 		# 长列表统一翻页铆扣（UI-15，用户 11-21 再定）：左右沿正中，点一下翻一张船卡。
-		RivetScroll.attach(scroll, _art, true, (CARD_WIDTH + CARD_GAP) * k)
+		_rivets.append(RivetScroll.attach(scroll, _art, true, (CARD_WIDTH + CARD_GAP) * k))
 	else:
 		row.position = CARDS.position * k
 		row.size = CARDS.size * k
@@ -336,8 +522,10 @@ func _table(body: Control, k: float) -> void:
 	scroll.position = Vector2(0, HEADER_HEIGHT + band) * k
 	scroll.size = Vector2(TABLE.size.x, visible_rows * ROW_HEIGHT if band > 0.0 else room) * k
 	frame.add_child(scroll)
+	_row_scroll = scroll
 	var rivets: RivetScroll = RivetScroll.attach(scroll, _art, false, visible_rows * ROW_HEIGHT * k)
 	rivets.outset = band * 0.5 * k
+	_rivets.append(rivets)
 	var list: VBoxContainer = VBoxContainer.new()
 	list.name = "Rows"
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -348,6 +536,14 @@ func _table(body: Control, k: float) -> void:
 		var line: Control = _goods_row(index, entry, k)
 		list.add_child(line)
 		_rows.append(line)
+	if _row_pinned_bottom or _row_scroll_top > 0 or _row_keep_visible:
+		_row_scroll_pending = true
+		scroll.scroll_vertical = _row_scroll_top
+		_restore_row_scroll.call_deferred(
+			scroll, _row_scroll_top, _row_pinned_bottom, _row_keep_visible
+		)
+	else:
+		_row_scroll_pending = false
 	for at: int in range(1, COLUMNS.size() - 1):
 		var grid: ColorRect = ColorRect.new()
 		grid.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -373,6 +569,41 @@ func _table(body: Control, k: float) -> void:
 	under.position = Vector2(0, HEADER_HEIGHT * k)
 	under.size = Vector2(TABLE.size.x * k, maxf(1.0, roundf(k)))
 	frame.add_child(under)
+
+
+## 搬运表重建后恢复滚动偏移或触底状态，并保证原先可见的焦点行在变倍率后仍留在视野内。
+func _restore_row_scroll(
+	scroll: ScrollContainer, target_top: int, pin_bottom: bool, keep_row_visible: bool
+) -> void:
+	if not is_instance_valid(scroll) or scroll != _row_scroll:
+		return
+	_row_scroll_pending = false
+	_row_pinned_bottom = false
+	_row_keep_visible = false
+	var bar: VScrollBar = scroll.get_v_scroll_bar()
+	var max_scroll: int = maxi(0, roundi(bar.max_value - bar.page))
+	scroll.scroll_vertical = max_scroll if pin_bottom else clampi(target_top, 0, max_scroll)
+	if keep_row_visible and _row >= 0 and _row < _rows.size() and is_instance_valid(_rows[_row]):
+		_ensure_row_visible(scroll, _rows[_row])
+	var rivets: RivetScroll = scroll.get_node_or_null(^"Rivets") as RivetScroll
+	if rivets != null:
+		rivets.refresh()
+
+
+## 按滚动区局部坐标把目标行滚入视野，避免整屏 PanelFit 缩放时 ensure_control_visible 步长偏短。
+func _ensure_row_visible(scroll: ScrollContainer, focused: Control) -> void:
+	if not is_instance_valid(scroll) or not is_instance_valid(focused):
+		return
+	var bar: VScrollBar = scroll.get_v_scroll_bar()
+	var max_scroll: int = maxi(0, roundi(bar.max_value - bar.page))
+	var top: float = float(scroll.scroll_vertical)
+	var bottom: float = top + scroll.size.y
+	var row_top: float = focused.position.y
+	var row_bottom: float = row_top + focused.size.y
+	if row_top < top - 0.5:
+		scroll.scroll_vertical = clampi(floori(row_top), 0, max_scroll)
+	elif row_bottom > bottom + 0.5:
+		scroll.scroll_vertical = clampi(ceili(row_bottom - scroll.size.y), 0, max_scroll)
 
 
 ## 舱位条（定稿帧 19）：方角，外圈浅边、内圈深边，已用段深棕、余量浅褐。
@@ -432,14 +663,28 @@ func _header(k: float) -> Control:
 func _goods_row(index: int, data: Dictionary, k: float) -> Control:
 	var line: Panel = Panel.new()
 	line.name = "Row%d" % index
-	line.mouse_filter = Control.MOUSE_FILTER_STOP
+	line.mouse_filter = Control.MOUSE_FILTER_PASS
 	line.custom_minimum_size = Vector2(TABLE.size.x, ROW_HEIGHT) * k
 	line.gui_input.connect(
 		func(event: InputEvent) -> void:
-			if event is InputEventMouseButton and (event as InputEventMouseButton).pressed:
+			if _frozen:
+				return
+			var left_click: bool = (
+				event is InputEventMouseButton
+				and (event as InputEventMouseButton).pressed
+				and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT
+			)
+			var touch: bool = (
+				event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed
+			)
+			if left_click or touch:
 				_set_row(index)
-			elif MenuFocus.is_hover_motion(event):
-				_hover_row(index)
+	)
+	line.mouse_entered.connect(_set_hover_row.bind(index))
+	line.mouse_exited.connect(
+		func() -> void:
+			if _hovered_row == index:
+				_set_hover_row(-1)
 	)
 	var name: String = (
 		host.label(_spec.item_names[index]) if index < _spec.item_names.size() else ""
@@ -464,7 +709,6 @@ func _goods_row(index: int, data: Dictionary, k: float) -> Control:
 	unload.position = Vector2(UNLOAD_X - COIN * 0.5, (ROW_HEIGHT - COIN) * 0.5) * k
 	unload.disabled = amount <= 0
 	_dim_when_disabled(unload)
-	MenuFocus.follow_pointer(unload, Callable(), _hover_row.bind(index))
 	unload.pressed.connect(func() -> void: _move(index, false))
 	line.add_child(unload)
 	_unload.append(unload)
@@ -473,7 +717,6 @@ func _goods_row(index: int, data: Dictionary, k: float) -> Control:
 	var limit: int = data.get("limit", -1)
 	load.disabled = pending <= 0 or limit <= amount
 	_dim_when_disabled(load)
-	MenuFocus.follow_pointer(load, Callable(), _hover_row.bind(index))
 	load.pressed.connect(func() -> void: _move(index, true))
 	line.add_child(load)
 	_load.append(load)
@@ -560,14 +803,30 @@ func _wood_plate(target: Button) -> void:
 	target.add_theme_color_override(&"font_focus_color", SECONDARY_INK)
 
 
-## 输入数量期间不能因路过另一行而销毁正在编辑的输入框。
-func _hover_row(index: int) -> void:
-	if index != _row and host.active and host.menu_id == _spec.id and not _box.has_focus():
-		_set_row(index)
+func _set_hover_row(index: int) -> void:
+	var target: int = -1 if _frozen else index
+	if target == _hovered_row:
+		return
+	_hovered_row = target
+	_paint_rows()
+
+
+func _paint_rows() -> void:
+	for at: int in _rows.size():
+		if not is_instance_valid(_rows[at]):
+			continue
+		var fill: Color = Color.TRANSPARENT
+		if at == _row:
+			fill = FOCUS_FILL
+		elif not _frozen and at == _hovered_row:
+			fill = HOVER_FILL
+		(_rows[at] as Panel).add_theme_stylebox_override(
+			&"panel", FleetPanelShell._flat(fill, GRID, 0.0, 0.0)
+		)
 
 
 ## 焦点行：金底，两钮之间放数量框（本次搬运数量）。
-func _set_row(index: int) -> void:
+func _set_row(index: int, ensure_visible: bool = false) -> void:
 	var rows: Array = _rows_data()
 	if rows.is_empty():
 		_row = 0
@@ -580,11 +839,9 @@ func _set_row(index: int) -> void:
 	if not _step_custom:
 		_step = _default_step(_row)
 	var k: float = _k()
-	for at: int in _rows.size():
-		var fill: Color = FOCUS_FILL if at == _row else Color.TRANSPARENT
-		(_rows[at] as Panel).add_theme_stylebox_override(
-			&"panel", FleetPanelShell._flat(fill, GRID, 0.0, 0.0)
-		)
+	_paint_rows()
+	if ensure_visible and is_instance_valid(_row_scroll) and _row < _rows.size():
+		_ensure_row_visible(_row_scroll, _rows[_row])
 	if is_instance_valid(_box):
 		_box.get_parent().remove_child(_box)
 		_box.queue_free()
@@ -611,6 +868,7 @@ func _set_row(index: int) -> void:
 		&"focus", FleetPanelShell._flat(Color.WHITE, GRID, maxf(1.0, roundf(2 * k)), 2 * k)
 	)
 	_box.text_changed.connect(_on_step_text)
+	_box.focus_exited.connect(func() -> void: _box.text = str(_step))
 	_box.text_submitted.connect(func(_text: String) -> void: _box.release_focus())
 	_box.gui_input.connect(_on_box_input)
 	_rows[_row].add_child(_box)
@@ -640,9 +898,8 @@ func _on_step_text(text: String) -> void:
 	if digits != text:
 		_box.text = digits
 		_box.caret_column = digits.length()
-	if digits.is_valid_int() and digits.to_int() > 0:
-		_step = digits.to_int()
-		_step_custom = true
+	_step = maxi(1, digits.to_int())
+	_step_custom = true
 
 
 func _on_box_input(event: InputEvent) -> void:
@@ -659,6 +916,8 @@ func _on_box_input(event: InputEvent) -> void:
 ## 一枚圆钮：这艘船上这种货的总量加减本次搬运数量（流程夹在 0..上限）。点别的行的钮先把焦点移过去，
 ## 用那一行的默认数量。
 func _move(index: int, load: bool) -> void:
+	if _frozen or host == null or not host.active or _spec == null or host.menu_id != _spec.id:
+		return
 	var rows: Array = _rows_data()
 	if index < 0 or index >= rows.size():
 		return
@@ -671,6 +930,8 @@ func _move(index: int, load: bool) -> void:
 
 
 func _tab(index: int) -> void:
+	if _frozen or host == null or not host.active or _spec == null or host.menu_id != _spec.id:
+		return
 	var ships: Array = _ships()
 	if ships.is_empty():
 		return
@@ -681,9 +942,12 @@ func _tab(index: int) -> void:
 
 
 func _on_load_all() -> void:
+	if _frozen or host == null or not host.active or _spec == null or host.menu_id != _spec.id:
+		return
 	host.submit(CargoBoardSpec.load_all())
 
 
 func _done() -> void:
-	if host != null:
-		host.cancel()
+	if _frozen or host == null or not host.active or _spec == null or host.menu_id != _spec.id:
+		return
+	host.cancel()

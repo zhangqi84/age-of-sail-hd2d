@@ -18,6 +18,15 @@ const CONTINUOUS_CELLS: float = 2.0
 ## 露出海底纯色的硬边块（RC-352）。近岸按离岸距离衰减到 0，岸线不动。
 const SWELL_REST: float = 1.0
 
+## 用户定稿 12-19：浪距、每秒推进格数、后坡/前坡、白沫门槛（0 档不采样）。
+const SPACING: Array[float] = [2.0, 2.0, 1.7, 1.4, 1.1, 0.9, 0.75, 0.6]
+const SPEED: Array[float] = [0.0, 0.12, 0.22, 0.35, 0.5, 0.68, 0.84, 1.0]
+const SLOPE: Array[float] = [1.0, 1.4, 1.7, 2.1, 2.5, 3.0, 3.5, 4.0]
+const FOAM: Array[float] = [1.0, .686, .638, .609, .555, .512, .454, .355]
+
+var current_dir: Vector2 = Vector2.UP
+var current_strength: float = 0.0
+var current_phase: float = 0.0
 var terrain: Hd2dSeaTerrain = null
 var swell: Hd2dSeaSwell = Hd2dSeaSwell.new()
 var tier: int = Hd2dSeaQuality.HIGH
@@ -26,7 +35,15 @@ var wind_dir: Vector2 = Vector2(1, 0)
 var wind01: float = 0.4  # 着色器的 wind（0–1）
 var storm: float = 0.0
 var glare_color: Color = Color(1.0, 0.85, 0.6)
+var _current_target: int = 0
+var _angle: float = 0.0
+var _offset: float = 0.0
+var _lateral: float = 0.0
+var _shape: Vector4 = Vector4(2, 0, 1, 1)
+var _goal: Vector4 = Vector4(2, 0, 1, 1)
+var _blend_left: float = 0.0
 var _has_ship: bool = false
+var _spark_gain: float = 0.46
 var _ship_pos: Vector2 = Vector2.ZERO
 var _ship_fwd: Vector2 = Vector2(1, 0)
 var _ship_len: float = 2.0
@@ -34,6 +51,7 @@ var _ship_speed: float = 0.0
 var _trail: Array[Vector4] = []  # (x, z, 记录时刻, 速度比)
 var _trail_t: float = 0.0
 var _dirty: bool = true
+var _reflections_dirty: bool = true
 
 
 func bind_terrain(t: Hd2dSeaTerrain) -> void:
@@ -55,7 +73,8 @@ func set_weather(k: StringName, wind_direction: int, wind_speed: int) -> void:
 	match kind:
 		&"storm":
 			wind01 = 0.9
-			swell.configure(Hd2dSeaSwell.STORM, wind_dir, 1.0, 0.3)
+			# 长涌带着短浪前行。船和水面共同使用同一相位和静水抬高量。
+			swell.configure(Hd2dSeaSwell.STORM, wind_dir, 1.0, 0.37)
 		&"calm":
 			wind01 = 0.1
 			swell.configure(Hd2dSeaSwell.BECALMED, wind_dir, 1.0, 0.35)
@@ -65,10 +84,50 @@ func set_weather(k: StringName, wind_direction: int, wind_speed: int) -> void:
 	_dirty = true
 
 
-## 逆光颜色（与画面逆光层同色，视图按镜头处的地貌给）
-func set_glare_color(c: Color) -> void:
-	glare_color = c
+## 原始规则方向。换向时沿短弧绕船位旋转波列，同时补偿浪距变化带来的相位差。
+func set_current(direction: int, speed: int) -> void:
+	var level: int = clampi(speed, 0, 7) if direction >= 0 and direction < 8 else 0
+	if level == _current_target and (level == 0 or is_equal_approx(_angle, direction * PI / 4.0)):
+		return
+	_angle = direction * PI / 4.0 if level else 0.0
+	_goal = Vector4(SPACING[level], SPEED[level], SLOPE[level], FOAM[level])
+	if level == 0 or _current_target == 0:
+		current_dir = Vector2.UP.rotated(_angle)
+		_shape = _goal
+		_blend_left = 0.0
+	else:
+		_blend_left = 0.25
+	current_strength = level / 7.0
+	_current_target = level
 	_dirty = true
+
+
+func _advance_current(delta: float) -> void:
+	if current_strength <= 0.0:
+		return
+	if _blend_left > 0.0:
+		var before: Vector2 = current_dir / _shape.x
+		var side: Vector2 = current_dir.orthogonal()
+		_shape = _shape.lerp(_goal, minf(1.0, delta / _blend_left))
+		var left: float = _blend_left - 0.05
+		if left > 0.0:
+			var angle: float = lerp_angle(
+				Vector2.UP.angle_to(current_dir), _angle, minf(1.0, delta / left)
+			)
+			current_dir = Vector2.UP.rotated(angle)
+		_offset += _ship_pos.dot(current_dir / _shape.x - before)
+		_lateral += _ship_pos.dot(side - current_dir.orthogonal())
+		_blend_left = maxf(0.0, _blend_left - delta)
+	current_phase += delta * _shape.y / _shape.x
+
+
+## 稳定时避免每帧向所有常驻区块重传波浪参数。新块仍通过 chunk_ready 首次更新。
+func set_reflections(c: Color, gain: float) -> void:
+	if glare_color.is_equal_approx(c) and is_equal_approx(_spark_gain, gain):
+		return
+	glare_color = c
+	_spark_gain = gain
+	_reflections_dirty = true
 
 
 ## 换场或直接落位时从新船位重新采样，不把停留时间以内的两段航路连起来。
@@ -128,6 +187,8 @@ func _process_body(delta: float) -> void:
 ## 推进浪的时钟并把参数交给海面材质（_process 每帧调用；跑测时可以手动调）
 func advance(delta: float) -> void:
 	swell.time += delta
+	var update_shape: bool = _dirty or _blend_left > 0.0
+	_advance_current(delta)
 	_trail_t -= delta
 	if _has_ship and _trail_t <= 0.0:
 		_trail_t = TRAIL_STEP
@@ -147,10 +208,14 @@ func advance(delta: float) -> void:
 		arr.append(Vector4.ZERO)
 	# 天气与浪的参数只在变化时（或新块载入时）设给全部区块；每帧变的只设给显示中的区块
 	if _dirty:
+		_reflections_dirty = true
 		_dirty = false
 		var waves: Array[Vector4] = swell.uniform_array()
-		var gc: Vector3 = Vector3(glare_color.r, glare_color.g, glare_color.b)
 		for wm: ShaderMaterial in terrain.all_water_materials():
+			wm.set_shader_parameter(
+				"current_strength",
+				current_strength if wm.get_shader_parameter("depth_tex") != null else 0.0
+			)
 			wm.set_shader_parameter("waves", waves)
 			wm.set_shader_parameter("wave_n", swell.waves.size())
 			wm.set_shader_parameter("wave_amp_sum", swell.amp_sum)
@@ -158,9 +223,26 @@ func advance(delta: float) -> void:
 			wm.set_shader_parameter("wind", wind01)
 			wm.set_shader_parameter("storm", storm)
 			wm.set_shader_parameter("swell_rest", SWELL_REST)
-			wm.set_shader_parameter("glare_sea_col", gc)
+			# 只给航行视图设置，港内、海战仍使用各自的水面参数。
+			wm.set_shader_parameter("spark_focus", 2.2)
+			wm.set_shader_parameter("lagoon_width", 1.12)
+			wm.set_shader_parameter("lagoon_sat", 0.80)
 			wm.set_shader_parameter("wake_on", true)
+	# 晨昏渐变只更新这两项，不反复打包和上传整组波浪。
+	if _reflections_dirty:
+		_reflections_dirty = false
+		var gc: Vector3 = Vector3(glare_color.r, glare_color.g, glare_color.b)
+		for wm: ShaderMaterial in terrain.all_water_materials():
+			wm.set_shader_parameter("glare_sea_col", gc)
+			wm.set_shader_parameter("spark_gain", _spark_gain)
+	if update_shape and current_strength > 0.0:
+		for wm: ShaderMaterial in terrain.all_water_materials():
+			wm.set_shader_parameter("current_lateral", _lateral)
+			wm.set_shader_parameter("current_dir", current_dir)
+			wm.set_shader_parameter("current_shape", _shape)
 	for wm: ShaderMaterial in terrain.water_materials():
+		if current_strength > 0.0:
+			wm.set_shader_parameter("current_phase", current_phase + _offset)
 		wm.set_shader_parameter("wave_time", swell.time)
 		wm.set_shader_parameter("trail", arr)
 		wm.set_shader_parameter("trail_n", n)

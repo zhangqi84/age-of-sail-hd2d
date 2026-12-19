@@ -194,8 +194,8 @@ func test_walker_facing_side_bias() -> void:
 	assert_eq(walker.facing(), right, "无滞回：不因先前朝上而保持")
 
 
-## 条目所属角色清单里该动作的每向帧数（条目 dir 为 characters/<角色>/<动作>/<方向>）。
-func _manifest_frames(entry: Dictionary, state: String) -> int:
+## 条目所属角色清单（条目 dir 为 characters/<角色>/<动作>/<方向>）。
+func _hero_manifest(entry: Dictionary) -> Dictionary:
 	var folder: String = Hd2dSceneDesc.text(entry, "dir", "")
 	var path: String = (
 		"res://content/art/hd2d"
@@ -203,25 +203,43 @@ func _manifest_frames(entry: Dictionary, state: String) -> int:
 		. path_join("manifest.json")
 	)
 	var raw: Variant = JSON.parse_string(PackFiles.read_text(path))
-	var manifest: Dictionary = raw if raw is Dictionary else {}
+	return raw if raw is Dictionary else {}
+
+
+func _manifest_frames(manifest: Dictionary, state: String) -> int:
 	var spec: Dictionary = Hd2dSceneDesc.section(Hd2dSceneDesc.section(manifest, "states"), state)
 	return int(Hd2dSceneDesc.number(spec, "frames_per_direction", -1.0))
 
 
-## 真实素材：六位主角都是重做帧（idle 1 帧、walk/run 各 6 或 12 帧、固定帧率、带 gait）。
+## 真实素材：旧版核对四向走跑，高清 v2 核对八向待机、走跑和城市步速。
 func test_all_heroes_use_redo_frames() -> void:
 	var art: ArtResolver = ArtResolver.new("user://missing-data")
 	for hero: int in 6:
-		for direction: StringName in Hd2dSpriteAnimator.DIRECTIONS:
+		var up: Dictionary = art.resolve_frames(StringName("original:person:%d:walk:up" % hero))
+		var manifest: Dictionary = _hero_manifest(up)
+		var movement: Dictionary = Hd2dSceneDesc.section(manifest, "hd_movement")
+		var v2: bool = movement.get("idle_version", 0) == 2
+		var directions: Array[StringName] = (
+			Hd2dSpriteAnimator.DIRECTIONS8 if v2 else Hd2dSpriteAnimator.DIRECTIONS
+		)
+		for direction: StringName in directions:
 			var walk: Dictionary = art.resolve_frames(
 				StringName("original:person:%d:walk:%s" % [hero, direction]), &"hd2d"
 			)
 			var walk_textures: Array = walk.get("textures", [])
-			# walk 有两种：现行 6 帧按 3.33 米/秒钉脚（6.667fps、每循环 3 米）；D 路线（若昂，用户 11-23 定稿）
-			# 12 帧每循环 0.8 米，固定帧率按 1.5 米/秒兜底。
+			# 旧 6 帧与 D 路线 12 帧保留原步速。高清 v2 按城市半速每格 0.6 秒钉脚。
+			var walk_speed: float = 1.0 / 0.3 if walk_textures.size() == 6 else 1.5
+			if v2:
+				walk_speed = 1.0 / 0.6
+				assert_eq(walk_textures.size(), 8, "主角 %d walk %s" % [hero, direction])
+				var idle: Dictionary = art.resolve_frames(
+					StringName("original:person:%d:idle:%s" % [hero, direction])
+				)
+				var idle_textures: Array = idle.get("textures", [])
+				assert_eq(idle_textures.size(), 1, "主角 %d idle %s" % [hero, direction])
 			assert_eq(
 				walk_textures.size(),
-				_manifest_frames(walk, "walk"),
+				_manifest_frames(manifest, "walk"),
 				"主角 %d walk %s 帧数同清单" % [hero, direction]
 			)
 			var walk_m: float = (
@@ -230,7 +248,7 @@ func test_all_heroes_use_redo_frames() -> void:
 			)
 			assert_almost_eq(
 				Hd2dCharacter.fixed_fps(walk) / maxi(1, walk_textures.size()) * walk_m,
-				1.0 / 0.3 if walk_textures.size() == 6 else 1.5,
+				walk_speed,
 				0.01,
 				"主角 %d walk %s 的固定帧率" % [hero, direction]
 			)
@@ -238,9 +256,12 @@ func test_all_heroes_use_redo_frames() -> void:
 				StringName("original:person:%d:run:%s" % [hero, direction]), &"hd2d"
 			)
 			var run_textures: Array = run.get("textures", [])
-			# run 有两种：现行 6 帧 10fps 每循环 2 米；D 路线（若昂，用户 11-23 定）12 帧每循环 1.92 米。
-			# 两种都按城市速度 1 ÷ 0.3 米/秒钉脚：fps ÷ 帧数 × 每循环米数 = 3.33。
-			assert_true(run_textures.size() in [6, 12], "主角 %d run %s" % [hero, direction])
+			# 各版跑步都按城市速度 1 ÷ 0.3 米/秒钉脚。
+			assert_eq(run_textures.size(), _manifest_frames(manifest, "run"))
+			if v2:
+				assert_eq(run_textures.size(), 8, "主角 %d run %s" % [hero, direction])
+			else:
+				assert_true(run_textures.size() in [6, 12], "主角 %d run %s" % [hero, direction])
 			var cycle_m: float = (
 				Hd2dSceneDesc.number(run, "distance_per_cycle_px", 0.0)
 				/ Hd2dBillboard.MODERN_PIXELS_PER_METER

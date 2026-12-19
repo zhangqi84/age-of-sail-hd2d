@@ -102,6 +102,35 @@
       ],
       "type": "object"
     },
+    "shipyards": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "panel_model_id": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "port_id": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ship_type_id": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ship_type_id",
+          "port_id",
+          "panel_model_id"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
     "version": {
       "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
       "type": "string"

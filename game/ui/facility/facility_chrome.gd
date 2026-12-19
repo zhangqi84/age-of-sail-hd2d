@@ -50,9 +50,41 @@ static func dialogue_ink(paper: bool) -> Color:
 	return ParchmentSkin.INK if paper else UiSkinHd.CREAM
 
 
+## 离开设施或剧情接管时把正文框还原回基础主题、清掉设施区留白；reset_ink 为真时同步还原深底墨色。
+static func release_text_box(
+	ui: GameUi, text_box: GameTextBox, had_facility: bool, reset_ink: bool = false
+) -> void:
+	if text_box == null:
+		return
+	text_box.presentation_area = Rect2()
+	if had_facility:
+		text_box.top_clear = 0.0
+		text_box.left_clear = 0.0
+	if ui != null and is_instance_valid(ui._root):
+		text_box._panel.theme = ui._root.theme
+	if reset_ink:
+		text_box.normal_ink = box_ink(text_box, false)
+
+
+## 设施会话期间进入剧情演出：藏起设施层、把正文框还原回基础主题与深底墨色并重排。
+static func begin_story(ui: GameUi, text_box: GameTextBox) -> void:
+	var had: bool = (
+		(ui != null and is_instance_valid(ui.facility_view) and ui.facility_view.visible)
+		or (text_box != null and text_box.presentation_area.has_area())
+	)
+	if ui != null and is_instance_valid(ui.facility_view):
+		ui.facility_view.hide()
+	if text_box != null:
+		release_text_box(ui, text_box, had, true)
+		text_box._layout()
+
+
 ## 命令列下方的提示条（键帽切图按当前设备换，与数量框、城市提示条同一样式）：只在列表菜单上给（数量框、确认卡有自己的按钮）；根菜单的返回键写“离开”，
 ## 子菜单写“返回”。[键帽键名, 键帽文字, 动作]，同 GameHud.hint_sets。
 static func hints(ui: GameUi) -> Dictionary:
+	# 单钮通知与道具纸面自带操作说明，设施不再另画一条。
+	if ui.item_bag.owns_hints() or ui.confirm_card.owns_hints():
+		return {}
 	# RC-402：单货柜台自带一行操作说明，左下提示条不出（原先会被左面板压住只露下半截）。
 	if is_instance_valid(ui.trade_desk) and ui.trade_desk.visible:
 		return {}
@@ -100,14 +132,32 @@ static func hints(ui: GameUi) -> Dictionary:
 	var back: String = word.call(leave_key(ui) if is_root(ui) else "common.back")
 	var select: String = word.call("hud.hint.select")
 	var confirm: String = word.call("hud.hint.confirm")
+	if ui.ship_detail.can_turn():
+		var turn: String = word.call("goal.switch_ship")
+		return {
+			&"mouse":
+			[
+				["", "←→", turn],
+				["mouse_left", word.call("hud.hint.left_click"), confirm],
+				["mouse_right", word.call("preferences.hint.right_click"), back]
+			],
+			&"keyboard":
+			[
+				["", "←→", turn],
+				["", "↑↓", select],
+				["enter", "Enter", confirm],
+				["esc", "Esc", back]
+			],
+			&"controller":
+			[["", "LB/RB", turn], ["", "↑↓", select], ["a", "A", confirm], ["b", "B", back]],
+		}
 	var bench: Dictionary = _bench_hints(ui, word)
 	if not bench.is_empty():
 		return bench
 	var pick: HdPickList = A3Screens.of(ui).pick_list
 	if ui._kind == &"pick" and is_instance_valid(pick) and pick.visible:
 		return _pick_hints(pick.hint_words(word), back)
-	# A3 酒-12（主导 11-19）：道具格是横排小卡，方向键左右换卡。
-	var arrows: String = "←→" if ui.item_bag.visible else "↑↓"
+	var arrows: String = "↑↓"
 	return {
 		&"mouse":
 		[
@@ -143,6 +193,8 @@ static func _bench_hints(ui: GameUi, word: Callable) -> Dictionary:
 	if is_instance_valid(screens.supply_table) and screens.supply_table.visible:
 		return _supply_hints(word)
 	var rows: Array = []
+	if is_instance_valid(screens.fleet_supply) and screens.fleet_supply.visible:
+		return _fleet_supply_hints(screens.fleet_supply, word)
 	if is_instance_valid(screens.material_picker) and screens.material_picker.visible:
 		rows = [
 			["←→", word.call("hud.hint.material")],
@@ -164,6 +216,60 @@ static func _bench_hints(ui: GameUi, word: Callable) -> Dictionary:
 		&"mouse": moves + [["mouse_left", "", yes], ["mouse_right", "", no]],
 		&"keyboard": moves + [["enter", "Enter", yes], ["esc", "Esc", no]],
 		&"controller": moves + [["a", "A", yes], ["b", "B", no]],
+	}
+
+
+## 码头一键补给：摘要页提示调天数、换模式与切明细；明细页提示翻船页与返回调整。
+static func _fleet_supply_hints(view: FleetSupplyView, word: Callable) -> Dictionary:
+	var yes: String = word.call("harbor.quick.ok")
+	if view._detail:
+		var page: String = word.call("hud.hint.page")
+		var back: String = word.call("harbor.quick.return")
+		return {
+			&"mouse": [["", "↑↓", page], ["mouse_left", "", yes], ["mouse_right", "", back]],
+			&"keyboard":
+			[
+				["", "↑↓", page],
+				["", "PgUp/PgDn", back],
+				["enter", "Enter", yes],
+				["esc", "Esc", back],
+			],
+			&"controller":
+			[
+				["", "↑↓", page],
+				["", "LB/RB", back],
+				["a", "A", yes],
+				["b", "B", back],
+			],
+		}
+	var adjust: String = word.call("preferences.hint.adjust")
+	var tab: String = word.call("hud.hint.tab")
+	var detail: String = word.call("harbor.quick.detail")
+	var back: String = word.call("common.back")
+	return {
+		&"mouse":
+		[
+			["", "←→", adjust],
+			["", "↑↓", tab],
+			["mouse_left", "", yes],
+			["mouse_right", "", back],
+		],
+		&"keyboard":
+		[
+			["", "←→", adjust],
+			["", "↑↓", tab],
+			["", "PgUp/PgDn", detail],
+			["enter", "Enter", yes],
+			["esc", "Esc", back],
+		],
+		&"controller":
+		[
+			["", "←→", adjust],
+			["", "↑↓", tab],
+			["", "LB/RB", detail],
+			["a", "A", yes],
+			["b", "B", back],
+		],
 	}
 
 

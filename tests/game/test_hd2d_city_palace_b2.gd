@@ -172,6 +172,19 @@ func test_istanbul_topkapi() -> void:
 		assert_true(geometry.houses.castle.has(cell), "%s 归王宫段" % cell)
 	for part: String in ["Castle_slate", "Castle_conifer"]:
 		assert_eq(_nodes(part), 1, "有 %s" % part)
+	# UX-052：禁用城堡专用图时，穹顶和四坡帽仍必须借到带立缝的铅皮。
+	var slate: MeshInstance3D = _root.find_child("Castle_slate", true, false)
+	var roof: ShaderMaterial = slate.material_override
+	var lead: Texture2D = Hd2dCityArt.texture(geometry, &"hd2d:city:islamic:mat:roof_slope_b")
+	assert_not_null(lead)
+	var textured: bool = roof.get_shader_parameter(&"use_texture")
+	assert_true(textured)
+	var has_top: bool = roof.get_shader_parameter(&"use_top")
+	assert_true(has_top)
+	var side_tex: Texture2D = roof.get_shader_parameter(&"albedo_texture")
+	assert_eq(side_tex, lead)
+	var top_tex: Texture2D = roof.get_shader_parameter(&"top_texture")
+	assert_eq(top_tex, lead)
 	# 伊斯坦布尔全城的缺图记录在 main（ae986ead2）上就有 13 条，都来自城里树木与道具低模的 prop_* 材质
 	# （PropModels_*_tree_leaf 等，v1 用例里 prop_* 本来允许缺）；本批前后逐条相同（l1-gaps-main 对 l1-gaps-b2）。
 	# 这里只断言王宫段自己取的贴图不新增缺图。

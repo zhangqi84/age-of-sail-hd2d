@@ -1,6 +1,6 @@
 # 验收：无（RC-099 用户亲报：银行贷款可键入超过上限的金额，确认时静默按上限放款）
-# 数量框键入超过上限立刻改成上限并写明；确认前框里显示的就是上限。
-extends GutTest
+# RCW-0285：键入时保留原文，首次确认纠偏，再次确认才提交。
+extends HdReleaseTest
 
 
 func _host() -> GameUi:
@@ -31,12 +31,16 @@ func test_typing_over_maximum_clamps_and_explains() -> void:
 		assert_not_null(note)
 		if note == null:
 			continue
-		assert_eq(host._number.get_line_edit().text, "1000", typed)
+		assert_eq(host._number.get_line_edit().text, typed)
 		assert_eq(roundi(host._number.value), 1000)
 		assert_true(note.visible, "超过上限要写明")
 		assert_string_contains(note.text, "1000")
 		host._accept_edit()
 		await get_tree().process_frame
+		assert_true(answers.is_empty())
+		assert_eq(host._number.get_line_edit().text, "1000")
+		assert_false(note.visible)
+		host._accept_edit()
 		assert_eq(answers.size(), 1)
 		if answers.size() == 1:
 			assert_eq(answers[0].value, 1000)

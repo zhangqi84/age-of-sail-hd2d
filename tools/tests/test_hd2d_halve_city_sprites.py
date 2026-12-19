@@ -39,9 +39,57 @@ def test_halve_keeps_shoe_row_and_redraws_outline():
 
 
 def test_repository_city_sprites_are_halved():
-    assert halve_city_sprites.pending() == [], "城市人物清单都已是 32 像素/米"
+    assert halve_city_sprites.pending() == [], "城市人物清单应为减半成品或原生高清主角"
     for kind in ("characters", "npc"):
         for path in sorted((ROOT / "content/art/hd2d" / kind).glob("*/manifest.json")):
             manifest = json.loads(path.read_text(encoding="utf-8"))
-            assert manifest["canvas"] == [66, 66]
-            assert manifest["anchor"] == [32.5, 57]
+            version = manifest.get("hd_movement", {}).get("idle_version", 0)
+            if kind == "characters" and version >= 2:
+                assert manifest["pixels_per_meter"] == 96
+                assert manifest["canvas"] == [198, 198]
+                assert manifest["anchor"] == [98.5, 173]
+            else:
+                assert manifest["pixels_per_meter"] == 32
+                assert manifest["canvas"] == [66, 66]
+                assert manifest["anchor"] == [32.5, 57]
+
+
+def test_pending_checks_version_kind_and_full_geometry(tmp_path, monkeypatch):
+    monkeypatch.setattr(halve_city_sprites, "ART", tmp_path)
+    hd = {
+        "hd_movement": {"idle_version": 2},
+        "pixels_per_meter": 96,
+        "canvas": [198, 198],
+        "anchor": [98.5, 173],
+    }
+    small = {"pixels_per_meter": 32, "canvas": [66, 66], "anchor": [32.5, 57]}
+    source = {"pixels_per_meter": 64, "canvas": [128, 128], "anchor": [63.5, 112]}
+
+    def write(kind, name, manifest):
+        path = tmp_path / kind / name / "manifest.json"
+        path.parent.mkdir(parents=True)
+        path.write_text(json.dumps(manifest), encoding="utf-8")
+        return path, kind
+
+    write("characters", "native", hd)
+    write("characters", "newer", {**hd, "hd_movement": {"idle_version": 3}})
+    write("characters", "legacy", small)
+    write("npc", "legacy", small)
+    assert halve_city_sprites.pending() == []
+
+    expected = {
+        write("characters", "source", source),
+        write("characters", "bad_ppm", {**hd, "pixels_per_meter": 64}),
+        write("characters", "bad_canvas", {**hd, "canvas": [198, 196]}),
+        write("characters", "bad_anchor", {**hd, "anchor": [98.5, 172]}),
+        write("characters", "old_version", {**hd, "hd_movement": {"idle_version": 1}}),
+        write(
+            "characters", "bad_version", {**hd, "hd_movement": {"idle_version": "2"}}
+        ),
+        write("characters", "bad_movement", {**hd, "hd_movement": None}),
+        write("characters", "wrong_scale", {**hd, **small}),
+        write("npc", "native", hd),
+        write("npc", "source", source),
+        write("npc", "bad_anchor", {**small, "anchor": [32.5, 56]}),
+    }
+    assert set(halve_city_sprites.pending()) == expected

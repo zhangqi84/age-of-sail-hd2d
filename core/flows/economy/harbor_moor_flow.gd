@@ -6,6 +6,7 @@ extends RefCounted
 
 static func run(ctx: FlowContext, port_id: int) -> FlowResult:
 	var dialog: HarborDialog = HarborDialog.new(ctx)
+	var cursors: Array[MenuSpec.Cursor] = [MenuSpec.Cursor.new(), MenuSpec.Cursor.new()]
 	var allowed: bool = false
 	for nation: NationState in ctx.state.nations:
 		allowed = allowed or nation.capital_port_id == port_id
@@ -32,7 +33,7 @@ static func run(ctx: FlowContext, port_id: int) -> FlowResult:
 		if not dialog.valid():
 			break
 		if not choice.cancelled and choice.value in [0, 1, 2]:
-			await command(ctx, dialog, port_id, choice.value)
+			await command(ctx, dialog, port_id, choice.value, cursors)
 		if not dialog.valid():
 			break
 		ctx.services.fleet.compact_slots()
@@ -42,7 +43,15 @@ static func run(ctx: FlowContext, port_id: int) -> FlowResult:
 	return dialog.result()
 
 
-static func command(ctx: FlowContext, dialog: HarborDialog, port: int, action: int) -> void:
+static func command(
+	ctx: FlowContext,
+	dialog: HarborDialog,
+	port: int,
+	action: int,
+	cursors: Array[MenuSpec.Cursor] = []
+) -> void:
+	if cursors.is_empty():
+		cursors = [MenuSpec.Cursor.new(), MenuSpec.Cursor.new()]
 	while dialog.valid():
 		var info: Dictionary = MoorRules.cache(ctx.state, port)
 		var parked_ids: Array = info.parked
@@ -71,14 +80,14 @@ static func command(ctx: FlowContext, dialog: HarborDialog, port: int, action: i
 		var candidates: Array[int] = active
 		if action == 1:
 			candidates.assign(parked_ids)
-		var first: Choice = await pick(dialog, candidates)
+		var first: Choice = await pick(dialog, candidates, cursors[0])
 		if first.cancelled or not candidates.has(first.value):
 			return
 		var second: Choice = Choice.answer(-1)
 		if action == 2:
 			var parked: Array[int] = []
 			parked.assign(parked_ids)
-			second = await pick(dialog, parked)
+			second = await pick(dialog, parked, cursors[1])
 			if second.cancelled or not parked.has(second.value):
 				return
 		var crew: int = IntOps.s16(ShipRules.descriptor(ctx.state, first.value).crew)
@@ -116,12 +125,14 @@ static func command(ctx: FlowContext, dialog: HarborDialog, port: int, action: i
 
 
 ## A3 码-05：选船用名单＋船况卡（同酒馆、造船厂选船，ShipyardUi.CARD_MENUS），作答仍是船 uid。
-static func pick(dialog: HarborDialog, ids: Array[int]) -> Choice:
+static func pick(
+	dialog: HarborDialog, ids: Array[int], cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
+) -> Choice:
 	var options: Array[MenuOption] = []
 	for uid: int in ids:
 		options.append(MenuOption.make(uid, TextRef.ui("fleet.ship", [uid])))
-	var choice: Choice = await dialog.ctx.ui.choose(
-		ShipyardUi.ship_list(dialog.ctx, &"harbor.moor.ship", options)
+	var choice: Choice = await cursor.choose(
+		dialog.ctx, ShipyardUi.ship_list(dialog.ctx, &"harbor.moor.ship", options)
 	)
 	if not dialog.valid():
 		choice.cancelled = true

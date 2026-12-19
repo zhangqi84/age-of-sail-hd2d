@@ -84,18 +84,42 @@ static func local(
 	fleet: Fleet, map: WorldMapDef, area: Rect2i, target: Vector2i, turn: bool = true
 ) -> bool:
 	var pos: Vector2i = NpcRules.position(fleet)
-	if NpcRules.inside(target, area) and not NpcLocalRoute.flood(map, area, pos, target).is_empty():
-		NpcRouteRules.set_waypoint(fleet, NpcLocalRoute.waypoint(map, area, pos, target, turn))
+	if _try_local(fleet, map, area, pos, target, turn):
 		return true
 	var edge: EdgeResult = part_edge(pos, target)
 	if edge.hit:
 		NpcRouteRules.set_waypoint(fleet, edge.target)
 		return true
 	var clipped: Vector2i = NpcLocalRoute.clip(pos, target, area)
-	if clipped != target and not NpcLocalRoute.flood(map, area, pos, clipped).is_empty():
-		NpcRouteRules.set_waypoint(fleet, NpcLocalRoute.waypoint(map, area, pos, clipped, turn))
+	if clipped == target:
+		return false
+	if MoveRules.passable(map, clipped) and _try_local(fleet, map, area, pos, clipped, turn):
 		return true
+	# UX-018：只在玩家窗口的截断边找近邻，完整船身须能通过。优先朝目标一侧。
+	var along: Vector2i = (
+		Vector2i.DOWN if clipped.x - area.position.x in [0, 70] else Vector2i.RIGHT
+	)
+	var delta: Vector2i = target - clipped
+	if delta.x * along.x + delta.y * along.y < 0:
+		along = -along
+	for radius: int in range(1, 5):
+		for signum: int in [1, -1]:
+			var cell: Vector2i = clipped + along * signum * radius
+			if not area.encloses(Rect2i(cell, Vector2i(2, 2))) or not MoveRules.passable(map, cell):
+				continue
+			if _try_local(fleet, map, area, pos, cell, turn):
+				return true
 	return false
+
+
+static func _try_local(
+	fleet: Fleet, map: WorldMapDef, area: Rect2i, pos: Vector2i, target: Vector2i, turn: bool
+) -> bool:
+	var labels := NpcLocalRoute.flood(map, area, pos, target)
+	if labels.is_empty():
+		return false
+	NpcRouteRules.set_waypoint(fleet, NpcLocalRoute.trace_waypoint(labels, area, pos, turn))
+	return true
 
 
 static func prepare(
@@ -159,8 +183,9 @@ static func retry(fleet: Fleet, _control: VoyageControl, map: WorldMapDef) -> vo
 	var position: Vector2i = NpcRules.position(fleet)
 	var target: Vector2i = Vector2i(fleet.waypoint_x, fleet.waypoint_y)
 	var area: Rect2i = NpcRules.window(position)
-	if NpcLocalRoute.flood(map, area, position, target).is_empty():
+	var labels := NpcLocalRoute.flood(map, area, position, target)
+	if labels.is_empty():
 		return
-	var point: Vector2i = NpcLocalRoute.waypoint(map, area, position, target, false)
+	var point: Vector2i = NpcLocalRoute.trace_waypoint(labels, area, position, false)
 	fleet.waypoint_x = point.x
 	fleet.waypoint_y = point.y

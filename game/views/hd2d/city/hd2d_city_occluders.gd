@@ -68,7 +68,7 @@ static func _hit_houses(
 			continue
 		# 镜头在南、往北看：占地全在主角脚下以北的房子挡不到主角。包围盒南面按出檐、门楼外扩约 1 米，
 		# 主角贴门站着时落进外扩，要进的那栋原先被当成挡人的掀掉（RC-163，伦敦旅馆门口）。
-		if house.wz1 <= hero.z:
+		if house.wz1 + house.overhang.w <= hero.z:
 			continue
 		var box: AABB = bounds(house, tower_size)
 		# 留存条与户分开判视线，挡了再合起来淡出、掀顶：合并后的外包盒会把两户之间门位凹口前的空地也包进去，
@@ -151,3 +151,19 @@ static func bounds(house: Hd2dCityHouses.House, tower_size: float = 0.0) -> AABB
 			)
 		)
 	return box
+
+
+## 幽灵通道不写深度；由实际遮挡状态决定是否补主角轮廓。
+static func outline(hero: Hd2dCharacter, enabled: bool) -> void:
+	if hero != null and hero.xray_material != null:
+		hero.xray_material.set_shader_parameter(&"outline", enabled)
+
+
+## 树挡住前路也会淡出，但只有树的实际包围盒挡住身体或头部才描边。
+static func covers_body(boxes: Array[AABB], eye: Vector3, targets: Array[Vector3]) -> bool:
+	for box: AABB in boxes:
+		var canopy: AABB = box.grow(-MARGIN)
+		for target: Vector3 in targets:
+			if canopy.intersects_segment(eye, target) != null:
+				return true
+	return false

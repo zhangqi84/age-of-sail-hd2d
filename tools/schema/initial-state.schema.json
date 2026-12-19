@@ -2693,7 +2693,10 @@
           "type": "integer"
         },
         "rules_version": {
-          "const": "1"
+          "enum": [
+            "2",
+            "1"
+          ]
         }
       },
       "required": [

@@ -10,6 +10,8 @@ var services: Services
 var calendar: CalendarService
 ## A3 码-03：上一次带卡的问话里玩家点了卡上的文字钮（调配给）。
 var linked: bool = false
+var quick_supply: bool = false
+var _cursors: Dictionary[StringName, MenuSpec.Cursor] = {}
 
 
 func _init(context: FlowContext) -> void:
@@ -41,6 +43,7 @@ func show(
 		line = TextRef.ui("harbor.message_reason", [line, reason])
 	var seen: Choice = await ctx.ui.show_text(line, card)
 	linked = card != null and seen.value == ConfirmCardSpec.LINK
+	quick_supply = card != null and card.action != null and seen.value == ConfirmCardSpec.ACTION
 	if advisor:
 		DialogPortrait.close(ctx)
 	return valid()
@@ -63,11 +66,15 @@ func show_pair(code: int, args: Array, second: int, second_args: Array) -> bool:
 func confirm(code: int, args: Array = [], card: ConfirmCardSpec = null) -> bool:
 	var choice: Choice = await ctx.ui.confirm(TextRef.ui("harbor.confirm", [code] + args), card)
 	linked = card != null and choice.value == ConfirmCardSpec.LINK
+	quick_supply = card != null and card.action != null and choice.value == ConfirmCardSpec.ACTION
 	return valid() and not choice.cancelled and choice.value == 1
 
 
 func choose(key: StringName, options: Array[MenuOption]) -> Choice:
-	var choice: Choice = await ctx.ui.choose(MenuSpec.make(key, options))
+	var menu: MenuSpec = MenuSpec.make(key, options)
+	if not _cursors.has(key):
+		_cursors[key] = MenuSpec.Cursor.new()
+	var choice: Choice = await _cursors[key].choose(ctx, menu)
 	if not valid():
 		choice.cancelled = true
 	return choice

@@ -288,9 +288,8 @@ func test_original_glyphs_field_dropped_by_v10_migration() -> void:
 
 ## 用户 2026-11-24：老用户升级后城市操作说明也出一次；看过的记得住，坏值当没看过。
 func test_city_guide_seen_v11_migration_default_and_roundtrip() -> void:
-	assert_eq(AppSettings.SETTINGS_VERSION, 11)
+	assert_gte(AppSettings.SETTINGS_VERSION, 11)
 	check_field(AppSettings.defaults(), "city_guide_seen", false)
-	check_field(AppSettings.defaults(), "city_default_run", false)
 	var backend: MemorySaveBackend = MemorySaveBackend.new()
 	backend.files["settings"] = (
 		JSON
@@ -301,15 +300,60 @@ func test_city_guide_seen_v11_migration_default_and_roundtrip() -> void:
 	var values: Dictionary = settings.load_settings()
 	check_field(values, "city_guide_seen", false)
 	check_field(values, "duel_tutorial_seen", true)
-	check_field(values, "settings_version", 11)
-	check_field(values, "city_default_run", false)
-	values["city_default_run"] = true
+	check_field(values, "settings_version", AppSettings.SETTINGS_VERSION)
 	values["city_guide_seen"] = true
 	assert_eq(settings.save_settings(values), OK)
 	check_field(settings.load_settings(), "city_guide_seen", true)
-	check_field(settings.load_settings(), "city_default_run", true)
 	values["city_guide_seen"] = "yes"
-	values["city_default_run"] = 1
 	assert_eq(settings.save_settings(values), OK)
 	check_field(settings.load_settings(), "city_guide_seen", false)
+
+
+## DEC-CITY-RUN-18X（用户 2026-12-15 反馈第 2 批选 1-A）：港内默认跑步改为默认开启；
+## v11 老配置迁移一次打开默认跑步，v12 起玩家手动关闭可正常持久化，非法值回退为开。
+func test_city_default_run_v12_migration_default_and_roundtrip() -> void:
+	assert_eq(AppSettings.SETTINGS_VERSION, 13)
+	check_field(AppSettings.defaults(), "city_default_run", true)
+	var backend: MemorySaveBackend = MemorySaveBackend.new()
+	backend.files["settings"] = (
+		JSON
+		. stringify(
+			{
+				"settings_version": 11,
+				"locale": "zh_hant",
+				"city_guide_seen": true,
+				"city_default_run": false
+			}
+		)
+		. to_utf8_buffer()
+	)
+	var settings: AppSettings = AppSettings.new(backend)
+	var values: Dictionary = settings.load_settings()
+	check_field(values, "settings_version", AppSettings.SETTINGS_VERSION)
+	check_field(values, "city_guide_seen", true)
+	check_field(values, "city_default_run", true)
+	values["city_default_run"] = false
+	assert_eq(settings.save_settings(values), OK)
 	check_field(settings.load_settings(), "city_default_run", false)
+	values["city_default_run"] = 1
+	assert_eq(settings.save_settings(values), OK)
+	check_field(settings.load_settings(), "city_default_run", true)
+
+
+func test_sea_steering_v13_defaults_classic_and_roundtrips() -> void:
+	check_field(AppSettings.defaults(), "sea_steering", false)
+	var backend: MemorySaveBackend = MemorySaveBackend.new()
+	var old: Dictionary = {"settings_version": 12, "city_default_run": false, "locale": "zh_hant"}
+	backend.files["settings"] = JSON.stringify(old).to_utf8_buffer()
+	var settings: AppSettings = AppSettings.new(backend)
+	var values: Dictionary = settings.load_settings()
+	check_field(values, "settings_version", AppSettings.SETTINGS_VERSION)
+	check_field(values, "city_default_run", false)
+	check_field(values, "locale", "zh_hant")
+	check_field(values, "sea_steering", false)
+	values["sea_steering"] = true
+	assert_eq(settings.save_settings(values), OK)
+	check_field(settings.load_settings(), "sea_steering", true)
+	values["sea_steering"] = "true"
+	assert_eq(settings.save_settings(values), OK)
+	check_field(settings.load_settings(), "sea_steering", false)

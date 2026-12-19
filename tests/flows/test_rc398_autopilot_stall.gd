@@ -4,7 +4,7 @@
 # 地图片段照搬 RCW-0234 槽 8 所在河段（真实数据 x 290～344、y 311～328，# 为陆地）；舰队字段照存档原值。
 extends GutTest
 
-const ROUTE_NOT_FOUND: String = "show_text:ui:voyage.route_not_found"
+const COAST_BLOCKED: String = "show_text:ui:voyage.coast_blocked"
 const ORIGIN: Vector2i = Vector2i(290, 311)
 const RIVER: Array[String] = [
 	"#######################################################",
@@ -32,14 +32,16 @@ const LAND: int = 0x40
 # 固定航速 20（存档里这条船当时的实际航速），其余走正式实现。
 class FixedSpeedVoyage:
 	extends VoyageService
+	var speed_for_test: int = 20
 
 	func get_actual_speed() -> int:
-		return 20
+		return speed_for_test
 
 
 func _context(answers: Array[Dictionary] = []) -> FlowContext:
 	var data: GameData = GameData.load_from(SyntheticData.write_package())
 	var state: GameState = GameState.from_dict(data.initial_state())
+	data.rows_for_test(&"ship_types")[0]["min_crew"] = 10
 	state.world.current_port_id = -1
 	var events: EventBus = EventBus.new()
 	var ctx: FlowContext = FlowContext.new(
@@ -130,8 +132,9 @@ func test_stalled_bend_replans_and_arrives() -> void:
 
 ## 重算后仍走不动（目标在不连通的水面）：几步内停船提示，不再白耗时日。
 func test_unreachable_after_replan_stops_with_notice() -> void:
-	var ctx: FlowContext = _context([{"expect": ROUTE_NOT_FOUND}])
+	var ctx: FlowContext = _context([{"expect": COAST_BLOCKED}])
 	var fleet: Fleet = ctx.state.player_fleet()
+	fleet.ships[0].crew = 100  # 固定充足水手，隔离地形停滞。
 	# 第 312 行东头孤立的单格水面：2×2 的船进不去，泛洪不通。
 	fleet.target_x = 343
 	fleet.target_y = 312
@@ -162,3 +165,59 @@ func test_manual_sliding_untouched() -> void:
 	assert_eq(fleet.heading, 2, "航向是玩家定的，不改")
 	assert_eq(Vector2i(fleet.waypoint_x, fleet.waypoint_y), Vector2i(317, 319), "不重算航点")
 	assert_eq(ctx.rng.main.seed_state, seed)
+
+
+func test_opposing_current_stops_with_propulsion_notice() -> void:
+	var ctx: FlowContext = _context([{"expect": "show_text:ui:voyage.no_progress"}])
+	var fleet: Fleet = ctx.state.player_fleet()
+	fleet.ships[0].crew = 100
+	fleet.target_x = 311
+	fleet.target_y = 315
+	fleet.waypoint_x = 311
+	fleet.waypoint_y = 315
+	ctx.state.voyage.current_direction = 6
+	ctx.state.voyage.current_speed = 2
+	var service: FixedSpeedVoyage = ctx.services.voyage as FixedSpeedVoyage
+	service.speed_for_test = 2
+	for step: int in 200:
+		if not ctx.state.voyage.auto_navigation:
+			break
+		await service.run_auto_step(ctx)
+	assert_true(ctx.state.voyage.anchored)
+	assert_false(ctx.state.voyage.auto_navigation)
+
+
+func test_short_crew_stall_reports_propulsion_even_without_current() -> void:
+	var ctx: FlowContext = _context([{"expect": "show_text:ui:voyage.no_progress"}])
+	var fleet: Fleet = ctx.state.player_fleet()
+	fleet.ships[0].crew = 0
+	fleet.target_x = 343
+	fleet.target_y = 312
+	fleet.waypoint_x = 343
+	fleet.waypoint_y = 312
+	for step: int in 80:
+		if not ctx.state.voyage.auto_navigation:
+			break
+		await ctx.services.voyage.run_auto_step(ctx)
+	assert_true(ctx.state.voyage.anchored)
+
+
+func test_following_current_against_coast_is_not_head_current() -> void:
+	var ctx: FlowContext = _context([{"expect": COAST_BLOCKED}])
+	var fleet: Fleet = ctx.state.player_fleet()
+	fleet.ships[0].crew = 100
+	fleet.target_x = 343
+	fleet.target_y = 312
+	fleet.waypoint_x = 343
+	fleet.waypoint_y = 312
+	ctx.state.voyage.current_direction = 2
+	ctx.state.voyage.current_speed = 2
+	var service: FixedSpeedVoyage = ctx.services.voyage as FixedSpeedVoyage
+	service.speed_for_test = 2
+	for step: int in 400:
+		if not ctx.state.voyage.auto_navigation:
+			break
+		await service.run_auto_step(ctx)
+	assert_eq(fleet.heading, 2)
+	assert_true(ctx.state.voyage.anchored)
+	assert_false(ctx.state.voyage.auto_navigation)

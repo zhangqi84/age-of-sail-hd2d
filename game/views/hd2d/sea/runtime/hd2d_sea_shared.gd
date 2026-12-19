@@ -110,7 +110,7 @@ func tree_mesh(name: String) -> Mesh:
 	return m
 
 
-## 树投影替身（NAV-23）：包住树模型的 48 面椭球，只用来画阴影图，代替整棵树投影。
+## 树投影替身（NAV-23）：包住树模型的 36 面椭球，只用来画阴影图，代替整棵树投影。
 ## 实测（Apple M4，1080p 高档）树投影占整帧约 1 ms，海上白天、夜晚因此掉到 60 帧以下；换成椭球后开销与不投影相同，
 ## 林冠处与原树投影逐像素平均只差 0.24 个灰阶（阴影模糊 1.5，树冠细节本来就投不出来）。
 ## RC-089：主线程在 load_trees / collect_tree 里先建好，区块后台任务只取缓存；缓存未命中时后台线程现建也安全
@@ -131,7 +131,7 @@ func tree_shadow_mesh(name: String) -> Mesh:
 	return proxy
 
 
-## 内切于 box 的椭球（6 段 × 3 环，48 个三角形；顶点、三角形顺序与 SphereMesh(radial_segments 6, rings 3) 相同）。
+## 内切于 box 的椭球（6 段 × 3 环，只保留 SphereMesh 的非退化三角形，绕序不变）。
 ## RC-089：不能用 SphereMesh 生成——PrimitiveMesh.get_mesh_arrays 会向渲染服务器要回数组，在工作线程里要等主线程应答；
 ## 海上读档时主线程正同步等区块任务（Hd2dSeaTerrain.wait_idle），两边互等死锁。这里纯算顶点，后台线程安全。
 static func ellipsoid_around(box: AABB) -> ArrayMesh:
@@ -140,29 +140,33 @@ static func ellipsoid_around(box: AABB) -> ArrayMesh:
 	var indices: PackedInt32Array = PackedInt32Array()
 	var center: Vector3 = box.get_center()
 	var inverse: Vector3 = Vector3.ONE / box.size.max(Vector3.ONE * 1e-4)
-	var row: int = 0
-	var prev_row: int = 0
-	for ring: int in ELLIPSOID_RINGS + 2:
+	# 投影网格没有 UV 接缝。首尾共用一个经线点，两极各一个点。
+	points.append(center + Vector3.UP * box.size.y * 0.5)
+	normals.append(Vector3.UP)
+	for ring: int in range(1, ELLIPSOID_RINGS + 1):
 		var v: float = float(ring) / (ELLIPSOID_RINGS + 1)
 		var w: float = sin(PI * v)
-		var y: float = cos(PI * v)
-		for seg: int in ELLIPSOID_SEGMENTS + 1:
+		for seg: int in ELLIPSOID_SEGMENTS:
 			var u: float = float(seg) / ELLIPSOID_SEGMENTS
-			var unit: Vector3 = Vector3(sin(u * TAU) * w, y, cos(u * TAU) * w)
+			var unit: Vector3 = Vector3(sin(u * TAU) * w, cos(PI * v), cos(u * TAU) * w)
 			points.append(center + unit * 0.5 * box.size)
 			normals.append((unit * inverse).normalized())
-			if seg > 0 and ring > 0:
-				for corner: int in [
-					prev_row + seg - 1,
-					prev_row + seg,
-					row + seg - 1,
-					prev_row + seg,
-					row + seg,
-					row + seg - 1
-				]:
-					indices.append(corner)
-		prev_row = row
-		row += ELLIPSOID_SEGMENTS + 1
+	var south: int = points.size()
+	points.append(center + Vector3.DOWN * box.size.y * 0.5)
+	normals.append(Vector3.DOWN)
+	for ring: int in ELLIPSOID_RINGS + 1:
+		var lower: int = 1 + ring * ELLIPSOID_SEGMENTS
+		var upper: int = lower - ELLIPSOID_SEGMENTS
+		for seg: int in ELLIPSOID_SEGMENTS:
+			var next: int = (seg + 1) % ELLIPSOID_SEGMENTS
+			if ring > 0:
+				indices.append(upper + seg)
+				indices.append(upper + next)
+				indices.append(south if ring == ELLIPSOID_RINGS else lower + seg)
+			if ring < ELLIPSOID_RINGS:
+				indices.append(0 if ring == 0 else upper + next)
+				indices.append(lower + next)
+				indices.append(lower + seg)
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = points

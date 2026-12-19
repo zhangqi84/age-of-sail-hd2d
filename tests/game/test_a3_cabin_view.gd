@@ -185,3 +185,45 @@ func test_rc420_ok_click_survives_scale_announce() -> void:
 		assert_eq(fee.value, 1)
 		var crew: Choice = await relay.answer(&"number", TextRef.ui("shipyard.crew_capacity"), ui)
 		assert_eq(crew.value, 50, "重排后船员舱数不丢")
+
+
+func test_keyboard_zero_and_crew_preview() -> void:
+	host.choose(_spec())
+	await wait_process_frames(3)
+	var zero: InputEventKey = InputEventKey.new()
+	zero.keycode = KEY_0
+	zero.unicode = 48
+	zero.pressed = true
+	get_viewport().push_input(zero)
+	await wait_process_frames(2)
+	assert_true(host.active, "数字 0 不触发取消")
+	var view: CabinView = A3Screens.of(host).cabins
+	var edit: LineEdit = view.steppers()[0].box.get_line_edit()
+	edit.text = "45"
+	edit.text_changed.emit(edit.text)
+	assert_eq(view.steppers()[0].value, 45)
+	assert_eq(view.cargo_text(), "389")
+
+
+func test_confirm_cabin_slider_after_overflow() -> void:
+	var answers: Array[Choice] = []
+	var ask: Callable = func() -> void: answers.append(await host.choose(_spec()))
+	ask.call()
+	await wait_process_frames(3)
+	var view: CabinView = A3Screens.of(host).cabins
+	var crew: HdStepper = view.steppers()[0]
+	var box: SpinBox = crew.box
+	var edit: LineEdit = box.get_line_edit()
+	var ink: Color = edit.get_theme_color(&"font_color")
+	await RealInput.type_digits(box, "999")
+	assert_true(box.has_meta(&"dirty_text"))
+	assert_ne(edit.get_theme_color(&"font_color"), ink)
+	crew.slider.value = 50
+	await wait_process_frames(2)
+	assert_false(box.has_meta(&"dirty_text"))
+	assert_eq(edit.get_theme_color(&"font_color"), ink)
+	await RealInput.press(self, view.ok_button())
+	assert_eq(answers.size(), 1)
+	if answers.size() == 1:
+		assert_false(answers[0].cancelled)
+		assert_eq(answers[0].value, 50)

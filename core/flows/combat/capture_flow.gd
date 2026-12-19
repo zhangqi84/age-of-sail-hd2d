@@ -72,6 +72,7 @@ static func take(session: BattleSession, picked: BattleUnit) -> bool:
 	var crew: int = mini(
 		IntOps.div_trunc(IntOps.s16(picked.crew), 10), IntOps.s16(ship.crew_capacity)
 	)
+	var old_post: Person.Post = sailor.post
 	var uid: int = session.services.fleet.capture_battle_ship(
 		picked.ship_uid,
 		slot,
@@ -99,6 +100,25 @@ static func take(session: BattleSession, picked: BattleUnit) -> bool:
 		session.warn_once(&"combat.capture_rejected")
 		return false
 	session.captured += 1
+	# UX-048：船名到显示时再解析，沿用命名结果。只有实际入编、岗位已变更才提示。
+	var captured: FleetShip = ShipRules.descriptor(session.state, uid)
+	var ship_name: TextRef = TextRef.ui("combat.ship", [uid])
+	if captured != null and captured.crew == 0:
+		session.capture_notes.append(TextRef.ui("combat.loot.no_crew", [ship_name]))
+	if (
+		old_post in [Person.Post.FIRST_MATE, Person.Post.ACCOUNTANT, Person.Post.CHIEF_NAVIGATOR]
+		and sailor.post == Person.Post.CAPTAIN
+	):
+		session.capture_notes.append(
+			TextRef.ui(
+				"combat.loot.reassigned",
+				[
+					InformationText.person_name(sailor),
+					TextRef.ui("fleet.post", [old_post]),
+					ship_name
+				]
+			)
+		)
 	# RC-305（DEC-SHIP-NAME-DEFAULT）：俘获船命名框预填敌船原名；没改就确认（空提交）或“返回”即沿用原名，
 	# custom_name 不写。
 	var initial: TextRef = RenameShipFlow.current_name(

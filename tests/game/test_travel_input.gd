@@ -489,6 +489,22 @@ func test_fourth_key_opens_items_in_hd_port() -> void:
 	assert_signal_emitted_with_parameters(sea, "answered", [&"menu", 0])
 
 
+## RCW-0284：收起嵌套菜单后立即按 F4，补间结束时只重开一次航海，停船仍优先。
+func test_fourth_key_reopens_sea_menu_after_tween() -> void:
+	var sea: TravelInput = make_controls(true)
+	watch_signals(sea)
+	sea._unhandled_input(key_event(KEY_F4))
+	assert_eq(sea._queued, &"menu")
+	sea.waiting = true
+	await wait_process_frames(2)
+	assert_signal_emitted_with_parameters(sea, "answered", [&"menu", 0])
+	assert_signal_emit_count(sea, "answered", 1)
+	sea.steering.enabled = true
+	sea.action_pressed(&"stop")
+	sea._unhandled_input(key_event(KEY_F4))
+	assert_eq(sea._queued, &"stop")
+
+
 ## A2 城市 07：点目标条（harbor_map）在港内提交侧栏第 6 项，直达海港地图。
 func test_harbor_map_action_submits_side_menu_six_in_port() -> void:
 	var city: TravelInput = make_controls(false)
@@ -496,3 +512,24 @@ func test_harbor_map_action_submits_side_menu_six_in_port() -> void:
 	city.waiting = true
 	city.action_pressed(&"harbor_map")
 	assert_signal_emitted_with_parameters(city, "answered", [&"side_menu", 6])
+
+
+## SUS-010：刚安排了延迟补交也能撤掉旧点击，不影响同帧显式下锚。
+func test_stop_path_clears_queued_click_before_deferred_flush() -> void:
+	var controls: TravelInput = make_controls(true)
+	controls.waiting = false
+	watch_signals(controls)
+	var point: Vector2 = Vector2(640, 438)
+	await RealInput.click(get_tree(), get_viewport(), point)
+	assert_eq(controls._queued_target, point)
+	controls.waiting = true
+	controls.stop_path()
+	assert_eq(controls._queued_target, TravelInput.NO_TARGET)
+	await wait_process_frames(2)
+	assert_signal_emit_count(controls, "target_selected", 0)
+	controls.waiting = false
+	controls.action_pressed(&"stop")
+	controls.stop_path()
+	controls.waiting = true
+	await wait_process_frames(2)
+	assert_signal_emitted_with_parameters(controls, "answered", [&"stop", 0])

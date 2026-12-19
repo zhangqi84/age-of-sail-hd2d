@@ -118,6 +118,9 @@ static func panel(ctx: FlowContext, fleet: Fleet) -> InfoPanelSpec:
 	var spec: InfoPanelSpec = InfoPanelSpec.new()
 	spec.id = &"voyage.scout.panel"
 	spec.title = InformationText.main(TITLE, [InformationText.person_first(person), _last(person)])
+	var docked: bool = SeaQuickFlow.docked(fleet, ctx.data.world_map())
+	if docked:
+		spec.title = TextRef.ui("sea.quick.moored", [spec.title])
 	spec.fields.append(InformationText.row(&"kind", kind_line(ctx.data, person)))
 	var speed: int = 0
 	if ctx.services.world is WorldService:
@@ -133,6 +136,16 @@ static func panel(ctx: FlowContext, fleet: Fleet) -> InfoPanelSpec:
 			)
 		)
 	)
+	# UX-047：距离和时段分列，避免夜间掩盖超距，也不把停泊船标为可开战。
+	var hero: Fleet = state.player_fleet()
+	if hero != null:
+		var near: bool = SeaAttackRules.in_range(hero, fleet)
+		var key: String = "sea.attack.in_range" if near else "sea.attack.out_of_range"
+		spec.fields.append(InformationText.row(&"range", TextRef.ui(key, [SeaAttackRules.RADIUS])))
+	if docked:
+		spec.fields.append(InformationText.row(&"docked", TextRef.ui("sea.quick.docked")))
+	if not SeaAttackRules.daytime(state.calendar):
+		spec.fields.append(InformationText.row(&"night", TextRef.ui("sea.attack.night")))
 	for index: int in mini(fleet.ships.size(), SHIP_SLOTS):
 		var desc: FleetShip = fleet.ships[index]
 		if desc.activity != 1:

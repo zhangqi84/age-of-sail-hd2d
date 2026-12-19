@@ -11,8 +11,9 @@ const GALLEON: int = 10
 ## price：招募每人单价（解雇传 0），剩人确认卡上算退款用。
 static func run(ctx: FlowContext, count: int, dismiss: bool, price: int = 0) -> int:
 	var pool: CrewRules = CrewRules.new(count, 60)
+	var focus_uid: int = -1
 	while true:
-		var choice: Choice = await ShipyardUi.pick_ship(ctx, &"pub.crew.ship")
+		var choice: Choice = await ShipyardUi.pick_ship(ctx, &"pub.crew.ship", -1, {}, focus_uid)
 		if choice.cancelled:
 			# 中文2AA02..2AA0E：解雇模式（人数 0）或余池为 0 直接返回。
 			if not dismiss and pool.people > 0:
@@ -29,6 +30,7 @@ static func run(ctx: FlowContext, count: int, dismiss: bool, price: int = 0) -> 
 				if not leave:
 					continue
 			return pool.people
+		focus_uid = choice.value
 		var desc: FleetShip = ctx.services.fleet.descriptor(choice.value)
 		var ship: Ship = ctx.state.ship(choice.value)
 		if desc == null or ship == null or desc.activity != 1:
@@ -43,7 +45,7 @@ static func run(ctx: FlowContext, count: int, dismiss: bool, price: int = 0) -> 
 			continue
 		# 契约 29（2AA76）：解雇模式参谋问 359h 改为几人，2AAD7 关窗。
 		# A3 酒-06（主导 11-19）：同酒-04 的紧凑卡——问句由参谋在对白框说（去掉“(0-N)”范围，滑条给），
-		# 卡上只写标题“水手解雇”和“现有 N 人”，不写说明性文字。
+		# 卡上同时显示留船数与解雇数，避免把输入误解为解雇人数。
 		DialogPortrait.show_advisor(ctx)
 		var ask: TextRef = TextRef.ui("facility.say.pub.dismiss_ask", [name])
 		await ctx.ui.append_text(ask)
@@ -52,10 +54,12 @@ static func run(ctx: FlowContext, count: int, dismiss: bool, price: int = 0) -> 
 			0,
 			maximum,
 			0,
-			-1,
+			desc.crew,
 			null,
-			TextRef.ui("facility.pub.dismiss_crew"),
-			TextRef.ui("pub.dismiss_now", [desc.crew])
+			TextRef.ui("pub.dismiss_keep"),
+			TextRef.ui("pub.dismiss_now", [desc.crew]),
+			func(kept: int) -> TextRef:
+				return TextRef.ui("pub.dismiss_result", [kept, desc.crew - kept])
 		)
 		var commit: bool = not number.cancelled
 		if commit and number.value != desc.crew:
@@ -80,6 +84,10 @@ static func _assign(
 		var ratio: Array[int] = CrewAssignSpec.ratio_of(answer.value)
 		if not ratio.is_empty():
 			ctx.services.fleet.adjust_crew_ratio(ship.uid, ratio[0], ratio[1])
+			continue
+		var direct: Array[int] = CrewAssignSpec.ratio_set_of(answer.value)
+		if not direct.is_empty():
+			ctx.services.fleet.set_crew_ratio(ship.uid, direct[0], direct[1])
 			continue
 		if answer.value >= 0 and answer.value <= maximum:
 			ctx.services.fleet.reassign_crew(ship.uid, answer.value, pool)

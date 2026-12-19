@@ -68,15 +68,25 @@ func _wait_input(view: Hd2dCityView, probe: Array[CityCommand]) -> void:
 	await get_tree().process_frame
 
 
-## 悬停命中与左键点选同一套规则：门格、房子（门附近）都算这道门，空地与远处的房子不算。
+## 悬停命中与左键点选同一套规则：门格与门洞内框命中这道门；门洞外的侧墙、屋顶与空地不算（反馈 #5）。
 func test_hover_hits_door_and_its_house_only() -> void:
 	var parts: Array = _fixture()
 	var view: Hd2dCityView = parts[2]
 	assert_not_null(view.wayfinding, "开关开着时视图建了 Wayfinding")
 	var door_point: Vector2 = view.cell_screen_position(DOOR)
 	assert_eq(Hd2dCityWayfinding.door_at_screen(view, door_point), DOOR, "门格")
-	var house: Vector2 = view.cell_screen_position(Vector2i(13, 7))
-	assert_eq(Hd2dCityWayfinding.door_at_screen(view, house), DOOR, "房子算它的门")
+	var doorway: Vector2 = view.stage.camera().unproject_position(
+		view.door_front(DOOR) + Vector3(0, 1.2, 0)
+	)
+	assert_eq(Hd2dCityWayfinding.door_at_screen(view, doorway), DOOR, "门洞内框命中这道门")
+	var side_wall: Vector2 = view.cell_screen_position(Vector2i(13, 7))
+	var roof: Vector2 = view.cell_screen_position(Vector2i(12, 7))
+	assert_eq(
+		Hd2dCityWayfinding.door_at_screen(view, side_wall), Hd2dCityWayfinding.NO_DOOR, "门洞外的侧墙不算门"
+	)
+	assert_eq(
+		Hd2dCityWayfinding.door_at_screen(view, roof), Hd2dCityWayfinding.NO_DOOR, "门洞上方的屋顶不算门"
+	)
 	var ground: Vector2 = view.cell_screen_position(view.walk.position() + Vector2i(3, 2))
 	assert_eq(Hd2dCityWayfinding.door_at_screen(view, ground), Hd2dCityWayfinding.NO_DOOR, "空地")
 	var events: Array = []
@@ -143,6 +153,33 @@ func test_edge_marker_clamps_to_safe_box() -> void:
 	assert_almost_eq(point.x, Hd2dCityWayfinding.edge_box(safe).end.x, 0.5, "贴右边（内缩）")
 	var angle: float = far["angle"]
 	assert_lt(absf(angle), PI / 2.0, "朝右")
+	# UX-001：点击画面外目标方向牌（纸签或箭头）直接解析为目标门格；重叠牌视觉上层优先；
+	# 离街（父 CanvasLayer 隐藏，即使子节点 visible 仍为 true）与叠层隐藏均不劫持点击。
+	var k: float = Hd2dCityWayfindingOverlay.scale_k()
+	var mbox: Rect2 = Rect2(Vector2(24.0, 120.0), Vector2(180.0, 63.0) * k)
+	view.wayfinding.overlay.visible = true
+	view.wayfinding.overlay.markers = [
+		{"name": "码头", "icon": null, "door": Vector2i(1, 1), "angle": 0.0, "box": mbox},
+		{"name": "王宫", "icon": null, "door": DOOR, "angle": 0.0, "box": mbox},
+	]
+	assert_eq(Hd2dCityWayfinding.click_goal(view, mbox.get_center()), DOOR, "重叠方向牌按视觉上层优先命中")
+	var arrow_pt: Vector2 = Vector2(
+		mbox.end.x + Hd2dCityWayfindingOverlay.arrow_reach(k) * 0.5, mbox.get_center().y
+	)
+	assert_eq(Hd2dCityWayfinding.click_goal(view, arrow_pt), DOOR, "点方向牌箭头也命中目标门")
+	view.wayfinding.leave_street()
+	assert_true(view.wayfinding.overlay.visible, "leave_street 只藏父 CanvasLayer")
+	assert_eq(
+		view.wayfinding.marker_door_at(mbox.get_center()),
+		Hd2dCityWayfinding.NO_DOOR,
+		"父层隐藏/离街后绝不劫持点击"
+	)
+	view.wayfinding.back_on_street()
+	view.wayfinding._layer.visible = true
+	view.wayfinding.overlay.visible = false
+	assert_eq(
+		view.wayfinding.marker_door_at(mbox.get_center()), Hd2dCityWayfinding.NO_DOOR, "叠层隐藏不劫持点击"
+	)
 	view.leave()
 
 

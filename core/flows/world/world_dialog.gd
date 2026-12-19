@@ -13,6 +13,7 @@ var world: WorldService
 var services: Services
 var clock: Calendar
 var calendar: CalendarService
+var _cursors: Dictionary[StringName, MenuSpec.Cursor] = {}
 
 
 func _init(context: FlowContext, owner: WorldService) -> void:
@@ -69,7 +70,9 @@ func confirm_text(message: int, question: TextRef, card: ConfirmCardSpec = null)
 func choose(key: StringName, options: Array[MenuOption], cancellable: bool = true) -> Choice:
 	var menu: MenuSpec = MenuSpec.make(key, options)
 	menu.cancellable = cancellable
-	var choice: Choice = await ctx.ui.choose(menu)
+	if not _cursors.has(key):
+		_cursors[key] = MenuSpec.Cursor.new()
+	var choice: Choice = await _cursors[key].choose(ctx, menu)
 	if not valid():
 		choice.cancelled = true
 	return choice

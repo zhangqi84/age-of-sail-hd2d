@@ -31,7 +31,7 @@ func build(spec: SaveMenuSpec, labeler: Callable) -> void:
 	art = HdMenuLayout.art if HdMenuLayout.art != null else ArtResolver.new()
 	_spec = spec
 	_label = labeler
-	_restore = _last_pick.get(spec.id, -1)
+	_restore = spec.initial_focus if spec.initial_focus >= 0 else _last_pick.get(spec.id, -1)
 	_last_pick.erase(spec.id)
 	if _restore >= spec.options.size():
 		_restore = -1

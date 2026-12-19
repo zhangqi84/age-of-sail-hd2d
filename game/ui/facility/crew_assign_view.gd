@@ -84,8 +84,12 @@ var _total: int = 0
 var _row: int = 0
 var _keep_uid: int = -1
 var _dragging: bool = false
+var _ratio_drag: int = -1
+var _ratio_preview: Array[int] = []
+var _ratio_tracks: Array[Rect2] = []
 var _canvas: Control
 var _confirm: Button
+var _people: SpinBox
 var _back: Button
 ## 点击区（设计单位）与对应动作：[Rect2, Callable]。
 var _hits: Array[Array] = []
@@ -121,6 +125,11 @@ func _ready() -> void:
 	_canvas.gui_input.connect(_pointer)
 	add_child(_canvas)
 	_confirm = _button(_submit_total)
+	_people = HdEditableNumber.field(0, 1, 0, 30, _preview_total)
+	_people.name = "CrewTotal"
+	_people.get_line_edit().focus_entered.connect(_select.bind(0))
+	_canvas.add_child(_people)
+	HdEditableNumber.bind_submit(_people, null, _preview_total, [_confirm])
 	_back = _button(_cancel)
 	_confirm.focus_neighbor_right = _back.get_path()
 	_back.focus_neighbor_left = _confirm.get_path()
@@ -136,8 +145,16 @@ func present(menu: MenuSpec) -> bool:
 		_total = spec.current
 		_row = 0
 	_keep_uid = -1
+	_dragging = false
+	_ratio_drag = -1
+	_ratio_preview.clear()
 	_spec = spec
 	_total = clampi(_total, _spec.minimum, _spec.maximum)
+	HdEditableNumber.reset(_people)
+	_people.min_value = _spec.minimum
+	_people.max_value = _spec.maximum
+	_people.editable = _spec.maximum > _spec.minimum
+	_people.set_value_no_signal(_total)
 	if _art != HdMenuLayout.art:
 		_set_art(HdMenuLayout.art)
 	_pick_profile()
@@ -167,6 +184,10 @@ func profile() -> Texture2D:
 
 
 func handle_input(event: InputEvent) -> bool:
+	if HdEditableNumber.handle_digit(event, _people):
+		return true
+	if HdEditableNumber.digit_char(event) == "0":
+		return true
 	for pair: Array in [[&"app_left", -1], [&"app_right", 1]]:
 		var action: StringName = pair[0]
 		var direction: int = pair[1]
@@ -200,7 +221,12 @@ func _select(row: int) -> void:
 
 
 func _set_total(value: int) -> void:
+	HdEditableNumber.adjust(_people, value, _preview_total)
+
+
+func _preview_total(value: int) -> void:
 	_total = clampi(value, _spec.minimum, _spec.maximum)
+	_people.set_value_no_signal(_total)
 	_canvas.queue_redraw()
 
 
@@ -210,18 +236,59 @@ func _step_total(delta: int) -> void:
 
 
 func _ratio(row: int, direction: int) -> void:
+	_ratio_drag = -1
+	_ratio_preview.clear()
 	if visible and host != null and _spec != null:
 		_row = row + 1
 		_keep_uid = _spec.ship_uid
 		host.submit(Choice.answer(CrewAssignSpec.ratio_answer(row, direction)))
 
 
+func _ratio_set(row: int, percent: int) -> void:
+	if visible and host != null and _spec != null:
+		_row = row + 1
+		_keep_uid = _spec.ship_uid
+		host.submit(Choice.answer(CrewAssignSpec.ratio_set_answer(row, percent)))
+
+
+func _shown_ratios() -> Array[int]:
+	return _ratio_preview if _ratio_preview.size() == CrewAssignSpec.ROWS else _spec.ratios
+
+
+func _drag_ratio_to(x: float) -> void:
+	if _ratio_drag < 0 or _ratio_drag >= _ratio_tracks.size():
+		return
+	var track: Rect2 = _ratio_tracks[_ratio_drag]
+	var target: int = clampi(roundi((x - track.position.x) / track.size.x * 100.0), 0, 100)
+	_ratio_preview = CrewRules.preview_set_ratio(_spec.ratios, _ratio_drag, target)
+	_canvas.queue_redraw()
+
+
+func _finish_ratio_drag() -> void:
+	var row: int = _ratio_drag
+	var preview: Array[int] = _ratio_preview.duplicate()
+	_ratio_drag = -1
+	_ratio_preview.clear()
+	if row >= 0 and row < preview.size() and _spec != null and preview[row] != _spec.ratios[row]:
+		_ratio_set(row, preview[row])
+	else:
+		_canvas.queue_redraw()
+
+
 func _cancel() -> void:
+	_dragging = false
+	_ratio_drag = -1
+	_ratio_preview.clear()
 	if visible and host != null:
 		host.cancel()
 
 
 func _submit_total() -> void:
+	if HdEditableNumber.consume_or_commit(_people, null, _preview_total):
+		return
+	_dragging = false
+	_ratio_drag = -1
+	_ratio_preview.clear()
 	if visible and host != null and _spec != null:
 		host.submit(Choice.answer(_total))
 
@@ -245,22 +312,18 @@ func _pointer(event: InputEvent) -> void:
 			return
 		if not button.pressed:
 			_dragging = false
-			return
-		if GAUGE.grow_individual(0, 16, 0, 16).has_point(point):
-			_dragging = true
-			_drag_to(point.x)
-			_canvas.accept_event()
-			return
-		for hit: Array in _hits:
-			var area: Rect2 = hit[0]
-			if area.has_point(point):
-				var action: Callable = hit[1]
-				action.call()
+			if _ratio_drag >= 0:
+				_finish_ratio_drag()
 				_canvas.accept_event()
-				return
+			return
+		if _press_left(point):
+			_canvas.accept_event()
 	elif event is InputEventMouseMotion:
 		if _dragging:
 			_drag_to(point.x)
+			_canvas.accept_event()
+		elif _ratio_drag >= 0:
+			_drag_ratio_to(point.x)
 			_canvas.accept_event()
 		elif MenuFocus.is_hover_motion(event) and host.active:
 			# 自绘的整行与加减钮热区有重叠，悬停只选行，不能触发调配。
@@ -269,6 +332,26 @@ func _pointer(event: InputEvent) -> void:
 					if _row != _hover_rows[area]:
 						_select(_hover_rows[area])
 					break
+
+
+func _press_left(point: Vector2) -> bool:
+	if GAUGE.grow_individual(0, 16, 0, 16).has_point(point):
+		_dragging = true
+		_drag_to(point.x)
+		return true
+	for index: int in _ratio_tracks.size():
+		if _ratio_tracks[index].grow_individual(6, 12, 6, 12).has_point(point):
+			_ratio_drag = index
+			_row = index + 1
+			_drag_ratio_to(point.x)
+			return true
+	for hit: Array in _hits:
+		var area: Rect2 = hit[0]
+		if area.has_point(point):
+			var action: Callable = hit[1]
+			action.call()
+			return true
+	return false
 
 
 func _register_row(area: Rect2, index: int) -> void:
@@ -355,6 +438,7 @@ func _draw_screen() -> void:
 		return
 	_hits.clear()
 	_hover_rows.clear()
+	_ratio_tracks.clear()
 	_canvas.draw_style_box(UiSkinHd.panel(_art), _screen(PANEL))
 	_draw_header()
 	_draw_parchment()
@@ -414,7 +498,8 @@ func _draw_parchment() -> void:
 		_canvas.draw_rect(_screen(rect), INK, false, maxf(1.0, _k))
 	if _profile != null:
 		_canvas.draw_texture_rect(_profile, _screen(PROFILE), false)
-	var counts: Array[int] = _spec.counts(_total)
+	var ratios: Array[int] = _shown_ratios()
+	var counts: Array[int] = CrewRules.split(_total, ratios[0], ratios[1])
 	for index: int in CrewAssignSpec.ROWS:
 		var pin: Vector2 = PROFILE.position + PROFILE.size * _anchors[index]
 		var tag: Rect2 = Rect2(TAGS[index], TAG_SIZE)
@@ -428,14 +513,14 @@ func _draw_parchment() -> void:
 			true
 		)
 		_canvas.draw_circle(_point(anchor), 4.0 * _k, INK)
-		_draw_tag(tag, index, counts[index])
+		_draw_tag(tag, index, counts[index], ratios[index])
 		_medal(pin, 48, index)
 		var medal: Rect2 = Rect2(pin - Vector2(24, 24), Vector2(48, 48))
 		_register_row(tag, index + 1)
 		_register_row(medal, index + 1)
 
 
-func _draw_tag(tag: Rect2, index: int, count: int) -> void:
+func _draw_tag(tag: Rect2, index: int, count: int, percent: int) -> void:
 	_box(&"hd2d.crew.tag", tag)
 	var bar: Rect2 = Rect2(tag.position + Vector2(3, 3), Vector2(7, tag.size.y - 6))
 	_canvas.draw_rect(_screen(bar), STATION_COLORS[index])
@@ -444,7 +529,7 @@ func _draw_tag(tag: Rect2, index: int, count: int) -> void:
 	_label(tag.position + Vector2(64, 26), TextRef.ui(STATION_NAMES[index]), 18, DARK, true)
 	_label(
 		tag.position + Vector2(64, 56),
-		TextRef.ui("pub.crew.assign.ratio_line", [_spec.ratios[index]]),
+		TextRef.ui("pub.crew.assign.ratio_line", [percent]),
 		13,
 		INK_SOFT
 	)
@@ -619,14 +704,12 @@ func _draw_total_card() -> void:
 			_canvas.draw_texture_rect(texture, _screen(area), false)
 		_hits.append([area, _step_total.bind(delta)])
 	_register_row(bar, 0)
-	_label(
-		Vector2(content.get_center().x, middle),
-		TextRef.ui("pub.crew.assign.people", [_total]),
-		36,
-		DARK,
-		true,
-		0
+	var area_total: Rect2 = _screen(
+		Rect2(minus.end.x, middle - 32, plus.position.x - minus.end.x, 64)
 	)
+	_people.position = area_total.position
+	_people.size = area_total.size
+	_people.get_line_edit().add_theme_font_size_override(&"font_size", TextFit.font_size(36, _k))
 	_label(
 		Vector2(content.get_center().x, content.end.y - 22),
 		TextRef.ui(
@@ -643,9 +726,14 @@ func _draw_ratio_card() -> void:
 	var content: Rect2 = _card(
 		RATIO_CARD, "personnel.crew_ratio", TextRef.ui("pub.crew.assign.ratio_card")
 	)
-	var counts: Array[int] = _spec.counts(_total)
+	var ratios: Array[int] = _shown_ratios()
+	var counts: Array[int] = CrewRules.split(_total, ratios[0], ratios[1])
 	var height: float = content.size.y / CrewAssignSpec.ROWS
-	var arrows: float = content.position.x + content.size.x * 0.52
+	var left_x: float = content.position.x + 186.0
+	var track_x: float = left_x + 32.0
+	var track_w: float = 264.0
+	var right_x: float = track_x + track_w + 32.0
+	var knob: Texture2D = UiSkinHd.texture(_art, "slider.knob")
 	for index: int in CrewAssignSpec.ROWS:
 		var top: float = content.position.y + index * height
 		var middle: float = top + height * 0.5
@@ -654,37 +742,60 @@ func _draw_ratio_card() -> void:
 		if selected:
 			_box(&"hd2d.select.bar", row)
 		var ink: Color = DARK if selected else UiSkinHd.CREAM
-		_medal(Vector2(content.position.x + 26, middle), 36, index)
-		_icon(STATION_ICONS[index], Rect2(content.position.x + 56, middle - 16, 32, 32))
+		_medal(Vector2(content.position.x + 22, middle), 34, index)
+		_icon(STATION_ICONS[index], Rect2(content.position.x + 44, middle - 15, 30, 30))
 		_label(
-			Vector2(content.position.x + 98, middle),
+			Vector2(content.position.x + 82, middle),
 			TextRef.ui(STATION_NAMES[index]),
 			20,
 			ink,
 			true
 		)
-		_raw_label(Vector2(arrows - 66, middle), "◁", 18, ink, false, 0)
+		_raw_label(Vector2(left_x, middle), "◁", 18, ink, false, 0)
+		var track: Rect2 = Rect2(track_x, middle - 7.0, track_w, 14.0)
+		_ratio_tracks.append(track)
+		_draw_ratio_slider(track, ratios[index], index, selected, knob)
+		_raw_label(Vector2(right_x, middle), "▷", 18, ink, false, 0)
 		_label(
-			Vector2(arrows, middle),
-			TextRef.ui("pub.crew.assign.percent", [_spec.ratios[index]]),
-			22,
+			Vector2(right_x + 68.0, middle),
+			TextRef.ui("pub.crew.assign.percent", [ratios[index]]),
+			20,
 			ink,
 			true,
 			0
 		)
-		_raw_label(Vector2(arrows + 66, middle), "▷", 18, ink, false, 0)
 		_label(
-			Vector2(content.end.x - 12, middle),
+			Vector2(content.end.x - 10, middle),
 			TextRef.ui("pub.crew.assign.people", [counts[index]]),
-			24,
+			22,
 			ink,
 			true,
 			1
 		)
-		var size: Vector2 = Vector2(44, height - 4)
-		_hits.append([Rect2(Vector2(arrows - 88, top + 2), size), _ratio.bind(index, -1)])
-		_hits.append([Rect2(Vector2(arrows + 44, top + 2), size), _ratio.bind(index, 1)])
+		var size: Vector2 = Vector2(36, height - 4)
+		_hits.append([Rect2(Vector2(left_x - 18, top + 2), size), _ratio.bind(index, -1)])
+		_hits.append([Rect2(Vector2(right_x - 18, top + 2), size), _ratio.bind(index, 1)])
 		_register_row(row, index + 1)
+
+
+func _draw_ratio_slider(
+	track: Rect2, percent: int, index: int, selected: bool, knob: Texture2D
+) -> void:
+	_canvas.draw_rect(_screen(track), RULE_DARK)
+	var ratio: float = clampf(float(percent) / 100.0, 0.0, 1.0)
+	var fill: Rect2 = Rect2(track.position, Vector2(track.size.x * ratio, track.size.y))
+	if fill.size.x > 0.0:
+		_canvas.draw_rect(_screen(fill), STATION_COLORS[index])
+	_canvas.draw_rect(_screen(track), BRASS if selected else BRASS_LO, false, maxf(1.0, 2.0 * _k))
+	var knob_x: float = track.position.x + track.size.x * ratio
+	var center: Vector2 = Vector2(knob_x, track.get_center().y)
+	if knob != null:
+		_canvas.draw_texture_rect(
+			knob, _screen(Rect2(center - Vector2(14, 14), Vector2(28, 28))), false
+		)
+	else:
+		_canvas.draw_circle(_point(center), 10.0 * _k, GOLD_TOP)
+		_canvas.draw_arc(_point(center), 10.0 * _k, 0, TAU, 24, DARK, maxf(1.0, 2.0 * _k), true)
 
 
 ## 卡片：number.field 框，标题行（40 图标加 20 号金色粗体）、标题下分隔线；返回内容区。

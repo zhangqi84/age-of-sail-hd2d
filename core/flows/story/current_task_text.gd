@@ -26,12 +26,14 @@ static func kind(mode: int) -> TextRef:
 
 
 ## 情报“当前委托”整页：种类一行，下面逐行写目标、目的港、期限与线索。
-static func summary(ctx: FlowContext) -> TextRef:
+static func summary(ctx: FlowContext, with_heading: bool = true) -> TextRef:
 	var task: Dictionary = TaskRules.current(ctx.state)
 	var mode: int = task["mode"]
 	if mode == 0:
 		return TextRef.ui("task.current.none")
-	var text: TextRef = TextRef.ui("task.current.kind", [kind(mode)])
+	var text: TextRef = (
+		TextRef.ui("task.current.kind", [kind(mode)]) if with_heading else kind(mode)
+	)
 	for row: Array in rows(ctx, task):
 		var line: TextRef = TextRef.ui("task.current.row", [row[0], row[1]])
 		text = TextRef.ui("task.current.join", [text, line])
@@ -148,6 +150,12 @@ static func _target(ctx: FlowContext, task: Dictionary) -> Array:
 
 
 static func _destination(ctx: FlowContext, task: Dictionary) -> TextRef:
+	var stop: Dictionary = TaskGoal.next_stop(ctx, task)
+	var back: TextRef = TaskGoal.return_place(ctx, task, stop)
+	if back != null:
+		return back
+	if task["mode"] in [5, 12] and stop.is_empty():
+		return null
 	if task.has("port"):
 		var port: int = task["port"]
 		return _port(ctx, port)

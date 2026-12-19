@@ -4,6 +4,8 @@
 class_name EndingCareerCard
 extends RefCounted
 
+signal chosen(action: StringName)
+
 ## 1920 设计值：卡片外框（定稿帧 240..1680 × 235..870）、头像边长、两栏间距、行高、钮大小。
 const RECT: Rect2 = Rect2(240, 235, 1440, 635)
 const FACE: float = 216.0
@@ -19,6 +21,7 @@ const BODY_SIZE: int = 26
 ## 搭出来的部件：panel 整张卡，back 回到标题钮，texts 卡上依次出现的文字（快照与测试用）。
 var panel: PanelContainer
 var back: Button
+var load_latest: Button
 var texts: Array[String] = []
 
 
@@ -33,7 +36,7 @@ func build(
 	var stack: VBoxContainer = VBoxContainer.new()
 	stack.add_theme_constant_override(&"separation", roundi(12 * k))
 	panel.add_child(stack)
-	var title: String = _text(labels, TextRef.ui("ending.card.title"))
+	var title: String = _value(labels, card.get("title", TextRef.ui("ending.card.title")))
 	texts.append(title)
 	var heading: PanelContainer = HdWidgets.title(stack, art, title, k)
 	heading.name = "CardTitle"
@@ -57,6 +60,10 @@ func build(
 		line.name = "CardDate"
 		line.custom_minimum_size.y = ROW_HEIGHT * k
 		texts.append(line.text)
+	if card.has("reason"):
+		var reason: String = _value(labels, card["reason"])
+		HdWidgets.line(right, reason, BODY_SIZE, Color("821c12"), k, true)
+		texts.append(reason)
 	var rows: Array = card.get("rows", [])
 	for index: int in rows.size():
 		var row: Dictionary = rows[index]
@@ -68,15 +75,35 @@ func build(
 		# 折行要有宽度，否则一字一行把卡片撑高。
 		tail.custom_minimum_size = Vector2(RIGHT_WIDTH * k, ROW_HEIGHT * k)
 		texts.append(closing)
-	var footer: CenterContainer = CenterContainer.new()
+	var footer: HBoxContainer = HBoxContainer.new()
+	footer.alignment = BoxContainer.ALIGNMENT_CENTER
+	footer.add_theme_constant_override(&"separation", roundi(28 * k))
 	stack.add_child(footer)
+	var style: StringName = &"primary"
+	if not str(card.get("load_slot", "")).is_empty():
+		var load_text: String = _text(labels, TextRef.ui("ending.defeat.load"))
+		load_latest = (
+			HdWidgets.button(footer, art, load_text, &"primary", k, BUTTON)
+			if art != null
+			else _plain_button(footer, load_text, k)
+		)
+		load_latest.name = "LoadLatest"
+		UiScale.touch_minimum(load_latest, Vector2(140, 44))
+		style = &"secondary"
+		var summary: String = _value(labels, card.get("summary"))
+		var detail: Label = HdWidgets.line(stack, summary, 22, ParchmentSkin.MUTED, k)
+		detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		texts.append(summary)
 	var label: String = _text(labels, TextRef.ui("ending.card.back"))
 	back = (
-		HdWidgets.button(footer, art, label, &"primary", k, BUTTON)
+		HdWidgets.button(footer, art, label, style, k, BUTTON)
 		if art != null
 		else _plain_button(footer, label, k)
 	)
 	back.name = "BackToTitle"
+	back.pressed.connect(func() -> void: chosen.emit(&"title"))
+	if load_latest != null:
+		load_latest.pressed.connect(func() -> void: chosen.emit(&"load_latest"))
 	UiScale.touch_minimum(back, Vector2(140, 44))
 	return panel
 
@@ -189,3 +216,17 @@ func _text(labels: Callable, ref: TextRef) -> String:
 		var value: String = labels.call(ref)
 		return value
 	return String(ref.id)
+
+
+func handle_action(event: InputEvent) -> bool:
+	if GameInputActions.pressed(event, &"app_cancel"):
+		back.grab_focus()
+	elif GameInputActions.pressed(event, &"app_confirm"):
+		chosen.emit(&"load_latest" if load_latest != null and load_latest.has_focus() else &"title")
+	elif load_latest != null and GameInputActions.pressed(event, &"app_left"):
+		load_latest.grab_focus()
+	elif load_latest != null and GameInputActions.pressed(event, &"app_right"):
+		back.grab_focus()
+	else:
+		return false
+	return true

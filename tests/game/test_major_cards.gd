@@ -261,3 +261,108 @@ func test_real_click_dismisses_major_card() -> void:
 	await RealInput.click(get_tree(), get_viewport(), aside)
 	assert_true(cards.showing.is_empty(), "点卡外也关")
 	assert_false(cards.overlay.visible)
+
+
+## RCW-0275：剧情内 activate_gift 后继续改写耐久与火炮（如巴克斯 80/0 → 100/70），事件结束及展示前均按实船取数；
+## 读档中断时丢弃未出卡的暂存船号，不串档弹出。
+func test_story_ship_card_waits_for_event_and_refreshes_final_stats() -> void:
+	if not ready_to_walk():
+		return
+	var ctx: FlowContext = session.ctx
+	var label: Callable = main.ui.label
+	var feed: MajorFeed = MajorFeed.new()
+	var desc: FleetShip = FleetShip.new()
+	desc.ship_link = "ship"
+	desc.ship_uid = ctx.state.ships[0].uid
+	desc.activity = 1
+	desc.max_durability = 80
+	desc.cannons = 0
+	ctx.state.player_fleet().ships.append(desc)
+	var uid: int = desc.ship_uid
+	assert_true(
+		feed.contents(ctx, label, _event(&"story.event_started", {"entry": "snr3"})).is_empty()
+	)
+	assert_true(
+		(
+			feed
+			. contents(
+				ctx, label, _event(&"fleet.ship_acquired", {"ship_uid": uid, "source": &"story"})
+			)
+			. is_empty()
+		),
+		"剧情事件中途暂存，不提前快照旧 80/0"
+	)
+	desc.max_durability = 100
+	desc.cannons = 70
+	var produced: Array[Dictionary] = feed.contents(
+		ctx, label, _event(&"story.event_finished", {"entry": "snr3", "kind": FlowResult.Kind.OK})
+	)
+	assert_eq(produced.size(), 1, "事件结束出得船卡")
+	var crew: int = ctx.state.ships[0].crew_capacity
+	assert_eq(_join(produced[0]["lines"][0]), "耐久 100  ·  水手上限 %d  ·  火炮 70" % crew)
+	# 展示前再次改船（模拟连续链式事件）时，MajorCards.prepare 刷新到最新值。
+	desc.max_durability = 120
+	desc.cannons = 80
+	var cards: MajorCards = MajorCards.new()
+	cards.time_scale = 0.0
+	cards.pause = func(_v: bool) -> void: pass
+	cards.blocked = func() -> bool: return false
+	cards.prepare = func(card: Dictionary) -> Dictionary: return feed.refresh(ctx, label, card)
+	add_child_autofree(cards)
+	cards.push(produced[0])
+	await wait_process_frames(1)
+	assert_eq(_join(cards.showing["lines"][0]), "耐久 120  ·  水手上限 %d  ·  火炮 80" % crew)
+	# 读档中断事件时清掉暂存，不出旧档得船卡。
+	feed.contents(ctx, label, _event(&"story.event_started", {"entry": "snr3"}))
+	feed.contents(ctx, label, _event(&"fleet.ship_acquired", {"ship_uid": uid, "source": &"story"}))
+	var aborted: Array[Dictionary] = feed.contents(
+		ctx,
+		label,
+		_event(&"story.event_finished", {"entry": "snr3", "kind": FlowResult.Kind.LOAD_REQUESTED})
+	)
+	assert_true(aborted.is_empty(), "读档中断丢弃暂存剧情船")
+	# 剧情 choose 中途直接读档（不发 story.event_finished）：app.loaded / 回标题须重置深度、清空排队并解除暂停。
+	var paused: Array[bool] = [false]
+	var blocked: Array[bool] = [false]
+	cards.pause = func(v: bool) -> void: paused[0] = v
+	cards.blocked = func() -> bool: return blocked[0]
+	cards.clear()
+	blocked[0] = true
+	feed.contents(ctx, label, _event(&"story.event_started", {"entry": "snr3"}))
+	feed.contents(ctx, label, _event(&"fleet.ship_acquired", {"ship_uid": uid, "source": &"story"}))
+	feed.contents(ctx, label, _event(&"app.loaded", {"music": true}))
+	cards.clear()
+	assert_eq(cards.pending(), 0, "读档清空排队旧卡")
+	assert_false(paused[0], "读档不遗留暂停")
+	assert_true(feed.refresh(ctx, label, produced[0]).is_empty(), "旧会话得船卡经 app.loaded 后被代际标记作废")
+	# 深度已归零：新会话一对正常 started/finished 能正常出卡。
+	feed.contents(ctx, label, _event(&"story.event_started", {"entry": "snr3"}))
+	feed.contents(ctx, label, _event(&"fleet.ship_acquired", {"ship_uid": uid, "source": &"story"}))
+	var fresh: Array[Dictionary] = feed.contents(
+		ctx, label, _event(&"story.event_finished", {"entry": "snr3", "kind": FlowResult.Kind.OK})
+	)
+	assert_eq(fresh.size(), 1, "app.loaded 归零深度后新剧情船正常出卡")
+	# 回标题（app.phase_changed -> TITLE）同样归零未闭合深度并清空正在展示的卡与暂停。
+	blocked[0] = false
+	cards.push(fresh[0])
+	await wait_process_frames(1)
+	assert_true(paused[0], "展示期间暂停")
+	feed.contents(ctx, label, _event(&"story.event_started", {"entry": "snr3"}))
+	assert_true(
+		MajorFeed.resets_session(_event(&"app.phase_changed", {"phase": GameFlow.Phase.TITLE}))
+	)
+	feed.contents(ctx, label, _event(&"app.phase_changed", {"phase": GameFlow.Phase.TITLE}))
+	cards.clear()
+	assert_true(cards.showing.is_empty(), "回标题收起旧卡")
+	assert_false(paused[0], "回标题释放暂停")
+	# 船已不在编队（无 FleetShip 描述）时 refresh 保留原卡，不覆写为 0/0。
+	ctx.state.player_fleet().ships.erase(desc)
+	var kept: Dictionary = feed.refresh(ctx, label, fresh[0])
+	assert_true(kept.is_empty(), "回标题代际递增后旧卡作废")
+	var current_card: Dictionary = feed._story_ship(ctx, label, uid)
+	current_card["lines"] = fresh[0]["lines"]
+	assert_eq(
+		_join(feed.refresh(ctx, label, current_card)["lines"][0]),
+		_join(fresh[0]["lines"][0]),
+		"缺少编队描述时保留原卡数值不退化为 0/0"
+	)

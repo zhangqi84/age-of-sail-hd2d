@@ -51,11 +51,13 @@
   "checkpoints": [
     {
       "after": 8,
-      "digest": "a21dfc19d6e0ca35a51d0abf551d6ee78f5416d6a60ef7ae61a8739eac2c39da"
+      "digest": "bffab204aa27d5c359f43356932598ffff14f7a9b759393d8ee891be93225504",
+      "note": "DEC-SEA-STEERING（PR #1905，2026-12-16）重算：自由转舵新增可选航向参数，按契约将 SaveData.RULES_VERSION / SaveMeta.rules_version 由 \"1\" 升为 \"2\"；默认经典八向行为零改动。全部 8 条若昂冻结场景 28 个检查点已将 meta.rules_version 归一回 \"1\" 后逐一校验 SHA-256，与基线 origin/main（17661c4ac）100% 逐字节一致，仅 meta.rules_version 变更导致 state_digest 更新。"
     },
     {
       "after": 11,
-      "digest": "a21dfc19d6e0ca35a51d0abf551d6ee78f5416d6a60ef7ae61a8739eac2c39da"
+      "digest": "bffab204aa27d5c359f43356932598ffff14f7a9b759393d8ee891be93225504",
+      "note": "DEC-SEA-STEERING（PR #1905，2026-12-16）重算：自由转舵新增可选航向参数，按契约将 SaveData.RULES_VERSION / SaveMeta.rules_version 由 \"1\" 升为 \"2\"；默认经典八向行为零改动。全部 8 条若昂冻结场景 28 个检查点已将 meta.rules_version 归一回 \"1\" 后逐一校验 SHA-256，与基线 origin/main（17661c4ac）100% 逐字节一致，仅 meta.rules_version 变更导致 state_digest 更新。"
     }
   ],
   "data_version": "m2-957fb274e074ec9ad5361026"

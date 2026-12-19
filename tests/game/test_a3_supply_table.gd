@@ -179,17 +179,17 @@ func test_checklist_link_answers_link() -> void:
 func test_preset_buttons_on_load_tab_only() -> void:
 	var answer: Array = []
 	var view: SupplyTableView = await _open(_spec(), answer)
-	var water: Button = view.find_child("Preset3", true, false)
-	assert_not_null(water, "淡水补满")
-	assert_not_null(view.find_child("Preset4", true, false), "食物补到同天数")
-	await RealInput.press(self, water)
+	var quick: Button = view.find_child("QuickSupply", true, false)
+	assert_not_null(quick, "一键补给")
+	assert_null(view.find_child("Preset4", true, false), "移除第二个旧预设")
+	await RealInput.press(self, quick)
 	await wait_process_frames(2)
 	var choice: Choice = answer[0]
-	assert_eq(choice.value, SupplyTableSpec.PRESET_WATER)
+	assert_eq(choice.value, SupplyTableSpec.QUICK)
 	assert_true(view.visible, "预设后表留着，规则层随即重问")
 	var dump_answer: Array = []
 	var dump: SupplyTableView = await _open(_spec(true), dump_answer)
-	assert_null(dump.find_child("Preset3", true, false), "卸下页没有预设钮")
+	assert_null(dump.find_child("QuickSupply", true, false), "卸下页没有预设钮")
 
 
 func test_table_stays_under_number_card() -> void:
@@ -407,13 +407,13 @@ func test_mouse_click_dump_tab_toggles() -> void:
 func test_mouse_click_preset_answers_preset() -> void:
 	var answer: Array = []
 	var view: SupplyTableView = await _open(_spec(), answer)
-	var water: Button = view.find_child("Preset3", true, false)
-	assert_true(await RealInput.click_control(get_tree(), water), "点得到“淡水补满”")
+	var quick: Button = view.find_child("QuickSupply", true, false)
+	assert_true(await RealInput.click_control(get_tree(), quick), "点得到“一键补给”")
 	await _until(answer)
 	assert_eq(answer.size(), 1)
 	if answer.size() == 1:
 		var choice: Choice = answer[0]
-		assert_eq(choice.value, SupplyTableSpec.PRESET_WATER)
+		assert_eq(choice.value, SupplyTableSpec.QUICK)
 
 
 # RC-420：按下格子与松开之间来了界面倍率通知（倍率也变了），这次点击照样作答。

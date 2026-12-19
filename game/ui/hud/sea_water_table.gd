@@ -29,10 +29,10 @@ const STEP: float = 36.0
 const FIELD: Vector2 = Vector2(64, 40)
 const AMOUNT_SIZE: int = 24
 ## 选中行：金色选中条加条内左侧小三角（同登陆竖排菜单）。
-const CARET_SIZE: Vector2 = Vector2(14, 20)
+const CARET_SIZE: Vector2 = Vector2(16, 22)
 const CARET_INSET: float = 10.0
-const CARET_FILL: Color = Color8(238, 189, 72)
-const CARET_EDGE: Color = Color8(188, 141, 51)
+const CARET_FILL: Color = Color("ffdf5d")
+const CARET_EDGE: Color = Color("6e3f12")
 ## 禁用的“确认”：木钮整体降到这个不透明度，字同样变淡，一眼看出是灰的而不是糊掉。
 const OFF_ALPHA: float = 0.45
 
@@ -109,7 +109,10 @@ func build(art: ArtResolver, k: float, entries: Array[Dictionary], texts: Dictio
 	for button: Button in [fill_button, confirm_button, back_button]:
 		button.focus_mode = Control.FOCUS_NONE
 	fill_button.pressed.connect(fill)
-	confirm_button.pressed.connect(func() -> void: confirmed.emit())
+	for row: Dictionary in rows:
+		var stepper: HdStepper = row["stepper"]
+		stepper.guard_submit(confirm_button)
+	confirm_button.pressed.connect(_confirm_amounts)
 	back_button.pressed.connect(func() -> void: cancelled.emit())
 	at = 0
 	_foot = 1
@@ -148,6 +151,16 @@ func fill() -> void:
 
 
 func handle_input(event: InputEvent) -> bool:
+	if at < rows.size():
+		var stepper: HdStepper = rows[at]["stepper"]
+		if HdEditableNumber.handle_digit(event, stepper.box):
+			return true
+	if HdEditableNumber.digit_char(event) == "0":
+		return true
+	return _navigation_input(event)
+
+
+func _navigation_input(event: InputEvent) -> bool:
 	if GameInputActions.pressed(event, &"app_up", true):
 		at = posmod(at - 1, rows.size() + 1)
 	elif GameInputActions.pressed(event, &"app_down", true):
@@ -195,6 +208,7 @@ func _add_row(art: ArtResolver, k: float, entry: Dictionary, index: int) -> void
 	_cell(line, str(space), CELL_SIZE, ParchmentSkin.INK, k, false)
 	var stepper: HdStepper = HdStepper.make(art, k, 0, space, 0)
 	stepper.name = "Amount"
+	stepper.box.get_line_edit().focus_entered.connect(_pick.bind(index))
 	stepper.slider.hide()
 	# 加减钮用深色小方钮（与港内配给面板同一套切图），不用圆钮；收成定稿那样紧凑的一组。
 	HdRationRow.square_steps(stepper, art, k)
@@ -295,11 +309,7 @@ static func _compact(stepper: HdStepper, k: float) -> void:
 	box.content_margin_left = 6 * k
 	box.content_margin_right = 6 * k
 	field.add_theme_stylebox_override(&"panel", box)
-	for child: Node in field.get_children():
-		if child is Label:
-			(child as Label).add_theme_font_size_override(
-				&"font_size", TextFit.font_size(AMOUNT_SIZE, k)
-			)
+	stepper._amount.add_theme_font_size_override(&"font_size", TextFit.font_size(AMOUNT_SIZE, k))
 
 
 static func _stepper_width(k: float) -> float:
@@ -324,3 +334,11 @@ static func _cell(
 		label.custom_minimum_size.x = COLUMN * k
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	return label
+
+
+func _confirm_amounts() -> void:
+	for row: Dictionary in rows:
+		var stepper: HdStepper = row["stepper"]
+		if stepper.corrected():
+			return
+	confirmed.emit()

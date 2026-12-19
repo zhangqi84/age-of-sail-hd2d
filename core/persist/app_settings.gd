@@ -2,7 +2,7 @@
 class_name AppSettings
 extends RefCounted
 
-const SETTINGS_VERSION: int = 11
+const SETTINGS_VERSION: int = 13
 const DIRECTORY: String = "user://settings"
 const NAME: String = "settings"
 const RESERVED: Array[String] = ["view_mode", "scale"]
@@ -32,8 +32,9 @@ static func defaults() -> Dictionary:
 		"duel_tutorial_seen": false,
 		# 城市操作说明（用户 2026-11-24）：这台机器看过没有；看过就不再自动出现。
 		"city_guide_seen": false,
-		# 默认跑步（用户 2026-11-24）：关＝键盘、十字键默认走、按住跑；开＝反过来。
-		"city_default_run": false,
+		# 默认跑步（用户 2026-12-15 反馈第 2 批 1-A）：开＝键盘、十字键默认跑、按住走；关＝反过来。
+		"city_default_run": true,
+		"sea_steering": false,
 		# A4 结局演出：这台机器完整看过的结局（EndingFlow.ending_key）；看过的结局跳过确认才给“跳过全部”。
 		"endings_seen": [],
 		"text_speed": 1,
@@ -110,11 +111,14 @@ func _normalize(document: Dictionary) -> Dictionary:
 		result["storm_shake"] = false
 		_warn_once(&"settings.invalid_field")
 	for flag: String in [
-		"hero_intro_seen", "duel_tutorial_seen", "city_guide_seen", "city_default_run"
+		"hero_intro_seen", "duel_tutorial_seen", "city_guide_seen", "sea_steering"
 	]:
 		if not result[flag] is bool:
 			result[flag] = false
 			_warn_once(&"settings.invalid_field")
+	if not result["city_default_run"] is bool:
+		result["city_default_run"] = true
+		_warn_once(&"settings.invalid_field")
 	result["endings_seen"] = _seen_list(result["endings_seen"])
 	if result["quality_tier"] not in [null, "low", "medium", "high"]:
 		result["quality_tier"] = null

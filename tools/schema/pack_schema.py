@@ -32,6 +32,18 @@ PACK_SPEC = {
                 for table in TABLES
             },
         },
+        "shipyards": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": False,
+                "required": ["ship_type_id", "port_id", "panel_model_id"],
+                "properties": {
+                    name: {"type": "integer", "minimum": 0, "maximum": 2147483647}
+                    for name in ("ship_type_id", "port_id", "panel_model_id")
+                },
+            },
+        },
         "files": {
             "type": "array",
             "items": {

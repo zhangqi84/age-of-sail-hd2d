@@ -120,44 +120,52 @@ func test_command_column_clears_status_tags() -> void:
 			var hud: GameHud = GameHud.new()
 			add_child_autofree(hud)
 			hud.set_skin(Theme.new(), ArtResolver.new())
-			hud.set_labels(["情报", "人事", "指令", "航海"] as Array[String], true)
+			hud.set_labels(["情报", "人事", "舰队", "指令", "航海"] as Array[String], true)
 			hud.set_phase(GameFlow.Phase.SEA)
 			hud.set_sea_open(true)
 			await wait_process_frames(2)
 			var k: float = UiScale.factor / 1.5
 			var last: Rect2 = hud.anchor_button.get_global_rect()
-			var limit: float = SeaMenu.fleet_top(safe, k) - SeaMenu.TAG_ROOM * k
+			var limit: float = SeaMenu.fleet_top(safe, k) - PanelFit.MARGIN * k
 			var tag: String = "%dx%d 倍率 %d%%" % [window.x, window.y, percent]
 			print("NK2_FLEET_FLOOR %s column_last=%s limit=%.1f" % [tag, last, limit])
 			assert_true(hud.anchor_button.visible, "%s：指令列展开" % tag)
 			assert_lte(last.end.y, limit + 0.5, "%s：末行不压纸签" % tag)
 			if percent == 100:
-				var plain: Rect2 = hud.sea_menu.row_rect(4, safe, k)
+				var plain: Rect2 = hud.sea_menu.row_rect(5, safe, k)
 				assert_almost_eq(last.size.y, plain.size.y, 0.5, "%s：100%% 行高不变" % tag)
 			hud.queue_free()
 			await wait_process_frames(1)
 
 
-## 纸签伸进面板左边以内（暴风雨＋停船两张）时，下沿退回纸签留位；纸签撤了恢复只让开舰队栏。
-func test_panel_yields_to_wide_status_tags() -> void:
-	get_window().size = Vector2i(1920, 1080)
-	await get_tree().process_frame
-	var viewport: Vector2 = get_viewport().get_visible_rect().size
-	var safe: Rect2 = DisplayLayout.safe_rect(viewport)
-	UiScale.configure(1.0, 150, viewport)
-	var k: float = UiScale.factor / 1.5
-	var saved_right: float = HdFleetBar.tags_right
-	HdFleetBar.tags_right = 1.0e6
-	var host: GameUi = await _open(&"fleet.information", 11)
-	var panel: Rect2 = host._panel.get_global_rect()
-	var limit: float = SeaMenu.fleet_top(safe, k) - SeaMenu.TAG_ROOM * k
-	assert_lte(panel.end.y, limit + 0.5, "宽纸签：下沿让出纸签留位")
-	host.release_for_quit()
-	await wait_process_frames(2)
-	HdFleetBar.tags_right = -INF
-	host = await _open(&"fleet.information", 11)
-	var plain: Rect2 = host._panel.get_global_rect()
-	assert_gt(plain.end.y, limit + 0.5, "没有纸签：下沿只让开舰队栏，比让位时低")
-	host.release_for_quit()
-	await wait_process_frames(2)
-	HdFleetBar.tags_right = saved_right
+## 展开时按实高让位，连同详情内的两枚纸签。
+func test_command_column_clears_real_double_status_tags_at_150() -> void:
+	for window: Vector2i in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
+		for order: String in ["tags_then_open", "open_then_tags"]:
+			get_window().size = window
+			await get_tree().process_frame
+			var viewport: Vector2 = get_viewport().get_visible_rect().size
+			UiScale.configure(1.0, 150, viewport)
+			var hud: GameHud = GameHud.new()
+			add_child_autofree(hud)
+			hud.set_skin(Theme.new(), ArtResolver.new())
+			hud.set_labels(["情报", "人事", "舰队", "指令", "航海"] as Array[String], true)
+			hud.set_phase(GameFlow.Phase.SEA)
+			hud.fleet_bar.set_collapsed(false)
+			if order == "tags_then_open":
+				hud.fleet_bar.set_tags([["暴风雨", true], ["停船", false]])
+				await wait_process_frames(2)
+				hud.set_sea_open(true)
+			else:
+				hud.set_sea_open(true)
+				await wait_process_frames(2)
+				hud.fleet_bar.set_tags([["暴风雨", true], ["停船", false]])
+			await wait_process_frames(2)
+			var last: Rect2 = hud.anchor_button.get_global_rect()
+			assert_lt(
+				last.end.y,
+				hud.fleet_bar.global_position.y - 1.0,
+				"%s 150%% %s：末行严格在真实双纸签上沿之上" % [window, order]
+			)
+			hud.queue_free()
+			await wait_process_frames(1)

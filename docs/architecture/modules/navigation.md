@@ -31,6 +31,7 @@ REQ-M05-NAV、REQ-M05-SEAMS（海上侧）；MOD-05:EFFECTIVE:R04–R05；MOD-04
 class_name VoyageService extends RefCounted
 func run_voyage(ctx: FlowContext, from_port: int) -> VoyageEnd
 func get_player_position() -> Vector2i
+func move(course: Vector2i = Vector2i.ZERO) -> bool
 func get_panel_speed() -> int
 func is_at_sea() -> bool
 
@@ -41,6 +42,10 @@ var port_id: int
 var site_id: int
 var flow_result: FlowResult
 ```
+
+### 手动自由转舵（#1904，DEC-SEA-STEERING）
+
+仅手动移动指令可指定 `SeaCommand.course`。零向量和自动导航走原八向路径。非零时输入层以主轴绝对值 1024 表示弧段中点的朝向，`value` 仍为步末最接近的八向，用于风速表与存档。`MoveRules.step` 取主轴原航速，次轴按比例用整数四舍五入，叠加海流后交原有 `attempt`，受阻后仍按原顺序尝试相邻方向。角度与弧线插值在表现层完成。规则版本 2 兼容读取版本 1，未增加航海存档字段。
 
 ### M3-F NV-3 自动航行（CONTRACT 12）
 

@@ -26,6 +26,10 @@ static func low_health_loss(health: int, crew: int) -> int:
 	return mini(IntOps.u16(crew), IntOps.u16(IntOps.div_trunc(product, 100) + 1))
 
 
+static func daily_use(crew: int, ration: int, on_land: bool) -> int:
+	return IntOps.div_trunc(IntOps.u16(crew * ration), 200 if on_land else 100) + 1
+
+
 ## 返回是否进入全舰无资源分支；两遍资源必须顺序调用，读取前遍已改人数。
 static func consume_resource(
 	state: GameState, resource: StringName, ration: int, on_land: bool
@@ -57,9 +61,7 @@ static func consume_resource(
 				receiver.crew -= low_health_loss(receiver_inventory.crew_health, receiver.crew)
 			missing = true
 			continue
-		var consumption: int = mini(
-			stock, IntOps.div_trunc(IntOps.u16(receiver.crew * ration), 200 if on_land else 100) + 1
-		)
+		var consumption: int = mini(stock, daily_use(receiver.crew, ration, on_land))
 		donor.set(resource, stock - consumption)
 		var captain: Person = state.person(donor.captain_id)
 		if captain == null:
@@ -82,7 +84,7 @@ static func days_left(state: GameState, resource: StringName, ration: int, on_la
 		var inventory: ShipInventory = ShipRules.inventory(state, desc.ship_uid)
 		var amount: int = inventory.get(resource)
 		stock += amount
-		daily += IntOps.div_trunc(IntOps.u16(desc.crew * ration), 200 if on_land else 100) + 1
+		daily += daily_use(desc.crew, ration, on_land)
 	if daily <= 0:
 		return 0
 	return IntOps.div_trunc(stock, daily)

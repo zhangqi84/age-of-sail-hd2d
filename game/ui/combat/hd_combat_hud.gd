@@ -230,9 +230,13 @@ func _input(event: InputEvent) -> void:
 			_emit(&"pick", 0)
 	elif GameInputActions.pressed(event, &"app_confirm", true):
 		for button: Button in buttons:
-			if button.has_focus() and not button.disabled:
+			if not button.has_focus():
+				continue
+			if button.disabled:
+				DisabledHint.refuse(button)
+			else:
 				button.pressed.emit()
-				return
+			return
 	else:
 		var delta: int = 0
 		if (
@@ -256,7 +260,7 @@ func _move_focus(delta: int) -> void:
 			focused = index
 	for offset: int in range(1, buttons.size() + 1):
 		var next: int = posmod(focused + offset * delta, buttons.size())
-		if not buttons[next].disabled:
+		if not buttons[next].disabled or buttons[next].has_meta(&"lock_hint"):
 			buttons[next].grab_focus()
 			return
 

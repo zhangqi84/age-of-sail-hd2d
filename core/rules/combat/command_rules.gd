@@ -38,7 +38,43 @@ static func options(
 				enabled[index]
 			)
 		)
+	if not enabled[7]:
+		result[7].hint = retreat_hint(battle.map, unit.position)
 	return result
+
+
+## 只看地形，给出六边形直线距离，不承诺有等长航线。
+static func retreat_hint(map: BattleMap, here: Vector2i) -> Array[TextRef]:
+	var nearest: int = BattleMap.WIDTH + BattleMap.HEIGHT
+	var direction: TextRef
+	var closed: TextRef
+	# 罗盘从正北起顺时针每 45° 一格，复用航海仪表的方向译名。
+	for side: int in [0, 2, 4, 6]:
+		var label: TextRef = TextRef.ui("sea.gauge.dir_%d" % side)
+		var horizontal: bool = side in [0, 4]
+		var open: bool = false
+		for i: int in BattleMap.WIDTH if horizontal else BattleMap.HEIGHT:
+			var cell: Vector2i = Vector2i(i, 0 if side == 0 else BattleMap.HEIGHT - 1)
+			if not horizontal:
+				cell = Vector2i(0 if side == 6 else BattleMap.WIDTH - 1, i)
+			if map.tiles[AiScores.index(cell)] & 0x80:
+				continue
+			open = true
+			var distance: int = CombatGeometry.distance(here, cell)
+			if distance < nearest:
+				nearest = distance
+				direction = label
+		if not open:
+			closed = label if closed == null else TextRef.ui("harbor.ship_list", [closed, label])
+	var reason: TextRef = TextRef.ui("battle.retreat.need_edge")
+	if direction == null:
+		return [reason, TextRef.ui("battle.retreat.closed")]
+	var key: String = "battle.retreat.nearest"
+	var args: Array = [direction, nearest]
+	if closed != null:
+		key += "_closed"
+		args.append(closed)
+	return [reason, TextRef.ui(key, args)]
 
 
 static func signal_toggle(head: BattleUnit, index: int) -> void:

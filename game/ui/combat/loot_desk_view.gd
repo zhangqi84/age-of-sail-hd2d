@@ -36,7 +36,7 @@ var _spec: LootDeskSpec
 var _art: ArtResolver
 var _k: float = 1.0
 var _board: Control
-var _amount: Label
+var _amount: SpinBox
 var _slider: HSlider
 var _load: Button
 var _pool_rows: Array[Button] = []
@@ -74,6 +74,16 @@ func spec() -> LootDeskSpec:
 func handle_input(event: InputEvent) -> bool:
 	if _spec == null or not visible:
 		return false
+	if _spec.ask == null and _spec.stage == &"cargo":
+		if (
+			HdEditableNumber.handle_digit(event, _amount)
+			or HdEditableNumber.digit_char(event) == "0"
+		):
+			return true
+	return _navigation_input(event)
+
+
+func _navigation_input(event: InputEvent) -> bool:
 	if _spec.ask != null:
 		if event is InputEventMouseButton or not GameInputActions.pressed(event, &"app_confirm"):
 			return false
@@ -108,6 +118,11 @@ func _cargo_input(event: InputEvent) -> bool:
 
 func _answer(value: int) -> void:
 	if not visible or host == null:
+		return
+	if (
+		value == LootDeskSpec.LOAD
+		and HdEditableNumber.consume_or_commit(_amount, _slider, _preview_quantity)
+	):
 		return
 	if value == LootDeskSpec.LOAD and (_spec.quantity == 0 or _spec.row() == null):
 		return
@@ -179,6 +194,10 @@ func _default_quantity() -> int:
 
 
 func _set_quantity(value: int) -> void:
+	HdEditableNumber.adjust(_amount, value, _preview_quantity)
+
+
+func _preview_quantity(value: int) -> void:
 	var span: Vector2i = _bounds()
 	_spec.quantity = clampi(value, span.x, span.y)
 	_refresh_amount()
@@ -216,7 +235,12 @@ func _rebuild() -> void:
 
 func _build_summary() -> void:
 	var body: VBoxContainer = _card("combat.loot.summary")
-	_line(body, _ui("combat.loot.gold", [_spec.money]), 34, ParchmentSkin.INK, true, 1)
+	var reward: String = (
+		_ui("combat.loot.gold", [_spec.money])
+		if _spec.prize == null
+		else _ui("combat.loot.reward", [_spec.money, _spec.prize])
+	)
+	_line(body, reward, 34, ParchmentSkin.INK, true, 1).name = "LootReward"
 	_line(
 		body, _ui("combat.loot.capturable", [_spec.targets.size()]), 32, ParchmentSkin.INK, false, 1
 	)
@@ -251,7 +275,12 @@ func _build_summary() -> void:
 
 
 func _build_result() -> void:
-	var body: VBoxContainer = _card("combat.loot.result")
+	var card: VBoxContainer = _card("combat.loot.result")
+	# 多艘俘船和长姓名需要换行；固定继续按钮，明细可滚动。
+	var body: VBoxContainer = card if _spec.capture_notes.is_empty() else _scrolled(card, 720)
+	for note: TextRef in _spec.capture_notes:
+		var label: Label = _line(body, host.label(note), 28, ParchmentSkin.INK, true)
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var none: String = _ui("combat.loot.none")
 	_section(body, "combat.loot.captured")
 	var captured: VBoxContainer = _boxed(body, "ResultCaptured")
@@ -286,7 +315,7 @@ func _build_result() -> void:
 	for line: LootDeskRow in _spec.discarded:
 		var text: String = _ui("combat.loot.amount", [host.label(line.name), line.amount])
 		_icon_line(dropped, _goods_icon(line), text, ParchmentSkin.MUTED)
-	var go: Button = _button(body, "combat.loot.continue", "primary", 34, Vector2(360, 72))
+	var go: Button = _button(card, "combat.loot.continue", "primary", 34, Vector2(360, 72))
 	go.name = "LootContinue"
 	go.pressed.connect(_answer.bind(LootDeskSpec.NEXT))
 
@@ -411,8 +440,6 @@ func _build_pool(columns: HBoxContainer, capturing: bool) -> void:
 		var row: Button = _goods_line(line, index, not capturing and index == _spec.selected)
 		row.disabled = capturing
 		_pool_rows.append(row)
-		if not capturing and _spec.ask == null:
-			MenuFocus.follow_pointer(row, func() -> bool: return host.active, _pick.bind(index))
 		row.pressed.connect(_pick.bind(index))
 		rows.add_child(row)
 
@@ -437,7 +464,12 @@ func _build_middle(columns: HBoxContainer, capturing: bool) -> void:
 	field.add_theme_stylebox_override(&"panel", ParchmentSkin.box(_art, "field"))
 	field.custom_minimum_size = Vector2(80, 56) * _k
 	steps.add_child(field)
-	_amount = _line(field, "", 34, ParchmentSkin.INK, true, 1)
+	var limits_now: Vector2i = _bounds()
+	_amount = HdEditableNumber.field(
+		limits_now.x, limits_now.y, _spec.quantity, TextFit.font_size(30, _k), _preview_quantity
+	)
+	_amount.editable = not capturing and limits_now.x < limits_now.y
+	field.add_child(_amount)
 	var plus: Button = _button(steps, "", "big", 30, Vector2(56, 56))
 	plus.text = "+"
 	plus.pressed.connect(func() -> void: _set_quantity(_spec.quantity + 1))
@@ -471,6 +503,7 @@ func _build_middle(columns: HBoxContainer, capturing: bool) -> void:
 	_line(limits, _ui("combat.loot.max", [span.y]), 22, ParchmentSkin.MUTED, false, 2)
 	_load = _button(middle, "combat.loot.load", "step", 28, Vector2(170, 60))
 	_load.name = "LootLoad"
+	HdEditableNumber.bind_submit(_amount, _slider, _preview_quantity, [_load])
 	_load.pressed.connect(_answer.bind(LootDeskSpec.LOAD))
 	for control: Control in [minus, plus, _load]:
 		(control as Button).disabled = capturing
@@ -690,7 +723,7 @@ func _banner() -> void:
 func _refresh_amount() -> void:
 	if not is_instance_valid(_amount):
 		return
-	_amount.text = str(_spec.quantity)
+	_amount.set_value_no_signal(_spec.quantity)
 	if is_instance_valid(_slider):
 		_slider.set_value_no_signal(_spec.quantity)
 	if is_instance_valid(_load):
@@ -740,6 +773,7 @@ func _goods_icon(line: LootDeskRow) -> Texture2D:
 func _row_button(height: float, selected: bool) -> Button:
 	var row: Button = Button.new()
 	row.focus_mode = Control.FOCUS_NONE
+	row.mouse_filter = Control.MOUSE_FILTER_PASS
 	row.custom_minimum_size.y = height * _k
 	_style_row(row, selected)
 	row.draw.connect(

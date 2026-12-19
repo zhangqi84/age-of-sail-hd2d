@@ -174,7 +174,7 @@ func _choose_retreat(view: Hd2dBattleView, hud: HdBattleHud, unit: BattleUnit) -
 	assert_true(done[0], "撤退指令交回流程")
 
 
-func _combat_host() -> CombatViewHost:
+func _combat_host(art: ArtResolver = null) -> CombatViewHost:
 	var battle_session: BattleSession = CombatFixture.session([], fail_test)
 	(battle_session.services.combat as CombatService)._battle = battle_session.battle
 	var session: GameSession = GameSession.new(
@@ -189,7 +189,7 @@ func _combat_host() -> CombatViewHost:
 	var host: CombatViewHost = CombatViewHost.new()
 	host.views = ViewSet.new(true)
 	add_child_autofree(host)
-	host.configure(session, GameInteraction.new(ui, text), ui, null)
+	host.configure(session, GameInteraction.new(ui, text), ui, art)
 	host.speed = 1.0
 	var message: GameEvent = GameEvent.new()
 	message.type = &"combat.started"
@@ -211,3 +211,277 @@ func _click() -> InputEventMouseButton:
 	event.pressed = true
 	event.position = Vector2(960, 540)
 	return event
+
+
+func test_all_edges_keep_ship_and_arrow_clear_of_hud() -> void:
+	var host: CombatViewHost = _combat_host()
+	var view: Hd2dBattleView = host.battle as Hd2dBattleView
+	var hud: HdBattleHud = host.battle_hud
+	var combat: CombatService = host.session.ctx.services.combat
+	var battle: BattleState = combat.get_battle_state()
+	var unit: BattleUnit = _player_unit(combat, battle)
+	await view.drain_events()
+	view._selected_uid = unit.id()
+	assert_lt(hud.retreat.arrow_layer.get_index(), hud.command_panel.get_index())
+	for percent: int in [100, 125, 150]:
+		UiScale.configure(1.0, percent, Vector2(screen))
+		hud.refresh()
+		for x: int in BattleMap.WIDTH:
+			for y: int in BattleMap.HEIGHT:
+				var cell: Vector2i = Vector2i(x, y)
+				if not CombatGeometry.edge(cell):
+					continue
+				unit.position = cell
+				battle.center_player()
+				var window: Rect2i = battle.viewport
+				view.refresh()
+				view.flush_hud()
+				var ship: Vector2 = view.cell_screen_position(cell)
+				var box: Rect2 = Hd2dBattleRetreat.ship_box(view, unit.id())
+				var panels: Array[Rect2] = hud.focus_keepouts()
+				var way: Vector2 = Vector2(Hd2dBattleRetreat.exit_step(cell))
+				hud.retreat.ask(ship, box, [], panels, way, "撤退？", "是", "否")
+				var arrow: PackedVector2Array = hud.retreat._arrow
+				var note: String = "%d %s 船位%s" % [percent, cell, ship]
+				assert_eq(battle.viewport, window)
+				assert_eq(arrow.size(), 2, note)
+				if arrow.size() == 2:
+					var bounds: Rect2 = HdBattleRetreat.arrow_bounds(
+						arrow[0], arrow[1], UiScale.factor / 1.5
+					)
+					assert_true(get_viewport().get_visible_rect().encloses(bounds), note)
+					for panel: Rect2 in panels:
+						assert_false(bounds.intersects(panel), note)
+						assert_false(box.intersects(panel), note)
+				hud.retreat.close_ask()
+	UiScale.configure(1.0, 100, Vector2(screen))
+
+
+func test_short_arrow_stops_before_panel() -> void:
+	var layer: HdBattleRetreat = HdBattleRetreat.new()
+	add_child_autofree(layer)
+	var obstacle: Rect2 = Rect2(1130, 300, 300, 500)
+	layer.ask(Vector2(1000, 500), Rect2(), [], [obstacle], Vector2.RIGHT, "撤退？", "是", "否")
+	assert_eq(layer._arrow.size(), 2)
+	assert_lte(layer._arrow[1].x, obstacle.position.x - 11)
+	layer.close_ask()
+
+
+func test_disabled_retreat_explains_on_real_click_without_answering() -> void:
+	var host: CombatViewHost = _combat_host()
+	var view: Hd2dBattleView = host.battle as Hd2dBattleView
+	var hud: HdBattleHud = host.battle_hud
+	await view.drain_events()
+	view.flush_hud()
+	var state: BattleHudState = BattleHudState.new()
+	var spec: BattleInputSpec = BattleInputSpec.new()
+	spec.id = &"combat.command"
+	for index: int in CommandRules.ACTIONS.size():
+		spec.options.append(MenuOption.make(index, TextRef.ui("common.yes"), index != 7))
+	spec.options[7].hint = CommandRules.retreat_hint(BattleMap.new(), Vector2i(15, 15))
+	state.menu = view._input_menu(spec)
+	hud.show_state(state)
+	var sounds: Array[StringName] = []
+	hud.ui_sound.connect(func(kind: StringName) -> void: sounds.append(kind))
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_true(await RealInput.click_control(get_tree(), hud.buttons[7]))
+	assert_true(hud.locked.visible)
+	assert_true(hud.is_waiting())
+	assert_true(sounds.has(&"reject"))
+	assert_lte(hud.locked.get_global_rect().end.x, hud.command_panel.get_global_rect().position.x)
+
+
+func test_large_pick_keeps_flagship_and_cursor_visible_together() -> void:
+	await _large_pick(null)
+
+
+func test_large_pick_with_ship_models() -> void:
+	await _large_pick(ArtResolver.new(OS.get_environment("NEWKOUKAI2_DATA")))
+
+
+func _large_pick(art: ArtResolver) -> void:
+	var host: CombatViewHost = _combat_host(art)
+	var view: Hd2dBattleView = host.battle as Hd2dBattleView
+	var hud: HdBattleHud = host.battle_hud
+	var combat: CombatService = host.session.ctx.services.combat
+	var battle: BattleState = combat.get_battle_state()
+	var unit: BattleUnit = _player_unit(combat, battle)
+	await view.drain_events()
+	view._selected_uid = unit.id()
+	await use_size(Vector2i(1280, 720))
+	UiScale.configure(1.0, 150, Vector2(screen))
+	hud.refresh()
+	for id: StringName in [&"combat.attack", &"combat.orders.ship"]:
+		for cell: Vector2i in [
+			Vector2i(0, 47), Vector2i(51, 0), Vector2i(51, 23), Vector2i(51, 47)
+		]:
+			unit.position = cell
+			battle.center_player()
+			var center: Vector2i = battle.viewport.get_center()
+			for offset: Vector2i in [Vector2i.LEFT, Vector2i.ZERO]:
+				var spec: MapPickSpec = MapPickSpec.new()
+				spec.id = id
+				var enemy: BattleUnit = battle.sides[1].units[0]
+				enemy.position = center + offset
+				spec.options.append(MenuOption.make(enemy.id(), TextRef.ui("common.yes")))
+				var launch: Callable = func() -> void: await view.pick_on_map(spec)
+				launch.call()
+				await wait_process_frames(2)
+				for target: Vector2i in [cell, center, cell]:
+					view._set_cursor(target)
+					await wait_process_frames(2)
+					var hull: Rect2 = Hd2dBattleRetreat.ship_box(view, unit.id())
+					var cursor: Vector2 = view.cell_screen_position(target)
+					var note: String = "%s %s → %s" % [id, cell, target]
+					assert_true(get_viewport().get_visible_rect().encloses(hull), note)
+					assert_true(get_viewport().get_visible_rect().has_point(cursor), note)
+					if target == enemy.position and id == &"combat.attack":
+						assert_true(hud.target_card.visible)
+					var panels: Array[Rect2] = hud.visible_keepouts()
+					for panel: Rect2 in panels:
+						assert_false(panel.intersects(hull), note + str([panel, hull]))
+						assert_false(panel.has_point(cursor), note + str([panel, cursor]))
+						if target == enemy.position:
+							var aim: Rect2 = Hd2dBattleRetreat.ship_box(view, enemy.id())
+							assert_true(get_viewport().get_visible_rect().encloses(aim), note)
+							assert_false(panel.intersects(aim), note + str([panel, aim]))
+				await BattleInput.key(self, KEY_ESCAPE)
+	host.clear()
+
+
+func _pad(button: JoyButton) -> void:
+	for down: bool in [true, false]:
+		var event: InputEventJoypadButton = InputEventJoypadButton.new()
+		event.button_index = button
+		event.pressed = down
+		Input.parse_input_event(event)
+		await get_tree().process_frame
+
+
+func test_keyboard_and_pad_can_inspect_disabled_retreat_only_with_hint() -> void:
+	var host: CombatViewHost = _combat_host()
+	var view: Hd2dBattleView = host.battle as Hd2dBattleView
+	var hud: HdBattleHud = host.battle_hud
+	await view.drain_events()
+	view.flush_hud()
+	var state: BattleHudState = BattleHudState.new()
+	var spec: BattleInputSpec = BattleInputSpec.new()
+	spec.id = &"combat.command"
+	for index: int in CommandRules.ACTIONS.size():
+		spec.options.append(MenuOption.make(index, TextRef.ui("common.yes"), index < 6))
+	spec.options[7].hint = CommandRules.retreat_hint(BattleMap.new(), Vector2i(15, 15))
+	state.menu = view._input_menu(spec)
+	var sounds: Array[StringName] = []
+	hud.ui_sound.connect(func(kind: StringName) -> void: sounds.append(kind))
+	for pad: bool in [false, true]:
+		hud.show_state(state)
+		await wait_process_frames(2)
+		hud.buttons[5].grab_focus()
+		if pad:
+			await _pad(JOY_BUTTON_DPAD_DOWN)
+		else:
+			await BattleInput.key(self, KEY_DOWN)
+		assert_true(hud.buttons[7].has_focus())
+		assert_true(hud.locked.visible)
+		if not hud.buttons[7].has_focus():
+			continue
+		sounds.clear()
+		if pad:
+			await _pad(JOY_BUTTON_A)
+		else:
+			await BattleInput.key(self, KEY_ENTER)
+		assert_true(hud.is_waiting())
+		assert_true(sounds.has(&"reject"))
+		if pad:
+			await _pad(JOY_BUTTON_DPAD_UP)
+		else:
+			await BattleInput.key(self, KEY_UP)
+		assert_true(hud.buttons[5].has_focus())
+		assert_false(hud.locked.visible)
+	host.clear()
+
+
+## 只发按下和松开，不能让点击助手多发一次移动，掩盖悬停后的镜头位移。
+func _stationary_click(point: Vector2) -> void:
+	for down: bool in [true, false]:
+		var event: InputEventMouseButton = InputEventMouseButton.new()
+		event.position = point
+		event.global_position = point
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
+		event.pressed = down
+		get_viewport().push_input(event)
+		await get_tree().process_frame
+
+
+func test_attack_hover_stays_under_pointer_and_card_clears_both_ships() -> void:
+	var host: CombatViewHost = _combat_host(ArtResolver.new(OS.get_environment("NEWKOUKAI2_DATA")))
+	var view: Hd2dBattleView = host.battle as Hd2dBattleView
+	var hud: HdBattleHud = host.battle_hud
+	var combat: CombatService = host.session.ctx.services.combat
+	var battle: BattleState = combat.get_battle_state()
+	var unit: BattleUnit = _player_unit(combat, battle)
+	var enemy: BattleUnit = battle.sides[1].units[0]
+	await view.drain_events()
+	view._selected_uid = unit.id()
+	unit.position = Vector2i(51, 47)
+	unit.direction = 0
+	battle.center_player()
+	for window: Vector2i in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
+		await use_size(window)
+		for percent: int in [100, 125, 150]:
+			UiScale.configure(1.0, percent, Vector2(screen))
+			hud.refresh()
+			for cell: Vector2i in [Vector2i(51, 46), Vector2i(50, 47), Vector2i(49, 47)]:
+				enemy.position = cell
+				var note: String = str([window, percent, cell])
+				assert_true(AiRules.can_attack(unit, enemy), note)
+				var spec: MapPickSpec = MapPickSpec.new()
+				spec.id = &"combat.attack"
+				spec.options.append(
+					MenuOption.make(enemy.id(), TextRef.ui("combat.ship", [enemy.ship_uid]))
+				)
+				var results: Array[Choice] = []
+				var launch: Callable = func() -> void: results.append(await view.pick_on_map(spec))
+				launch.call()
+				await wait_process_frames(6)
+				var mouse: Vector2 = view.cell_screen_position(cell)
+				await move(mouse)
+				await wait_process_frames(6)
+				assert_eq(view._cursor, cell, note)
+				assert_true(hud.target_card.visible, note)
+				var card: Rect2 = hud.target_card.get_global_rect()
+				assert_true(get_viewport().get_visible_rect().encloses(card), note)
+				for panel: Control in [
+					hud.top_bar, hud.own_panel, hud.command_panel, hud.hint_strip
+				]:
+					assert_false(
+						card.intersects(panel.get_global_rect()),
+						note + str([card, panel.get_global_rect()])
+					)
+				for ship: BattleUnit in [unit, enemy]:
+					var hull: Rect2 = Hd2dBattleRetreat.ship_box(view, ship.id())
+					assert_false(card.intersects(hull), note + str([card, hull]))
+					assert_false(hud.hint_strip.get_global_rect().intersects(hull), note)
+				for panel: Control in [hud.target_card, hud.hint_strip, hud.own_panel]:
+					await RealInput.click(
+						get_tree(), get_viewport(), panel.get_global_rect().get_center()
+					)
+					assert_eq(view._cursor, cell, note)
+					assert_true(results.is_empty(), note)
+					assert_true(view._targets.reason.is_empty(), note)
+				await move(view.cell_screen_position(unit.position))
+				assert_eq(view._cursor, unit.position, note)
+				assert_false(hud.target_card.visible, note)
+				await move(mouse)
+				await wait_process_frames(6)
+				assert_eq(view.pick_cell(mouse), cell, note)
+				assert_eq(view.cell_screen_position(cell), mouse, note)
+				await _stationary_click(mouse)
+				assert_eq(results.size(), 1, note)
+				if results.is_empty():
+					await BattleInput.key(self, KEY_ESCAPE)
+				else:
+					assert_eq(results[0].value, enemy.id(), note)
+	host.clear()

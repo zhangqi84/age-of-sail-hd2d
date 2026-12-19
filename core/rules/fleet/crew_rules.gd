@@ -64,6 +64,51 @@ static func adjust_ratio(inventory: ShipInventory, selected: int, direction: int
 	return true
 
 
+## 沿用原版 adjust_ratio 的次序（增时先扣下一组、不够再扣第三组；减时补给下一组），一次设到目标百分比。
+static func preview_set_ratio(values: Array[int], selected: int, target: int) -> Array[int]:
+	var result: Array[int] = values.duplicate()
+	if (
+		result.size() != 3
+		or selected not in [0, 1, 2]
+		or result.min() < 0
+		or result.max() > 100
+		or result[0] + result[1] + result[2] != 100
+	):
+		return result
+	var clamped: int = clampi(target, 0, 100)
+	var delta: int = clamped - result[selected]
+	if delta == 0:
+		return result
+	var second: int = (selected + 1) % 3
+	var third: int = (selected + 2) % 3
+	if delta > 0:
+		var take_second: int = mini(delta, result[second])
+		var take_third: int = delta - take_second
+		result[selected] += delta
+		result[second] -= take_second
+		result[third] -= take_third
+	else:
+		var give: int = -delta
+		result[selected] -= give
+		result[second] += give
+	return result
+
+
+static func set_ratio(inventory: ShipInventory, selected: int, target: int) -> bool:
+	if selected not in [0, 1, 2]:
+		return false
+	var values: Array[int] = ratios(inventory)
+	if values.min() < 0 or values.max() > 100:
+		Diagnostics.warn(&"fleet.invalid_crew_ratio")
+		return false
+	var next: Array[int] = preview_set_ratio(values, selected, target)
+	if next == values:
+		return false
+	inventory.sailing_crew_percent = next[0]
+	inventory.secondary_crew_percent = next[1]
+	return true
+
+
 static func distribution(crew: int, inventory: ShipInventory) -> Array[int]:
 	return split(crew, inventory.sailing_crew_percent, inventory.secondary_crew_percent)
 

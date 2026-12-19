@@ -26,7 +26,7 @@ var _art: ArtResolver
 
 
 func _init() -> void:
-	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	mouse_filter = Control.MOUSE_FILTER_STOP
 	var column: VBoxContainer = VBoxContainer.new()
 	add_child(column)
 	var top: HBoxContainer = HBoxContainer.new()
@@ -168,3 +168,45 @@ func show_target(unit: CombatHudUnit, face: Texture2D, action: int, label: Calla
 		bars[index].set_value(values[index].x, values[index].y)
 	action_label.text = label.call(TextRef.ui(ACTION_KEYS[action]))
 	action_icon.texture = UiSkinHd.icon(_art, ICON_KEYS[action]) if _art != null else null
+
+
+## 遮挡面积在边缘相接处取得最小值。先试常规位，再从右向左、从上到下找安全空隙。
+func place_clear(safe: Rect2, obstacles: Array[Rect2], gap: float) -> bool:
+	var origin: Vector2 = global_position
+	var current: Rect2 = get_global_rect()
+	if safe.encloses(current) and _overlap(current, obstacles) == 0.0:
+		return true
+	var limit: Vector2 = safe.end - size
+	var xs: Array[float] = [origin.x, safe.position.x, limit.x]
+	var ys: Array[float] = [origin.y, safe.position.y, limit.y]
+	for box: Rect2 in obstacles:
+		xs.append(box.position.x - size.x - gap)
+		xs.append(box.end.x + gap)
+		ys.append(box.position.y - size.y - gap)
+		ys.append(box.end.y + gap)
+	xs.sort()
+	xs.reverse()
+	ys.sort()
+	var best: float = INF
+	var chosen: Vector2 = origin
+	for x: float in xs:
+		for y: float in ys:
+			var candidate: Rect2 = Rect2(Vector2(x, y), size)
+			if not safe.encloses(candidate):
+				continue
+			var score: float = _overlap(candidate, obstacles)
+			if score == 0.0:
+				global_position = candidate.position
+				return true
+			if score < best:
+				best = score
+				chosen = candidate.position
+	global_position = chosen
+	return false
+
+
+static func _overlap(candidate: Rect2, obstacles: Array[Rect2]) -> float:
+	var area: float = 0.0
+	for box: Rect2 in obstacles:
+		area += candidate.intersection(box).get_area()
+	return area

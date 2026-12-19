@@ -6,6 +6,19 @@
 extends GutTest
 
 const HD2D_SEA: PackedScene = preload("res://game/scenes/hd2d/sea.tscn")
+var _saved_size: Vector2i = Vector2i.ZERO
+
+
+func before_each() -> void:
+	_saved_size = get_window().size
+	get_window().size = Vector2i(1280, 720)
+	await get_tree().process_frame
+
+
+func after_each() -> void:
+	if _saved_size.x > 0 and _saved_size.y > 0:
+		get_window().size = _saved_size
+		await get_tree().process_frame
 
 
 func _view() -> Hd2dSeaView:
@@ -81,7 +94,13 @@ func test_click_sea_opens_destination_and_selects_cell() -> void:
 	wait.call()
 	await get_tree().process_frame
 	var cell: Vector2i = Vector2i(5, 4)
-	view._target(view.cell_screen_position(cell))
+	var hud := GameHud.new()
+	add_child_autofree(hud)
+	hud.set_phase(GameFlow.Phase.SEA)
+	hud._bind_sea(view)
+	hud.fleet_bar.set_collapsed(false)
+	await RealInput.click(get_tree(), get_viewport(), view.cell_screen_position(cell))
+	assert_true(hud.fleet_bar.collapsed, "同一次点海收起详情并发出航行目标")
 	assert_eq(probe.size(), 1)
 	assert_eq(probe[0].action, &"destination", "点海面进任意点航行")
 	var spec: MapPickSpec = MapPickSpec.new()
@@ -168,4 +187,108 @@ func test_idle_tick_during_preferences_pause_is_not_lost() -> void:
 	await get_tree().process_frame
 	view.controls.submit(&"menu", 0)
 	assert_eq(probe.size(), 2, "点击、按键照常交出命令")
+	view.leave()
+
+
+## SUS-010/012：用真实战斗与单挑叠层覆盖海面，输入既不传给下层，也不在下一次等待时重放。
+func test_battle_and_duel_shield_sea_and_preserve_autopilot() -> void:
+	var view: Hd2dSeaView = _view()
+	view.idle_steps = false
+	var controls: TravelInput = view.controls
+	var fleet: Fleet = view.session.ctx.state.player_fleet()
+	var route: Vector2i = Vector2i(17, 18)
+	fleet.target_x = route.x
+	fleet.target_y = route.y
+	view.session.ctx.state.voyage.auto_navigation = true
+	var point: Vector2 = Vector2(640, 438)
+	await RealInput.click(get_tree(), get_viewport(), point)
+	assert_eq(controls._queued_target, point, "前提：等待门关着时海面点击会排队")
+	controls.queue_command(&"fleet_command", 7)
+	controls.hold_direction(3, true)
+	# 另放一个未暂停的探针，单独验证上层确实消费了指针事件。
+	var probe: TravelInput = TravelInput.new()
+	probe.sea = true
+	add_child_autofree(probe)
+	var battle: Hd2dBattleView = Hd2dBattleView.new()
+	add_child_autofree(battle)
+	await wait_process_frames(2)
+	assert_true(view._covered and controls.paused)
+	assert_false(controls.command_pending)
+	assert_false(controls._queued_command)
+	assert_eq(controls._queued_value, 0)
+	assert_eq(controls.held, -1)
+	view.set_input_paused(true)
+	view.set_input_paused(false)
+	assert_true(controls.paused, "关闭偏好不解除海战暂停")
+	await _covered_clicks(point, controls, probe)
+	var duel: Hd2dDuelView = Hd2dDuelView.new()
+	add_child_autofree(duel)
+	await _covered_clicks(point, controls, probe)
+	duel.hide_view()
+	await wait_process_frames(2)
+	assert_true(controls.paused, "接舷单挑结束后仍有海战")
+	view.set_input_paused(true)
+	battle.hide_view()
+	await wait_process_frames(2)
+	assert_false(view._covered)
+	assert_true(controls.paused, "海战结束不解除偏好暂停")
+	view.set_input_paused(false)
+	assert_false(controls.paused)
+	var answers: Array[SeaCommand] = []
+	var ask: Callable = func() -> void: answers.append(await view.request_input())
+	ask.call()
+	var release: InputEventScreenTouch = InputEventScreenTouch.new()
+	release.position = point
+	get_viewport().push_input(release, true)
+	await wait_process_frames(3)
+	assert_true(answers.is_empty(), "恢复海面不交新目标或多余航步")
+	assert_true(controls.waiting)
+	assert_true(view.session.ctx.state.voyage.auto_navigation)
+	assert_eq(Vector2i(fleet.target_x, fleet.target_y), route)
+	view.leave()
+	assert_true(controls.paused)
+	await RealInput.click(get_tree(), get_viewport(), point)
+	assert_false(controls.command_pending, "离开后残留节点不再排队")
+	view.enter(view.session.ctx.state)
+	assert_false(controls.paused)
+	view.leave()
+
+
+func _covered_clicks(point: Vector2, controls: TravelInput, probe: TravelInput) -> void:
+	for button: MouseButton in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_WHEEL_UP]:
+		await RealInput.click(get_tree(), get_viewport(), point, button)
+	for down: bool in [true, false]:
+		var touch: InputEventScreenTouch = InputEventScreenTouch.new()
+		touch.pressed = down
+		touch.position = point
+		get_viewport().push_input(touch, true)
+	assert_true(controls.paused)
+	assert_eq(controls._queued_target, TravelInput.NO_TARGET)
+	assert_false(controls.command_pending)
+	assert_false(probe.command_pending, "战斗空白处的鼠标和触屏输入都已消费")
+
+
+## SUS-012：逃跑／投降可以从准备直接到结束；没有战场叠层也必须丢弃旧输入并恢复等待。
+func test_preparing_without_battle_discards_queue_and_resumes() -> void:
+	var view: Hd2dSeaView = _view()
+	view.idle_steps = false
+	var point: Vector2 = Vector2(640, 438)
+	await RealInput.click(get_tree(), get_viewport(), point)
+	view.controls.queue_command(&"fleet_command", 7)
+	view._queued_pick = Vector2i(9, 12)
+	assert_true(view.controls.command_pending)
+	var event: GameEvent = GameEvent.new()
+	event.type = &"combat.preparing"
+	view.on_event(event)
+	assert_true(view.controls.paused)
+	assert_false(view.controls.command_pending)
+	await RealInput.click(get_tree(), get_viewport(), point)
+	assert_false(view.controls.command_pending)
+	event.type = &"combat.ended"
+	view.on_event(event)
+	assert_false(view.controls.paused)
+	view.controls.waiting = true
+	await wait_process_frames(2)
+	assert_true(view.controls.waiting)
+	assert_eq(view._queued_pick, Vector2i(-1, -1))
 	view.leave()

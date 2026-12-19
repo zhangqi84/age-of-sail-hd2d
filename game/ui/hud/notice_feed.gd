@@ -364,9 +364,13 @@ func _fee(label: Callable, data: Dictionary) -> Dictionary:
 	var what: String = str(data.get("what", ""))
 	if money <= 0 or what.is_empty():
 		return {}
-	var line: String = label.call(TextRef.ui("notice.fee." + what, [DisplayFormat.purse(money)]))
+	var args: Array = [DisplayFormat.purse(money)]
+	if what == "person_treat":
+		var guest: Variant = data.get("name")
+		args.append(guest if guest is TextRef else TextRef.ui("notice.treat_guest"))
+	var line: String = label.call(TextRef.ui("notice.fee." + what, args))
 	var icons: Array[StringName] = [&"ui:hd2d.icon.status.gold"]
-	var slip: Dictionary = ItemSlipPainter.make(line, icons)
+	var slip: Dictionary = ItemSlipPainter.make(line, icons, what == "person_treat")
 	slip["merge"] = "fee"
 	return slip
 

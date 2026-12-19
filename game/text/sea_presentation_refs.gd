@@ -7,6 +7,11 @@ const CHINESE_CONFIRMS: Array[int] = [211, 219, 417, 424, 433, 436, 439, 440, 48
 
 
 static func resolve(ref: TextRef) -> TextRef:
+	# UX-047：沿用原版开战拒绝号与交互次数，只在显示时说明时段和范围。
+	if ref.id == SeaAttackFlow.MESSAGES[781]:
+		return TextRef.ui("sea.attack.night")
+	if ref.id == SeaAttackFlow.MESSAGES[778]:
+		return TextRef.ui("sea.attack.none", [SeaAttackRules.RADIUS])
 	if ref.id != &"ui:world.confirm":
 		return ref
 	var message: int = -1

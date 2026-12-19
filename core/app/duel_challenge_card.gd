@@ -14,6 +14,9 @@ const BLOCKED: int = 1
 ## 第 15 帧：敌方发起，只有“应战”。
 const CHALLENGED: int = 2
 
+var own_crew: int = -1
+var enemy_crew: int = -1
+var crew_hint: TextRef
 var kind: int = ASK
 ## 左边、右边两张半身像的人物（第 13、14 帧我方在左；第 15 帧敌方在左）。
 var left_person: Person
@@ -25,8 +28,15 @@ var lines: Array[TextRef] = []
 
 
 ## 第 13 帧：问要不要决斗（援军船长也一样，不另写结果）。
-static func offer(hero: Person, enemy: Person) -> DuelChallengeCard:
+static func offer(
+	hero: Person, enemy: Person, own_crew: int = -1, enemy_crew: int = -1
+) -> DuelChallengeCard:
 	var card: DuelChallengeCard = _card(ASK, hero, enemy)
+	if own_crew >= 0 and enemy_crew >= 0:
+		card.own_crew = own_crew
+		card.enemy_crew = enemy_crew
+		if own_crew < enemy_crew:
+			card.crew_hint = TextRef.ui("combat.duel_challenge.risk")
 	card.headline = TextRef.ui("combat.duel_challenge.ask", [InformationText.person_name(enemy)])
 	return card
 

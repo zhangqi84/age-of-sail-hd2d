@@ -1,0 +1,30 @@
+{
+  "entries": [
+    {
+      "base_durability": 90,
+      "base_price_units": 32000,
+      "base_rudder": 50,
+      "base_sails": 65,
+      "cannon_slots": 150,
+      "capacity": 1320,
+      "description_text_id": "ext_ming:ship_type:baochuan:description",
+      "id": 1000,
+      "industry_requirement_factor": 100,
+      "key": "ext_ming:ship_type:baochuan",
+      "max_crew_tens": 50,
+      "min_crew": 45,
+      "name_text_id": "ext_ming:ship_type:baochuan:name",
+      "template_crew_capacity": 300,
+      "template_material": 2,
+      "template_name_text_id": "ext_ming:ship_type:baochuan:name",
+      "template_navigation_condition_128": false,
+      "template_navigation_condition_32": true,
+      "template_navigation_condition_64": true,
+      "template_navigation_condition_8": false,
+      "template_wind_floor_disabled": true,
+      "wind_matrix_column": 2
+    }
+  ],
+  "schema": "ship_types",
+  "schema_version": 1
+}

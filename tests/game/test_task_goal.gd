@@ -5,6 +5,9 @@ extends UiWalkTest
 
 func before_each() -> void:
 	await super.before_each()
+	# 共享数据可能尚未重打包，宽度测试使用本分支界面文案。
+	if main != null:
+		main.ui.text_service._load_directory("res://content/text/ui", true)
 	OpeningGoal.goals = {}
 	StoryGoal.goals = {}
 
@@ -289,6 +292,11 @@ func test_longest_task_line_fits_at_1280() -> void:
 		for port: int in ports:
 			var place: TextRef = TextRef.ui("goal.place.%d" % building, [TaskUi.port(ctx, port)])
 			lines.append(ui.label(TextRef.ui("goal.task.to", [kind, place])))
+			if mode in [1, 3, 4, 5, 7, 8, 12]:
+				var back: TextRef = TextRef.ui(
+					"goal.reward" if mode <= 5 else "goal.report", [place]
+				)
+				lines.append(ui.label(TextRef.ui("goal.task.back", [kind, back])))
 		for line: String in lines:
 			var width: float = font.get_string_size(line, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 			if width > widest:
@@ -327,6 +335,62 @@ func _args(entry: Dictionary) -> Array:
 	if entry.has("name_port"):
 		# RC-428：港名取参数；按改名后较长的“阿克苏姆”量宽度。
 		args.append(TextRef.ui("name.value", ["阿克苏姆"]))
+	if entry.get("text") in ["otto.seville_pub", "otto.seville_harbor"]:
+		args.append(1)
 	var extra: Array = entry.get("args", [])
 	args.append_array(extra)
 	return args
+
+
+func test_return_targets_change_together() -> void:
+	if not ready_to_walk():
+		return
+	var ctx: FlowContext = session.ctx
+	var bank: StoryVars = _bank()
+	bank.write("v16", 4)
+	bank.write("v17", 9)
+	var home: int = ctx.state.player_fleet().home_port_id
+	for mode: int in [1, 3, 4, 5, 7, 8, 12]:
+		bank.write("v18", 1)
+		bank.write("v19", 1)
+		for flag: String in ["flag_0", "flag_1", "flag_2"]:
+			bank.set_flag(flag, false)
+		var before: Dictionary = _stop(mode, 2)
+		if mode in [4, 5, 12]:
+			assert_eq(before, {})
+		else:
+			var outbound: int = before.get("port", -1)
+			assert_eq(outbound, _port(9) if mode <= 3 else ctx.state.nations[1].capital_port_id)
+		var building: int = {1: 0, 3: 6, 4: 6, 5: 8}.get(mode, 5)
+		var port: int = home if mode > 5 else _port(13 if mode == 5 else 4)
+		bank.set_flag("flag_0" if mode == 1 else ("flag_2" if mode == 12 else "flag_1"), true)
+		bank.write("v19", 0)
+		bank.write("v18", 0)
+		ctx.state.world.current_port_id = port
+		assert_eq(_stop(mode, 2), {"port": port, "building": building})
+		assert_eq(TaskGoal.strip_text(ctx).id, &"ui:goal.task.back")
+		assert_eq(TaskGoal.strip_targets(ctx), [building] as Array[int])
+		assert_eq(TaskGoal.targets(ctx), [building] as Array[int])
+		ctx.state.world.current_port_id = -1
+		assert_true(TaskGoal.strip_targets(ctx).is_empty())
+
+
+func test_royal_letter_section_one_uses_delivery_flag_only() -> void:
+	if not ready_to_walk():
+		return
+	var ctx: FlowContext = session.ctx
+	var home: int = ctx.state.player_fleet().home_port_id
+	var bank: StoryVars = _bank()
+	bank.write("v18", 1)
+	bank.set_flag("flag_1", false)
+	assert_eq(
+		_stop(7, 1), {"port": ctx.state.nations[1].capital_port_id, "building": TaskGoal.PALACE}
+	)
+	bank.set_flag("flag_1", true)
+	assert_eq(_stop(7, 1), {"port": home, "building": TaskGoal.PALACE})
+	ctx.state.world.current_port_id = home
+	assert_eq(TaskGoal.strip_targets(ctx), [TaskGoal.PALACE] as Array[int])
+	var goal: TextRef = TaskGoal.current(ctx)
+	assert_eq(goal.id, &"ui:goal.task.back")
+	var action: TextRef = goal.args[1]
+	assert_eq(action.id, &"ui:goal.report", "亲笔信送达后回王宫复命")

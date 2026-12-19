@@ -145,3 +145,14 @@ func _click() -> InputEventMouseButton:
 	event.pressed = true
 	event.position = Vector2(960, 540)
 	return event
+
+
+func test_stuck_at_coast_explains_turn_in_place() -> void:
+	var clicks: Hd2dBattleClickMove = Hd2dBattleClickMove.new()
+	var map: BattleMap = BattleMap.new()
+	var here: Vector2i = Vector2i(10, 10)
+	map.tiles.fill(0x84)
+	assert_eq(clicks.stuck_hint(map, here, 0).id, &"ui:battle.move.turn_blocked")
+	clicks.reach_free[here + Vector2i.RIGHT] = PackedByteArray([2])
+	assert_eq(clicks.stuck_hint(map, here, 0).id, &"ui:battle.move.turn_limited")
+	assert_eq(clicks.plan(here, here, false), Hd2dBattleClickMove.TURN)

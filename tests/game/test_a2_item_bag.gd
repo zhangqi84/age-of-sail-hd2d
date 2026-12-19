@@ -68,6 +68,14 @@ func test_port_items_show_cards_and_answer_slot() -> void:
 	await wait_process_frames(3)
 	assert_true(host.item_bag.visible, "港内随身物用卡片面板")
 	assert_false(host._panel.visible, "通用列表收起")
+	assert_true(host.item_bag.owns_hints())
+	var footer: Label = host.item_bag.find_child("Footer", true, false) as Label
+	host.device_changed.emit(&"keyboard")
+	assert_true(footer.text.contains("Enter") and footer.text.contains("Esc"))
+	host.device_changed.emit(&"controller")
+	assert_true(footer.text.contains("A") and footer.text.contains("B"))
+	host.device_changed.emit(&"mouse")
+	assert_true(footer.text.contains(host.label(TextRef.ui("hud.hint.left_click"))))
 	assert_eq(host.item_bag._cards.size(), 2)
 	var paper: Control = host.item_bag.get_node(^"Paper") as Control
 	assert_lte(paper.get_global_rect().end.x, 1576.0, "在命令列左侧")
@@ -318,16 +326,20 @@ func test_pub_gift_uses_cards_and_answers_on_click() -> void:
 	assert_eq(answers[0].value, 1, "点卡作答")
 
 
-# 主导 11-19（酒-12）：道具格是横排小卡，提示条写“←→ 选择”。
-func test_item_bag_hints_use_left_right() -> void:
-	var task: Callable = func() -> void: await host.choose(_pick())
+func test_pub_gift_only_shows_paper_footer() -> void:
+	host.facility_view.open_facility(HdMenuLayout.art, &"pub", 0, "港口", "酒馆", "", 1)
+	var spec: ItemMenuSpec = _pick()
+	spec.id = PubWaitressFlow.GIFT_MENU
+	var task: Callable = func() -> void: await host.choose(spec)
 	task.call()
 	await wait_process_frames(3)
-	var keys: Array = FacilityChrome.hints(host).get(&"keyboard", [])
-	assert_false(keys.is_empty())
-	var first: Array = keys[0]
-	var arrows: String = first[1]
-	assert_eq(arrows, "←→")
+	assert_true(host.item_bag.owns_hints())
+	assert_true(FacilityChrome.hints(host).is_empty())
+	var footer: Label = host.item_bag.find_child("Footer", true, false) as Label
+	assert_true(footer.is_visible_in_tree())
+	host.device_changed.emit(&"keyboard")
+	assert_string_contains(footer.text, "←→")
+	assert_string_contains(footer.text, host.label(TextRef.ui("pub.waitress.gift_give")))
 
 
 func test_clicking_another_card_cancels_action_before_changing_slot() -> void:
@@ -349,4 +361,60 @@ func test_clicking_another_card_cancels_action_before_changing_slot() -> void:
 	assert_eq(answers, [0, 1])
 	assert_eq(host.menu_id, &"item.action")
 	assert_eq(host.item_bag._slot, 1)
+	host.cancel()
+
+
+## UX-012：随身物卡片和详情区统一展示“佩戴中”角标与攻/防等级（含同名合并第 2 槽已佩戴）；海上账本列表同行显示“佩戴中”。
+func test_ux012_equipped_badge_and_grade_show_in_port_and_sea() -> void:
+	var spec: ItemMenuSpec = _pick()
+	spec.row_metadata[0] = {
+		"item_id": 0,
+		"slot": 0,
+		"image_selector": 0,
+		"equipped": false,
+		"grade": TextRef.ui("common.confirm"),
+	}
+	spec.options.append(MenuOption.make(5, TextRef.ui("common.yes")))
+	spec.cells.append([TextRef.ui("common.yes"), TextRef.ui("common.no"), TextRef.ui("item.empty")])
+	(
+		spec
+		. row_metadata
+		. append(
+			{
+				"item_id": 0,
+				"slot": 5,
+				"image_selector": 0,
+				"equipped": true,
+				"grade": TextRef.ui("common.confirm"),
+			}
+		)
+	)
+	spec.row_metadata[1]["equipped"] = false
+	var task: Callable = func() -> void: await host.choose(spec)
+	task.call()
+	await wait_process_frames(3)
+	var badge0: Label = host.item_bag._cards[0].find_child("EquippedLabel", true, false) as Label
+	var badge1: Label = host.item_bag._cards[1].find_child("EquippedLabel", true, false) as Label
+	assert_not_null(badge0, "合并组里任一槽已佩戴即在卡片显示佩戴中角标")
+	assert_eq(badge0.text, host.label(TextRef.ui("trade.equipped")))
+	assert_null(badge1, "未佩戴的道具不显示佩戴中角标")
+	assert_true(
+		host.item_bag._kind.text.contains(host.label(TextRef.ui("trade.equipped"))), "详情栏写出佩戴中"
+	)
+	assert_true(
+		host.item_bag._kind.text.contains(host.label(TextRef.ui("common.confirm"))), "详情栏附带等级文字"
+	)
+	host.cancel()
+	await wait_process_frames(2)
+	var sea: HdLedgerView = _sea()
+	var sea_spec: ItemMenuSpec = _pick()
+	sea_spec.row_metadata[0]["equipped"] = true
+	sea_spec.row_metadata[1]["equipped"] = false
+	host.choose(sea_spec)
+	await wait_process_frames(3)
+	var sea_tag0: Label = sea.rows()[0].find_child("Equipped", true, false) as Label
+	var sea_tag1: Label = sea.rows()[1].find_child("Equipped", true, false) as Label
+	assert_not_null(sea_tag0, "海上随身物列表同行显示佩戴中")
+	assert_eq(sea_tag0.text, host.label(TextRef.ui("trade.equipped")))
+	assert_null(sea_tag1, "未佩戴行不标佩戴中")
 	host.cancel()

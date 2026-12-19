@@ -81,6 +81,10 @@ func test_summary_shows_card_and_start_answers_next() -> void:
 	var answers: Array[Choice] = await _open(desk)
 	assert_true(host.loot_desk.visible, "HD 皮肤由清单接管")
 	assert_not_null(_found("LootCard"))
+	var reward: Label = _found("LootReward") as Label
+	assert_eq(
+		reward.text, host.label(ModernUiRefs.resolve(CombatText.message(560, [1240]), null, null))
+	)
 	assert_null(_found("LootSheet"), "总览是小卡，不是整张清单")
 	await _press("LootStart")
 	await wait_process_frames(1)
@@ -242,14 +246,148 @@ func test_rc420_capture_click_survives_scale_announce() -> void:
 		assert_eq(answers[0].value, LootDeskSpec.CAPTURE)
 
 
-func test_hover_previews_cargo_without_loading() -> void:
+func test_hover_does_not_switch_loot_and_click_locks() -> void:
 	var desk: LootDeskSpec = _desk(&"cargo")
 	var answers: Array[Choice] = await _open(desk)
 	host.loot_desk._pick_ship(2)
 	await wait_process_frames(3)
 	var row: Button = _found("Pool2") as Button
 	await RealInput.move(get_tree(), get_viewport(), row.get_global_rect().get_center())
-	assert_eq(desk.selected, 2)
+	assert_eq(desk.selected, 0, "悬停战利品行不切换当前锁定项")
+	assert_true(await RealInput.click_control(get_tree(), row))
+	await wait_process_frames(1)
+	assert_eq(desk.selected, 2, "点击战利品行锁定")
 	assert_eq(desk.quantity, 12)
 	assert_true(answers.is_empty())
 	assert_same(_found("Pool2"), row)
+	var other: Button = _found("Pool0") as Button
+	await RealInput.move(get_tree(), get_viewport(), other.get_global_rect().get_center())
+	assert_eq(desk.selected, 2, "移向装船钮划过其他行仍保持锁定")
+
+
+func test_signed_keyboard_and_overflow_hold_load() -> void:
+	var desk: LootDeskSpec = _desk(&"cargo")
+	desk.ships[0].cargo = [_row(&"food", -1, 4)]
+	var answers: Array[Choice] = await _open(desk)
+	var zero: InputEventKey = InputEventKey.new()
+	zero.keycode = KEY_0
+	zero.unicode = 48
+	zero.pressed = true
+	get_viewport().push_input(zero)
+	await wait_process_frames(2)
+	assert_true(host.active, "数字 0 不触发取消")
+	var edit: LineEdit = host.loot_desk._amount.get_line_edit()
+	edit.select_all()
+	var expected: Array[int] = [0, 0, -3, -4]
+	for code: Key in [KEY_BACKSPACE, KEY_MINUS, KEY_3, KEY_0]:
+		var key: InputEventKey = InputEventKey.new()
+		key.keycode = code
+		key.unicode = 0 if code == KEY_BACKSPACE else code
+		key.pressed = true
+		get_viewport().push_input(key)
+		await wait_process_frames(2)
+		var quantity: int = expected.pop_front()
+		assert_eq(desk.quantity, quantity)
+	await _press("LootLoad")
+	assert_true(answers.is_empty())
+	await _press("LootLoad")
+	assert_eq(answers.size(), 1)
+
+
+func _press_zero() -> void:
+	for pressed: bool in [true, false]:
+		var event: InputEventKey = InputEventKey.new()
+		event.keycode = KEY_0
+		event.physical_keycode = KEY_0
+		event.unicode = 48 if pressed else 0
+		event.pressed = pressed
+		get_viewport().push_input(event)
+		await wait_process_frames(2)
+
+
+func test_zero_cancels_non_numeric_loot_and_questions() -> void:
+	var capture: LootDeskSpec = _desk(&"capture")
+	capture.ask = TextRef.ui("combat.spoils.capture_done")
+	var cargo: LootDeskSpec = _desk(&"cargo")
+	cargo.ask = TextRef.ui("combat.spoils.cargo_left")
+	for desk: LootDeskSpec in [
+		_desk(&"summary"), _desk(&"capture"), _desk(&"result"), capture, cargo
+	]:
+		var stage: String = String(desk.stage)
+		var answers: Array[Choice] = await _open(desk)
+		await _press_zero()
+		assert_false(host.active, stage)
+		assert_eq(answers.size(), 1, stage)
+		if not answers.is_empty():
+			assert_true(answers[0].cancelled)
+		if host.active:
+			host.cancel()
+
+
+func test_zero_keeps_disabled_cargo_open() -> void:
+	var desk: LootDeskSpec = _desk(&"cargo")
+	desk.ships[0].capacity = 94
+	var answers: Array[Choice] = await _open(desk)
+	assert_false(host.loot_desk._amount.editable)
+	await _press_zero()
+	assert_true(host.active)
+	assert_true(answers.is_empty())
+	host.cancel()
+
+
+func test_load_slider_amount_after_overflow() -> void:
+	var answers: Array[Choice] = []
+	var desk: LootDeskSpec = _desk(&"cargo")
+	answers = await _open(desk)
+	var box: SpinBox = host.loot_desk._amount
+	var edit: LineEdit = box.get_line_edit()
+	var ink: Color = edit.get_theme_color(&"font_color")
+	await RealInput.type_digits(box, "999")
+	assert_true(box.has_meta(&"dirty_text"))
+	assert_ne(edit.get_theme_color(&"font_color"), ink)
+	host.loot_desk._slider.value = 3
+	await wait_process_frames(2)
+	assert_false(box.has_meta(&"dirty_text"))
+	assert_eq(edit.get_theme_color(&"font_color"), ink)
+	await _press("LootLoad")
+	assert_eq(answers.size(), 1)
+	if answers.size() == 1:
+		assert_false(answers[0].cancelled)
+		assert_eq(answers[0].value, LootDeskSpec.LOAD)
+		assert_eq(desk.quantity, 3)
+
+
+func test_summary_names_brooch_and_result_keeps_continue_visible_with_long_notes() -> void:
+	var desk: LootDeskSpec = _desk(&"summary")
+	host.text_service.add_pack_texts({"zh_Hans": {"fixture:brooch": "白银胸花"}})
+	desk.prize = TextRef.of(&"fixture:brooch")
+	await _open(desk)
+	var reward: Label = _found("LootReward") as Label
+	assert_string_contains(reward.text, "白银胸花")
+	assert_false(reward.text.contains("68"))
+	await _press("LootStart")
+	await wait_process_frames(1)
+	desk.stage = &"result"
+	for index: int in 9:
+		desk.capture_notes.append(TextRef.ui("combat.loot.no_crew", ["朝霞号%d" % index]))
+	var post: TextRef = TextRef.ui("fleet.post", [Person.Post.FIRST_MATE])
+	desk.capture_notes.push_front(TextRef.ui("combat.loot.reassigned", ["马丁", post, "朝霞号0"]))
+	host.reference_resolver = func(ref: TextRef) -> TextRef:
+		return PresentationRefs.resolve(ref, null, null)
+	var answers: Array[Choice] = await _open(desk)
+	var labels: PackedStringArray = []
+	for node: Node in host.loot_desk.find_children("*", "Label", true, false):
+		labels.append((node as Label).text)
+	var shown: String = "\n".join(labels)
+	assert_string_contains(shown, "大副马丁已自动调任朝霞号0的船长")
+	assert_string_contains(shown, "朝霞号0现有 0 名水手")
+	assert_string_contains(shown, "舰队 → 水手编组")
+	assert_string_contains(shown, "人事 → 人事变更")
+	assert_true(
+		host.loot_desk.get_viewport_rect().encloses(
+			(_found("LootContinue") as Button).get_global_rect()
+		)
+	)
+	await _press("LootContinue")
+	await wait_process_frames(1)
+	assert_eq(answers.size(), 1)

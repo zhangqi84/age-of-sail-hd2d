@@ -1,5 +1,5 @@
 # 需求：NAV-23（海上高档 60 帧）   验收：无（性能项，帧时间见 docs/release/perf.md）
-# 出处：主导 2026-10-27 定：树本身不投影，改由 48 面椭球替身画阴影图（实测树投影约占 1 ms，林冠处画面差 0.24 灰阶）。
+# 出处：主导 2026-10-27 定：树本身不投影，改由椭球替身画阴影图（实测树投影约占 1 ms，林冠处画面差 0.24 灰阶）。
 extends GutTest
 
 
@@ -44,7 +44,8 @@ func test_trees_cast_through_ellipsoid_proxy_only() -> void:
 	var proxy: ArrayMesh = caster.multimesh.mesh as ArrayMesh
 	assert_not_null(proxy)
 	var triangles: int = proxy.surface_get_array_index_len(0) / 3
-	assert_eq(triangles, 48, "替身为 48 面椭球")
+	assert_eq(triangles, 36, "去掉两极的 12 个退化面")
+	assert_eq(proxy.surface_get_array_len(0), 20, "三圈各六点，南北极各一点")
 	# 六段的椭球横截面是六边形：一个方向顶到树的包围盒，另一个方向为其 cos 30° ≈ 0.87
 	var box: AABB = proxy.get_aabb()
 	var tree: Vector3 = Vector3(0.8, 1.2, 0.6)

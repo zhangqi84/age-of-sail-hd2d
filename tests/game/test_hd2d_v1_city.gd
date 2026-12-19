@@ -37,36 +37,35 @@ func _view(map: CityMapDef) -> Hd2dCityView:
 	return view
 
 
+func _hero_manifest(slug: String) -> Dictionary:
+	var file: String = "res://content/art/hd2d/characters/%s/manifest.json" % slug
+	return JSON.parse_string(PackFiles.read_text(file))
+
+
+## 高清 v2 将画布、鞋底基线和贴图密度同步放大三倍，世界尺寸与脚底位置保持不变。
+func _hero_scale(manifest: Dictionary) -> int:
+	var movement: Dictionary = Hd2dSceneDesc.section(manifest, "hd_movement")
+	return 3 if movement.get("idle_version", 0) == 2 else 1
+
+
 func test_resolver_returns_hero_frame_sequences_with_timing() -> void:
 	var art: ArtResolver = ArtResolver.new("user://missing-data")
 	var walk: Dictionary = art.resolve_frames(&"original:person:0:walk:left", &"hd2d")
 	var frames: Array = walk.get("textures", [])
-	# 帧数与步长取自若昂的美术清单（随素材更新，不在测试里写死；行走专项重做后为 6 帧）。
-	var text: String = PackFiles.read_text("res://content/art/hd2d/characters/joao/manifest.json")
-	var parsed: Variant = JSON.parse_string(text)
-	var manifest: Dictionary = parsed if parsed is Dictionary else {}
-	var states: Dictionary = Hd2dSceneDesc.section(manifest, "states")
-	var walk_spec: Dictionary = Hd2dSceneDesc.section(states, "walk")
+	var manifest: Dictionary = _hero_manifest("joao")
+	var walk_spec: Dictionary = Hd2dSceneDesc.section(manifest, "states").get("walk", {})
 	assert_eq(frames.size(), int(Hd2dSceneDesc.number(walk_spec, "frames_per_direction", -1.0)))
-	var timing: Dictionary = Hd2dSceneDesc.section(
-		Hd2dSceneDesc.section(states, "walk"), "timing_by_direction"
-	)
-	var expected: float = Hd2dSceneDesc.number(
-		Hd2dSceneDesc.section(timing, "left"), "distance_per_cycle_px", -1.0
-	)
+	var timing: Dictionary = Hd2dSceneDesc.section(walk_spec, "timing_by_direction")
+	var left: Dictionary = Hd2dSceneDesc.section(timing, "left")
+	var expected: float = Hd2dSceneDesc.number(left, "distance_per_cycle_px", -1.0)
 	assert_gt(expected, 0.0, "清单写了每循环像素")
 	assert_almost_eq(Hd2dSceneDesc.number(walk, "distance_per_cycle_px", 0), expected, 0.001)
-	# 城市镜头 D 档（2026-10-25）：人物帧减半为 32 像素/米并加 1 像素透明边，鞋底下沿第 58 行。
-	assert_eq(int(Hd2dSceneDesc.number(walk, "baseline_px", 0)), 58)
-	assert_eq(int(Hd2dSceneDesc.number(walk, "pixels_per_meter", 0)), 32)
+	var scale: int = _hero_scale(manifest)
+	assert_eq(Hd2dSceneDesc.number(walk, "baseline_px", 0), 58.0 * scale)
+	assert_eq(Hd2dSceneDesc.number(walk, "pixels_per_meter", 0), 32.0 * scale)
 	var idle: Dictionary = art.resolve_frames(&"original:person:5:idle:down", &"hd2d")
 	var idle_frames: Array = idle["textures"]
-	# 帧数取自阿里的美术清单（44° 待机为多帧，随素材更新，不在测试里写死）。
-	var ali_text: String = PackFiles.read_text(
-		"res://content/art/hd2d/characters/ali/manifest.json"
-	)
-	var ali_parsed: Variant = JSON.parse_string(ali_text)
-	var ali: Dictionary = ali_parsed if ali_parsed is Dictionary else {}
+	var ali: Dictionary = _hero_manifest("ali")
 	var ali_idle: Dictionary = Hd2dSceneDesc.section(Hd2dSceneDesc.section(ali, "states"), "idle")
 	var idle_count: int = int(Hd2dSceneDesc.number(ali_idle, "frames_per_direction", -1.0))
 	assert_gt(idle_count, 0, "清单写了每方向帧数")
@@ -90,17 +89,18 @@ func test_hero_uses_hero_sprite_frames_anchored_at_shoe_line() -> void:
 	var map: CityMapDef = _lisbon()
 	if map == null:
 		return
+	CityMapPatches.apply(map)
 	var view: Hd2dCityView = _view(map)
-	assert_eq(
-		view.stage.rig.bounds,
-		Rect2(0, 0, map.width * view.cell_size, map.height * view.cell_size),
-		"取景限位到整张地图（hd2d.md §6）"
-	)
+	var m: float = Hd2dSceneDesc.number(view.geometry.houses.spec, "north_margin", 0.0)
+	var cs: float = view.cell_size
+	assert_gt(m, 0.0, "里斯本北侧扩展")
+	assert_eq(view.stage.rig.bounds, Rect2(0, -m, map.width * cs, map.height * cs + m))
 	assert_eq(view.hero.base_id, "original:person:0")
 	assert_true(view.hero.has_art())
-	assert_eq(view.hero.texture.get_size(), Vector2(66, 66))
-	assert_eq(view.hero.offset, Vector2(-33, -8), "鞋底下沿第 58 行落在脚底着地点")
-	assert_almost_eq(view.hero.pixel_size, 1.0 / 32.0, 0.00001, "D 档人物帧 32 像素/米，世界里仍约 2 米")
+	var scale: int = _hero_scale(_hero_manifest("joao"))
+	assert_eq(view.hero.texture.get_size(), Vector2(66, 66) * scale)
+	assert_eq(view.hero.offset, Vector2(-33, -8) * scale, "鞋底下沿落在脚底着地点")
+	assert_almost_eq(view.hero.pixel_size, 1.0 / (32.0 * scale), 0.00001, "世界里仍约 2 米")
 	var start: Vector2i = view.walk.position()
 	assert_true(CityWalkRules.step(view.walk, 1))
 	view.refresh()
@@ -857,6 +857,7 @@ func test_pick_cell_returns_npc_door_and_prop_cells() -> void:
 	var map: CityMapDef = _lisbon()
 	if map == null:
 		return
+	CityMapPatches.apply(map)
 	var view: Hd2dCityView = _view(map)
 	await get_tree().process_frame
 	var hero: Vector2i = view.walk.position()
@@ -867,13 +868,11 @@ func test_pick_cell_returns_npc_door_and_prop_cells() -> void:
 	view.refresh()
 	var targets: Array[Vector2i] = [hero, walker.position]
 	var camera: Camera3D = view.stage.camera()
-	var props: Node = view.stage.world.get_node("Geometry/CityGeometry/Props")
-	for prop: Node in props.get_children():
-		var parts: PackedStringArray = String(prop.name).split("_")
-		var cell: Vector2i = Vector2i(int(parts[-2]), int(parts[-1]))
+	for spot: Array in view.geometry.tree_spots:
+		var cell: Vector2i = spot[0]
 		if Hd2dPicker.on_screen(camera, Hd2dPicker.square_center(cell, view.cell_size)):
 			targets.append(cell)
-	assert_gt(targets.size(), 2, "进港站位附近有道具")
+	assert_gt(targets.size(), 2, "进港站位附近有实景景物点")
 	for cell: Vector2i in targets:
 		assert_true(Hd2dPicker.on_screen(camera, Hd2dPicker.square_center(cell, view.cell_size)))
 		assert_eq(view.pick_cell(view.cell_screen_position(cell)), cell, "格 %s" % cell)

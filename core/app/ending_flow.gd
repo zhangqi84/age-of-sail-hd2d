@@ -66,6 +66,8 @@ static func run(session: GameSession, trigger: FlowResult) -> FlowResult:
 			await ctx.ui.show_text(TextRef.of(message, terminal_arguments(owner, param)))
 			if ctx.state != owner:
 				return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
+			if session.ending_presenter.is_valid():
+				return await _defeat(session, trigger)
 	elif routes.has(str(param)) or param == 0x0f:
 		await ctx.ui.show_text(TextRef.of(SAVE_MESSAGE))
 		if ctx.state != owner:
@@ -121,6 +123,36 @@ static func run(session: GameSession, trigger: FlowResult) -> FlowResult:
 	else:
 		Diagnostics.warn(&"app.ending_unknown", {"value": param})
 	# DEC-M5-PRODUCT：MAIN/END原进程结束在现代统一回标题；失败原已回开始。
+	return FlowResult.make(FlowResult.Kind.RETURN_TO_TITLE)
+
+
+static func _defeat(session: GameSession, trigger: FlowResult) -> FlowResult:
+	var ctx: FlowContext = session.ctx
+	var owner: GameState = ctx.state
+	var spec: Dictionary = _spec(owner, trigger.value, true, [])
+	spec["kind"] = &"defeat"
+	var card: Dictionary = career_card(ctx, owner, trigger.value)
+	var date: GameDate = GameDate.from_calendar(owner.calendar)
+	card["title"] = TextRef.ui("ending.defeat.title")
+	card["date"] = TextRef.ui("ending.defeat.date", [date.year, date.month, date.day])
+	var reason: StringName = trigger.data.get("defeat_reason", &"unknown")
+	spec["defeat_reason"] = reason
+	card["reason"] = TextRef.ui("ending.defeat." + String(reason))
+	var latest: SaveSlotStatus = SaveEntryFlow.latest_loadable_status(session)
+	if latest != null:
+		card["load_slot"] = latest.slot
+		card["summary"] = SaveEntryFlow.slot_label(
+			session, latest.slot, [latest.info], latest.slot.trim_prefix("slot_").to_int()
+		)
+	spec["card"] = card
+	ctx.events.emit(&"app.ending_started", {"kind": &"defeat", "param": trigger.value})
+	var completed: bool = await _present(session, owner, spec)
+	if session.ctx != ctx or ctx.state != owner:
+		return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
+	if completed and latest != null and spec.get("action") == &"load_latest":
+		var result: FlowResult = await SaveEntryFlow.load_slot_direct(session, latest.slot)
+		if result.kind == FlowResult.Kind.LOAD_REQUESTED:
+			return result
 	return FlowResult.make(FlowResult.Kind.RETURN_TO_TITLE)
 
 

@@ -5,7 +5,7 @@
 # 这里不让主线程真的死等：主线程只忙等不跑帧（等同 wait_idle 期间不处理渲染命令），超时就判失败，再放帧让任务收尾。
 extends GutTest
 
-## 主线程忙等的上限：替身是 48 面网格，正常不到 1 毫秒建完
+## 主线程忙等的上限：替身是 36 面网格，正常不到 1 毫秒建完
 const BUSY_WAIT_MS: int = 2000
 const CHUNKS: String = "res://content/art/hd2d/sea/chunks"
 const REAL_TREE: String = "boreal_conifer2"
@@ -63,7 +63,7 @@ func test_main_thread_tree_paths_prebuild_proxy() -> void:
 	assert_true(other._shadow_proxies.has(REAL_TREE), "线程载入取回树模型时，主线程建好替身")
 
 
-## 纯算的椭球与原先用 SphereMesh(6 段 × 3 环) 生成的逐顶点一致，阴影外形不变（NAV-23 的画面对照仍有效）。
+## 纯算的椭球与原先用 SphereMesh(6 段 × 3 环) 生成的所有非退化三角形逐角一致，阴影外形不变（NAV-23 的画面对照仍有效）。
 func test_ellipsoid_matches_sphere_mesh() -> void:
 	var box: AABB = AABB(Vector3(-0.4, 0.2, -0.3), Vector3(0.8, 1.2, 0.6))
 	var mesh: ArrayMesh = Hd2dSeaShared.ellipsoid_around(box)
@@ -76,12 +76,19 @@ func test_ellipsoid_matches_sphere_mesh() -> void:
 	var got: Array = mesh.surface_get_arrays(0)
 	var want_points: PackedVector3Array = want[Mesh.ARRAY_VERTEX]
 	var got_points: PackedVector3Array = got[Mesh.ARRAY_VERTEX]
-	assert_eq(got_points.size(), want_points.size())
-	var worst: float = 0.0
-	for index: int in mini(got_points.size(), want_points.size()):
-		var expected: Vector3 = box.get_center() + want_points[index] * box.size
-		worst = maxf(worst, got_points[index].distance_to(expected))
-	assert_lt(worst, 1e-4, "顶点位置一致")
 	var want_index: PackedInt32Array = want[Mesh.ARRAY_INDEX]
 	var got_index: PackedInt32Array = got[Mesh.ARRAY_INDEX]
-	assert_eq(got_index, want_index, "三角形顺序一致（正反面不变）")
+	var corners: PackedVector3Array = PackedVector3Array()
+	for start: int in range(0, want_index.size(), 3):
+		var a: Vector3 = want_points[want_index[start]]
+		var b: Vector3 = want_points[want_index[start + 1]]
+		var c: Vector3 = want_points[want_index[start + 2]]
+		if (b - a).cross(c - a).length() > 1e-6:
+			corners.append_array(PackedVector3Array([a, b, c]))
+	assert_eq(corners.size(), 108)
+	assert_eq(got_index.size(), corners.size())
+	var worst: float = 0.0
+	for index: int in mini(got_index.size(), corners.size()):
+		var expected: Vector3 = box.get_center() + corners[index] * box.size
+		worst = maxf(worst, got_points[got_index[index]].distance_to(expected))
+	assert_lt(worst, 1e-4, "逐角位置和绕序一致（正反面不变）")

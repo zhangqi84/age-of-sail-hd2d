@@ -151,14 +151,26 @@ func _forget(view: Hd2dBattleView, token: int) -> void:
 	view.call(&"_push_hud")
 
 
-## 炮击后敌舰栏该显示哪条船：敌方开炮显示开炮的船，否则显示被打的船。
-## RC-363（RCW-0218）：原先在显示中的船里找被打的船，找不到就退回开炮方；我方一炮击沉敌船时沉船已不在其中，
-## 敌舰栏就换成了我舰（升级对白期间显示“敌舰 海卢梅思二”和若昂像章）。现在我方开炮一律显示被打的船：
-## 沉船还查得到就保留它，已移除则敌舰栏收起。
-static func enemy_side_uid(
-	attacker: int, target: int, shown: Array[BattleUnit], is_ally: Callable
-) -> int:
-	for unit: BattleUnit in shown:
-		if unit.id() == attacker and not is_ally.call(unit):
-			return attacker
-	return target
+## 选格菜单：方向键移光标（grid），确认选格（pick），可取消。
+func menu_for(view: Hd2dBattleView) -> CombatHudMenu:
+	var menu: CombatHudMenu = CombatHudMenu.new()
+	menu.id = &"combat.pick"
+	menu.grid = true
+	# A2 第 1 帧：攻击选目标只留“取消”，确认靠点船或确认键（grid 菜单的 pick）。
+	if not attacking:
+		menu.options.append(
+			CombatHudOption.make(view._clicks.commit_title(view, view._cursor), &"pick", 0)
+		)
+	menu.options.append(
+		CombatHudOption.make(view.overlay.label(TextRef.ui("common.cancel")), &"cancel", 0)
+	)
+	return menu
+
+
+## RC-363、RCW-0286：炮击、接舷都先查全战场的攻击方，不能从可见船只推断阵营。
+## 攻击方是敌舰就只看它，否则检查被攻击方。敌舰已沉、撤退或不可见时不回退到我方。
+static func enemy_side_uid(attacker: int, target: int, combat: CombatService) -> int:
+	var source: BattleUnit = combat.get_battle_unit(attacker) if attacker >= 0 else null
+	if source != null and not combat.is_player_camp_unit(source):
+		return BattleHudFeed.enemy_uid(combat, attacker)
+	return BattleHudFeed.enemy_uid(combat, target)

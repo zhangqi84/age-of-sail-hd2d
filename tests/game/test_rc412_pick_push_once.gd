@@ -48,10 +48,13 @@ func _move_then_pick(host: CombatViewHost, unit: BattleUnit) -> Array:
 	var before: int = view.hud_pushes
 	var picking: Callable = func() -> void: await view.pick_on_map(spec)
 	picking.call()
-	for frame: int in 600:
+	# combat.moved 补间按真实时间播放；快机器无头按游戏时间等待进入点选（60 fps 下相当于 600 帧）。
+	var budget: GameTimeBudget = GameTimeBudget.new(10.0)
+	while budget.left():
 		if view._pick != null:
 			break
 		await get_tree().process_frame
+		budget.spend(view)
 	assert_not_null(view._pick, "进了点选")
 	var result: Array = [_snapshot(host), view.hud_pushes - before]
 	await BattleInput.key(self, KEY_ESCAPE)

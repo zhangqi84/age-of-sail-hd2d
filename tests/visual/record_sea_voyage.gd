@@ -16,6 +16,7 @@ extends SceneTree
 
 ## 离航点几格时续设下一个航点
 const RELAY_CELLS: int = 3
+const FLEET_PROFILE = preload("res://tests/visual/fleet_profile.gd")
 ## 旁记长帧的门槛（毫秒）
 const LONG_FRAME_MS: float = 40.0
 const SPLIT_EVENTS: Array[StringName] = [
@@ -33,6 +34,7 @@ var _toward: Vector2i = Vector2i(3, 11)
 var _seconds: float = 30.0
 var _size: Vector2i = Vector2i(1920, 1080)
 var _tier: String = "high"
+var _baseline: String = ""
 var _fps: int = 60
 var _sea_delay: int = 0
 var _anim: float = 1.0
@@ -85,6 +87,8 @@ func _initialize() -> void:
 				_size = Vector2i(value.get_slice("x", 0).to_int(), value.get_slice("x", 1).to_int())
 			"--tier":
 				_tier = value
+			"--fleet-profile":
+				_baseline = value
 			"--fps":
 				_fps = value.to_int()
 			"--sea-delay":
@@ -103,7 +107,7 @@ func _run() -> void:
 	_main = (load("res://game/main.tscn") as PackedScene).instantiate() as GameMain
 	_main.views = ViewSet.new()
 	_main.content_directory = _data
-	var data: GameData = GameData.load_from(_data)
+	var data: GameData = GameData.load_installed(_data)
 	_main.injected_data = data
 	_main.injected_interaction = ScriptedInteraction.new(
 		[
@@ -134,6 +138,10 @@ func _run() -> void:
 	_main.presentation.attach_session(_session)
 	_main.combat_host.configure(_session, _main.interaction, _main.ui, ArtResolver.new(_data))
 	var start: Vector2i = _prepare_fleet(data, hero_id)
+	if start.x < 0:
+		push_error("找不到可用的海面")
+		ToolQuit.quit(self, 1)
+		return
 	var world: WorldService = _session.ctx.services.world
 	world.refresh_charted_nodes()
 	world.refresh_lookout()
@@ -141,6 +149,10 @@ func _run() -> void:
 	_main.switch_stage(GameFlow.Phase.SEA)
 	_view = _main.interaction.sea_view as Hd2dSeaView
 	_view.animation_speed = _anim
+	if not _baseline.is_empty():
+		var code: int = await FLEET_PROFILE.run(_view, _output, _baseline)
+		ToolQuit.quit(self, code)
+		return
 	var target: Vector2i = _nearest_sea(data.world_map(), world.sea_origin, start + _toward)
 	_target = target
 	var fleet: Fleet = _session.ctx.state.player_fleet()
@@ -206,6 +218,10 @@ func _prepare_fleet(data: GameData, hero_id: int) -> Vector2i:
 	var start: Vector2i = _nearest_sea(
 		data.world_map(), port - Vector2i(5, 0), port + Vector2i(0, 1), 11
 	)
+	if not _baseline.is_empty():
+		start = FLEET_PROFILE.open_water(data.world_map(), port)
+		if start.x < 0:
+			return start
 	var fleet: Fleet = state.player_fleet()
 	fleet.world_x = start.x
 	fleet.world_y = start.y

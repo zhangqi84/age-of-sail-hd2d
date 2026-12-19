@@ -272,3 +272,148 @@ func test_actors_of_placeholder_doors_are_not_drawn() -> void:
 			drawn += 1
 	assert_gt(corner, 0, "补给港有跟着占位门站在角落的人")
 	assert_eq(view.actors.get_child_count(), drawn, "角落的人不画，其余照常")
+
+
+## 反馈第 2 批（#9）：连续移动开启时，即使动画速度设为“立即”(0.0)，漫步 NPC 走 1 格或 2 格仍走平滑过渡
+## 而非逐格瞬移，且朝向按实际步差派生、停步宽限期封顶 0.25 秒；跳 3 格仍直接落位。
+func test_walker_strolls_smoothly_when_anim_speed_zero_and_on_two_cell_step() -> void:
+	var map: CityMapDef = _lisbon()
+	if map == null:
+		return
+	var was_continuous: bool = Hd2dCityView.continuous_default
+	Hd2dCityView.continuous_default = true
+	var view: Hd2dCityView = _view(map, ArtResolver.new("user://missing-data"), 0.0)
+	var walker: CityActor = CityActor.new()
+	walker.slot = 0
+	walker.position = view.walk.position() + Vector2i(2, 0)
+	walker.direction = 0
+	view.walk.actors = [walker]
+	view.refresh()
+	var sprite: Hd2dCharacter = view.actors.get_child(0)
+	var start: Vector3 = sprite.position
+	# 1 格步进：动画速度=0 但连续移动开启，仍平滑走过去而不瞬移；朝向按实际东移派生为 right。
+	walker.position += Vector2i(1, 0)
+	view.refresh()
+	assert_eq(sprite.position, start, "anim_speed=0 时走 1 格不瞬移")
+	assert_eq(sprite.animator.state, Hd2dSpriteAnimator.WALK, "播行走态")
+	assert_eq(sprite.animator.direction, &"right", "朝向按实际位移派生")
+	view._stroll_frame(0.1)
+	assert_gt(sprite.position.x, start.x, "平滑前移")
+	assert_lt(sprite.position.x, view.feet_point(walker.position).x, "尚未一步跳到终点")
+	# 2 格步进（偶发连步追帧）：同样走平滑过渡不瞬移。
+	var mid: Vector3 = sprite.position
+	walker.position += Vector2i(2, 0)
+	view.refresh()
+	assert_eq(sprite.position, mid, "2 格内步进仍平滑过渡不瞬移")
+	assert_eq(sprite.animator.state, Hd2dSpriteAnimator.WALK)
+	# 跳 3 格（大跳/重置）：直接落位回 idle。
+	walker.position += Vector2i(3, 0)
+	view.refresh()
+	assert_eq(sprite.position, view.feet_point(walker.position), "跳 3 格直接落位")
+	assert_eq(sprite.animator.state, Hd2dSpriteAnimator.IDLE)
+	assert_almost_eq(
+		Hd2dCityStroll.grace_seconds(0.8, true),
+		Hd2dCityStroll.MAX_GRACE_S,
+		0.001,
+		"有步长时宽限期封顶 0.25 秒"
+	)
+	assert_almost_eq(
+		Hd2dCityStroll.grace_seconds(0.0, true),
+		Hd2dCityStroll.MAX_GRACE_S,
+		0.001,
+		"连续行走下 anim_speed=0 仍保留 0.25 秒平滑宽限"
+	)
+	assert_eq(Hd2dCityStroll.grace_seconds(0.0, false), 0.0, "非连续模式零步长无宽限")
+	# leave 后再复用同图 enter：清掉残留漫步队列，不会继续走离开前的旧队列。
+	walker.position += Vector2i(1, 0)
+	view.refresh()
+	var queued: Hd2dCityStroll = view._strolls[0]
+	assert_gt(queued.points.size(), 0, "离开前队列有未走完的格")
+	view.leave()
+	assert_true(view._strolls.is_empty(), "leave 后清空残留漫步队列")
+	view.enter(0, view.walk)
+	var reopened: Hd2dCityStroll = view._strolls[0]
+	assert_true(reopened.points.is_empty(), "重进同图后直接按规则落位、队列为空")
+	view.leave()
+	Hd2dCityView.continuous_default = was_continuous
+
+
+## 真实城市地图回归（里斯本 000、新大陆 042、马六甲 086）：
+## 进城 clear_door_zones 后，所有有效 0..3 号漫步路人都在可走空地且离门 > 2 格。
+func test_real_cities_clear_door_zones_keeps_all_walkers_out_of_doors() -> void:
+	for map_id: String in ["000", "042", "086"]:
+		var map: CityMapDef = _city(map_id)
+		if map == null:
+			return
+		var walk: CityWalkState = CityWalkRules.enter(map, int(map_id))
+		var actors: Array[CityActor] = CityActorRules.initial_actors(map)
+		CityActorRules.clear_door_zones(map, actors, walk.position())
+		for slot: int in 4:
+			var pos: Vector2i = actors[slot].position
+			assert_false(
+				CityMapRules.is_blocked(map, pos), "城 %s 槽 %d 落在可走空地 %s" % [map_id, slot, pos]
+			)
+			assert_gt(
+				CityActorRules.nearest_door_distance(map, pos),
+				CityActorRules.DOOR_KEEP_OUT_RADIUS,
+				"城 %s 槽 %d 离所有有效门 > 2 格：%s" % [map_id, slot, pos]
+			)
+
+
+## 真实 035、098 港夜间往返回归（Astra 二轮复审 P2）：夜间进城后主角走入 2 号漫步路人落点再退回，
+## 路人格位与画面脚点均不发生 4 格往返瞬移、零随机、无误进门；夜间读档同格避让在首拍与转昼后同样稳定。
+func test_night_round_trip_across_walker_in_real_ports_035_and_098_stays_put() -> void:
+	var cases: Array = [
+		["035", 35, Vector2i(72, 50), 2, 0, Vector2i(72, 51)],
+		["098", 98, Vector2i(21, 81), 1, 3, Vector2i(22, 81)]
+	]
+	for item: Array in cases:
+		var map_id: String = item[0]
+		var port_id: int = item[1]
+		var start_cell: Vector2i = item[2]
+		var forward_dir: int = item[3]
+		var back_dir: int = item[4]
+		var walker_cell: Vector2i = item[5]
+		var map: CityMapDef = _city(map_id)
+		if map == null:
+			return
+		var view: Hd2dCityView = _view(map, ArtResolver.new("user://missing-data"), 1.0)
+		var ctx: FlowContext = view.session.ctx
+		ctx.state.calendar.tick = 2
+		var walk: CityWalkState = view.walk
+		walk.port_id = port_id
+		CityActorFlow.initialize(ctx, walk)
+		assert_false(walk.daylight)
+		assert_eq(walk.actors[2].position, walker_cell, "城 %s 2 号路人夜间清门落点" % map_id)
+		walk.camera = Vector2i(clampi(start_cell.x - 12, 0, 72), clampi(start_cell.y - 13, 0, 72))
+		walk.relative = start_cell - walk.camera
+		view.refresh()
+		var sprite: Hd2dCharacter = view.actors.get_node("Actor2")
+		var before_world: Vector3 = sprite.position
+		var seed_before: int = ctx.rng.main.seed_state
+		var flow: CityWalkFlow = CityWalkFlow.new()
+		for step_dir: int in [forward_dir, back_dir, forward_dir, back_dir]:
+			var exit: CityExit = await flow._step(ctx, ctx.state, walk, step_dir)
+			assert_null(exit, "城 %s 夜间往返不误进门" % map_id)
+			view.refresh()
+			assert_eq(walk.actors[2].position, walker_cell, "城 %s 2 号路人不随主角往返瞬移" % map_id)
+			assert_eq(sprite.position, before_world, "城 %s 2 号路人画面位置保持不动" % map_id)
+		assert_eq(ctx.rng.main.seed_state, seed_before, "城 %s 夜间往返零随机" % map_id)
+		# 夜间读档落在 walker_cell：clear_hero_overlap 分离后，连跑 3 拍夜间空闲零跳位，转昼后仍不重叠。
+		CityActorFlow.initialize(ctx, walk)
+		walk.camera = Vector2i(clampi(walker_cell.x - 12, 0, 72), clampi(walker_cell.y - 13, 0, 72))
+		walk.relative = walker_cell - walk.camera
+		CityActorRules.clear_hero_overlap(map, walk.actors, walk.position())
+		var separated: Vector2i = walk.actors[2].position
+		assert_ne(separated, walker_cell, "城 %s 夜间读档同格已避让" % map_id)
+		var seed_night: int = ctx.rng.main.seed_state
+		for _idle_i: int in 3:
+			flow._idle(ctx, walk)
+			assert_eq(walk.actors[2].position, separated, "城 %s 夜间读档连拍不跳位" % map_id)
+		assert_eq(ctx.rng.main.seed_state, seed_night, "城 %s 夜间读档空闲零随机" % map_id)
+		ctx.state.calendar.tick = 16
+		flow._sync_daylight(ctx, walk)
+		assert_true(walk.daylight)
+		assert_eq(CityActorRules.occupied(walk, walker_cell), 0, "城 %s 跨拂晓不与主角同格" % map_id)
+		assert_eq(walk.actors[2].position, separated, "城 %s 跨拂晓落点稳定不跳" % map_id)
+		view.leave()

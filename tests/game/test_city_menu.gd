@@ -14,7 +14,7 @@ func before_each() -> void:
 	_hud = GameHud.new()
 	add_child_autofree(_hud)
 	_hud.set_skin(Theme.new(), ArtResolver.new())
-	_hud.set_labels(["情报", "人事", "指令", "行动"] as Array[String], false, "菜单（Esc）")
+	_hud.set_labels(["情报", "人事", "舰队", "指令", "随身物", "系统"] as Array[String], false, "菜单（Esc）")
 	_hud.city_menu.busy = func() -> bool: return _busy
 	_requested.clear()
 	_hud.sidebar_requested.connect(func(action: StringName) -> void: _requested.append(action))
@@ -88,11 +88,11 @@ func test_keys_pick_commands_and_skip_disabled() -> void:
 	_hud.set_menu_open(true)
 	assert_true(_hud.command_buttons[1].has_focus(), "情报灰掉时焦点落在人事")
 	_key(KEY_UP)
-	# A2②：港内根层五项，末项是“系统”。
-	assert_true(_hud.command_buttons[4].has_focus(), "上键循环到系统，跳过灰项")
+	# A2② + DEC-FLEET-MENU-SPLIT：港内根层六项，末项是“系统”。
+	assert_true(_hud.command_buttons[5].has_focus(), "上键循环到系统，跳过灰项")
 	_key(KEY_ENTER)
 	assert_eq(_requested, [&"system"] as Array[StringName])
-	assert_eq(_hud.active_command, 4, "所选命令高亮")
+	assert_eq(_hud.active_command, 5, "所选命令高亮")
 
 
 func test_click_blank_closes() -> void:
@@ -139,12 +139,12 @@ func test_hover_moves_city_command_focus_only_at_root() -> void:
 	_hud.set_menu_open(true)
 	await _hud.city_menu._unfold.finished
 	var buttons: Array[Button] = _hud.command_buttons
-	await RealInput.move(get_tree(), get_viewport(), buttons[4].get_global_rect().get_center())
-	assert_true(buttons[4].has_focus())
+	await RealInput.move(get_tree(), get_viewport(), buttons[5].get_global_rect().get_center())
+	assert_true(buttons[5].has_focus())
 	assert_true(_requested.is_empty())
 	_busy = true
 	await RealInput.move(get_tree(), get_viewport(), buttons[2].get_global_rect().get_center())
-	assert_true(buttons[4].has_focus(), "子菜单打开时主命令不能抢焦点")
+	assert_true(buttons[5].has_focus(), "子菜单打开时主命令不能抢焦点")
 	_busy = false
 	_key(KEY_ENTER)
 	assert_eq(_requested, [&"system"] as Array[StringName])

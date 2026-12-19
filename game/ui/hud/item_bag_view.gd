@@ -79,12 +79,18 @@ static func applies(art: ArtResolver) -> bool:
 	)
 
 
+func owns_hints() -> bool:
+	return visible
+
+
 func present(menu: MenuSpec) -> bool:
 	_art = HdMenuLayout.art
 	if not applies(_art) or not menu is ItemMenuSpec:
 		return false
 	if menu.id in [&"item.pick", PubWaitressFlow.GIFT_MENU]:
 		_pick = menu as ItemMenuSpec
+		if menu.initial_focus >= 0:
+			_slot = menu.initial_focus
 		_action = null
 	elif menu.id == &"item.action" and _pick != null:
 		_action = menu as ItemMenuSpec
@@ -336,6 +342,8 @@ func _card(group: Array, k: float) -> Control:
 	for state: StringName in [&"hover", &"hover_pressed"]:
 		card.add_theme_stylebox_override(state, _lifted(chosen, k))
 	card.disabled = not option.enabled
+	if _group_equipped(group):
+		_attach_equipped_badge(card, k)
 	_shadow(cell, card, k)
 	if _action == null:
 		card.focus_entered.connect(_show_detail.bind(index))
@@ -507,20 +515,18 @@ func _gift() -> bool:
 	return _pick != null and _pick.id == PubWaitressFlow.GIFT_MENU
 
 
-## 面板底边一行操作说明（同 16 存档列表）：挑卡时“左键 选择”，挑动作时“左键 确认”，都配“右键 返回”。
+## 纸面操作说明随输入设备、卡片分页与动作栏切换。
 func _footer(k: float) -> void:
 	var line: Label = Label.new()
 	line.name = "Footer"
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	line.text = (
-		"%s %s　%s %s"
-		% [
-			host.label(TextRef.ui("hud.hint.left_click")),
-			host.label(_verb()),
-			host.label(TextRef.ui("preferences.hint.right_click")),
-			host.label(TextRef.ui("common.back")),
-		]
+	HdKeyHints.paper_footer(
+		host,
+		line,
+		host.label(_verb()),
+		_paged() and _action == null,
+		"↑↓←→" if _action == null else "←→"
 	)
 	ParchmentSkin.text(line, ParchmentSkin.MUTED, TextFit.font_size(20, k))
 	line.size = Vector2(PANEL.size.x, FOOTER) * k
@@ -545,7 +551,24 @@ func _show_detail(index: int) -> void:
 	_name.text = _caption(index)
 	var cells: Array = _pick.cells[index] if index < _pick.cells.size() else []
 	var kind: Object = cells[1] if cells.size() > 1 and cells[1] is TextRef else null
-	_kind.text = host.label(kind as TextRef) if kind != null else ""
+	var kind_parts: Array[String] = []
+	if kind != null:
+		kind_parts.append(host.label(kind as TextRef).strip_edges())
+	var group_at: int = _group_of(_pick.options[index].value)
+	var equipped: bool = (
+		meta.get("equipped", false) == true
+		if _action != null and _pick.options[index].value == _slot
+		else (group_at >= 0 and _group_equipped(_groups[group_at]))
+	)
+	if equipped:
+		kind_parts.append(host.label(TextRef.ui("trade.equipped")).strip_edges())
+	var grade_raw: Variant = meta.get("grade")
+	if grade_raw is TextRef:
+		var grade_ref: TextRef = grade_raw
+		var grade_text: String = host.label(grade_ref).strip_edges()
+		if not grade_text.is_empty():
+			kind_parts.append(grade_text)
+	_kind.text = " · ".join(kind_parts)
 	_body.text = _description(meta)
 	if _action != null and _pick.options[index].value == _slot:
 		for field: Dictionary in _action.fields:
@@ -553,6 +576,42 @@ func _show_detail(index: int) -> void:
 			if label != null and label.id == &"ui:item.description":
 				var value: TextRef = field.get("value")
 				_body.text = host.label(value).strip_edges()
+
+
+func _group_equipped(group: Array) -> bool:
+	for idx: int in group:
+		if idx >= 0 and idx < _pick.row_metadata.size():
+			if _pick.row_metadata[idx].get("equipped", false) == true:
+				return true
+	return false
+
+
+## UX-012：已佩戴武器/防具在卡片右上挂与道具店同款“佩戴中”绿签，避免误认国别后缀“(E)”。
+func _attach_equipped_badge(card: Button, k: float) -> void:
+	var badge: PanelContainer = PanelContainer.new()
+	badge.name = "EquippedBadge"
+	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	style.bg_color = TradeDeskView.GOOD
+	style.set_corner_radius_all(roundi(4 * k))
+	style.content_margin_left = 6 * k
+	style.content_margin_right = 6 * k
+	style.content_margin_top = 2 * k
+	style.content_margin_bottom = 2 * k
+	badge.add_theme_stylebox_override(&"panel", style)
+	badge.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	badge.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	badge.offset_top = 6 * k
+	badge.offset_right = -6 * k
+	var text: Label = Label.new()
+	text.name = "EquippedLabel"
+	text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	text.text = host.label(TextRef.ui("trade.equipped"))
+	text.add_theme_font_override(&"font", UiSkinHd.font(true))
+	text.add_theme_font_size_override(&"font_size", TextFit.font_size(16, k))
+	text.add_theme_color_override(&"font_color", UiSkinHd.CREAM)
+	badge.add_child(text)
+	card.add_child(badge)
 
 
 ## 挑卡时右栏也写说明（主导 11-12：缺说明是信息缺失）：现代改写键优先，否则原版 ITEM.MES 描述。

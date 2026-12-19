@@ -81,9 +81,16 @@ static func panel(
 	spec.places = places
 	if side != null:
 		spec.section = side.title
+		var label_id: StringName = InformationText.menu(0x429).id
 		for option: MenuOption in side.options:
-			if option.value == 3:
+			if option.label != null and option.label.id == label_id:
 				spec.heading = option.label
+				break
+		if spec.heading == null:
+			for option: MenuOption in side.options:
+				if option.value == 3:
+					spec.heading = option.label
+					break
 	return spec
 
 

@@ -64,6 +64,11 @@ func test_fleet_at_and_target_ring() -> void:
 	way._process(0.0)
 	assert_true(way.overlay.ring.has_point(hull), "船圈套住船体")
 	assert_true(way.overlay.ring_hostile)
+	assert_true(way.overlay.moored.is_empty())
+	npc.status_condition_4 = true
+	view.refresh()
+	way._fill([])
+	assert_eq(way.overlay.moored.size(), 1, "停港舰队显示小锚")
 	way.hide_target_ring()
 	way._process(0.0)
 	assert_eq(way.overlay.ring, Rect2())
@@ -305,6 +310,9 @@ func test_route_dashes_phase_stable_with_offset() -> void:
 func test_route_stays_visible_when_destination_covered_by_hud() -> void:
 	# 回归：目的地落在 HUD 占用区内时只隐藏目的地圆标，航线虚线不整条熄灭闪烁。
 	var view: Hd2dSeaView = _view(_npc())
+	var water := PackedByteArray()
+	water.resize(10000)
+	view.session.ctx.data._world_map = WorldMapDef.new(100, 100, water)
 	view.markers.configure({}, null, view.cell_size)
 	var way: Hd2dSeaWayfinding = Hd2dSeaWayfinding.of(view)
 	var fleet: Fleet = view.session.ctx.state.player_fleet()
@@ -342,4 +350,65 @@ func test_voyage_moved_does_not_snap_camera_ahead() -> void:
 		view.on_event(moved)
 		var jump: float = view.stage.rig.focus.distance_to(before_focus)
 		assert_lt(jump, view.cell_size * 0.6, "第 %d 步换步当帧镜头不瞬移到规则格（实测跳动 %.3f）" % [step, jump])
+	view.leave()
+
+
+func test_route_projects_waypoint_and_wrapped_slots_in_order() -> void:
+	var view: Hd2dSeaView = _view(_npc())
+	var water := PackedByteArray()
+	water.resize(10000)
+	view.session.ctx.data._world_map = WorldMapDef.new(100, 100, water)
+	view.markers.configure({}, null, view.cell_size)
+	var way: Hd2dSeaWayfinding = Hd2dSeaWayfinding.of(view)
+	var ctx: FlowContext = view.session.ctx
+	var fleet: Fleet = ctx.state.player_fleet()
+	ctx.data._npc_graph = NpcGraph.new()
+	ctx.data._npc_graph.nodes = [{"x": 18, "y": 10}, {"x": 16, "y": 10}]
+	fleet.route_nodes = [0, 0, 0, 1]
+	fleet.route_slot = 3
+	fleet.route_reaches_destination = true
+	fleet.route_filled = [true, false, false, true]
+	fleet.waypoint_active = true
+	fleet.waypoint_x = 14
+	fleet.waypoint_y = 10
+	fleet.exact_target = false
+	fleet.target_x = 18
+	fleet.target_y = 12
+	ctx.state.voyage.auto_navigation = true
+	view.refresh()
+	way._fill([])
+	assert_eq(way.overlay.route.size(), 5)
+	for i: int in 3:
+		var point: Vector2 = way.project(view.ship_point(Vector2i(14 + 2 * i, 10)))["point"]
+		assert_eq(way.overlay.route[i + 1], point)
+	view.leave()
+
+
+func test_world_wind_and_current_transition_across_north() -> void:
+	var view: Hd2dSeaView = _view(_npc())
+	var voyage: VoyageControl = view.session.ctx.state.voyage
+	voyage.wind_direction = 7
+	voyage.wind_speed = 5
+	view.refresh()
+	view.wind.advance(.3)
+	assert_almost_eq(
+		Vector2.UP.rotated(view.wind.angle), Vector2(-1, -1).normalized(), Vector2.ONE * .001
+	)
+	var water := Hd2dSeaSurface.new()
+	add_child_autofree(water)
+	water.set_current(7, 4)
+	water.advance(.5)
+	var phase: float = water.current_phase
+	assert_almost_eq(phase, .25 / 1.1, .001)
+	water.set_current(1, 7)
+	assert_eq(water.current_phase, phase)
+	water.advance(.1)
+	assert_almost_eq(water.current_dir, Vector2.UP, Vector2.ONE * .001)
+	water.advance(.15)
+	assert_almost_eq(water.current_dir, Vector2(1, -1).normalized(), Vector2.ONE * .001)
+	water.set_current(-1, 6)
+	assert_eq(water.current_strength, 0.)
+	phase = water.current_phase
+	water.advance(1.)
+	assert_eq(water.current_phase, phase)
 	view.leave()

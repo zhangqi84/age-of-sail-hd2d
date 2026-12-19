@@ -83,7 +83,8 @@ func test_otto_pub_story_duel_reaches_command_panel() -> void:
 		# 真实游玩走到门口先发 city.door（底图据此取这家店），再开始访问。
 		session.events.emit(&"city.door", {"building_id": building})
 		var task: Callable = func() -> void: await PortFlow.visit(session.ctx, LONDON, building)
-		var ended: bool = await walker.run(task, policy, 30000)
+		# 甲板读招单挑动画按真实时间播放；快机器无头帧率不封顶，改按游戏秒计上限（同 test_ui_walk_combat）。
+		var ended: bool = await walker.run(task, policy, 0, 333.0)
 		report(walker, &"keyboard", ended, "建筑 %d" % building)
 		if not ended:
 			return

@@ -16,6 +16,7 @@ static func run(session: BattleSession, actor: BattleUnit = null) -> void:
 			if side.is_player and not side.units.is_empty():
 				current = side.units[0]
 	var warned: Dictionary[StringName, bool] = {}
+	var focus: int = -1
 	while session.owns():
 		var entries: Array[MenuOption] = []
 		for index: int in OFFSETS.size():
@@ -27,12 +28,14 @@ static func run(session: BattleSession, actor: BattleUnit = null) -> void:
 				)
 			)
 		var spec: MenuSpec = MenuSpec.make(&"combat.information", entries)
+		spec.initial_focus = focus
 		spec.title = InformationText.menu(OFFSETS[0])
 		var answer: Choice = await session.ctx.ui.choose(spec)
 		if not session.owns() or answer.cancelled:
 			return
 		if answer.value < 0 or answer.value >= entries.size() or not entries[answer.value].enabled:
 			continue
+		focus = answer.value
 		await _dispatch(session, answer.value, warned)
 
 
@@ -55,6 +58,7 @@ static func _dispatch(
 
 
 static func _people(session: BattleSession, warned: Dictionary[StringName, bool]) -> void:
+	var focus: int = -1
 	while session.owns():
 		var entries: Array[MenuOption] = []
 		for id: int in session.services.fleet.list_information_people():
@@ -62,11 +66,12 @@ static func _people(session: BattleSession, warned: Dictionary[StringName, bool]
 				MenuOption.make(id, InformationText.person_name(session.state.person(id)))
 			)
 		var answer: Choice = await session.choose(
-			&"combat.information.people", entries, InformationText.menu(OFFSETS[1])
+			&"combat.information.people", entries, InformationText.menu(OFFSETS[1]), {}, focus
 		)
 		if not session.owns() or answer.cancelled:
 			return
 		if entries.any(func(entry: MenuOption) -> bool: return entry.value == answer.value):
+			focus = answer.value
 			var person: Person = session.state.person(answer.value)
 			await _panel(
 				session,
@@ -78,6 +83,7 @@ static func _people(session: BattleSession, warned: Dictionary[StringName, bool]
 
 
 static func _ships(session: BattleSession, warned: Dictionary[StringName, bool]) -> void:
+	var focus: int = -1
 	while session.owns():
 		var entries: Array[MenuOption] = []
 		# RC-080：选项值是单位身份 id()（舰队船槽），详情要按该单位的 ship_uid 查船。
@@ -96,11 +102,13 @@ static func _ships(session: BattleSession, warned: Dictionary[StringName, bool])
 			&"combat.information.ships",
 			entries,
 			InformationText.menu(OFFSETS[2]),
-			{"ship_uids": ships}
+			{"ship_uids": ships},
+			focus
 		)
 		if not session.owns() or answer.cancelled:
 			return
 		if ships.has(answer.value):
+			focus = answer.value
 			var ship_uid: int = ships[answer.value]
 			await _panel(
 				session,
@@ -120,6 +128,7 @@ static func _enemy_fleets(
 	var fleets: Array[BattleSide] = enemies + combat.list_ally_fleets()
 	if fleets.is_empty():
 		return
+	var focus: int = -1
 	while session.owns():
 		var selected: BattleSide = fleets[0]
 		if fleets.size() > 1:
@@ -134,10 +143,13 @@ static func _enemy_fleets(
 			var answer: Choice = await session.choose(
 				&"combat.information.fleets",
 				entries,
-				InformationText.menu(OFFSETS[4 if people else 3])
+				InformationText.menu(OFFSETS[4 if people else 3]),
+				{},
+				focus
 			)
 			if not session.owns() or answer.cancelled:
 				return
+			focus = answer.value
 			selected = null
 			for side: BattleSide in fleets:
 				if side.index == answer.value:

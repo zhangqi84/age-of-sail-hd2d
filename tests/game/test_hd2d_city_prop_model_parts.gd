@@ -52,7 +52,9 @@ func test_hookah_table_uses_small_rug_when_present() -> void:
 	assert_gt(found.size(), 0, "水烟桌下挂了小地毯模型")
 	for node: Node in found:
 		var rug: Node3D = node
-		assert_almost_eq(rug.position.y, 0.0, 0.05, "小地毯贴地")
+		var platform: float = geometry.height(Vector2i(32, 76))
+		assert_almost_eq(platform, 0.4, 0.001, "水烟桌下的石台")
+		assert_almost_eq(rug.position.y, platform, 0.05, "小地毯贴台面")
 
 
 ## 突尼斯地毯摊（用户 2026-11-22 批准，美术 12680736f）：地上那张入库后挂模型，否则照旧平面毯；

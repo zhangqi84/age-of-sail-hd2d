@@ -5,7 +5,7 @@ class_name CityGuide
 extends RefCounted
 
 const LINES: Dictionary[StringName, Array] = {
-	&"mouse": ["walk", "run", "keys", "menu"],
+	&"mouse": ["walk", "run", "keys", "harbor_map", "fleet", "menu"],
 	&"controller": ["pad_stick", "pad_cross", "pad_menu"],
 	&"touch": ["touch_walk", "touch_run", "menu"],
 }
@@ -39,7 +39,13 @@ static func card(device: StringName) -> InfoCardSpec:
 	for key: String in LINES.get(device, LINES[&"mouse"]):
 		# 设置“默认跑步”打开时，方向键、十字键两行说法反过来；键名按当前键位取。
 		var flips: bool = key in ["keys", "pad_cross"] and TravelInput.default_run
-		var args: Array = [run_key()] if key == "keys" else []
+		var args: Array = []
+		if key == "keys":
+			args = [run_key()]
+		elif key == "harbor_map":
+			args = [harbor_map_key()]
+		elif key == "fleet":
+			args = [fleet_key()]
 		texts.append(TextRef.ui("city_guide." + key + ("_run" if flips else ""), args))
 	return InfoCardSpec.card(TextRef.ui("city_guide.title"), &"", InfoCardSpec.PLACE_CENTER).lines(
 		texts
@@ -50,5 +56,21 @@ static func card(device: StringName) -> InfoCardSpec:
 static func run_key(text: TextService = null) -> String:
 	var caps: Array[PackedStringArray] = GameInputBindings.binding_caps(
 		&"app_run", "keyboard", text
+	)
+	return caps[0][1] if not caps.is_empty() else ""
+
+
+## “海港／航海地图”的键盘快捷键现在叫什么（第一个键位；没绑键时为空）。
+static func harbor_map_key(text: TextService = null) -> String:
+	var caps: Array[PackedStringArray] = GameInputBindings.binding_caps(
+		&"app_harbor_map", "keyboard", text
+	)
+	return caps[0][1] if not caps.is_empty() else ""
+
+
+## “舰队”菜单的键盘快捷键现在叫什么（第一个键位；没绑键时为空）。
+static func fleet_key(text: TextService = null) -> String:
+	var caps: Array[PackedStringArray] = GameInputBindings.binding_caps(
+		&"app_fleet", "keyboard", text
 	)
 	return caps[0][1] if not caps.is_empty() else ""

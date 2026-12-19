@@ -54,6 +54,7 @@ func _init(owner: Hd2dCityHouses) -> void:
 	if not Hd2dSceneDesc.flag(spec, "enabled", false) or art == null:
 		return
 	var entries: Array[Dictionary] = _entries(spec)
+	Hd2dCityFrontage.append_fixed(owner, entries, _chosen)
 	var matched: Array = []
 	for house: Hd2dCityHouses.House in owner.houses:
 		for entry: Dictionary in entries:
@@ -532,7 +533,11 @@ func build(lift: float) -> Array[MeshInstance3D]:
 				node.name = "HouseModel_%d_%d" % [house.x0, house.z0]
 				node.mesh = single if single != null else source.mesh
 				node.transform = place * at
+				var fades: Array[ShaderMaterial] = Hd2dCityFrontage.place_part(
+					node, house, _owner.geometry, entry, lift, at
+				)
 				var material: ShaderMaterial = _material(
+					fades,
 					source.get_active_material(surface),
 					materials,
 					_grade(entry),
@@ -540,10 +545,10 @@ func build(lift: float) -> Array[MeshInstance3D]:
 					clampf(Hd2dSceneDesc.number(entry, "ambient", 1.0), 0.0, 1.0)
 				)
 				node.material_override = material
-				node.set_meta(&"chunk", chunk)
+				node.set_meta(&"chunk", "castle" if house.kind == &"castle" else chunk)
 				var ghost: ShaderMaterial = Hd2dCityGhost.attach(node, material, ghosts)
 				if ghost != null:
-					_owner.geometry.fade_materials.append(ghost)
+					fades.append(ghost)
 				nodes.append(node)
 		# 网格与材质已取出，模型实例本身不进场景（parts 引用其中的节点，用完再释放）。
 		root.free()
@@ -671,6 +676,8 @@ static func _matches(
 	house: Hd2dCityHouses.House, entry: Dictionary, houses: Hd2dCityHouses = null
 ) -> bool:
 	var width: int = house.x1 - house.x0
+	if Hd2dCityFrontage.sight_blocked(house, entry, houses):
+		return false
 	if width < int(Hd2dSceneDesc.number(entry, "min_width", 0)):
 		return false
 	if width > int(Hd2dSceneDesc.number(entry, "max_width", 1 << 20)):
@@ -909,14 +916,22 @@ static func _single(mesh: Mesh, surface: int) -> Mesh:
 	var kind: Mesh.PrimitiveType = Mesh.PRIMITIVE_TRIANGLES
 	if source != null:
 		kind = source.surface_get_primitive_type(surface)
+	var arrays: Array = ModelCpuData.surface_arrays(mesh, surface)
+	if arrays.is_empty():
+		return mesh
 	var single: ArrayMesh = ArrayMesh.new()
-	single.add_surface_from_arrays(kind, ModelCpuData.surface_arrays(mesh, surface))  # 不读回显卡
+	single.add_surface_from_arrays(kind, arrays)  # 不读回显卡
 	return single
 
 
 ## 模型自带材质换成城市淡出着色器：底色贴图按网格 UV 取，底色乘 albedo；没有贴图时用顶点色（若模型带）。
 func _material(
-	source: Material, cache: Dictionary, grade: Vector4, tint: Color, ambient: float
+	fades: Array[ShaderMaterial],
+	source: Material,
+	cache: Dictionary,
+	grade: Vector4,
+	tint: Color,
+	ambient: float
 ) -> ShaderMaterial:
 	var key: Array = [source, grade, tint, ambient]
 	if cache.has(key):
@@ -941,7 +956,7 @@ func _material(
 	material.set_shader_parameter(&"circle_fade", false)
 	# 环境光响应（配置项 ambient，0–1，默认 1）：压低场景环境光对模型暗部的抬亮，明暗对比贴近效果图。
 	material.set_shader_parameter(&"ambient_scale", ambient)
-	_owner.geometry.fade_materials.append(material)
+	fades.append(material)
 	cache[key] = material
 	return material
 

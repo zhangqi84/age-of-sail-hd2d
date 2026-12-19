@@ -117,6 +117,9 @@ static func worst(houses: Array, face: Vector2i, cell_meters: float, rule: Dicti
 			else (house.x1 - house.x0) * cell_meters * 0.5
 		)
 		var ridge_at: float = north + half if house.ridge_x else north - VERGE
+		if house.has_meta(&"street_box"):
+			var actual: AABB = house.get_meta(&"street_box")
+			ridge_at = actual.position.z
 		var over: float = house.eave + house.slope * half - (height + (ridge_at - front) * rise)
 		result = maxf(result, over)
 	return result

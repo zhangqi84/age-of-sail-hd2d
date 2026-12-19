@@ -34,10 +34,10 @@ func flags(game: GameState, values: Dictionary) -> void:
 
 
 func adventure(game: GameState, value: int) -> void:
-	fame(game).adventure = value
+	_fame(game).adventure = value
 
 
-func fame(game: GameState) -> HeroFame:
+func _fame(game: GameState) -> HeroFame:
 	for entry: HeroFame in game.hero_fame:
 		if entry.id == game.player.hero_id:
 			return entry
@@ -162,7 +162,7 @@ func test_piracy_and_trade_fame_floors_read_their_own_fame() -> void:
 	phase(game, 1, 0)
 	adventure(game, 50000)
 	assert_eq(StoryGoal.current(game).id, &"ui:goal.story.catalina.first_fight", "冒险名声高也不算")
-	fame(game).piracy = 1
+	_fame(game).piracy = 1
 	assert_eq(StoryGoal.current(game).id, &"ui:goal.story.catalina.not_seville")
 	phase(game, 6, 0)
 	adventure(game, 0)
@@ -171,9 +171,9 @@ func test_piracy_and_trade_fame_floors_read_their_own_fame() -> void:
 	assert_eq(goal.args, [15000])
 	hero(game, 5)
 	phase(game, 5, 0)
-	fame(game).trade = 39999
+	_fame(game).trade = 39999
 	assert_eq(StoryGoal.current(game).id, &"ui:goal.story.fame_trade")
-	fame(game).trade = 40000
+	_fame(game).trade = 40000
 	assert_eq(StoryGoal.current(game).id, &"ui:goal.story.alan.harbor")
 
 
@@ -231,7 +231,7 @@ func test_alan_ally_pub_needs_an_ottoman_port() -> void:
 	var game: GameState = state()
 	hero(game, 5)
 	phase(game, 5, 0)
-	fame(game).trade = 40000
+	_fame(game).trade = 40000
 	flags(game, {"flag_0": true})
 	var saved: Array[int] = []
 	for location: PortLocation in game.port_locations:
@@ -289,3 +289,22 @@ func test_real_table_has_text_in_both_locales() -> void:
 func _args(entry: Dictionary) -> Array:
 	var args: Array = entry.get("args", [])
 	return args
+
+
+## UX-010 & UX-011：去“剧情就会继续”的出戏元措辞；靠普通港后从“进任意港口”切为“进城内设施打探”。
+func test_ux010_ux011_any_port_goal_is_narrative_and_switches_to_facility_in_port() -> void:
+	var game: GameState = state()
+	phase(game, 2, 0)
+	adventure(game, 8000)
+	game.world.current_port_id = -1
+	assert_eq(StoryGoal.current(game).id, &"ui:goal.story.any_port", "海上仍提示靠港打探")
+	game.world.current_port_id = 0
+	assert_eq(StoryGoal.current(game).id, &"ui:goal.story.any_facility", "进了普通港切为进设施打探")
+	for locale: StringName in [&"zh_Hans", &"zh_Hant"]:
+		var text: TextService = TextService.load_from("res://content/text")
+		text.set_locale(locale)
+		for key: String in ["goal.story.any_port", "goal.story.any_facility", "goal.story.sail"]:
+			var shown: String = text.plain(TextRef.ui(key))
+			assert_false(shown.begins_with("ui:"), "%s 有文案：%s" % [locale, key])
+			assert_false(shown.contains("剧情就会继续"), "%s 不写系统元措辞：%s" % [locale, shown])
+			assert_false(shown.contains("劇情就會繼續"), "%s 不写系统元措辞：%s" % [locale, shown])

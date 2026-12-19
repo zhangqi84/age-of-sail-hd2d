@@ -62,6 +62,7 @@ var _queue: Array[BattleFrame] = []
 var _sfx: BattleSfxCues = BattleSfxCues.new()
 var _draining: bool = false
 var _active: bool = true
+var _reframe_pick: bool = false
 var _cursor: Vector2i = Vector2i.ZERO
 var _preview: Vector2i = Vector2i(-1, -1)
 ## 移动计划中已走的预览格（combat.move_preview 的 count 为步数）。
@@ -346,15 +347,7 @@ func _show_units(
 	fx.update_damage()
 	var view: Rect2i = battle.viewport
 	grid.set_view(view)
-	var middle: Vector2 = Vector2(view.position) + Vector2(view.size) * 0.5
-	# 焦点相对视窗中心的偏移（battle.json framing）：让视窗落在效果图位置，避开底部舰栏。
-	var framing: Dictionary = Hd2dSceneDesc.section(_scene_desc, "framing")
-	middle += Vector2(
-		Hd2dSceneDesc.number(framing, "focus_x_cells", 0.0),
-		Hd2dSceneDesc.number(framing, "focus_y_cells", 0.0)
-	)
-	middle += land_bias(_terrain_classes, view, framing)
-	board.stage.focus_on(Vector3(middle.x, 0.0, middle.y + 0.25) * cell_size)
+	BattleFraming.apply(self)
 
 
 ## 每艘船的外观：船型（Ship.type_id）、旗色（玩家旗舰色；其余按 WorldService.fleet_look 的国别，查询不可用时
@@ -413,8 +406,11 @@ func request_input(spec: BattleInputSpec) -> BattleCommand:
 	var owner: FlowContext = session.ctx
 	_spec = spec
 	_selected_uid = spec.unit_uid
+	if spec.id == &"combat.command":
+		_enemy_uid = BattleHudFeed.enemy_uid(owner.services.combat as CombatService, _enemy_uid)
 	refresh()
 	_mark_input(spec)
+	BattleFraming.apply(self)
 	_clicks.resume.call_deferred(self, spec.id, _preview)
 	if hud != null:
 		_hud_menu = _input_menu(spec)
@@ -550,6 +546,7 @@ func pick_on_map(spec: MapPickSpec) -> Choice:
 	if not _active or session == null:
 		return Choice.cancel()
 	var owner: FlowContext = session.ctx
+	var prev_enemy_uid: int = _enemy_uid
 	_pick = spec
 	overlay.map_navigation = true
 	# RC-412：准备期间 refresh、_set_cursor 的 HUD 推送暂缓，末尾只建一次点选菜单、推一次（最终内容不变）。
@@ -557,19 +554,14 @@ func pick_on_map(spec: MapPickSpec) -> Choice:
 	refresh()
 	var combat: CombatService = session.ctx.services.combat
 	var selected: BattleUnit = combat.get_battle_unit(_selected_uid)
-	_set_cursor(
-		(
-			selected.position
-			if selected != null and _battle.viewport.has_point(selected.position)
-			else _battle.viewport.position
-		)
-	)
+	var cell: Vector2i = selected.position if selected != null else _battle.viewport.position
+	_set_cursor(cell if _battle.viewport.has_point(cell) else _battle.viewport.position)
 	var started: int = FrameLog.begin()
 	_targets.begin(self, spec, selected)
 	FrameLog.lap(&"battle_targets", started)
 	_hold_hud = false
 	if hud != null:
-		_hud_menu = _pick_menu()
+		_hud_menu = _targets.menu_for(self)
 		_push_hud()
 	else:
 		overlay.begin()
@@ -579,6 +571,8 @@ func pick_on_map(spec: MapPickSpec) -> Choice:
 		overlay.add_button(overlay.label(TextRef.ui("common.cancel")), &"cancel", 0)
 		overlay.focus_first()
 	var answer: Choice = await picked
+	if answer.cancelled and _active and session.ctx == owner:
+		_enemy_uid = BattleHudFeed.enemy_uid(combat, prev_enemy_uid)
 	_orders.note_pick(spec, answer)
 	_detail.note_pick(spec, answer)
 	_pick = null
@@ -622,17 +616,19 @@ func select_map_cell(cell: Vector2i) -> bool:
 	return false
 
 
-func _set_cursor(cell: Vector2i) -> void:
+func _set_cursor(cell: Vector2i, reframe: bool = true) -> void:
 	_cursor = cell
+	_reframe_pick = reframe
 	grid.set_cursor(cell)
 	# 选格时敌舰栏显示光标下的敌船。
 	if _pick != null:
 		for unit: BattleUnit in units:
 			if unit.position == cell and not _is_ally(unit):
-				_enemy_uid = unit.id()
+				var combat: CombatService = session.ctx.services.combat
+				_enemy_uid = BattleHudFeed.enemy_uid(combat, unit.id())
 		_targets.hover(self, cell)
 		if not _hold_hud:
-			_hud_menu = _pick_menu() if hud != null else _hud_menu
+			_hud_menu = _targets.menu_for(self) if hud != null else _hud_menu
 			_push_hud()
 
 
@@ -721,7 +717,10 @@ func _play_event(frame: BattleFrame) -> void:
 	refresh()
 	if event.type == &"combat.ship_sunk":
 		# 沉没的船在快照里已不可见，先开始下沉补间，同步单位时才不会被直接移除。
-		await fx.play_sink(_int(event.data, "id"))
+		var sunk: int = _int(event.data, "id")
+		if _enemy_uid == sunk:
+			_enemy_uid = -1
+		await fx.play_sink(sunk)
 	elif event.type == &"combat.moved":
 		unit_layer.hold(_int(event.data, "id"))
 	if frame.battle != null:
@@ -736,6 +735,7 @@ func _play_event(frame: BattleFrame) -> void:
 			_path[count - 1] = point
 		_preview = point if count > 0 else Vector2i(-1, -1)
 		unit_layer.preview(_selected_uid, point, _int(event.data, "direction"))
+		BattleFraming.apply(self)
 	elif event.type == &"combat.moved":
 		_preview = Vector2i(-1, -1)
 		_path.clear()
@@ -755,6 +755,7 @@ func _play_event(frame: BattleFrame) -> void:
 		)
 	elif event.type == &"combat.boarded":
 		grid.clear_marks()
+		_enemy_side_target(_int(event.data, "attacker"), _int(event.data, "target"))
 		await _sfx.board(fx, _int(event.data, "attacker"), _int(event.data, "target"))
 	elif event.type == &"combat.log" and event.data.get("text") is TextRef:
 		var ref: TextRef = event.data["text"]
@@ -781,16 +782,18 @@ func set_input_paused(value: bool) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if overlay == null or overlay.paused or not is_menu_waiting():
+	if not _active or board == null or board != Hd2dOverlayViewport.top_shown():
+		return
+	board.consume_pointer(event)
+	if overlay.paused or not is_menu_waiting():
 		return
 	var moving: bool = _spec != null and _spec.id == &"combat.move"
-	var motion: InputEventMouseMotion = event as InputEventMouseMotion
-	var at: Vector2i = pick_cell(motion.position) if motion != null else _cursor
-	if event is InputEventMouseMotion and moving:
-		_clicks.hover(self, at)
-	elif event is InputEventMouseMotion and _pick != null and at.x >= 0 and at != _cursor:
-		_set_cursor(at)  # A2 第 2 帧：选目标时鼠标悬停也移光标（敌舰栏、亮圈、弹道跟着走）。
 	if event is InputEventMouseMotion:
+		var at: Vector2i = pick_cell((event as InputEventMouseMotion).position)
+		if moving:
+			_clicks.hover(self, at)
+		elif _pick != null and at.x >= 0 and at != _cursor:
+			_set_cursor(at, false)  # A2 第 2 帧：选目标时鼠标悬停也移光标（敌舰栏、亮圈、弹道跟着走）。
 		return
 	var point: Vector2
 	var pressed: bool = false
@@ -807,7 +810,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var cell: Vector2i = pick_cell(point)
 	if _pick != null:
 		if cell.x >= 0 and cell != _cursor:
-			_set_cursor(cell)
+			_set_cursor(cell, false)
 		select_map_cell(cell)
 	elif moving:
 		_clicks.go(self, cell)
@@ -817,6 +820,9 @@ func leave() -> void:
 	if overlay != null:
 		overlay.paused = false
 	_active = false
+	_enemy_uid = -1
+	_selected_uid = -1
+	_last_log = ""
 	_sfx.flush(_queue)
 	_queue.clear()
 	if _spec != null:
@@ -967,7 +973,9 @@ func _input_menu(spec: BattleInputSpec) -> CombatHudMenu:
 		)
 		if spec.id == &"combat.turn":
 			title = _clicks.turn_title(self, spec, option)
-		menu.options.append(CombatHudOption.make(title, action, option.value, option.enabled))
+		var row: CombatHudOption = CombatHudOption.make(title, action, option.value, option.enabled)
+		row.hint = option.hint
+		menu.options.append(row)
 	menu.cancellable = spec.id != &"combat.command"  # 根层八项、无上一层不可取消（RC-354）
 	if menu.cancellable:
 		menu.options.append(
@@ -976,24 +984,11 @@ func _input_menu(spec: BattleInputSpec) -> CombatHudMenu:
 	return menu
 
 
-## 选格菜单：方向键移光标（grid），确认选格（pick），可取消。
-func _pick_menu() -> CombatHudMenu:
-	var menu: CombatHudMenu = CombatHudMenu.new()
-	menu.id = &"combat.pick"
-	menu.grid = true
-	# A2 第 1 帧：攻击选目标只留“取消”，确认靠点船或确认键（grid 菜单的 pick）。
-	if not _targets.attacking:
-		menu.options.append(CombatHudOption.make(_clicks.commit_title(self, _cursor), &"pick", 0))
-	menu.options.append(
-		CombatHudOption.make(overlay.label(TextRef.ui("common.cancel")), &"cancel", 0)
-	)
-	return menu
-
-
-## 炮击后敌舰栏显示被打的敌船（我方挨打时显示开炮的敌船）。
-## RC-363（RCW-0218）：按开炮方判断，见 Hd2dBattleTargetPick.enemy_side_uid。
+## 视窗外交战不覆盖原本仍有效的目标。
 func _enemy_side_target(attacker: int, target: int) -> void:
-	_enemy_uid = Hd2dBattleTargetPick.enemy_side_uid(attacker, target, units, _is_ally)
+	var combat: CombatService = session.ctx.services.combat
+	var uid: int = Hd2dBattleTargetPick.enemy_side_uid(attacker, target, combat)
+	_enemy_uid = uid if uid >= 0 else BattleHudFeed.enemy_uid(combat, _enemy_uid)
 
 
 func _is_ally(unit: BattleUnit) -> bool:

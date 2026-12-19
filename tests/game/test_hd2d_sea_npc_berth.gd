@@ -76,6 +76,10 @@ func test_docked_fleet_uses_berth() -> void:
 	layer.sync(world)
 	var expect: Vector3 = Hd2dSeaFleetLayer.ship_point(Vector2i(20, 20), 1.0) + BERTH_SHIFT
 	assert_true(layer.ship_of(npc.uid).position.is_equal_approx(expect), "停港舰队画在泊位")
+	assert_lt(layer.ship_of(npc.uid).scale.x, 1.0)
+	npc.status_condition_4 = false
+	layer.sync(world)
+	assert_eq(layer.ship_of(npc.uid).scale, Vector3.ONE)
 
 
 func test_fleet_on_port_cell_counts_as_docked() -> void:

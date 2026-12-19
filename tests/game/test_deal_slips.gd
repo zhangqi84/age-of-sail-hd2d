@@ -105,6 +105,10 @@ func test_zero_money_drops_the_second_line() -> void:
 	assert_lt(single.aspect * single.width, two.aspect * two.width, "单行卡比两行矮")
 	var paid: Dictionary = feed.content(ctx, _label, _event(&"economy.supplied", {"money": 340}))
 	assert_eq(_sub(paid), _delta(-340))
+	var inline: Dictionary = feed.content(
+		ctx, _label, _event(&"economy.supplied", {"money": 340, "on_checklist": true})
+	)
+	assert_true(inline.is_empty(), "出航检查卡已显示本次花费，居中大卡不遮住续航")
 	var desk: bool = paid.get("desk", true)
 	assert_false(desk, "补给表关了才出，停整屏正中")
 	var screen: bool = paid.get("screen", false)

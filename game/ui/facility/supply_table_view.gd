@@ -1,6 +1,6 @@
 # A3 码-04 补给表一屏（定稿帧 15）：工作台大面板，卷轴标题“补给”；左上“装上｜卸下”页签；表头四项
 # （图标、名称、单价）与“舱位”；每船一行：船图线稿、船名与船型、四格现有份数、舱位条与“已用／容量”；
-# 左下两个预设钮与右下“本次花费　现金”。接管 SupplyTableSpec：点格交回格号，点页签交回 TOGGLE，返回走取消。
+# 左下一键补给与右下“本次花费　现金”。接管 SupplyTableSpec：点格交回格号，点页签交回 TOGGLE，返回走取消。
 # 选格后规则层照旧弹数量框：表留在画面上（只看不能点），数量卡贴在表右侧（beside），成交后表重画。
 class_name SupplyTableView
 extends UiScreen
@@ -29,11 +29,6 @@ const BAR: Vector2 = Vector2(190, 22)
 const ROW_HEIGHT: float = 150.0
 ## 铆扣带最窄高度（1920 设计值）：每行上下本有留白、格子居中，带窄一点铆扣也压不到格子。
 const RIVET_BAND: float = 16.0
-## 左下两个预设钮（定稿帧 15：196×52、296×52）。
-const PRESETS: Array[Array] = [
-	[SupplyTableSpec.PRESET_WATER, "harbor.table.fill_water", Vector2(196, 52)],
-	[SupplyTableSpec.PRESET_FOOD, "harbor.table.match_food", Vector2(296, 52)],
-]
 const ICON: float = 30.0
 const GOLD: Color = Color("d4a531")
 const TRACK: Color = Color("2e2418")
@@ -50,6 +45,7 @@ var _spec: SupplyTableSpec
 var _art: ArtResolver
 var _cells: Array[Button] = []
 var _tabs: HdTabs
+var _quick: Button
 var _current: int = 0
 ## 表右缘不得超过这里（屏幕像素，数量卡左缘减间距）；-1 表示不限。界面倍率变了就重算。
 var _right_limit: float = -1.0
@@ -168,6 +164,8 @@ func handle_input(event: InputEvent) -> bool:
 	if not _live or _cells.is_empty():
 		return false
 	var kinds: int = HarborRules.KINDS.size()
+	if _quick_input(event, kinds):
+		return true
 	var moves: Dictionary[StringName, int] = {
 		&"app_left": -1, &"app_right": 1, &"app_up": -kinds, &"app_down": kinds
 	}
@@ -189,6 +187,26 @@ func handle_input(event: InputEvent) -> bool:
 	return false
 
 
+func _quick_input(event: InputEvent, kinds: int) -> bool:
+	if is_instance_valid(_quick):
+		if _quick.has_focus():
+			if GameInputActions.pressed(event, &"app_up", true):
+				_focus(_current)
+				return true
+			if (
+				GameInputActions.pressed(event, &"app_confirm")
+				and not event is InputEventMouseButton
+			):
+				_open_quick()
+				return true
+		elif (
+			_current + kinds >= _cells.size() and GameInputActions.pressed(event, &"app_down", true)
+		):
+			_quick.grab_focus()
+			return true
+	return false
+
+
 func _k() -> float:
 	return UiScale.factor / 1.5
 
@@ -199,6 +217,7 @@ func _rebuild() -> void:
 	var k: float = _k()
 	size = get_viewport_rect().size
 	_cells.clear()
+	_quick = null
 	var panel: Rect2 = _panel_rect(k)
 	var bench: PanelContainer = HdWorkbench.build(
 		self, _art, host.label(TextRef.ui("harbor.table.title")), k
@@ -507,7 +526,7 @@ func _round(color: Color, k: float) -> StyleBoxFlat:
 	return box
 
 
-## 底部：左边两个预设钮（只在装上页），右边“本次花费　现金”。不写后果说明（用户 11-12）。
+## 底部：左边一键补给（只在装上页），右边“本次花费　现金”。不写后果说明（用户 11-12）。
 func _footer(k: float) -> VBoxContainer:
 	var box: VBoxContainer = VBoxContainer.new()
 	box.name = "FooterBox"
@@ -517,16 +536,11 @@ func _footer(k: float) -> VBoxContainer:
 	foot.add_theme_constant_override(&"separation", roundi(24 * k))
 	box.add_child(foot)
 	if not _spec.dumping:
-		for preset: Array in PRESETS:
-			var value: int = preset[0]
-			var key: String = preset[1]
-			var minimum: Vector2 = preset[2]
-			var button: Button = HdWidgets.button(
-				foot, _art, host.label(TextRef.ui(key)), &"quiet", k, minimum
-			)
-			button.name = "Preset%d" % absi(value)
-			button.focus_mode = Control.FOCUS_NONE
-			button.pressed.connect(_preset.bind(value))
+		_quick = HdWidgets.button(
+			foot, _art, host.label(TextRef.ui("harbor.quick.open")), &"primary", k, Vector2(256, 52)
+		)
+		_quick.name = "QuickSupply"
+		_quick.pressed.connect(_open_quick)
 	var gap: Control = Control.new()
 	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -581,10 +595,10 @@ func _pick(index: int) -> void:
 	host.submit(Choice.answer(index))
 
 
-func _preset(value: int) -> void:
+func _open_quick() -> void:
 	if not _live or host == null or not host.active:
 		return
-	host.submit(Choice.answer(value))
+	host.submit(Choice.answer(SupplyTableSpec.QUICK))
 
 
 func _toggle() -> void:

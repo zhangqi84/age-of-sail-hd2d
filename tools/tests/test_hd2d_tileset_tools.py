@@ -38,7 +38,7 @@ def test_committed_drafts_use_the_same_layout_and_heights():
         assert draft_tileset.dump(table) == text
         assert [item["id"] for item in table["tiles"]] == list(range(240))
         for item in table["tiles"]:
-            expected = draft_tileset.row(item["id"], item["category"])
+            expected = draft_tileset.row(item["id"], item["category"], tileset)
             assert item["height"] == expected["height"], item
             assert item["part"] == expected["part"], item
 
@@ -94,3 +94,36 @@ def test_classify_rules_cover_the_main_categories():
     assert draft_tileset.classify({**base, "south": 0.8}) == "roof"
     assert draft_tileset.classify({**base, "light": 0.2, "dark": 0.4}) == "window"
     assert draft_tileset.classify(base) == "wall"
+
+
+def test_precinct_old_sills(monkeypatch):
+    """重画街区地坪时，各区旧门槛和造船台残格都应清除。"""
+    monkeypatch.syspath_prepend(str(ROOT / "tools/hd2d/precincts"))
+    from layout import OLD_SILLS
+
+    assert set(OLD_SILLS[0]) == {34, 40, 110, 111, 112, 206}
+    assert OLD_SILLS[1] == (30,)
+    assert set(OLD_SILLS[3]) == {22, 25, 26, 30}
+    assert OLD_SILLS[6] == (25,)
+
+
+def test_shore_masks_match_atlas(monkeypatch):
+    """逐块对照原版像素，重跑岸线工具不能改动水格和栈桥。"""
+    import os
+
+    monkeypatch.syspath_prepend(str(ROOT / "tools/hd2d"))
+    import water_masks
+
+    data = Path(os.environ.get("NEWKOUKAI2_DATA", ROOT / "data"))
+    for tileset in range(1, 7):
+        path = ROOT / f"content/hd2d/tileset_{tileset}.json"
+        text = path.read_text(encoding="utf-8")
+        table = json.loads(text)
+        for row in table["tiles"]:
+            if row["category"] == "shore":
+                mask = row["water_mask"].split("|")
+                assert len(mask) == 4 and all(len(line) == 4 for line in mask)
+                assert set("".join(mask)) == {".", "#"}
+        if (data / "maps/city/000.json").exists():
+            found = water_masks.masks(data, tileset, table)
+            assert water_masks.apply(path, found, "", shore_only=True) == text

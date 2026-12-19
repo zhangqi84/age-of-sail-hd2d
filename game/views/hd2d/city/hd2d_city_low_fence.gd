@@ -34,7 +34,7 @@ static func cells(geometry: Hd2dCityGeometry) -> Dictionary:
 				or geometry.houses.covers(cell)
 			):
 				continue
-			found[cell] = CityMapRules.is_blocked(map, cell)
+			found[cell] = not geometry.stands_on(cell)
 	if any and Hd2dSceneDesc.flag(rule, "roof_strips", false):
 		_roof_strips(geometry, found, high)
 	return found
@@ -74,7 +74,7 @@ static func _roof_strips(geometry: Hd2dCityGeometry, found: Dictionary, high: fl
 			if lo.x != hi.x and lo.y != hi.y:
 				continue
 			for cell: Vector2i in strip:
-				found[cell] = CityMapRules.is_blocked(map, cell)
+				found[cell] = not geometry.stands_on(cell)
 
 
 static func _leftover_roof(geometry: Hd2dCityGeometry, cell: Vector2i) -> bool:

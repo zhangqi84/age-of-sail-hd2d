@@ -59,6 +59,36 @@ func city_props() -> Dictionary:
 	return _checked(relative, read(relative), Hd2dDescSchema.check_props(read(relative)))
 
 
+## 游戏与海港图用实景规则；city_props 保留底图，兼容无扩展美术套与程序建筑。
+func city_plan(art: ArtResolver) -> Dictionary:
+	var base: Dictionary = city_props()
+	if not base.has("houses") or art == null:
+		return base
+	var layer: Dictionary = read("city_frontages.json")
+	if number(layer, "schema", 0) != 1:
+		return base
+	var plan: Dictionary = base.duplicate(true)
+	var houses: Dictionary = section(plan, "houses")
+	var regions: Dictionary = section(houses, "regions")
+	var additions: Dictionary = section(layer, "regions")
+	for name: String in additions:
+		var region: Dictionary = section(regions, name)
+		var maps: Dictionary = region.get_or_add("map_rules", {})
+		var table: Dictionary = section(additions, name)
+		for id: String in table:
+			var patch: Dictionary = section(table, id)
+			var rules: Dictionary = section(patch, "models")
+			if not Hd2dCityHouseStyle.available(art, rules):
+				continue
+			var target: Dictionary = maps.get_or_add(id, {})
+			for key: String in patch:
+				if key == "castle":
+					section(target, key).merge(section(patch, key), true)
+				else:
+					target[key] = patch[key]
+	return plan
+
+
 ## 港口的文化区键（culture_regions.json）；未登记时返回 fallback。
 func culture_region(port_key: String, fallback: StringName = &"south_europe") -> StringName:
 	var relative: String = "culture_regions.json"

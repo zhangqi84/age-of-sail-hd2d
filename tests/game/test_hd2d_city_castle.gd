@@ -169,10 +169,20 @@ func test_design_basis_parts() -> void:
 		assert_eq(
 			_root.find_children(part, "MeshInstance3D", true, false).size(), 1, "伦敦有 %s" % part
 		)
+	var dome: MeshInstance3D = _root.find_child("Castle_slate", true, false)
+	var lead: ShaderMaterial = dome.material_override
+	var textured: bool = lead.get_shader_parameter(&"use_texture")
+	assert_false(textured, "伦敦白塔显式 none，保留纯色")
+	var tint: Color = lead.get_shader_parameter(&"albedo")
+	assert_eq(tint, Color("5c626b"))
 	var amsterdam: Hd2dCityGeometry = _port(33)
 	assert_eq(_root.find_children("Castle_white", "MeshInstance3D", true, false).size(), 0)
 	assert_eq(_root.find_children("Castle_slate", "MeshInstance3D", true, false).size(), 1, "圆锥顶")
 	var castle: Dictionary = Hd2dCityCastle.rules(amsterdam.houses.spec)
+	var cone: MeshInstance3D = _root.find_child("Castle_slate", true, false)
+	var tile: ShaderMaterial = cone.material_override
+	var slate_tex: Texture2D = tile.get_shader_parameter(&"albedo_texture")
+	assert_eq(slate_tex, amsterdam.art_texture("mat", "roof_slope_b"), "阿姆斯特丹未指定借图，仍取本区石板")
 	assert_eq(Hd2dSceneDesc.text(castle, "wall_mat", ""), "wall_b", "红砖")
 	for item: Variant in castle.get("towers", []):
 		var tower: Dictionary = item

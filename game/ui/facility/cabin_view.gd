@@ -74,6 +74,18 @@ func ok_button() -> Button:
 
 ## ↑↓ 换滑条（再往下到按钮），←→ 调当前滑条或在按钮间换；确认键即“确定”。
 func handle_input(event: InputEvent) -> bool:
+	if (
+		_row < 2
+		and is_instance_valid(_crew)
+		and HdEditableNumber.handle_digit(event, (_crew if _row == 0 else _guns).box)
+	):
+		return true
+	if HdEditableNumber.digit_char(event) == "0":
+		return true
+	return _navigation_input(event)
+
+
+func _navigation_input(event: InputEvent) -> bool:
 	if _crew == null:
 		return false
 	for action: StringName in [&"app_up", &"app_down"]:
@@ -150,6 +162,10 @@ func _rebuild() -> void:
 	)
 	_ok.name = "Ok"
 	_ok.pressed.connect(_submit)
+	_crew.guard_submit(_ok)
+	_guns.guard_submit(_ok)
+	_crew.box.get_line_edit().focus_entered.connect(func() -> void: _row = 0)
+	_guns.box.get_line_edit().focus_entered.connect(func() -> void: _row = 1)
 	_cancel = HdWidgets.button(
 		buttons, _art, host.label(TextRef.ui("common.cancel")), &"quiet", k, BUTTON
 	)
@@ -296,6 +312,8 @@ func _mark_row() -> void:
 
 func _submit() -> void:
 	if not visible or _crew == null:
+		return
+	if _crew.corrected() or _guns.corrected():
 		return
 	var choice: Choice = Choice.answer(_crew.value)
 	choice.text = str(_guns.value)

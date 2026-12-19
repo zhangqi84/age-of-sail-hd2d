@@ -71,7 +71,7 @@ func cell_value(ctx: FlowContext, point: Vector2i) -> int:
 	return (point.y - origin.y) * SeaScoutRules.WINDOW + point.x - origin.x
 
 
-func scout_text(key: StringName) -> String:
+func _scout_text(key: StringName) -> String:
 	var identifier: String = SeaScoutFlow.TEXT[key]
 	return "show_text:" + identifier
 
@@ -126,7 +126,7 @@ func test_empty_cell_prints_d7_and_picks_again() -> void:
 		. assign(
 			[
 				{"expect": "pick_on_map:voyage.scout", "choose": cell_value(ctx, point)},
-				{"expect": scout_text(&"none")},
+				{"expect": _scout_text(&"none")},
 				{"expect": "pick_on_map:voyage.scout", "cancelled": true},
 			]
 		)
@@ -203,7 +203,7 @@ func test_pirate_band_rolls_main_rng_against_best_knowledge() -> void:
 			{"expect": "voyage.scout.panel"},
 		]
 		if knowledge > 0:
-			answers.append({"expect": scout_text(&"pirate")})
+			answers.append({"expect": _scout_text(&"pirate")})
 		answers.append({"expect": "pick_on_map:voyage.scout", "cancelled": true})
 		input(ctx)._answers.assign(answers)
 		var copy: GameRng = GameRng.create_main(ctx.rng.main.seed_state)
@@ -348,3 +348,28 @@ func test_quick_flow_skips_target_lists() -> void:
 	assert_eq(SeaQuickFlow.blocked(state, -3, SeaQuickFlow.Kind.SCOUT), SeaQuickFlow.FAR)
 	await SeaQuickFlow.run(ctx, SeaQuickFlow.encode(uid, SeaQuickFlow.Kind.NEGOTIATE))
 	assert_eq(input(ctx).remaining(), 0, "够不着时什么都不做")
+
+
+func test_docked_scout_and_action_reasons() -> void:
+	var state: GameState = sea_state()
+	var target: Fleet = other(state)
+	var ctx: FlowContext = context(state, [])
+	target.status_condition_4 = true
+	assert_eq(
+		SeaQuickFlow.blocked(state, target.uid, SeaQuickFlow.Kind.ATTACK), SeaQuickFlow.DOCKED
+	)
+	assert_eq(SeaQuickFlow.blocked(state, target.uid, SeaQuickFlow.Kind.SCOUT), &"")
+	assert_eq(SeaScoutFlow.panel(ctx, target).title.id, &"ui:sea.quick.moored")
+	target.status_condition_4 = false
+	var tiles := PackedByteArray()
+	tiles.resize(10000)
+	tiles[4141] = 0x74
+	var map := WorldMapDef.new(100, 100, tiles)
+	assert_eq(
+		SeaQuickFlow.blocked(state, target.uid, SeaQuickFlow.Kind.NEGOTIATE, map),
+		SeaQuickFlow.DOCKED
+	)
+	target.world_x = 50
+	assert_eq(
+		SeaQuickFlow.blocked(state, target.uid, SeaQuickFlow.Kind.NEGOTIATE, map), SeaQuickFlow.FAR
+	)

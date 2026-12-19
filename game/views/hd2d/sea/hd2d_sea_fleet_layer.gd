@@ -16,6 +16,10 @@ const STEP_SNAP_CELLS: float = 8.0
 ## 不横穿名牌、岸角，也不一帧跳过去。
 const BERTH_FADE_SECONDS: float = 0.15
 
+## 与旗舰距离不超过十格的行船才换动态旗，远处保留模型原旗。
+const PENNANT_RADIUS: float = 10.0
+var wind: WindPennant.Wind
+var focus_cell: Vector2i
 var cell_meters: float = 1.0
 var npc_color: Color = Color("c3b68f")
 var ships_desc: Dictionary = {}
@@ -59,6 +63,7 @@ func _process(_delta: float) -> void:
 		if ship != null and ship.visible:
 			var center: Vector2 = Vector2(ship.position.x, ship.position.z) / cell_meters
 			var lift: Vector3 = pose.call(center, ship.facing())
+			lift.x /= ship.scale.y  # 停港船缩小轮廓，保持水线与浪高一致。
 			ship.set_pose(lift)
 
 
@@ -98,6 +103,22 @@ static func steer_step(ship: Hd2dSeaShip, start: Vector3, goal: Vector3, heading
 
 
 ## 按 core 的可见列表同步：同一舰队复用节点（船模只在船型或旗色变化时重建），离开视窗的删掉。
+func configure_wind(field: WindPennant.Wind, player: Hd2dSeaShip, tier: int) -> void:
+	field.tier = tier
+	wind = field if tier > Hd2dSeaQuality.LOW else null
+	if player != null:
+		player.set_wind(field)
+	for uid: int in drawn:
+		var ship: Hd2dSeaShip = ship_of(uid)
+		if ship == null or ship.get_meta(&"docked", false):
+			continue
+		var near: bool = (
+			Vector2(ship.position.x, ship.position.z).distance_to(Vector2(focus_cell) * cell_meters)
+			<= PENNANT_RADIUS * cell_meters
+		)
+		ship.set_wind(wind if near else null)
+
+
 func sync(world: WorldService) -> void:
 	LoadingPulse.beat()
 	drawn.clear()
@@ -131,8 +152,12 @@ func sync(world: WorldService) -> void:
 			ship.set_heading(fleet.heading, not drawn_before)
 			var cell: Vector2i = Vector2i(fleet.world_x, fleet.world_y)
 			var in_port: bool = docked(world, fleet)
+			var near: bool = cell.distance_to(focus_cell) <= PENNANT_RADIUS
+			ship.set_wind(wind if near and not in_port else null)
 			var arriving: bool = drawn_before and in_port and not ship.get_meta(&"docked", false)
 			ship.set_meta(&"docked", in_port)
+			# 靠泊船收小轮廓，停靠期间保持泊位朝向，出港立即恢复。
+			ship.scale = Vector3.ONE * (0.74 if in_port else 1.0)
 			var berth: Vector3 = (
 				place.call(cell, ship.length_cells, fleet.uid, fleet.heading)
 				if in_port and place.is_valid()

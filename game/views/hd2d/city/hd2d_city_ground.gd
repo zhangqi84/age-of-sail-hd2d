@@ -102,6 +102,20 @@ static func for_city(
 	apply_extras(node, keys, textures.find(open) + 1 if open != null else 0)
 	var street: Texture2D = geometry.art_texture("mat", Hd2dSceneDesc.text(keys, "street", ""))
 	apply_street_look(node, keys, textures.find(street) + 1 if street != null else 0)
+	var spec: Dictionary = Hd2dSceneDesc.section(geometry.houses.spec, "pavement")
+	if not spec.is_empty():
+		var id: StringName = StringName(Hd2dSceneDesc.text(spec, "texture", ""))
+		var plan: Texture2D = Hd2dCityArt.texture(geometry, id)
+		if plan != null:
+			var material: ShaderMaterial = node.material_override as ShaderMaterial
+			var extent: Vector2 = Vector2(
+				Hd2dSceneDesc.number(spec, "width", 1.0), Hd2dSceneDesc.number(spec, "depth", 1.0)
+			)
+			material.set_shader_parameter(&"district", plan)
+			material.set_shader_parameter(&"district_size", extent)
+			material.set_shader_parameter(
+				&"district_origin", Vector2(Hd2dCityCastle._origin(geometry))
+			)
 	var dry: Dictionary = Hd2dSceneDesc.section(keys, "dry")
 	var grass: Texture2D = geometry.art_texture("mat", Hd2dSceneDesc.text(dry, "key", ""))
 	apply_dry(

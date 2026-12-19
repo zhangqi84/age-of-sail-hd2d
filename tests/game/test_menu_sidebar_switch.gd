@@ -30,6 +30,8 @@ func test_port_and_sea_sidebar_switch_to_organization() -> void:
 			await OrganizationMenuFlow.run(
 				ctx, &"sea.menu27" if hud.is_sea() else &"city.sidebar.menu27"
 			)
+		elif action == &"fleet":
+			await FleetMenuFlow.run(ctx, &"sea.fleet" if hud.is_sea() else &"city.sidebar.fleet")
 	hud.sidebar_requested.connect(open)
 	for sea: bool in [false, true]:
 		ctx.state.world.current_port_id = -1 if sea else port
@@ -40,6 +42,15 @@ func test_port_and_sea_sidebar_switch_to_organization() -> void:
 			hud.set_sea_open(true)
 		else:
 			hud.set_menu_open(true)
+			# 港内主命令栏有 0.15 秒自底展开补间，快机器无头需等展开到位后再点按钮。
+			var unfold_budget: GameTimeBudget = GameTimeBudget.new(2.0)
+			while (
+				hud.city_menu._unfold != null
+				and hud.city_menu._unfold.is_running()
+				and unfold_budget.left()
+			):
+				await wait_process_frames(1)
+				unfold_budget.spend(hud)
 		await wait_process_frames(12)
 		InfoMenuFlow.run(ctx)
 		await wait_process_frames(8)
@@ -49,6 +60,11 @@ func test_port_and_sea_sidebar_switch_to_organization() -> void:
 		await _click(hud.command_buttons[1])
 		assert_eq(actions, [&"organization"] as Array[StringName])
 		assert_eq(main.ui.menu_id, &"sea.menu27" if sea else &"city.sidebar.menu27")
+		actions.clear()
+		assert_true(hud.command_buttons[2].is_visible_in_tree())
+		await _click(hud.command_buttons[2])
+		assert_eq(actions, [&"fleet"] as Array[StringName])
+		assert_eq(main.ui.menu_id, &"sea.fleet" if sea else &"city.sidebar.fleet")
 		main.ui.cancel()
 		await wait_process_frames(6)
 	hud.sidebar_requested.disconnect(open)

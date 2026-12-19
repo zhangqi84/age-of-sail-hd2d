@@ -94,7 +94,9 @@ static func storm(ctx: FlowContext, world: WorldService) -> FlowResult:
 			continue
 		if captain.id == world.state.player.hero_id:
 			# 中文1EEE3/1EEE8直接跳1EFFF→1F004写18；没有前置1031。
-			return FlowResult.make(FlowResult.Kind.GAME_OVER, 0x18)
+			var ended: FlowResult = FlowResult.make(FlowResult.Kind.GAME_OVER, 0x18)
+			ended.data["defeat_reason"] = &"storm_sunk"
+			return ended
 		# 肖像高BYTE C0为generic；不能以人物ID区间判断扩展人物。
 		# 具名路径先移出名册→提示失船/获救→恢复名册→release。
 		# 原合同先release后补回；正常最终岗位/实体相同，await处保留已提交前缀。

@@ -3,6 +3,15 @@ class_name OutcomeFlow
 extends RefCounted
 
 
+static func defeat_reason(battle: BattleState, code: int) -> StringName:
+	if code == 7:
+		return &"battle_duel"
+	for side: BattleSide in battle.sides:
+		if side.is_player and not side.units.is_empty() and side.units[0].durability == 0:
+			return &"battle_sunk"
+	return &"battle_crew"
+
+
 static func run(session: BattleSession, outcome: BattleOutcome) -> BattleOutcome:
 	var code: int = outcome.result_code
 	if not session.owns():
@@ -19,6 +28,7 @@ static func run(session: BattleSession, outcome: BattleOutcome) -> BattleOutcome
 		# 中文15B1B/15B1D：5/7终局消息前请求14h。
 		session.ctx.events.emit(&"audio.music", {"track": 0x14})
 		session.result = FlowResult.make(FlowResult.Kind.GAME_OVER, 0x1a)
+		session.result.data["defeat_reason"] = defeat_reason(session.battle, code)
 		outcome.flow_result = session.result
 		return outcome
 	await BattleCleanupFlow.ships_and_experience(session, code, outcome.pre_result)

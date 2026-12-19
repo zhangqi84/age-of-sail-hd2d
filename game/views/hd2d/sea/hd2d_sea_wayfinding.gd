@@ -10,6 +10,7 @@ signal landing_picked(cell: Vector2i)
 ## 点中一支他国舰队的船体（quick_pick 开着时）：界面据此出快捷环；这一下不再设目的地。
 signal fleet_clicked(uid: int, point: Vector2)
 
+const Water = preload("sea_route_water.gd")
 const NO_CELL: Vector2i = Vector2i(-1, -1)
 const OVERLAY_LAYER: int = 8
 ## 港名牌被 HUD 挡住时推开的间距（像素）。
@@ -166,7 +167,7 @@ func dock_anchor(port_id: int) -> Dictionary:
 		return {"point": Vector2(-1, -1), "visible": false, "side": "right"}
 	var rect: Rect2 = Rect2(plate.position, plate.size)
 	var width: float = view.get_viewport().get_visible_rect().size.x
-	if rect.end.x + DOCK_BUTTON.x * overlay.scale_k() > width:
+	if rect.end.x + DOCK_BUTTON.x * Hd2dSeaWayfindingOverlay.scale_k() > width:
 		return {
 			"point": Vector2(rect.position.x, rect.get_center().y), "visible": true, "side": "left"
 		}
@@ -207,7 +208,9 @@ func hide_landing() -> void:
 func landing_at(point: Vector2) -> Vector2i:
 	if view == null or view.stage == null:
 		return NO_CELL
-	var radius: float = Hd2dSeaWayfindingOverlay.LANDING_SIZE * 0.5 * overlay.scale_k()
+	var radius: float = (
+		Hd2dSeaWayfindingOverlay.LANDING_SIZE * 0.5 * Hd2dSeaWayfindingOverlay.scale_k()
+	)
 	var best: Vector2i = NO_CELL
 	var nearest: float = radius
 	for cell: Vector2i in landing:
@@ -226,7 +229,12 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event is InputEventMouseButton:
+	if (
+		view == null
+		or not view._active
+		or view.controls.paused
+		or not event is InputEventMouseButton
+	):
 		return
 	var button: InputEventMouseButton = event
 	if button.button_index != MOUSE_BUTTON_LEFT:
@@ -234,6 +242,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if landing.is_empty():
 		# 海上点击按下就生效（TravelInput._clicked），点船也在按下这一刻拦。
 		if button.pressed:
+			if button.shift_pressed and _steer_to_pointer(button.position):
+				get_viewport().set_input_as_handled()
+				return
 			_quick_click(button.position)
 		return
 	if button.pressed:
@@ -247,6 +258,22 @@ func _unhandled_input(event: InputEvent) -> void:
 	else:
 		# 点到不可登陆格：同城市、海上点不到格时的红叉（线 4 不处理）。
 		Hd2dCityClick.mark_refused(view.stage, button.position)
+
+
+## 屏幕方向反投到旗舰所在的海平面，不吸附整格或八个罗盘方向。
+func _steer_to_pointer(point: Vector2) -> bool:
+	if view == null or not view._active or view._pick != null or covered():
+		return false
+	if view.controls.paused or view.controls.movement_blocked or not view.controls.steering.enabled:
+		return false
+	var hit: Variant = Hd2dPicker.ground_point(view.stage.camera(), point, view.player.position.y)
+	if hit is Vector3:
+		var offset: Vector3 = hit - view.player.position
+		var goal: Vector2 = Vector2(offset.x, offset.z)
+		if goal.length_squared() > 0.0001:
+			if view.controls.point_course(goal.normalized()):
+				view.course_accepted.emit()
+	return true
 
 
 ## 点船：命中他国舰队就交给界面（快捷环），并吃掉这一下，不再设目的地；点自己的船、空海面照旧。
@@ -288,9 +315,86 @@ func project(world: Vector3) -> Dictionary:
 	return {"point": camera.unproject_position(world), "visible": true}
 
 
+# UX-026：按四槽环的消费顺序投影，精确点航行不读取上次委任残留的节点。
+func _route(marker: Node3D, reserved: Array[Rect2]) -> void:
+	var ctx: FlowContext = view.session.ctx
+	var map: WorldMapDef = ctx.data.world_map()
+	var player: Vector3 = view.player.position
+	var previous := Vector2(player.x, player.z) / view.cell_size - Vector2.ONE
+	var target := Vector2(marker.position.x, marker.position.z) / view.cell_size - Vector2.ONE
+	var cells: Array[Vector2] = []
+	var complete: bool = true
+	if ctx.state.voyage.auto_navigation:
+		var fleet: Fleet = ctx.state.player_fleet()
+		if fleet.waypoint_active:
+			cells.append(Vector2(fleet.waypoint_x, fleet.waypoint_y))
+		var graph: NpcGraph = ctx.data.npc_graph()
+		if not fleet.exact_target and fleet.route_filled.has(true):
+			complete = fleet.route_reaches_destination
+			for offset: int in 4:
+				var slot: int = (fleet.route_slot + offset) & 3
+				if not fleet.route_filled[slot]:
+					break
+				var index: int = fleet.route_nodes[slot]
+				if graph == null or index < 0 or index >= graph.nodes.size():
+					complete = false
+					break
+				cells.append(Vector2(graph.position(index)))
+	var width: int = map.width if map != null else 0
+	var cursor: Vector2 = previous
+	for i: int in cells.size():
+		cells[i] = Water.nearest(cells[i], cursor, width)
+		cursor = cells[i]
+	target = Water.nearest(target, cursor, width)
+	var goal: Dictionary = project(_route_world(target))
+	var end: Vector2 = goal["point"]
+	if goal["visible"] and not _covered(end, reserved):
+		overlay.destination = end
+	if complete:
+		cells.append(target)
+	var origin: Dictionary = project(_route_world(previous))
+	if not origin["visible"]:
+		return
+	var start: Vector2 = origin["point"]
+	var points := PackedVector2Array([start])
+	for cell: Vector2 in cells:
+		if cell.is_equal_approx(previous):
+			continue
+		if not Water.clear_segment(map, previous, cell):
+			break
+		var at: Dictionary = project(_route_world(cell))
+		if not at["visible"]:
+			break
+		var point: Vector2 = at["point"]
+		points.append(point)
+		previous = cell
+	overlay.route = points
+	if points.size() == 2 and cells.size() == 1:
+		var curve := Hd2dSeaWayfindingOverlay.route_curve(
+			points[1], start, Hd2dSeaWayfindingOverlay.scale_k()
+		)
+		if Water.clear_curve(map, view.stage.camera(), view.cell_size, curve):
+			overlay.safe_curve = curve
+
+
+func _route_world(cell: Vector2) -> Vector3:
+	return Vector3(cell.x + 1.0, 0.0, cell.y + 1.0) * view.cell_size
+
+
 ## 每帧填叠层：目标船圈、目的地与航线、悬停名牌高亮、侦察框、登陆点。落在 HUD 占用区里的标记不画。
 func _fill(reserved: Array[Rect2]) -> void:
 	var camera: Camera3D = view.stage.camera()
+	_set_helm(camera, reserved)
+	overlay.moored.clear()
+	if view.fleets != null:
+		for uid: int in view.fleets.drawn:
+			var moored: Hd2dSeaShip = view.fleets.ship_of(uid)
+			if moored == null or not moored.visible or not moored.get_meta(&"docked", false):
+				continue
+			if moored.opacity > 0.5 and not camera.is_position_behind(moored.position):
+				var at: Vector2 = camera.unproject_position(moored.position)
+				if not _covered(at, reserved):
+					overlay.moored.append(at)
 	overlay.ring = Rect2()
 	# 定稿帧 09：侦察选格时，鼠标停在框内的船上就给它套金圈（点下去就是查看这艘）。
 	var ringed: int = target_uid if target_uid >= 0 else scout_target(_pointer)
@@ -303,21 +407,15 @@ func _fill(reserved: Array[Rect2]) -> void:
 			overlay.ring_hostile = target_hostile if target_uid >= 0 else false
 			overlay.ring_alpha = ship.opacity
 	overlay.route = PackedVector2Array()
+	overlay.safe_curve = PackedVector2Array()
 	overlay.destination = Vector2(-1, -1)
 	overlay.night = view.daylight.night_amount() if view.daylight != null else 0.0
 	var marker: Node3D = view.markers.destination if view.markers != null else null
 	if marker != null and marker.visible and view.player != null:
 		# 3D 贴海面的旧标记缩成零（不改它的显隐，那由视图按寻路管），改由叠层画 N5 与航线虚线。
 		marker.scale = Vector3.ZERO
-		var goal: Dictionary = project(Vector3(marker.position.x, 0.0, marker.position.z))
-		var from: Dictionary = project(Vector3(view.player.position.x, 0.0, view.player.position.z))
-		var end: Vector2 = goal["point"]
-		var start: Vector2 = from["point"]
-		if goal["visible"]:
-			if not _covered(end, reserved):
-				overlay.destination = end
-			if from["visible"]:
-				overlay.route = PackedVector2Array([start, end])
+		if view.session != null and view.session.ctx != null:
+			_route(marker, reserved)
 	overlay.highlight = Rect2()
 	var lit: int = listed_port if listed_port >= 0 else _hovered_port
 	# 定稿帧 06（N7）：高亮的名牌整块放大、提亮，外圈粗金框；其余名牌复原（主导 11-21 实拍核：原先只多一圈细线）。
@@ -344,6 +442,42 @@ func _fill(reserved: Array[Rect2]) -> void:
 		var spot: Vector2 = at["point"]
 		if at["visible"] and not _covered(spot, reserved):
 			overlay.landing.append({"point": spot, "ok": landing[cell], "hot": cell == hot})
+
+
+func _set_helm(camera: Camera3D, reserved: Array[Rect2]) -> void:
+	overlay.helm_direction = Vector2.ZERO
+	if (
+		view.controls == null
+		or view.controls.paused
+		or view.controls.movement_blocked
+		or view._pick != null
+		or not view._active
+	):
+		return
+	if view.player == null or camera.is_position_behind(view.player.position):
+		return
+	var helm: SeaSteering = view.controls.steering
+	var vector: Vector2 = helm.aim
+	if vector == Vector2.ZERO and view._tween != null and view._tween.is_running():
+		vector = helm.facing
+	if vector == Vector2.ZERO or vector.dot(view.player.facing()) > 0.99999:
+		return
+	# 对目标方向作相同的相机投影。用船长估计避让范围，避免逐帧遍历船模顶点。
+	var center: Vector3 = view.player.position
+	var origin: Vector2 = camera.unproject_position(center)
+	var tip: Vector2 = camera.unproject_position(center + Vector3(vector.x, 0, vector.y))
+	var direction: Vector2 = origin.direction_to(tip)
+	var hull: Rect2 = Hd2dSeaFleetPick.hull_rect(
+		camera, center, view.player.length_cells * view.cell_size
+	)
+	var k: float = Hd2dSeaWayfindingOverlay.scale_k()
+	var radius: float = maxf(hull.size.x * 0.55, origin.y - hull.position.y) + 23.0 * k
+	var point: Vector2 = origin + direction * radius
+	for rect: Rect2 in reserved:
+		if rect.grow(18.0 * k).has_point(point):
+			return
+	overlay.helm_point = point
+	overlay.helm_direction = direction
 
 
 ## 侦察框：外框四角（屏幕坐标，顺时针）与内格线（成对的线段端点）。

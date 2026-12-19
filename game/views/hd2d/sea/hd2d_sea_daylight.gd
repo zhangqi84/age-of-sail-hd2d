@@ -96,14 +96,19 @@ func phase() -> Array:
 
 ## 夜晚程度 0–1：夜晚中心为 1，晨、昏中心为 0；暴风雨、雾等天气盖住时按比重减弱（原来天气预设下不点灯）。
 func night_amount() -> float:
+	return amount(&"night")
+
+
+## 取指定时段的连续权重。强制天气渐入时，地区日照和夜色都随之淡出。
+func amount(key: StringName) -> float:
 	var parts: Array = phase()
 	var from: StringName = parts[0]
 	var to: StringName = parts[1]
 	var t: float = parts[2]
 	var amount: float = 0.0
-	if from == &"night":
+	if from == key:
 		amount = 1.0 - t
-	elif to == &"night":
+	elif to == key:
 		amount = t
 	return amount * (1.0 - weather_weight)
 
@@ -133,3 +138,11 @@ static func merged_presets(lights: Dictionary, scene: Dictionary) -> Dictionary:
 	for key: Variant in sea:
 		merged[key] = sea[key]
 	return {"presets": merged}
+
+
+static func prepare_luts(stage: Hd2dStage) -> void:
+	# 日常航行的四组昼夜色表，在海图搭建时后台预混合，暴风和雾仍按需生成。
+	for i: int in KEYS.size() - 1:
+		var a := StringName("hd2d:light:%s" % KEYS[i])
+		var b := StringName("hd2d:light:%s" % KEYS[i + 1])
+		stage.prepare_pair(a, b)

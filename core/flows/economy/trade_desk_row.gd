@@ -30,6 +30,10 @@ var reason: TextRef
 var can_haggle: bool = true
 ## 道具类别；说明先查 desc_key 定稿文案，没有再用原版 desc，都没有就不显示。
 var category: TextRef
+## 仅原版有等级的装备提供品级和同槽对比。未装备时 comparison 写明空槽，current 为空。
+var grade: TextRef
+var comparison: TextRef
+var current: TextRef
 var desc_key: String = ""
 var desc: TextRef
 ## 道具实物图：先查 item.id_<key>，再查 item.sel_<image_selector>。

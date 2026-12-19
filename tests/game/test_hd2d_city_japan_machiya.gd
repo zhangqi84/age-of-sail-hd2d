@@ -203,9 +203,15 @@ func test_present_art_applies_rules() -> void:
 		assert_eq(fenced, 0, "地图 %d 不围木栅小院（门廊并院只铺街面）" % map_id)
 		# 用户 12-08：矮围墙土方块去掉，走不进去的格立细木栅。
 		var low: Dictionary = Hd2dCityLowFence.cells(geometry)
+		var south: int = 84 if map_id == SAKAI else 19
+		for x: int in range(19, 26) if map_id == SAKAI else range(50, 96):
+			var foot: Vector2i = Vector2i(x, south)
+			var visible: bool = low.get(foot, false)
+			assert_true(visible, "地图 %d 南行不可踩的墙脚 %s 必须立栅" % [map_id, foot])
 		var shut: int = 0
 		for cell: Vector2i in low:
 			var blocked: bool = low[cell]
+			assert_eq(blocked, not geometry.stands_on(cell), "栅栏按本格脚印判断 %s" % cell)
 			shut += 1 if blocked else 0
 			var kind: String = geometry.category(cell)
 			assert_true(kind in ["wall", "roof"], "地图 %d %s 只改墙类与相连屋面残列" % [map_id, cell])

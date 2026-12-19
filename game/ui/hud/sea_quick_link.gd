@@ -244,14 +244,21 @@ func _fleet_clicked(uid: int, point: Vector2) -> void:
 		return
 	var state: GameState = session.ctx.state
 	var label: Callable = coordinator.ui.label
+	var map: WorldMapDef = session.ctx.data.world_map()
 	var entries: Array = []
 	for kind: int in 3:
 		var caption: String = label.call(InformationText.menu(CommandMenuFlow.TEXT[kind]))
-		var why: StringName = SeaQuickFlow.blocked(state, uid, kind as SeaQuickFlow.Kind)
+		if (
+			kind == SeaQuickFlow.Kind.SCOUT
+			and state.fleet(uid) != null
+			and SeaQuickFlow.docked(state.fleet(uid), map)
+		):
+			caption = label.call(TextRef.ui("sea.quick.moored", [caption]))
+		var why: StringName = SeaQuickFlow.blocked(state, uid, kind as SeaQuickFlow.Kind, map)
 		var reason: String = ""
 		if why != &"":
 			reason = label.call(TextRef.ui("sea.quick." + String(why)))
-		entries.append([UiSkinHd.tighten(caption), reason])
+		entries.append([UiSkinHd.tighten(caption), reason, why])
 	var art: ArtResolver = HdMenuLayout.art
 	if art == null:
 		return

@@ -19,6 +19,7 @@ const BOTTOM_KEYS: Array[String] = ["splash", "fire", "damage_smoke"]
 ## 未命中落点的散布（格，沿船长方向的半幅与横向的最远处）与离船舷的最小净距（格）。
 const MISS_SPREAD: float = 0.45
 const MISS_CLEARANCE: float = 0.15
+const RIG_DAMAGE = preload("battle_rig_damage.gd")
 
 var projection: BattleHexProjection = BattleHexProjection.new()
 var units: BattleUnitLayer
@@ -48,6 +49,8 @@ var follow_board_zoom: float = 1.0
 var _follow_tween: Tween
 var _sink_primed: bool = false
 var _board_primed: bool = false
+var _damage_primed: bool = false
+var _damage_primer: Node3D
 var _follow_size: float = 0.0
 ## uid → {"damage_smoke": Node3D, "fire": Node3D}（单张序列帧为 Sprite3D，粒子版为 CPUParticles3D）
 var _damage: Dictionary = {}
@@ -95,6 +98,7 @@ func configure(
 
 ## 开战时在后台画的残骸图要在离开海战前收回任务（没沉船也要等，WorkerThreadPool 不许留下没等的任务）。
 func _exit_tree() -> void:
+	_clear_damage_primer()
 	if sink_look != null and sink_look.debris > 0:
 		BattleSinkFx.debris_textures()
 
@@ -111,6 +115,7 @@ func _make_particles() -> void:
 ## 单挑期间（海战视图休眠，线 6 10-25 显存）摘掉所有冒烟、着火，放掉粒子与序列帧贴图；
 ## restore 后下一次 update_damage 按耐久重新挂上。
 func release() -> void:
+	_clear_damage_primer()
 	for uid: int in _damage.keys():
 		_drop_damage(uid)
 	_particles = null
@@ -503,6 +508,7 @@ func update_damage() -> void:
 		_board_primed = true
 		var anchor: int = units.entries.keys()[0]
 		_prime_boarding(units.unit_point(anchor))
+	_try_prime_damage()
 	for uid: int in _damage.keys():
 		if not units.has_unit(uid):
 			_drop_damage(uid)
@@ -784,8 +790,30 @@ func _sprite(key: String, scale_factor: float, billboard: bool = true) -> Sprite
 	return sprite
 
 
+func _try_prime_damage() -> void:
+	if _damage_primed or units == null or units.entries.is_empty():
+		return
+	if _damage_primer != null and is_instance_valid(_damage_primer):
+		return
+	_damage_primer = null
+	var anchor: int = units.entries.keys()[0]
+	_damage_primer = RIG_DAMAGE.prime(self, units.unit_point(anchor), _on_damage_primed)
+
+
+func _on_damage_primed() -> void:
+	_damage_primed = true
+	_damage_primer = null
+
+
+func _clear_damage_primer() -> void:
+	if _damage_primer != null and is_instance_valid(_damage_primer):
+		_damage_primer.queue_free()
+	_damage_primer = null
+
+
 ## 循环特效逐帧推进（冒烟、着火挂在船上）。
 func _process(delta: float) -> void:
+	_try_prime_damage()
 	var speed: float = delta * maxf(animation_speed, 0.0)
 	for uid: int in _damage:
 		var slots: Dictionary = _damage[uid]

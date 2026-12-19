@@ -121,7 +121,7 @@ func test_hint_exit_does_not_move_or_update_random() -> void:
 	walk.relative = Vector2i(10, 10)
 	var actor: CityActor = CityActor.new()
 	actor.slot = 0
-	actor.position = Vector2i(10, 8)
+	actor.position = Vector2i(10, 9)
 	walk.actors = [actor]
 	var before: int = ctx.rng.main.seed_state
 	await CityWalkFlow.new().run(ctx, walk)
@@ -212,9 +212,35 @@ func test_rc072_prompt_emits_speaker_around_unchanged_lines() -> void:
 	walk.relative = Vector2i(10, 10)
 	var actor: CityActor = CityActor.new()
 	actor.slot = 0
-	actor.position = Vector2i(10, 8)
+	actor.position = Vector2i(10, 9)
 	walk.actors = [actor]
 	await CityWalkFlow.new().run(ctx, walk)
 	assert_eq(seen.size(), 2, "出台词前一次、出完一次")
 	assert_eq(seen[0].id, &"ui:city.speaker.passerby")
 	assert_true(seen[1] == null, "出完收起名牌")
+
+
+## DEC-CITY-ACTOR-1X1-DOOR-CLEARANCE：城内跨过拂晓（如旅馆过夜返街，daylight 由假转真）时，
+## 在首帧等待输入前同步清离门前 2 格内的 0..3 号漫步路人。
+func test_dawn_transition_clears_door_zones_before_first_day_input() -> void:
+	var ctx: FlowContext = context([{"expect": "city_input", "stop_walk": true}])
+	ctx.state.calendar.tick = 16
+	var map: CityMapDef = CityMapDef.new()
+	map.tiles.resize(96 * 96)
+	map.tiles.fill(0)
+	map.collision_meta = [0, 10, 20, 30]
+	for id: int in 12:
+		map.doors.append({"building_id": id, "x": 20 + id * 6, "y": 20})
+	map.doors[3]["x"] = 30
+	map.doors[3]["y"] = 30
+	var walk: CityWalkState = CityWalkRules.enter(map, 0)
+	walk.daylight = false
+	walk.actors = CityActorRules.initial_actors(map)
+	await CityWalkFlow.new().run(ctx, walk)
+	assert_true(walk.daylight, "拂晓返回街面已转为白天")
+	for slot: int in 4:
+		assert_gt(
+			CityActorRules.nearest_door_distance(map, walk.actors[slot].position),
+			CityActorRules.DOOR_KEEP_OUT_RADIUS,
+			"跨拂晓后槽 %d 不滞留门前 2 格内" % slot
+		)

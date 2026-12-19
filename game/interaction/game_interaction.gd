@@ -251,7 +251,7 @@ func set_number_heading(title: TextRef, status: TextRef, result_line: Callable) 
 	if result_line.is_valid():
 		HdNumberInput.result_text = func(count: int) -> String:
 			var ref: TextRef = result_line.call(count)
-			return ui.label(ref) if count > 0 else ""
+			return ui.label(ref) if ref != null else ""
 
 
 ## A3 船-05：下一次数量面板标题下的两栏行，建面板时用掉即清空。
@@ -348,10 +348,7 @@ func show_text(ref: TextRef) -> Choice:
 	if card != null and HdMenuLayout.art != null:
 		var picked: Choice = await ui.choose(card)
 		# A3 码-03：卡上的文字钮（粮食分配）照答回去，流程据此另开面板；其余照旧当“看过了”。
-		var linked: bool = (
-			card.link != null and not picked.cancelled and picked.value == ConfirmCardSpec.LINK
-		)
-		return _stamp(Choice.answer(ConfirmCardSpec.LINK) if linked else Choice.answer(), start)
+		return _stamp(picked if card.accepts_link(picked) else Choice.answer(), start)
 	if toast.is_valid() and toast.call(ref):
 		return _stamp(Choice.answer(), start)
 	var formatted: FormattedText = ui.format_text(ref)

@@ -81,3 +81,72 @@ static func menu_rect(ui: GameUi) -> Rect2:
 		return area
 	var panel: bool = ui.active and ui._panel.visible
 	return Rect2(ui._panel.position, ui._panel.size) if panel else Rect2()
+
+
+## 柜台货单行样式：选中行画金底，其余可选行悬停仅高亮预览、不切走当前锁定商品。
+static func style_row(row: Button, art: ArtResolver, k: float, chosen: bool, enabled: bool) -> void:
+	var clear: StyleBoxEmpty = StyleBoxEmpty.new()
+	var bar: StyleBox = UiSkin.box(art, &"hd2d.select.bar")
+	var hover: StyleBox = clear
+	if enabled and not chosen:
+		if HdWidgets.has_cut(art, "list.row.hover"):
+			hover = HdPaper.row(art, "list.row.hover", k, 0)
+		else:
+			var tint: StyleBoxFlat = StyleBoxFlat.new()
+			tint.bg_color = Color(ParchmentSkin.LINE, 0.18)
+			hover = tint
+	for state: StringName in [&"normal", &"pressed", &"focus", &"hover_pressed"]:
+		row.add_theme_stylebox_override(state, bar if chosen else clear)
+	row.add_theme_stylebox_override(&"hover", bar if chosen else hover)
+
+
+## 键盘换行或初开时把选中行滚进视野；鼠标点击刷新保留原滚动位置，避免滚轮列表跳回顶部。
+static func restore_scroll(
+	scroll: ScrollContainer, chosen: Control, list_top: int, ensure_visible: bool
+) -> void:
+	scroll.scroll_vertical = list_top
+	if chosen != null and ensure_visible:
+		scroll.ensure_control_visible.call_deferred(chosen)
+	elif list_top > 0:
+		scroll.set_deferred(&"scroll_vertical", list_top)
+
+
+## 细框按钮在纸上，字用纸上的褐色。
+static func quiet_ink(button: Button) -> void:
+	for key: StringName in [&"font_color", &"font_hover_color", &"font_pressed_color"]:
+		button.add_theme_color_override(key, ParchmentSkin.MUTED)
+	button.add_theme_color_override(&"font_disabled_color", ParchmentSkin.OFF)
+
+
+## 道具货架：名称与价格同排，次行从缩略图右缘起，避开行尾的所有权标签。
+static func equipment_row(
+	view: TradeDeskView, row: Button, line: TradeDeskRow, title: String, ink: Color
+) -> void:
+	var x: float = TradeDeskView.ITEM_NAME_X
+	view._label(row, title, Rect2(x, 3, 250, 42), ink, 28, true)
+	var info: String = _kind(view, line)
+	if line.comparison != null:
+		info += "　" + view.host.label(line.comparison)
+	view._label(row, info, Rect2(x, 45, 258, 36), ink, 22).name = "ShelfGrade"
+
+
+static func _kind(view: TradeDeskView, line: TradeDeskRow) -> String:
+	var kind: String = view.host.label(line.category)
+	if line.grade == null:
+		return kind
+	return kind + "　" + view._ui("item.grade") + " " + view.host.label(line.grade)
+
+
+## 详情卡在价格下方的空白处展示同槽装备，保留说明文字的完整高度。
+static func item_detail(view: TradeDeskView, line: TradeDeskRow) -> void:
+	if line.category == null:
+		return
+	var board: Control = view._board
+	var muted: Color = ParchmentSkin.MUTED
+	view._label(board, _kind(view, line), Rect2(922, 234, 328, 38), muted, 26).name = "ItemKind"
+	if line.comparison == null:
+		return
+	var info: String = view.host.label(line.comparison)
+	if line.current != null:
+		info += "　" + view.host.label(line.current)
+	view._label(board, info, Rect2(922, 428, 328, 58), ParchmentSkin.INK, 24).name = "GearCompare"

@@ -20,6 +20,8 @@ static func initialize(ctx: FlowContext, walk: CityWalkState) -> void:
 				nation.blockaded
 			)
 	walk.actors = CityActorRules.initial_actors(walk.map, special)
+	CityActorRules.clear_door_zones(walk.map, walk.actors, walk.position())
+	walk.night_actors_settled = not walk.daylight
 	walk.prompt_counter = 10
 	# TODO(needs-research): 原03EA应用G/首入城随机前缀K由K13生产；不猜测随机预热。
 	# 原0533/0534导入字段映射存在研究差异，不扩大本批去改Calendar存档布局。

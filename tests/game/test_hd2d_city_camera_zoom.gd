@@ -135,3 +135,23 @@ func test_new_zone_resets_camera_lead() -> void:
 	zoom.lead = 4.0
 	zoom.configure([], 20.0)
 	assert_eq(zoom.lead, 0.0)
+
+
+## 进港首帧与读档落位直接落到所属区域终态（不吃旧区回差），避免静置时从 1.0 漂移到区域倍数。
+func test_snap_sets_initial_zone_immediately() -> void:
+	var zones: Array[Dictionary] = [
+		{"rect": [10, 10, 12, 12], "zoom": 1.6, "lead": 4.2, "tilt": 0.5, "seconds": 0.8}
+	]
+	var zoom: Hd2dCityCameraZoom = _zoom(zones)
+	assert_true(zoom.snap(Vector2(15, 15)))
+	assert_eq(zoom.active, 0)
+	assert_almost_eq(zoom.factor, 1.6, 0.0001)
+	assert_almost_eq(zoom.lead, 4.2, 0.0001)
+	assert_almost_eq(zoom.tilt, 0.5, 0.0001)
+	assert_almost_eq(zoom.progress, 1.0, 0.0001)
+	assert_false(zoom.step(Vector2(15, 15), 1.0 / 60.0), "到位后同区静置不再推进")
+	assert_true(zoom.snap(Vector2(22.5, 15)), "读档／传送落到区外回差带时也不应吃旧区回差")
+	assert_eq(zoom.active, -1)
+	assert_almost_eq(zoom.factor, 1.0, 0.0001)
+	assert_almost_eq(zoom.lead, 0.0, 0.0001)
+	assert_almost_eq(zoom.tilt, 1.0, 0.0001)

@@ -44,18 +44,19 @@ static func market_buy(ctx: FlowContext, port_id: int) -> FlowResult:
 		if line == null:
 			continue
 		if answer.value == TradeDeskSpec.HAGGLE and line.enabled and line.can_haggle:
+			desk.just_dealt = false
 			desk.offer = 0
 			desk.say = null
 			var price: int = await BuyFlow.bargain(ctx, port_id, line.price, line.goods_id, desk)
 			desk.stage = &"trade"
 			if price > 0:
 				desk.agreed[line.goods_id] = price
-				desk.quantity = -1
 		elif answer.value == TradeDeskSpec.DEAL and line.enabled:
 			BuyFlow.commit(ctx, port_id, desk.ship, line.goods_id, desk.quantity, line.price)
 			desk.agreed.clear()
 			desk.say = null
 			desk.quantity = -1
+			desk.just_dealt = true
 	return FlowResult.make()
 
 
@@ -100,6 +101,7 @@ static func shop_buy(ctx: FlowContext, port_id: int) -> FlowResult:
 		var line: TradeDeskRow = desk.row()
 		if line != null and line.enabled and answer.value == TradeDeskSpec.DEAL:
 			economy.buy_item(port_id, line.key)
+			desk.just_dealt = true
 	return d.result()
 
 

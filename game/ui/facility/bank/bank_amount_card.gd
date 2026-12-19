@@ -80,6 +80,19 @@ static func compact(
 	var bounds: Control = list.get_node_or_null(^"NumberBounds") as Control
 	if bounds != null:
 		_minimum(bounds, Vector2(content, bounds.custom_minimum_size.y), k)
+		if BankLedger.below(ui.facility_view).size.x > 0 and not bounds.has_node(^"Maximum"):
+			var maximum: Button = Button.new()
+			maximum.name = "Maximum"
+			maximum.text = ui.label(TextRef.ui("harbor.quick.max"))
+			maximum.focus_mode = Control.FOCUS_NONE
+			maximum.disabled = not ui._number.editable
+			maximum.custom_minimum_size.x = 100 * k
+			ParchmentSkin.button(maximum, art, "step", TextFit.font_size(24, k))
+			maximum.pressed.connect(
+				func() -> void: HdNumberInput.adjust(ui._number, ui._number.max_value)
+			)
+			bounds.add_child(maximum)
+			bounds.move_child(maximum, 1)
 	for key: NodePath in [^"NumberSteps", ^"PadHint"]:
 		var hidden: Control = list.get_node_or_null(key) as Control
 		if hidden != null:

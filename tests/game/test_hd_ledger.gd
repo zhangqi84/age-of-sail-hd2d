@@ -194,18 +194,76 @@ func test_facility_discovery_lists_only_offer_permitted_ids() -> void:
 		assert_eq(_answers[0].value, 5)
 
 
-func test_hover_discovery_then_pad_moves_from_hovered_row() -> void:
+func test_hover_does_not_switch_discovery_and_pad_moves_from_locked_row() -> void:
 	var menu: LedgerSpec = LedgerSpec.new(LedgerSpec.DISCOVERIES, [])
 	for id: int in 3:
 		menu.options.append(MenuOption.make(id, TextRef.ui("ledger.discovery")))
 	await _open(menu)
 	await RealInput.move(get_tree(), get_viewport(), _view.rows()[1].get_global_rect().get_center())
-	assert_eq(_view.current(), 1)
+	assert_eq(_view.current(), 0, "悬停发现物行不切换已锁定项")
 	assert_true(_answers.is_empty())
 	await _pad(JOY_BUTTON_DPAD_DOWN)
-	assert_eq(_view.current(), 2)
+	assert_eq(_view.current(), 1)
 	await _pad(JOY_BUTTON_A)
-	assert_eq(_answers[0].value, 2)
+	assert_eq(_answers[0].value, 1)
+
+
+func test_market_rate_scroll_click_keeps_position_and_hover_keeps_quotes() -> void:
+	var options: Array[MenuOption] = []
+	for cat: int in 10:
+		options.append(MenuOption.make(cat, TextRef.ui("market.category_name", [cat, cat + 1])))
+	var first: LedgerSpec = LedgerSpec.new(LedgerSpec.MARKET, options)
+	first.initial_focus = 0
+	first.statement = TextRef.ui("ledger.market")
+	first.quotes.append(LedgerSpec.Line.new(TextRef.ui("ledger.market"), &"goods", 0, 100, 90))
+	await _open(first)
+	var scroll: ScrollContainer = _view.find_child("Choices", true, false) as ScrollContainer
+	assert_not_null(scroll)
+	var bar: VScrollBar = scroll.get_v_scroll_bar()
+	scroll.scroll_vertical = int(bar.max_value)
+	await wait_process_frames(2)
+	var scrolled: int = scroll.scroll_vertical
+	assert_gt(scrolled, 0, "长类别列表可向下滚动")
+	var target: Button = _view.rows()[8]
+	await RealInput.move(get_tree(), get_viewport(), target.get_global_rect().get_center())
+	await wait_process_frames(1)
+	assert_eq(_view.current(), 0, "悬停下方类别不切换当前项")
+	assert_eq(scroll.scroll_vertical, scrolled, "悬停下方类别不引起列表跳滚")
+	assert_not_null(_view.find_child("Table", true, false), "悬停不清空右侧已确认行情表")
+	await RealInput.press(self, target)
+	await wait_process_frames(2)
+	assert_eq(_answers.size(), 1)
+	assert_eq(_answers[0].value, 8, "滚轮下滚后点击命中精确的类别行")
+	var second: LedgerSpec = LedgerSpec.new(LedgerSpec.MARKET, options)
+	second.initial_focus = 8
+	second.statement = TextRef.ui("ledger.market")
+	second.quotes.append(LedgerSpec.Line.new(TextRef.ui("ledger.market"), &"goods", 1, 220, 180))
+	await _open(second)
+	await wait_process_frames(2)
+	var after: ScrollContainer = _view.find_child("Choices", true, false) as ScrollContainer
+	assert_eq(_view.current(), 8)
+	assert_eq(after.scroll_vertical, scrolled, "点击下方类别刷新行情后保持原滚动位置不回弹")
+	var rivets: RivetScroll = after.get_node("Rivets") as RivetScroll
+	assert_false(rivets.can_on(), "触底状态向下铆扣灰掉")
+	# 同倍率 UiScale.announce() 重排不得上跳一行。
+	UiScale.announce()
+	await wait_process_frames(4)
+	var same_scale: ScrollContainer = _view.find_child("Choices", true, false) as ScrollContainer
+	assert_eq(same_scale.scroll_vertical, scrolled, "同倍率重排不跳回上一行")
+	assert_false((same_scale.get_node("Rivets") as RivetScroll).can_on(), "同倍率重排保持触底")
+	# 真正变更缩放倍率（100% -> 125%）后仍保持触底且选中行可见。
+	UiScale.configure(1.0, 125, Vector2(screen))
+	UiScale.announce()
+	await wait_process_frames(4)
+	var scaled: ScrollContainer = _view.find_child("Choices", true, false) as ScrollContainer
+	assert_false((scaled.get_node("Rivets") as RivetScroll).can_on(), "改倍率后保持触底不跳行")
+	var row8: Rect2 = _view.rows()[8].get_global_rect()
+	var view_rect: Rect2 = scaled.get_global_rect()
+	assert_true(
+		row8.position.y >= view_rect.position.y - 1.0 and row8.end.y <= view_rect.end.y + 1.0,
+		"改倍率后选中类别仍在可见区"
+	)
+	_ui.cancel()
 
 
 func test_discovery_detail_switches_from_left_column() -> void:

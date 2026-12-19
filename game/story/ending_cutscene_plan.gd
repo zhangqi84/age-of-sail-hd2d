@@ -6,6 +6,7 @@
 class_name EndingCutscenePlan
 extends RefCounted
 
+const KIND_DEFEAT: StringName = &"defeat"
 const KIND_MAIN: StringName = &"main"
 const KIND_CAREER: StringName = &"career"
 ## 终止参数（core EndingFlow）：0Fh 爵位到顶，10h 退休。
@@ -161,6 +162,8 @@ static func build(
 	names: Callable = Callable()
 ) -> Array[Segment]:
 	var kind: StringName = StringName(str(spec.get("kind", KIND_MAIN)))
+	if kind == KIND_DEFEAT:
+		return [_segment(SEGMENT_CARD, &"ending:r_epilogue")]
 	var param: int = spec.get("param", -1)
 	var hero: int = spec.get("hero", -1)
 	# 主线路线键即主角槽（END DS1FC2）；生涯结束用当前主角。

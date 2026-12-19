@@ -1,3 +1,4 @@
+# gdlint: disable=max-public-methods
 # hd2d.md §5：地图人物公告板。按“动作 × 方向”经 ArtResolver.resolve_frames 取帧序列
 # （主角 original:person:{n}:{state}:{dir}，NPC hd2d:npc:{r}:{role}:{state}:{dir}），
 # walk、run 的帧号由 Hd2dSpriteAnimator 按移动距离决定；缺序列时 run → walk → idle 依次退让，全缺时用程序剪影。
@@ -23,6 +24,9 @@ const AS_DRAWN: String = "as_drawn"
 ## 重做帧停在触地帧时，在后面过渡帧停留的缺省秒数（gait.settle_transition_s 可改）。
 const SETTLE_TRANSITION_SECONDS: float = 0.08
 const SPRITE_SHADER: Shader = preload("res://game/views/hd2d/common/hd2d_character_sprite.gdshader")
+const OUTLINE_SHADER: Shader = preload(
+	"res://game/views/hd2d/common/hd2d_character_outline.gdshader"
+)
 const XRAY_SHADER: Shader = preload("res://game/views/hd2d/common/hd2d_character_xray.gdshader")
 ## 接触影缺省：比单挑（宽 1.0、深 0.5、0.45）小而淡，与真投影叠加（D1）。
 const CONTACT_SIZE: Vector2 = Vector2(0.8, 0.4)
@@ -61,11 +65,12 @@ var eight_directions: bool = eight_directions_default
 var time_scale: float = 1.0
 ## dress() 之后才有：人物材质与脚下接触影。
 var sprite_material: ShaderMaterial
-## 被挡时的剪影（set_xray 开启后挂在 sprite_material 的 next_pass；只有主角用）。
 var xray_material: ShaderMaterial
 var contact_shadow: MeshInstance3D
 ## dress() 按 sprites.lean 设定；为真时 _process 按当前镜头更新材质的 height_scale。
 var lean_stretch: bool = false
+## 城市主角材质顺序为人物、可选外轮廓、被挡时的剪影。
+var _outline_material: ShaderMaterial
 var _idle_clock: float = 0.0
 var _hold_seconds: float = 0.0
 var _height_scale: float = -1.0
@@ -386,6 +391,12 @@ func dress(sprites: Dictionary) -> void:
 		"pixel_snap", Hd2dSceneDesc.flag(sprites, "pixel_snap", true)
 	)
 	_update_height_scale()
+	if _outline_material != null:
+		_sync_outline()
+	if xray_material != null:
+		xray_material.set_shader_parameter(
+			"pixel_snap", sprite_material.get_shader_parameter("pixel_snap")
+		)
 	cast_shadow = (
 		GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		if Hd2dSceneDesc.flag(sprites, "cast_shadow", true)
@@ -405,6 +416,31 @@ func dress(sprites: Dictionary) -> void:
 		add_child(contact_shadow)
 
 
+## 仅由城市主角换人时调用，按角色清单在本体和遮挡剪影之间插入或卸下外轮廓。
+func apply_map_outline() -> void:
+	if sprite_material == null:
+		return
+	var enabled: bool = Hd2dSceneDesc.flag(_gait_of_any(), "map_outline", false)
+	if enabled and _outline_material == null:
+		_outline_material = ShaderMaterial.new()
+		_outline_material.shader = OUTLINE_SHADER
+		_sync_outline()
+		_outline_material.next_pass = sprite_material.next_pass
+		sprite_material.next_pass = _outline_material
+	elif not enabled and _outline_material != null:
+		sprite_material.next_pass = _outline_material.next_pass
+		_outline_material.next_pass = null
+		_outline_material = null
+
+
+## 初始化或换装时对齐本体。之后只在换帧、镜头俯角改变时同步相应参数。
+func _sync_outline() -> void:
+	_outline_material.set_shader_parameter("sprite_texture", texture)
+	_outline_material.set_shader_parameter("height_scale", height_scale())
+	for key: StringName in [&"pixel_snap", &"pixel_aa"]:
+		_outline_material.set_shader_parameter(key, sprite_material.get_shader_parameter(key))
+
+
 ## 被房子、树挡住时透出剪影（RC-073 复看，hd2d_character_xray.gdshader）；未 dress 时不做。
 func set_xray(enabled: bool) -> void:
 	if sprite_material == null:
@@ -418,7 +454,8 @@ func set_xray(enabled: bool) -> void:
 		xray_material.set_shader_parameter(
 			"pixel_snap", sprite_material.get_shader_parameter("pixel_snap")
 		)
-	sprite_material.next_pass = xray_material if enabled else null
+	var tail: ShaderMaterial = _outline_material if _outline_material != null else sprite_material
+	tail.next_pass = xray_material if enabled else null
 
 
 ## 受光混合的调色（光照预设 sprite_tint）；未 dress 时不做。
@@ -432,6 +469,8 @@ func show_texture(value: Texture2D, baseline_px: float = -1.0) -> void:
 	super.show_texture(value, baseline_px)
 	if sprite_material != null:
 		sprite_material.set_shader_parameter("sprite_texture", value)
+	if _outline_material != null:
+		_outline_material.set_shader_parameter("sprite_texture", value)
 	if xray_material != null:
 		xray_material.set_shader_parameter("sprite_texture", value)
 
@@ -500,6 +539,8 @@ func _update_height_scale() -> void:
 	if not is_equal_approx(_height_scale, value):
 		_height_scale = value
 		sprite_material.set_shader_parameter("height_scale", value)
+		if _outline_material != null:
+			_outline_material.set_shader_parameter("height_scale", value)
 		if xray_material != null:
 			xray_material.set_shader_parameter("height_scale", value)
 

@@ -1,5 +1,9 @@
 class_name InfoPanelSpec
 extends MenuSpec
+## 人物、舰船档案的相邻项由流程重建，普通面板不启用。
+const PREVIOUS: int = -2
+const NEXT: int = -3
+
 var fields: Array[Dictionary] = []
 var sections: Array[Dictionary] = []
 ## #312 契约24：原发现卡只读投影，未绑定图像仍由表现层明确诊断。
@@ -9,6 +13,7 @@ var discovery_content: int = -1
 var picture: StringName = &""
 ## 这张面板讲的人物；不是人物面板时为空。
 var person: Person
+var can_switch: bool = false
 
 
 func _init() -> void:

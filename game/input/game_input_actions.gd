@@ -68,6 +68,10 @@ const KEYS: Dictionary = {
 	&"app_stop": [KEY_S],
 	# 城市里按住换走跑（用户 2026-11-24：默认走、按住 Shift 跑），只按住有效，由 TravelInput 查按住状态。
 	&"app_run": [KEY_SHIFT],
+	# 港内直开海港地图的快捷键（现代补充，原版无对应键）。
+	&"app_harbor_map": [KEY_M],
+	# DEC-FLEET-MENU-SPLIT：独立“舰队”指令树直达键（现代补充，保留 F1..F4 与 F5..F10 契约）。
+	&"app_fleet": [KEY_F],
 	&"app_info": [KEY_SLASH, KEY_KP_DIVIDE, KEY_F1],
 	&"app_preferences": [KEY_F12],
 	&"app_fullscreen": [KEY_F11],

@@ -348,6 +348,27 @@ def build_packs(
         validate_text_references(patches, texts)
         validate_text_references(fragment, texts)
         validate_references(tables, state)
+        # 船厂按港口追加，面板借用原版风表列，不能把扩展 ID 当作矩阵偏移。
+        ports = {row["id"] for row in state["ports"]}
+        original_models = {row["id"] for row in original_tables["ship_types"]}
+        new_models = {
+            row["id"] for row in patches.get("ship_types", {}).get("entries", [])
+        }
+        offered = set()
+        panel_models = {}
+        for offer in package.get("shipyards", []):
+            ship, port, panel = (
+                offer[k] for k in ("ship_type_id", "port_id", "panel_model_id")
+            )
+            if (
+                ship not in new_models
+                or port not in ports
+                or panel not in original_models
+                or (ship, port) in offered
+                or panel_models.setdefault(ship, panel) != panel
+            ):
+                raise ValueError("船厂追加项无效或重复")
+            offered.add((ship, port))
         keys = {row["key"]: row["id"] for table in TABLES for row in tables[table]}
         for name, doc in list(payloads.items()):
             if name.startswith("events/"):

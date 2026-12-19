@@ -1,4 +1,4 @@
-# RC-099（用户亲报）：数量框键入超过上限时立刻改成上限，并在框下写明，确认时不再静默改值。
+# RC-099（用户亲报）：数量框超限时保留输入原文并提示，首次确认只纠偏。
 # 丙级系统框（用户 2026-11-03“甲 金线深底”）：HD 皮肤写成贴在框下的小签，深底金细边，前面一个橙点。
 # 所有带上限的数量输入（存取款、借还款、买卖、补给、舰队分配）都经 GameUi.input_number。
 class_name NumberCap
@@ -31,23 +31,21 @@ static func attach(
 		for line: Node in [note, list.find_child("PadHint", true, false)]:
 			if line is CanvasItem:
 				(line as CanvasItem).visibility_changed.connect(relayout, CONNECT_DEFERRED)
-	var edit: LineEdit = number.get_line_edit()
-	edit.text_changed.connect(
-		func(text: String) -> void:
-			var digits: String = text.strip_edges()
-			if not digits.is_valid_int():
+	if not number.has_meta(&"normal_ink"):
+		HdNumberInput.bind_editor(number)
+	number.value_changed.connect(
+		func(value: float) -> void:
+			if number.get_meta(&"invalid_text", false):
+				note.text = labeler.call(TextRef.ui("world.number.prompt"))
+				note.show()
 				return
-			var maximum: int = roundi(number.max_value)
-			if int(digits) <= maximum:
-				note.hide()
-				return
-			var shown: String = str(maximum)
-			edit.text = shown
-			edit.caret_column = shown.length()
-			number.value = maximum
-			var message: String = labeler.call(TextRef.ui("number.over_max", [maximum]))
-			note.text = message
-			note.show()
+			note.visible = number.get_meta(&"outside", false)
+			if note.visible:
+				var raw: String = number.get_meta(&"dirty_text", "")
+				var parsed: Dictionary = HdEditableNumber.parse_text(raw.trim_suffix(number.suffix))
+				var typed: int = parsed["value"]
+				var key: String = "number.over_max" if typed > value else "number.below_min"
+				note.text = labeler.call(TextRef.ui(key, [roundi(value)]))
 	)
 	return note
 

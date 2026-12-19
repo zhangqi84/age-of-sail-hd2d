@@ -105,6 +105,7 @@ func build(resolver: ArtResolver) -> Node3D:
 		ship.position.y = SEA_LEVEL
 		ship.shaded = false
 		ship.modulate = sky_horizon.lerp(Color.WHITE, 0.55)
+		ship.set_meta(&"day_tint", ship.modulate)
 		root.add_child(ship)
 	root.add_child(_floor())
 	root.add_child(_bulwark())

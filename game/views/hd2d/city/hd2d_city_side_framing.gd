@@ -91,7 +91,7 @@ static func _assemble(parts: Dictionary, spot: Vector2i, flatten: bool) -> Node3
 	var sign_maker: Hd2dCitySigns = Hd2dCitySigns.new(reader.city_signs(), art)
 	geometry.door_decals = Hd2dCityView.door_decals(part, sign_maker)
 	Hd2dCitySigns.bind_to(sign_maker, geometry)
-	geometry.prop_rules = reader.city_props()
+	geometry.prop_rules = reader.city_plan(geometry.art)
 	var root: Node3D = Node3D.new()
 	root.name = "CitySideFraming"
 	var content: Node3D = Node3D.new()

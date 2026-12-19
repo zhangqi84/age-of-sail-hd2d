@@ -54,6 +54,7 @@ var pointer: TextureRect
 var banner: PanelContainer
 var banner_title: Label
 var banner_hint: Label
+var arrow_layer: Control = Control.new()
 ## 撤退箭头切图（朝左）；null 时程序画。
 var arrow_texture: Texture2D
 var asking: bool = false
@@ -70,6 +71,9 @@ var _k: float = 1.0
 func _init() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(arrow_layer)
+	arrow_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	arrow_layer.draw.connect(_draw_arrow)
 	bubble = PanelContainer.new()
 	bubble.hide()
 	add_child(bubble)
@@ -202,13 +206,40 @@ func ask(
 	# outward 为零：只问不画箭头（帧 05 移动后取消攻击的确认）。
 	_arrow = PackedVector2Array()
 	if outward.length() > 0.0:
-		var way: Vector2 = outward.normalized()
-		_arrow = PackedVector2Array([ship + way * ARROW_FROM * _k, ship + way * ARROW_TO * _k])
+		for way: Vector2 in directions(outward.normalized()):
+			_arrow = _fit_arrow(way)
+			if _arrow.size() == 2:
+				break
 	bubble.show()
 	pointer.show()
 	_place_bubble()
 	no_button.grab_focus.call_deferred()
-	queue_redraw()
+	arrow_layer.queue_redraw()
+
+
+## 极大倍率下舰栏会封住正南方向，允许向两侧斜指出界；船的离场航向仍由原有逻辑决定。
+static func directions(outward: Vector2) -> Array[Vector2]:
+	return [outward, outward.rotated(-PI / 4.0), outward.rotated(PI / 4.0)]
+
+
+func _fit_arrow(way: Vector2) -> PackedVector2Array:
+	var start: Vector2 = _ship + way * ARROW_FROM * _k
+	var screen: Rect2 = get_viewport_rect()
+	for length: int in range(int(ARROW_TO), int(ARROW_FROM + ARROW_HEAD), -1):
+		var tip: Vector2 = _ship + way * length * _k
+		var box: Rect2 = arrow_bounds(start, tip, _k)
+		if not screen.encloses(box):
+			continue
+		if not _blocked.any(func(panel: Rect2) -> bool: return panel.intersects(box)):
+			return PackedVector2Array([start, tip])
+	return PackedVector2Array()
+
+
+## 同时包含切图透明边和程序箭头外发光，短箭也保留完整箭头宽度。
+static func arrow_bounds(start: Vector2, tip: Vector2, k: float) -> Rect2:
+	var side: Vector2 = (tip - start).normalized().orthogonal().abs()
+	var pad: Vector2 = (side * ARROW_WINGS + Vector2.ONE * (ARROW_GLOW + 3.0)) * k
+	return Rect2(start.min(tip) - pad, (tip - start).abs() + pad * 2.0)
 
 
 func close_ask() -> void:
@@ -216,7 +247,7 @@ func close_ask() -> void:
 	bubble.hide()
 	pointer.hide()
 	_arrow = PackedVector2Array()
-	queue_redraw()
+	arrow_layer.queue_redraw()
 
 
 ## 帧 12：撤出横幅；hide_banner 收起。
@@ -245,10 +276,16 @@ func _place_bubble() -> void:
 	var slide: Vector2 = size_now / 3.0
 	var sides: Array[int] = []
 	var spots: Array[Vector2] = []
+	var left: float = box.position.x - gap
+	var right: float = box.end.x + gap
+	if _arrow.size() == 2:
+		var bounds: Rect2 = arrow_bounds(_arrow[0], _arrow[1], _k)
+		left = minf(left, bounds.position.x - gap)
+		right = maxf(right, bounds.end.x + gap)
 	for shift: float in [0.0, -slide.y, slide.y]:
 		sides.append_array([0, 1])
-		spots.append(Vector2(box.end.x + gap, middle_y + shift))
-		spots.append(Vector2(box.position.x - gap - size_now.x, middle_y + shift))
+		spots.append(Vector2(right, middle_y + shift))
+		spots.append(Vector2(left - size_now.x, middle_y + shift))
 	for away: float in [0.0, gap * 1.5]:
 		for shift: float in [0.0, -slide.x, slide.x]:
 			sides.append_array([2, 3])
@@ -262,6 +299,8 @@ func _place_bubble() -> void:
 			continue
 		# 压到界面面板（顶栏、指令框、舰栏）的位置只在别无选择时用。
 		var cost: float = 0.0
+		if _arrow.size() == 2 and rect.intersects(arrow_bounds(_arrow[0], _arrow[1], _k)):
+			cost += 1.0e7
 		for panel: Rect2 in _blocked:
 			if rect.intersects(panel):
 				cost += 1.0e7
@@ -321,7 +360,7 @@ func _place_banner() -> void:
 	banner.size = BANNER.size * _k
 
 
-func _draw() -> void:
+func _draw_arrow() -> void:
 	if _arrow.size() < 2:
 		return
 	var start: Vector2 = _arrow[0]
@@ -341,23 +380,25 @@ func _draw() -> void:
 	for layer: int in 4:
 		var spread: float = ARROW_GLOW * _k * (4 - layer) / 4.0
 		var glow: Color = Color(ARROW_COLOR, 0.08)
-		draw_line(start, neck, glow, ARROW_SHAFT * _k + spread * 2.0, true)
-		draw_polyline(outline, glow, spread * 2.0 + 1.0, true)
+		arrow_layer.draw_line(start, neck, glow, ARROW_SHAFT * _k + spread * 2.0, true)
+		arrow_layer.draw_polyline(outline, glow, spread * 2.0 + 1.0, true)
 	# 金色描边箭头（定稿帧 11）：深金描边，再画金色箭身。
 	var rim: float = ARROW_RIM * _k
-	draw_line(start, neck + way * 2.0 * _k, ARROW_EDGE, ARROW_SHAFT * _k + rim * 2.0, true)
-	draw_polyline(outline, ARROW_EDGE, rim * 2.0, true)
-	draw_colored_polygon(head, ARROW_EDGE)
-	draw_line(start, neck + way * 2.0 * _k, ARROW_COLOR, ARROW_SHAFT * _k, true)
-	draw_colored_polygon(_inset(head, rim), ARROW_COLOR)
+	arrow_layer.draw_line(
+		start, neck + way * 2.0 * _k, ARROW_EDGE, ARROW_SHAFT * _k + rim * 2.0, true
+	)
+	arrow_layer.draw_polyline(outline, ARROW_EDGE, rim * 2.0, true)
+	arrow_layer.draw_colored_polygon(head, ARROW_EDGE)
+	arrow_layer.draw_line(start, neck + way * 2.0 * _k, ARROW_COLOR, ARROW_SHAFT * _k, true)
+	arrow_layer.draw_colored_polygon(_inset(head, rim), ARROW_COLOR)
 
 
 ## 切图箭头：锚点（箭尖）放在 tip，绕锚点转到撤退方向（切图朝左＝角度 π），等比缩到箭身等于 start→tip。
 func _draw_arrow_texture(start: Vector2, tip: Vector2) -> void:
 	var ratio: float = start.distance_to(tip) / ARROW_BODY
-	draw_set_transform(tip, (tip - start).angle() - PI, Vector2.ONE * ratio)
-	draw_texture(arrow_texture, -ARROW_ANCHOR)
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+	arrow_layer.draw_set_transform(tip, (tip - start).angle() - PI, Vector2.ONE * ratio)
+	arrow_layer.draw_texture(arrow_texture, -ARROW_ANCHOR)
+	arrow_layer.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 ## 三角形向重心收进 inset 像素（描边内的箭头填色）。

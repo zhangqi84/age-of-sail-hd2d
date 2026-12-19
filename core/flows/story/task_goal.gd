@@ -85,10 +85,28 @@ static func current(ctx: FlowContext) -> TextRef:
 	var stop: Dictionary = next_stop(ctx, task)
 	if stop.is_empty():
 		return TextRef.ui("goal.task", [kind])
+	var back: TextRef = return_place(ctx, task, stop)
+	if back != null:
+		return TextRef.ui("goal.task.back", [kind, back])
 	var port: int = stop["port"]
 	var building: int = stop["building"]
 	var place: TextRef = TextRef.ui("goal.place.%d" % building, [TaskUi.port(ctx, port)])
 	return TextRef.ui("goal.task.to", [kind, place])
+
+
+## 目标条和情报页共用返程条件、设施和动作。
+static func return_place(ctx: FlowContext, task: Dictionary, stop: Dictionary) -> TextRef:
+	var mode: int = task["mode"]
+	var returning: bool = task.get("delivered", false)
+	if mode == PIRATE_MODE:
+		returning = task.get("pirates", 1) <= 0
+	if mode == DEBT_MODE:
+		returning = task["section"] >= 1 and not task.get("active", false)
+	if not returning or stop.is_empty():
+		return null
+	var port: int = stop["port"]
+	var place: TextRef = TextRef.ui("goal.place.%d" % stop["building"], [TaskUi.port(ctx, port)])
+	return TextRef.ui("goal.reward" if mode <= DEBT_MODE else "goal.report", [place])
 
 
 ## 当前港就是下一站时，海港地图与城市里要高亮的建筑号；否则为空。
@@ -108,21 +126,26 @@ static func targets(ctx: FlowContext) -> Array[int]:
 static func next_stop(ctx: FlowContext, task: Dictionary) -> Dictionary:
 	var mode: int = task.get("mode", 0)
 	var section: int = task.get("section", 0)
+	var delivered: bool = task.get("delivered", false)
+	if mode == 12 and section == 2 and not delivered:
+		return {}
 	match mode:
 		1:
-			var key: String = "pickup" if section == 0 else "port"
+			var key: String = "pickup" if section == 0 or delivered else "port"
 			return _original(ctx, task, key, MARKET)
 		2:
 			return _original(ctx, task, "port", MARKET)
 		3:
-			return _original(ctx, task, "port", GUILD)
+			return _original(ctx, task, "origin" if delivered else "port", GUILD)
 		PIRATE_MODE:
 			return _original(ctx, task, "port", GUILD) if task.get("pirates", 1) <= 0 else {}
 		DEBT_MODE:
 			return (
-				_stop(TaskNativeFlow.original(ctx, "port", DEBT_PORT), BANK) if section == 0 else {}
+				_stop(TaskNativeFlow.original(ctx, "port", DEBT_PORT), BANK)
+				if section == 0 or not task.get("active", false)
+				else {}
 			)
-		7, 8:
+		7, 8 when not delivered:
 			var nation: int = task.get("nation", -1)
 			if nation < 0 or nation >= ctx.state.nations.size():
 				return {}

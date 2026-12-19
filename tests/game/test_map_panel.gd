@@ -110,6 +110,10 @@ func test_using_treasure_map_shows_panel_until_closed() -> void:
 	click.pressed = true
 	click.position = Vector2(960, 540)
 	Input.parse_input_event(click)
+	# RC-471 同类：按下后必须松开，否则 Input 的左键一直按着，导致后续脚本 UiScale 推迟窗口倍率刷新。
+	var release: InputEventMouseButton = click.duplicate() as InputEventMouseButton
+	release.pressed = false
+	Input.parse_input_event(release)
 	for frame: int in 4:
 		await get_tree().process_frame
 	assert_false(panel.is_open(), "点一下关掉")

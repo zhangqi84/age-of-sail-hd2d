@@ -60,3 +60,19 @@ func _boxes(ring: HdQuickRing) -> Array[Rect2]:
 			var tag: Control = holder.get_child(0) as Control
 			result.append(Rect2(button.position + holder.position, tag.get_combined_minimum_size()))
 	return result
+
+
+func test_night_hours_tag_stays_clear_of_negotiate_at_small_scale() -> void:
+	var text: TextService = TextService.load_from("res://content/text")
+	var night: String = text.plain(TextRef.ui("sea.quick.night"))
+	for k: float in [1.0, 2.0 / 3.0]:
+		var ring: HdQuickRing = HdQuickRing.new()
+		add_child_autofree(ring)
+		var entries: Array = [["侦察", ""], ["交涉", "距离太远"], ["战斗", night]]
+		var safe: Rect2 = Rect2(Vector2.ZERO, SAFE.size * k)
+		ring.open(7, safe.end, entries, ArtResolver.new(), k, safe)
+		var boxes: Array[Rect2] = _boxes(ring)
+		var hours: Rect2 = boxes.pop_back()
+		assert_true(safe.grow(1.0).encloses(hours))
+		for box: Rect2 in boxes:
+			assert_false(box.intersects(hours), "%s 与 %s" % [box, hours])

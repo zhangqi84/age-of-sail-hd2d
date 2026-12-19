@@ -5,7 +5,8 @@
 # 没有亮牌、结算卡、起手标签、牌表，也没有教学那一局的已出列与对手气势。
 extends UiWalkTest
 
-const MAX_FRAMES: int = 12000
+## 教学前两课与正式开局发牌均按真实时间播放，快机器无头改按游戏时间设上限（GameTimeBudget）。
+const BUDGET_SECONDS: float = 60.0
 ## 正式开局（摊牌、洗牌、发牌）期间不该看得见的牌桌部件。
 const PARTS: Array[StringName] = [
 	&"_tell",
@@ -55,8 +56,10 @@ func test_skip_at_lesson_2_settle_leaves_no_cards() -> void:
 	var formal: bool = false
 	var deal_frames: int = 0
 	var left: Dictionary = {}
-	for frame: int in MAX_FRAMES:
+	var budget: GameTimeBudget = GameTimeBudget.new(BUDGET_SECONDS)
+	while budget.left():
 		await get_tree().process_frame
+		budget.spend(main)
 		var view: Hd2dDuelView = main.combat_host.duel as Hd2dDuelView
 		if view == null or view.deck == null:
 			continue

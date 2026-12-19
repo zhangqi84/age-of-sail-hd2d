@@ -142,6 +142,9 @@ func build(geometry: Hd2dCityGeometry) -> Node3D:
 	var size: float = geometry.cell_size
 	var fill: float = Hd2dSceneDesc.number(_spec, "fill", 1.0)
 	var yaw: float = Hd2dSeaShip.yaw_for(int(Hd2dSceneDesc.number(_spec, "heading", 2)))
+	# 码头共用船旗。将引用留在父节点上，直到最后一艘船释放完覆盖材质。
+	var flags: Dictionary[Material, StandardMaterial3D] = {}
+	holder.set_meta(&"flag_materials", flags)
 	var flag: Color = Hd2dSceneDesc.color(_spec, "flag", Color.WHITE)
 	var longest: float = Hd2dSceneDesc.number(_spec, "max_cells", 8)
 	for bounds: Rect2i in clusters:
@@ -159,7 +162,7 @@ func build(geometry: Hd2dCityGeometry) -> Node3D:
 				Hd2dSceneDesc.number(_spec, "lift", 0.0),
 				(bounds.end.y - 0.5) * size
 			)
-			Hd2dSeaShip.tint_flags(model, flag)
+			Hd2dSeaShip.tint_flags(model, flag, flags)
 			holder.add_child(model)
 	var berth_yaw: float = Hd2dSeaShip.yaw_for(int(Hd2dSceneDesc.number(_spec, "berth_heading", 0)))
 	var berth_fill: float = Hd2dSceneDesc.number(_spec, "berth_fill", fill)
@@ -175,7 +178,7 @@ func build(geometry: Hd2dCityGeometry) -> Node3D:
 			Hd2dSceneDesc.number(_spec, "lift", 0.0),
 			(bounds.position.y + bounds.size.y * 0.5) * size
 		)
-		Hd2dSeaShip.tint_flags(model, flag)
+		Hd2dSeaShip.tint_flags(model, flag, flags)
 		holder.add_child(model)
 	return holder
 

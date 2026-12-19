@@ -30,7 +30,7 @@ const PAGE_KEYS: Array[Array] = [
 	["locale", "text_speed", "anim_speed"],
 	["volume", "original_sfx"],
 	["window", "ui_scale_percent", "quality_tier", "storm_shake"],
-	["city_default_run", "keymaps"],
+	["city_default_run", "sea_steering", "keymaps"],
 ]
 ## 四页同一高度，翻页时不跳动。
 const PANEL_SIZE: Vector2 = Vector2(1320, 810)
@@ -263,6 +263,7 @@ func _rows() -> void:
 	_cycle("storm_shake", [false, true], 2).name = "StormShake"
 	# 用户 2026-11-24：城市里方向键、十字键默认走还是默认跑（按住 app_run／RT 反过来）。
 	_cycle("city_default_run", [false, true], 3).name = "CityDefaultRun"
+	_cycle("sea_steering", [false, true], 3).name = "SeaSteering"
 	_bindings_button = _entry("InputBindings", "bindings.title", "bindings", _open_bindings)
 	_entry("Help", "preferences.help", "help", _ask_help.bind("Help"))
 
@@ -574,6 +575,10 @@ func _value_text(key: String, shown: String) -> String:
 
 
 func _display_value(key: String, value: Variant) -> String:
+	if key == "sea_steering":
+		return _label(
+			"preferences.steering.gradual" if value == true else "preferences.steering.classic"
+		)
 	if key in ["original_sfx", "storm_shake", "city_default_run"]:
 		return _label("preferences.on" if value == true else "preferences.off")
 	if key == "locale":
@@ -774,6 +779,16 @@ func _fit_rows() -> void:
 	var count: int = visible_rows.size()
 	var gap: int = roundi((16 if count <= 3 else 5) * k)
 	_column.add_theme_constant_override(&"separation", gap)
+	# 小屏操作页增加海上操控后，优先让出上下留白，保留触控行高与完整帮助行。
+	# 用外框高度计算，避免随滚动区缩放反复改变边距。确需滚动时仍给翻页按钮留位。
+	var spare: float = _scroll_panel.size.y - count * UiScale.target(38) - gap * (count - 1)
+	var margin: float = 28 * k
+	if PAGES[page] == "controls" and spare >= 0:
+		margin = minf(margin, floorf(spare * 0.5))
+	var surround: StyleBox = _scroll_panel.get_theme_stylebox(&"panel")
+	if not is_equal_approx(surround.content_margin_top, margin):
+		surround.content_margin_top = margin
+		surround.content_margin_bottom = margin
 	var space: float = (_scroll.size.y - gap * (count - 1)) / count
 	var height: float = clampf(floorf(space), UiScale.target(38), 88 * k)
 	for row: Button in visible_rows:

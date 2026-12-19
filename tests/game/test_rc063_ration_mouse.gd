@@ -112,3 +112,61 @@ func _click(point: Vector2) -> void:
 		event.global_position = point
 		get_viewport().push_input(event)
 		await get_tree().process_frame
+
+
+func test_zero_does_not_cancel_editable_ration() -> void:
+	var spec: InfoPanelSpec = _spec()
+	spec.fields[0]["set"] = 1000
+	spec.fields[0]["current"] = 90
+	var answers: Array[Choice] = []
+	var ask: Callable = func() -> void: answers.append(await host.choose(spec))
+	ask.call()
+	await wait_process_frames(3)
+	var zero: InputEventKey = InputEventKey.new()
+	zero.keycode = KEY_0
+	zero.pressed = true
+	get_viewport().push_input(zero)
+	assert_true(host.active)
+	var stepper: HdStepper = host.find_child("Stepper_1000", true, false) as HdStepper
+	NameText.focus(stepper.box.get_line_edit())
+	stepper._amount.text = "37"
+	stepper._amount.text_changed.emit("37")
+	var enter: InputEventKey = InputEventKey.new()
+	enter.keycode = KEY_ENTER
+	enter.pressed = true
+	get_viewport().push_input(enter)
+	await wait_process_frames(2)
+	assert_eq(answers.size(), 1)
+	if not answers.is_empty():
+		assert_eq(answers[0].value, 1037)
+
+
+func test_confirm_ration_slider_after_overflow() -> void:
+	var answers: Array[Choice] = []
+	var spec: InfoPanelSpec = _spec()
+	spec.id = &"sea.sidebar.rations"
+	spec.fields[0]["set"] = 1000
+	spec.fields[0]["current"] = 90
+	var ask: Callable = func() -> void: answers.append(await host.choose(spec))
+	ask.call()
+	await wait_process_frames(3)
+	var stepper: HdStepper = host.find_child("Stepper_1000", true, false) as HdStepper
+	var box: SpinBox = stepper.box
+	var edit: LineEdit = box.get_line_edit()
+	var ink: Color = edit.get_theme_color(&"font_color")
+	await RealInput.type_digits(box, "250")
+	assert_true(box.has_meta(&"dirty_text"))
+	assert_ne(edit.get_theme_color(&"font_color"), ink)
+	stepper.slider.value = 50
+	await wait_process_frames(2)
+	assert_false(box.has_meta(&"dirty_text"))
+	assert_eq(edit.get_theme_color(&"font_color"), ink)
+	var enter: InputEventKey = InputEventKey.new()
+	enter.keycode = KEY_ENTER
+	enter.pressed = true
+	get_viewport().push_input(enter)
+	await wait_process_frames(2)
+	assert_eq(answers.size(), 1)
+	if answers.size() == 1:
+		assert_false(answers[0].cancelled)
+		assert_eq(answers[0].value, 1050)

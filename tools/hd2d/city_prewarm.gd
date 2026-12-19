@@ -29,6 +29,10 @@ func _initialize() -> void:
 		var geometry: Hd2dCityGeometry = CityPortBuild.geometry(directory, id, art, false)
 		if geometry != null:
 			geometry.build().free()
+			# 美术套不全时用底图。底图和实景都预热，否则回退时会在搭城线程读取显卡。
+			var fallback: Hd2dCityGeometry = CityPortBuild.geometry(directory, id, art, false)
+			fallback.prop_rules = Hd2dSceneDesc.new().city_props()
+			fallback.build().free()
 			# 按地图号记（补给港多港共用地图 100，游戏里按 map_id 查）：共用一张图的港取并集。
 			var key: String = str(geometry.map.map_id)
 			var used: Array[String] = Hd2dCityModelPrep.take_noted()

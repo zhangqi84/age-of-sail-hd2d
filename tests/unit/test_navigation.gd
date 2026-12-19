@@ -242,3 +242,25 @@ func test_opaque_route_bits_survive_save_dictionary_and_whole_word_reset_clears_
 	AutoPilotRules.select_target(restored, control, Vector2i(5, 6), true)
 	assert_false(restored.route_view_preserved, "整字写4000/6000清除0100")
 	assert_true(restored.exact_target)
+
+
+## #1904：主轴保持原格内速度，次轴按比例四舍五入，再叠加海流。碰撞仍逐步检查 2×2。
+func test_free_course_keeps_fraction_current_and_collision() -> void:
+	var tiles: PackedByteArray = []
+	tiles.resize(100)
+	var fleet: Fleet = Fleet.new()
+	fleet.world_x = 4
+	fleet.world_y = 4
+	fleet.fraction_x = 50
+	fleet.fraction_y = 20
+	var map: WorldMapDef = WorldMapDef.new(10, 10, tiles)
+	assert_true(MoveRules.step(fleet, map, 2, 18, Vector2i(-2, 1), Vector2i(1024, -256)))
+	assert_eq(Vector2i(fleet.world_x, fleet.world_y), Vector2i(5, 4))
+	assert_eq(Vector2i(fleet.fraction_x, fleet.fraction_y), Vector2i(6, 16))
+	assert_false(MoveRules.step(fleet, map, 2, 40, Vector2i.ZERO, Vector2i(1025, 0)))
+	tiles.fill(0x34)
+	map = WorldMapDef.new(10, 10, tiles)
+	fleet.fraction_x = 59
+	assert_false(MoveRules.step(fleet, map, 2, 20, Vector2i.ZERO, Vector2i(1024, 256)))
+	assert_eq(Vector2i(fleet.world_x, fleet.world_y), Vector2i(5, 4))
+	assert_eq(Vector2i(fleet.fraction_x, fleet.fraction_y), Vector2i(59, 16))

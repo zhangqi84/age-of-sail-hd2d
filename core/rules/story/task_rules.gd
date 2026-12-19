@@ -112,6 +112,13 @@ static func current(state: GameState) -> Dictionary:
 		_put(result, "goods", IntOps.u8(v18))
 		result["quantity"] = v19
 	match mode:
+		1:
+			result["delivered"] = section >= 1 and bank.flag("flag_0")
+		3:
+			_put(result, "origin", v16)
+			result["delivered"] = bank.flag("flag_1") or bank.flag("flag_2")
+		7, 8:
+			result["delivered"] = bank.flag("flag_1")
 		4:
 			result["pirates"] = v19
 		5:
@@ -126,6 +133,7 @@ static func current(state: GameState) -> Dictionary:
 			_put(result, "person", v17)
 			result["treasure"] = v18
 		12:
+			result["delivered"] = bank.flag("flag_2")
 			_put(result, "nation", v18)
 	if mode >= 1 and mode <= 5 and not (mode in [1, 2, 5] and section == 0):
 		var clock: Calendar = state.calendar

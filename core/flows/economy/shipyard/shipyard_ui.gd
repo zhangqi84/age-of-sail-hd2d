@@ -58,9 +58,14 @@ static func confirm(
 ## 选“否”与取消一样退出（原版“否”回列表、再取消离开，两步并为一步，线 6 10-31 定）；
 ## 想换船用翻页。价格提前显示见 DEC-SHIPYARD-PRICE-FIRST，公式不变。
 static func browse(
-	ctx: FlowContext, types: Array[int], stock_nos: Array[int], port_id: int, new_ship: bool
+	ctx: FlowContext,
+	types: Array[int],
+	stock_nos: Array[int],
+	port_id: int,
+	new_ship: bool,
+	initial_page: int = 0
 ) -> int:
-	var page: int = 0
+	var page: int = clampi(initial_page, 0, maxi(0, types.size() - 1))
 	while not types.is_empty():
 		var definition: ShipTypeDef = ctx.data.ship_type(types[page])
 		var spec: ShipDetailSpec = ShipDetailSpec.make_detail(
@@ -110,7 +115,7 @@ static func browse(
 ## RC-219：本港新造这种船要等的天数，算法同 ShipyardNewFlow 下单；本港造不了时为 -1。
 static func _build_days(ctx: FlowContext, definition: ShipTypeDef, port: PortState) -> int:
 	if (
-		definition.id not in ctx.data.shipyard_models("build", port.ship_stock_selector)
+		definition.id not in ctx.data.build_models(port.id, port.ship_stock_selector)
 		or definition.industry_requirement_factor * 10 > port.industry
 	):
 		return -1
@@ -133,7 +138,8 @@ static func pick_ship(
 	key: StringName,
 	exclude_uid: int = -1,
 	values: Dictionary = {},
-	focus_uid: int = -1
+	focus_uid: int = -1,
+	cursor: MenuSpec.Cursor = null
 ) -> Choice:
 	var options: Array[MenuOption] = ship_options(ctx, exclude_uid)
 	if options.is_empty():
@@ -148,8 +154,14 @@ static func pick_ship(
 		spec.hold_after_pick = (
 			key in [&"shipyard.repair.ship", &"shipyard.sell.ship", &"shipyard.sell.flagship"]
 		)
+		if cursor != null:
+			return await cursor.choose(ctx, spec)
 		return await ctx.ui.choose(spec)
-	return await ctx.ui.choose(MenuSpec.make(key, options))
+	var menu: MenuSpec = MenuSpec.make(key, options)
+	menu.initial_focus = focus_uid
+	if cursor != null:
+		return await cursor.choose(ctx, menu)
+	return await ctx.ui.choose(menu)
 
 
 ## 选船菜单的选项（活动船，与 pick_ship 同序、同值）。

@@ -225,6 +225,8 @@ func test_duty_mouse_and_arrow_keep_row_after_commit() -> void:
 	await _show(spec)
 	var duty: HdDutyView = A3Screens.of(host).duty
 	assert_true(duty.owns_hints())
+	_press(KEY_0)
+	assert_true(host.active)
 	var button: Button = duty.sheet.get_node(^"plus_2")
 	await RealInput.click(get_tree(), get_viewport(), button.get_global_rect().get_center())
 	assert_eq(answers.size(), 1)
@@ -237,6 +239,63 @@ func test_duty_mouse_and_arrow_keep_row_after_commit() -> void:
 	assert_eq(answers.size(), 1)
 	answer = answers.pop_front()
 	assert_eq(answer.value, 5)
+
+
+func test_duty_crew_ratio_sliders_preview_and_commit() -> void:
+	var state: GameState = GameState.from_dict(SyntheticData.state_dict())
+	var desc: FleetShip = state.player_fleet().ships[0]
+	var inv: ShipInventory = ShipRules.inventory(state, desc.ship_uid)
+	inv.sailing_crew_percent = 50
+	inv.secondary_crew_percent = 25
+	desc.crew = 40
+	var spec: InfoPanelSpec = CrewAssignFlow.ratio_panel(state, desc, [])
+	for viewport: Vector2i in [Vector2i(1280, 720), Vector2i(1920, 1080)]:
+		get_window().size = viewport
+		for percent: int in [100, 125, 150]:
+			UiScale.configure(1.0, percent, viewport)
+			await _show(spec)
+			var duty: HdDutyView = A3Screens.of(host).duty
+			var card: Rect2 = duty.sheet.paper.get_global_rect()
+			for i: int in 3:
+				var stepper: HdStepper = duty.sheet.get_node("RatioStepper_%d" % i) as HdStepper
+				assert_not_null(stepper, "第 %d 岗位挂联动滑条" % i)
+				assert_false(stepper.slider.scrollable, "禁用滚轮以免只预览不提交")
+				assert_true(
+					card.encloses(stepper.get_global_rect()), "%s %d%% 滑条不出纸面" % [viewport, percent]
+				)
+			host.cancel()
+			answers.clear()
+			await wait_process_frames(1)
+	get_window().size = Vector2i(1920, 1080)
+	UiScale.configure(1.0, 100, Vector2(1920, 1080))
+	await _show(spec)
+	var duty: HdDutyView = A3Screens.of(host).duty
+	var s0: HdStepper = duty.sheet.get_node(^"RatioStepper_0") as HdStepper
+	var s1: HdStepper = duty.sheet.get_node(^"RatioStepper_1") as HdStepper
+	var s2: HdStepper = duty.sheet.get_node(^"RatioStepper_2") as HdStepper
+	var p0: Label = duty.sheet.get_node(^"DutyPercent0") as Label
+	var p1: Label = duty.sheet.get_node(^"DutyPercent1") as Label
+	var p2: Label = duty.sheet.get_node(^"DutyPercent2") as Label
+	assert_eq([s0.value, s1.value, s2.value], [50, 25, 25])
+	# 拖动驾驶滑条到 80：其余两项实时联动且总和为 100%，未松手前不提交。
+	s0.slider.drag_started.emit()
+	s0.slider.value = 80
+	var want: Array[int] = CrewRules.preview_set_ratio([50, 25, 25], 0, 80)
+	assert_eq([s0.value, s1.value, s2.value], want, "三滑条实时联动")
+	assert_eq([p0.text, p1.text, p2.text], ["%d%%" % want[0], "%d%%" % want[1], "%d%%" % want[2]])
+	assert_true(answers.is_empty(), "拖动预览阶段不提前提交")
+	# 拖回原值再松手：不发冗余提交。
+	s0.slider.value = 50
+	s0.slider.drag_ended.emit(false)
+	assert_true(answers.is_empty(), "回到原值松手不提交")
+	assert_eq([s0.value, s1.value, s2.value], [50, 25, 25])
+	# 再拖到 80 松手：一次提交 RATIO_SET_BASE[0] + 80。
+	s0.slider.drag_started.emit()
+	s0.slider.value = 80
+	s0.slider.drag_ended.emit(true)
+	assert_eq(answers.size(), 1)
+	assert_eq(answers[0].value, CrewAssignFlow.RATIO_SET_BASE[0] + 80)
+	answers.clear()
 
 
 func test_business_card_excludes_system_and_blocked_questions() -> void:

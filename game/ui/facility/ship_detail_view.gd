@@ -209,6 +209,10 @@ func present(menu: MenuSpec) -> bool:
 	return true
 
 
+func can_turn() -> bool:
+	return visible and _spec != null and _spec.pages > 1
+
+
 func spec() -> ShipDetailSpec:
 	return _spec
 

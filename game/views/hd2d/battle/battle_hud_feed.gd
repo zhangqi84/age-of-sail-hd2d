@@ -3,10 +3,30 @@ class_name BattleHudFeed
 extends RefCounted
 
 
+## 与 CombatService.list_visible_units 的在场条件一致。水手归零的船仍可留在战场。
+static func _in_play(source: BattleUnit) -> bool:
+	return source != null and source.durability > 0 and (source.orders & 0x40) == 0
+
+
+## RCW-0286：舰栏按全战场身份判阵营，只有敌舰栏受逻辑视窗限制。
+static func _valid_enemy(combat: CombatService, battle: BattleState, uid: int) -> BattleUnit:
+	var source: BattleUnit = combat.get_battle_unit(uid) if uid >= 0 else null
+	if not _in_play(source) or combat.is_player_camp_unit(source):
+		return null
+	if battle != null and not battle.viewport.has_point(source.position):
+		return null
+	return source
+
+
+## 写入或恢复目标时也走同一守卫。
+static func enemy_uid(combat: CombatService, uid: int) -> int:
+	return uid if _valid_enemy(combat, combat.get_battle_state(), uid) != null else -1
+
+
 ## 舰栏一艘船：船名、船长（取头像）、耐久、水手（上限取本船人员舱 Ship.crew_capacity，与海上舰队栏同口径，
 ## RC-081）、炮门（上限不明时只写数值）。
 static func unit(view: Hd2dBattleView, source: BattleUnit) -> CombatHudUnit:
-	if source == null or source.durability <= 0:
+	if not _in_play(source):
 		return null
 	var state: GameState = view.session.ctx.state
 	var result: CombatHudUnit = CombatHudUnit.new()
@@ -46,7 +66,7 @@ static func build(view: Hd2dBattleView, frame: BattleFrame = null) -> BattleHudS
 	if live != null:
 		for side: BattleSide in live.sides:
 			for unit: BattleUnit in side.units:
-				if unit.durability <= 0 or (unit.orders & 0x40) != 0:
+				if not _in_play(unit):
 					continue
 				# RC-270：按阵营计，友军援军算我方并另记。
 				if not combat.is_player_camp(side):
@@ -57,9 +77,13 @@ static func build(view: Hd2dBattleView, frame: BattleFrame = null) -> BattleHudS
 	state.own = unit(
 		view, combat.get_battle_unit(view._selected_uid) if view._selected_uid >= 0 else null
 	)
-	state.enemy = unit(
-		view, combat.get_battle_unit(view._enemy_uid) if view._enemy_uid >= 0 else null
-	)
+	var enemy: BattleUnit = _valid_enemy(combat, live, view._enemy_uid)
+	# 演出时还要受快照视窗限制，不用旧帧清掉当前目标。
+	if enemy != null and battle != null and not battle.viewport.has_point(enemy.position):
+		enemy = null
+	state.enemy = unit(view, enemy)
+	if enemy == null and frame == null and not view._draining:
+		view._enemy_uid = -1
 	state.menu = view._hud_menu
 	state.spoils = live != null and live.spoils
 	# RC-400：战报条只在交战中显示最近一条战斗记录；进了战利品分配就收起，不把胜利长句再浮到顶边。
@@ -71,5 +95,19 @@ static func build(view: Hd2dBattleView, frame: BattleFrame = null) -> BattleHudS
 ## 把算好的内容交给面板。
 static func apply(view: Hd2dBattleView, state: BattleHudState) -> void:
 	view.hud.show_state(state)
+	# 仅进入选格和方向键切格按固定面板对焦。鼠标悬停只移卡片，原地按下仍命中原格。
+	if view._pick != null and view._reframe_pick:
+		view._reframe_pick = false
+		BattleFraming.apply(view)
+		if view.hud.hook_badge.visible:
+			var point: Vector2 = view._targets.hook_point(view)
+			view.hud.hook_badge.position += point - state.pick_hook
+			state.pick_hook = point
+	if view.hud.target_card.visible:
+		var ships: Array[Rect2] = []
+		for uid: int in [view._selected_uid, view._enemy_uid]:
+			if view.unit_layer.has_unit(uid):
+				ships.append(Hd2dBattleRetreat.ship_box(view, uid))
+		view.hud.place_target(ships)
 	if view.wind_vane != null:  # RC-262（主导 11-10）：战利品分配期间收起风向标，原型里没有。
 		view.wind_vane.visible = not state.spoils

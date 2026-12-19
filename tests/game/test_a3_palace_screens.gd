@@ -319,3 +319,58 @@ func test_mouse_click_region_then_right_click_closes_board() -> void:
 	if answers.size() == 1:
 		var choice: Choice = answers[0]
 		assert_true(choice.cancelled)
+
+
+## 玩家反馈 #12：王宫设施内触发觐见剧情（story.event_started）时，正文框必须恢复带深底面板的基础主题，
+## 不能残留设施透明主题（StyleBoxEmpty）导致浅白字直接浮在明亮王宫背景上；剧情结束后切回深墨羊皮纸。
+func test_palace_story_restores_opaque_dialog_theme_and_high_contrast_ink() -> void:
+	var packed: PackedScene = load("res://game/main.tscn")
+	var main: GameMain = packed.instantiate() as GameMain
+	main.injected_data = GameData.load_from(SyntheticData.write_package())
+	main.injected_interaction = ScriptedInteraction.new(
+		[
+			{"expect": "app.title", "choose": 3},
+			{"expect": "confirm:ui:title.quit_confirm", "choose": 1}
+		],
+		fail_test
+	)
+	add_child_autofree(main)
+	await wait_process_frames(4)
+	assert_true(main.session.adopt(GameState.from_dict(SyntheticData.state_dict())))
+	var ctx: FlowContext = main.session.ctx
+	var box: GameTextBox = main.text_box
+	var ui: GameUi = main.ui
+	assert_not_null(ctx.services.economy.begin_facility(&"palace", 0), "进入王宫设施会话")
+	var greet: FormattedText = FormattedText.new()
+	greet.text = "大臣：欢迎来到王宫。"
+	box._start(greet)
+	await wait_process_frames(2)
+	assert_true(ui.facility_view.visible, "进入王宫后设施画面可见")
+	assert_ne(box._panel.theme, ui._root.theme, "设施内正文框改用透明底设施主题")
+	assert_eq(box.normal_ink, ParchmentSkin.INK, "设施对白用深墨字")
+	# 模拟王宫内晋见国王触发剧情／任务演出。
+	ctx.events.emit(&"story.event_started", {"entry": "test:palace_audience", "building_id": 5})
+	var line: FormattedText = FormattedText.new()
+	line.text = "国王：朕交给你一项任务。"
+	main.story.append_text(TextRef.ui("common.back"), line)
+	await wait_process_frames(2)
+	assert_false(ui.facility_view.visible, "剧情接管时设施层收起")
+	assert_eq(box._panel.theme, ui._root.theme, "正文框恢复根主题，不残留设施透明主题")
+	var style: StyleBox = box._panel.get_theme_stylebox(&"panel")
+	assert_false(style is StyleBoxEmpty, "剧情正文框必须保留深色不透明底框，不得透明")
+	assert_eq(box.normal_ink, UiSkinHd.CREAM, "深底剧情框配浅奶油墨色")
+	assert_eq(box._ink, UiSkinHd.CREAM, "正文当前画笔同步为浅奶油墨色")
+	assert_almost_eq(box.top_clear, 0.0, 0.01, "切进剧情时清掉设施名牌上留白")
+	assert_almost_eq(box.left_clear, 0.0, 0.01, "切进剧情时清掉设施像章左留白")
+	# 剧情结束切回王宫对白（例如国王 453 开场白）。
+	box.dismiss()
+	ctx.events.emit(&"story.event_finished", {"entry": "test:palace_audience", "kind": 0})
+	var king_line: FormattedText = FormattedText.new()
+	king_line.text = "有什么要求尽管提吧。"
+	box._start(king_line)
+	await wait_process_frames(2)
+	assert_eq(box.normal_ink, ParchmentSkin.INK, "回到王宫设施后恢复深墨字")
+	assert_eq(box._ink, ParchmentSkin.INK, "回到王宫后当前画笔同步恢复深墨字")
+	box.dismiss()
+	ctx.services.economy.end_facility()
+	await wait_process_frames(1)

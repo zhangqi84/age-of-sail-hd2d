@@ -17,7 +17,8 @@ var plus: Button
 var slider: HSlider
 ## 数量的写法（例如带“%”）；不设时写整数。
 var format: Callable
-var _amount: Label
+var box: SpinBox
+var _amount: LineEdit
 var _k: float = 1.0
 
 
@@ -42,8 +43,11 @@ static func make(
 	field.add_theme_stylebox_override(&"panel", ParchmentSkin.box(art, "field"))
 	field.custom_minimum_size = FIELD * k
 	steps.add_child(field)
-	stepper._amount = HdWidgets.line(field, "", 34, ParchmentSkin.INK, k, true)
-	stepper._amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stepper.box = HdEditableNumber.field(
+		low, stepper.maximum, start, TextFit.font_size(30, k), stepper._preview
+	)
+	field.add_child(stepper.box)
+	stepper._amount = stepper.box.get_line_edit()
 	stepper.plus = HdWidgets.button(steps, art, "+", &"round", k, STEP)
 	stepper.slider = HSlider.new()
 	stepper.slider.focus_mode = Control.FOCUS_NONE
@@ -79,10 +83,14 @@ static func make(
 
 ## 夹在上下限之间；到头时对应的钮变灰（木纹压暗，不是黑块）。
 func set_value(next: int) -> void:
+	HdEditableNumber.adjust(box, next, _preview)
+
+
+func _preview(next: int) -> void:
 	var clamped: int = clampi(next, minimum, maximum)
 	var moved: bool = clamped != value
 	value = clamped
-	_amount.text = format.call(value) if format.is_valid() else str(value)
+	box.set_value_no_signal(value)
 	minus.disabled = value <= minimum
 	plus.disabled = value >= maximum
 	if not is_equal_approx(slider.value, value):
@@ -93,10 +101,20 @@ func set_value(next: int) -> void:
 
 ## 数量的字色（默认深墨；放在深底面板上时改浅色）。
 func set_ink(color: Color) -> void:
+	box.set_meta(&"normal_ink", color)
 	_amount.add_theme_color_override(&"font_color", color)
 
 
-## 换数量写法后立即重写数量框。
+## 百分比等单位由 SpinBox 在非编辑态显示，编辑态只保留数字。
 func set_format(writer: Callable) -> void:
 	format = writer
-	_amount.text = format.call(value)
+	var sample: String = format.call(value)
+	box.suffix = sample.trim_prefix(str(value)).strip_edges()
+
+
+func guard_submit(button: Button) -> void:
+	HdEditableNumber.bind_submit(box, slider, _preview, [button])
+
+
+func corrected() -> bool:
+	return HdEditableNumber.consume_or_commit(box, slider, _preview)

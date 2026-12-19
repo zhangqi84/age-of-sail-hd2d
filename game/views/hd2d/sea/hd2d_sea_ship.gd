@@ -12,6 +12,7 @@ const TURN_SECONDS: float = 0.15
 ## 随整棵树释放的船模：网格与材质攥到下一帧（见 release；RC1 预检，海上视图随阶段切换整棵释放时同样会报）。
 static var _dying: Array[Resource] = []
 
+var pennant: WindPennant
 var ship_type: int = -1
 var heading: int = 0
 var flag_color: Color = Color.WHITE
@@ -25,6 +26,8 @@ var yaw: float = 0.0
 ## 整体不透明度 0–1（RC-438：远泊位进港原位淡出、泊位淡入）。船模、占位剪影一起淡，目标圈按它淡（Hd2dSeaWayfinding）。
 var opacity: float = 1.0:
 	set = set_opacity
+## 扩展船可在 ships.pennant_roots 以模型资源 ID 指定网格局部挂点 [x,y,z]。
+var _root_override: Vector3 = Vector3.INF
 var _turn_from: float = 0.0
 var _turn_to: float = 0.0
 var _turn_left: float = 0.0
@@ -61,6 +64,7 @@ func show_type(resolver: ArtResolver, ships: Dictionary, type_id: int, flag: Col
 	ship_type = type_id
 	flag_color = flag
 	if model != null:
+		pennant = null
 		remove_child(model)
 		release(model)
 		model = null
@@ -75,6 +79,16 @@ func show_type(resolver: ArtResolver, ships: Dictionary, type_id: int, flag: Col
 		return
 	model.name = "Model"
 	length_cells = length_for(ships, type_id)
+	var roots: Dictionary = Hd2dSceneDesc.section(ships, "pennant_roots")
+	var custom: Variant = roots.get(String(model_id(type_id)))
+	_root_override = Vector3.INF
+	if custom is Array:
+		var xyz: Array = custom
+		if xyz.size() == 3 and xyz.all(func(v: Variant) -> bool: return v is float or v is int):
+			var x: float = xyz[0]
+			var y: float = xyz[1]
+			var z: float = xyz[2]
+			_root_override = Vector3(x, y, z)
 	model.scale = Vector3.ONE * length_cells
 	tint_flags(model, flag)
 	add_child(model)
@@ -83,6 +97,37 @@ func show_type(resolver: ArtResolver, ships: Dictionary, type_id: int, flag: Col
 	model.rotation.y = yaw
 	if opacity < 1.0:
 		set_opacity(opacity)
+
+
+func show_flagship(
+	resolver: ArtResolver,
+	ships: Dictionary,
+	info: Dictionary,
+	wind: WindPennant.Wind,
+	direction: int,
+	snap: bool
+) -> void:
+	var flag: Color = Hd2dSceneDesc.color(ships, "player_flag", Hd2dSeaView.PLAYER_COLOR)
+	show_type(resolver, ships, type_of(info, ships), flag)
+	set_wind(wind)
+	set_heading(direction, snap)
+
+
+## 只有航行视图传入风场。靠泊、远离或降低画质时恢复该实例原有的国别旗。
+func set_wind(wind: WindPennant.Wind) -> void:
+	if wind == null:
+		if pennant != null:
+			pennant.unmount()
+			release(pennant)
+			pennant = null
+	elif model != null:
+		if pennant == null:
+			pennant = WindPennant.mount(model, wind, flag_color, _root_override)
+			if opacity < 1.0:
+				set_opacity(opacity)
+		else:
+			pennant.mesh = WindPennant.strip(wind.tier)
+			pennant.material_override = wind.paint_for(flag_color)
 
 
 ## 整船淡到 value（1 为不透明）：船下所有几何体的 transparency 一起设。
@@ -95,6 +140,7 @@ func set_opacity(value: float) -> void:
 ## 放掉船模（海战视图休眠时省显存），换回占位剪影；船型与旗色保留，再调 show_type 按原样重建。
 func drop_model() -> void:
 	if model != null:
+		pennant = null
 		remove_child(model)
 		release(model)
 		model = null
@@ -244,6 +290,9 @@ static func yaw_for(value: int) -> float:
 ## 船长（格）：把 length_m 表里最短到最长的设计船长线性压到 min_cells–max_cells（用户 2026-10-22：
 ## 航行时船模整体偏小，全部明显放大，最小的船也要一眼看清；保留大小船的差别）。表里没有的船型取默认船型的长度。
 static func length_for(ships: Dictionary, type_id: int) -> float:
+	# 扩展船型独立选择显示档位，不改变原有船长的归一化区间。
+	var extensions: Dictionary = ships.get("length_basis", {})
+	type_id = whole(extensions.get(str(type_id)), type_id)
 	var lengths: Variant = ships.get("length_m", [])
 	var table: Array = lengths if lengths is Array else []
 	var fallback: int = int(Hd2dSceneDesc.number(ships, "default_type", 0))
@@ -276,15 +325,19 @@ static func nation_flag(ships: Dictionary, nation: int, fallback: Color) -> Colo
 
 
 ## 把船模里材质名为 flag 的面换成旗色（复制材质，不改共享的原材质）。
-static func tint_flags(node: Node, color: Color) -> void:
+static func tint_flags(
+	node: Node, color: Color, flags: Dictionary[Material, StandardMaterial3D] = {}
+) -> void:
 	if node is MeshInstance3D:
 		var mesh_node: MeshInstance3D = node
 		if mesh_node.mesh != null:
 			for index: int in mesh_node.mesh.get_surface_count():
 				var source: Material = mesh_node.mesh.surface_get_material(index)
 				if source is StandardMaterial3D and source.resource_name == FLAG_MATERIAL:
-					var flag: StandardMaterial3D = (source as StandardMaterial3D).duplicate()
-					flag.albedo_color = color
-					mesh_node.set_surface_override_material(index, flag)
+					if not flags.has(source):
+						var flag: StandardMaterial3D = (source as StandardMaterial3D).duplicate()
+						flag.albedo_color = color
+						flags[source] = flag
+					mesh_node.set_surface_override_material(index, flags[source])
 	for child: Node in node.get_children():
-		tint_flags(child, color)
+		tint_flags(child, color, flags)

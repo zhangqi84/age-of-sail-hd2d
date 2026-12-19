@@ -699,6 +699,7 @@ func run_daily_consumption(ctx: FlowContext) -> FlowResult:
 			return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
 		var ended: FlowResult = FlowResult.make(FlowResult.Kind.GAME_OVER, 0x19)
 		ended.data["message"] = message_id
+		ended.data["defeat_reason"] = &"supply_crew" if message_id == 442 else &"no_ships"
 		return ended
 	return FlowResult.make()
 
@@ -745,6 +746,14 @@ func apply_disease(kind: StringName, rng: GameRng) -> void:
 func adjust_crew_ratio(ship_uid: int, selected: int, direction: int) -> bool:
 	var inventory: ShipInventory = ShipRules.inventory(state, ship_uid)
 	if inventory == null or not CrewRules.adjust_ratio(inventory, selected, direction):
+		return false
+	events.emit(&"fleet.crew_changed", {"ship_uid": ship_uid})
+	return true
+
+
+func set_crew_ratio(ship_uid: int, selected: int, target: int) -> bool:
+	var inventory: ShipInventory = ShipRules.inventory(state, ship_uid)
+	if inventory == null or not CrewRules.set_ratio(inventory, selected, target):
 		return false
 	events.emit(&"fleet.crew_changed", {"ship_uid": ship_uid})
 	return true

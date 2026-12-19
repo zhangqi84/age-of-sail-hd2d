@@ -4,34 +4,25 @@
   "slug": "ali",
   "art_set": "hd2d",
   "canvas": [
-    66,
-    66
+    198,
+    198
   ],
-  "pixels_per_meter": 32,
-  "pixel_size": 0.03125,
+  "pixels_per_meter": 96,
+  "pixel_size": 0.010416666666666666,
   "anchor": [
-    32.5,
-    57
+    98.5,
+    173
   ],
   "anchor_convention": {
-    "x": "pixel-center coordinate; canvas geometric center32.5",
-    "y": "pixel-center baseline on grounded last opaque row57",
-    "grounded_last_opaque_y": 57,
-    "grounded_exclusive_bottom_edge_y": 58,
-    "airborne": "preserve source gaps; no paste to57"
-  },
-  "sprite_outline": {
-    "width": 1,
-    "rgb": [
-      66,
-      40,
-      21
-    ],
-    "mode": "inner8neighbor boundary"
+    "x": "像素中心坐标，画幅中心为 98.5",
+    "y": "着地基准行的像素中心为 173",
+    "grounded_last_opaque_y": 173,
+    "grounded_exclusive_bottom_edge_y": 174,
+    "airborne": "保留腾空和各向透视造成的脚底差异"
   },
   "palette_file": "content/art/hd2d/characters/ali/palette.json",
   "palette_sha256": "e73bd4f6c3e7f3d69757ca6ea756cf1d7628ab670bc72aae507954193cd68648",
-  "palette_status": "joint_all68_shared_palette_verified",
+  "palette_status": "旧色板仅供追溯，高清待机、走跑按原图保留颜色",
   "path_basis": "repository_root",
   "states": {
     "idle": {
@@ -71,313 +62,249 @@
           "asset_key": "original:person:5:idle:up",
           "file": "content/art/hd2d/characters/ali/idle/up/frame_000.png",
           "package_file": "idle/up/frame_000.png",
-          "sha256": "ec9cb072cbe74968c14b150cea1c62690257f79acf48a343f9e3a4ec7ba8a807",
+          "sha256": "9548243ba35e0477c2fed14c3898b2d989deac3ccbdbc53037f18980e1e2ebb6",
           "direction": "up",
           "frame_index": 0,
           "frame_count": 1,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:idle:up_right",
           "file": "content/art/hd2d/characters/ali/idle/up_right/frame_000.png",
           "package_file": "idle/up_right/frame_000.png",
-          "sha256": "852694277e002f47070895e81532c1c0a4cf36de5bfb1a9408963334f60d4273",
+          "sha256": "3507ccdb9f21c2fbc338b72aca0110fc1dfc617194958b9c89779987ce1f1d33",
           "direction": "up_right",
           "frame_index": 0,
           "frame_count": 1,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:idle:right",
           "file": "content/art/hd2d/characters/ali/idle/right/frame_000.png",
           "package_file": "idle/right/frame_000.png",
-          "sha256": "6f7857fae5f84eb033b728c58d0011449d92560188bf4eab6964b65ee17ac081",
+          "sha256": "bc4e38ecfe9c71101617d9747b13a13fcfe648d247e58b1e8903d8c4eb2bd088",
           "direction": "right",
           "frame_index": 0,
           "frame_count": 1,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:idle:down_right",
           "file": "content/art/hd2d/characters/ali/idle/down_right/frame_000.png",
           "package_file": "idle/down_right/frame_000.png",
-          "sha256": "6049c1979a058e885f67e52a3f2581b27f34a46614f168a1aebe1efad2480fdc",
+          "sha256": "529e65697932209631766bfaf620f3aa0a5ab6ff5454271501401ac12662dc92",
           "direction": "down_right",
           "frame_index": 0,
           "frame_count": 1,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:idle:down",
           "file": "content/art/hd2d/characters/ali/idle/down/frame_000.png",
           "package_file": "idle/down/frame_000.png",
-          "sha256": "c136521b869d916a8a5cfe5322987ff376937ff9b8aa16a88e4a041b3bffedb0",
+          "sha256": "5fc0084ffbc5631487dbd00796af63d933949d6e0139d9494db5ac27ce9c381f",
           "direction": "down",
           "frame_index": 0,
           "frame_count": 1,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:idle:down_left",
           "file": "content/art/hd2d/characters/ali/idle/down_left/frame_000.png",
           "package_file": "idle/down_left/frame_000.png",
-          "sha256": "08169aa7e6dada8679f9338fa79fc3ca53cfd74ba7778dd29460cb142a2d01b7",
+          "sha256": "0b135b099421b0d685a9fd728303a3dc0bced49314a9c52f2cf925b3d7c2ec1a",
           "direction": "down_left",
           "frame_index": 0,
           "frame_count": 1,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:idle:left",
           "file": "content/art/hd2d/characters/ali/idle/left/frame_000.png",
           "package_file": "idle/left/frame_000.png",
-          "sha256": "838ae5771954af196ca81dff9f600075e1b746b49d326e30cb8c3e8d49e52300",
+          "sha256": "cb3e0a8d9ee6bddf2ed8948f6162dc8fd1116478f185783364e5c157173f3896",
           "direction": "left",
           "frame_index": 0,
           "frame_count": 1,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:idle:up_left",
           "file": "content/art/hd2d/characters/ali/idle/up_left/frame_000.png",
           "package_file": "idle/up_left/frame_000.png",
-          "sha256": "4be07a859bc5f340792ef80095ef9da84d559a0abb1040485915440297fba156",
+          "sha256": "4c4f8cd45afb1734c743536cc5f87cc1fff03f9aebdd2cc7c6a133e612c8d006",
           "direction": "up_left",
           "frame_index": 0,
           "frame_count": 1,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         }
       ]
     },
     "walk": {
-      "frames_per_direction": 12,
-      "frame_count": 96,
+      "frames_per_direction": 8,
+      "frame_count": 64,
       "hold": false,
       "loop": "repeat",
-      "playback_driver": "distance (gait.motion_drive); fixed fps fallback; restart at frame 0 on turn",
+      "playback_driver": "distance",
       "timing_by_direction": {
         "up": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 51.2,
-          "fps": 22.5,
+          "frame_count": 8,
+          "fps": 17.777778,
+          "distance_per_cycle_px": 48.0,
           "contact_frames": [
             0,
-            1,
-            2,
-            4,
-            5,
-            6,
-            7,
-            8,
-            10,
-            11
+            4
           ],
           "transition_frames": [
-            3,
-            9
+            2,
+            6
           ]
         },
         "up_right": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 51.2,
-          "fps": 22.5,
+          "frame_count": 8,
+          "fps": 17.777778,
+          "distance_per_cycle_px": 48.0,
           "contact_frames": [
             0,
-            1,
-            2,
-            4,
-            5,
-            6,
-            7,
-            8,
-            10,
-            11
+            4
           ],
           "transition_frames": [
-            3,
-            9
+            2,
+            6
           ]
         },
         "right": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 51.2,
-          "fps": 22.5,
+          "frame_count": 8,
+          "fps": 17.777778,
+          "distance_per_cycle_px": 48.0,
           "contact_frames": [
             0,
-            1,
-            2,
-            4,
-            5,
-            6,
-            7,
-            8,
-            10,
-            11
+            4
           ],
           "transition_frames": [
-            3,
-            9
+            2,
+            6
           ]
         },
         "down_right": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 51.2,
-          "fps": 22.5,
+          "frame_count": 8,
+          "fps": 17.777778,
+          "distance_per_cycle_px": 48.0,
           "contact_frames": [
             0,
-            1,
-            2,
-            4,
-            5,
-            6,
-            7,
-            8,
-            10,
-            11
+            4
           ],
           "transition_frames": [
-            3,
-            9
+            2,
+            6
           ]
         },
         "down": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 51.2,
-          "fps": 22.5,
+          "frame_count": 8,
+          "fps": 17.777778,
+          "distance_per_cycle_px": 48.0,
           "contact_frames": [
             0,
-            1,
-            2,
-            4,
-            5,
-            6,
-            7,
-            8,
-            10,
-            11
+            4
           ],
           "transition_frames": [
-            3,
-            9
+            2,
+            6
           ]
         },
         "down_left": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 51.2,
-          "fps": 22.5,
+          "frame_count": 8,
+          "fps": 17.777778,
+          "distance_per_cycle_px": 48.0,
           "contact_frames": [
             0,
-            1,
-            2,
-            4,
-            5,
-            6,
-            7,
-            8,
-            10,
-            11
+            4
           ],
           "transition_frames": [
-            3,
-            9
+            2,
+            6
           ]
         },
         "left": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 51.2,
-          "fps": 22.5,
+          "frame_count": 8,
+          "fps": 17.777778,
+          "distance_per_cycle_px": 48.0,
           "contact_frames": [
             0,
-            1,
-            2,
-            4,
-            5,
-            6,
-            7,
-            8,
-            10,
-            11
+            4
           ],
           "transition_frames": [
-            3,
-            9
+            2,
+            6
           ]
         },
         "up_left": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 51.2,
-          "fps": 22.5,
+          "frame_count": 8,
+          "fps": 17.777778,
+          "distance_per_cycle_px": 48.0,
           "contact_frames": [
             0,
-            1,
-            2,
-            4,
-            5,
-            6,
-            7,
-            8,
-            10,
-            11
+            4
           ],
           "transition_frames": [
-            3,
-            9
+            2,
+            6
           ]
         }
       },
@@ -386,1809 +313,1201 @@
           "asset_key": "original:person:5:walk:up",
           "file": "content/art/hd2d/characters/ali/walk/up/frame_000.png",
           "package_file": "walk/up/frame_000.png",
-          "sha256": "f92ede1e3bbbfc15b402c6c1d6b5cb01c79bf1ebb826f5f71255e1032c5309ab",
+          "sha256": "3a9ab2b1a3157d8a545b1a3d054a395ab967cd84989bc74971354639c364b6e3",
           "direction": "up",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up",
           "file": "content/art/hd2d/characters/ali/walk/up/frame_001.png",
           "package_file": "walk/up/frame_001.png",
-          "sha256": "e77ed20bc52404f8e98a3172f2986fb2a2754392a2f7563a108fde257a3f4b73",
+          "sha256": "d923e53f4a35d09e08f8f162e178eb1af35a51872e05432b91298467724e18df",
           "direction": "up",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up",
           "file": "content/art/hd2d/characters/ali/walk/up/frame_002.png",
           "package_file": "walk/up/frame_002.png",
-          "sha256": "5a104ef85f996e688dab91f03cd79534a1f5dd362d5961ac6a8a0cc283cb30ba",
+          "sha256": "45b1b3263227c13cbaf797a0d4e50b4dbf5fa59090b1ac562161c380de406951",
           "direction": "up",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up",
           "file": "content/art/hd2d/characters/ali/walk/up/frame_003.png",
           "package_file": "walk/up/frame_003.png",
-          "sha256": "85857b1f2736f9102cf96674839c13d8071d4ce31d641ab1aa4215a10665ea53",
+          "sha256": "413e1cc89deae35af901046c52c551b81b20c5710a7796a3fa54673c084fec0e",
           "direction": "up",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up",
           "file": "content/art/hd2d/characters/ali/walk/up/frame_004.png",
           "package_file": "walk/up/frame_004.png",
-          "sha256": "0981f5cb398c3b8ca2e1cd9576b100744afac9182d9df61df360b430b59cdea1",
+          "sha256": "47707a41f01084166bef3265eaf814a552131ed0bc2513569a6fcd93bca93593",
           "direction": "up",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up",
           "file": "content/art/hd2d/characters/ali/walk/up/frame_005.png",
           "package_file": "walk/up/frame_005.png",
-          "sha256": "1734e68ac2de954f10db4fc7b8b064c194ba0c5027b2f97720370b9c9fa7c3c1",
+          "sha256": "a433ad2cab4b1cfc5d7eec242f755b15b6d9ce07b0a7541e48556a031da71da0",
           "direction": "up",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up",
           "file": "content/art/hd2d/characters/ali/walk/up/frame_006.png",
           "package_file": "walk/up/frame_006.png",
-          "sha256": "a73452dfaf8ce4d179ac89b5ff01a82327759313e3ad79632337db2f0e7c3c34",
+          "sha256": "013e7dce37d3b93eb321adc224a7476151e85f88c0b200bbaaf2461bec623d9d",
           "direction": "up",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up",
           "file": "content/art/hd2d/characters/ali/walk/up/frame_007.png",
           "package_file": "walk/up/frame_007.png",
-          "sha256": "a79bc8ecbaa1419b9d2ff2879188490a2bd58d8f05b735df6838682a88edd91e",
+          "sha256": "844ede86b19562bb239486f1b6c59ae2b0294cd86fefcb5db47cce07b84f177f",
           "direction": "up",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:up",
-          "file": "content/art/hd2d/characters/ali/walk/up/frame_008.png",
-          "package_file": "walk/up/frame_008.png",
-          "sha256": "b349885e83593d1fb0dac544ddacfa34c08adba0aaca565acd6b59356b06ddf8",
-          "direction": "up",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:up",
-          "file": "content/art/hd2d/characters/ali/walk/up/frame_009.png",
-          "package_file": "walk/up/frame_009.png",
-          "sha256": "c6689492d4e028e1014b8a86a6eb3b893ab0f69430d3d543fbc80302789f282a",
-          "direction": "up",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:up",
-          "file": "content/art/hd2d/characters/ali/walk/up/frame_010.png",
-          "package_file": "walk/up/frame_010.png",
-          "sha256": "6e0534b30076edb6ac09efe8a2086f169e051783ad1a03a3606a8530a70aa6ba",
-          "direction": "up",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:up",
-          "file": "content/art/hd2d/characters/ali/walk/up/frame_011.png",
-          "package_file": "walk/up/frame_011.png",
-          "sha256": "41745aeac03beec6d0cbe74af815139607c31fcca3096c3ba499fb757586cab6",
-          "direction": "up",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_right",
           "file": "content/art/hd2d/characters/ali/walk/up_right/frame_000.png",
           "package_file": "walk/up_right/frame_000.png",
-          "sha256": "a5d3e81895e144ee118f1d4b71aad8118117d2155ca8942f221a76690608bd70",
+          "sha256": "e80da4327998c49a3808bfcfd94cc6463a83709a9e8885782d3ed5d618683543",
           "direction": "up_right",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_right",
           "file": "content/art/hd2d/characters/ali/walk/up_right/frame_001.png",
           "package_file": "walk/up_right/frame_001.png",
-          "sha256": "9ff7e5ccc09bab35a2b85fb086faa97f2dce9e9d937fdfeaa3491d545c73a603",
+          "sha256": "2fa9cdd4edd6b570a5174c569250c44232fae2148659ae1c244ac4efe92903df",
           "direction": "up_right",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_right",
           "file": "content/art/hd2d/characters/ali/walk/up_right/frame_002.png",
           "package_file": "walk/up_right/frame_002.png",
-          "sha256": "44d031e6ff8d9ea9c6ef6c218ca45d759344fd2bf8e2346b47095d838c70e6fb",
+          "sha256": "0353330872c2da7f34d74b7fff7959c753a377d862ffe1f79ca4923f0e866130",
           "direction": "up_right",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_right",
           "file": "content/art/hd2d/characters/ali/walk/up_right/frame_003.png",
           "package_file": "walk/up_right/frame_003.png",
-          "sha256": "bdf85ccd3d8ee7ecb4fe7ae1bbc450ec728edbe0655af1537ae59555716a142e",
+          "sha256": "17101c1e9e919c85705926ad0885e35eccce7e0f485e4f6d68bf43764897f845",
           "direction": "up_right",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_right",
           "file": "content/art/hd2d/characters/ali/walk/up_right/frame_004.png",
           "package_file": "walk/up_right/frame_004.png",
-          "sha256": "c7e8ebd8eb7286be9f78468a01320471c3292f667962b316a1bba5493ccecfe8",
+          "sha256": "8817f3ca755593b412bad15a9fa748748bcaccd8d0c437c125f41ee2e7dcdd73",
           "direction": "up_right",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_right",
           "file": "content/art/hd2d/characters/ali/walk/up_right/frame_005.png",
           "package_file": "walk/up_right/frame_005.png",
-          "sha256": "9671203d544126f94847847fe569f5f6d1340fa5da1c4d3261915529f0f7c314",
+          "sha256": "c4ad1da74fa0b0c0c837caffe51729710a70e1c81523c35a8dbae46d5b450568",
           "direction": "up_right",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_right",
           "file": "content/art/hd2d/characters/ali/walk/up_right/frame_006.png",
           "package_file": "walk/up_right/frame_006.png",
-          "sha256": "a60aee0ea4e533505aa190915d531bf98241545ad8aacb48a09b051d1f293266",
+          "sha256": "7becacfbf42228e51ce465f16231c423144714488c82821cdffcd638bfd837e6",
           "direction": "up_right",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_right",
           "file": "content/art/hd2d/characters/ali/walk/up_right/frame_007.png",
           "package_file": "walk/up_right/frame_007.png",
-          "sha256": "8156b59ec13059e297e28b0475066d4dde58fcddc1b8c4c54b70a77715d3797d",
+          "sha256": "1f651b1fd556ca393256d27cf078939676d40caf27c54e55e96d038e656e8aea",
           "direction": "up_right",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:up_right",
-          "file": "content/art/hd2d/characters/ali/walk/up_right/frame_008.png",
-          "package_file": "walk/up_right/frame_008.png",
-          "sha256": "5e70394ae2f47f8d4142e5e3e1429b3790597b61db7af1424218fe4dac9ab318",
-          "direction": "up_right",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:up_right",
-          "file": "content/art/hd2d/characters/ali/walk/up_right/frame_009.png",
-          "package_file": "walk/up_right/frame_009.png",
-          "sha256": "8f16c4b87b1ae84f5667cf4d4ebd0339206821e0c7544a6fa3ffbdd457990f99",
-          "direction": "up_right",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:up_right",
-          "file": "content/art/hd2d/characters/ali/walk/up_right/frame_010.png",
-          "package_file": "walk/up_right/frame_010.png",
-          "sha256": "e656410f473ae5c0346c858c1fb569946ae762a0c704f6fbccf98c6a06ddb247",
-          "direction": "up_right",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:up_right",
-          "file": "content/art/hd2d/characters/ali/walk/up_right/frame_011.png",
-          "package_file": "walk/up_right/frame_011.png",
-          "sha256": "afeb9029a620a08a6e5feb29565d225d0281e6215c0fe4c5d615892be8696758",
-          "direction": "up_right",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:right",
           "file": "content/art/hd2d/characters/ali/walk/right/frame_000.png",
           "package_file": "walk/right/frame_000.png",
-          "sha256": "82b3ba4bf9ea6dad8c03c478cf6aeba49d20e22e974876dc6edfd6c12b9a4358",
+          "sha256": "04b6efa8f1641246654b4f549a5e3769bdaabe2f729ac275255b82753470fcdd",
           "direction": "right",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:right",
           "file": "content/art/hd2d/characters/ali/walk/right/frame_001.png",
           "package_file": "walk/right/frame_001.png",
-          "sha256": "9872108f24d90e1fb8804ec7926691fb341e8112d36da667371a441713b50ae6",
+          "sha256": "59c038471bbd7d24e1521e890af1c36d03c00a148e27f5b8da860403fdc2b1ad",
           "direction": "right",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:right",
           "file": "content/art/hd2d/characters/ali/walk/right/frame_002.png",
           "package_file": "walk/right/frame_002.png",
-          "sha256": "e0418b8efeb92b92165a306bbf31be90e487b4d8373df11c5b0ca3824e5197b0",
+          "sha256": "c6941c9feea19923a7b3a53a6c9fa4d90e24c3ac107857e10dfb209835ef7166",
           "direction": "right",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:right",
           "file": "content/art/hd2d/characters/ali/walk/right/frame_003.png",
           "package_file": "walk/right/frame_003.png",
-          "sha256": "24a1cff7d0429592a4e8014f6e7a84a05340ca43c08f85be1f3f2b01dd6156e1",
+          "sha256": "bf8116a8ae4e605578bfa29cd89ac694b3b413f467ab1162a5ff1551e86392d1",
           "direction": "right",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:right",
           "file": "content/art/hd2d/characters/ali/walk/right/frame_004.png",
           "package_file": "walk/right/frame_004.png",
-          "sha256": "dd72d8ff9127813662aadbd30adb2d0dbc179ca2f3b856c401e7104860a4b1bf",
+          "sha256": "54ac3138bd5b0f8ec47b82bf4c7ba9d06d0bdc66415c899d958f50d107d72e6e",
           "direction": "right",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:right",
           "file": "content/art/hd2d/characters/ali/walk/right/frame_005.png",
           "package_file": "walk/right/frame_005.png",
-          "sha256": "6d18de1101ea9578c112b8031e39b1f524d8cbe415f6b78b2b475e22ec37dea9",
+          "sha256": "93d34e513fdcb88af9b977980eed8db663185d0da95a2a4b42878fb28541afcc",
           "direction": "right",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:right",
           "file": "content/art/hd2d/characters/ali/walk/right/frame_006.png",
           "package_file": "walk/right/frame_006.png",
-          "sha256": "2b1a9195572287dda3c7681a0be897687878c4b71752e0432ca4b95116ed180d",
+          "sha256": "cb6df63407103befde1b4e1ead2b27ec172aaae60608995d27893ded7c1a2102",
           "direction": "right",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:right",
           "file": "content/art/hd2d/characters/ali/walk/right/frame_007.png",
           "package_file": "walk/right/frame_007.png",
-          "sha256": "0f3ed3cedd33584df72b12a1ace625d045916f828a145a79bc66a7459fdf5bd1",
+          "sha256": "3ec76d5438740eaad615075c528ffd9cc5597d19de9df629c905b75b2c85aae5",
           "direction": "right",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:right",
-          "file": "content/art/hd2d/characters/ali/walk/right/frame_008.png",
-          "package_file": "walk/right/frame_008.png",
-          "sha256": "82c50b8f61bffc74294a9fe6d2323f74ac017390c55394686cdfd4a9517d3978",
-          "direction": "right",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:right",
-          "file": "content/art/hd2d/characters/ali/walk/right/frame_009.png",
-          "package_file": "walk/right/frame_009.png",
-          "sha256": "7d2760b08fcade247d5336a621aef00b4c5e597b77eb7272a32e87e2ab143ceb",
-          "direction": "right",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:right",
-          "file": "content/art/hd2d/characters/ali/walk/right/frame_010.png",
-          "package_file": "walk/right/frame_010.png",
-          "sha256": "0e21daae1b8de977055657ffe102dd2b145a3c906130b0ac5ef2b210ad3111c8",
-          "direction": "right",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:right",
-          "file": "content/art/hd2d/characters/ali/walk/right/frame_011.png",
-          "package_file": "walk/right/frame_011.png",
-          "sha256": "423ee3dd4aaba2f2b13d60b6a6c05aabdf6d306c5fc09ec3206edf6250e13899",
-          "direction": "right",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_right",
           "file": "content/art/hd2d/characters/ali/walk/down_right/frame_000.png",
           "package_file": "walk/down_right/frame_000.png",
-          "sha256": "00d983f8bad32ef3546cdf34a7db95cab2b05abf03d07f09f379f45ab434bbb6",
+          "sha256": "ae448c0f562a16809daa12e3e83938925d206b43bb4d7122f94347312e7149d4",
           "direction": "down_right",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_right",
           "file": "content/art/hd2d/characters/ali/walk/down_right/frame_001.png",
           "package_file": "walk/down_right/frame_001.png",
-          "sha256": "ade2ac6e1818e6392f8b11a442976eb32a979d3f8ecaad9622b38cc8a092f207",
+          "sha256": "af160d2ff901c101b54ba8884970e3624bc5f89eb6f12fe7f9569b2b5d758169",
           "direction": "down_right",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_right",
           "file": "content/art/hd2d/characters/ali/walk/down_right/frame_002.png",
           "package_file": "walk/down_right/frame_002.png",
-          "sha256": "f5ddf8191193d559210399e42ed40ba185acf5bf410a761c3f7c7a7bf2a59972",
+          "sha256": "3cfe31072f4642714431d7bd162002bf984e6cddb1be03ffa902777eecef517d",
           "direction": "down_right",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_right",
           "file": "content/art/hd2d/characters/ali/walk/down_right/frame_003.png",
           "package_file": "walk/down_right/frame_003.png",
-          "sha256": "f78943f2f285b89f982671f2279706836e12263dd707c42a154551fcecc9b4a6",
+          "sha256": "f8489cf348029b79849fd75b7800a59205bb547573f7069430a23e75db7ee518",
           "direction": "down_right",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_right",
           "file": "content/art/hd2d/characters/ali/walk/down_right/frame_004.png",
           "package_file": "walk/down_right/frame_004.png",
-          "sha256": "e9094cb642e21c26b57ab56e26f3de09feeba377b3c4dfd60a6b838ed9b5be73",
+          "sha256": "6c32b9b04bd5de8d69cb660e01458001c57d85defdcd752db45b98700ae2dbd3",
           "direction": "down_right",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_right",
           "file": "content/art/hd2d/characters/ali/walk/down_right/frame_005.png",
           "package_file": "walk/down_right/frame_005.png",
-          "sha256": "adbce2a71640037bb144db26c8025c3ba36f20eacba807ac278b7842cfdaea03",
+          "sha256": "5a625b8d6324f503f2ae6175b005b983bb8f2971fb732ae4534f41537ee4e093",
           "direction": "down_right",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_right",
           "file": "content/art/hd2d/characters/ali/walk/down_right/frame_006.png",
           "package_file": "walk/down_right/frame_006.png",
-          "sha256": "684a2939738222819b36c771c7a206e02cd3306789ef0141efcbe7ffa688af97",
+          "sha256": "e95ebf4b97ee0891e8de2e70a45e11fc4d4c317039722a1f05cf9b98f3d72b2a",
           "direction": "down_right",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_right",
           "file": "content/art/hd2d/characters/ali/walk/down_right/frame_007.png",
           "package_file": "walk/down_right/frame_007.png",
-          "sha256": "8e1bcd297d8e634b1a57faec09670ba590989d6349e94da968e47049ef97aa3a",
+          "sha256": "220e38521f2fa11d96cca52256ef1f5b9e8897b9e83a916dd7f0190ab80e672e",
           "direction": "down_right",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:down_right",
-          "file": "content/art/hd2d/characters/ali/walk/down_right/frame_008.png",
-          "package_file": "walk/down_right/frame_008.png",
-          "sha256": "f34e37924b8c709ede964768b100dcce49e5fbc8f8c0b98c5ed9b25edd3467e0",
-          "direction": "down_right",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:down_right",
-          "file": "content/art/hd2d/characters/ali/walk/down_right/frame_009.png",
-          "package_file": "walk/down_right/frame_009.png",
-          "sha256": "405ee710d30861540b35ba180ef66d583769fcdbb9e9b4914d42e25407dc9882",
-          "direction": "down_right",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:down_right",
-          "file": "content/art/hd2d/characters/ali/walk/down_right/frame_010.png",
-          "package_file": "walk/down_right/frame_010.png",
-          "sha256": "109139a8b90896995f5c18bc73ecb2d62152577b3b012f1bc8092cfbb2ca8284",
-          "direction": "down_right",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:down_right",
-          "file": "content/art/hd2d/characters/ali/walk/down_right/frame_011.png",
-          "package_file": "walk/down_right/frame_011.png",
-          "sha256": "5f594399ddae49f17b7cd1fbb8290bf068dae5728e85897697821e8b2bf4326f",
-          "direction": "down_right",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down",
           "file": "content/art/hd2d/characters/ali/walk/down/frame_000.png",
           "package_file": "walk/down/frame_000.png",
-          "sha256": "ee256df1320f8dcff100da398d92ed17faec756f8aa02c0444f1b896c6427d9e",
+          "sha256": "7012fff77af0d8f5333e61bb81e411f7bb13eef1715e5285a7383abd0425fe55",
           "direction": "down",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down",
           "file": "content/art/hd2d/characters/ali/walk/down/frame_001.png",
           "package_file": "walk/down/frame_001.png",
-          "sha256": "a071b14478c6b7d0918d83153913438ac54e0e7eea48800fbd2ed8d2cd3bd47c",
+          "sha256": "d18937fd6ae65b9acea4629b29f1e7062234d603bfea1bf65a89c4d29984b8f0",
           "direction": "down",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down",
           "file": "content/art/hd2d/characters/ali/walk/down/frame_002.png",
           "package_file": "walk/down/frame_002.png",
-          "sha256": "24909083cb03e160f7059245b97551e57647ba00a6084312541acb215efe30fd",
+          "sha256": "135b708f1bc38df59c6ac5b19a43848e6f67f75a0fe418300cf46cea772c64af",
           "direction": "down",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down",
           "file": "content/art/hd2d/characters/ali/walk/down/frame_003.png",
           "package_file": "walk/down/frame_003.png",
-          "sha256": "817d5de834303745b25c94ba921a5b10ef931e2053d07a4bb226650fdfe0313b",
+          "sha256": "828212ecc455657e23e980c396eef55655a82010d697a2bcdc6776460f31058d",
           "direction": "down",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down",
           "file": "content/art/hd2d/characters/ali/walk/down/frame_004.png",
           "package_file": "walk/down/frame_004.png",
-          "sha256": "1053fc64404e5856518d33f371902aade116843af32af9f2c6c95b980b871878",
+          "sha256": "22b70c10f734036b9e9661490c709bc68ebc680263d2944487cb534b0bdaaced",
           "direction": "down",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down",
           "file": "content/art/hd2d/characters/ali/walk/down/frame_005.png",
           "package_file": "walk/down/frame_005.png",
-          "sha256": "60bda561469e2c0963642344550b47ff84c3dd3f7d3710970d3349ae6b516d97",
+          "sha256": "9b555f0a9e1f0f68b4bc0b7e586ea4b358174c8fac44d785fc23545d3dd6f958",
           "direction": "down",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down",
           "file": "content/art/hd2d/characters/ali/walk/down/frame_006.png",
           "package_file": "walk/down/frame_006.png",
-          "sha256": "d2ab325e3e6a29618d583383a8288426829eb893dc12a15ebbc352668a1658b5",
+          "sha256": "a2dbf2ae14ee9b30ace8109de13aad9b6e1de7696c014833b30aaf5c0e092bcf",
           "direction": "down",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down",
           "file": "content/art/hd2d/characters/ali/walk/down/frame_007.png",
           "package_file": "walk/down/frame_007.png",
-          "sha256": "d179f6c3733bc3ddf88c59ae12b73977dc0c00ce4629410fbf93254306e5a2b1",
+          "sha256": "38c7dd5a4d01ddd14a188b29f8e3873dd72fd779ba96f109a4d0e04d55b1f723",
           "direction": "down",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:down",
-          "file": "content/art/hd2d/characters/ali/walk/down/frame_008.png",
-          "package_file": "walk/down/frame_008.png",
-          "sha256": "651e288e6c751216ad12ca9f4b8e979dd8fd5430ac95b71b915571775961483c",
-          "direction": "down",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:down",
-          "file": "content/art/hd2d/characters/ali/walk/down/frame_009.png",
-          "package_file": "walk/down/frame_009.png",
-          "sha256": "4cb04c524137a4748963288fa7b9e687595be05c3ca8ffe726992cfe13cd7076",
-          "direction": "down",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:down",
-          "file": "content/art/hd2d/characters/ali/walk/down/frame_010.png",
-          "package_file": "walk/down/frame_010.png",
-          "sha256": "08a9e458563b1779b86292ed49ae7369b89e6a3dc01943b3cab92d5afeafb744",
-          "direction": "down",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:down",
-          "file": "content/art/hd2d/characters/ali/walk/down/frame_011.png",
-          "package_file": "walk/down/frame_011.png",
-          "sha256": "52dd1fe9312073cfea7dcbd9b8806eac135c14bb1a081b92fd3dfe2d9eb33f11",
-          "direction": "down",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_left",
           "file": "content/art/hd2d/characters/ali/walk/down_left/frame_000.png",
           "package_file": "walk/down_left/frame_000.png",
-          "sha256": "5177fdb87c78a1e9d8e350f681d305999796206b173a6c8c6feddf9b22497d71",
+          "sha256": "4efba930ad00861876492715d30189ce590cc4cd62a24b65570af7a30c4efcc6",
           "direction": "down_left",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_left",
           "file": "content/art/hd2d/characters/ali/walk/down_left/frame_001.png",
           "package_file": "walk/down_left/frame_001.png",
-          "sha256": "c50297ec71ae3a9c009487020848a1ea205e0777a415781f2ef3c7bd35bc25fe",
+          "sha256": "5ca8405e4af7dcec2623d62a5e64e4b238bc4ae27ca9f81a808e6e8c0e66d062",
           "direction": "down_left",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_left",
           "file": "content/art/hd2d/characters/ali/walk/down_left/frame_002.png",
           "package_file": "walk/down_left/frame_002.png",
-          "sha256": "6858ebbaa8867597f46b584272efdcc34ec821ff29c4ad27c401b5771519248a",
+          "sha256": "866ac31c4c2cd087c3448ec09c9f1dbb58df808b9408c1fff6c08879568eeeb0",
           "direction": "down_left",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_left",
           "file": "content/art/hd2d/characters/ali/walk/down_left/frame_003.png",
           "package_file": "walk/down_left/frame_003.png",
-          "sha256": "49ec0675bd051327b9a2e7450f1481db7bc8ad947ce704bc6c2d2fbb1d6aae8e",
+          "sha256": "879997217c600ebc1fd1cb18dabe0cfde61128b793be42d5c914c267f3774a5e",
           "direction": "down_left",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_left",
           "file": "content/art/hd2d/characters/ali/walk/down_left/frame_004.png",
           "package_file": "walk/down_left/frame_004.png",
-          "sha256": "aaed8eaee6b7f11a749430b016ac3e113769c04cd1f0f77d40f2a8c58638cf84",
+          "sha256": "b8aa6cf2904cebdaf8b29155aabbdba7ee207c12f26e21794a051a3a98c5dc03",
           "direction": "down_left",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_left",
           "file": "content/art/hd2d/characters/ali/walk/down_left/frame_005.png",
           "package_file": "walk/down_left/frame_005.png",
-          "sha256": "5bd556cef976b00533884197aa7dcfa728b2b4e202bc3875b2429cf67da7316a",
+          "sha256": "8a354c1ecd62fd53fd217baa5d5eece1ec0e65a10247de8b03628f922be3971c",
           "direction": "down_left",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_left",
           "file": "content/art/hd2d/characters/ali/walk/down_left/frame_006.png",
           "package_file": "walk/down_left/frame_006.png",
-          "sha256": "a997ebb6c4febbc5f8c65ae6cd1cc7b4a15d48a825be2cfaf4fef8926f461cdf",
+          "sha256": "9f3dc80808b547b43d058dd972d214aaa567e569db216991c22af89e5f1fbf9f",
           "direction": "down_left",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:down_left",
           "file": "content/art/hd2d/characters/ali/walk/down_left/frame_007.png",
           "package_file": "walk/down_left/frame_007.png",
-          "sha256": "6126c58a1c6189ba8a77dc7e0c3ce0b987965475459ea7e6e6263007c2c07830",
+          "sha256": "3ed245a683639771de8e74e2d78b1dcc67ec81acc884149e5b41503f55b7a896",
           "direction": "down_left",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:down_left",
-          "file": "content/art/hd2d/characters/ali/walk/down_left/frame_008.png",
-          "package_file": "walk/down_left/frame_008.png",
-          "sha256": "92da3cab57ce774d209a2a55b40830818784932dbb9f9c83000632119891a3ae",
-          "direction": "down_left",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:down_left",
-          "file": "content/art/hd2d/characters/ali/walk/down_left/frame_009.png",
-          "package_file": "walk/down_left/frame_009.png",
-          "sha256": "9df94e93875a4fbf43e5b95c0b67a29f2c79f61d1204195e30e32c7dc8f60737",
-          "direction": "down_left",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:down_left",
-          "file": "content/art/hd2d/characters/ali/walk/down_left/frame_010.png",
-          "package_file": "walk/down_left/frame_010.png",
-          "sha256": "36e2f59c255fa6049da55df501a1092a197231d6fd1d0ce15176af5a92dbece5",
-          "direction": "down_left",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:down_left",
-          "file": "content/art/hd2d/characters/ali/walk/down_left/frame_011.png",
-          "package_file": "walk/down_left/frame_011.png",
-          "sha256": "adaa85f9b261d95cdc6e97e4200426b6c15f7d9b5b6524668adb4f419f2f648c",
-          "direction": "down_left",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:left",
           "file": "content/art/hd2d/characters/ali/walk/left/frame_000.png",
           "package_file": "walk/left/frame_000.png",
-          "sha256": "3b05cb63e38a463f9941de833c3164541c6cf6f2fab4c3a0808fb2ecc9e97a1c",
+          "sha256": "22e6c2dbf58d37c89cc5b01836d54f3a796e5fae7946ba01cfea9a231d7370d5",
           "direction": "left",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:left",
           "file": "content/art/hd2d/characters/ali/walk/left/frame_001.png",
           "package_file": "walk/left/frame_001.png",
-          "sha256": "c1c8b492516a81ff6e1a0ba4ce31f150cc92484b7b8f337a6b7f497860ef19b4",
+          "sha256": "3d6581f076efaed0cbf9e5a03e29e886ab6d1f65b2f3c87d3c73725103329f99",
           "direction": "left",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:left",
           "file": "content/art/hd2d/characters/ali/walk/left/frame_002.png",
           "package_file": "walk/left/frame_002.png",
-          "sha256": "2a377de4700295869a4ea3122a975852d19bc2fdeee0ecf9965ebb083889ee7b",
+          "sha256": "d6306dab2ef56e783ea495ab67baf685ef7e8a519cc04fb38742be42697345f1",
           "direction": "left",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:left",
           "file": "content/art/hd2d/characters/ali/walk/left/frame_003.png",
           "package_file": "walk/left/frame_003.png",
-          "sha256": "814240e3e7226e968cc7aee1c7cbd161511d1c16abaa9852b3f39c61f7eb35e8",
+          "sha256": "2378e9da981ce867688b1666ed8d8cf2e130ce7bd90c7e86753a7e50ae32cfbe",
           "direction": "left",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:left",
           "file": "content/art/hd2d/characters/ali/walk/left/frame_004.png",
           "package_file": "walk/left/frame_004.png",
-          "sha256": "b69a6249df2801f1311c1f16ad7963465d08a29923e19cca5655294973d0a419",
+          "sha256": "8db5b346e0b15161ee26cc7295df3f06a950027203e793dd1b4fab81298a2b46",
           "direction": "left",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:left",
           "file": "content/art/hd2d/characters/ali/walk/left/frame_005.png",
           "package_file": "walk/left/frame_005.png",
-          "sha256": "7c170a4db946d12f9277f2bedfc69e7d68799e7eb83891e0d99e43cbb3864ed3",
+          "sha256": "a947570691e55a9d440fe7e0a859fd5273343cde2ccd8870e57dde9712ada086",
           "direction": "left",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:left",
           "file": "content/art/hd2d/characters/ali/walk/left/frame_006.png",
           "package_file": "walk/left/frame_006.png",
-          "sha256": "2802f998c72e7a2104290b2bdc1873a73def0f10352f3e24debb20dbbf68ce5b",
+          "sha256": "8f98a4c55a8a91196c91280b1b94dfe635b34414d7cc9ac85cb86a4d680a4dbc",
           "direction": "left",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:left",
           "file": "content/art/hd2d/characters/ali/walk/left/frame_007.png",
           "package_file": "walk/left/frame_007.png",
-          "sha256": "062647fff66b8f87fc9d2d4f5fc8c91dd194ff23ba17c23954bac8c16f7e85a2",
+          "sha256": "fc7d4fa0151f1e56ec014a7164bdef8278e0d542f1e3da30111ce06de75a1d43",
           "direction": "left",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:left",
-          "file": "content/art/hd2d/characters/ali/walk/left/frame_008.png",
-          "package_file": "walk/left/frame_008.png",
-          "sha256": "7b8a3489e540311c77bb0ebab010a69baa4036969015a4ddcb7842c8d4dfffb7",
-          "direction": "left",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:left",
-          "file": "content/art/hd2d/characters/ali/walk/left/frame_009.png",
-          "package_file": "walk/left/frame_009.png",
-          "sha256": "a1ce260d6d44dbf4f55a5bbc548ca7c2b8c9b9aad8c70cf4e43c0bbdf470217f",
-          "direction": "left",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:left",
-          "file": "content/art/hd2d/characters/ali/walk/left/frame_010.png",
-          "package_file": "walk/left/frame_010.png",
-          "sha256": "7998e10622f13bb449d45e23241d1332d0061f6f731fedd463f1730817ea7473",
-          "direction": "left",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:left",
-          "file": "content/art/hd2d/characters/ali/walk/left/frame_011.png",
-          "package_file": "walk/left/frame_011.png",
-          "sha256": "17ac69b36cf592cd264055557eac74a0b0302400818a64794dcbbd7965b80689",
-          "direction": "left",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_left",
           "file": "content/art/hd2d/characters/ali/walk/up_left/frame_000.png",
           "package_file": "walk/up_left/frame_000.png",
-          "sha256": "a2409141a30113cf1eead0b875653ade6342847961465f0e091c8d5f75f59040",
+          "sha256": "b5a02fb87287513e702810fe5eeace2e34f467a329014e39cc4aa5f168184df6",
           "direction": "up_left",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_left",
           "file": "content/art/hd2d/characters/ali/walk/up_left/frame_001.png",
           "package_file": "walk/up_left/frame_001.png",
-          "sha256": "066a0d8f42a578ea10028130fbc4d46cb5cd8f0d015b1b9d7833b417667c075f",
+          "sha256": "0a7be1524183fdfbf0bd11cc929513232b863bf617f11d7e2a5571f15f7c1533",
           "direction": "up_left",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_left",
           "file": "content/art/hd2d/characters/ali/walk/up_left/frame_002.png",
           "package_file": "walk/up_left/frame_002.png",
-          "sha256": "da8216389c75162f34c452bb8e5db719858d2b3bc252820878fed4c96b2334e0",
+          "sha256": "13ca0123e513db282418384529d9374475c26e379e92c7639199723b1eb35d42",
           "direction": "up_left",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_left",
           "file": "content/art/hd2d/characters/ali/walk/up_left/frame_003.png",
           "package_file": "walk/up_left/frame_003.png",
-          "sha256": "701d0970485333a94d1667172d2d4bac4661617dd0928c6cc72585d9fa3a67eb",
+          "sha256": "a28483ef46f4837f6a3143881435ce5141fd4b8d859701d82b1df06e28d85628",
           "direction": "up_left",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_left",
           "file": "content/art/hd2d/characters/ali/walk/up_left/frame_004.png",
           "package_file": "walk/up_left/frame_004.png",
-          "sha256": "d27c4d244744b9cbd1d7e41656e414a2b3f6ecb386f219467c17655c9aacb0ab",
+          "sha256": "c4314aab6cf587712377fab7f6ddccbb3f8b234e7139abe75d5f3a2d9e29748c",
           "direction": "up_left",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_left",
           "file": "content/art/hd2d/characters/ali/walk/up_left/frame_005.png",
           "package_file": "walk/up_left/frame_005.png",
-          "sha256": "36da5d5cc1c8d18dc900cbd6140991c57c78077d73a03df9ef70b2b6c0f2eafe",
+          "sha256": "c5794a3a263dc9546580565ee7ce157c42e42c0f3e09ffb1076331a1ca8fb822",
           "direction": "up_left",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_left",
           "file": "content/art/hd2d/characters/ali/walk/up_left/frame_006.png",
           "package_file": "walk/up_left/frame_006.png",
-          "sha256": "0fe35c80e0a145f109e6006c9100b375e440499bb352a3887a0bcabd4954f07c",
+          "sha256": "b9a09845989f2114ff02949a5235504c66b24f17a76f7a9ed832aff781482fa7",
           "direction": "up_left",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:walk:up_left",
           "file": "content/art/hd2d/characters/ali/walk/up_left/frame_007.png",
           "package_file": "walk/up_left/frame_007.png",
-          "sha256": "f7097c439e05df371fc81e86ebf8e37d07c908f0b4c5e96c90247331ffee8b26",
+          "sha256": "e09cd165b0cba8c83436034a6f91846ad3f03a1c7d2c063de1e5224948328d60",
           "direction": "up_left",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:up_left",
-          "file": "content/art/hd2d/characters/ali/walk/up_left/frame_008.png",
-          "package_file": "walk/up_left/frame_008.png",
-          "sha256": "dcff5446835d53e7a3b59552f956494dae22ffa0d3d9860436f5d89e249f1936",
-          "direction": "up_left",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:up_left",
-          "file": "content/art/hd2d/characters/ali/walk/up_left/frame_009.png",
-          "package_file": "walk/up_left/frame_009.png",
-          "sha256": "e5e1a9f60348ebefb14b74182196e1804519c086fa1f3836d35e221a592977f1",
-          "direction": "up_left",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:up_left",
-          "file": "content/art/hd2d/characters/ali/walk/up_left/frame_010.png",
-          "package_file": "walk/up_left/frame_010.png",
-          "sha256": "2a4f6db1ba74a530465f72b7644666893a1a2bce7192c735043cbdf9dfdc8910",
-          "direction": "up_left",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:walk:up_left",
-          "file": "content/art/hd2d/characters/ali/walk/up_left/frame_011.png",
-          "package_file": "walk/up_left/frame_011.png",
-          "sha256": "6ce6c47f4ad58b427ae34e67de10a0c68aa833e350f13b1f852b1e3ca52a07a6",
-          "direction": "up_left",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         }
       ]
     },
     "run": {
-      "frames_per_direction": 12,
-      "frame_count": 96,
+      "frames_per_direction": 8,
+      "frame_count": 64,
       "hold": false,
       "loop": "repeat",
-      "playback_driver": "distance (gait.motion_drive); fixed fps fallback; restart at frame 0 on turn",
+      "playback_driver": "distance",
       "timing_by_direction": {
         "up": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 122.88,
-          "fps": 20.8333,
+          "frame_count": 8,
+          "fps": 14,
+          "distance_per_cycle_px": 121.904762,
           "contact_frames": [
             0,
-            1,
-            3,
-            4,
-            5,
-            6,
-            7,
-            9,
-            10,
-            11
+            4
           ],
           "transition_frames": [
             2,
-            8
+            6
           ]
         },
         "up_right": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 122.88,
-          "fps": 20.8333,
+          "frame_count": 8,
+          "fps": 14,
+          "distance_per_cycle_px": 121.904762,
           "contact_frames": [
             0,
-            1,
-            3,
-            4,
-            5,
-            6,
-            7,
-            9,
-            10,
-            11
+            4
           ],
           "transition_frames": [
             2,
-            8
+            6
           ]
         },
         "right": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 122.88,
-          "fps": 20.8333,
+          "frame_count": 8,
+          "fps": 14,
+          "distance_per_cycle_px": 121.904762,
           "contact_frames": [
             0,
-            1,
-            3,
-            4,
-            5,
-            6,
-            7,
-            9,
-            10,
-            11
+            4
           ],
           "transition_frames": [
             2,
-            8
+            6
           ]
         },
         "down_right": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 122.88,
-          "fps": 20.8333,
+          "frame_count": 8,
+          "fps": 14,
+          "distance_per_cycle_px": 121.904762,
           "contact_frames": [
             0,
-            1,
-            3,
-            4,
-            5,
-            6,
-            7,
-            9,
-            10,
-            11
+            4
           ],
           "transition_frames": [
             2,
-            8
+            6
           ]
         },
         "down": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 122.88,
-          "fps": 20.8333,
+          "frame_count": 8,
+          "fps": 14,
+          "distance_per_cycle_px": 121.904762,
           "contact_frames": [
             0,
-            1,
-            3,
-            4,
-            5,
-            6,
-            7,
-            9,
-            10,
-            11
+            4
           ],
           "transition_frames": [
             2,
-            8
+            6
           ]
         },
         "down_left": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 122.88,
-          "fps": 20.8333,
+          "frame_count": 8,
+          "fps": 14,
+          "distance_per_cycle_px": 121.904762,
           "contact_frames": [
             0,
-            1,
-            3,
-            4,
-            5,
-            6,
-            7,
-            9,
-            10,
-            11
+            4
           ],
           "transition_frames": [
             2,
-            8
+            6
           ]
         },
         "left": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 122.88,
-          "fps": 20.8333,
+          "frame_count": 8,
+          "fps": 14,
+          "distance_per_cycle_px": 121.904762,
           "contact_frames": [
             0,
-            1,
-            3,
-            4,
-            5,
-            6,
-            7,
-            9,
-            10,
-            11
+            4
           ],
           "transition_frames": [
             2,
-            8
+            6
           ]
         },
         "up_left": {
-          "frame_count": 12,
-          "distance_per_cycle_px": 122.88,
-          "fps": 20.8333,
+          "frame_count": 8,
+          "fps": 14,
+          "distance_per_cycle_px": 121.904762,
           "contact_frames": [
             0,
-            1,
-            3,
-            4,
-            5,
-            6,
-            7,
-            9,
-            10,
-            11
+            4
           ],
           "transition_frames": [
             2,
-            8
+            6
           ]
         }
       },
@@ -2197,1677 +1516,1100 @@
           "asset_key": "original:person:5:run:up",
           "file": "content/art/hd2d/characters/ali/run/up/frame_000.png",
           "package_file": "run/up/frame_000.png",
-          "sha256": "f9a4e2c2682d35af0be18105ebc314afee6afa9fe77914520907cfbec2a140bb",
+          "sha256": "024fa629d165ecb80e489d52c37512e2d48d7d71f3e773055922a7431baa87a0",
           "direction": "up",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up",
           "file": "content/art/hd2d/characters/ali/run/up/frame_001.png",
           "package_file": "run/up/frame_001.png",
-          "sha256": "c26b5b41ef8732c3353cfdfa2508b0206e5bda7ff410d8937d9c3e1ed3fcfd6b",
+          "sha256": "6e74ba7a73c172a4c2a01dff449adcba981b27506aa8370674af3f21460729b3",
           "direction": "up",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up",
           "file": "content/art/hd2d/characters/ali/run/up/frame_002.png",
           "package_file": "run/up/frame_002.png",
-          "sha256": "cb9cafc5733f63719e740bb9f87fb9debacefaf99015356d4e716c4c5600c083",
+          "sha256": "ff75deb87b79ddca5b3026b99254f87d790451cdf3b3f2d35a553d5186c22f50",
           "direction": "up",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up",
           "file": "content/art/hd2d/characters/ali/run/up/frame_003.png",
           "package_file": "run/up/frame_003.png",
-          "sha256": "634741df40d7841d48339522f9a0049056005728e1bf74ca11eed141989575cb",
+          "sha256": "b31a487d28136ec48d1d0ffd6620a49e7ed15beafe5e6fffa150b5afaa77ce86",
           "direction": "up",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up",
           "file": "content/art/hd2d/characters/ali/run/up/frame_004.png",
           "package_file": "run/up/frame_004.png",
-          "sha256": "04eae2a666866e75f2f7833189c7091ee296edf67e8e1c99c5e06b26dd6417db",
+          "sha256": "5e87e0816149033817bf37e8b5abb75fa6bb5002c5cd0546845d4a77162b8e31",
           "direction": "up",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up",
           "file": "content/art/hd2d/characters/ali/run/up/frame_005.png",
           "package_file": "run/up/frame_005.png",
-          "sha256": "982ecd46de942c6c8756dbe9ee4e91a0efb38631e703078c2d9568dc00a8f1bb",
+          "sha256": "3725e35a7dae9302cc877e9c54e1a248d07d4363b14d85d34c7aded77996e2eb",
           "direction": "up",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up",
           "file": "content/art/hd2d/characters/ali/run/up/frame_006.png",
           "package_file": "run/up/frame_006.png",
-          "sha256": "6af7bfca85ec46bd36e37da70e28b50dffb14e06766c0f0bee5a5d3cd9042075",
+          "sha256": "130d8e855b7660101b07fa3e6c3f14a4701cc81f361b7c647274cff8aadbc9d9",
           "direction": "up",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up",
           "file": "content/art/hd2d/characters/ali/run/up/frame_007.png",
           "package_file": "run/up/frame_007.png",
-          "sha256": "2a7b235aa632807c2cefeabba020b715c4eb832b83be5372f09fd8b4519b7a48",
+          "sha256": "33900a65342be3124ef104b31cda823989a2e772b95f270c3cab8e505b0fe4c5",
           "direction": "up",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:up",
-          "file": "content/art/hd2d/characters/ali/run/up/frame_008.png",
-          "package_file": "run/up/frame_008.png",
-          "sha256": "2d288be670ae92c45deb47923109ac8e7cbc063e71e898812faa39e9fbe8a9c5",
-          "direction": "up",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:up",
-          "file": "content/art/hd2d/characters/ali/run/up/frame_009.png",
-          "package_file": "run/up/frame_009.png",
-          "sha256": "e34021b8cd5f50444b33571d7e94b7a54f6e89f6f55cad896909bb551f972ddd",
-          "direction": "up",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:up",
-          "file": "content/art/hd2d/characters/ali/run/up/frame_010.png",
-          "package_file": "run/up/frame_010.png",
-          "sha256": "0a73d998236e7da3049fbacf8175090239b85bbfb4dec167a8e7ffc8f0f53a99",
-          "direction": "up",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:up",
-          "file": "content/art/hd2d/characters/ali/run/up/frame_011.png",
-          "package_file": "run/up/frame_011.png",
-          "sha256": "84fb0d41f88558eb800733da685dfa0c31d1a85da78ecaadf109ea70c65669f5",
-          "direction": "up",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_right",
           "file": "content/art/hd2d/characters/ali/run/up_right/frame_000.png",
           "package_file": "run/up_right/frame_000.png",
-          "sha256": "9b8c53371563f3116a5a42c2061213df10f77e3960327814f50bf0c5452a701f",
+          "sha256": "c6208ad1ff4e3bc297898a115f259d691aabc08122bb17e3d51a91beffd47a44",
           "direction": "up_right",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_right",
           "file": "content/art/hd2d/characters/ali/run/up_right/frame_001.png",
           "package_file": "run/up_right/frame_001.png",
-          "sha256": "4ef6bf801d97778d099b37185fdcb2eaeab22394cfd7de76c42fe0a99908ec7c",
+          "sha256": "4ede64d661cb5e62e0dfdc0d5fd85ff07804c50b74e063f8e1dde13e76bed659",
           "direction": "up_right",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_right",
           "file": "content/art/hd2d/characters/ali/run/up_right/frame_002.png",
           "package_file": "run/up_right/frame_002.png",
-          "sha256": "8ab631cd6098cfb3998a37c388e37df80a308ffa0215e01bc0fc5d93f8a7d9fa",
+          "sha256": "1ea94a93a00f647cfd3aa0974c72e1f0e8d4344fc521853e61a664eaf33fb37a",
           "direction": "up_right",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_right",
           "file": "content/art/hd2d/characters/ali/run/up_right/frame_003.png",
           "package_file": "run/up_right/frame_003.png",
-          "sha256": "d3ab249a64ddcba5da73b254c8029fdfe83eaac68f648ff4a7fe0796b772e636",
+          "sha256": "a15447eef7e9c9618c4c349c30c07c85747512eb6f6d3d8dcab10f9c89febde7",
           "direction": "up_right",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_right",
           "file": "content/art/hd2d/characters/ali/run/up_right/frame_004.png",
           "package_file": "run/up_right/frame_004.png",
-          "sha256": "a6f9455540168c2ae9922dfdf10a499d2807b76884bc021185be1967a0b75bcd",
+          "sha256": "71bb7299bc2db35982e134cfb0f85dcba55a0f9a5d17639d1a4f5a1bab4a7aba",
           "direction": "up_right",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_right",
           "file": "content/art/hd2d/characters/ali/run/up_right/frame_005.png",
           "package_file": "run/up_right/frame_005.png",
-          "sha256": "81b722a08d3c5c7e2ac52d74526c82765fb5c3b9c0bc5e63c81ed89d66a77c89",
+          "sha256": "dadf130ab7b103d8a5c189900950727b1eb3864b98ff3e2e4e720dca54c3f0a2",
           "direction": "up_right",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_right",
           "file": "content/art/hd2d/characters/ali/run/up_right/frame_006.png",
           "package_file": "run/up_right/frame_006.png",
-          "sha256": "eb72f1c6072b14f0393602a0906d90b307d9496a748ada80157d420964e8fab7",
+          "sha256": "bf58c1f1c20af13314ff9fa9cf8bdcd74bbcc38ba62bf899626f4d39917e1067",
           "direction": "up_right",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_right",
           "file": "content/art/hd2d/characters/ali/run/up_right/frame_007.png",
           "package_file": "run/up_right/frame_007.png",
-          "sha256": "a24cd9a687ba3dbc3ef4352cca53b573544f8186cfbbadb96f5889b2e4c256ff",
+          "sha256": "a73ab1993e1f27c2b2dcab6c81a5e39b6c0f7b75577809eac4920d8ede59fa5f",
           "direction": "up_right",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:up_right",
-          "file": "content/art/hd2d/characters/ali/run/up_right/frame_008.png",
-          "package_file": "run/up_right/frame_008.png",
-          "sha256": "cfb6bba68d06d84f0bead28f5fc7e1d38471fcdffb7e01e3414dde0dc9bf26f7",
-          "direction": "up_right",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:up_right",
-          "file": "content/art/hd2d/characters/ali/run/up_right/frame_009.png",
-          "package_file": "run/up_right/frame_009.png",
-          "sha256": "d1ab788e239b78187e675e14c23ebb3692112d44092831b4a594e3002813bdb2",
-          "direction": "up_right",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:up_right",
-          "file": "content/art/hd2d/characters/ali/run/up_right/frame_010.png",
-          "package_file": "run/up_right/frame_010.png",
-          "sha256": "5751a932069b63c0431160918dc83bcf9afe2537a294e210d760cdde63af0b68",
-          "direction": "up_right",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:up_right",
-          "file": "content/art/hd2d/characters/ali/run/up_right/frame_011.png",
-          "package_file": "run/up_right/frame_011.png",
-          "sha256": "bb371ce2727f5943b4c3cbda9d1da72bdc31436681d7efa5172399741d56d44f",
-          "direction": "up_right",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:right",
           "file": "content/art/hd2d/characters/ali/run/right/frame_000.png",
           "package_file": "run/right/frame_000.png",
-          "sha256": "483fb267c5feb93e7fa07c61a4a67651df26dd22b34b0035b52e507523fac1a7",
+          "sha256": "5994466d7eef27d205dd534d41852598d8ef4289ee7f28436c15b545625c4784",
           "direction": "right",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:right",
           "file": "content/art/hd2d/characters/ali/run/right/frame_001.png",
           "package_file": "run/right/frame_001.png",
-          "sha256": "3623af47401a92d40d200e950dd2d14a121108a10c78d9e7b14ad0d644f27152",
+          "sha256": "77c868aa08673ed24661e3a33d68d03563d65435a4c14a9bdb5494e0feaf1d0b",
           "direction": "right",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:right",
           "file": "content/art/hd2d/characters/ali/run/right/frame_002.png",
           "package_file": "run/right/frame_002.png",
-          "sha256": "3f0d3cd1966fff4cb9d34c96484d09bd30be9b6baf8115a1ecc3a2009438e133",
+          "sha256": "054cbb2ea1ac40af36cf0f1040ed8dec536b997368b546b7f611f5bc0e5f0820",
           "direction": "right",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:right",
           "file": "content/art/hd2d/characters/ali/run/right/frame_003.png",
           "package_file": "run/right/frame_003.png",
-          "sha256": "d04dd33c6e28d6783ec298cc7a22f3e68a1badf1b91fa3f2464d233803ef49a6",
+          "sha256": "c028e4ae3440914c4ef5aca236a7c542c80ed158b7043c5fa2d680286ea00e6d",
           "direction": "right",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:right",
           "file": "content/art/hd2d/characters/ali/run/right/frame_004.png",
           "package_file": "run/right/frame_004.png",
-          "sha256": "9cf0e37e718afc7cfc7f7acb92b2fb9142c6581035c3aedc19a2cee2241a000c",
+          "sha256": "3569cfb614872f0885f201e2bd37b3deb5987da9745520f9cc17177035862b9e",
           "direction": "right",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:right",
           "file": "content/art/hd2d/characters/ali/run/right/frame_005.png",
           "package_file": "run/right/frame_005.png",
-          "sha256": "305ebcf718adafedc13d13cd249dafda809a30b7e02e8fc9f8d4c0f50e60b751",
+          "sha256": "5ffb416dd79bb34f95c33063d5ebfa03fdf34813ff32651926679c6d77ef0a2a",
           "direction": "right",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:right",
           "file": "content/art/hd2d/characters/ali/run/right/frame_006.png",
           "package_file": "run/right/frame_006.png",
-          "sha256": "529be5625252aa65b822db15a4f9651a867e6f190fcd26ceb99c2850880f8261",
+          "sha256": "f76684bcddf530050a174b2c5d6a425ad15d49e3687ded926cd30ae63fad9bd7",
           "direction": "right",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:right",
           "file": "content/art/hd2d/characters/ali/run/right/frame_007.png",
           "package_file": "run/right/frame_007.png",
-          "sha256": "fdedbc6877caa9c0ced2bd3590f74d9936ba86306390eb48a162081f7a3cc5ac",
+          "sha256": "2b0b483211cbfbe7d96be6318167ac34e101e58afb54131ec8624de0e241d079",
           "direction": "right",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:right",
-          "file": "content/art/hd2d/characters/ali/run/right/frame_008.png",
-          "package_file": "run/right/frame_008.png",
-          "sha256": "2d3d498e46fb71f7de072ff4fe007d3ead096f55515383486714398b3af4956d",
-          "direction": "right",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:right",
-          "file": "content/art/hd2d/characters/ali/run/right/frame_009.png",
-          "package_file": "run/right/frame_009.png",
-          "sha256": "8d8dad11d09f0126947bb96f88d54d35a4cda382c91062cd17bcedce27536897",
-          "direction": "right",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:right",
-          "file": "content/art/hd2d/characters/ali/run/right/frame_010.png",
-          "package_file": "run/right/frame_010.png",
-          "sha256": "2e2dc802afa4486f4626550815e804d1f78d7e89b86a7ca5bd3d284da70a398b",
-          "direction": "right",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:right",
-          "file": "content/art/hd2d/characters/ali/run/right/frame_011.png",
-          "package_file": "run/right/frame_011.png",
-          "sha256": "b2c63071e91f3d00a67c3c9f72e4abf71cb1f161879035af04e44b190f52ea41",
-          "direction": "right",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_right",
           "file": "content/art/hd2d/characters/ali/run/down_right/frame_000.png",
           "package_file": "run/down_right/frame_000.png",
-          "sha256": "caf277539975444d212a97a93f14dda094373ede7e13ac9194f25b5b6a3d4d90",
+          "sha256": "3bbb5ea8b4508c44c6645d9e96acc605da13ba821595c408d97ceba53086897e",
           "direction": "down_right",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_right",
           "file": "content/art/hd2d/characters/ali/run/down_right/frame_001.png",
           "package_file": "run/down_right/frame_001.png",
-          "sha256": "22cc78e915cfc4006f8fc34d30874f967e21273b773711a5edc02f875e34767f",
+          "sha256": "6b645334cb74f9b24ae18330a076af56aed633db9894e252056b5987e1c99b5a",
           "direction": "down_right",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_right",
           "file": "content/art/hd2d/characters/ali/run/down_right/frame_002.png",
           "package_file": "run/down_right/frame_002.png",
-          "sha256": "2baaecd74a8d1b1aa60b1e93661b27a90d3da85b5d5c6128a1601bdd521f5474",
+          "sha256": "85fa962303a5c8e128d99f8568ee28f0359e911c75f4d5bc6867e8f12ebc00ba",
           "direction": "down_right",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_right",
           "file": "content/art/hd2d/characters/ali/run/down_right/frame_003.png",
           "package_file": "run/down_right/frame_003.png",
-          "sha256": "749e7457055909a5f268e8a2567a1b1b50805db2bf96fe731a123d6a1d138279",
+          "sha256": "6103e6739716394f313d3901162a984cf6bdf0b55c4f30022c60a398a9a9cc4f",
           "direction": "down_right",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_right",
           "file": "content/art/hd2d/characters/ali/run/down_right/frame_004.png",
           "package_file": "run/down_right/frame_004.png",
-          "sha256": "6f457e7efd8267f3d88328a24e2f665526a37ca4ec26141a3913b86ccdbaa20a",
+          "sha256": "170ac0e1bd7e7910fa88e6fbe8cdf615403d71074590ca319096919d247cb2bc",
           "direction": "down_right",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_right",
           "file": "content/art/hd2d/characters/ali/run/down_right/frame_005.png",
           "package_file": "run/down_right/frame_005.png",
-          "sha256": "6cb76973d19aa7511c69e855c93929c7a0d9ac50f6e25a4f966f51daf8db09f2",
+          "sha256": "6f4166b8fb379b3273d092e1b89a251ec3ce2973fce11e9b77b333a68424edac",
           "direction": "down_right",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_right",
           "file": "content/art/hd2d/characters/ali/run/down_right/frame_006.png",
           "package_file": "run/down_right/frame_006.png",
-          "sha256": "21da686e54975345bbd78d40d35896a7b59c5c14cc1268d58f05b41697086e9d",
+          "sha256": "9772a3ac3e2d4ac12afd3eaa1284c9bf8153a30e4b19960ff5293ec83ef741af",
           "direction": "down_right",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_right",
           "file": "content/art/hd2d/characters/ali/run/down_right/frame_007.png",
           "package_file": "run/down_right/frame_007.png",
-          "sha256": "972ae34869a19c4c84aaf6f73f153737f2eadc37d33a08a85a11915865378242",
+          "sha256": "f136a4d8564375c575f43210c490b15255e43ca9d968dcb31c2280d2434a2029",
           "direction": "down_right",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:down_right",
-          "file": "content/art/hd2d/characters/ali/run/down_right/frame_008.png",
-          "package_file": "run/down_right/frame_008.png",
-          "sha256": "32964ca7e06ef9d67b249f922fc4a4e992a0c57e610f8ca8e55ef45b082fad68",
-          "direction": "down_right",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:down_right",
-          "file": "content/art/hd2d/characters/ali/run/down_right/frame_009.png",
-          "package_file": "run/down_right/frame_009.png",
-          "sha256": "e15e586437beb2f300f6918f0d9450f7c6b2897654b9d903db778b1f24150c7b",
-          "direction": "down_right",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:down_right",
-          "file": "content/art/hd2d/characters/ali/run/down_right/frame_010.png",
-          "package_file": "run/down_right/frame_010.png",
-          "sha256": "9f8cc8b71c08f9f038b1c7f43bc96241908ca94ccc21893ea1054a12d4f7b785",
-          "direction": "down_right",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:down_right",
-          "file": "content/art/hd2d/characters/ali/run/down_right/frame_011.png",
-          "package_file": "run/down_right/frame_011.png",
-          "sha256": "f4c3d184b9e61e59f187900a40199dbde7499168624a491bf162bf576a85f21b",
-          "direction": "down_right",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down",
           "file": "content/art/hd2d/characters/ali/run/down/frame_000.png",
           "package_file": "run/down/frame_000.png",
-          "sha256": "cd1347f79978eac76d3c272f478cdd8a7d092eccabeffdcfabfa5764002fbf0e",
+          "sha256": "74e993a6b01c9baebfa8fee9af96855eda3f4147274a2c32be107702f6738edb",
           "direction": "down",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down",
           "file": "content/art/hd2d/characters/ali/run/down/frame_001.png",
           "package_file": "run/down/frame_001.png",
-          "sha256": "ef85caddfb5778b63eaecfb6f2ef598284498478576d1104039578cbc519b53a",
+          "sha256": "f5469ecd54b13112e0195400e51770d296893d16e9b1081e7914e6b8aac40583",
           "direction": "down",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down",
           "file": "content/art/hd2d/characters/ali/run/down/frame_002.png",
           "package_file": "run/down/frame_002.png",
-          "sha256": "c2db85e0d6a24d9d05a7b313aea9561bd9aa3f95f889ffe62bf3c38e7f2f1e26",
+          "sha256": "fbdee8a936bd691388cb8fdb5e3bade20a8516e80669b9adcb016484e47ae05a",
           "direction": "down",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down",
           "file": "content/art/hd2d/characters/ali/run/down/frame_003.png",
           "package_file": "run/down/frame_003.png",
-          "sha256": "56e532ed7dcaf4ca2936fad23f755476effa913e0a43173bfea67a292739a493",
+          "sha256": "0fe851c20ee1b7590e2330741b1f9ee85d301a791cad7b460105bc0dd4145736",
           "direction": "down",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down",
           "file": "content/art/hd2d/characters/ali/run/down/frame_004.png",
           "package_file": "run/down/frame_004.png",
-          "sha256": "2241f6cf807bfeb9961a6770b1c1b503735beb7d83adf2438932238908dd885d",
+          "sha256": "6b49da46b6d04eca6e28e36909a8a8b231d6b4607b0f3bf903896f16d2eb522c",
           "direction": "down",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down",
           "file": "content/art/hd2d/characters/ali/run/down/frame_005.png",
           "package_file": "run/down/frame_005.png",
-          "sha256": "3457b45ae686094829c5faa1d62ff1484f2bef3ecb45f1169c59739dadd1f129",
+          "sha256": "24c5b7dda922112936552ecc4db5d14a2af2db2d47792ca91e75cbf485743c85",
           "direction": "down",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down",
           "file": "content/art/hd2d/characters/ali/run/down/frame_006.png",
           "package_file": "run/down/frame_006.png",
-          "sha256": "b8c4ad060faa61c5d1d1d6c8edca40a5b701f0dd3af0b4416d575c6aad96f351",
+          "sha256": "e465a0f4f35ae2653af8579b5c6e5dd4bc888ac0b893ac94bd14abb379843628",
           "direction": "down",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down",
           "file": "content/art/hd2d/characters/ali/run/down/frame_007.png",
           "package_file": "run/down/frame_007.png",
-          "sha256": "2c47ecae38575b4d508e06dad811de59002dd84e80afb141120c36561aea4fc6",
+          "sha256": "2c41f15016a076c34a4ada6e51bf4d36e71b75b62367f0a35fa49ca3908b7e6b",
           "direction": "down",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:down",
-          "file": "content/art/hd2d/characters/ali/run/down/frame_008.png",
-          "package_file": "run/down/frame_008.png",
-          "sha256": "085d04ee2e2763472666ce2c29f43b0372f562875c82629a726db7348316da9c",
-          "direction": "down",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:down",
-          "file": "content/art/hd2d/characters/ali/run/down/frame_009.png",
-          "package_file": "run/down/frame_009.png",
-          "sha256": "b915f136263325717749d307d4b5389c50c9dc8668e9e49b5a468460c12dc232",
-          "direction": "down",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:down",
-          "file": "content/art/hd2d/characters/ali/run/down/frame_010.png",
-          "package_file": "run/down/frame_010.png",
-          "sha256": "94b887b26ad33395765898017a2e48ea8317cd4757738ea60ae701d66d515135",
-          "direction": "down",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:down",
-          "file": "content/art/hd2d/characters/ali/run/down/frame_011.png",
-          "package_file": "run/down/frame_011.png",
-          "sha256": "5eeff5eebc356b3e8da51e246c5ffddabd1149a02a8d881b42424f91e5ab8a97",
-          "direction": "down",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_left",
           "file": "content/art/hd2d/characters/ali/run/down_left/frame_000.png",
           "package_file": "run/down_left/frame_000.png",
-          "sha256": "3e43cfc79d3ab860f13459d1bf1bc35c12b681a914ac62c7a6fafc0aa4760fa2",
+          "sha256": "95d9425014283971302c6d19e34427cb848886c4f6c3a692dabbcc42709ed0b1",
           "direction": "down_left",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_left",
           "file": "content/art/hd2d/characters/ali/run/down_left/frame_001.png",
           "package_file": "run/down_left/frame_001.png",
-          "sha256": "18828172c98819ad41c591607fdc09b87eb73ffee9c5d7154cd1800c4cd56bd4",
+          "sha256": "5800f2ce893f2f68e00a5baa4aa4aed9f4362f864a0e2ebbbd6c2af17d1f409c",
           "direction": "down_left",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_left",
           "file": "content/art/hd2d/characters/ali/run/down_left/frame_002.png",
           "package_file": "run/down_left/frame_002.png",
-          "sha256": "9036cf386f65b3aa15c1200a03c946aa6ff94b92930bc203839767be8d548fd8",
+          "sha256": "e8fe14698acbe6d7003179b872b173c83fc4a3da39d62158b2494c113dbf0649",
           "direction": "down_left",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_left",
           "file": "content/art/hd2d/characters/ali/run/down_left/frame_003.png",
           "package_file": "run/down_left/frame_003.png",
-          "sha256": "35769694e90f3fb89ccd730d76dcfa27d4470763008a683d02b406d39d872c36",
+          "sha256": "3f98224438045238e5f2849dcb6112c74f3dc80e3a404ccd978fb95b69c06aee",
           "direction": "down_left",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_left",
           "file": "content/art/hd2d/characters/ali/run/down_left/frame_004.png",
           "package_file": "run/down_left/frame_004.png",
-          "sha256": "070f5434d8b18079869b4824db0f97f59b6d18245c0bb22bb6b828523270bda4",
+          "sha256": "bb95426980f9e17d57c238f3573010e3283f0fbd780544b05e4d1c1d835acbe5",
           "direction": "down_left",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_left",
           "file": "content/art/hd2d/characters/ali/run/down_left/frame_005.png",
           "package_file": "run/down_left/frame_005.png",
-          "sha256": "db58f605f8a3cfb4807631252ff36daf565599542e58c95cdbb54733273e50e5",
+          "sha256": "8b06dd5510196ce5b0ab1f2c1ee7740013a74db8a8c60f155f78ea414235c5ba",
           "direction": "down_left",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_left",
           "file": "content/art/hd2d/characters/ali/run/down_left/frame_006.png",
           "package_file": "run/down_left/frame_006.png",
-          "sha256": "a24ddee3064fc6d808b7a71ad6a7f35c5c7f9bf22d2be99e50f238c63cb88d8f",
+          "sha256": "6589df5e60e077f1e165dbe41c4bb4a6b2140796f621127c304dd781aee9cccc",
           "direction": "down_left",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:down_left",
           "file": "content/art/hd2d/characters/ali/run/down_left/frame_007.png",
           "package_file": "run/down_left/frame_007.png",
-          "sha256": "ace5c27277bd9d3cab166766edfb376aea71026bd285e2d1a2cf4831aa2f8de5",
+          "sha256": "803a9bf0423c3602aed1a1e8574994ed4849459c9abbccab489fadd988696c93",
           "direction": "down_left",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:down_left",
-          "file": "content/art/hd2d/characters/ali/run/down_left/frame_008.png",
-          "package_file": "run/down_left/frame_008.png",
-          "sha256": "cffdb9ce29b6be2f9609a2cd7d832b66ade5c082dfaaf956093d9a01ed1218e9",
-          "direction": "down_left",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:down_left",
-          "file": "content/art/hd2d/characters/ali/run/down_left/frame_009.png",
-          "package_file": "run/down_left/frame_009.png",
-          "sha256": "9ceec2791a45bcff35bc98e75d7ec06f02de5881a4cfafff5726478fb199a186",
-          "direction": "down_left",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:down_left",
-          "file": "content/art/hd2d/characters/ali/run/down_left/frame_010.png",
-          "package_file": "run/down_left/frame_010.png",
-          "sha256": "ddbab199b425251137150cfd5a694ce1ef4a6a786707c7a2cc8547b152618191",
-          "direction": "down_left",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:down_left",
-          "file": "content/art/hd2d/characters/ali/run/down_left/frame_011.png",
-          "package_file": "run/down_left/frame_011.png",
-          "sha256": "52b5d0868bb2ad01a2220dda0628273d44f66520a040add7314526ab8c3df1c4",
-          "direction": "down_left",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:left",
           "file": "content/art/hd2d/characters/ali/run/left/frame_000.png",
           "package_file": "run/left/frame_000.png",
-          "sha256": "02ab4e039e87c65d8251df8f48638372fc1935777852812852b58cd040c9d342",
+          "sha256": "643c4fdc0da581d60ad99eca68bc7c4ede11a68fada727bd8c521302cdd0f83f",
           "direction": "left",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:left",
           "file": "content/art/hd2d/characters/ali/run/left/frame_001.png",
           "package_file": "run/left/frame_001.png",
-          "sha256": "c16e8d52bdd3c46fb502cebfdc525ede25513179235937b75dc12e5e6ded46fd",
+          "sha256": "f3833beb3c5ba8c378dd5dad74f1e6b6f0aeb1e3876730ff14d707cf6dc9bcd2",
           "direction": "left",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:left",
           "file": "content/art/hd2d/characters/ali/run/left/frame_002.png",
           "package_file": "run/left/frame_002.png",
-          "sha256": "2aaaf6b2cc9437f48263a9881394c1a746b0a136ed42c056261351b21ea21736",
+          "sha256": "132804dea2be2c5be8a989724a55d5723168ed445d17b4d75585db087e4ccf26",
           "direction": "left",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:left",
           "file": "content/art/hd2d/characters/ali/run/left/frame_003.png",
           "package_file": "run/left/frame_003.png",
-          "sha256": "f72e4461f78f8103e75a648feb0dc6417896c13df2ec4d0da8801401fce7f805",
+          "sha256": "ef8eb5c8b7120a22209df2afe5be4acbc1fe9aa35be68005c7424c88c62c9d4d",
           "direction": "left",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:left",
           "file": "content/art/hd2d/characters/ali/run/left/frame_004.png",
           "package_file": "run/left/frame_004.png",
-          "sha256": "507dc2fdfccbece040fd9e60daf99dcc7488b5d18530854929e02768813abf5c",
+          "sha256": "3bf694186ab65551fe6f35645126d0850586ade1a422cbb488c9da52909d79de",
           "direction": "left",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:left",
           "file": "content/art/hd2d/characters/ali/run/left/frame_005.png",
           "package_file": "run/left/frame_005.png",
-          "sha256": "7fdcbb25da2dde0282955cfcb61536bf451c9acdcb8018d81ea9f9d9cd0eba3f",
+          "sha256": "1367bd53e49ff9c1b4dd565ea30ae780a235116f6fdea4680cdf92b747aebc38",
           "direction": "left",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:left",
           "file": "content/art/hd2d/characters/ali/run/left/frame_006.png",
           "package_file": "run/left/frame_006.png",
-          "sha256": "33c5daa574e6598d230b0a2f9335ea537d2347c662a790e9326331dfb1e109ab",
+          "sha256": "4735dcba2d1c9d8bbcbb9c8bf4c4ce635bedfdbb6fabb7213cedf7f0bc664d65",
           "direction": "left",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:left",
           "file": "content/art/hd2d/characters/ali/run/left/frame_007.png",
           "package_file": "run/left/frame_007.png",
-          "sha256": "58b6b7669a2037766f4b6cad3b2d7eedb403d27093c97d8175a71404fa3e5532",
+          "sha256": "2046bc15fc2d0863a7d93edb8f7e76bfe473abda0fb32a99c01b1ceb72c3e2d5",
           "direction": "left",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:left",
-          "file": "content/art/hd2d/characters/ali/run/left/frame_008.png",
-          "package_file": "run/left/frame_008.png",
-          "sha256": "b15b85806a11b9d89f3939ab96c61d691c3ad78194de5c6eb5e3e4154841b6d5",
-          "direction": "left",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:left",
-          "file": "content/art/hd2d/characters/ali/run/left/frame_009.png",
-          "package_file": "run/left/frame_009.png",
-          "sha256": "37c9dd6d8fff56ec6a5096679c6f8e4f56b21ee5cc029f79f334308674ef69d9",
-          "direction": "left",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:left",
-          "file": "content/art/hd2d/characters/ali/run/left/frame_010.png",
-          "package_file": "run/left/frame_010.png",
-          "sha256": "d7a55be55eae0f4a44f0e21ce109ba9e51a03b8f2d713ec9204a41d4133a192c",
-          "direction": "left",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:left",
-          "file": "content/art/hd2d/characters/ali/run/left/frame_011.png",
-          "package_file": "run/left/frame_011.png",
-          "sha256": "545d4da06d1abddba006066ce31881bcd31af1223ebece792a809a38f1687ab8",
-          "direction": "left",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_left",
           "file": "content/art/hd2d/characters/ali/run/up_left/frame_000.png",
           "package_file": "run/up_left/frame_000.png",
-          "sha256": "1807c129c120ea3a7941b0750ba1207b082bfe70f27819d905c5c85f5afad979",
+          "sha256": "47f933979417c5c2bf62eb40f203ec0005a7f86a54286b08e1513f75d4c5a232",
           "direction": "up_left",
           "frame_index": 0,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_left",
           "file": "content/art/hd2d/characters/ali/run/up_left/frame_001.png",
           "package_file": "run/up_left/frame_001.png",
-          "sha256": "d70ddb06d347c9cafff9a4469419feb3c9899c9b7089db35aaaf7d1ccc9f9e65",
+          "sha256": "cf59a6346430a72c7943edd8d18caa75e4261f9218ab9aa20ec5b20ff1096c12",
           "direction": "up_left",
           "frame_index": 1,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_left",
           "file": "content/art/hd2d/characters/ali/run/up_left/frame_002.png",
           "package_file": "run/up_left/frame_002.png",
-          "sha256": "f881198d9e2739649cf13daf96c3eefc2b737d10f0c6af2bbd51399a85cbe5d6",
+          "sha256": "c54ef9c37b7b6920a85e196f540037874afb1a74821cce09f01ba6290b0ccbc0",
           "direction": "up_left",
           "frame_index": 2,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_left",
           "file": "content/art/hd2d/characters/ali/run/up_left/frame_003.png",
           "package_file": "run/up_left/frame_003.png",
-          "sha256": "7a1095f78fb326378d1745c71bb6da0ecbfd59544bb34871e43105e443bf3f07",
+          "sha256": "2186ebf15cbf396c2b892248b9a31f842cf03ce3a6b49c65ce0c451aabfa427f",
           "direction": "up_left",
           "frame_index": 3,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_left",
           "file": "content/art/hd2d/characters/ali/run/up_left/frame_004.png",
           "package_file": "run/up_left/frame_004.png",
-          "sha256": "7477501ec57cafda9b2359d86d5ed4aad930a9c331af3087a46539692a71696e",
+          "sha256": "1d6a3c95c09c3ad97129937b5c0d77c7157b957c8354793d569b55cbb77c813e",
           "direction": "up_left",
           "frame_index": 4,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_left",
           "file": "content/art/hd2d/characters/ali/run/up_left/frame_005.png",
           "package_file": "run/up_left/frame_005.png",
-          "sha256": "de41268a14ffcd4fdaf7a7c91494979fadc22bf8187e3720f66d6617a154c50e",
+          "sha256": "5e07292d81e5a6d58c6112a4ce0823a33d5371dc90436d1c148740712412e25f",
           "direction": "up_left",
           "frame_index": 5,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_left",
           "file": "content/art/hd2d/characters/ali/run/up_left/frame_006.png",
           "package_file": "run/up_left/frame_006.png",
-          "sha256": "24d77079e3bd401da9f51058ac42ffde15ce3c393f54c56d1fdecd115f12ed1d",
+          "sha256": "316fb2e112bc75a01827bc361c55a2a6bf41ce3ca530801d7026ba644b2f2dc8",
           "direction": "up_left",
           "frame_index": 6,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         },
         {
           "asset_key": "original:person:5:run:up_left",
           "file": "content/art/hd2d/characters/ali/run/up_left/frame_007.png",
           "package_file": "run/up_left/frame_007.png",
-          "sha256": "2000c7440ff190e2855d49d3620be5fab1904ec30818082c06b8c4286bede6ed",
+          "sha256": "cdad378a66432adf1601fe310bd0ddbe916a338c6c6e26e00e6818baebd19b53",
           "direction": "up_left",
           "frame_index": 7,
-          "frame_count": 12,
+          "frame_count": 8,
           "anchor": [
-            32.5,
-            57
+            98.5,
+            173
           ],
           "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:up_left",
-          "file": "content/art/hd2d/characters/ali/run/up_left/frame_008.png",
-          "package_file": "run/up_left/frame_008.png",
-          "sha256": "d156e6385945ec2ea37286f146f625c159e82f0f2363bc40d7b9d8f015be8512",
-          "direction": "up_left",
-          "frame_index": 8,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:up_left",
-          "file": "content/art/hd2d/characters/ali/run/up_left/frame_009.png",
-          "package_file": "run/up_left/frame_009.png",
-          "sha256": "27e793fca26906afadecc4d23e7446745996a8c51459ecf680c4dfb98012f24b",
-          "direction": "up_left",
-          "frame_index": 9,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:up_left",
-          "file": "content/art/hd2d/characters/ali/run/up_left/frame_010.png",
-          "package_file": "run/up_left/frame_010.png",
-          "sha256": "1a17ef5ddf1548da44ba4bf17f98e9ffa015073e5e64d72e6020321b30a11a74",
-          "direction": "up_left",
-          "frame_index": 10,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
-          ]
-        },
-        {
-          "asset_key": "original:person:5:run:up_left",
-          "file": "content/art/hd2d/characters/ali/run/up_left/frame_011.png",
-          "package_file": "run/up_left/frame_011.png",
-          "sha256": "bad795090fb12b301c5190421ef9a447cb4f34ac0ef16450e44bc43263bc61c3",
-          "direction": "up_left",
-          "frame_index": 11,
-          "frame_count": 12,
-          "anchor": [
-            32.5,
-            57
-          ],
-          "canvas": [
-            66,
-            66
+            198,
+            198
           ]
         }
       ]
     }
   },
-  "frame_count": 200,
+  "frame_count": 136,
   "state_counts": {
     "idle": 8,
-    "walk": 96,
-    "run": 96
+    "walk": 64,
+    "run": 64
   },
-  "source_set_manifest": {
-    "file": "art_source/characters/20261016_revision/five_character_batch/ali/revision_20261017_r3/review_final/set_manifest.json",
-    "sha256": "af69e409f36c2a760cbec5b386ccf63513005146fdba984af7d38818175dfce6",
-    "schema": "groups"
-  },
-  "acceptance_status": "technical_candidate_visual_pending",
-  "user_visual_acceptance": false,
-  "strict_contact_numeric_pass": null,
-  "exceptions": [],
-  "source_acceptance_record": null,
-  "source_review_status": "design_phase_technical_selfcheck_pass_visual_pending",
-  "source_readback_audit": null,
-  "source_final_visual_acceptance": false,
-  "generated_calls": 0,
-  "image_transformations": 0,
-  "engineering_defaults": {
-    "walk_pixels_per_second": 128,
-    "run_pixels_per_second": 256,
-    "changes_rules": false
-  },
-  "prior_runtime_snapshot": "art_source/characters/20261017_runtime_exports_remaining/ali_r3/snapshots/ali/inventory.json",
   "compatibility": "states.<state>.directions flattened frame records retained; idle asset_keys unchanged; movement key adds frame index",
-  "revision_44deg": {
-    "source": "art/npc-h3-walk bed505831 art_source/hd2d/npc/h3_walk/heroes/ali/out",
-    "note": "idle 与 walk 换成 44° H3 新帧，四向各自生成不镜像；walk 的每循环像素与 frame_weights 取美术清单。run 未换（城市视图不用 run）。新帧不在 palette.json 共享色板内。"
-  },
-  "downscale": {
-    "from_pixels_per_meter": 64,
-    "from_canvas": [
-      128,
-      128
-    ],
-    "method": "2×2 预乘 alpha 面积平均（四格至少两格不透明）+ 量化回原帧颜色 + 按 outline 色重画 1 像素 8 邻域内描边 + 四周 1 像素透明边（tools/hd2d/halve_city_sprites.py）"
-  },
   "gait": {
     "facing_side_bias": 0.35,
     "run_min_speed_mps": 3.0,
@@ -3875,14 +2617,66 @@
     "motion_drive": true,
     "eight_directions": true
   },
-  "run_d_route": {
-    "source": "nk2-art-packs/wip/walk_trial/deliver/D_skel/ali",
-    "decision": "用户 2026-11-25 看实机录像“可以，定稿”",
-    "note": "run 12 帧 1.92 米/循环，transition_frames [2,8]；上身取待机原像素，臂与腿按共用步态表重画；北向上身重做（背心可见 9–11 列、两臂在外侧），待机北向同步；11-25：8 向摆臂与腿返修，正南灯笼裤按待机"
-  },
-  "walk_d_route": {
-    "source": "nk2-art-packs/wip/walk_trial/deliver/D_skel/ali",
-    "decision": "用户 2026-11-25 看实机录像“可以，定稿”",
-    "note": "walk 12 帧 0.8 米/循环，transition_frames [3,9]；北向上身重做；11-25：8 向摆臂与腿返修，正南灯笼裤按待机"
+  "hd_movement": {
+    "walk": "five/delivery/heroes-hd/ali/hi/walk",
+    "run": "five/delivery/heroes-hd/ali/hi/run",
+    "idle": "idle/delivery/hi/ali",
+    "idle_version": 2,
+    "note": "八向待机直接使用高清站立定稿。旧版制作与验收记录仅供追溯，现行帧以 states 为准。正式游戏视觉另行验收。",
+    "history": {
+      "sprite_outline": {
+        "width": 1,
+        "rgb": [
+          66,
+          40,
+          21
+        ],
+        "mode": "inner8neighbor boundary"
+      },
+      "acceptance_status": "technical_candidate_visual_pending",
+      "user_visual_acceptance": false,
+      "strict_contact_numeric_pass": null,
+      "exceptions": [],
+      "source_final_visual_acceptance": false,
+      "engineering_defaults": {
+        "walk_pixels_per_second": 128,
+        "run_pixels_per_second": 256,
+        "changes_rules": false
+      },
+      "generated_calls": 0,
+      "image_transformations": 0,
+      "source_set_manifest": {
+        "file": "art_source/characters/20261016_revision/five_character_batch/ali/revision_20261017_r3/review_final/set_manifest.json",
+        "sha256": "af69e409f36c2a760cbec5b386ccf63513005146fdba984af7d38818175dfce6",
+        "schema": "groups"
+      },
+      "source_acceptance_record": null,
+      "source_readback_audit": null,
+      "source_review_status": "design_phase_technical_selfcheck_pass_visual_pending",
+      "prior_runtime_snapshot": "art_source/characters/20261017_runtime_exports_remaining/ali_r3/snapshots/ali/inventory.json",
+      "downscale": {
+        "from_pixels_per_meter": 64,
+        "from_canvas": [
+          128,
+          128
+        ],
+        "method": "2×2 预乘 alpha 面积平均（四格至少两格不透明）+ 量化回原帧颜色 + 按 outline 色重画 1 像素 8 邻域内描边 + 四周 1 像素透明边（tools/hd2d/halve_city_sprites.py）"
+      },
+      "revision_44deg": {
+        "source": "art/npc-h3-walk bed505831 art_source/hd2d/npc/h3_walk/heroes/ali/out",
+        "note": "idle 与 walk 换成 44° H3 新帧，四向各自生成不镜像；walk 的每循环像素与 frame_weights 取美术清单。run 未换（城市视图不用 run）。新帧不在 palette.json 共享色板内。"
+      },
+      "walk_d_route": {
+        "source": "nk2-art-packs/wip/walk_trial/deliver/D_skel/ali",
+        "decision": "用户 2026-11-25 看实机录像“可以，定稿”",
+        "note": "walk 12 帧 0.8 米/循环，transition_frames [3,9]；北向上身重做；11-25：8 向摆臂与腿返修，正南灯笼裤按待机"
+      },
+      "run_d_route": {
+        "source": "nk2-art-packs/wip/walk_trial/deliver/D_skel/ali",
+        "decision": "用户 2026-11-25 看实机录像“可以，定稿”",
+        "note": "run 12 帧 1.92 米/循环，transition_frames [2,8]；上身取待机原像素，臂与腿按共用步态表重画；北向上身重做（背心可见 9–11 列、两臂在外侧），待机北向同步；11-25：8 向摆臂与腿返修，正南灯笼裤按待机"
+      },
+      "idle_v1": "高清走跑首版沿用旧包八向待机，最近邻放大三倍，已停用。"
+    }
   }
 }

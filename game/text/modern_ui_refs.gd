@@ -11,12 +11,16 @@ const CHOICES: Dictionary = {
 	&"ui:pub.person_action": ["treat", "talk", "hire"],
 	&"ui:shipyard.remodel": ["figurehead", "cannons", "capacity", "rename"],
 	&"ui:world.repair.component": ["hull", "rudder", "sails"],
-	&"ui:fleet.ratio_arrow": ["navigation", "lookout", "other_duties"],
+	&"ui:fleet.ratio_arrow":
+	["pub.crew.panel.drive", "pub.crew.panel.lookout", "pub.crew.panel.deck"],
 }
 static var _warned: Dictionary = {}
 
 
 static func resolve(ref: TextRef, state: GameState, data: GameData) -> TextRef:
+	# RCW-0283：无道具的原版金币片段在界面里与清单采用相同的入账说明。
+	if ref.id == CombatText.IDS[560]:
+		return TextRef.ui("combat.loot.gold", ref.args)
 	if ref.id in UNBOUND:
 		# TODO(needs-research): 入口未走既有TextX原文绑定时，明确告知未完成，参数只进诊断。
 		var identity: String = (
@@ -36,7 +40,7 @@ static func resolve(ref: TextRef, state: GameState, data: GameData) -> TextRef:
 		var selected: int = args[0]
 		if selected >= 0 and selected < names.size():
 			var name: String = names[selected]
-			args[0] = TextRef.ui("modern." + name)
+			args[0] = TextRef.ui(name if "." in name else "modern." + name)
 		if ref.id == &"ui:fleet.ratio_arrow" and args.size() >= 2:
 			args[1] = TextRef.ui("modern.increase" if args[1] == 1 else "modern.decrease")
 	if state != null:

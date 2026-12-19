@@ -12,6 +12,8 @@ var result: FlowResult = FlowResult.make()
 ## 通知卡片（11-03）：本场击沉的敌船数与俘获数，combat.ended 带出；不进存档、不影响规则。
 var enemy_sunk: int = 0
 var captured: int = 0
+## 本场俘船的人手与调任说明，结算时显示，不进存档。
+var capture_notes: Array[TextRef] = []
 var _warned: Dictionary[StringName, bool] = {}
 
 
@@ -67,13 +69,18 @@ func message(ref: TextRef, card: ConfirmCardSpec = null) -> bool:
 
 
 func choose(
-	id: StringName, options: Array[MenuOption], title: TextRef = null, context: Dictionary = {}
+	id: StringName,
+	options: Array[MenuOption],
+	title: TextRef = null,
+	context: Dictionary = {},
+	initial_focus: int = -1
 ) -> Choice:
 	var spec: MenuSpec = MenuSpec.new()
 	spec.id = id
 	spec.options = options
 	spec.title = title
 	spec.context = context
+	spec.initial_focus = initial_focus
 	var value: Choice = await ctx.ui.choose(spec)
 	if not owns():
 		value.cancelled = true

@@ -11,13 +11,51 @@ var _items: Array[int] = []
 var _captures: Array[int] = []
 var _fame: Array[Dictionary] = []
 var _in_battle: bool = false
+var _story_depth: int = 0
+var _story_ships: Array[int] = []
+var _generation: int = 0
+
+
+## 是否为真实会话切换事件（开新局、读档完成 app.loaded、退回标题）：用于同步清空剧情深度、暂存与排队旧卡。
+static func resets_session(event: GameEvent) -> bool:
+	if event == null:
+		return false
+	if event.type in [&"app.game_started", &"app.loaded"]:
+		return true
+	if event.type == &"app.phase_changed":
+		var phase: Variant = event.data.get("phase", -1)
+		if phase is int:
+			var code: int = phase
+			return code == GameFlow.Phase.TITLE
+	return false
+
+
+func reset_session() -> void:
+	_reset()
+	_story_depth = 0
+	_story_ships.clear()
+	_generation += 1
 
 
 ## 事件对应的卡片内容（可能多张，按弹出先后）；不出卡时为空。label 为 GameUi.label。
 func contents(ctx: FlowContext, label: Callable, event: GameEvent) -> Array[Dictionary]:
+	if resets_session(event):
+		reset_session()
+		return []
 	var data: Dictionary = event.data
 	var cards: Array[Dictionary] = []
 	match event.type:
+		&"story.event_started":
+			_story_depth += 1
+		&"story.event_finished":
+			_story_depth = maxi(0, _story_depth - 1)
+			if data.get("kind", FlowResult.Kind.OK) == FlowResult.Kind.LOAD_REQUESTED:
+				_story_depth = 0
+				_story_ships.clear()
+			elif _story_depth == 0:
+				for uid: int in _story_ships:
+					cards.append(_story_ship(ctx, label, uid))
+				_story_ships.clear()
 		&"combat.started":
 			_reset()
 			_in_battle = true
@@ -41,8 +79,13 @@ func contents(ctx: FlowContext, label: Callable, event: GameEvent) -> Array[Dict
 					cards.append(_ship(ctx, label, uid))
 			elif source == "story":
 				# RC-212（RC26）：剧情领船（奥托“二百五”、若昂“海卢梅思二世”）也出得船大事卡，标题写“获得新船”。
-				# 买船、王宫赠船另有成交卡与对白，不在这里重复出卡。
-				cards.append(_ship(ctx, label, uid, "notice.major.headline.acquired"))
+				# RCW-0275：剧情脚本常在 activate_gift 后继续写入强化耐久与火炮，事件进行中先暂存 uid，
+				# 等事件结束且弹出展示前再按实船数据刷新，避免卡片显示旧基础值（如巴克斯 80/0）。
+				if _story_depth > 0:
+					if uid >= 0 and not _story_ships.has(uid):
+						_story_ships.append(uid)
+				else:
+					cards.append(_story_ship(ctx, label, uid))
 		&"combat.ended":
 			if str(data.get("outcome", "")) == "victory":
 				# 战前就结束（对方认输等，没切进海战、没有 combat.started）时，没有可列的行不出空战报。
@@ -200,6 +243,42 @@ func _person(ctx: FlowContext, label: Callable, person_id: int) -> Dictionary:
 		"name": _s(label, InformationText.person_name(person)),
 		"lines": [stats, joined],
 	}
+
+
+## 剧情得船卡弹出前按当前实船刷新数值（RCW-0275：跨会话作废丢弃；防止跨事件链式改船后展示旧快照，
+## 若船已无编队描述则保留原卡不覆写为 0/0）。
+func refresh(ctx: FlowContext, label: Callable, card: Dictionary) -> Dictionary:
+	if card.has("_refresh_gen"):
+		var gen: Variant = card.get("_refresh_gen")
+		if not (gen is int):
+			return {}
+		var card_gen: int = gen
+		if card_gen != _generation:
+			return {}
+	if ctx == null or not card.has("_refresh_ship_uid"):
+		return card
+	var uid: int = card.get("_refresh_ship_uid", -1)
+	var ship: Ship = ctx.state.ship(uid)
+	if ship == null or ShipRules.descriptor(ctx.state, uid) == null:
+		return card
+	var headline: String = str(card.get("_refresh_headline", "notice.major.headline.acquired"))
+	var updated: Dictionary = _ship(ctx, label, uid, headline)
+	if updated.is_empty():
+		return card
+	updated["_refresh_ship_uid"] = uid
+	updated["_refresh_headline"] = headline
+	updated["_refresh_gen"] = _generation
+	return updated
+
+
+func _story_ship(ctx: FlowContext, label: Callable, uid: int) -> Dictionary:
+	var headline: String = "notice.major.headline.acquired"
+	var card: Dictionary = _ship(ctx, label, uid, headline)
+	if not card.is_empty():
+		card["_refresh_ship_uid"] = uid
+		card["_refresh_headline"] = headline
+		card["_refresh_gen"] = _generation
+	return card
 
 
 ## 俘获敌船：船图、船名、“耐久 N · 水手上限 N · 火炮 N”、“已编入舰队（第 N 艘）”。

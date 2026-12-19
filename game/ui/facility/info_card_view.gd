@@ -32,6 +32,7 @@ var _column: VBoxContainer
 var _dialogue_alpha: float = -1.0
 ## 这张卡是不是卷轴卡（_fit 按它定宽、贴上沿）。
 var _on_scroll: bool = false
+var _hints: HdKeyHints
 
 
 func _ready() -> void:
@@ -111,10 +112,22 @@ func _k() -> float:
 	return UiScale.factor / 1.5
 
 
+func owns_hints() -> bool:
+	return visible and not (is_instance_valid(host.facility_view) and host.facility_view.visible)
+
+
 func _rebuild() -> void:
 	if not visible or _spec == null:
 		return
 	var k: float = _k()
+	if _hints != null:
+		_hints.hide()
+	if owns_hints():
+		if _hints == null:
+			_hints = HdKeyHints.detail(host, _art)
+			add_child(_hints)
+		_hints.show()
+		_hints.fit(DisplayLayout.safe_rect(get_viewport_rect().size), k)
 	for child: Node in _column.get_children():
 		_column.remove_child(child)
 		child.queue_free()

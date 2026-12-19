@@ -10,6 +10,13 @@ var _row: int = 0
 var _again: bool = false
 var _selected: TextureRect
 var _areas: Array[Rect2] = []
+var _crew_sliders: Array[HdStepper] = []
+var _crew_percents: Array[Label] = []
+var _crew_counts: Array[Label] = []
+var _crew_ratios: Array[int] = []
+var _crew_drag_base: Array[int] = []
+var _crew_drag_row: int = -1
+var _crew_syncing: bool = false
 
 
 func _ready() -> void:
@@ -58,10 +65,20 @@ func _build() -> void:
 	var title: String = host.label(TextRef.ui("archive.ratio" if crew else "archive.rations"))
 	sheet.setup(host, Vector2(1220, 716), title, {&"keyboard": actions, &"controller": actions})
 	_areas.clear()
+	_crew_sliders.clear()
+	_crew_percents.clear()
+	_crew_counts.clear()
+	_crew_ratios.clear()
+	_crew_drag_base.clear()
+	_crew_drag_row = -1
+	_crew_syncing = false
 	_selected = sheet.badge("list.row.selected", Rect2())
 	_selected.stretch_mode = TextureRect.STRETCH_SCALE
 	if crew:
 		_ship()
+		for field: Dictionary in _spec.fields:
+			var initial: int = field.get("current", 0)
+			_crew_ratios.append(initial)
 	for i: int in _spec.fields.size():
 		if crew:
 			_crew(i, _spec.fields[i])
@@ -93,35 +110,102 @@ func _ship() -> void:
 
 
 func _crew(i: int, field: Dictionary) -> void:
-	var y: int = 130 + i * 143
-	_areas.append(Rect2(534, y - 10, 642, 108))
+	var has_slider: bool = field.has("ratio_set")
+	var y: int = (98 + i * 160) if has_slider else (130 + i * 143)
+	var area_h: float = 148.0 if has_slider else 108.0
+	var row_h: float = 64.0 if has_slider else 83.0
+	var btn_y: float = float(y + 4) if has_slider else float(y + 11)
+	var btn_h: float = 56.0 if has_slider else 61.0
+	_areas.append(Rect2(534, y - 6 if has_slider else y - 10, 642, area_h))
 	var icons: Array[String] = ["command.sail", "sail.delegate", "personnel.crew"]
-	sheet.badge("icon." + icons[i], Rect2(593, y + 17, 50, 50))
+	sheet.badge("icon." + icons[i], Rect2(593, y + (7 if has_slider else 17), 50, 50))
 	var label: TextRef = field["label"]
-	sheet.line(host.label(label), Rect2(652, y, 136, 83), 29, true).name = "DutyLabel%d" % i
+	sheet.line(host.label(label), Rect2(652, y, 136, row_h), 29, true).name = "DutyLabel%d" % i
 	var value: TextRef = field["value"]
+	var percent_label: Label = null
+	var count_label: Label = null
 	if value.args.size() == 2:
-		sheet.line(
+		percent_label = sheet.line(
 			"%s%%" % str(value.args[0]),
-			Rect2(866, y, 102, 83),
+			Rect2(866, y, 102, row_h),
 			32,
 			true,
 			HORIZONTAL_ALIGNMENT_CENTER
 		)
-		sheet.line(
+		percent_label.name = "DutyPercent%d" % i
+		count_label = sheet.line(
 			sheet.word("archive.people", [value.args[1]]),
-			Rect2(1046, y, 118, 83),
+			Rect2(1046, y, 118, row_h),
 			30,
 			true,
 			HORIZONTAL_ALIGNMENT_RIGHT
 		)
+		count_label.name = "DutyCount%d" % i
 	else:
-		var box: Rect2 = Rect2(868, y, 206, 83)
+		var box: Rect2 = Rect2(868, y, 206, row_h)
 		sheet.line(host.label(value), box, 28, true, HORIZONTAL_ALIGNMENT_CENTER).name = (
 			"DutyValue%d" % i
 		)
-	_step(i, field, false, Rect2(792, y + 11, 67, 61))
-	_step(i, field, true, Rect2(974 if value.args.size() == 2 else 1090, y + 11, 67, 61))
+	_crew_percents.append(percent_label)
+	_crew_counts.append(count_label)
+	_step(i, field, false, Rect2(792, btn_y, 67, btn_h))
+	_step(i, field, true, Rect2(974 if value.args.size() == 2 else 1090, btn_y, 67, btn_h))
+	if not has_slider:
+		_crew_sliders.append(null)
+		return
+	var base: int = field["ratio_set"]
+	var current: int = field.get("current", 0)
+	var stepper: HdStepper = HdStepper.make(sheet.art, sheet.k, 0, 100, current)
+	stepper.name = "RatioStepper_%d" % i
+	stepper.slider.scrollable = false
+	(stepper.get_child(0) as Control).hide()
+	sheet.put(stepper, Rect2(593, y + 76, 571, 48))
+	stepper.slider.custom_minimum_size = Vector2(571, 48) * sheet.k
+	stepper.slider.drag_started.connect(_begin_crew_drag.bind(i))
+	stepper.changed.connect(_preview_crew_drag.bind(i))
+	stepper.slider.drag_ended.connect(_commit_crew_drag.bind(i, base, current, stepper))
+	_crew_sliders.append(stepper)
+
+
+func _begin_crew_drag(index: int) -> void:
+	_crew_drag_row = index
+	_crew_drag_base = _crew_ratios.duplicate()
+	_focus(index)
+
+
+func _preview_crew_drag(amount: int, index: int) -> void:
+	if _crew_syncing or _crew_ratios.size() != 3:
+		return
+	var origin: Array[int] = _crew_drag_base if _crew_drag_row == index else _crew_ratios
+	var preview: Array[int] = CrewRules.preview_set_ratio(origin, index, amount)
+	_apply_crew_preview(preview)
+
+
+func _commit_crew_drag(
+	_moved: bool, index: int, base: int, original: int, stepper: HdStepper
+) -> void:
+	_crew_drag_row = -1
+	_crew_drag_base.clear()
+	if stepper.value != original:
+		_send(index, base + stepper.value)
+	else:
+		_apply_crew_preview(_crew_ratios)
+
+
+func _apply_crew_preview(ratios: Array[int]) -> void:
+	if ratios.size() != 3:
+		return
+	var crew_total: int = _spec.context.get("crew", 0)
+	var counts: Array[int] = CrewRules.split(crew_total, ratios[0], ratios[1])
+	_crew_syncing = true
+	for j: int in 3:
+		if j < _crew_sliders.size() and is_instance_valid(_crew_sliders[j]):
+			_crew_sliders[j].set_value(ratios[j])
+		if j < _crew_percents.size() and is_instance_valid(_crew_percents[j]):
+			_crew_percents[j].text = "%d%%" % ratios[j]
+		if j < _crew_counts.size() and is_instance_valid(_crew_counts[j]):
+			_crew_counts[j].text = sheet.word("archive.people", [counts[j]])
+	_crew_syncing = false
 
 
 func _rations(i: int, field: Dictionary) -> void:
@@ -195,7 +279,12 @@ func _focus(index: int) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not visible or not event is InputEventMouseMotion or not is_instance_valid(sheet):
+	if (
+		not visible
+		or _crew_drag_row >= 0
+		or not event is InputEventMouseMotion
+		or not is_instance_valid(sheet)
+	):
 		return
 	var point: Vector2 = (get_local_mouse_position() - sheet.origin) / sheet.k
 	for i: int in _areas.size():
@@ -204,6 +293,8 @@ func _input(event: InputEvent) -> void:
 
 
 func handle_input(event: InputEvent) -> bool:
+	if HdEditableNumber.digit_char(event) == "0":
+		return true
 	for key: StringName in [&"app_up", &"app_down", &"app_left", &"app_right"]:
 		if not GameInputActions.pressed(event, key, true):
 			continue

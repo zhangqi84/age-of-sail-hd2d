@@ -73,7 +73,6 @@ func test_million_warning_does_not_prevent_borrow_or_repay_clear() -> void:
 			{"expect": ASK + "borrow_ask", "choose": 900},
 			{"expect": SAY + "lent"},
 			{"expect": ASK + "repay_ask", "choose": 900},
-			{"expect": SHOW},
 			{"expect": SHOW}
 		]
 	)
@@ -103,7 +102,6 @@ func test_four_commits_draw_no_random_and_never_advance_calendar() -> void:
 		{"expect": ASK + "borrow_ask", "choose": 500},
 		{"expect": SAY + "lent"},
 		{"expect": ASK + "repay_ask", "choose": 500},
-		{"expect": SHOW},
 		{"expect": SHOW},
 	]
 	var ctx: FlowContext = context(answers)
@@ -226,3 +224,27 @@ func test_loan_interest_is_told_before_amount() -> void:
 	assert_eq(ids, [&"ui:bank.message", &"ui:facility.say.bank.lent"], "月息在问数额之前，放款后不重复")
 	assert_eq((ctx.ui._interaction as ScriptedInteraction).texts[0].args, [117])
 	assert_eq(ctx.state.player.money, 5500, "借款结算不变")
+
+
+## ACC-M06-BANK-C04
+func test_repay_interest_only_while_debt_remains() -> void:
+	var ctx: FlowContext = context(
+		[
+			{"expect": ASK + "repay_ask", "choose": 100},
+			{"expect": SHOW},
+			{"expect": SHOW},
+			{"expect": ASK + "repay_ask", "choose": 200},
+			{"expect": SHOW}
+		]
+	)
+	ctx.state.player.money = 500
+	ctx.state.player.bank_hundreds = -3
+	ctx.state.player.bank_remainder = 0
+	var log: ScriptedInteraction = ctx.ui._interaction as ScriptedInteraction
+	await EconomyCommands.run(ctx, &"bank", &"repay", 0)
+	assert_eq(log.texts.size(), 2)
+	assert_eq(log.texts[0].args, [120])
+	assert_eq(log.texts[1].args, [117])
+	await EconomyCommands.run(ctx, &"bank", &"repay", 0)
+	assert_eq(log.texts.size(), 3)
+	assert_eq(log.texts[2].args, [120])

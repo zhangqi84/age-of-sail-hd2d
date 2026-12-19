@@ -34,6 +34,18 @@ func _geometry(
 	return geometry
 
 
+## 单独构造缺少像素掩码的阶梯岸，继续验证旧地图和扩展地图的平滑算法。
+## 正式图块已有水角，按锁定规则不再参与模糊，见全港水线测试。
+func _stepped(id: int, smooth: bool = true, region: StringName = &"india") -> Hd2dCityGeometry:
+	var geometry: Hd2dCityGeometry = _geometry(id, smooth, region)
+	if geometry != null:
+		geometry.tiles = geometry.tiles.duplicate(true)
+		for row: Dictionary in geometry.tiles.values():
+			if row.get("category") == "shore":
+				row.erase("water_mask")
+	return geometry
+
+
 ## 每一细格行从西往东第一处水陆交界的列；相邻两行交界跳 FINE 格（一整格）以上算一级台阶，返回台阶行占比。
 func _step_share(fine: PackedByteArray, width: int, height: int) -> float:
 	var columns: Array[int] = []
@@ -51,10 +63,10 @@ func _step_share(fine: PackedByteArray, width: int, height: int) -> float:
 
 func test_india_coast_has_no_cell_steps() -> void:
 	for id: int in INDIA:
-		var geometry: Hd2dCityGeometry = _geometry(id)
+		var geometry: Hd2dCityGeometry = _stepped(id)
 		if geometry == null:
 			return
-		var plain: Hd2dCityGeometry = _geometry(id, false)
+		var plain: Hd2dCityGeometry = _stepped(id, false)
 		assert_gt(Hd2dCityHarbor.smooth_radius(geometry), 0, "港 %d 开岸线平滑" % id)
 		assert_eq(Hd2dCityHarbor.smooth_radius(plain), 0, "去掉配置时不平滑")
 		var width: int = geometry.map.width * Hd2dCityHarbor.FINE
@@ -69,10 +81,10 @@ func test_india_coast_has_no_cell_steps() -> void:
 ## 只改水、岸、地面平面格；船体、码头、盒体格的细格与不平滑时一致。
 func test_smoothing_keeps_other_cells() -> void:
 	for id: int in INDIA:
-		var geometry: Hd2dCityGeometry = _geometry(id)
+		var geometry: Hd2dCityGeometry = _stepped(id)
 		if geometry == null:
 			return
-		var plain: Hd2dCityGeometry = _geometry(id, false)
+		var plain: Hd2dCityGeometry = _stepped(id, false)
 		var smooth: PackedByteArray = Hd2dCityHarbor.fine_cells(geometry)
 		var original: PackedByteArray = Hd2dCityHarbor.fine_cells(plain)
 		var map: CityMapDef = geometry.map
@@ -98,7 +110,7 @@ func test_smoothing_keeps_other_cells() -> void:
 ## 挨岸水格平滑后露出的一角铺陆地邻格的地面材质，不是水的占位色。
 func test_exposed_bank_has_ground() -> void:
 	for id: int in [85, 92]:
-		var geometry: Hd2dCityGeometry = _geometry(id)
+		var geometry: Hd2dCityGeometry = _stepped(id)
 		if geometry == null:
 			return
 		var root: Node3D = geometry.build()
@@ -315,7 +327,7 @@ func test_walkable_cells_keep_ground_under_feet() -> void:
 
 ## 伊斯兰按用户 2026-11-20 选的“整条平滑成斜线”：铺石岸也平滑（水面会长上石材格）、不换逐格浪花，只开格心不露水。
 func test_islamic_uses_india_profile_with_feet_guard() -> void:
-	var geometry: Hd2dCityGeometry = _geometry(73, true, &"islamic")
+	var geometry: Hd2dCityGeometry = _stepped(73, true, &"islamic")
 	if geometry == null:
 		return
 	var tuning: Dictionary = Hd2dCityHarbor.smooth_tuning(geometry)
@@ -323,14 +335,14 @@ func test_islamic_uses_india_profile_with_feet_guard() -> void:
 	assert_false(Hd2dSceneDesc.flag(tuning, "guard_props", true), "伊斯兰铺石岸也平滑")
 	assert_true(Hd2dSceneDesc.flag(tuning, "keep_feet", false), "伊斯兰保留格心不露水")
 	# 对照：同港按北欧那样不让水面长上道具、石材、站不上去的格，伊斯兰的平滑改动应更多（铺石岸也平滑）。
-	var guarded: Hd2dCityGeometry = _geometry(73, true, &"islamic")
+	var guarded: Hd2dCityGeometry = _stepped(73, true, &"islamic")
 	var rules: Dictionary = guarded.prop_rules.duplicate(true)
 	var smooth_rule: Dictionary = rules["coast_smooth"]
 	var tunings: Dictionary = smooth_rule["tuning"]
 	var islamic: Dictionary = tunings["islamic"]
 	islamic["guard_props"] = true
 	guarded.prop_rules = rules
-	var plain: Hd2dCityGeometry = _geometry(73, false, &"islamic")
+	var plain: Hd2dCityGeometry = _stepped(73, false, &"islamic")
 	var original: PackedByteArray = Hd2dCityHarbor.fine_cells(plain)
 	var changed: int = 0
 	var changed_guarded: int = 0

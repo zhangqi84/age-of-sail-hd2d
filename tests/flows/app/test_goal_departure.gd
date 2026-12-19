@@ -132,3 +132,19 @@ func _set_flags(game: GameState, names: Array) -> void:
 	var vars: StoryVars = StoryVars.new(game.story, "personal")
 	for name: String in names:
 		vars.set_flag(name, true)
+
+
+func test_otto_scout_stop_count_is_pinned_and_read_only() -> void:
+	var game: GameState = _state(2, 29, "0.1")
+	game.world.current_port_id = -1
+	assert_true(StoryGoal.is_pinned(game))
+	game.story.personal_phase = 2 << 8
+	game.world.current_port_id = 1
+	for used: bool in [false, true]:
+		StoryVars.new(game.story, "personal").set_flag("flag_10", used)
+		var before: Dictionary = game.to_dict()
+		assert_true(StoryGoal.is_pinned(game))
+		assert_eq(StoryGoal.current(game).args, [0 if used else 1])
+		assert_eq(game.to_dict(), before)
+	game.story.personal_phase = 3 << 8
+	assert_false(StoryGoal.is_pinned(game))

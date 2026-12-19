@@ -12,6 +12,8 @@ signal chunk_ready(chunk: Hd2dSeaChunk)
 const CHUNK_DIR: String = "hd2d/sea/chunks"
 ## 船长（格）：2×2 占地。
 const SHIP_LENGTH: float = 2.0
+var spray := preload("ocean/spray.gd").new()
+var shoal := preload("ocean/shoal.gd").new()
 var terrain: Hd2dSeaTerrain
 var surface: Hd2dSeaSurface
 var placeholder: Hd2dSeaPlaceholderTerrain
@@ -19,6 +21,34 @@ var tier: int = Hd2dStage.TIER_HIGH
 var ship_center: Vector2 = Vector2.INF
 var _desc: Dictionary = {}
 var _meters: float = 1.0
+
+
+func _init() -> void:
+	shoal.name = "Shoal"
+	add_child(shoal)
+	add_child(spray)
+
+
+func reset_ambient() -> void:
+	spray.hide()
+	shoal.reset()
+	if surface != null:
+		surface.reset_trail()
+
+
+func animate_water(delta: float, center: Vector2, direction: Vector2, night: float) -> void:
+	if surface != null:
+		if terrain != null and tier != Hd2dSeaQuality.LOW and not shoal.is_warmed(true):
+			_warm_ambient(center)
+		spray.step(surface, center)
+		shoal.advance(delta, center, direction, surface, night)
+
+
+func _warm_ambient(center: Vector2) -> void:
+	if terrain == null or tier == Hd2dSeaQuality.LOW:
+		return
+	spray.ensure_mesh()
+	shoal.prepare_models(center, spray.mesh, spray.material)
 
 
 func configure(desc: Dictionary, meters: float) -> void:
@@ -58,6 +88,8 @@ func build(root: String, world: WorldService, cell: Vector2i) -> void:
 		add_child(surface)
 		surface.bind_terrain(terrain)
 		surface.set_tier(tier)
+		if tier != Hd2dSeaQuality.LOW:
+			_warm_ambient(center)
 	else:
 		Diagnostics.warn(&"view.hd2d_sea_chunks_missing", {"root": root, "placeholder": true})
 		placeholder = Hd2dSeaPlaceholderTerrain.new()
@@ -82,6 +114,8 @@ func follow(cell: Vector2i, center: Vector2, heading: Vector2) -> void:
 	if terrain != null:
 		terrain.set_focus_point(center)
 		terrain.set_heading(heading)
+		if tier != Hd2dSeaQuality.LOW and not shoal.is_warmed(true):
+			_warm_ambient(center)
 	elif placeholder != null:
 		placeholder.set_focus(cell)
 		placeholder.set_heading(heading)
@@ -93,18 +127,34 @@ func set_view_half_width(half_width: float) -> void:
 		terrain.view_half_width = half_width
 
 
-## 旗舰的航迹与船首浪（正式海面）；速度为 0–1。ship_center 记最近一次给的位置（格），用例核对船首浪跟画面船位。
-func set_ship(center: Vector2, heading: Vector2, speed01: float) -> void:
+## 旗舰航迹、船首浪与随浪起伏使用的船长（格）：有船模取模型船长，无船模按场景描述表换算。
+static func ship_length(ship: Hd2dSeaShip, ships_desc: Dictionary) -> float:
+	if ship == null:
+		return SHIP_LENGTH
+	if ship.model != null and ship.length_cells > 0.0:
+		return ship.length_cells
+	if ship.ship_type >= 0 and not ships_desc.is_empty():
+		return Hd2dSeaShip.length_for(ships_desc, ship.ship_type)
+	return SHIP_LENGTH
+
+
+## 旗舰的航迹与船首浪（正式海面）；速度为 0–1，length_cells 为旗舰船长（格，缺省按 SHIP_LENGTH）。
+## ship_center 记最近一次给的位置（格），用例核对船首浪跟画面船位。
+func set_ship(
+	center: Vector2, heading: Vector2, speed01: float, length_cells: float = SHIP_LENGTH
+) -> void:
 	ship_center = center
 	if surface != null:
-		surface.set_ship(center, heading, SHIP_LENGTH, speed01)
+		var length: float = length_cells if length_cells > 0.0 else SHIP_LENGTH
+		surface.set_ship(center, heading, length, speed01)
 
 
 ## 船随浪起伏：(浮起高度, 纵摇, 横摇)；占位海面无浪，恒为零。
-func ship_pose(center: Vector2, heading: Vector2) -> Vector3:
+func ship_pose(center: Vector2, heading: Vector2, length_cells: float = SHIP_LENGTH) -> Vector3:
 	if surface == null:
 		return Vector3.ZERO
-	return surface.ship_pose(center, heading, SHIP_LENGTH)
+	var length: float = length_cells if length_cells > 0.0 else SHIP_LENGTH
+	return surface.ship_pose(center, heading, length)
 
 
 func set_weather(kind: StringName, wind_direction: int, wind_speed: int) -> void:
@@ -119,6 +169,8 @@ func set_tier(value: int) -> void:
 	if terrain != null:
 		terrain.set_tier(tier)
 		surface.set_tier(tier)
+		if tier != Hd2dSeaQuality.LOW and not shoal.is_warmed(true):
+			_warm_ambient(ship_center if ship_center.is_finite() else Vector2.ZERO)
 	elif placeholder != null:
 		placeholder.set_tier(tier)
 

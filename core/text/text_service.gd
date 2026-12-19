@@ -101,6 +101,17 @@ func _load_directory(directory: String, ui: bool, prefix: String = "") -> void:
 			_packages[code][identifier] = entry
 
 
+## 只挂接通过包清单校验的文本。扩展包的键以包名为前缀。
+func add_pack_texts(catalogs: Dictionary) -> void:
+	for locale_code: String in catalogs:
+		if not _packages.has(locale_code):
+			continue
+		var entries: Dictionary = _packages[locale_code]
+		var catalog: Dictionary = catalogs[locale_code]
+		for key: String in catalog:
+			entries[key] = {"text": catalog[key], "controls": []}
+
+
 func available_locales() -> Array[StringName]:
 	var result: Array[StringName] = []
 	for code: String in _packages:

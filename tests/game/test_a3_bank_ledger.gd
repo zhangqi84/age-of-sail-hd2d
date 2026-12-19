@@ -283,3 +283,51 @@ func test_amount_hints_and_keyboard_step() -> void:
 	assert_eq(FacilityChrome.hints(plain), {}, "别处数量框照旧不给提示条")
 	plain.cancel()
 	await _until_answer()
+
+
+func test_keyboard_live_preview_and_maximum() -> void:
+	var ctx: FlowContext = _context()
+	_debt(ctx, 5000, 0)
+	var host: GameUi = await _host(Vector2i(1280, 720), ctx)
+	HdNumberInput.result_text = func(v: int) -> String: return str(v)
+	HdNumberInput.total_text = func(v: int) -> String: return str(2 * v)
+	_ask(host, 401)
+	await wait_process_frames(4)
+	host._number.get_line_edit().release_focus()
+	var zero: InputEventKey = InputEventKey.new()
+	zero.keycode = KEY_0
+	zero.unicode = 48
+	zero.pressed = true
+	get_viewport().push_input(zero)
+	await wait_process_frames(2)
+	assert_true(host.active, "数字 0 不触发取消")
+	var edit: LineEdit = host._number.get_line_edit()
+	edit.text = "123"
+	edit.text_changed.emit(edit.text)
+	var slider: HSlider = host._list.find_children("*", "HSlider", true, false)[0]
+	assert_eq(roundi(slider.value), 123)
+	assert_eq((host._list.get_node(^"Total") as Label).text, "246")
+	assert_eq((host._list.get_node(^"Result") as Label).text, "123")
+	# RCW-0285：失焦后左右键仍可步进，编辑态左右键只移动插入点。
+	edit.release_focus()
+	var expected: Array[int] = [122, 123, 133, 123, 401, 0]
+	for code: Key in [KEY_LEFT, KEY_RIGHT, KEY_PAGEUP, KEY_PAGEDOWN, KEY_END, KEY_HOME]:
+		var key: InputEventKey = InputEventKey.new()
+		key.keycode = code
+		key.pressed = true
+		get_viewport().push_input(key)
+		var amount: int = expected.pop_front()
+		assert_eq(roundi(host._number.value), amount)
+	assert_eq(host._number.value, 0.0)
+	await wait_process_frames(3)
+	assert_true(await RealInput.click_control(get_tree(), edit))
+	await wait_process_frames(2)
+	await RealInput.type_digits(host._number, "402")
+	assert_eq(edit.text, "402")
+	assert_true((host._list.get_node(^"OverMax") as Label).visible)
+	await RealInput.press(self, host._list.find_child("Maximum", true, false) as Button)
+	assert_false((host._list.get_node(^"OverMax") as Label).visible)
+	assert_false(host._number.has_meta(&"dirty_text"))
+	assert_eq(host._number.value, 401.0)
+	host.cancel()
+	await _until_answer()

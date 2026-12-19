@@ -74,3 +74,18 @@ static func hovered(tree: SceneTree, viewport: Viewport, at: Vector2) -> Control
 ## 滚轮一格（up 为真向上）。
 static func wheel(tree: SceneTree, viewport: Viewport, at: Vector2, up: bool) -> void:
 	await click(tree, viewport, at, MOUSE_BUTTON_WHEEL_UP if up else MOUSE_BUTTON_WHEEL_DOWN)
+
+
+## 在已显示的数字框中全选后键入，逐键等待 SpinBox 的延迟回填。
+static func type_digits(box: SpinBox, digits: String) -> void:
+	NameText.focus(box.get_line_edit(), true)
+	for digit: String in digits:
+		var code: int = digit.unicode_at(0)
+		for pressed: bool in [true, false]:
+			var event: InputEventKey = InputEventKey.new()
+			event.keycode = code as Key
+			event.physical_keycode = code as Key
+			event.unicode = code if pressed else 0
+			event.pressed = pressed
+			box.get_viewport().push_input(event)
+			await box.get_tree().process_frame

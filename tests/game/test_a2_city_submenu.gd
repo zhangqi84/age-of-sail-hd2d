@@ -87,7 +87,7 @@ func test_hud_sets_and_clears_port_title() -> void:
 	var hud: GameHud = GameHud.new()
 	add_child_autofree(hud)
 	hud.set_skin(Theme.new(), ArtResolver.new())
-	hud.set_labels(["情报", "人事", "指令", "行动"] as Array[String], false, "菜单")
+	hud.set_labels(["情报", "人事", "舰队", "指令", "随身物", "系统"] as Array[String], false, "菜单")
 	hud.set_phase(GameFlow.Phase.PORT)
 	hud.set_menu_open(true)
 	await wait_process_frames(1)
@@ -265,7 +265,7 @@ func _city_hud() -> GameHud:
 	var hud: GameHud = GameHud.new()
 	add_child_autofree(hud)
 	hud.set_skin(Theme.new(), ArtResolver.new())
-	hud.set_labels(["情报", "人事", "指令", "随身物", "系统"] as Array[String], true, "菜单")
+	hud.set_labels(["情报", "人事", "舰队", "指令", "随身物", "系统"] as Array[String], true, "菜单")
 	hud.set_phase(GameFlow.Phase.PORT)
 	# 与组合根同一接法（GameUiCoordinator.configure）。
 	hud.city_menu.busy = func() -> bool: return host.active

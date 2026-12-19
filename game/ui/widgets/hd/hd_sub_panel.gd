@@ -19,6 +19,7 @@ const ROW_STATES: Array[StringName] = [
 const ROOTS: Array[StringName] = [
 	&"fleet.information",
 	&"city.sidebar.menu27",
+	&"city.sidebar.fleet",
 	&"city.sidebar.menu28",
 	&"city.sidebar.functions",
 	&"city.sidebar.options",

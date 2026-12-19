@@ -65,3 +65,19 @@ static func focus(edit: LineEdit, select: bool = false) -> void:
 	edit.edit()
 	if select:
 		edit.select_all()
+
+
+## 菜单快捷键前跳过的事件：指针/触屏，以及可编辑输入框有焦点时的数字键（避免“0”等误触取消）。
+static func skip_menu_key(viewport: Viewport, event: InputEvent) -> bool:
+	if event is InputEventMouse or event is InputEventScreenTouch or event is InputEventScreenDrag:
+		return true
+	if viewport == null or not event is InputEventKey:
+		return false
+	var owner: Control = viewport.gui_get_focus_owner()
+	if not (owner is LineEdit and (owner as LineEdit).editable):
+		return false
+	var key: InputEventKey = event as InputEventKey
+	for code: Key in [key.keycode, key.physical_keycode]:
+		if (code >= KEY_0 and code <= KEY_9) or (code >= KEY_KP_0 and code <= KEY_KP_9):
+			return true
+	return false

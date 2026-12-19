@@ -57,7 +57,12 @@ func test_four_tabs_and_pages_hold_their_rows() -> void:
 	assert_eq(panel.page, 3, "Q 从第一页往回翻到最后一页")
 	assert_eq(
 		_visible_rows(panel),
-		["preferences.desc.city_default_run", "preferences.desc.bindings", "preferences.desc.help"]
+		[
+			"preferences.desc.city_default_run",
+			"preferences.desc.sea_steering",
+			"preferences.desc.bindings",
+			"preferences.desc.help"
+		]
 	)
 	await RealInput.press(self, panel._tabs[2])
 	assert_eq(panel.page, 2, "点页签直接切换")
@@ -204,3 +209,21 @@ func test_tabs_center_clickable_at_150_scale_when_list_overflows() -> void:
 		await wait_process_frames(2)
 	get_window().size = saved_size
 	UiScale.configure(1.0, 100, Vector2(saved_size))
+
+
+func test_steering_changes_on_controls_page_and_restores_classic() -> void:
+	var panel: PreferencesPanel = _open()
+	panel._show_page(3)
+	await wait_process_frames(2)
+	var row: Button = panel.find_child("SeaSteering", true, false) as Button
+	assert_not_null(row)
+	if row == null:
+		return
+	assert_string_contains(row.text, "经典八向")
+	await RealInput.press(self, row.get_node(^"SettingsRow/Value/Next") as Button)
+	assert_string_contains(row.text, "自由转舵")
+	var enabled: bool = panel.values["sea_steering"]
+	assert_true(enabled)
+	panel._restore_answered(true)
+	enabled = panel.values["sea_steering"]
+	assert_false(enabled)

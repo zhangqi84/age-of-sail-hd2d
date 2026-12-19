@@ -50,9 +50,11 @@ func choose(view: Hd2dBattleView, menu: MenuSpec) -> Choice:
 		view.overlay.label(TextRef.ui("battle.items.unusable")) if any_disabled else "",
 		view.overlay.label(TextRef.ui("common.back"))
 	)
+	BattleFraming.apply(view)
 	view._push_hud()
 	var row: int = await panel.picked
 	panel.close()
+	BattleFraming.apply(view)
 	view._push_hud()
 	if row < 0 or row >= groups.size():
 		return Choice.cancel()

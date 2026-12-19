@@ -24,6 +24,9 @@ func content(ctx: FlowContext, label: Callable, type: StringName, data: Dictiona
 	var icons: Array[StringName] = []
 	match type:
 		&"economy.supplied":
+			# 从出航入口返回后，检查卡已写明本次花费，避免居中成交卡遮住新天数。
+			if data.get("on_checklist", false):
+				return {}
 			line = label.call(TextRef.ui("notice.supplied"))
 			icons = [&"ui:hd2d.icon.verb.supply"]
 		&"shipyard.repaired":

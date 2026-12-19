@@ -715,6 +715,16 @@ const GOALS: Dictionary[int, Array] = {
 static var goals: Dictionary[int, Array] = GOALS
 
 
+## 奥托侦察期间常驻；按实际命中的表项判断，包含出航首日预告。
+static func is_pinned(state: GameState) -> bool:
+	return (
+		state != null
+		and state.player != null
+		and state.player.hero_id == 2
+		and _entry(state).get("phase") == "0.2"
+	)
+
+
 ## 当前主角此刻的剧情下一站文案；没有时返回 null。
 static func current(state: GameState) -> TextRef:
 	var entry: Dictionary = _entry(state)
@@ -724,12 +734,18 @@ static func current(state: GameState) -> TextRef:
 	if entry.has("name_port"):
 		var named: int = entry["name_port"]
 		args.append(_port_name(state, named))
+	if state.player.hero_id == 2 and entry.get("phase") == "0.2":
+		args.append(0 if StoryVars.new(state.story, "personal").flag("flag_10") else 1)
 	var extra: Array = entry.get("args", [])
 	args.append_array(extra)
 	var key: String = entry["text"]
 	var floor_value: int = entry.get("fame", 0)
 	if entry.has("fame") and _kind(entry) == &"adventure" and _chart_hint(state, floor_value):
 		key = "fame_chart"
+	# UX-011：any_port 对应原版普通港 town_context（任意设施）；已靠普通港时改为提示进城内设施，避免误导再次出港。
+	if key == "any_port" and state.world.current_port_id >= 0:
+		if NationDomain.port(state, state.world.current_port_id) != null:
+			key = "any_facility"
 	return TextRef.ui("goal.story.%s" % key, args)
 
 

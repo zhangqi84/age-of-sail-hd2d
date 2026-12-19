@@ -554,6 +554,11 @@ func is_menu_waiting() -> bool:
 	return overlay != null and overlay.waiting
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if _active and board != null and board == Hd2dOverlayViewport.top_shown():
+		board.consume_pointer(event)
+
+
 func set_input_paused(value: bool) -> void:
 	overlay.paused = value
 	if hud != null:
@@ -737,7 +742,12 @@ func _apply_light() -> void:
 		elif not naval and services.city != null and services.calendar != null:
 			var city: CityService = services.city
 			key = Hd2dLightPreset.key_for(city.get_palette_selection(services.calendar.get_clock()))
-	board.stage.apply_light(Hd2dLightPreset.from_desc(desc_reader.lights(), key))
+	var scene: Dictionary = desc_reader.scene(&"duel")
+	var presets: Dictionary = BattleLook.merged_presets(
+		desc_reader.lights(), Hd2dSceneDesc.section(scene, "light_overrides")
+	)
+	board.stage.apply_light(Hd2dLightPreset.from_desc(presets, key))
+	_tint_backdrop()
 
 
 ## 剧情直接单挑在港内时借当前港口的城市侧视取景，其余（接舷单挑、新手引导、不在港内、城市搭不出来）用甲板。
@@ -774,6 +784,23 @@ func _set_stage(next: Node3D) -> void:
 		deck.ashore = next.name != &"DuelDeck"
 	board.stage.world.add_child(next)
 	board.stage.world.move_child(next, 0)
+	_tint_backdrop()
+
+
+## UX-045：甲板远景不受光，换舞台、换光照时按夜色单独调暗。人物和兵器由舞台光照提亮。
+func _tint_backdrop() -> void:
+	if stage_root == null or stage_root.name != &"DuelDeck":
+		return
+	var light: Hd2dLightPreset = board.stage.light
+	var night: bool = light.key == &"night"
+	for part: String in ["Sky", "Sea"]:
+		var mesh: MeshInstance3D = stage_root.get_node(part)
+		var surface: StandardMaterial3D = mesh.material_override
+		surface.albedo_color = light.ambient_color if night else Color.WHITE
+	var ship: Sprite3D = stage_root.get_node_or_null("FarShip")
+	if ship != null:
+		var base: Color = ship.get_meta(&"day_tint")
+		ship.modulate = base * light.sprite_tint if night else base
 
 
 ## 甲板读招：出牌界面问出什么；先按当前距离走到位。

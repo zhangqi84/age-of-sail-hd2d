@@ -10,11 +10,15 @@ var _marks: Array[int] = []
 
 func after_each() -> void:
 	Hd2dTaskWait.limit_ms = Hd2dTaskWait.LIMIT_MS
-	for frame: int in 300:
-		if Hd2dTaskWait.late_count() == 0:
-			break
-		await wait_process_frames(1)
+	await _wait_late_reaped()
 	assert_eq(Hd2dTaskWait.late_count(), 0, "超时放手的任务都回收了")
+
+
+## 后台模拟任务用 OS.delay_msec 按墙钟睡眠；快机器无头帧率不封顶，按墙钟上限逐帧等待回收。
+func _wait_late_reaped(timeout_ms: int = 5000) -> void:
+	var deadline: int = Time.get_ticks_msec() + timeout_ms
+	while Hd2dTaskWait.late_count() > 0 and Time.get_ticks_msec() < deadline:
+		await wait_process_frames(1)
 
 
 static func _slow_node(info: Dictionary, lock: Mutex, sleep_ms: int) -> void:
@@ -53,10 +57,7 @@ func test_join_gives_up_after_limit_and_reaps_later() -> void:
 	assert_eq(Hd2dTaskWait.timeouts, timeouts + 1)
 	assert_eq(Hd2dTaskWait.late_count(), 1, "任务进待回收清单")
 	assert_eq(_marks, [] as Array[int], "任务没结束前不做善后")
-	for frame: int in 300:
-		if Hd2dTaskWait.late_count() == 0:
-			break
-		await wait_process_frames(1)
+	await _wait_late_reaped()
 	assert_eq(_marks, [2] as Array[int], "任务结束后在主线程补做善后")
 
 
@@ -92,10 +93,7 @@ func test_leaving_sea_with_stuck_chunk_task_does_not_hang() -> void:
 	assert_lt(Time.get_ticks_msec() - started, 500, "到上限就放手")
 	assert_push_error("HD2D_TASK_WAIT_TIMEOUT")
 	terrain.free()
-	for frame: int in 300:
-		if Hd2dTaskWait.late_count() == 0:
-			break
-		await wait_process_frames(1)
+	await _wait_late_reaped()
 	assert_eq(Hd2dTaskWait.late_count(), 0, "任务结束后回收")
 	var late: Node = info["node"]
 	assert_null(late, "晚到的节点也释放了")
@@ -121,9 +119,6 @@ func test_stuck_tree_task_keeps_its_chunk_until_done() -> void:
 	assert_null(chunk.get_parent(), "区块从地形上摘下来")
 	terrain.free()
 	assert_true(is_instance_valid(chunk), "地形释放时任务还没结束，区块还在")
-	for frame: int in 300:
-		if Hd2dTaskWait.late_count() == 0:
-			break
-		await wait_process_frames(1)
+	await _wait_late_reaped()
 	assert_false(is_instance_valid(chunk), "任务结束后区块释放")
 	assert_no_new_orphans()

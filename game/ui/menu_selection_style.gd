@@ -63,18 +63,37 @@ func _draw_arrow(canvas: RID, area: Rect2) -> void:
 	if triangle_fill.a <= 0.0:
 		arrow.draw_rect(canvas, area, false)
 		return
-	# 默认尖朝左，指向选中条；triangle_outward 时尖朝右。
-	var tip: float = area.end.x if triangle_outward else area.position.x
-	var base: float = area.position.x if triangle_outward else area.end.x
-	var points: PackedVector2Array = [
-		Vector2(tip, area.get_center().y),
-		Vector2(base, area.position.y),
-		Vector2(base, area.end.y),
-	]
-	RenderingServer.canvas_item_add_polygon(canvas, points, [triangle_fill])
-	if triangle_edge.a > 0.0:
-		var outline: PackedVector2Array = points.duplicate()
-		outline.append(points[0])
-		RenderingServer.canvas_item_add_polyline(
-			canvas, outline, [triangle_edge], maxf(1.0, UiScale.px(1)), true
-		)
+	draw_beveled_triangle(canvas, area, triangle_outward, triangle_fill, triangle_edge)
+
+
+## 点选实心高亮立体三角（用户 2026-12-15 反馈 #3a）：投影＋上亮下暗双斜面＋高光棱线＋高对比深描边。
+## outward 为真时尖朝右，否则尖朝左。
+static func draw_beveled_triangle(
+	canvas: RID, area: Rect2, outward: bool, fill: Color, edge: Color = Color.TRANSPARENT
+) -> void:
+	if area.size.x <= 0.5 or area.size.y <= 0.5 or fill.a <= 0.0:
+		return
+	var tip_x: float = area.end.x if outward else area.position.x
+	var base_x: float = area.position.x if outward else area.end.x
+	var cy: float = area.get_center().y
+	var tip: Vector2 = Vector2(tip_x, cy)
+	var top_base: Vector2 = Vector2(base_x, area.position.y)
+	var bottom_base: Vector2 = Vector2(base_x, area.end.y)
+	var mid_base: Vector2 = Vector2(base_x, cy)
+	var drop: Vector2 = Vector2(maxf(1.0, area.size.x * 0.09), maxf(1.5, area.size.y * 0.08))
+	var shadow: PackedVector2Array = [tip + drop, top_base + drop, bottom_base + drop]
+	RenderingServer.canvas_item_add_polygon(canvas, shadow, [Color(0.14, 0.07, 0.02, 0.56)])
+	var upper: PackedVector2Array = [top_base, tip, mid_base]
+	var lower: PackedVector2Array = [mid_base, tip, bottom_base]
+	RenderingServer.canvas_item_add_polygon(canvas, upper, [fill.lightened(0.32)])
+	RenderingServer.canvas_item_add_polygon(canvas, lower, [fill.darkened(0.16)])
+	var specular: Color = Color(1.0, 0.98, 0.84, 0.88)
+	var sheen_w: float = maxf(1.0, minf(2.5, area.size.x * 0.1))
+	RenderingServer.canvas_item_add_polyline(
+		canvas, PackedVector2Array([top_base, tip]), [specular], sheen_w, true
+	)
+	var outline_color: Color = edge.darkened(0.35) if edge.a > 0.0 else Color("5a3210")
+	var outline: PackedVector2Array = [tip, top_base, bottom_base, tip]
+	RenderingServer.canvas_item_add_polyline(
+		canvas, outline, [outline_color], maxf(1.5, UiScale.px(1.5)), true
+	)

@@ -159,3 +159,30 @@ func test_legacy_nation_events_load_from_matching_initial_record_only() -> void:
 			row["event_port_ids"] = [256, 0, 0, 0, 0, 0, 0]
 	backend.files["slot_01"] = JSON.stringify(document).to_utf8_buffer()
 	assert_ne(store.load("slot_01").error, OK)
+
+
+## #1904：精细航向只在本步，旧档仍以八向和原有的格内分数恢复。
+func test_legacy_sea_save_keeps_position_and_heading_after_course_upgrade() -> void:
+	var state: GameState = GameState.from_dict(SyntheticData.state_dict())
+	var fleet: Fleet = state.player_fleet()
+	fleet.heading = 7
+	fleet.fraction_x = 17
+	fleet.fraction_y = 59
+	var old: Dictionary = SaveData.capture(state, 109, &"suspend", &"sea").to_dict()
+	old["rules_version"] = "1"
+	old["state"]["meta"]["rules_version"] = "1"
+	var backend: MemorySaveBackend = MemorySaveBackend.new()
+	backend.files["suspend"] = JSON.stringify(old).to_utf8_buffer()
+	var store: SaveStore = SaveStore.new(backend)
+	var result: SaveLoadResult = store.load("suspend")
+	assert_eq(result.error, OK)
+	if result.error != OK:
+		return
+	var restored: Fleet = result.state.player_fleet()
+	assert_eq(restored.heading, 7)
+	assert_eq(Vector2i(restored.fraction_x, restored.fraction_y), Vector2i(17, 59))
+	assert_eq(result.state.meta.rules_version, "2")
+	var saved: SaveData = SaveData.capture(result.state, 110, &"suspend", &"sea")
+	assert_eq(saved.rules_version, "2")
+	assert_eq(store.save("suspend", saved), OK)
+	assert_eq(store.load("suspend").state.to_dict(), result.state.to_dict())

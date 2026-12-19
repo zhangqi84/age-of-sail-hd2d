@@ -1,7 +1,7 @@
 {
   "spec": "docs/art/hd2d-sea.md §4.2、§4.4、§4.7",
   "format": "marker：海上点选光标与目的地标记（平放贴地，横排 2 帧闪烁，frame_w 为单帧宽）；water：海面法线、浪花、岸线泡沫，供城市港内水面与海战复用。海上视图的地表、植被、海面法线来自 chunks/（区块文件格式第 1 版），不在本清单；ships：25 种船型的 3D 船模（glTF 二进制，船头朝 +X、船长 1 个模型单位，材质名 flag 的面为素白旗帜，运行时按国别色着色；length_m 为设计船长，视图按 sea.json 的 ships 段换算成格）。ships/ 带 .gdignore，不经编辑器导入，运行时由 ArtResolver.resolve_model 读字节生成；world：全世界地貌权重场（1080×540，1 像素 = 2 格，东西向首尾相接；biome_w0–2 的 RGBA 依次为 sea.json biome_light.keys 各档案的权重 0–255），海上光照按船位插值用；port：港口挂牌徽标（glTF 二进制，约 1.06 格见方、高 0.1，自带贴图；港口层挂到区块节点上，夜间配暖色点光）。port/ 带 .gdignore；village：海上村庄标记（茅草屋群三种构图，每种 ground/house/glow 三层，用法见 village/village.json）",
-  "source": "art_source/hd2d/sea/s1/sea（S1，用户 2026-10-19 验收）；船模 art_source/hd2d/sea/models/build_ships.py（用户 2026-10-20 改为 3D 船模，第 6 轮定稿）；地貌权重 art_source/hd2d/sea/world/biome_w（全球推广）；港口挂牌 art_source/hd2d/sea/s1/sea/models/port_plaque.glb（港口 logo 木板，用户已定）",
+  "source": "art_source/hd2d/sea/s1/sea（S1，用户 2026-10-19 验收）；船模 art_source/hd2d/sea/models/build_ships.py（原有 25 种船型按 #1897 更新，船体、船楼和帆装见 ship_models.py、ship_refit.py）；地貌权重 art_source/hd2d/sea/world/biome_w（全球推广）；港口挂牌 art_source/hd2d/sea/s1/sea/models/port_plaque.glb（港口 logo 木板，用户已定）",
   "path_basis": "manifest_directory",
   "assets": {
     "marker_cursor": {
@@ -56,175 +56,175 @@
     "ship_00": {
       "id": "original:ship_type:0:model",
       "file": "ships/ship_00.glb",
-      "sha256": "a1f445d5b06e5b4c3dbd9de58dc7a5c70f37010d47a1f045f63f5e7c6470c966",
+      "sha256": "cd78bbfc80c631472dace196c645afb77f4423a7756731da28efd90a3b6e875c",
       "length_m": 10,
       "name": "轻木帆船"
     },
     "ship_01": {
       "id": "original:ship_type:1:model",
       "file": "ships/ship_01.glb",
-      "sha256": "85a7294716fe34708af0698176843b1e739c25679dbfd05405d662e671cfc2d6",
+      "sha256": "24da087d2f6602121172e16bf505228b3a9e57e4e83d21bde8a4b93c056441c7",
       "length_m": 15,
       "name": "单桅帆船"
     },
     "ship_02": {
       "id": "original:ship_type:2:model",
       "file": "ships/ship_02.glb",
-      "sha256": "9830e70271ebb66a1f133b0091c11e7853e3b06990489621ce142505ffe95931",
+      "sha256": "9663fc01b9fdb8ff06613a4b91856cdc658691ba2160b1bea3ae25ef05db98e2",
       "length_m": 14,
       "name": "单桅三角帆船"
     },
     "ship_03": {
       "id": "original:ship_type:3:model",
       "file": "ships/ship_03.glb",
-      "sha256": "1ca16d575aef94298aa68eff99ee16a7c410c85839833add3ad901a9d1e32dbc",
+      "sha256": "2d4e9a644c131a9dd8338b9c322408439474198fe7705cb95ff56730e0fd41ce",
       "length_m": 26,
       "name": "多桅帆船"
     },
     "ship_04": {
       "id": "original:ship_type:4:model",
       "file": "ships/ship_04.glb",
-      "sha256": "bc08723236e6707112390ec57a448268206343e639d50ce4b2e3ddf743990455",
+      "sha256": "ec1b84982e9dcd4fa19a23aebb0e5adfbf14aa49f61f9c9bc636f9066843bbaf",
       "length_m": 16,
       "name": "三角帆船"
     },
     "ship_05": {
       "id": "original:ship_type:5:model",
       "file": "ships/ship_05.glb",
-      "sha256": "26ceeb8aafba0c3f9e676edea71ec142c5af47bc8da799e6bfc4df5b5acbe275",
+      "sha256": "a0eecbf365df380c32d2618e59c43dc7cb247ea7888bb9ca90d794873565c512",
       "length_m": 20,
       "name": "多桅三角帆船"
     },
     "ship_06": {
       "id": "original:ship_type:6:model",
       "file": "ships/ship_06.glb",
-      "sha256": "01a05e1b055bd1818073f079a48f3b1aec884fde5249103f661996b59528c5aa",
+      "sha256": "a1b8c5671221630d59fdff04866f689c3bc7035fe666ccfa642d682773ae8c45",
       "length_m": 22,
       "name": "多桅横帆船"
     },
     "ship_07": {
       "id": "original:ship_type:7:model",
       "file": "ships/ship_07.glb",
-      "sha256": "c8e22bdd2ea085781876d031a0199208bdfaf45de4442780cddbf518066cd44d",
+      "sha256": "4b0e2111d4ae841cdf24ea1051dbe53b6ec79f4af8930a35461892607ce33abb",
       "length_m": 20,
       "name": "多桅小型帆船"
     },
     "ship_08": {
       "id": "original:ship_type:8:model",
       "file": "ships/ship_08.glb",
-      "sha256": "bda37672359962d23bfdc2f07b9821f786d8453d714b395459cbce7b1f978507",
+      "sha256": "31707525e7ab8978e0f2bf15b52b0dbc9a0b59d9fbd635d81838cc0bde7db0f8",
       "length_m": 26,
       "name": "中型帆船"
     },
     "ship_09": {
       "id": "original:ship_type:9:model",
       "file": "ships/ship_09.glb",
-      "sha256": "cc931ecb29c5d907f751fd45e627f6d218c311edce484a87c8b37494e19f0664",
+      "sha256": "f06752987d0ddcda329b28c965dea06cf055456ea0956183a971135132d992e7",
       "length_m": 30.0,
       "name": "武装帆船"
     },
     "ship_10": {
       "id": "original:ship_type:10:model",
       "file": "ships/ship_10.glb",
-      "sha256": "4d46d31fdfea0e7111577ecfa504e4f2596970222b9aaaccf73bcbfbd67a08e3",
+      "sha256": "fdaa9707c1f3d8bb57f34b08600848eb772b2745366f6b0466649568a2df481f",
       "length_m": 38,
       "name": "西班牙大帆船"
     },
     "ship_11": {
       "id": "original:ship_type:11:model",
       "file": "ships/ship_11.glb",
-      "sha256": "7b92d0dc11c1f353779f2098ae29e56695064861a7c0828a5c80947bd184c61f",
+      "sha256": "59bbdf41f9388d7fb55321a31f0ac0c7f01f18a30e0a3635cb4a7e7def8dafe0",
       "length_m": 32,
       "name": "三桅帆船"
     },
     "ship_12": {
       "id": "original:ship_type:12:model",
       "file": "ships/ship_12.glb",
-      "sha256": "7af7d78ca2657cb4cf11157415310ef3235e932ee9daf7bf1dfed8e2916363d6",
+      "sha256": "2ee2c59277b815edd7312a976b1993005891fc03c6668b75f1eb7063ac4cf90f",
       "length_m": 18,
       "name": "轻型帆船"
     },
     "ship_13": {
       "id": "original:ship_type:13:model",
       "file": "ships/ship_13.glb",
-      "sha256": "8543bea4283013f550ef9544b7c7b703ffbb531439c364451a29811c7aff1302",
+      "sha256": "35ad291271edff7af2e8ebdd3c8530b8bdc29472374a0ddedb2c96df4dde4626",
       "length_m": 18,
       "name": "单桅快船"
     },
     "ship_14": {
       "id": "original:ship_type:14:model",
       "file": "ships/ship_14.glb",
-      "sha256": "cbe81f35aef9834cc850fbf3a77a6f25caa7c2c8824abbc6c786b56efbf7acf3",
+      "sha256": "685a529956f0c315a67eb78194846faa825c103b78e541ab8f0820398cd896ec",
       "length_m": 40,
       "name": "武装快船"
     },
     "ship_15": {
       "id": "original:ship_type:15:model",
       "file": "ships/ship_15.glb",
-      "sha256": "053e3a10a2cdeb113ee4dfe721cc52ef76c9678377197325774c24b2fd7292b7",
+      "sha256": "fa7841ca92a636891e30bd45510bce1f2c0fc02f6faab7a41b3d537339b8763e",
       "length_m": 45,
       "name": "三桅大型帆船"
     },
     "ship_16": {
       "id": "original:ship_type:16:model",
       "file": "ships/ship_16.glb",
-      "sha256": "d17e8cf825ad07683f064c7727d9fa39d7ba2961d1ea9f137e7dd4a455f810d6",
+      "sha256": "3e2b57499070c1abb1a9952f03d42597977d71cbba412a2e432b1ad458159be4",
       "length_m": 50,
       "name": "大型轮船"
     },
     "ship_17": {
       "id": "original:ship_type:17:model",
       "file": "ships/ship_17.glb",
-      "sha256": "2d1e600f313831c1b2392d4cab275c1011979dfbf372909eb5f4db0b98cf2baa",
+      "sha256": "adb47aa39276eff36a23965d754847ef818290458c9f422bd4c00fe664a59bb7",
       "length_m": 30,
       "name": "中国式帆船"
     },
     "ship_18": {
       "id": "original:ship_type:18:model",
       "file": "ships/ship_18.glb",
-      "sha256": "617b6261762e751665fcb55a9d1ba4aba667db282592dc73d38a97a006651dab",
+      "sha256": "fe1b37f2627c3b8201d04ee968d1ba2377a7c779055357930f9d506749b41cc3",
       "length_m": 12,
       "name": "轻型三角帆船"
     },
     "ship_19": {
       "id": "original:ship_type:19:model",
       "file": "ships/ship_19.glb",
-      "sha256": "8dbe6af448944373d2eaf51372bce7769cea2711b00b5735f610f5db070735d7",
+      "sha256": "d0497f6a6534927dc07307c394307c6c9ad909af8f8408f958771073dbc7a634",
       "length_m": 30,
       "name": "佛兰德帆船"
     },
     "ship_20": {
       "id": "original:ship_type:20:model",
       "file": "ships/ship_20.glb",
-      "sha256": "0dabea673ff8f614846739d389822969b7d14da71de506b52364ea8713b2221f",
+      "sha256": "78e8e22df40fe68f8afbc66c56481c33afba49ded60e32b6a2f25a1173313065",
       "length_m": 46,
       "name": "威尼斯炮舰"
     },
     "ship_21": {
       "id": "original:ship_type:21:model",
       "file": "ships/ship_21.glb",
-      "sha256": "1ef8b055c003a6d61485a31b6fb26d7a171780b7b596d2ce80c8bed20a441246",
+      "sha256": "7b12275b33375e373e61eae6e2e33f10fb32e89aadcf50d0a3f5f207c0220f0e",
       "length_m": 32,
       "name": "混合式快船"
     },
     "ship_22": {
       "id": "original:ship_type:22:model",
       "file": "ships/ship_22.glb",
-      "sha256": "3118b6fa155055eba66fe03c88b2f04d0b174cc2d384add5a2d71fd6d6559570",
+      "sha256": "a783f584ed5bd0b5c80dbce34c9bb1e06efaffaeb84b37b5db86a0e9c83a0a81",
       "length_m": 40,
       "name": "铁甲船"
     },
     "ship_23": {
       "id": "original:ship_type:23:model",
       "file": "ships/ship_23.glb",
-      "sha256": "67db7c8eb8a4c08f5d005c2bf70045691621b749ee453b752c02bbda5e6e078e",
+      "sha256": "dabe5cac7c2dc32eb531676b175d9f4c41ea8e334df922510fac9d84b8622ad5",
       "length_m": 32,
       "name": "安宅船"
     },
     "ship_24": {
       "id": "original:ship_type:24:model",
       "file": "ships/ship_24.glb",
-      "sha256": "c5b2f27bf92c24c127aba79cb9e083c113313b9f4e132a697bc743c2897d6678",
+      "sha256": "794da24bee3f83f0d33d94c2c919497d3018fcb5602c3d683e449acd3e3e867c",
       "length_m": 22,
       "name": "关船"
     },
@@ -340,6 +340,13 @@
         508
       ],
       "sha256": "e2f61642d13b8bf92ccba5bdfdbb101180ff7b835bd7f87e25cf91633a727835"
+    },
+    "baochuan": {
+      "file": "ships/baochuan.glb",
+      "id": "original:ship_type:1000:model",
+      "sha256": "2da0a4fa99b287ffebed0286109e232ca91278892dc15819918bab0b8ae35356",
+      "length_m": 50,
+      "name": "大明郑和宝船"
     }
   }
 }

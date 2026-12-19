@@ -31,21 +31,25 @@ static func _undo_story(box: GameTextBox) -> void:
 
 
 ## 剧情版式接管文字框布局；返回是否接管。其他版式先撤掉本版式留下的覆盖。
+static func clear_story(box: GameTextBox) -> void:
+	_restore_ink(box)
+	var face_frame: Node = box.portrait.get_node_or_null(^"Frame")
+	if face_frame != null:
+		(face_frame as CanvasItem).hide()
+	if box._panel.has_meta(&"hd_story"):
+		box._panel.remove_meta(&"hd_story")
+		box._panel.remove_theme_stylebox_override(&"panel")
+		box.portrait.hide()
+		_undo_story(box)
+	_nameplate(box).hide()
+
+
 static func fit(box: GameTextBox) -> bool:
 	var story: bool = String(box.layout).begins_with("story_")
-	var plate: Label = _nameplate(box)
 	if not story:
-		_restore_ink(box)
-		var face_frame: Node = box.portrait.get_node_or_null(^"Frame")
-		if face_frame != null:
-			(face_frame as CanvasItem).hide()
-		if box._panel.has_meta(&"hd_story"):
-			box._panel.remove_meta(&"hd_story")
-			box._panel.remove_theme_stylebox_override(&"panel")
-			box.portrait.hide()
-			_undo_story(box)
-		plate.hide()
+		clear_story(box)
 		return false
+	var plate: Label = _nameplate(box)
 	var k: float = UiScale.factor / 1.5
 	var viewport: Vector2 = box.get_viewport().get_visible_rect().size
 	var safe: Rect2 = DisplayLayout.safe_rect(viewport)

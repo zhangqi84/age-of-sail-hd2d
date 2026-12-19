@@ -107,3 +107,34 @@ func test_code_six_disbands_only_admiral_preserving_entities_and_one_r42() -> vo
 	assert_same(session.state.person(admiral.id), admiral)
 	assert_eq(session.ctx.rng.main.trace().size(), 1)
 	assert_eq(session.ctx.rng.main.trace()[0].bound, 42)
+
+
+## ACC-M10-RESULT-C25
+func test_classic_prize_combines_gold_and_item_only_after_successful_transfer() -> void:
+	var text: TextService = TextService.load_from("res://content/text")
+	text.add_pack_texts({"zh_Hans": {"fixture:brooch": "白银胸花"}})
+	for item: int in [68, -1, 99999]:
+		var expected: String = "ui:combat.loot.reward" if item == 68 else CombatText.IDS[560]
+		var ui: ScriptedInteraction = ScriptedInteraction.new(
+			[{"expect": "show_text:" + expected}], fail_test
+		)
+		var session: BattleSession = CombatFixture.session([], fail_test, ui)
+		var side: BattleSide = DiplomacyFlow.opponent(session)
+		side.units[0].durability = 0
+		var fleet: Fleet = session.state.fleet(side.fleet_uid)
+		fleet.money_hundreds = 2
+		fleet.item_ids.assign([item])
+		session.state.party.item_ids.assign([-1])
+		session.ctx.data.rows_for_test(&"items")[68]["name_text_id"] = "fixture:brooch"
+		await LootFlow.run(session)
+		assert_eq(ui.texts.size(), 1)
+		assert_eq(session.state.party.item_ids[0], 68 if item == 68 else -1)
+		if ui.texts.size() == 1:
+			var ref: TextRef = ui.texts[0]
+			var money: int = ref.args[0]
+			assert_eq(money, 300)
+			if item == 68:
+				assert_eq(text.plain(ref), "缴获金币 300 枚和白银胸花。")
+				assert_false(text.plain(ref).contains("68"))
+			else:
+				assert_eq(ref.args.size(), 1, "没有入袋的道具不播报")

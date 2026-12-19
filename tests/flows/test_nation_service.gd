@@ -272,3 +272,22 @@ func test_rejected_support_transfer_keeps_owner_event_port_and_no_event() -> voi
 	assert_eq(location.nation_id, 1)
 	assert_eq(left.event_port_ids, before)
 	assert_eq(ctx.events.history().size(), 0)
+
+
+func test_daily_accepts_independent_port_order() -> void:
+	var a: FlowContext = context()
+	var b: FlowContext = context()
+	for ctx: FlowContext in [a, b]:
+		for row: PortState in ctx.state.ports:
+			row.order_days = posmod(row.id, 5) + 1
+	b.state.ports.reverse()
+	b.state.port_locations.push_front(b.state.port_locations.pop_back())
+	for ctx: FlowContext in [a, b]:
+		assert_eq(
+			NationCalendarFlow.daily(ctx, ctx.services.world as WorldService).kind,
+			FlowResult.Kind.OK
+		)
+	b.state.ports.reverse()
+	b.state.port_locations.push_back(b.state.port_locations.pop_front())
+	assert_eq(a.state.to_dict(), b.state.to_dict())
+	assert_eq(a.rng.main.seed_state, b.rng.main.seed_state)

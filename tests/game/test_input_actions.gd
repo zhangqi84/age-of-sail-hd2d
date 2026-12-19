@@ -24,6 +24,8 @@ const KEYBOARD: Dictionary = {
 	&"app_destination": [KEY_5, KEY_KP_5],
 	&"app_stop": [KEY_S],
 	&"app_run": [KEY_SHIFT],
+	&"app_harbor_map": [KEY_M],
+	&"app_fleet": [KEY_F],
 	&"app_info": [KEY_SLASH, KEY_KP_DIVIDE, KEY_F1],
 	&"app_preferences": [KEY_F12],
 	&"app_fullscreen": [KEY_F11],
@@ -167,6 +169,7 @@ func test_f5_to_f10_are_not_bound() -> void:
 func test_travel_function_keys_equal_sidebar_symbols() -> void:
 	assert_eq(TravelInput.event_action(key_event(KEY_F1)), &"info")
 	assert_eq(TravelInput.event_action(key_event(KEY_F2)), &"organization")
+	assert_eq(TravelInput.event_action(key_event(KEY_F)), &"fleet")
 	# A2②：第四个直达键交 fourth，港内 HD 开随身物、其余开行动或航海（TravelInput.action_pressed）。
 	assert_eq(TravelInput.event_action(key_event(KEY_F4)), &"fourth")
 	# 侧栏2的别名与 + 同为MENU28（#326）。

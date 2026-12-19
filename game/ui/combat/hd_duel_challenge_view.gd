@@ -239,6 +239,13 @@ func _rebuild() -> void:
 		ALARM if _spec.kind == DuelChallengeCard.CHALLENGED else ParchmentSkin.INK
 	)
 	_line(host.label(_spec.headline), head_color, 50, true)
+	if _spec.kind == DuelChallengeCard.ASK and _spec.own_crew >= 0:
+		var counts: TextRef = TextRef.ui(
+			"combat.duel_challenge.crew", [_spec.own_crew, _spec.enemy_crew]
+		)
+		_line(host.label(counts), ALARM if _spec.crew_hint != null else ParchmentSkin.INK, 32)
+		if _spec.crew_hint != null:
+			_line(host.label(_spec.crew_hint), ALARM, 24)
 	for index: int in _spec.lines.size():
 		# 说明卡最后一行是“点击继续”，照教学羊皮纸卡的小字棕色（这张纸底色深，压暗一档看得清）。
 		var more: bool = _spec.kind == DuelChallengeCard.BLOCKED and index == _spec.lines.size() - 1

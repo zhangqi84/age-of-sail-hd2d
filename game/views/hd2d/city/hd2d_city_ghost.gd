@@ -6,12 +6,11 @@ class_name Hd2dCityGhost
 extends RefCounted
 
 const SHADER: Shader = preload("res://game/views/hd2d/common/hd2d_occluder_ghost.gdshader")
-## 整栋淡出到底时的不透明度与主角周围圆心处的不透明度。用户 2026-11-12 看对照选定 d 版观感；d 版房子误叠了两层
-## 45%／12% 的幽灵（1 − 0.55² ≈ 0.70，1 − 0.88² ≈ 0.23），修掉重复挂之后单层取等效值，画面不变、少画一遍。
+## 整栋保持 70%，UX-044 圆心降到 15%，减轻多层檐面叠色。
 const ALPHA: float = 0.70
 ## 幽灵子节点名。
 const GHOST_NAME: String = "Ghost"
-const CORE: float = 0.23
+const CORE: float = 0.15
 
 
 ## 给 node（不透明材质 material）挂幽灵子节点；同一材质的幽灵材质在 cache 里共用。node 是网格或合批的

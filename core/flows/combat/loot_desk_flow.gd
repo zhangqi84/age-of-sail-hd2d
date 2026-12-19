@@ -7,10 +7,15 @@ extends RefCounted
 
 
 static func run(
-	session: BattleSession, money: int, candidates: Array[BattleUnit], pool: ShipCargoPool
+	session: BattleSession,
+	money: int,
+	candidates: Array[BattleUnit],
+	pool: ShipCargoPool,
+	prize: TextRef = null
 ) -> void:
 	var desk: LootDeskSpec = LootDeskSpec.start()
 	desk.money = money
+	desk.prize = prize
 	var before: Dictionary[int, ShipCargoPool] = _snapshot(session)
 	var remaining: Array[BattleUnit] = candidates.duplicate()
 	refresh(session, desk, remaining, pool)
@@ -77,6 +82,7 @@ static func run(
 		if line.amount != 0:
 			desk.discarded.append(line)
 	desk.loaded = _loaded(session, before)
+	desk.capture_notes = session.capture_notes
 	await session.ctx.ui.choose(desk)
 
 

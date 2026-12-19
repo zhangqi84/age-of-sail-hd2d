@@ -10,6 +10,7 @@ const SEA_ACTIONS: Array[StringName] = [
 	&"menu",
 	&"info",
 	&"organization",
+	&"fleet",
 	&"command",
 	&"port_call",
 	&"landing",
@@ -130,6 +131,26 @@ static func release_pick(view: Hd2dSeaView, point: Vector2) -> void:
 	view._select_pointer_cell(
 		Hd2dSeaFleetPick.cell(view, point), Hd2dSeaFleetPick.fleet_at(view, point)
 	)
+
+
+## 只在海面允许选格时处理拖动与松手。
+static func handle_pick(view: Hd2dSeaView, event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		var mouse: InputEventMouseMotion = event
+		if mouse.button_mask & MOUSE_BUTTON_MASK_LEFT:
+			view._hover_pointer_cell(view.pick_cell(mouse.position))
+	elif event is InputEventMouseButton:
+		var button: InputEventMouseButton = event
+		if GameInputActions.pressed(button, &"app_cancel"):
+			view._map_cancel()
+		elif button.button_index == MOUSE_BUTTON_LEFT and not button.pressed:
+			release_pick(view, button.position)
+	elif event is InputEventScreenDrag:
+		view._hover_pointer_cell(view.pick_cell((event as InputEventScreenDrag).position))
+	elif event is InputEventScreenTouch:
+		var touch: InputEventScreenTouch = event
+		if not touch.pressed:
+			release_pick(view, touch.position)
 
 
 ## 画面点优先按港名牌、其次按可见村落屋群、最后按海面射线折算到世界格。
@@ -346,3 +367,62 @@ static func current_destination(view: Hd2dSeaView) -> Vector2i:
 		if fleet != null:
 			return Vector2i(fleet.target_x, fleet.target_y)
 	return Hd2dSeaView.NO_DESTINATION
+
+
+## 海上指令列开合：开列清方向、转向目标、移动队列并立停自由手动弧；收列重设无输入计时，不追补开列时长。
+static func on_menu_toggled(view: Hd2dSeaView, opened: bool) -> void:
+	view._pace.pause_gap()
+	if opened:
+		var cut_arc: bool = (
+			view._active
+			and view._tween != null
+			and view._tween.is_running()
+			and view._pick == null
+			and view.controls != null
+			and Hd2dSeaArc.active(view)
+		)
+		view.stop_path(true)
+		if cut_arc:
+			view._pace.cut(view.player.position, view._tween_goal)
+			view._cancel_animation()
+	if not (
+		view._active
+		and view.controls != null
+		and view.controls.is_waiting()
+		and not view.controls.paused
+	):
+		return
+	var auto: bool = (
+		not opened
+		and view.session != null
+		and view.session.ctx != null
+		and view.session.ctx.state.voyage.auto_navigation
+	)
+	view._arm_idle(maxf(0.0 if auto else view.idle_seconds(), Hd2dSeaView.PAUSED_RECHECK_SECONDS))
+
+
+## 补间中途收到换向、点海面、下锚（TravelInput.interrupted）：截断这一步，船停在当前显示位置，request_input
+## 当帧交出命令。按住同一航向不截断（照原版每 tick 取一次）；下锚中按方向起锚照样截断。
+static func interrupt(action: StringName, value: int, view: Hd2dSeaView) -> void:
+	if (
+		not view._active
+		or view._tween == null
+		or not view._tween.is_running()
+		or view._pick != null
+	):
+		return
+	if view.controls.steering.enabled:
+		if action == &"move" and view.controls.steering.redirect(view.controls.sea_goal(value)):
+			return
+		if action == &"destination":
+			view.controls.release_held(true, true)
+	var anchored: bool = view.session != null and view.session.ctx.state.voyage.anchored
+	if action == &"move" and value == view._heading and not anchored:
+		# 同向轻按也应接管自动导航，不能在抬键时丢失这次指令。
+		if (
+			not view.controls.steering.enabled
+			or not (view.seam.active() or view.session.ctx.state.voyage.auto_navigation)
+		):
+			return
+	view._pace.cut(view.player.position, view._tween_goal)
+	view._cancel_animation()

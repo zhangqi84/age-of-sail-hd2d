@@ -210,7 +210,7 @@ func handle_input(event: InputEvent) -> bool:
 	return confirm
 
 
-## PgDn（RB）放大、PgUp（LB）缩小（以光标为中心），Tab（Start）自动取景。
+## PgDn（RB）放大、PgUp（LB）缩小（以光标为中心），Tab（Start）自动取景，M 关闭。
 func _view_keys(event: InputEvent) -> bool:
 	var factor: float = 0.0
 	if GameInputActions.pressed(event, &"app_page_down", true):
@@ -219,6 +219,9 @@ func _view_keys(event: InputEvent) -> bool:
 		factor = 1.0 / SeaChartCamera.STEP
 	elif GameInputActions.pressed(event, &"app_menu"):
 		fit()
+		return true
+	elif GameInputActions.pressed(event, &"app_harbor_map"):
+		_go_back()
 		return true
 	if factor > 0.0:
 		zoom_by(factor, true)

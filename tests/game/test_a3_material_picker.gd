@@ -90,6 +90,13 @@ func test_keys_move_and_compare_with_first() -> void:
 	assert_eq(answer.size(), 1)
 	var choice: Choice = answer[0]
 	assert_eq(choice.value, 3, "交回材质号")
+	var spec: MaterialPickSpec = view.spec()
+	spec.initial_focus = choice.value
+	var reopen: Callable = func() -> void: answer.append(await host.choose(spec))
+	reopen.call()
+	await wait_process_frames(3)
+	assert_eq(view.current(), 3, "拒绝报价后仍停在第四张材质卡")
+	assert_string_contains(view.compare_text(), "▲ 2,400")
 
 
 func test_down_from_last_row_reaches_buttons_and_back_cancels() -> void:
@@ -135,13 +142,19 @@ func test_rc420_back_click_survives_scale_announce() -> void:
 		assert_true(choice.cancelled)
 
 
-func test_hover_previews_material_and_enter_confirms() -> void:
+func test_hover_does_not_switch_material_and_click_locks() -> void:
 	var answer: Array = []
 	var view: MaterialPickerView = await _open(answer)
 	await RealInput.move(get_tree(), get_viewport(), view.cards()[2].get_global_rect().get_center())
-	assert_eq(view.current(), 2)
+	assert_eq(view.current(), 0, "悬停其他材料卡不切走当前锁定材料")
+	assert_true(answer.is_empty())
+	assert_true(await RealInput.click_control(get_tree(), view.cards()[2]))
+	await wait_process_frames(1)
+	assert_eq(view.current(), 2, "点击材料卡锁定并更新对比文案")
 	assert_false(view.compare_text().is_empty())
 	assert_true(answer.is_empty())
+	await RealInput.move(get_tree(), get_viewport(), view.cards()[0].get_global_rect().get_center())
+	assert_eq(view.current(), 2, "移向选定钮划过其他材料仍保持锁定")
 	await _key(KEY_ENTER)
 	var choice: Choice = answer[0]
 	assert_eq(choice.value, 2)

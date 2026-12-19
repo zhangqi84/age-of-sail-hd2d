@@ -52,11 +52,94 @@ func advance(delta: float, view: Hd2dCityView) -> bool:
 		reset_needed = _load(view)
 	if zones.is_empty():
 		return reset_needed
+	# 菜单、设置或弹窗暂停城内输入期间冻结区域过渡，恢复后再从原进度继续推进。
+	if view.controls != null and (view.controls.paused or view.controls.movement_blocked):
+		return reset_needed
 	var cell: Vector2 = Vector2(view.hero.position.x, view.hero.position.z) / view.cell_size
 	if not step(cell, delta):
 		return reset_needed
 	view.stage.set_distance(base_distance * factor, progress >= 1.0, tilt)
 	return true
+
+
+## 直接落到指定格所属区域的终态（进港首帧、读档落位对位，不做 0→1 漂移；纯逻辑，用例可直接调）。
+func snap(cell: Vector2) -> bool:
+	var next: int = _zone_at(cell)
+	var next_factor: float = zoom_of(next)
+	var next_lead: float = lead_of(next)
+	var next_tilt: float = tilt_of(next)
+	var changed: bool = (
+		active != next
+		or not is_equal_approx(factor, next_factor)
+		or not is_equal_approx(lead, next_lead)
+		or not is_equal_approx(tilt, next_tilt)
+	)
+	active = next
+	factor = next_factor
+	from_factor = factor
+	target_factor = factor
+	lead = next_lead
+	from_lead = lead
+	target_lead = lead
+	tilt = next_tilt
+	from_tilt = tilt
+	target_tilt = tilt
+	progress = 1.0
+	return changed
+
+
+## 立即把当前几何与主角位置对应的区域镜头落实到舞台（进城、读档落位、预热结束用，不受菜单暂停阻断）。
+func snap_view(view: Hd2dCityView) -> bool:
+	if (
+		view.stage == null
+		or view.geometry == null
+		or view.hero == null
+		or Hd2dCityPipelinePrewarm.is_active(view)
+	):
+		return false
+	if view.geometry != _geometry:
+		return _load(view)
+	if zones.is_empty() or view.cell_size <= 0.0:
+		return false
+	var before_factor: float = factor
+	var before_lead: float = lead
+	var before_tilt: float = tilt
+	var cell: Vector2 = Vector2(view.hero.position.x, view.hero.position.z) / view.cell_size
+	snap(cell)
+	var base: float = base_distance if base_distance > 0.0 else _canonical_distance(view)
+	var expected: float = base * factor
+	var distance_changed: bool = (
+		not is_equal_approx(before_factor, factor)
+		or not is_equal_approx(before_tilt, tilt)
+		or (view.stage.rig != null and not is_equal_approx(view.stage.rig.distance, expected))
+	)
+	if distance_changed and base > 0.0:
+		view.stage.set_distance(expected, true, tilt)
+	return distance_changed or not is_equal_approx(before_lead, lead)
+
+
+## 加载遮罩收起前兜底同步区域镜头，避免预热超时收尾时出现首帧错位。
+static func snap_if_city(view: Node) -> void:
+	if view is Hd2dCityView:
+		var city: Hd2dCityView = view as Hd2dCityView
+		if city.is_inside_tree() and city.zoom != null and city.zoom.snap_view(city):
+			city._refocus()
+
+
+## 城内读档恢复站位（city.resumed）：在首次引导弹窗出现前即同步主角、朝向与区域镜头。
+func sync_resumed(view: Hd2dCityView) -> void:
+	view.refresh()
+	if view.walk == null or view.hero == null:
+		return
+	view.walker.place(view.walk.position(), view.walk.fraction)
+	if view.continuous_walk:
+		view.hero.position = view.snap_point(view._shown_point())
+	else:
+		view.hero.position = view.feet_point(view.walk.position())
+	view._walk_key = ""
+	view.hero.play(Hd2dSpriteAnimator.IDLE, Hd2dSpriteAnimator.direction_name(view.walk.direction))
+	snap_view(view)
+	view._refocus()
 
 
 ## 按主角位置（格，可带小数）选目标倍数并推进过渡；倍数变了返回真（纯逻辑，用例直接调）。
@@ -72,7 +155,12 @@ func step(cell: Vector2, delta: float) -> bool:
 		target_lead = lead_of(active)
 		from_tilt = tilt
 		target_tilt = tilt_of(active)
-		progress = 0.0 if not is_equal_approx(from_factor, target_factor) else 1.0
+		var differs: bool = (
+			not is_equal_approx(from_factor, target_factor)
+			or not is_equal_approx(from_lead, target_lead)
+			or not is_equal_approx(from_tilt, target_tilt)
+		)
+		progress = 0.0 if differs else 1.0
 	if progress >= 1.0:
 		return false
 	progress = minf(1.0, progress + delta / maxf(0.01, seconds))
@@ -89,6 +177,10 @@ func pick(cell: Vector2) -> int:
 		var margin: float = Hd2dSceneDesc.number(zones[active], "margin", DEFAULT_MARGIN)
 		if area_of(active).grow(margin).has_point(cell):
 			return active
+	return _zone_at(cell)
+
+
+func _zone_at(cell: Vector2) -> int:
 	for index: int in zones.size():
 		if area_of(index).has_point(cell):
 			return index
@@ -128,7 +220,9 @@ func tilt_of(index: int) -> float:
 func lead_of(index: int) -> float:
 	if index < 0:
 		return 0.0
-	return clampf(Hd2dSceneDesc.number(zones[index], "lead", 0.0), 0.0, 8.0)
+	return clampf(
+		Hd2dSceneDesc.number(zones[index], "lead", 0.0), 0.0, minf(12.0, zoom_of(index) * 4.2)
+	)
 
 
 ## 读区域；倍数没回到 1 时先把镜头还原（换港）。
@@ -171,9 +265,9 @@ func _canonical_distance(view: Hd2dCityView) -> float:
 
 func _load(view: Hd2dCityView) -> bool:
 	var base: float = _canonical_distance(view)
-	var changed: bool = not is_equal_approx(factor, 1.0) or not is_zero_approx(lead)
-	if (not is_equal_approx(factor, 1.0) or not is_equal_approx(tilt, 1.0)) and base > 0.0:
-		view.stage.set_distance(base, true, 1.0)
+	var before_factor: float = factor
+	var before_lead: float = lead
+	var before_tilt: float = tilt
 	_geometry = view.geometry
 	var found: Array[Dictionary] = []
 	var raw: Variant = view.geometry.houses.spec.get("camera_zones", [])
@@ -183,7 +277,18 @@ func _load(view: Hd2dCityView) -> bool:
 			if item is Dictionary:
 				found.append(item)
 	configure(found, base)
-	return changed
+	if not zones.is_empty() and view.hero != null and view.cell_size > 0.0:
+		var cell: Vector2 = Vector2(view.hero.position.x, view.hero.position.z) / view.cell_size
+		snap(cell)
+	var expected: float = base * factor
+	var distance_changed: bool = (
+		not is_equal_approx(before_factor, factor)
+		or not is_equal_approx(before_tilt, tilt)
+		or (view.stage.rig != null and not is_equal_approx(view.stage.rig.distance, expected))
+	)
+	if distance_changed and base > 0.0:
+		view.stage.set_distance(expected, true, tilt)
+	return distance_changed or not is_equal_approx(before_lead, lead)
 
 
 func _seconds_of(index: int) -> float:

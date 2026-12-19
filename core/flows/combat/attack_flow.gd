@@ -41,6 +41,13 @@ static func run(
 		session.ctx.events.emit(
 			&"combat.boarded", {"attacker": unit.id(), "target": target.id(), "losses": losses}
 		)
+		# SUS-011：战报独立于动画裁剪，不增加对白等待，也不改变攻击者的清理规则。
+		if target.crew == 0 and session.battle.sides[target.side].is_player and session.owns():
+			var report: TextRef = TextRef.ui(
+				"combat.boarding.disabled", [InformationText.listed_ship_name(session.state, ship)]
+			)
+			session.battle.log.append(report)
+			session.ctx.events.emit(&"combat.log", {"text": report})
 		# 原版仅清目标，不能对本次归零的攻击者追加对称清理。
 		return await _finish(session, unit, target, false)
 	# 中文11A53/11B0C：发炮动画任一端可见时先发炮声，命中另判目标。

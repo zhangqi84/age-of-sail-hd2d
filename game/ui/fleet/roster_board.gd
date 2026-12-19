@@ -54,6 +54,10 @@ func present(menu: MenuSpec) -> bool:
 	_spec = menu as RosterPickSpec
 	_art = HdMenuLayout.art
 	_current = -1
+	for i: int in menu.options.size():
+		if menu.options[i].enabled and menu.options[i].value == menu.initial_focus:
+			_current = i
+			break
 	show()
 	_title_bar(true)
 	_rebuild()
@@ -158,9 +162,7 @@ func _rebuild() -> void:
 		_list_column(live, RIGHT, true, origin, k, -1)
 	if _spec.ask != null:
 		_ask_box(host.label(_spec.ask), origin, k, _columns_bottom())
-	var keep: int = _current
-	_current = -1
-	_focus(keep if keep >= 0 and keep < _rows.size() else _first_enabled())
+	_focus(_current if _current >= 0 and _current < _rows.size() else _first_enabled())
 	_show_hints(safe, k)
 
 

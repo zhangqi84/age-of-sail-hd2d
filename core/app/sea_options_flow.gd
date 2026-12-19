@@ -13,11 +13,12 @@ static func run(session: GameSession) -> FlowResult:
 static func _run(session: GameSession) -> FlowResult:
 	var ctx: FlowContext = session.ctx
 	var owner: GameState = ctx.state
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while ctx.state == owner:
 		var menu: MenuSpec = MenuSpec.make(&"app.sea_options")
 		for index: int in 4:
 			menu.options.append(MenuOption.make(index, TextRef.ui("sea_options.%d" % index)))
-		var answer: Choice = await ctx.ui.choose(menu)
+		var answer: Choice = await cursor.choose(ctx, menu)
 		if ctx.state != owner:
 			return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
 		if answer.cancelled or answer.value < 0 or answer.value > 3:

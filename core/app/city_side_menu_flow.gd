@@ -38,9 +38,12 @@ static func run(ctx: FlowContext, index: int) -> FlowResult:
 			await InfoMenuFlow.harbor_map(ctx)
 			return FlowResult.make()
 		7:
-			# A2 城市对账②：目标条写委托、目标不在本港时，点它直达情报“当前委托”（只读）。
-			await ctx.ui.show_text(CurrentTaskText.summary(ctx), CurrentTaskText.card(ctx))
+			# UX-027：目标条和情报共用当前目标卡。
+			await InfoMenuFlow.current_goal(ctx)
 			return FlowResult.make()
+		8:
+			# DEC-FLEET-MENU-SPLIT（用户 12-15 拍板 Q4-A）：独立“舰队”指令树。
+			return await FleetMenuFlow.run(ctx, &"city.sidebar.fleet")
 	return FlowResult.make(FlowResult.Kind.CANCELLED)
 
 
@@ -69,9 +72,10 @@ static func _commands(ctx: FlowContext) -> FlowResult:
 static func _options(ctx: FlowContext) -> FlowResult:
 	var owner: GameState = ctx.state
 	var enabled: Array[bool] = [false, false, false, false, true, true]
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while ctx.state == owner:
-		var answer: Choice = await ctx.ui.choose(
-			_menu(&"city.sidebar.options", OPTIONS_TEXT, enabled)
+		var answer: Choice = await cursor.choose(
+			ctx, _menu(&"city.sidebar.options", OPTIONS_TEXT, enabled)
 		)
 		if ctx.state != owner:
 			return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
@@ -116,9 +120,10 @@ static func _run_functions(ctx: FlowContext, session: GameSession) -> FlowResult
 	# DEC-CITY-SAVE 取代 6253067449 的港内禁存读；缺应用会话（隔离测试）时仍灰显。
 	var saving: bool = session != null
 	var enabled: Array[bool] = [true, saving, saving, true]
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while ctx.state == owner:
-		var answer: Choice = await ctx.ui.choose(
-			_menu(&"city.sidebar.functions", FUNCTIONS_TEXT, enabled)
+		var answer: Choice = await cursor.choose(
+			ctx, _menu(&"city.sidebar.functions", FUNCTIONS_TEXT, enabled)
 		)
 		if ctx.state != owner:
 			return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)

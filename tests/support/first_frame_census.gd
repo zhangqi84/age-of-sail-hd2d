@@ -20,10 +20,14 @@ const ANIMATED: Array[Dictionary] = [
 	},
 ]
 
-## 入场补间（控件元数据 entrance_tween 登记的、设计如此的入场动画）：时长上限、首帧缩放上限、像素容差。
+## 入场补间（控件元数据 entrance_tween 登记的、设计如此的入场动画）：时长上限、稳定余量、稳态保持窗、墙钟看门狗、首帧缩放上限、像素容差。
 ## 现有登记：CityMenu.unfold（A2 城市 05 定稿帧，主命令面板与命令钮原位自下向上展开 0.15 秒，#1824）。
 const ENTRANCE_META: StringName = &"entrance_tween"
 const ENTRANCE_MAX_SECONDS: float = 0.2
+const ENTRANCE_SETTLE_MARGIN: float = 0.05
+const ENTRANCE_HOLD_SECONDS: float = 0.05
+const ENTRANCE_TIME_EPSILON: float = 0.0001
+const ENTRANCE_WALL_LIMIT_MSEC: int = 2000
 const ENTRANCE_FIRST_MAX: float = 0.5
 const ENTRANCE_TOLERANCE: float = 0.5
 
@@ -82,11 +86,25 @@ static func attach(
 	# 挂上之前已经可见的控件不算新出现。
 	census._sample(true)
 	census.tree.process_frame.connect(census._on_frame)
-	# 走查器无头时几帧就点下一步；每个停顿点多等 SPAN+2 帧，面板活满 SPAN 帧才比得到。
+	# 走查器无头时几帧就点下一步；每个停顿点多等 SPAN+2 帧，面板活满 SPAN 帧才比得到；
+	# 有登记入场补间的控件在场时再按游戏时间等到补间放完，避免快机器无头 12 帧不足 0.15 秒被误判未稳定。
 	var scene: SceneTree = census.tree
 	UiWalker.default_wait = func(_walker: UiWalker) -> void:
 		for step: int in SPAN + 2:
 			await scene.process_frame
+		var extra: GameTimeBudget = GameTimeBudget.new(
+			ENTRANCE_MAX_SECONDS + ENTRANCE_SETTLE_MARGIN + ENTRANCE_HOLD_SECONDS + 0.05
+		)
+		var wall_deadline: int = Time.get_ticks_msec() + ENTRANCE_WALL_LIMIT_MSEC + 500
+		while (
+			census._has_pending_entrance()
+			and extra.left()
+			and Time.get_ticks_msec() < wall_deadline
+		):
+			await scene.process_frame
+			extra.spend(scene.root)
+		if census._has_pending_entrance() and Time.get_ticks_msec() >= wall_deadline:
+			census._timeout_pending_entrances()
 	return census
 
 
@@ -145,7 +163,7 @@ func _sample(baseline: bool) -> void:
 			if not record["done"]:
 				_short += 1
 				var rects: Array[Rect2] = record["rects"]
-				if rects.size() >= 2 and not _same(rects[0], rects[rects.size() - 1]):
+				if rects.size() >= 2 and not _all_same(rects):
 					_compare(record, rects, "存活 %d 帧即消失" % rects.size())
 			_live.erase(id)
 
@@ -155,7 +173,15 @@ func _track(control: Control, seen: Dictionary, baseline: bool) -> void:
 	seen[id] = true
 	var record: Dictionary = _live.get(id, {})
 	if record.is_empty():
-		record = {"born": frame, "rects": [] as Array[Rect2], "done": baseline}
+		record = {
+			"born": frame,
+			"wall_born": Time.get_ticks_msec(),
+			"rects": [] as Array[Rect2],
+			"times": [] as Array[float],
+			"done": baseline,
+			"elapsed": 0.0,
+			"timed_out": false,
+		}
 		if not baseline:
 			record["path"] = _path(control)
 			record["alpha"] = _alpha(control)
@@ -168,32 +194,91 @@ func _track(control: Control, seen: Dictionary, baseline: bool) -> void:
 	if record["done"]:
 		return
 	var rects: Array[Rect2] = record["rects"]
+	var times: Array[float] = record["times"]
+	if not rects.is_empty():
+		var elapsed: float = record["elapsed"]
+		record["elapsed"] = elapsed + tree.root.get_process_delta_time()
 	rects.append(control.get_global_rect())
-	if rects.size() > SPAN:
+	var current_elapsed: float = record["elapsed"]
+	times.append(current_elapsed)
+	if _track_done(record, rects.size(), Time.get_ticks_msec()):
 		record["done"] = true
 		_checked += 1
 		_compare(record, rects)
+
+
+static func _track_done(record: Dictionary, count: int, wall_now_msec: int = -1) -> bool:
+	if count <= SPAN:
+		return false
+	var entrance: Dictionary = record.get("entrance", {})
+	if entrance.is_empty():
+		return true
+	var seconds: float = entrance.get("seconds", INF)
+	if seconds <= 0.0 or seconds > ENTRANCE_MAX_SECONDS:
+		return true
+	var elapsed: float = record.get("elapsed", 0.0)
+	var finish_at: float = seconds + ENTRANCE_SETTLE_MARGIN + ENTRANCE_HOLD_SECONDS
+	if elapsed + ENTRANCE_TIME_EPSILON >= finish_at:
+		return true
+	var wall_born: int = record.get("wall_born", -1)
+	if (
+		wall_born >= 0
+		and wall_now_msec >= 0
+		and wall_now_msec - wall_born >= ENTRANCE_WALL_LIMIT_MSEC
+	):
+		record["timed_out"] = true
+		return true
+	return false
+
+
+func _has_pending_entrance() -> bool:
+	for record: Dictionary in _live.values():
+		if record["done"]:
+			continue
+		var entrance: Dictionary = record.get("entrance", {})
+		if not entrance.is_empty():
+			return true
+	return false
+
+
+func _timeout_pending_entrances() -> void:
+	for record: Dictionary in _live.values():
+		if record["done"]:
+			continue
+		var entrance: Dictionary = record.get("entrance", {})
+		if entrance.is_empty():
+			continue
+		record["timed_out"] = true
+		record["done"] = true
+		_checked += 1
+		var rects: Array[Rect2] = record["rects"]
+		if not rects.is_empty():
+			_compare(record, rects)
 
 
 func _compare(record: Dictionary, rects: Array[Rect2], note: String = "") -> void:
 	var end: int = rects.size() - 1
 	var first: Rect2 = rects[0]
 	var last: Rect2 = rects[end]
-	if _same(first, last):
+	var timed_out: bool = record.get("timed_out", false)
+	if not timed_out and _all_same(rects):
 		return
 	var stable: int = end
 	while stable > 0 and _same(rects[stable - 1], last):
 		stable -= 1
 	var settled: String = "第 %d 帧稳定" % stable
-	if not _same(rects[end - 1], last):
+	if timed_out:
+		settled = "入场补间墙钟超时未完成"
+	elif not _same(rects[end - 1], last):
 		settled = "%d 帧内未稳定" % end
 	if not note.is_empty():
 		settled = "%s，%s" % [note, settled]
-	var kind: String = "尺寸变" if not first.size.is_equal_approx(last.size) else "仅位移"
-	if _allowed(record, rects):
+	var kind: String = "尺寸变" if not _all_same_size(rects) else "仅位移"
+	if not timed_out and _allowed(record, rects):
 		return
 	var entrance: Dictionary = record.get("entrance", {})
-	if not entrance.is_empty() and entrance_ok(entrance, rects):
+	var times: Array[float] = record.get("times", [] as Array[float])
+	if not timed_out and not entrance.is_empty() and entrance_ok(entrance, rects, times):
 		return
 	var alpha: float = record["alpha"]
 	if verbose:
@@ -264,16 +349,28 @@ static func _allowed(record: Dictionary, rects: Array[Rect2]) -> bool:
 ##    该帧上沿与“轴线 −（轴线 − 终值上沿）× s”相差不超过 ENTRANCE_TOLERANCE 像素（即原位展开，不从别处升起、不越过轴线）；
 ## ④ s 逐帧不减；
 ## ⑤ 首帧 s 不超过 ENTRANCE_FIRST_MAX（0.5），防“先画半截再跳”；
-## ⑥ 在 SPAN 帧内到达终值（最后两帧相同）。
+## ⑥ 在登记时限（seconds + ENTRANCE_SETTLE_MARGIN，其中 0.05 秒余量覆盖 20–30 fps 下的单帧采样误差）
+##    内到达终值并在后续稳态保持窗（ENTRANCE_HOLD_SECONDS）内持续稳定：最后两帧相同；给出每帧时间戳时，
+##    达到时限后的每一帧都必须已稳定在终值，避免 30 fps 超期动画在第 12 帧前停住或高帧率慢速漂移被漏放。
 ## 首帧不要求正好等于起始值 0：探针在 process_frame 上采样，读到的已是补间走过一帧后的样子。
-static func entrance_ok(entrance: Dictionary, rects: Array[Rect2]) -> bool:
+static func entrance_ok(
+	entrance: Dictionary, rects: Array[Rect2], times: Array[float] = []
+) -> bool:
 	var seconds: float = entrance.get("seconds", INF)
 	var why: String = entrance.get("why", "")
 	var holder: Object = entrance.get("axis", null)
 	var axis_control: Control = holder as Control if is_instance_valid(holder) else null
-	if seconds > ENTRANCE_MAX_SECONDS or why.is_empty() or axis_control == null:
+	if seconds <= 0.0 or seconds > ENTRANCE_MAX_SECONDS or why.is_empty() or axis_control == null:
 		return false
-	return entrance_track_ok(rects, axis_control.get_global_rect().end.y)
+	if not entrance_track_ok(rects, axis_control.get_global_rect().end.y):
+		return false
+	if times.size() == rects.size():
+		var deadline: float = seconds + ENTRANCE_SETTLE_MARGIN
+		var last: Rect2 = rects[rects.size() - 1]
+		for index: int in rects.size():
+			if times[index] + ENTRANCE_TIME_EPSILON >= deadline and not _same(rects[index], last):
+				return false
+	return true
 
 
 ## 判据 ②～⑥（轴线纵坐标已知时）；反例用例直接用它校验真实轨迹。
@@ -308,6 +405,26 @@ static func _same(a: Rect2, b: Rect2) -> bool:
 		and absf(a.size.x - b.size.x) < EPSILON
 		and absf(a.size.y - b.size.y) < EPSILON
 	)
+
+
+static func _all_same(rects: Array[Rect2]) -> bool:
+	if rects.size() < 2:
+		return true
+	var first: Rect2 = rects[0]
+	for index: int in range(1, rects.size()):
+		if not _same(first, rects[index]):
+			return false
+	return true
+
+
+static func _all_same_size(rects: Array[Rect2]) -> bool:
+	if rects.size() < 2:
+		return true
+	var first: Vector2 = rects[0].size
+	for index: int in range(1, rects.size()):
+		if not first.is_equal_approx(rects[index].size):
+			return false
+	return true
 
 
 static func _fmt(rect: Rect2) -> String:

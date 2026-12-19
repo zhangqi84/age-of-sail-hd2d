@@ -6,7 +6,7 @@ extends RefCounted
 ## 每列：波长（格）、振幅（格）、相对风向的角度（弧度）
 const CALM: Array = [[7.5, 0.035, 0.0], [4.6, 0.02, 0.55], [3.1, 0.012, -0.6], [2.0, 0.007, 1.1]]
 const STORM: Array = [
-	[6.5, 0.15, 0.0], [4.2, 0.09, 0.35], [2.8, 0.055, -0.4], [1.8, 0.032, 0.8], [1.2, 0.018, -0.9]
+	[9.4, 0.245, 0.0], [4.9, 0.126, 0.35], [2.8, 0.055, -0.4], [1.8, 0.032, 0.8], [1.2, 0.018, -0.9]
 ]
 ## 无风（core voyage.anomaly 2）：浪更小
 const BECALMED: Array = [[8.0, 0.012, 0.0], [5.0, 0.006, 0.7]]
@@ -14,6 +14,7 @@ const BECALMED: Array = [[8.0, 0.012, 0.0], [5.0, 0.006, 0.7]]
 var waves: Array[Vector4] = []  # (kx, kz, 振幅, 角频率)
 var amp_sum: float = 1.0
 var time: float = 0.0
+var version: int = 0
 
 
 ## spec 为上面的某一组；wind 为风去的方向（单位向量）；strength 0–1 放大振幅（风速）
@@ -31,6 +32,7 @@ func configure(spec: Array, wind: Vector2, strength: float = 1.0, speed: float =
 		waves.append(Vector4(cos(a) * k, sin(a) * k, amp, sqrt(9.8 * k) * speed))
 		amp_sum += amp
 	amp_sum = maxf(amp_sum, 1e-4)
+	version += 1
 
 
 ## 世界格坐标处：x、y 为 dh/dx、dh/dz，z 为浪高（格）

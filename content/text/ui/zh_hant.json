@@ -1,6 +1,363 @@
 {
   "locale": "zh_Hant",
   "entries": {
+    "ui:harbor.quick.open": {
+      "text": "一鍵補給",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.title": {
+      "text": "全艦隊一鍵補給",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.detail": {
+      "text": "各船分配明細",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.view": {
+      "text": "查看各船分配 ›",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.fleet": {
+      "text": "艦隊 {0:ld} 艘",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.crew": {
+      "text": "水手 {0:ld} 人",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.both": {
+      "text": "水糧一起",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.water": {
+      "text": "只補淡水",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.food": {
+      "text": "只補糧食",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.goal": {
+      "text": "目標續航",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.water_goal": {
+      "text": "淡水目標",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.food_goal": {
+      "text": "糧食目標",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.day": {
+      "text": "天",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.days": {
+      "text": "{0:ld} 天",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.max": {
+      "text": "最大",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.bound": {
+      "text": "最多可補至 {0:ld} 天",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.item": {
+      "text": "補給項目",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.current": {
+      "text": "當前可用",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.after": {
+      "text": "補給後可用",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.added": {
+      "text": "本次裝入",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.fee": {
+      "text": "花費",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.fresh": {
+      "text": "淡水",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.grain": {
+      "text": "糧食",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.free": {
+      "text": "免費",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.unit": {
+      "text": "每份 {0:,ld} 金幣",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.gold": {
+      "text": "{0:,ld} 金幣",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.plus": {
+      "text": "＋{0:,ld} 份",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.skip": {
+      "text": "不補",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.enough": {
+      "text": "已充足",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.hold": {
+      "text": "剩餘貨艙",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.space_left": {
+      "text": "{0:,ld} → {1:,ld}",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.estimate": {
+      "text": "按當前配給估算，已扣除出港消耗",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.cost": {
+      "text": "本次花費",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.balance": {
+      "text": "補給後剩餘　{0:s}",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.ok": {
+      "text": "確認補給",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.return": {
+      "text": "返回調整",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.sail": {
+      "text": "補給後，預計全艦隊可航行 {0:ld} 天。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.same": {
+      "text": "{0:s}保持 {1:ld} 天，艦隊預計可航行 {2:ld} 天。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.none": {
+      "text": "現有庫存已滿足目標，無需補給。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.space": {
+      "text": "貨艙不足，最多可補至 {0:ld} 天。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.funds": {
+      "text": "金幣不足，最多可補至 {0:ld} 天。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.price": {
+      "text": "糧食價格異常，暫時無法購買。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.empty": {
+      "text": "沒有可補給的船隻。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.detail_goal": {
+      "text": "{0:s}　·　目標 {1:ld} 天",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.ship": {
+      "text": "船名",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.sailors": {
+      "text": "水手",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.water_units": {
+      "text": "淡水（份）",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.food_units": {
+      "text": "糧食（份）",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.all": {
+      "text": "全艦隊",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.depart": {
+      "text": "離港後預計可航行 {0:ld} 天，要現在出航嗎？",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
+    "ui:harbor.quick.done": {
+      "text": "補給完成，花費 {0:,ld} 金幣。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；码头全舰队一键补给（#1899）"
+    },
     "ui:ledger.tell": {
       "text": "講述見聞",
       "controls": [],
@@ -1476,6 +1833,20 @@
     "ui:voyage.enter_port": {
       "text_id": "dos-zh:MESSAGE.DAT:byte:00002B09",
       "review": "machine"
+    },
+    "ui:voyage.no_progress": {
+      "text": "逆風逆流或水手不足，無法向目標推進，自動航行已停船。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；海上自动航行停船原因与停港舰队提示"
+    },
+    "ui:voyage.coast_blocked": {
+      "text": "前方受海岸阻擋，自動航行已暫停，請手動繞行或重新指定航點。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；海上自动航行停船原因与停港舰队提示"
     },
     "ui:voyage.route_not_found": {
       "text": "找不到通往目的地的航路。",
@@ -3666,6 +4037,116 @@
       "controls": [],
       "review": "machine",
       "source_note": "现代新增，非原版；生涯统计卡末句（docs/art/endings.md 第 4 节，用户 2026-10-17 确认，#219）"
+    },
+    "ui:combat.duel_challenge.risk": {
+      "text": "我方水手較少，單挑可能被阻攔，直接轉為普通接舷肉搏。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:combat.duel_challenge.crew": {
+      "text": "我方水手 {0:d} 人　敵方水手 {1:d} 人",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:ending.defeat.title": {
+      "text": "航程終結",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:ending.defeat.date": {
+      "text": "{0:d}年{1:d}月{2:d}日，航程在此結束。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:ending.defeat.load": {
+      "text": "讀取最近存檔",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:ending.defeat.unknown": {
+      "text": "艦隊無法繼續航行。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:ending.defeat.storm_sunk": {
+      "text": "暴風中旗艦耐久耗盡，沉入大海。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:ending.defeat.supply_crew": {
+      "text": "船員耗盡，艦隊無法繼續航行。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:ending.defeat.no_ships": {
+      "text": "艦隊已無可航行的船隻。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:ending.defeat.battle_sunk": {
+      "text": "海戰中旗艦沉沒。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:ending.defeat.battle_crew": {
+      "text": "海戰中旗艦水手全滅。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:ending.defeat.battle_duel": {
+      "text": "接舷時單挑失利。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:battle.retreat.need_edge": {
+      "text": "需駛抵非陸地海域邊緣方可撤退。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:battle.retreat.closed": {
+      "text": "四邊均為陸地，無法撤退。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:battle.retreat.nearest": {
+      "text": "最近的撤退海域在{0:s}側，約 {1:d} 格。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:battle.retreat.nearest_closed": {
+      "text": "最近在{0:s}側，約 {1:d} 格。{2:s}側為陸地，不可撤退。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:battle.move.land": {
+      "text": "陸地受阻，無法通行。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:battle.move.land_turn": {
+      "text": "陸地受阻，請先原地轉向。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:battle.move.edge_land": {
+      "text": "此處為陸地，無法通行或從此側撤離。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:battle.move.turn_limited": {
+      "text": "轉向力不足，請點「原地轉向」或本船格調頭（每次 60°）。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:battle.move.turn_budget": {
+      "text": "移動力不足，請點「原地轉向」或本船格調頭（每次 60°）。",
+      "controls": [],
+      "review": "machine"
+    },
+    "ui:battle.move.turn_blocked": {
+      "text": "前方三格受阻或已到邊緣，請點「原地轉向」或本船格調頭（每次 60°）。",
+      "controls": [],
+      "review": "machine"
     },
     "ui:ending.card.title": {
       "text": "航海生涯",
@@ -6569,7 +7050,7 @@
       "source_note": "现代新增，非原版；A2 底边操作提示条（城市 01、05 定稿帧，用户 2026-11-11 批准还原计划）"
     },
     "ui:goal.more": {
-      "text": "開局 · 點此查看主角介紹",
+      "text": "點此查看當前目標",
       "controls": [],
       "review": "machine",
       "origin": "modern_ui_not_original",
@@ -6597,18 +7078,18 @@
       "source_note": "现代新增，非原版；RC-399 出港后剧情下一站导引（主导 11-26 定方案 A，DEC-MODERNIZE），分段依据 SNR1 剧情事件条件；名声差得多且未学地图制作时指向测绘（主导 11-26）"
     },
     "ui:goal.story.any_port": {
-      "text": "進任意港口，劇情就會繼續",
+      "text": "停靠任意普通港口，進城打探動靜",
       "controls": [],
       "review": "machine",
       "origin": "modern_ui_not_original",
-      "source_note": "现代新增，非原版；RC-399 出港后剧情下一站导引（主导 11-26 定方案 A，DEC-MODERNIZE），分段依据 SNR1 剧情事件条件"
+      "source_note": "现代新增，非原版；RC-399 出港后剧情下一站导引（DEC-MODERNIZE），UX-010/011 改为叙事内措辞并明确需进城设施"
     },
     "ui:goal.story.sail": {
-      "text": "出港航行，劇情就會繼續",
+      "text": "揚帆出海，看看接下來的動靜",
       "controls": [],
       "review": "machine",
       "origin": "modern_ui_not_original",
-      "source_note": "现代新增，非原版；RC-399 出港后剧情下一站导引（主导 11-26 定方案 A，DEC-MODERNIZE），分段依据 SNR1 剧情事件条件"
+      "source_note": "现代新增，非原版；RC-399 出港后剧情下一站导引（DEC-MODERNIZE），UX-010 改为叙事内措辞"
     },
     "ui:goal.story.joao.sail3": {
       "text": "出港航行，第 3 天會有劇情",
@@ -7150,14 +7631,14 @@
       "source_note": "现代新增，非原版；RC-399 其余五位主角的剧情下一站导引（主导 11-26 定：名声种类、剧情变量港、随身道具条件，文案写做法、只加简短提醒），分段依据 SNR2～SNR6 剧情事件条件"
     },
     "ui:goal.story.otto.seville_pub": {
-      "text": "去塞維爾酒館找馬休",
+      "text": "去塞維爾酒館找馬休（順路停靠剩餘 {0:d} 港）",
       "controls": [],
       "review": "machine",
       "origin": "modern_ui_not_original",
       "source_note": "现代新增，非原版；RC-399 其余五位主角的剧情下一站导引（主导 11-26 定：名声种类、剧情变量港、随身道具条件，文案写做法、只加简短提醒），分段依据 SNR2～SNR6 剧情事件条件"
     },
     "ui:goal.story.otto.seville_harbor": {
-      "text": "去塞維爾港務所會合",
+      "text": "去塞維爾港務所會合（順路停靠剩餘 {0:d} 港）",
       "controls": [],
       "review": "machine",
       "origin": "modern_ui_not_original",
@@ -7689,7 +8170,7 @@
       "source_note": "现代新增，非原版；RC-399 剧情下一站改为只在变化时闪现（用户 11-26 定 B），情报“当前目标”小卡（线 4 定丙）"
     },
     "ui:goal.info.story": {
-      "text": "當前目標：{0:s}",
+      "text": "【主線目標】{0:s}\n【當前委託】\n{1:s}",
       "controls": [],
       "review": "machine",
       "origin": "modern_ui_not_original",
@@ -7701,6 +8182,48 @@
       "review": "machine",
       "origin": "modern_ui_not_original",
       "source_note": "现代新增，非原版；A2 城市对账②：开局目标之后，目标条接当前委托的下一站（主导 11-20 派，DEC-MODERNIZE）"
+    },
+    "ui:goal.task.back": {
+      "text": "委託·{0:s}：{1:s}",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；目标指引与情报详情"
+    },
+    "ui:goal.reward": {
+      "text": "回{0:s}領酬",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；目标指引与情报详情"
+    },
+    "ui:goal.report": {
+      "text": "回{0:s}復命",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；目标指引与情报详情"
+    },
+    "ui:goal.info.none": {
+      "text": "暫無",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；目标指引与情报详情"
+    },
+    "ui:goal.switch_person": {
+      "text": "切換人物",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；目标指引与情报详情"
+    },
+    "ui:goal.switch_ship": {
+      "text": "切換艦船",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；目标指引与情报详情"
     },
     "ui:goal.task.to": {
       "text": "委託·{0:s}：去{1:s}",
@@ -7738,7 +8261,7 @@
       "source_note": "现代新增，非原版；A2 城市对账②：开局目标之后，目标条接当前委托的下一站（主导 11-20 派，DEC-MODERNIZE）"
     },
     "ui:goal.task_hint": {
-      "text": "委託 · 點此查看當前委託",
+      "text": "點此查看當前目標",
       "controls": [],
       "review": "machine",
       "origin": "modern_ui_not_original",
@@ -8151,11 +8674,11 @@
       "source_note": "现代新增，非原版；A3 酒-05（分镜 4.7）：招募分配退出时没分完的人退款，左下短讯，{0} 金额（顶栏金币写法）；线 3 复核定稿 2026-11-19"
     },
     "ui:notice.fee.person_treat": {
-      "text": "請對方喝了一杯，花了 {0:s}",
+      "text": "請{1:s}喝了一杯，花了 {0:s}",
       "controls": [],
       "review": "machine",
       "origin": "modern_ui_not_original",
-      "source_note": "现代新增，非原版；A3 酒-09（分镜 4.7）：闲聊请客付款后左下短讯（原对白 ui:pub.treat_paid 改走短讯），{0} 金额（顶栏金币写法）；线 3 复核定稿 2026-11-19"
+      "source_note": "现代新增，非原版；UX-046 请客短讯，{0} 为金额，{1} 为对方全名"
     },
     "ui:facility.locked.no_ship": {
       "text": "艦隊裡還沒有能出航的船。",
@@ -9086,7 +9609,7 @@
       "source_note": "现代新增，非原版；A3 码-03 出航检查卡水手行（未通过），{0} 缺水手的船名，多艘用顿号连接"
     },
     "ui:harbor.check.days": {
-      "text": "{0:s}：夠 {1:d} 天",
+      "text": "{0:s}：離港後約 {1:d} 天",
       "controls": [],
       "review": "machine",
       "origin": "modern_ui_not_original",
@@ -9324,11 +9847,11 @@
       "source_note": "现代新增，非原版；RC-074 数量面板上限为 0 时的说明"
     },
     "ui:number.over_max": {
-      "text": "最多只能輸入 {0:ld}，已改為上限。",
+      "text": "最多可輸入 {0:ld}，請確認數量。",
       "controls": [],
       "review": "machine",
       "origin": "modern_ui_not_original",
-      "source_note": "现代新增，非原版；RC-099 数量面板键入超过上限时立刻改成上限，并写这句说明"
+      "source_note": "现代新增，非原版；RCW-0285 越界输入首次确认只纠偏，{0} 为上限"
     },
     "ui:harbor.limit_full": {
       "text": "最多可補 0：船艙已滿。",
@@ -9831,6 +10354,41 @@
       "review": "machine",
       "origin": "modern_ui_not_original",
       "source_note": "现代新增，非原版；海上资源条与舰队栏天气行（方案乙，用户 2026-11-02，审计缺口 6）"
+    },
+    "ui:sea.gauge.headwind": {
+      "text": "頂風",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；海上贴底舰队栏与委任短签（2026-12-19）"
+    },
+    "ui:sea.gauge.tailwind": {
+      "text": "順風",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；海上贴底舰队栏与委任短签（2026-12-19）"
+    },
+    "ui:sea.gauge.against": {
+      "text": "逆流",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；海上贴底舰队栏与委任短签（2026-12-19）"
+    },
+    "ui:sea.gauge.with": {
+      "text": "順流",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；海上贴底舰队栏与委任短签（2026-12-19）"
+    },
+    "ui:hud.status.delegated": {
+      "text": "委任中",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；海上贴底舰队栏与委任短签（2026-12-19）"
     },
     "ui:sea.gauge.calm": {
       "text": "無風",
@@ -13655,11 +14213,25 @@
       "source_note": "现代新增，非原版；A2 海上定稿帧 12 被袭三选大按钮主字下面的一行说明（交战／撤离／投降），用户 2026-11-19 要求照定稿恢复"
     },
     "ui:sea.quick.night": {
-      "text": "夜間無法開戰",
+      "text": "夜間無法開戰\n05:00–19:40 可戰",
       "controls": [],
       "review": "machine",
       "origin": "modern_ui_not_original",
-      "source_note": "现代新增，非原版；A2 海上整屏 B 版点船快捷环与靠港小钮（定稿帧 08、14，用户 2026-11-11 选定）；线 3 复核 2026-11-14"
+      "source_note": "现代新增，非原版；UX-047 战利品与海战提示"
+    },
+    "ui:sea.quick.docked": {
+      "text": "停泊中，無法交涉或開戰",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；海上自动航行停船原因与停港舰队提示"
+    },
+    "ui:sea.quick.moored": {
+      "text": "{0:s}（停泊中）",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；海上自动航行停船原因与停港舰队提示"
     },
     "ui:sea.quick.far": {
       "text": "距離太遠",
@@ -15474,6 +16046,27 @@
       "origin": "modern_ui_not_original",
       "source_note": "现代新增，非原版；城市走跑按键（用户 2026-11-24，线 1 加动作 app_run）"
     },
+    "ui:bindings.app_harbor_map": {
+      "text": "海港／航海地圖",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；港内直开海港地图、海上直开航海图快捷键（用户 2026-12-15 反馈 #3b、2026-12-17 RCW-0266，动作 app_harbor_map）"
+    },
+    "ui:city_guide.harbor_map": {
+      "text": "{0:s} 鍵：打開／關閉海港與航海地圖",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；首次城市操作说明透出海港与航海地图快捷键（用户 2026-12-15、RCW-0266）"
+    },
+    "ui:city_guide.fleet": {
+      "text": "{0:s} 鍵：打開艦隊選單",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；首次城市操作说明透出舰队菜单快捷键（RCW-0267，动作 app_fleet）"
+    },
     "ui:city_guide.keys_run": {
       "text": "方向鍵：跑，按住 {0:s} 走",
       "controls": [],
@@ -15487,6 +16080,41 @@
       "review": "machine",
       "origin": "modern_ui_not_original",
       "source_note": "现代新增，非原版；城市走跑（用户 2026-11-24）"
+    },
+    "ui:preferences.sea_steering": {
+      "text": "海上操控：{0:s}",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "海上操控 Q5（#1904）"
+    },
+    "ui:preferences.name.sea_steering": {
+      "text": "海上操控",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "海上操控 Q5（#1904）"
+    },
+    "ui:preferences.desc.sea_steering": {
+      "text": "輕按轉彎，Shift＋點擊或搖桿可自由定向。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "海上操控 Q5（#1904）"
+    },
+    "ui:preferences.steering.classic": {
+      "text": "經典八向",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "海上操控 Q5（#1904）"
+    },
+    "ui:preferences.steering.gradual": {
+      "text": "自由轉舵",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "海上操控 Q5（#1904）"
     },
     "ui:preferences.city_default_run": {
       "text": "預設跑步：{0:s}",
@@ -15571,6 +16199,272 @@
       "review": "machine",
       "origin": "modern_ui_not_original",
       "source_note": "现代新增，非原版；DEC-SEA-VILLAGE-DISCOVERY 海上瞭望发现港口缺名兜底正文"
+    },
+    "ui:menu.city.sidebar.fleet": {
+      "text": "艦隊",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；DEC-FLEET-MENU-SPLIT（用户 2026-12-15 拍板 Q4-A）：港内独立“舰队”主命令与子菜单标题"
+    },
+    "ui:menu.sea.fleet": {
+      "text": "艦隊",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；DEC-FLEET-MENU-SPLIT（用户 2026-12-15 拍板 Q4-A）：海上独立“舰队”主命令与子菜单标题"
+    },
+    "ui:trade.clerk_buy": {
+      "text": "要買哪種交易品？選好後告訴我數量吧。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；DEC-MARKET-DIALOG-FIXED（玩家反馈 #4）：交易所买入柜台右侧店员固定对话框默认导语"
+    },
+    "ui:trade.clerk_sell": {
+      "text": "打算賣出哪批貨物？挑好我來給你估價。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；DEC-MARKET-DIALOG-FIXED（玩家反馈 #4）：交易所卖出柜台右侧店员固定对话框默认导语"
+    },
+    "ui:trade.clerk_shop_buy": {
+      "text": "看中哪件道具？儘管慢慢挑選。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；DEC-MARKET-DIALOG-FIXED（玩家反馈 #4）：道具店买入柜台右侧店主固定对话框默认导语"
+    },
+    "ui:trade.clerk_shop_sell": {
+      "text": "想出手哪件物品？拿給我看看吧。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；DEC-MARKET-DIALOG-FIXED（玩家反馈 #4）：道具店卖出柜台右侧店主固定对话框默认导语"
+    },
+    "ui:trade.haggle_card_lead": {
+      "text": "請報出你的心理價位",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；DEC-MARKET-DIALOG-FIXED（玩家反馈 #4）：讲价成交卡引导语（店员回复固定显示在右侧独立对话框）"
+    },
+    "ui:bindings.app_fleet": {
+      "text": "艦隊",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；DEC-FLEET-MENU-SPLIT（用户 2026-12-15 拍板 Q4-A）：独立舰队快捷动作按键设置名"
+    },
+    "ui:help.app_fleet": {
+      "text": "艦隊：鍵盤 {0:s}；手把 {1:s}（城市與海上）",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；DEC-FLEET-MENU-SPLIT：现代帮助操作页舰队快捷说明"
+    },
+    "ui:help.row.app_fleet": {
+      "text": "艦隊",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；DEC-FLEET-MENU-SPLIT：HD 帮助页键位表舰队行名"
+    },
+    "ui:duel.deck.ui.enemy_empty_move": {
+      "text": "對手無手牌 · 僅可走步",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "单挑甲板读招界面文案；UX-014 对手手牌耗尽且未满气势时提示仅可走步"
+    },
+    "ui:duel.deck.ui.enemy_empty_ult": {
+      "text": "對手無手牌 · 仍可放奧義／走步",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "单挑甲板读招界面文案；UX-014 对手手牌耗尽且气势满时明确提示仍可放奥义或走步"
+    },
+    "ui:duel.deck.ui.momentum_ready": {
+      "text": "氣勢 {0:s} · 奧義就緒",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "单挑甲板读招界面文案；UX-014 对手气势满格时明确标示奥义就绪"
+    },
+    "ui:duel.deck.ui.unreachable_far_hint": {
+      "text": "射程 {0:s}，敵方上前也夠不著，要先上前",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "单挑甲板读招界面文案；UX-014 两步之外近距牌明确说明敌方上前也够不着"
+    },
+    "ui:goal.story.any_facility": {
+      "text": "進城內任意營業中的設施打探動靜",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-011 已停靠普通港时将 any_port 目标切为进城内营业设施触发通配剧情"
+    },
+    "ui:voyage.point_too_far": {
+      "text": "目標離目前航位過遠，請先駛近後再點選。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-006 海上点击超出 72×72 局部窗且无法远距委任的目标时提示先驶近"
+    },
+    "ui:voyage.point_too_far_no_survey": {
+      "text": "該港離目前航位過遠，需要會測量的大副才可遠距委任，請先駛近後再點。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-006 海上点击远距已知港且无测量技能大副时，明确说明距离与测量限制"
+    },
+    "ui:harbor.quick.overflow": {
+      "text": "超過上限，已按 {0:ld} 天預覽",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-034、038、041 时间与数量提示"
+    },
+    "ui:harbor.quick.reached": {
+      "text": "已達當前可補上限 {0:ld} 天",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-034、038、041 时间与数量提示"
+    },
+    "ui:pub.dismiss_keep": {
+      "text": "水手解僱 · 留船人數",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-034、038、041 时间与数量提示"
+    },
+    "ui:pub.dismiss_result": {
+      "text": "留船 {0:d} 人，將解僱 {1:d} 人",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-034、038、041 时间与数量提示"
+    },
+    "ui:lodge.rest_until.t08": {
+      "text": "今天早上 08:00",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-034、038、041 时间与数量提示"
+    },
+    "ui:lodge.next_morning": {
+      "text": "睡至次日 08:00",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-034、038、041 时间与数量提示"
+    },
+    "ui:combat.loot.reward": {
+      "text": "繳獲金幣 {0:,ld} 枚和{1:s}。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；RCW-0283 战利品与海战提示"
+    },
+    "ui:combat.boarding.disabled": {
+      "text": "{0:s}遭敵接舷，水手全失，已無法航行。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；SUS-011 战利品与海战提示"
+    },
+    "ui:combat.loot.no_crew": {
+      "text": "{0:s}現有 0 名水手，無法自行航行。請在「艦隊 → 水手編組」中分派水手。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-048 战利品与海战提示"
+    },
+    "ui:combat.loot.reassigned": {
+      "text": "{1:s}{0:s}已自動調任{2:s}的船長。請在「人事 → 人事變更」中補任{1:s}。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-048 战利品与海战提示"
+    },
+    "ui:sea.attack.night": {
+      "text": "夜間無法開戰。僅可在 05:00–19:40 主動開戰。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-047 战利品与海战提示"
+    },
+    "ui:sea.attack.none": {
+      "text": "附近沒有可交戰的艦隊。橫向和縱向距離都須在 {0:d} 格以內。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-047 战利品与海战提示"
+    },
+    "ui:sea.attack.in_range": {
+      "text": "已在交戰範圍內（橫縱各 {0:d} 格以內）",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-047 战利品与海战提示"
+    },
+    "ui:sea.attack.out_of_range": {
+      "text": "超出交戰範圍（橫縱各 {0:d} 格以內）",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-047 战利品与海战提示"
+    },
+    "ui:number.below_min": {
+      "text": "至少要輸入 {0:ld}，請確認數量。",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；RCW-0285 越界输入首次确认只纠偏，{0} 为下限"
+    },
+    "ui:notice.treat_guest": {
+      "text": "對方",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-046 旧请客事件缺少姓名时的称谓"
+    },
+    "ui:trade.unequipped": {
+      "text": "未裝備",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-051 同槽位未装备"
+    },
+    "ui:trade.current_gear": {
+      "text": "當前 {0:s}（{1:s}）",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-051 {0} 为同槽位在用装备，{1} 为原版品级"
+    },
+    "ui:trade.stronger": {
+      "text": "更強",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-051 比同槽位在用装备更强"
+    },
+    "ui:trade.weaker": {
+      "text": "較弱",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-051 比同槽位在用装备弱"
+    },
+    "ui:trade.equal": {
+      "text": "相當",
+      "controls": [],
+      "review": "machine",
+      "origin": "modern_ui_not_original",
+      "source_note": "现代新增，非原版；UX-051 与同槽位在用装备强度相当"
     }
   }
 }

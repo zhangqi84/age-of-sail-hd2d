@@ -6,11 +6,15 @@ extends GutTest
 
 func after_each() -> void:
 	Hd2dTaskWait.limit_ms = Hd2dTaskWait.LIMIT_MS
-	for frame: int in 300:
-		if Hd2dTaskWait.late_count() == 0:
-			break
-		await wait_process_frames(1)
+	await _wait_late_reaped()
 	assert_eq(Hd2dTaskWait.late_count(), 0, "超时放手的任务都回收了")
+
+
+## 后台模拟任务用 OS.delay_msec 按墙钟睡眠；快机器无头帧率不封顶，按墙钟上限逐帧等待回收。
+func _wait_late_reaped(timeout_ms: int = 5000) -> void:
+	var deadline: int = Time.get_ticks_msec() + timeout_ms
+	while Hd2dTaskWait.late_count() > 0 and Time.get_ticks_msec() < deadline:
+		await wait_process_frames(1)
 
 
 static func _slow_write(out: Dictionary, sleep_ms: int) -> void:
@@ -39,10 +43,7 @@ func test_late_task_after_clear_cannot_touch_new_result() -> void:
 	assert_eq(terrain._task, -1)
 	assert_false(is_same(terrain._result, old), "放手后换新的结果槽")
 	terrain._result["fresh"] = 1
-	for frame: int in 300:
-		if Hd2dTaskWait.late_count() == 0:
-			break
-		await wait_process_frames(1)
+	await _wait_late_reaped()
 	assert_true(old.has("late"), "旧任务写进它自己的槽")
 	assert_eq(terrain._result, {"fresh": 1}, "新结果没被盖掉")
 	terrain.free()
@@ -59,9 +60,6 @@ func test_late_task_after_terrain_freed_is_harmless() -> void:
 	remove_child(terrain)
 	assert_push_error("HD2D_TASK_WAIT_TIMEOUT")
 	terrain.free()
-	for frame: int in 300:
-		if Hd2dTaskWait.late_count() == 0:
-			break
-		await wait_process_frames(1)
+	await _wait_late_reaped()
 	assert_true(old.has("late"), "地形释放后旧任务照常写完自己的槽")
 	assert_no_new_orphans()

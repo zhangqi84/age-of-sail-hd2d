@@ -79,7 +79,8 @@ func test_lisbon_harbor_water_uses_sea_shader_over_water_cells() -> void:
 	var low_node: MeshInstance3D = Hd2dCityHarbor.new("", Vector2i(-1, -1), 0).build(geometry)
 	var low_mesh: ArrayMesh = low_node.mesh
 	var low: PackedInt32Array = low_mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX]
-	assert_eq(low.size(), (count + extra) * 6, "低档不出细格：每个水格两个三角形")
+	assert_lt(low.size(), indices.size(), "低档横向合并连续整湿格")
+	assert_lt(low.size() / 3, 10000, "低档港内水面预算")
 	low_node.free()
 	var box: AABB = mesh.get_aabb()
 	assert_almost_eq(box.end.z, map.height + Hd2dCityGround.APRON_M, 0.001, "南边水面延伸")
@@ -141,3 +142,65 @@ func test_lisbon_shore_follows_tile_masks() -> void:
 	assert_eq(shore, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1], "岸边图块的水角")
 	assert_eq(pond, [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "水图块北沿露出沙边")
 	assert_eq(geometry.art_key(Vector2i(12, 30), "material"), "ground_dirt", "露出的沙边铺沙土")
+
+
+## 直接读 HarborWater 的索引三角形，掩码以外的水角也能查到。
+func test_walkable_land_has_no_water_triangles() -> void:
+	var directory: String = OS.get_environment("NEWKOUKAI2_DATA")
+	if directory.is_empty() or not PackFiles.exists(directory.path_join("maps/city/094.json")):
+		pending("海岸网格回归需要真实地图")
+		return
+	var data: GameData = GameData.load_from(directory)
+	var reader: Hd2dSceneDesc = Hd2dSceneDesc.new()
+	var samples: Dictionary = {
+		94: [Vector2i(84, 70)],
+		18: [Vector2i(20, 52)],
+		27: [Vector2i(0, 30), Vector2i(5, 37)],
+		46: [Vector2i(1, 59)]
+	}
+	for id: int in samples:
+		var map: CityMapDef = data.city_map(id)
+		var region: StringName = reader.culture_region(data.port(id).key)
+		var geo: Hd2dCityGeometry = Hd2dCityGeometry.new(
+			map, reader.tileset(map.tileset_id), 1.0, ArtResolver.new(), region
+		)
+		geo.prop_rules = reader.city_props()
+		for tier: int in [0, 1, 2]:
+			var node: MeshInstance3D = Hd2dCityHarbor.new("", Vector2i.ZERO, tier).build(geo)
+			var arrays: Array = node.mesh.surface_get_arrays(0)
+			var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+			var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+			for cell: Vector2i in samples[id]:
+				assert_true(geo.stands_on(cell))
+				var inside: int = 0
+				for i: int in range(0, indices.size(), 3):
+					var center: Vector3 = (
+						(vertices[indices[i]] + vertices[indices[i + 1]] + vertices[indices[i + 2]])
+						/ 3.0
+					)
+					if Vector2i(floori(center.x), floori(center.z)) == cell:
+						inside += 1
+				assert_eq(inside, 0, "港 %d 档 %d 路面 %s" % [id, tier, cell])
+			node.free()
+
+
+func test_port_13_low_budget_after_build() -> void:
+	var directory: String = OS.get_environment("NEWKOUKAI2_DATA")
+	if directory.is_empty() or not PackFiles.exists(directory.path_join("maps/city/013.json")):
+		pending("低档预算需要真实地图")
+		return
+	var data: GameData = GameData.load_from(directory)
+	var reader: Hd2dSceneDesc = Hd2dSceneDesc.new()
+	var map: CityMapDef = data.city_map(13)
+	var geo: Hd2dCityGeometry = Hd2dCityGeometry.new(
+		map, reader.tileset(map.tileset_id), 1.0, ArtResolver.new(), &"south_europe"
+	)
+	geo.detail = 0
+	geo.prop_rules = reader.city_props()
+	add_child_autofree(geo.build())
+	var node: MeshInstance3D = Hd2dCityHarbor.new("", Vector2i.ZERO, 0).build(geo)
+	add_child_autofree(node)
+	var indices: PackedInt32Array = node.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX]
+	var triangles: int = indices.size() / 3
+	gut.p("港 13 实际建城后低档水面 %d 三角形" % triangles)
+	assert_between(triangles, 1, 10000)

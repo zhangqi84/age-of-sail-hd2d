@@ -6,6 +6,7 @@ extends RefCounted
 var text: String = ""
 var action: StringName = &""
 var value: int = 0
+var hint: Array[TextRef] = []
 var enabled: bool = true
 ## 图标键（清单 id 去掉 "icon." 前缀，如 "combat.attack"）；空串时面板按 action 取默认，缺图留空位。
 var icon_key: String = ""

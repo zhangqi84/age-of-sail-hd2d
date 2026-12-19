@@ -153,3 +153,22 @@ func test_rc420_back_click_survives_scale_announce() -> void:
 	assert_eq(answers.size(), 1, "按着时来的倍率通知不吞点击")
 	if answers.size() == 1:
 		assert_true(answers[0].cancelled)
+
+
+func test_switch_keys_on_person_and_ship_detail() -> void:
+	for id: StringName in [InfoDossierView.PERSON, InfoDossierView.SHIP]:
+		for key: StringName in [&"app_up", &"app_down"]:
+			var spec: InfoPanelSpec = _spec(id)
+			spec.can_switch = true
+			var ask: Callable = func() -> void: answers.append(await host.choose(spec))
+			ask.call()
+			await wait_process_frames(2)
+			assert_true(host.info_dossier.owns_hints())
+			var event: InputEventAction = InputEventAction.new()
+			event.action = key
+			event.pressed = true
+			assert_true(host.info_dossier.handle_input(event))
+			var response: Choice = answers.back()
+			assert_eq(
+				response.value, InfoPanelSpec.PREVIOUS if key == &"app_up" else InfoPanelSpec.NEXT
+			)

@@ -216,7 +216,7 @@ def schemas() -> dict:
             "next_uid": {"type": "integer", "minimum": 1},
             "hero": ENTITY_ID.copy(),
             "data_version": {"type": "string"},
-            "rules_version": {"const": "1"},
+            "rules_version": {"enum": ["2", "1"]},
         }
     )
     props["meta"]["properties"]["content_packs"] = PACK_LIST

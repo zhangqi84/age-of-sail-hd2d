@@ -139,6 +139,31 @@ func test_task_menu_carries_offers() -> void:
 		assert_eq(menu.offers[index].mode, expected[index].mode, "第 %d 行种类" % index)
 
 
+## UX-007：商会委托名单点“再看看”或拒绝委托返回后，保留上次焦点行，不跳回第一行。
+func test_ux007_declining_or_browsing_guild_offer_preserves_focus() -> void:
+	var ctx: FlowContext = _context(
+		[
+			{"expect": "story.tasks", "choose": 1, "text": str(TaskOfferMenuSpec.BROWSE)},
+			{"expect": "story.tasks", "choose": 2},
+			{"expect": "story.tasks", "cancelled": true},
+		]
+	)
+	var values: Array[int] = ctx.state.story.public_values
+	values[0] = 4
+	values[1] = 2
+	values[2] = 3
+	var story: StoryService = ctx.services.story as StoryService
+	await TaskEntryFlow.accept(ctx, story, 7)
+	assert_eq(_input.remaining(), 0)
+	assert_eq(_input.menus.size(), 3)
+	var first: TaskOfferMenuSpec = _input.menus[0] as TaskOfferMenuSpec
+	var second: TaskOfferMenuSpec = _input.menus[1] as TaskOfferMenuSpec
+	var third: TaskOfferMenuSpec = _input.menus[2] as TaskOfferMenuSpec
+	assert_eq(first.focus_value, -1, "首次打开无预选覆盖")
+	assert_eq(second.focus_value, 1, "点再看看后停在第 2 行")
+	assert_eq(third.focus_value, 2, "拒绝委托返回后停在第 3 行")
+
+
 ## 国家情报卡：友好度减 100、关系减 30，不列自己。
 func test_national_info_card_offsets() -> void:
 	var ctx: FlowContext = _context()

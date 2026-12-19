@@ -38,11 +38,8 @@ static func run(ctx: FlowContext, port_id: int, supply: bool = false) -> FlowRes
 		if choice.value == -2:
 			dumping = not dumping
 			continue
-		if (
-			not dumping
-			and choice.value in [SupplyTableSpec.PRESET_WATER, SupplyTableSpec.PRESET_FOOD]
-		):
-			loaded = apply_preset(ctx, choice.value == SupplyTableSpec.PRESET_FOOD) or loaded
+		if not dumping and choice.value == SupplyTableSpec.QUICK:
+			loaded = await quick(ctx, dialog) or loaded
 			continue
 		if choice.value < 0 or choice.value >= cells.size():
 			break
@@ -91,7 +88,7 @@ static func run(ctx: FlowContext, port_id: int, supply: bool = false) -> FlowRes
 			if not dumping:
 				economy.add_money(-count.value * price, &"harbor.supply")
 				loaded = true
-	if loaded:
+	if loaded and dialog.valid():
 		ctx.events.emit(
 			&"economy.supplied", {"money": maxi(0, IntOps.s32(entry_money - economy.get_money()))}
 		)
@@ -125,33 +122,48 @@ static func _table_spec(
 	return spec
 
 
-## A3 码-04 预设钮（DEC-MODERNIZE，分镜问题 7 用户选 A）：只是代填数字，逐船按选格同一上限（舱位、65535、现金）
-## 逐笔成交。淡水补满：每船补到上限。食物补到同天数：每船食物补到与该船淡水同份数（同船同人数即同天数），
-## 已够的不卸。单价非正（异常行情）时食物不动，同选格时的处理。
-## 返回是否真补了（有船补进至少一份）。
-static func apply_preset(ctx: FlowContext, food: bool) -> bool:
+## 两个入口共用。成交前重读库存、港价与现金，过期的报价不落账。
+static func quick(ctx: FlowContext, dialog: HarborDialog) -> bool:
 	var economy: EconomyService = ctx.services.economy
-	var kind: StringName = &"food" if food else &"water"
-	var loaded: bool = false
-	for inventory: ShipInventory in economy.cargo_ships():
-		var uid: int = inventory.ship_uid
-		var quote: Dictionary = limit(economy, uid, kind, false)
-		var unit: int = quote["unit"]
-		var stock: int = quote["stock"]
-		var price: int = quote["price"]
-		var count: int = quote["max_count"]
-		if food:
-			if price <= 0:
+	var plan: FleetSupplyPlan = FleetSupplyPlan.capture(ctx.state, economy.supply_price(&"food"))
+	var choice: Choice = await ctx.ui.choose(FleetSupplySpec.create(plan))
+	if choice.cancelled or not dialog.valid() or choice.value < 0:
+		return false
+	var modes: int = FleetSupplyPlan.Mode.size()
+	var mode: int = choice.value % modes
+	var days: int = IntOps.div_trunc(choice.value, modes)
+	if days <= 0 or days > FleetSupplyPlan.LIMIT:
+		return false
+	var now: FleetSupplyPlan = FleetSupplyPlan.capture(ctx.state, economy.supply_price(&"food"))
+	if now.money != plan.money or now.price != plan.price or now.ships != plan.ships:
+		return false
+	var quote: Dictionary = now.quote(mode, days)
+	if not quote.can_load:
+		return false
+	var rows: Array[Dictionary] = now.distribute(mode, days)
+	if rows.is_empty():
+		return false
+	var written: Array[Dictionary] = []
+	for i: int in rows.size():
+		var ship: Dictionary = now.ships[i]
+		var uid: int = ship.uid
+		for kind: StringName in [&"water", &"food"]:
+			var count: int = rows[i][kind]
+			if count <= 0:
 				continue
-			var water: int = IntOps.div_trunc(inventory.water, HarborRules.unit(&"water"))
-			count = mini(count, water - IntOps.div_trunc(stock, unit))
-		if count <= 0:
-			continue
-		if ctx.services.fleet.set_supply(uid, kind, stock + count * unit):
-			loaded = true
-			if price > 0:
-				economy.add_money(-count * price, &"harbor.supply")
-	return loaded
+			var old: int = ship[kind]
+			if not ctx.services.fleet.set_supply(uid, kind, old + count * HarborRules.unit(kind)):
+				for change: Dictionary in written:
+					var previous_uid: int = change.uid
+					var previous_kind: StringName = change.kind
+					var previous_value: int = change.old
+					ctx.services.fleet.set_supply(previous_uid, previous_kind, previous_value)
+				return false
+			written.append({"uid": ship.uid, "kind": kind, "old": old})
+	var cost: int = quote.cost
+	if cost > 0:
+		economy.add_money(-cost, &"harbor.supply")
+	return true
 
 
 ## 一格（某船、某项）的存量、单价与这次最多补或丢几份；补给时受舱位、65535 上限与现金限制，丢弃时为现有份数。
@@ -172,7 +184,7 @@ static func limit(economy: EconomyService, uid: int, kind: StringName, dumping: 
 
 
 ## A3 补给表（只读）：网格里每格（船×淡水/食物/资材/炮弹）的存量（份）、单位、单价、这次最多几份、
-## 舱位余量与该船水手（两个预设钮用）。与 run 选格后同一算式；本次花费由界面拿进场时现金做差。
+## 舱位余量与该船水手。与 run 选格后同一算式；本次花费由界面拿进场时现金做差。
 static func table(ctx: FlowContext, dumping: bool = false) -> Array[Dictionary]:
 	var economy: EconomyService = ctx.services.economy
 	var rows: Array[Dictionary] = []

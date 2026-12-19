@@ -19,14 +19,17 @@ const TICK_EVENTS: Array[StringName] = [
 	&"time.environment",
 	&"time.periodic_step"
 ]
-## 与 SeaOverlay.SIDEBAR_ACTIONS 同序：原版侧栏 MENU26..29。
-const ACTIONS: Array[StringName] = [&"info", &"organization", &"command", &"menu"]
-## A2 城市 05（DEC-MODERNIZE，用户 11-11 批准）：港内根层五项，“行动”拆成“随身物”“系统”直达。
-const CITY_ACTIONS: Array[StringName] = [&"info", &"organization", &"command", &"items", &"system"]
-## 港内根层各命令直接打开的子菜单 id（与 CITY_ACTIONS 同序；随身物是整屏，没有子菜单）。
+## 海上主命令（DEC-FLEET-MENU-SPLIT：人事与舰队并列）。
+const ACTIONS: Array[StringName] = [&"info", &"organization", &"fleet", &"command", &"menu"]
+## 港内根层六项（随身物、系统直达，人事与舰队并列）。
+const CITY_ACTIONS: Array[StringName] = [
+	&"info", &"organization", &"fleet", &"command", &"items", &"system"
+]
+## 港内根层各命令直接打开的子菜单 id（与 CITY_ACTIONS 同序）。
 const CITY_SUBMENUS: Array[StringName] = [
 	&"fleet.information",
 	&"city.sidebar.menu27",
+	&"city.sidebar.fleet",
 	&"city.sidebar.menu28",
 	&"",
 	&"city.sidebar.functions"
@@ -55,12 +58,12 @@ const SEA_BAR_FIXED: int = 4
 ## 没给图标键时按位置配的默认图标（日期、金钱、食物、淡水，其余不留图标位）。
 const SEA_ICONS: Array[String] = ["status.date", "status.gold", "status.food", "status.water"]
 const BUTTON_GAP: float = 8.0
-## 主命令图标（§4.2 command 组），与 ACTIONS 同序；第四个港内为“行动”，海上为“航海”。
-const COMMAND_ICONS: Array[String] = ["command.info", "command.personnel", "command.order"]
-## 海上舰队栏，锚定左下（左、下各留 8，紧缩版 432×138，可一键折叠为极简条）。
-const FLEET_BAR: Rect2 = Rect2(
-	8, 1080.0 - 8.0 - HdFleetBar.HEIGHT, HdFleetBar.WIDTH, HdFleetBar.HEIGHT
-)
+## 主命令图标（§4.2），前四项与 ACTIONS 同序；海上第五项“航海”，港内五六项“随身物”“系统”。
+const COMMAND_ICONS: Array[String] = [
+	"command.info", "command.personnel", "info.fleet", "command.order"
+]
+## 1080p 常驻矩形；实际避让取当前可见栏。
+const FLEET_BAR := Rect2(0, 1022, 352, 58)
 ## 海上子菜单全关之后隔这么多帧再收指令列（接着开下一层菜单的那一两帧不闪）。
 const SEA_CLEAR_FRAMES: int = 3
 ## 海上“停船 / 出航”（下锚 / 起锚）的文案键：未下锚时显示 29 号菜单的“停船”，下锚后显示 46 号的“出航”。
@@ -81,34 +84,24 @@ var command_panel: PanelContainer
 var fleet_bar: HdFleetBar
 ## 海上正在选格的那一项（MapPickSpec.id）；空串＝没在选格。
 var sea_pick: StringName = &""
-## 海上下锚 / 起锚：左侧面板第五个命令，与四个主命令同框同图标位；只用鼠标也能切换锚位，
-## 键盘 S、手柄 Y（app_stop）走同一出口 &"stop"。
+## 海上下锚/起锚（排在主命令后，与键盘 S / 手柄 Y 同走 &"stop"）。
 var anchor_button: Button
-## 当前航行的锚位状态（协调器每次刷新 HUD 时给）；按钮文字逐帧按它切换。
 var voyage: VoyageControl
-## 海上“菜单”钮与指令列的开合（B 版）。
 var sea_menu: SeaMenu
-## 开局引导乙：港内顶栏下方的“目标”条。
 var goal_strip: GoalStrip
-## 目标设施在本港海港地图上（点目标条直达海港地图）。
 var goal_on_map: bool = false
-## 目标条写的是当前委托（点目标条开“当前委托”）。
 var goal_task: bool = false
-## 港内主命令入口：右下角菜单按钮、压暗层与开合状态。
 var city_menu: CityMenu
-## A2 底边操作提示条（城市；海上随 PR④ 接）。
 var key_hints: HdKeyHints
-## 组合根注入：右上角偏好齿轮（A2：齿轮也报进占用区，线 1 的指引标据此避让）。
+## 组合根注入：右上角偏好齿轮（线 1 指引标据此避让）。
 var gear: Callable
-## 子菜单打开时对应的主命令下标（高亮加小三角指向子菜单）；-1 表示没有。
+## 子菜单打开时对应的主命令下标；-1 表示没有。
 var active_command: int = -1
-## 港内整屏（A3 ⑩ 人事一屏，定稿帧 16）打开时顶栏左端改写“港名－人事”、目标条收起；空为照常。
+## 港内整屏打开时顶栏左端改写“港名－根菜单”、目标条收起；空为照常。
 var overlay_title: String = ""
-## 协调器给的命令文字；每次排版重写，场景怎么搭都不会留空白按钮。
 var _labels: Array[String] = []
 var _phase: int = -1
 var _suppressed: bool = false
-## 上次 _layout 时的 _layout_key。
 var _laid_out: Array = []
 var _art: ArtResolver
 var _label: Callable
@@ -121,6 +114,7 @@ var _port_icons: Array[String] = []
 var _sea_fields: Array[String] = []
 var _sea_alerts: Array[int] = []
 var _sea_icons: Array[String] = []
+var _notice: String = ""
 var _weather: String = ""
 ## 上次 set_goal 排版时的输入（目标条三段文字、画面尺寸、界面缩放、皮肤、命令按钮的当前文字）；
 ## 都没变就不重排（RC-180：协调器每个游戏事件都调一次）。按钮文字被别处清掉、改缩放时照常重排补回。
@@ -153,7 +147,7 @@ func _ready() -> void:
 	fleet_bar.collapse_changed.connect(func(_c: bool) -> void: _layout())
 	add_child(fleet_bar)
 	sea_menu = SeaMenu.new(self)
-	sea_menu.button.pressed.connect(func() -> void: set_sea_open(not sea_menu.open))
+	sea_menu.button.pressed.connect(sea_menu.toggle.bind(self))
 	goal_strip = GoalStrip.new()
 	add_child(goal_strip)
 	key_hints = HdKeyHints.new()
@@ -199,8 +193,11 @@ func set_skin(skin: Theme, art: ArtResolver) -> void:
 ## 港口与海上显示；其他阶段整层隐藏。
 func set_phase(phase: int) -> void:
 	if phase != _phase:
+		fleet_bar.close_details()
+		_collapse_frames = 0
 		city_menu.open = false
 		sea_menu.open = false
+		sea_menu.reset_nav()
 		_sea_clear = 0
 		active_command = -1
 	_phase = phase
@@ -218,6 +215,7 @@ func set_suppressed(value: bool) -> void:
 	var settled: bool = _phase == GameFlow.Phase.PORT and not city_menu.open and active_command < 0
 	city_menu.open = false
 	sea_menu.open = false
+	sea_menu.reset_nav()
 	active_command = -1
 	if settled and (value or _layout_key() == _laid_out):
 		visible = not _suppressed
@@ -231,6 +229,7 @@ func set_suppressed(value: bool) -> void:
 ## 顶栏字段不在内：隐藏期间 set_status 照样直接写顶栏，不靠这次补排。
 func _layout_key() -> Array:
 	var viewport: Vector2 = get_viewport().get_visible_rect().size
+	var texts: Array = command_buttons.map(func(button: Button) -> String: return button.text)
 	return [
 		_phase,
 		viewport,
@@ -246,7 +245,7 @@ func _layout_key() -> Array:
 		city_menu.open,
 		active_command,
 		city_menu.button.text,
-		command_buttons.map(func(button: Button) -> String: return button.text),
+		texts
 	]
 
 
@@ -256,22 +255,30 @@ func set_labels(labels: Array[String], info_enabled: bool, menu_caption: String 
 	_labels = labels.duplicate()
 	for index: int in mini(labels.size(), command_buttons.size()):
 		command_buttons[index].text = labels[index]
+	if not is_sea() and active_command >= 0 and active_command < labels.size():
+		HdMenuLayout.port_title = labels[active_command]
 	command_buttons[0].disabled = not info_enabled
 
 
 ## 海上资源条：fields 为日期在前的各字段全文（SeaGauges.fields），weather 为舰队栏天气行。
 ## alerts：低于警戒线、数字要变红的字段下标；icons：同序图标键（见 SeaGauges.bar）。
 func set_sea_status(
-	fields: Array[String], weather: String, alerts: Array[int] = [], icons: Array[String] = []
+	fields: Array[String],
+	weather: String,
+	alerts: Array[int] = [],
+	icons: Array[String] = [],
+	notice: String = ""
 ) -> void:
 	if (
 		fields == _sea_fields
 		and weather == _weather
+		and notice == _notice
 		and alerts == _sea_alerts
 		and icons == _sea_icons
 	):
 		return
 	_sea_fields = fields.duplicate()
+	_notice = notice
 	_weather = weather
 	_sea_alerts = alerts.duplicate()
 	_sea_icons = icons.duplicate()
@@ -348,6 +355,14 @@ func set_active_command(index: int, menu_id: StringName = &"") -> void:
 		menu_toggled.emit(true)
 		return
 	if is_sea():
+		if _collapse_frames > 0:
+			return  # 退出深层子栏时同步重开的父栏不能重新点亮主命令。
+		if index < 0 and sea_menu.keep_open:
+			sea_menu.keep_open = false
+			_sea_clear = 0
+			active_command = -1
+			_layout()
+			return
 		# 海上：关子菜单先不撤高亮，接着开下一层（委任的港名单等）时指令列与高亮留着（定稿帧 06）；
 		# 真没界面了再由 _process 收。
 		_sea_clear = SEA_CLEAR_FRAMES if index < 0 else 0
@@ -393,13 +408,13 @@ func show_fleet(
 	fleet_bar.show_ship(face, ship_name, values, captions)
 
 
-## 海上子菜单 → 左侧面板的主命令下标（情报及其下级、人事、指令、航海）；其他菜单为 -1。
+## 海上子菜单 → 左侧面板的主命令下标（情报及其下级、人事、舰队、指令、航海）；其他菜单为 -1。
 static func command_for(menu_id: StringName) -> int:
 	var key: String = String(menu_id)
 	if key.begins_with("fleet.information"):
 		return 0
-	var index: int = ["sea.menu27", "sea.menu28", "sea.29", "sea.46"].find(key)
-	return mini(index, 2) + 1 if index >= 0 else -1
+	var index: int = ["sea.menu27", "sea.fleet", "sea.menu28", "sea.29", "sea.46"].find(key)
+	return mini(index, 3) + 1 if index >= 0 else -1
 
 
 ## 这个菜单所属指令在指令列上的名字（“情报”“人事”…）；HUD 不在或对不上时原样返回 fallback。
@@ -568,7 +583,8 @@ func _layout() -> void:
 			# 海上指令列：每行一块羊皮纸小钮，贴在“菜单”钮下面（SeaMenu）。
 			var row: Rect2 = sea_menu.row_rect(index, safe, k, squeeze)
 			button.icon = sea_menu.row_icon(key)
-			sea_menu.dress(button, index == active_command, k)
+			var lit: int = active_command if active_command >= 0 else sea_menu.nav_row
+			sea_menu.dress(button, index == lit, k)
 			button.position = row.position
 			button.size = row.size
 			continue
@@ -625,11 +641,14 @@ func _layout_hints(safe: Rect2, k: float, sea: bool) -> void:
 	(get_node(^"HintGuard") as HintGuard).settle(key_hints.position, k)
 
 
-## 海上选格开始、结束（MapPickSpec.id；空串＝结束）：底边提示条跟着亮、收。
+## 海上选格开始、结束（MapPickSpec.id；空串＝结束）：同步收起指令列并刷新底边提示条。
 func set_sea_pick(id: StringName) -> void:
 	if id == sea_pick:
 		return
 	sea_pick = id
+	if not id.is_empty() and (sea_menu.open or active_command >= 0):
+		sea_menu.close_quietly(self)
+		return
 	var viewport: Vector2 = get_viewport().get_visible_rect().size
 	_layout_hints(DisplayLayout.safe_rect(viewport), UiScale.factor / 1.5, is_sea())
 
@@ -718,13 +737,7 @@ func _paper_row(button: Button, active: bool, k: float) -> void:
 		elif state == &"hover":
 			style = hover
 		button.add_theme_stylebox_override(state, style)
-	for color: StringName in [
-		&"font_color",
-		&"font_hover_color",
-		&"font_pressed_color",
-		&"font_focus_color",
-		&"font_hover_pressed_color"
-	]:
+	for color: StringName in SeaMenu.INKS:
 		button.add_theme_color_override(color, ParchmentSkin.INK)
 	button.add_theme_color_override(&"font_disabled_color", ParchmentSkin.OFF)
 
@@ -736,32 +749,7 @@ func _layout_sea_bar(safe: Rect2, k: float, gear: float) -> void:
 	top_bar.position = safe.position + SEA_BAR.position * k
 	top_bar.size.y = SEA_BAR.size.y * k
 	var room: float = safe.size.x - SEA_BAR.position.x * 2 * k - gear
-	var shown: Array[String] = _sea_fields.duplicate()
-	var moved: Array[String] = []
-	var smallest: int = floori(UiScale.font_size(SEA_BAR_FONT) * HdTopBar.MIN_FONT_RATIO)
-	for attempt: int in 2:
-		var left: String = ""
-		var right: Array[String] = []
-		if not shown.is_empty():
-			left = shown[0]
-			right = shown.slice(1)
-		var icons: Array[String] = []
-		for index: int in shown.size():
-			icons.append(_sea_icon(index))
-		top_bar.flash_changes = false
-		top_bar.set_fields(left, right, {}, icons)
-		if attempt == 1 or top_bar.needed_width(smallest) <= room or shown.size() <= SEA_BAR_FIXED:
-			break
-		moved = shown.slice(SEA_BAR_FIXED)
-		shown = shown.slice(0, SEA_BAR_FIXED)
-	top_bar.fit_width(0.0, room)
-	var alerts: Array[int] = []
-	for field: int in _sea_alerts:
-		if field < shown.size():
-			alerts.append(field)
-	top_bar.set_alerts(alerts)
-	moved.push_front(_weather)
-	fleet_bar.set_weather(" · ".join(moved) if moved.size() > 1 else _weather, voyage)
+	HudStatus.layout_resources(self, room)
 
 
 func _sea_icon(index: int) -> String:
@@ -793,15 +781,9 @@ func _refresh_anchor() -> void:
 func _mark_active(button: Button, active: bool) -> void:
 	for state: StringName in PAPER_STATES:
 		button.remove_theme_stylebox_override(state)
-	for color: StringName in [
-		&"font_color",
-		&"font_hover_color",
-		&"font_pressed_color",
-		&"font_focus_color",
-		&"font_hover_pressed_color",
-		&"font_disabled_color"
-	]:
+	for color: StringName in SeaMenu.INKS:
 		button.remove_theme_color_override(color)
+	button.remove_theme_color_override(&"font_disabled_color")
 	var selected: MenuSelectionStyle = null
 	if active and _art != null:
 		selected = UiSkinHd.selection(_art)
@@ -810,50 +792,33 @@ func _mark_active(button: Button, active: bool) -> void:
 		button.add_theme_color_override(&"font_color", UiSkinHd.SELECTED)
 
 
-## 海上“菜单”钮：展开或收起指令列。
+## 海上“菜单”钮：展开或收起指令列（选格期间禁止展开）。
 func set_sea_open(value: bool) -> void:
-	if not is_sea() or value == sea_menu.open:
+	if not is_sea() or value == sea_menu.expanded(active_command):
 		return
-	sea_menu.open = value
-	_layout()
+	if value and (sea_menu.is_picking(self) or sea_menu.blocks_sea_move()):
+		return
+	_collapse_frames = 0
+	if value:
+		sea_menu.open = true
+		_sea_clear = 0
+		_layout()
+	else:
+		if active_command >= 0 and city_menu.submenu.is_valid() and city_menu.submenu.call():
+			_collapse_frames = COLLAPSE_FRAMES
+		sea_menu.close_quietly(self)
+	menu_toggled.emit(value)
 
 
 ## 指令列里的“停船 / 出航”：发命令并收起指令列。
 func _anchor_pressed() -> void:
+	if sea_menu.is_picking(self):
+		set_sea_open(false)
+		return
 	sea_menu.open = false
+	sea_menu.reset_nav()
 	sidebar_requested.emit(&"stop")
 	_layout()
-
-
-## 海上指令列展开且没有别的界面时：右键、Esc、Tab、Start 收起；点列外（海面）也收起，但点击照常交给海面。
-func _sea_input(event: InputEvent) -> void:
-	if not sea_menu.open or (city_menu.busy.is_valid() and city_menu.busy.call()):
-		return
-	if city_menu.toggle_event(event):
-		set_sea_open(false)
-		get_viewport().set_input_as_handled()
-		return
-	var click: InputEventMouseButton = event as InputEventMouseButton
-	if click == null or not click.pressed:
-		return
-	var rows: Array[Button] = command_buttons.duplicate()
-	rows.append(anchor_button)
-	if not sea_menu.covers(click.position, rows):
-		set_sea_open(false)
-
-
-## 海上子菜单全关、没有界面在场满 SEA_CLEAR_FRAMES 帧：撤高亮并收起指令列（海面让出来）。
-func _sea_settle(busy: bool) -> void:
-	if _sea_clear <= 0:
-		return
-	if busy:
-		_sea_clear = SEA_CLEAR_FRAMES
-		return
-	_sea_clear -= 1
-	if _sea_clear == 0:
-		active_command = -1
-		sea_menu.open = false
-		_layout()
 
 
 ## 港内入口：唤出时焦点落到第一个可用命令（键盘与手柄可直接上下选）；收起时撤掉高亮。
@@ -875,6 +840,9 @@ func set_menu_open(value: bool) -> void:
 
 func _command_pressed(index: int) -> void:
 	if city_menu.busy.is_valid() and city_menu.busy.call():
+		return
+	if is_sea() and sea_menu.is_picking(self):
+		set_sea_open(false)
 		return
 	if not is_sea():
 		active_command = index
@@ -902,7 +870,19 @@ func _dim_input(event: InputEvent) -> void:
 ## 否则 Esc/Start 开合命令列，右键只收起；展开时上下键选命令、确认键执行，其余键不再交给行走。
 func _input(event: InputEvent) -> void:
 	if visible and is_sea():
-		_sea_input(event)
+		if (
+			event is InputEventKey
+			and not fleet_bar.collapsed
+			and not sea_menu.quiet
+			and not sea_menu.is_picking(self)
+			and not sea_menu.expanded(active_command)
+			and not sea_menu.blocks_sea_move()
+			and GameInputActions.pressed(event, &"app_cancel")
+		):
+			fleet_bar.close_details()
+			get_viewport().set_input_as_handled()
+		else:
+			sea_menu.handle_input(self, event)
 		return
 	if not visible:
 		return
@@ -941,7 +921,7 @@ func _process(_delta: float) -> void:
 	_collapse_submenus()
 	var busy: bool = city_menu.busy.is_valid() and city_menu.busy.call()
 	if is_sea():
-		_sea_settle(busy)
+		sea_menu.settle(self, busy)
 	var state: int = _hint_state_now()
 	if state != _hint_state:
 		_hint_state = state
@@ -963,22 +943,25 @@ func _collapse_submenus() -> void:
 	if _collapse_frames <= 0:
 		return
 	_collapse_frames -= 1
-	if city_menu.open or is_sea():
+	if (not is_sea() and city_menu.open) or (is_sea() and sea_menu.open):
 		_collapse_frames = 0
 	elif city_menu.submenu.is_valid() and city_menu.submenu.call() and city_menu.back.is_valid():
 		city_menu.back.call()
+	if is_sea() and not (city_menu.submenu.is_valid() and city_menu.submenu.call()):
+		_collapse_frames = 0  # 已回到海面，不再取消随后新开的菜单或遇敌问句。
 
 
-## 根层文字：海上为侧栏四行；A2 城市 05 港内为五项，第四行起是“随身物”“系统”（“行动”拆开直达）。
+## 根层文字：海上五项、港内六项（DEC-FLEET-MENU-SPLIT 在“人事”“指令”间插入独立“舰队”）。
 static func root_labels(sidebar: Array[TextRef], sea: bool) -> Array[TextRef]:
 	var result: Array[TextRef] = sidebar.duplicate()
+	result.insert(2, TextRef.ui("menu.sea.fleet" if sea else "menu.city.sidebar.fleet"))
 	if not sea:
-		result[3] = InformationText.menu(CitySideMenuFlow.OPTIONS_TEXT[4])
+		result[4] = InformationText.menu(CitySideMenuFlow.OPTIONS_TEXT[4])
 		result.append(TextRef.ui("hud.root.system"))
 	return result
 
 
-## 当前阶段的主命令数：港内五项，海上四项（另有停船钮）。
+## 当前阶段的主命令数：港内六项，海上五项（另有停船钮）。
 func action_count() -> int:
 	return ACTIONS.size() if is_sea() else CITY_ACTIONS.size()
 
@@ -998,3 +981,10 @@ func _focus_command(start: int, step: int) -> void:
 		if not button.disabled and button.is_visible_in_tree():
 			button.grab_focus()
 			return
+
+
+func _bind_sea(sea: Hd2dSeaView) -> void:
+	sea.controls.move_blocked = sea_menu.blocks_sea_move
+	sea_menu.picking = sea.controls.is_map_mode
+	if not sea.course_accepted.is_connected(fleet_bar.close_details):
+		sea.course_accepted.connect(fleet_bar.close_details)

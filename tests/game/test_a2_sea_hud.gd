@@ -14,7 +14,7 @@ func before_each() -> void:
 	_hud = GameHud.new()
 	add_child_autofree(_hud)
 	_hud.set_skin(Theme.new(), ArtResolver.new())
-	_hud.set_labels(["情报", "人事", "指令", "航海"] as Array[String], true)
+	_hud.set_labels(["情报", "人事", "舰队", "指令", "航海"] as Array[String], true)
 
 
 func after_each() -> void:
@@ -68,10 +68,13 @@ func test_click_outside_or_cancel_collapses_column() -> void:
 	assert_false(_hud.sea_menu.open, "取消键收起")
 
 
-## 舰队栏上沿的状态纸签（停船、委任、登陆待机）：给几条挂几张，压在栏上沿之上；给空数组全撤。
+## 详情内的状态纸签，常驻态不占海面；给空数组全撤。
 func test_fleet_bar_status_tags() -> void:
 	_hud.set_phase(GameFlow.Phase.SEA)
 	_hud.fleet_bar.set_tags([["委任：里斯本", false]])
+	await get_tree().process_frame
+	assert_false(_hud.fleet_bar.tags.visible)
+	_hud.fleet_bar.set_collapsed(false)
 	await get_tree().process_frame
 	var tags: HBoxContainer = _hud.fleet_bar.tags
 	assert_eq(tags.get_child_count(), 1)
@@ -81,7 +84,7 @@ func test_fleet_bar_status_tags() -> void:
 	assert_eq(first.text, "委任：里斯本")
 	var bar: Rect2 = _hud.fleet_bar.get_global_rect()
 	var tag: Rect2 = tags.get_global_rect()
-	assert_lt(tag.position.y, bar.position.y, "挂在栏上沿之上")
+	assert_true(bar.encloses(tag), "收进详情")
 	assert_gte(tag.position.x, bar.position.x)
 	_hud.fleet_bar.set_tags([])
 	await get_tree().process_frame

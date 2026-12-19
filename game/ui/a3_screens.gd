@@ -18,6 +18,7 @@ var palace_audience: PalaceAudience = PalaceAudience.new()
 var roster: RosterBoard = RosterBoard.new()
 ## A3 ⑨ 码-04 补给表一屏（定稿帧 15）。
 var supply_table: SupplyTableView = SupplyTableView.new()
+var fleet_supply: FleetSupplyView = FleetSupplyView.new()
 ## A3 ⑩ 舰队人事四帧（用户 11-20 批准）：水手编组（定稿帧 18）、酬金设定（定稿帧 20）、队形变更（定稿帧 17）。
 var fleet_crew: FleetCrewBoard = FleetCrewBoard.new()
 var fleet_wage: FleetWageBoard = FleetWageBoard.new()
@@ -49,6 +50,7 @@ static func covers(menu: MenuSpec) -> bool:
 			menu is MaterialPickSpec
 			or menu is CabinSpec
 			or menu is SupplyTableSpec
+			or menu is FleetSupplySpec
 			or menu is LedgerSpec
 			or menu.id in HdLedgerView.DISCOVERY_ACTIONS
 			or menu.context.has("ledger")
@@ -68,6 +70,7 @@ func all() -> Array[UiScreen]:
 		palace_audience,
 		roster,
 		supply_table,
+		fleet_supply,
 		fleet_crew,
 		fleet_wage,
 		fleet_formation,

@@ -113,6 +113,11 @@ static func picker(ctx: FlowContext) -> ItemMenuSpec:
 				ItemUseRules.main_text(0x4843d) if item.equipped else TextRef.ui("item.empty")
 			]
 		)
+		var grade_ref: TextRef = null
+		if definition.category <= 3 or definition.category == 6:
+			var index: int = ItemUseRules.grade(definition.category, item.rating_or_discovery)
+			var offset: int = 0x4845a if definition.category == 6 else 0x4844a
+			grade_ref = ItemUseRules.main_text(offset, [ItemUseRules.grade_text(index)])
 		(
 			spec
 			. row_metadata
@@ -121,6 +126,7 @@ static func picker(ctx: FlowContext) -> ItemMenuSpec:
 					"item_id": id,
 					"slot": slot,
 					"equipped": item.equipped,
+					"grade": grade_ref,
 					"category": definition.category,
 					# A2 城市 14：港内随身物卡片的实物图（item.id_<id>，再退 item.sel_<image_selector>）。
 					"image_selector": definition.image_selector,

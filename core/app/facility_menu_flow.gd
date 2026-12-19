@@ -94,6 +94,7 @@ static func _loop(ctx: FlowContext, facility: StringName, port_id: int) -> FlowR
 		await ctx.ui.show_text(greeting)
 		if ctx.state != owner:
 			return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while ctx.state == owner:
 		if greet_next:
 			# 原版只有港务所在补给、停泊等子命令取消回菜单时恢复问候（buildings.md）。
@@ -116,8 +117,10 @@ static func _loop(ctx: FlowContext, facility: StringName, port_id: int) -> FlowR
 			):
 				# A3 船-01（分镜 4.8）：本港订的船造好了，“造新船”行尾纸签“可领取”。
 				option.note = TextRef.ui("facility.shipyard.ready")
+			if facility == &"lodge" and command == &"check_in":
+				option.note = TextRef.ui("lodge.next_morning")
 			menu.options.append(option)
-		var selected: Choice = await ctx.ui.choose(menu)
+		var selected: Choice = await cursor.choose(ctx, menu)
 		if ctx.state != owner:
 			return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
 		if selected.cancelled or selected.value == 255:

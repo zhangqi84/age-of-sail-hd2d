@@ -12,36 +12,26 @@ const ACTOR_COLORS: Array[Color] = [Color("8fb0c8"), Color("c49a6c")]
 const WALKER_ROLES: Array[String] = ["walker_a", "walker_b"]
 const STAND_ROLES: Array[String] = ["stand_0", "stand_1", "guard", "stand_3"]
 const WALKER_SLOTS: int = 4
-## 人物挪出建筑格（_actor_point）：离盒体南沿的距离（米）与最多往南找几行（再远就不挪，按原位画）。
-## 用户 2026-11-07 看 0.3 米时嫌“人和墙贴得太紧，像纸片”：留到脚下接触影（深 0.4 米）整个落在街面、离墙还有空。
+## 人物挪出建筑格（_actor_point）：离盒体南沿的距离（米）与最多往南找几行。
 const ACTOR_CLEARANCE: float = 0.75
 const ACTOR_PUSH_ROWS: int = 3
-## 门贴花缺图时的门格占位色。
 const DOOR_COLOR: Color = Color(0.95, 0.72, 0.25, 0.85)
-## 遮挡半透明圆：以主角身体中心为圆心，半径按米折算到屏幕（主角身高约 1.5 米）。
-## 着色器在半径 45% 以内全强度、往外渐弱到圆边。原为 2.4 米（全强度区约 1.1 米，刚罩住主角）；
-## 日本港街道只有 4 格宽，南边 5.5 米的屋顶整片压在主角上，只开一个小洞像站在屋顶里（港 98，C5 美术报），
-## 加到 3.6 米让门、挂牌与主角周围一圈都透出来。只淡出比主角近的面，宽街上不受影响。
+## 遮挡半透明圆（主角身体中心，半径 3.6 米，仅淡出比主角近的面，含窄街屋顶）。
 const FADE_CENTER_HEIGHT: float = 0.75
 const FADE_RADIUS_METERS: float = 3.6
-## 挂牌另用一个以主角头部为圆心的小圆（2026-10-25 主导定）：人物按俯角拉伸后（hd2d.md §5），站在挂牌正下方时
-## 头部与牌板在画面上重叠，牌板比头部近，挡住脸。头高按未拉伸的 SIGN_FADE_HEAD_M 乘人物当前的竖直倍数；
-## 半径小，只在牌板盖到头部附近时淡出，站在门口旁边不受影响。
+## 挂牌淡出小圆（主角头部中心，按未拉伸高度乘人物竖直倍数）。
 const SIGN_FADE_HEAD_M: float = 1.3
-const SIGN_FADE_RADIUS_METERS: float = 0.9
-## 主角正前方（以南）这几米处的地面点也当树的遮挡目标（主导 2026-11-18 看印度果阿、锡兰进城图：近处椰子树
-## 树冠横在主角脚前，路看不见）：视线穿过的树整棵半透明，同 RC-045；房子不加，免得街对面整排都透。
+const SIGN_FADE_RADIUS_METERS: float = 1.35
+## 主角正前方（以南）的地面采样点也作树的遮挡目标（仅淡出树，不淡出房屋）。
 const TREE_FRONT_METERS: Array[float] = [1.5, 3.0, 4.5]
-## 镜头焦点在主角以北这么多米（主导 2026-10-27 看逐港门口图）：44° 俯看时主角站在门前，南边的房子屋顶占去
-## 画面下半、门与主角挤在上沿；焦点往北挪，门与主角落到画面中部，前景屋顶少占一截。
+## 镜头焦点在主角以北的偏移（米），减少前景屋顶遮挡。
 const CAMERA_LEAD_M: float = 1.5
-## 主角身边的暖光（RC-073 复看）：夜里、黄昏点亮，照亮人物与脚下约四米的路；挂在主角身上随人走。
+## 主角身边的暖光（RC-073）：夜里、黄昏点亮。
 const HERO_LIGHT_ENERGY: Dictionary = {&"night": 3.0, &"evening": 1.5}
 const HERO_LIGHT_COLOR: Color = Color("ffc58a")
 const HERO_LIGHT_HEIGHT_M: float = 1.8
 const HERO_LIGHT_RANGE_M: float = 5.0
-## DEC-MOVE-CONTINUOUS 第 2 期（RC-095）：主角在画面上连续移动（Hd2dCityWalker），按下当帧走、松手当帧停，
-## 越过格界才向规则交一步。continuous_default 为新视图的缺省；关掉时回到逐格补间（夹具与旧用例）。
+## DEC-MOVE-CONTINUOUS 第 2 期（RC-095）：主角在画面上连续移动，越过格界才向规则交一步。
 static var continuous_default: bool = true
 var session: GameSession
 var resolver: ArtResolver
@@ -173,10 +163,10 @@ func _ready() -> void:
 func enter(_port_id: int, state: CityWalkState) -> void:
 	_active = true
 	walk = state
-	# 进城、出设施一律清掉 walker 里没结算的步（线 2 规则审查 #777）：同一帧越过两条格界、第一步就进了门，
-	# 第二步还留在队列里；回城落点恰好是那一格时 refresh 不重摆，那一步会在城里多交一次。
+	# 进城、出设施一律清掉 walker 与路人未结算队列（#777），回城后按规则重新落位。
 	if state != null:
-		walker.place(state.position())
+		walker.place(state.position(), state.fraction)
+	Hd2dCityStroll.reset_all(_strolls)
 	refresh()
 	if continuous_walk and hero != null:
 		hero.position = _shown_point()
@@ -189,7 +179,8 @@ func refresh() -> void:
 	walk = session.ctx.services.city.get_walk_state()
 	if walk == null:
 		return
-	if _loaded_map != walk.map.map_id:
+	var map_changed: bool = _loaded_map != walk.map.map_id
+	if map_changed:
 		_loaded_map = walk.map.map_id
 		var port: PortDef = session.ctx.data.port(walk.port_id)
 		region = desc_reader.culture_region(port.key if port != null else "")
@@ -231,6 +222,8 @@ func refresh() -> void:
 	elif _tween == null or not _tween.is_running():
 		hero.position = feet_point(_position)
 		_focus(hero.position)
+	if map_changed and zoom.snap_view(self):
+		_refocus()
 
 
 ## 原版按设施门摆开局人物（CityActorRules.initial_actors）；补给港地图除码头外的门都写 0/0 占位，
@@ -329,7 +322,7 @@ func _new_geometry() -> Hd2dCityGeometry:
 	_slot_maker = _sign_maker()
 	building.door_decals = door_decals(map, _slot_maker)
 	Hd2dCitySigns.bind_to(_slot_maker, building)
-	building.prop_rules = desc_reader.city_props()
+	building.prop_rules = desc_reader.city_plan(resolver)
 	building.detail = stage.tier
 	return building
 
@@ -363,6 +356,7 @@ func _process(delta: float) -> void:
 	_attach_geometry(job.geometry, job.take_root())
 	LoadTrace.stage("city.attached")
 	stage.world.visible = true
+	zoom.snap_view(self)
 	_refocus()
 
 
@@ -416,7 +410,7 @@ func _attach_geometry(built: Hd2dCityGeometry, root: Node3D) -> void:
 	geometry.houses.set_glow(_light_name)
 	var map: CityMapDef = geometry.map
 	# 取景限位到整张地图（hd2d.md §6）：靠边时主角不居中，画面不露出地图外。
-	stage.rig.bounds = Rect2(0.0, 0.0, map.width * cell_size, map.height * cell_size)
+	stage.rig.bounds = Hd2dCityFrontage.rig_bounds(map, cell_size, geometry.houses.spec)
 	var sign_maker: Hd2dCitySigns = _sign_maker()
 	_geometry.add_child(root)
 	Hd2dCitySigns.bind_to(sign_maker, geometry)
@@ -452,6 +446,7 @@ func _setup_hero() -> void:
 		_hero_prefix = prefix
 		Hd2dCharacter.warm(resolver, prefix)
 		hero.setup(resolver, prefix, Hd2dPlaceholder.figure(HERO_COLOR))
+		hero.apply_map_outline()
 		walker.facing_side_bias = hero.facing_side_bias()
 
 
@@ -486,14 +481,13 @@ func _build_actors() -> void:
 		var last: Vector2i = sprite.get_meta(&"cell", actor.position)
 		var offset: Vector2i = actor.position - last
 		sprite.set_meta(&"cell", actor.position)
-		# CITY-20：路人走一格（core 的 CityActorRules 每步至多一格）时排进定速走的队列（RC-162，Hd2dCityStroll）；
-		# 新出现、换外观、跳格或关掉动画时直接落位并播 idle。还在走或宽限期里的路人刷新时不打断。
+		# CITY-20：路人走 1–2 格时入队平滑走（Hd2dCityStroll），跳格或新出现直接落位回 idle。
 		var stroll: Hd2dCityStroll = _strolls.get(actor.slot)
 		if stroll == null or stroll.sprite != sprite:
 			stroll = Hd2dCityStroll.new(sprite)
 			_strolls[actor.slot] = stroll
-		if walker and maxi(absi(offset.x), absi(offset.y)) == 1 and step_duration() > 0.0:
-			stroll.push(_actor_point(actor.position), facing)
+		if walker and Hd2dCityStroll.accepts_step(offset, step_duration(), continuous_walk):
+			stroll.push(_actor_point(actor.position), Hd2dCityStroll.step_facing(offset, facing))
 		elif offset != Vector2i.ZERO or not stroll.walking():
 			stroll.place(_actor_point(actor.position))
 			sprite.play(Hd2dSpriteAnimator.IDLE, facing)
@@ -508,8 +502,9 @@ func _build_actors() -> void:
 
 ## 路人沿各自的队列走 delta 秒（RC-162）。
 func _stroll_frame(delta: float) -> void:
-	for stroll: Hd2dCityStroll in _strolls.values():
-		stroll.advance(delta, cell_size, step_duration(), snap_point)
+	Hd2dCityStroll.advance_all(
+		_strolls, delta, cell_size, step_duration(), continuous_walk, snap_point
+	)
 
 
 ## E9：镜头焦点取整时（camera.snap_focus），人物位置按 1/64 米取整，与焦点同一网格，行走时像素不游动；
@@ -590,6 +585,7 @@ func _focus(point: Vector3) -> void:
 	var size: Vector2 = get_viewport().get_visible_rect().size
 	var body: Vector3 = point + Vector3(0, FADE_CENTER_HEIGHT, 0)
 	if size.y <= 0 or camera.is_position_behind(body):
+		Hd2dCityOccluders.outline(hero, false)
 		if geometry != null:
 			geometry.set_focus(Vector2(0.5, 0.5), 0.0, 0.0)
 		return
@@ -597,19 +593,22 @@ func _focus(point: Vector3) -> void:
 	stage.set_tilt_focus(screen.y / size.y)
 	var head: Vector3 = point + Vector3(0, SIGN_FADE_HEAD_M * hero.height_scale(), 0)
 	var sign_focus: Array = fade_focus(camera, head, SIGN_FADE_RADIUS_METERS, size)
+	var sign_cover: bool = Hd2dCitySigns.covers_head(signs, camera, head, point.z)
 	for material: ShaderMaterial in sign_fade_materials:
 		material.set_shader_parameter(&"focus_uv", sign_focus[0])
 		material.set_shader_parameter(&"focus_radius", sign_focus[1])
 		material.set_shader_parameter(&"focus_depth", sign_focus[2])
+		material.set_shader_parameter(&"focus_z", point.z)
 	if geometry == null:
+		Hd2dCityOccluders.outline(hero, sign_cover)
 		return
 	var focus: Array = fade_focus(camera, body, FADE_RADIUS_METERS, size)
 	var focus_uv: Vector2 = focus[0]
 	var focus_radius: float = focus[1]
 	var focus_depth: float = focus[2]
-	# 挡住主角身体或头顶的房子整栋半透明（RC-073），树整棵半透明（RC-045 复看）。
 	var targets: Array[Vector3] = [body, head]
 	var eye: Vector3 = camera.global_position
+	var house_rules: Dictionary = Hd2dSceneDesc.section(geometry.prop_rules, "houses")
 	var cuts: Dictionary[AABB, float] = Hd2dCityOccluders.cut_boxes(
 		geometry.houses.occluder_houses(),
 		eye,
@@ -617,21 +616,20 @@ func _focus(point: Vector3) -> void:
 		point,
 		geometry.houses.tower_size(),
 		geometry.leftover_boxes,
-		Hd2dSceneDesc.number(
-			Hd2dSceneDesc.section(geometry.prop_rules, "houses"),
-			"cutaway_m",
-			Hd2dCityOccluders.NO_CUT
-		),
-		Hd2dSceneDesc.flag(
-			Hd2dSceneDesc.section(geometry.prop_rules, "houses"), "occlusion_cut", true
-		)
+		Hd2dSceneDesc.number(house_rules, "cutaway_m", Hd2dCityOccluders.NO_CUT),
+		Hd2dSceneDesc.flag(house_rules, "occlusion_cut", true)
 	)
 	var hit: Array[AABB] = []
 	hit.assign(cuts.keys())
 	_house_fades.want(hit, cuts)
 	var tree_targets: Array[Vector3] = targets.duplicate()
 	tree_targets.append_array(Hd2dCityOccluders.front_ground(point, TREE_FRONT_METERS))
-	_tree_fades.want(Hd2dCityOccluders.trees(geometry.tree_spots, eye, tree_targets))
+	var trees: Array[AABB] = Hd2dCityOccluders.trees(geometry.tree_spots, eye, tree_targets)
+	_tree_fades.want(trees)
+	# RCW-0281：只看当前命中。走出屋檐后，旧盒仍在渐变，不能继续重绘主角。
+	Hd2dCityOccluders.outline(
+		hero, sign_cover or not hit.is_empty() or Hd2dCityOccluders.covers_body(trees, eye, targets)
+	)
 	_fade_focus = [focus_uv, focus_radius, focus_depth, point.z]
 	_push_fades()
 
@@ -655,7 +653,6 @@ func _push_fades() -> void:
 		_tree_fades.weights(trees),
 		_house_fades.cuts(houses)
 	)
-	# 屏幕圆只淡出主角脚下以南的面（RC-163：贴门时身后的立面不再大片抖动透明）。
 	var feet_z: float = _fade_focus[3]
 	for material: ShaderMaterial in geometry.fade_materials + geometry.tree_fade_materials:
 		material.set_shader_parameter(&"focus_z", feet_z)
@@ -872,7 +869,7 @@ func _refuse(point: Vector2) -> void:
 func _target(point: Vector2) -> void:
 	if not controls.waiting or walk == null or session == null:
 		return
-	var cell: Vector2i = Hd2dCityClick.goal(self, point)
+	var cell: Vector2i = Hd2dCityWayfinding.click_goal(self, point)
 	if cell == walk.position():
 		return
 	_goal = cell
@@ -887,7 +884,7 @@ func _target(point: Vector2) -> void:
 		var cells: Array[Vector2i] = Hd2dCityClick.short_of_crowd(self, _goal, controls.path)
 		controls.stop_path()
 		if cells.is_empty():
-			# 门格上站着人、主角已在他跟前（RCW-0181）：不去撞人，原地打红叉等他走开。
+			# 门前非门格站着人、主角已在他跟前（RCW-0181）：不去撞人，原地打红叉等他走开。
 			stop_path()
 			_refuse(point)
 			return
@@ -925,7 +922,7 @@ func _passable(cell: Vector2i) -> bool:
 	# 别的设施门格不走：一踩上就进那家设施（伊斯坦布尔点造船厂，绕人时穿过旅馆门进了旅馆）。
 	if CityMapRules.door_at(walk.map, cell) >= 0:
 		return false
-	# 点的是人物时，他自己周围那一圈不算挡（人物占站位四周 3×3，CityActorRules.occupied）。
+	# 点的是人物时，他自己的 1×1 占格不算挡（CityActorRules.occupied）。
 	var excluded: int = -1
 	for actor: CityActor in walk.actors:
 		if actor.position == _goal:
@@ -957,6 +954,8 @@ func on_event(event: GameEvent) -> void:
 		play_step(before if before.x >= 0 else _position, _position, walk.direction)
 	elif event.type == &"city.entered":
 		refresh()
+	elif event.type == &"city.resumed":
+		zoom.sync_resumed(self)
 	elif event.type == &"city.door":
 		stop_path()
 		if controls != null:
@@ -967,6 +966,7 @@ func leave() -> void:
 	_active = false
 	_drop_pending_build()
 	stop_path()
+	Hd2dCityStroll.reset_all(_strolls)
 	if controls != null:
 		var was_waiting: bool = controls.is_waiting()
 		controls.set_paused(false)

@@ -120,7 +120,7 @@ uniform float box_fade_side : hint_range(0.0, 1.0) = 1.0;
 uniform bool blend_boxes = false;
 uniform float ghost_alpha : hint_range(0.0, 1.0) = 0.70;
 // 主角周围圆心处的幽灵不透明度（RC-284：幽灵层不写深度，人物剪影透不出来，圆内淡到这里让人物清楚）。
-uniform float ghost_core : hint_range(0.0, 1.0) = 0.23;
+uniform float ghost_core : hint_range(0.0, 1.0) = 0.15;
 // 4×4 有序抖动阈值（Bayer）：阈值低于强度一半的像素丢弃，强度为 1 时恰为棋盘格。
 const int BAYER[16] = int[](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
 
@@ -256,8 +256,8 @@ void fragment() {
 	}
 	float alpha = 1.0;
 	if (circled) {
-		// 与原网点同强度：圆心丢 fade_max 的比例，往外渐弱到零。
-		alpha = 1.0 - strength * limit;
+		// 圆心与整栋淡出同样清晰，挂牌等可单独要求更低的不透明度。
+		alpha = mix(1.0, min(ghost_core, 1.0 - limit), strength);
 	} else if (cut_weight > 0.0) {
 		// 掀顶部分（屋顶、檐口以上）随权重整片隐去。
 		alpha = 1.0 - cut_weight;

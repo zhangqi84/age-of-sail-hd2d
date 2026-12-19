@@ -63,3 +63,15 @@ func test_sea_waits_and_flashes_back_in_port() -> void:
 	assert_true(flash.stale(90000), "回港看得见目标条：要求补弹")
 	assert_true(flash.show_story(state, "sail3", 90000), "回港补弹")
 	assert_false(flash.show_story(state, "sail3", 95000), "补弹一次后收起")
+
+
+func test_pinned_goal_outlives_timer_and_clears_pending_refresh() -> void:
+	var flash: StoryFlash = StoryFlash.new()
+	var state: GameState = _state()
+	flash.free = true
+	assert_true(flash.show_story(state, "before", 0))
+	assert_true(flash.show_story(state, "scout", 1000, true))
+	assert_false(flash.stale(5000))
+	assert_true(flash.show_story(state, "scout", 9000, true))
+	assert_true(flash.show_story(state, "after", 10000))
+	assert_false(flash.show_story(state, "after", 14000))

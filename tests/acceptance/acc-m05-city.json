@@ -154,7 +154,7 @@
       ],
       "expect_source": "contract",
       "id": "ACC-M05-CITY-C13",
-      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。2026-12-15 按用户批准 DEC-CITY-ACTOR-1X1-DOOR-CLEARANCE（2-B）将人物碰撞占格由 3×3 缩为 1×1 并禁止漫步路人进入有效建筑门 2 格以内。",
       "source": "exports/city-navigation/dos-v2/integration/actor-state-bindings.json",
       "status": "covered",
       "title": "人物随机更新：夜间重置不抽、固定人物仅视区内抽、顺序占位与朝向帧"
@@ -167,7 +167,7 @@
       ],
       "expect_source": "contract",
       "id": "ACC-M05-CITY-C14",
-      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。",
+      "notes": "范围仅为标题列明的合成向量与实际断言；函数映射不等于全族、全边界或真实设备已验收。2026-12-15 按用户批准 DEC-CITY-ACTOR-1X1-DOOR-CLEARANCE（2-B）将人物占位碰撞缩为 1×1 同格，保留提示门计数≥10、旁路搜索与门格豁免。",
       "source": "exports/city-navigation/dos-v2/integration/city-prompt-bindings.json",
       "status": "covered",
       "title": "提示门：计数≥10提示先于地形且不移动；<10人物挡路进入旁路；侧前方越界放弃"

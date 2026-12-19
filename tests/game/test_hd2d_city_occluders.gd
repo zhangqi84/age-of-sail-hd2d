@@ -109,6 +109,7 @@ func test_tree_fades_only_when_in_sight_line() -> void:
 	var targets: Array[Vector3] = [hero + Vector3(0, 0.75, 0), hero + Vector3(0, 1.6, 0)]
 	var boxes: Array[AABB] = Hd2dCityOccluders.trees(spots, eye, targets)
 	assert_eq(boxes.size(), 1, "只有南边挡视线的那棵")
+	assert_true(Hd2dCityOccluders.covers_body(boxes, eye, targets), "树挡人时描边")
 	var front: AABB = spots[2][4]
 	assert_eq(boxes[0], front.grow(Hd2dCityOccluders.MARGIN), "整棵树的包围盒")
 
@@ -127,8 +128,11 @@ func test_tree_over_ground_in_front_fades() -> void:
 	)
 	assert_eq(front.size(), 3)
 	assert_almost_eq(front[2].z, hero.z + 4.5, 0.001, "往南（+z）")
+	var body: Array[Vector3] = targets.duplicate()
 	targets.append_array(front)
-	assert_eq(Hd2dCityOccluders.trees(spots, eye, targets).size(), 1, "挡住脚前路面的树也淡出")
+	var boxes: Array[AABB] = Hd2dCityOccluders.trees(spots, eye, targets)
+	assert_eq(boxes.size(), 1, "挡住脚前路面的树也淡出")
+	assert_false(Hd2dCityOccluders.covers_body(boxes, eye, body), "只挡前路时不描边")
 
 
 ## RC-073 复看：主角被挡时透出剪影；剪影材质挂在人物材质的 next_pass，换帧时贴图跟着换。
@@ -213,3 +217,93 @@ func test_attached_leftover_joins_house_box() -> void:
 	var house_box: AABB = plain.keys()[0]
 	assert_true(box.encloses(house_box))
 	assert_eq(joined[box], 7.0, "掀顶高度仍是那户的檐口")
+
+
+func test_south_eaves_and_ghost_outline() -> void:
+	var hero: Vector3 = Vector3(10.5, 0.0, 28.25)
+	var house: Hd2dCityHouses.House = _house(8.0, 14.0, 22.0, 28.0, 6.0)
+	house.overhang.w = 0.5
+	var eye: Vector3 = hero + Vector3(0, 19, 19.5)
+	var hits: Array[AABB] = Hd2dCityOccluders.boxes([house], eye, [hero + Vector3.UP], hero)
+	assert_eq(hits.size(), 1, "南挑檐覆盖脚点")
+	assert_lte(Hd2dCityGhost.CORE, 0.16)
+	var sprite: Hd2dCharacter = Hd2dCharacter.new()
+	add_child_autofree(sprite)
+	sprite.dress({})
+	sprite.set_xray(true)
+	for enabled: bool in [true, false]:
+		Hd2dCityOccluders.outline(sprite, enabled)
+		var active: bool = sprite.xray_material.get_shader_parameter("outline")
+		assert_eq(active, enabled, "脱离遮挡后还原")
+
+
+## RCW-0281：无头也检查真实材质绑定和绘制顺序；有渲染设备时再对照同一像素的三种遮挡状态。
+func test_hero_redraw_above_ten_ghost_layers() -> void:
+	var viewport: SubViewport = SubViewport.new()
+	viewport.own_world_3d = true
+	viewport.size = Vector2i(128, 128)
+	viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	add_child_autofree(viewport)
+	var camera: Camera3D = Camera3D.new()
+	camera.position = Vector3(0.0, 0.5, 5.0)
+	camera.fov = 18.0
+	viewport.add_child(camera)
+	var hero: Hd2dCharacter = Hd2dCharacter.new()
+	viewport.add_child(hero)
+	hero.dress({"unlit_mix": 1.0, "contact_shadow": {"opacity": 0.0}})
+	var image: Image = Image.create_empty(64, 64, false, Image.FORMAT_RGBA8)
+	image.fill_rect(Rect2i(8, 8, 48, 48), Color.WHITE)
+	hero.show_texture(ImageTexture.create_from_image(image))
+	assert_null(hero.sprite_material.next_pass, "普通路人只穿戴材质，没有重绘")
+	hero.set_xray(true)
+	var xray: ShaderMaterial = hero.sprite_material.next_pass
+	var wall: ShaderMaterial = ShaderMaterial.new()
+	wall.shader = Hd2dCityGeometry.FADE_SHADER
+	wall.set_shader_parameter(&"albedo", Color.BLACK)
+	var layers: Node3D = Node3D.new()
+	viewport.add_child(layers)
+	var cache: Dictionary = {}
+	for i: int in 10:
+		var pane: MeshInstance3D = MeshInstance3D.new()
+		pane.mesh = QuadMesh.new()
+		pane.position = Vector3(0.0, 0.5, 1.5 + i * 0.1)
+		pane.material_override = wall
+		layers.add_child(pane)
+		Hd2dCityGhost.attach(pane, wall, cache)
+	var ghost: ShaderMaterial = cache[wall]
+	assert_gt(xray.render_priority, ghost.render_priority, "主体最后画，不再被瓦面反复叠色")
+	var core: float = ghost.get_shader_parameter(&"ghost_core")
+	assert_almost_eq(core, 0.15, 0.001)
+	Hd2dCityOccluders.outline(hero, false)
+	var outlined: bool = xray.get_shader_parameter(&"outline")
+	assert_false(outlined)
+	# GUT 默认在引擎初始化后切换 user://，隔离目录没有 GPU 着色器缓存子目录。
+	# 真实像素探针用 -gconfig= -gunit_test_name=test_hero_redraw_above_ten_ghost_layers 单跑。
+	if RenderingServer.get_rendering_device() == null or not OS.get_cmdline_args().has("-gconfig="):
+		return
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	layers.visible = false
+	var open: float = await _center_luma(viewport)
+	hero.set_xray(false)
+	assert_almost_eq(await _center_luma(viewport), open, 0.01, "空地无重绘")
+	layers.visible = true
+	var hidden: float = await _center_luma(viewport)
+	hero.set_xray(true)
+	var solid: float = await _center_luma(viewport)
+	assert_gt(solid, hidden + 0.4, "实心墙仍按深度补剪影")
+	for material: ShaderMaterial in [wall, ghost]:
+		material.set_shader_parameter(&"focus_radius", 0.45)
+		material.set_shader_parameter(&"focus_depth", 5.0)
+	var buried: float = await _center_luma(viewport)
+	Hd2dCityOccluders.outline(hero, true)
+	var visible: float = await _center_luma(viewport)
+	gut.p("主角中心亮度：空地 %.3f，实心剪影 %.3f，十层幽灵 %.3f，重绘 %.3f" % [open, solid, buried, visible])
+	assert_gt(buried, hidden + 0.1, "幽灵层透出底色")
+	assert_lt(buried, open * 0.65, "十层叠色显著压暗")
+	assert_gt(visible, buried + 0.25, "重绘恢复主体对比")
+	assert_gt(visible, open * 0.8, "保留主体亮度")
+
+
+func _center_luma(viewport: SubViewport) -> float:
+	await RenderingServer.frame_post_draw
+	return viewport.get_texture().get_image().get_pixel(64, 64).get_luminance()

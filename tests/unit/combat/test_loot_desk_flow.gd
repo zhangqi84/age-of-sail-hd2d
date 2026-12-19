@@ -62,10 +62,12 @@ func test_desk_runs_summary_capture_cargo_result_in_order() -> void:
 	)
 	var flagship: int = session.state.player_fleet().ships[0].ship_uid
 	var source: BattleUnit = session.battle.sides[1].units[0]
+	session.state.ship(source.ship_uid).crew_capacity = 60
 	var before: int = session.services.economy.get_money()
 	var seen: Dictionary = {}
 	ui.steps = [
 		func(desk: LootDeskSpec) -> int:
+			assert_null(desk.prize)
 			seen["money"] = desk.money
 			seen["capture_left"] = desk.capture_left
 			seen["targets"] = desk.targets.size()
@@ -90,6 +92,7 @@ func test_desk_runs_summary_capture_cargo_result_in_order() -> void:
 			return LootDeskSpec.FINISH,
 		func(_desk: LootDeskSpec) -> int: return LootDeskSpec.YES,
 		func(desk: LootDeskSpec) -> int:
+			assert_true(desk.capture_notes.is_empty(), "有水手且未调离岗位时没有提示")
 			seen["captured"] = desk.captured.size()
 			seen["loaded"] = desk.loaded.duplicate()
 			seen["discarded"] = desk.discarded.size()
@@ -226,3 +229,60 @@ func test_desk_capture_name_back_keeps_enemy_name_and_continues() -> void:
 	assert_not_null(captured)
 	if captured != null:
 		assert_eq(session.state.ship(captured.ship_uid).custom_name, "敌船原名", "沿用敌船原名")
+
+
+func test_prize_and_captured_crew_and_officer_notes_reach_desk_without_more_dialogue() -> void:
+	var session: BattleSession = _session(
+		[{"expect": "input_name:dos-zh:MESSAGE.DAT:byte:00003E58", "text": "朝霞号"}]
+	)
+	var side: BattleSide = DiplomacyFlow.opponent(session)
+	var source: BattleUnit = side.units[0]
+	session.state.ship(source.ship_uid).crew_capacity = 60
+	source.crew = 9
+	session.state.fleet(side.fleet_uid).item_ids.assign([68])
+	session.ctx.data.rows_for_test(&"items")[68]["name_text_id"] = "fixture:brooch"
+	session.state.party.item_ids.assign([-1])
+	var officer: Person = session.state.person(2)
+	officer.custom_first_name = "马丁"
+	officer.post = Person.Post.FIRST_MATE
+	var text: TextService = TextService.load_from("res://content/text")
+	text.add_pack_texts({"zh_Hans": {"fixture:brooch": "白银胸花"}})
+	var notes: Array[TextRef] = []
+	ui.steps = [
+		func(desk: LootDeskSpec) -> int:
+			assert_eq(desk.money, 300)
+			assert_not_null(desk.prize)
+			if desk.prize != null:
+				assert_eq(text.plain(desk.prize), "白银胸花")
+			return LootDeskSpec.NEXT,
+		func(desk: LootDeskSpec) -> int:
+			desk.target = source.id()
+			return LootDeskSpec.CAPTURE,
+		func(_desk: LootDeskSpec) -> int: return LootDeskSpec.FINISH,
+		func(_desk: LootDeskSpec) -> int: return LootDeskSpec.YES,
+		func(desk: LootDeskSpec) -> int:
+			notes.assign(desk.capture_notes)
+			return LootDeskSpec.NEXT
+	]
+	await LootFlow.run(session)
+	assert_eq(ui.texts.size(), 0)
+	assert_eq(session.state.party.item_ids[0], 68)
+	var captured: FleetShip = ShipSlotRules.at_slot(session.state, 1)
+	assert_eq(captured.crew, 0)
+	assert_eq(session.state.ship(captured.ship_uid).custom_name, "朝霞号")
+	assert_eq(ShipRules.inventory(session.state, captured.ship_uid).captain_id, officer.id)
+	assert_eq(officer.post, Person.Post.CAPTAIN)
+	assert_eq(notes.size(), 2)
+	if notes.size() == 2:
+		assert_eq(notes[0].id, &"ui:combat.loot.no_crew")
+		var named: TextRef = notes[0].args[0]
+		assert_eq(named.args, [captured.ship_uid])
+		assert_eq(notes[1].id, &"ui:combat.loot.reassigned")
+		var who: TextRef = notes[1].args[0]
+		var post: TextRef = notes[1].args[1]
+		var first: String = who.args[0]
+		assert_eq(first, "马丁")
+		assert_eq(post.id, &"ui:fleet.post")
+		assert_eq(post.args, [Person.Post.FIRST_MATE])
+		var commanded: TextRef = notes[1].args[2]
+		assert_same(commanded, named)

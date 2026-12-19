@@ -17,7 +17,7 @@ func _walk() -> CityWalkState:
 	walk.relative = DOOR - walk.camera + Vector2i.DOWN
 	var actor: CityActor = CityActor.new()
 	actor.slot = 0
-	actor.position = DOOR + Vector2i(-1, -1)
+	actor.position = DOOR
 	walk.actors = [actor]
 	return walk
 
@@ -25,22 +25,23 @@ func _walk() -> CityWalkState:
 ## ACC-M05-CITY-C11
 func test_hero_enters_door_cell_occupied_by_pedestrian() -> void:
 	var walk: CityWalkState = _walk()
-	assert_ne(CityActorRules.occupied(walk, DOOR), 0, "门格确实在路人的 3×3 里")
+	assert_ne(CityActorRules.occupied(walk, DOOR), 0, "门格确实被路人 1×1 占据")
 	walk.prompt_counter = 10
 	assert_true(CityWalkRules.step(walk, CityWalkRules.DIRECTIONS.find(Vector2i.UP)))
 	assert_eq(walk.position(), DOOR, "直接走进门格，不旁路")
 	assert_eq(walk.prompt_selector, 0, "不出撞人提示")
 	assert_eq(CityMapRules.door_at(walk.map, walk.position()), 3)
-	assert_eq(walk.actors[0].position, DOOR + Vector2i(-1, -1), "路人仍在原地")
+	assert_eq(walk.actors[0].position, DOOR, "路人仍在原地")
 
 
 ## ACC-M05-CITY-C11
 func test_non_door_cell_still_collides_with_pedestrian() -> void:
 	var walk: CityWalkState = _walk()
+	walk.actors[0].position = DOOR + Vector2i(-1, 0)
 	walk.relative += Vector2i.LEFT
 	walk.prompt_counter = 10
 	assert_false(CityWalkRules.step(walk, CityWalkRules.DIRECTIONS.find(Vector2i.UP)))
-	assert_ne(walk.prompt_selector, 0, "门格以外照原版撞人提示")
+	assert_ne(walk.prompt_selector, 0, "门格以外同格仍触发撞人提示")
 
 
 ## ACC-M05-CITY-C13

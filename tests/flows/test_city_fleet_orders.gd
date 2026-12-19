@@ -51,7 +51,7 @@ func message(code: int, table: Dictionary) -> String:
 	return identifier
 
 
-## ACC-M05-CITY：MENU27第4项舰船销毁：旗舰拒绝，其他船确认后释放，不退款、不抽随机。
+## ACC-M05-CITY + DEC-FLEET-MENU-SPLIT：舰队菜单舰船销毁：旗舰拒绝，其他船确认后释放，不退款、不抽随机。
 func test_menu27_scrap_rejects_flagship_and_releases_confirmed_ship() -> void:
 	var state: GameState = port_state()
 	var ships: Array[int] = uids(state)
@@ -59,7 +59,7 @@ func test_menu27_scrap_rejects_flagship_and_releases_confirmed_ship() -> void:
 	var ctx: FlowContext = context(
 		state,
 		[
-			{"expect": "city.sidebar.menu27", "choose": 4},
+			{"expect": "city.sidebar.fleet", "choose": FleetMenuFlow.SCRAP},
 			{"expect": "city.sidebar.scrap.ship", "choose": 2000},
 			{"expect": "show_text:" + message(233, scrap)},
 			{"expect": "city.sidebar.scrap.ship", "choose": ships[1]},
@@ -67,16 +67,16 @@ func test_menu27_scrap_rejects_flagship_and_releases_confirmed_ship() -> void:
 			{"expect": "city.sidebar.scrap.ship", "choose": ships[1]},
 			{"expect": "confirm:" + message(234, scrap), "choose": 1},
 			{"expect": "city.sidebar.scrap.ship", "cancelled": true},
-			{"expect": "city.sidebar.menu27", "cancelled": true}
+			{"expect": "city.sidebar.fleet", "cancelled": true}
 		]
 	)
 	var money: int = state.player.money
 	var captain: Person = state.person(1)
-	await CitySideMenuFlow.run(ctx, 1)
+	await CitySideMenuFlow.run(ctx, 8)
 	var input: ScriptedInteraction = ctx.ui._interaction
 	assert_eq(input.remaining(), 0)
-	assert_true(input.menus[0].options[4].enabled)
-	assert_true(input.menus[0].options[5].enabled)
+	assert_true(input.menus[0].options[FleetMenuFlow.CARGO].enabled)
+	assert_true(input.menus[0].options[FleetMenuFlow.SCRAP].enabled)
 	assert_eq(uids(state), [2000, ships[2]] as Array[int])
 	assert_null(state.ship(ships[1]))
 	assert_eq(captain.post, Person.Post.UNASSIGNED)
@@ -217,7 +217,7 @@ func test_menu27_cargo_allocation_moves_goods_between_ships() -> void:
 	var ctx: FlowContext = context(
 		state,
 		[
-			{"expect": "city.sidebar.menu27", "choose": 5},
+			{"expect": "city.sidebar.fleet", "choose": FleetMenuFlow.CARGO},
 			{"expect": "shipyard.cargo.ship", "choose": 2000},
 			{"expect": "shipyard.cargo.item", "choose": 4},
 			{"expect": "input_number:ui:shipyard.cargo.quantity", "choose": 10},
@@ -228,10 +228,10 @@ func test_menu27_cargo_allocation_moves_goods_between_ships() -> void:
 			{"expect": "shipyard.cargo.item", "cancelled": true},
 			{"expect": "shipyard.cargo.ship", "cancelled": true},
 			{"expect": "confirm:ui:shipyard.confirm", "choose": 1},
-			{"expect": "city.sidebar.menu27", "cancelled": true}
+			{"expect": "city.sidebar.fleet", "cancelled": true}
 		]
 	)
-	await CitySideMenuFlow.run(ctx, 1)
+	await CitySideMenuFlow.run(ctx, 8)
 	var input: ScriptedInteraction = ctx.ui._interaction
 	assert_eq(input.remaining(), 0)
 	assert_eq(flagship.cargo_amounts[0], 10)
@@ -298,7 +298,7 @@ func test_cargo_exit_confirm_cancel_leaves_and_no_returns_to_ship_pick() -> void
 	assert_eq(scripted.remaining(), 0, "答“否”回选船一次，取消才离开")
 
 
-## ACC-M05-CITY：MENU28第3项队形变更：取消撤销上一选，确认后按选定顺序换槽。
+## ACC-M05-CITY + DEC-FLEET-MENU-SPLIT：舰队菜单队形变更：取消撤销上一选，确认后按选定顺序换槽。
 func test_menu28_formation_reorders_ships_and_cancel_undoes_last_pick() -> void:
 	var state: GameState = port_state()
 	var ships: Array[int] = uids(state)
@@ -307,17 +307,17 @@ func test_menu28_formation_reorders_ships_and_cancel_undoes_last_pick() -> void:
 	var ctx: FlowContext = context(
 		state,
 		[
-			{"expect": "city.sidebar.menu28", "choose": 3},
+			{"expect": "city.sidebar.fleet", "choose": FleetMenuFlow.FORMATION},
 			{"expect": pick, "choose": 2},
 			{"expect": pick, "choose": 0},
 			{"expect": pick, "cancelled": true},
 			{"expect": pick, "choose": 1},
 			{"expect": pick, "choose": 0},
 			{"expect": "confirm:" + message(219, formation), "choose": 1},
-			{"expect": "city.sidebar.menu28", "cancelled": true}
+			{"expect": "city.sidebar.fleet", "cancelled": true}
 		]
 	)
-	await CitySideMenuFlow.run(ctx, 2)
+	await CitySideMenuFlow.run(ctx, 8)
 	var input: ScriptedInteraction = ctx.ui._interaction
 	assert_eq(input.remaining(), 0)
 	var titles: Array = []
@@ -534,17 +534,19 @@ func test_wage_content_mate_declines_and_self_speaker_asks_directly() -> void:
 	assert_eq(state.person(2).loyalty, 10)
 
 
-## ACC-M05-CITY：MENU28港内禁0..2；无活动船禁3、4，无伙伴禁5。
+## ACC-M05-CITY + DEC-FLEET-MENU-SPLIT：MENU28港内禁0..2，队形迁至舰队；只列4（粮食）、5（酬金）。
 func test_menu28_masks_follow_ships_and_mates() -> void:
 	var state: GameState = port_state(0)
 	var ctx: FlowContext = context(state, [{"expect": "city.sidebar.menu28", "cancelled": true}])
 	await CitySideMenuFlow.run(ctx, 2)
 	var input: ScriptedInteraction = ctx.ui._interaction
 	var enabled: Array[bool] = []
+	var values: Array[int] = []
 	for option: MenuOption in input.menus[0].options:
 		enabled.append(option.enabled)
-	# A2②：港内永远灰的 0..2 不列出。
-	assert_eq(enabled, [true, true, false] as Array[bool])
+		values.append(option.value)
+	assert_eq(values, [4, 5] as Array[int])
+	assert_eq(enabled, [true, false] as Array[bool])
 
 
 ## A2 城市 09（主导 11-12 定）：选船表分列船型、耐久、水手；主角任船长的旗舰事先灰显并标“旗舰不能销毁”。

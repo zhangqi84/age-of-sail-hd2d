@@ -338,3 +338,71 @@ func _cap(id: String, text: String) -> Control:
 	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ParchmentSkin.text(cap, ParchmentSkin.INK, TextFit.font_size(SIZE, _k), true)
 	return cap
+
+
+static func detail(ui: GameUi, art: ArtResolver, switch_key: String = "") -> HdKeyHints:
+	var hints: HdKeyHints = HdKeyHints.new()
+	hints.follows_input = true
+	hints.steady = true
+	hints.min_width = 0
+	hints.set_art(art)
+	hints.show_hints(detail_sets(ui, switch_key))
+	return hints
+
+
+static func detail_sets(ui: GameUi, switch_key: String = "") -> Dictionary:
+	var close: String = ui.label(TextRef.ui("hud.hint.close"))
+	var back: String = ui.label(TextRef.ui("common.back"))
+	var sets: Dictionary = {
+		&"mouse":
+		[
+			["mouse_left", ui.label(TextRef.ui("hud.hint.left_click")), close],
+			["mouse_right", ui.label(TextRef.ui("preferences.hint.right_click")), back]
+		],
+		&"keyboard": [["enter", "Enter", close], ["esc", "Esc", back]],
+		&"controller": [["a", "A", close], ["b", "B", back]],
+	}
+	if not switch_key.is_empty():
+		for rows: Array in sets.values():
+			rows.push_front(["", "↑↓", ui.label(TextRef.ui(switch_key))])
+	return sets
+
+
+## 纸面内嵌的操作说明跟随宿主设备，标签释放时自动断开。
+static func paper_footer(
+	ui: GameUi, line: Label, verb: String, paged: bool, arrows: String
+) -> void:
+	var refresh: Callable = _paper_text.bind(ui, line, verb, paged, arrows)
+	if not ui.device_changed.is_connected(refresh):
+		ui.device_changed.connect(refresh)
+		line.tree_exiting.connect(ui.device_changed.disconnect.bind(refresh), CONNECT_ONE_SHOT)
+	refresh.call(ui.current_device())
+
+
+static func _paper_text(
+	device_id: StringName, ui: GameUi, line: Label, verb: String, paged: bool, arrows: String
+) -> void:
+	var back: String = ui.label(TextRef.ui("common.back"))
+	if device_id == &"mouse":
+		line.text = (
+			"%s %s　%s %s"
+			% [
+				ui.label(TextRef.ui("hud.hint.left_click")),
+				verb,
+				ui.label(TextRef.ui("preferences.hint.right_click")),
+				back
+			]
+		)
+	elif device_id == &"touch":
+		line.text = "%s　%s" % [verb, back]
+	else:
+		var pad: bool = device_id == &"controller"
+		var page: String = (
+			("LB/RB" if pad else "PgUp/PgDn") + " " + ui.label(TextRef.ui("hud.hint.page")) + "　"
+			if paged
+			else ""
+		)
+		line.text = (
+			"%s　%s%s %s　%s %s"
+			% [arrows, page, "A" if pad else "Enter", verb, "B" if pad else "Esc", back]
+		)

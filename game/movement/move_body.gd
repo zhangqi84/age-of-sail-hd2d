@@ -64,6 +64,7 @@ func step(delta: float, wish: Vector2, solid: Callable) -> Array[Vector2i]:
 	wish = wish.limit_length(1.0)
 	if wish != Vector2.ZERO:
 		wish = CornerAssist.adjust(position, wish, radius, corner_assist, solid)
+		wish = _wall_slide(position, wish, radius, max_speed * delta, solid)
 	var target: Vector2 = wish * max_speed
 	if wish != Vector2.ZERO:
 		# 转向、斜向当帧生效：方向直接换成输入方向，只对快慢做加减速。
@@ -91,6 +92,28 @@ func step(delta: float, wish: Vector2, solid: Callable) -> Array[Vector2i]:
 		if into < 0.0:
 			velocity -= normal * into
 	return crossings
+
+
+## 贴墙斜走顺滑滑行：前探一步内撞墙且输入沿墙切向分量明显（≥35%）时，把方向投影到墙面切向并保持原输入幅值，
+## 消除八向贴墙行走时的法向投影掉速；正顶墙或顶死墙角时不改方向，保留原版撞墙／撞人触发。
+static func _wall_slide(
+	center: Vector2, wish: Vector2, body_radius: float, step_dist: float, solid: Callable
+) -> Vector2:
+	var length: float = wish.length()
+	if length <= 0.0001:
+		return wish
+	var probe: float = clampf(step_dist + 0.01, 0.02, body_radius * 0.35)
+	var resolved: Array = MoveCollider.resolve(center + (wish / length) * probe, body_radius, solid)
+	var push: Vector2 = resolved[1]
+	if push == Vector2.ZERO:
+		return wish
+	var normal: Vector2 = push.normalized()
+	if wish.dot(normal) >= 0.0:
+		return wish
+	var tangent: Vector2 = wish - normal * wish.dot(normal)
+	if tangent.length() < length * 0.35:
+		return wish
+	return tangent.normalized() * length
 
 
 ## 记下从格 before 到格 after 越过的格界：两轴都变了时先报中间那格可走的一轴（不报穿墙角的路径）。

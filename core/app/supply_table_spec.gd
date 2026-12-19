@@ -8,10 +8,8 @@ extends MenuSpec
 const MENU: StringName = &"harbor.supply"
 ## 切换装上／卸下的作答值（与原文字菜单第一行同值）。
 const TOGGLE: int = -2
-## 预设钮（定稿帧 15 左下，分镜问题 7 用户选 A）：淡水补满、食物补到与淡水同天数；只在装上页出现，
-## 经典皮肤不会答出。规则层照逐格同一算式代填数字、逐船逐笔成交。
-const PRESET_WATER: int = -3
-const PRESET_FOOD: int = -4
+## 装上页的一键补给入口。
+const QUICK: int = -3
 
 ## 卸下模式（原版的丢弃）。
 var dumping: bool = false

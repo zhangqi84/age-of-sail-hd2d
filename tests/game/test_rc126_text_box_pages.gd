@@ -201,3 +201,28 @@ func _check_page(box: GameTextBox, viewport: Vector2, text: String, tag: String)
 	box.advance()
 	await get_tree().process_frame
 	assert_false(box.active, "%s：最后一页确认后收起" % tag)
+
+
+## SUS-001/002：逐字打字未结束时继续三角保持透明（占原位不跳高），打完瞬间亮出；追加文字时重新隐藏直至打完。
+func test_continue_indicator_waits_for_typewriter_completion() -> void:
+	if not ready_to_walk():
+		return
+	var box: GameTextBox = main.text_box
+	box.speed = 1
+	box.set_layout(&"classic")
+	var sample: FormattedText = FormattedText.new()
+	sample.text = "那我们就承认你作船长。但是，跟西班牙的那帮家伙交手时，你还要加把劲呀。"
+	box.present(sample)
+	await get_tree().process_frame
+	box.tick(0.5)
+	assert_true(box._advance_row.visible, "布局保持占位不跳框高")
+	assert_eq(box._advance_row.modulate.a, 0.0, "打字未完时不亮续页三角")
+	box.tick(2.0)
+	assert_eq(box._advance_row.modulate.a, 1.0, "打完后亮出续页三角")
+	var more: FormattedText = FormattedText.new()
+	more.text = "（如果使用“委任”命令是很方便的）"
+	box.append(more)
+	assert_eq(box._advance_row.modulate.a, 0.0, "追加新字期间收起续页三角")
+	box.tick(2.0)
+	assert_eq(box._advance_row.modulate.a, 1.0, "追加字打完后再亮起")
+	box.dismiss()

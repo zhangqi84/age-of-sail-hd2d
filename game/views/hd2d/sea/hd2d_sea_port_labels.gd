@@ -32,6 +32,7 @@ var _anchors: Dictionary = {}
 var _shown: Dictionary = {}
 ## 港口编号 → 名牌所指的世界格（已按旗舰就近折回经度）。
 var _cells: Dictionary = {}
+var _order: Array[int] = []
 var _hover_key: Array = []
 
 
@@ -198,6 +199,7 @@ func text_of(location: PortLocation) -> String:
 ## 按选中的港口更新名牌：新出现的淡入，离开的淡出后隐藏；anchors 为港口编号 → 世界坐标锚点。
 func show_ports(chosen: Array[int], texts: Dictionary, anchors: Dictionary) -> void:
 	_anchors = anchors
+	_order = chosen.duplicate()
 	var keep: Dictionary = {}
 	for id: int in chosen:
 		keep[id] = true
@@ -217,11 +219,22 @@ func show_ports(chosen: Array[int], texts: Dictionary, anchors: Dictionary) -> v
 			_fade(leaving, 0.0)
 
 
-## 每帧把锚点投到屏幕上（名牌底边中点对准锚点）；锚点在镜头背后时隐藏。
+## 每帧把锚点投到屏幕上（名牌底边中点对准锚点，并夹回视口安全边距内且互相避让）；锚点在镜头背后时隐藏。
 func place(camera: Camera3D) -> void:
 	if camera == null:
 		return
+	var viewport: Vector2 = get_viewport_rect().size
+	var margin: float = 8.0 * UiScale.factor
+	var gap: float = 4.0 * UiScale.factor
+	var placed: Array[Rect2] = []
+	var ordered: Array[int] = []
+	for id: int in _order:
+		if plates.has(id) and not ordered.has(id):
+			ordered.append(id)
 	for id: int in plates:
+		if not ordered.has(id):
+			ordered.append(id)
+	for id: int in ordered:
 		var plate: PanelContainer = plates[id]
 		if not plate.visible or not _anchors.has(id):
 			continue
@@ -230,17 +243,69 @@ func place(camera: Camera3D) -> void:
 			continue
 		var point: Vector2 = camera.unproject_position(anchor)
 		plate.reset_size()
-		plate.position = point - Vector2(plate.size.x / 2.0, plate.size.y)
+		var pos: Vector2 = point - Vector2(plate.size.x / 2.0, plate.size.y)
+		# RCW-0274：港徽标贴近视口边缘时把长港名牌夹回屏内，多牌同边夹回时按序避让防遮挡误点。
+		if viewport.x > 0.0 and viewport.y > 0.0:
+			pos = _clamp_pos(pos, plate.size, viewport, margin)
+			pos = _avoid_overlap(pos, plate.size, placed, viewport, margin, gap)
+		plate.position = pos
+		placed.append(Rect2(pos, plate.size))
 
 
-## 屏幕点落在哪块显示中的名牌上，返回那个港的世界格（鼠标点徽标驶往该港）；没点中为 (-1, -1)。
+static func _clamp_pos(pos: Vector2, sz: Vector2, viewport: Vector2, margin: float) -> Vector2:
+	var max_x: float = maxf(margin, viewport.x - sz.x - margin)
+	var max_y: float = maxf(margin, viewport.y - sz.y - margin)
+	return Vector2(clampf(pos.x, margin, max_x), clampf(pos.y, margin, max_y))
+
+
+static func _avoid_overlap(
+	base: Vector2, sz: Vector2, placed: Array[Rect2], viewport: Vector2, margin: float, gap: float
+) -> Vector2:
+	var rect: Rect2 = Rect2(base, sz)
+	if not _hits_any(rect, placed, gap):
+		return base
+	var best: Vector2 = base
+	var best_dist: float = INF
+	for other: Rect2 in placed:
+		var candidates: Array[Vector2] = [
+			Vector2(base.x, other.end.y + gap),
+			Vector2(base.x, other.position.y - sz.y - gap),
+			Vector2(other.end.x + gap, base.y),
+			Vector2(other.position.x - sz.x - gap, base.y),
+		]
+		for cand: Vector2 in candidates:
+			var clamped: Vector2 = _clamp_pos(cand, sz, viewport, margin)
+			if not _hits_any(Rect2(clamped, sz), placed, gap):
+				var dist: float = clamped.distance_squared_to(base)
+				if dist < best_dist:
+					best_dist = dist
+					best = clamped
+	return best
+
+
+static func _hits_any(rect: Rect2, placed: Array[Rect2], gap: float) -> bool:
+	var padded: Rect2 = rect.grow(gap * 0.5)
+	for other: Rect2 in placed:
+		if padded.intersects(other):
+			return true
+	return false
+
+
+## 屏幕点落在哪块显示中的名牌上，按视觉绘制反序优先命中牌面本体，均未中再按扩充容错区命中；没点中为 (-1, -1)。
 func hit_cell(point: Vector2) -> Vector2i:
-	for id: int in plates:
-		var plate: PanelContainer = plates[id]
-		if not _shown.get(id, false) or not _cells.has(id) or not plate.visible:
-			continue
-		if Rect2(plate.position, plate.size).grow(4.0).has_point(point):
-			return _cells[id]
+	for margin: float in [0.0, 4.0]:
+		for index: int in range(get_child_count() - 1, -1, -1):
+			var plate: PanelContainer = get_child(index) as PanelContainer
+			if plate == null or not plate.visible or not plate.has_meta(&"port_id"):
+				continue
+			var id: int = plate.get_meta(&"port_id", -1)
+			if not _shown.get(id, false) or not _cells.has(id):
+				continue
+			var rect: Rect2 = Rect2(plate.position, plate.size)
+			if margin > 0.0:
+				rect = rect.grow(margin)
+			if rect.has_point(point):
+				return _cells[id]
 	return Vector2i(-1, -1)
 
 
@@ -281,6 +346,7 @@ func shown_ids() -> Array[int]:
 func _plate(id: int) -> PanelContainer:
 	var plate: PanelContainer = PanelContainer.new()
 	plate.name = "Port_%d" % id
+	plate.set_meta(&"port_id", id)
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	plate.modulate.a = 0.0
 	if resolver != null:

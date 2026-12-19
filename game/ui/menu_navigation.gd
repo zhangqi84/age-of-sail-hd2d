@@ -56,6 +56,22 @@ func _reset() -> void:
 	_down = null
 
 
+## 港内与海上共用的逐层返回。遇敌三选取消会默认开战，收栏不能代答，也不抢海图的 Tab / Start。
+func bind_hud(hud: GameHud) -> void:
+	hud.city_menu.busy = coordinator._hud_menu_busy
+	hud.city_menu.submenu = func() -> bool:
+		if not is_instance_valid(_ui) or coordinator.text_box.active:
+			return false
+		if not hud.is_sea():
+			return _ui.active and _ui._cancel
+		return _allowed() and _ui.menu_id != &"combat.encounter" and not _ui.sea_chart.visible
+	hud.city_menu.back = _ui.cancel
+	hud.sea_menu.root_open = func() -> bool:
+		return SeaSubPanel.is_root_menu(_ui) and not coordinator._hud_menu_busy(true)
+	hud.city_menu.covered = func() -> bool:
+		return is_instance_valid(_ui) and CityMenu.screen_open(_ui)
+
+
 func _allowed() -> bool:
 	if not _ui.active or not _ui._cancel or _ui._kind in [&"confirm", &"name"]:
 		return false

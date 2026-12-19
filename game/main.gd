@@ -216,6 +216,8 @@ func _ready() -> void:
 		return text_box.active or ui.active or (story != null and story.active)
 	major_cards.pause = presentation._pause_travel
 	major_cards.hint_text = func() -> String: return ui.label(TextRef.ui("notice.major.continue"))
+	major_cards.prepare = func(card: Dictionary) -> Dictionary:
+		return major_feed.refresh(session.ctx, ui.label, card) if session != null else card
 	map_panel = MapPanel.new()
 	map_panel.art = ArtResolver.new(content_directory)
 	add_child(map_panel)
@@ -342,7 +344,7 @@ func boot() -> void:
 		return
 	var data: GameData = injected_data
 	if data == null:
-		data = GameData.load_from(content_directory)
+		data = GameData.load_installed(content_directory)
 	Hd2dCityBuildJob.warm_at_boot(presentation.loading)  # RC-409：底板盖着预读城市几何体形状，再收起
 	if data == null:
 		boot_failed.emit()
@@ -357,6 +359,7 @@ func boot() -> void:
 			return
 		boot.call_deferred()
 		return
+	ui.text_service.add_pack_texts(data.pack_texts())
 	await _play_opening()
 	if shutdown.closing:
 		return
@@ -479,6 +482,8 @@ func _event(event: GameEvent) -> void:
 	elif session != null:
 		notice_cards.push(notice_feed.content(session.ctx, ui.label, event))
 	if session != null and major_cards != null:
+		if MajorFeed.resets_session(event):
+			major_cards.clear()
 		for major: Dictionary in major_feed.contents(session.ctx, ui.label, event):
 			major_cards.push(major)
 	if event.type == &"world.map_fragment":
@@ -510,8 +515,8 @@ func _event(event: GameEvent) -> void:
 		LoadingPulse.start(presentation.loading)
 	if event.type == &"app.phase_changed":
 		var phase: int = event.data["phase"]
-		if phase == GameFlow.Phase.SEA and not presentation.loading.visible:
-			# RC-369：搭海上舞台冻结约半秒，先画底板盖住。
+		if phase in [GameFlow.Phase.SEA, GameFlow.Phase.PORT] and not presentation.loading.visible:
+			# RC-369、SUS-003：搭海上或港内舞台冻结约半秒，先画底板盖住。
 			_show_loading()
 			LoadingPulse.start(presentation.loading)
 		switch_stage(phase)
@@ -578,6 +583,7 @@ func _on_loading_frame() -> void:
 	if _loading_stable < STABLE_FRAMES and _loading_frames < LOADING_FRAME_CAP:
 		return
 	Hd2dCityPipelinePrewarm.finish(view)
+	Hd2dCityCameraZoom.snap_if_city(view)
 	get_tree().process_frame.disconnect(_on_loading_frame)
 	presentation.loading.hide()
 	_curtain.hide()
@@ -652,7 +658,7 @@ func switch_stage(phase: int) -> void:
 		interaction.sea_view.set_label_resolver(ui.label)
 		if session != null and session.ctx != null:
 			interaction.sea_view.enter(session.ctx.state)
-		_apply_storm_shake(view)
+		_apply_sea_preferences(view)
 
 	LoadTrace.stage("switch_stage %d entered" % phase)
 	presentation.attach_view(view, phase)
@@ -756,14 +762,21 @@ func _apply_quality() -> void:
 			var stage_node: Object = current.get("stage") if current != null else null
 			if stage_node is Hd2dStage:
 				(stage_node as Hd2dStage).set_tier(Hd2dStage.preferred_tier)
-		_apply_storm_shake(current)
+		_apply_sea_preferences(current)
 
 
-## DEC-HD2D-DETAILS 第 5 条：暴风镜头摇晃按偏好开关（默认关），只影响 HD-2D 海上视图。
-func _apply_storm_shake(view: Node) -> void:
-	if view is Hd2dSeaView and (view as Hd2dSeaView).weather_fx != null:
+## 海上视图在切换舞台与保存偏好时应用。转向目标只属于本次航行。
+func _apply_sea_preferences(view: Node) -> void:
+	if view is Hd2dSeaView:
+		var sea: Hd2dSeaView = view as Hd2dSeaView
+		var gradual: bool = preferences.get("sea_steering", false)
+		if sea.controls != null and sea.controls.steering.enabled != gradual:
+			sea.controls.release_held()
+			sea.controls.steering.enabled = gradual
+		if sea.weather_fx == null:
+			return
 		var shake: bool = preferences.get("storm_shake", false)
-		(view as Hd2dSeaView).weather_fx.set_shake_enabled(shake)
+		sea.weather_fx.set_shake_enabled(shake)
 
 
 func _present_ending(spec: Dictionary) -> bool:

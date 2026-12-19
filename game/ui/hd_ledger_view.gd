@@ -36,18 +36,51 @@ var _k: float
 var _picked: StyleBox
 var _plain: StyleBox
 var _hover: StyleBox
+var _list_top: int = 0
+var _pinned_bottom: bool = false
+var _last_sheet_id: StringName = &""
+var _kept_top: bool = false
+var _ensure_visible: bool = true
+var _ensure_after_restore: bool = false
 
 
 func _ready() -> void:
 	name = "Ledger"
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	UiScale.listen(_rebuild)
+	UiScale.listen(_rescale)
 	hide()
 
 
 func _exit_tree() -> void:
-	UiScale.unlisten(_rebuild)
+	UiScale.unlisten(_rescale)
+
+
+func _rescale() -> void:
+	if not visible or _sheet == null:
+		return
+	var old_k: float = _k if _k > 0.0 else 1.0
+	var new_k: float = UiScale.factor / 1.5
+	var active_scroll: ScrollContainer = (
+		_list if is_instance_valid(_list) else find_child("Choices", true, false) as ScrollContainer
+	)
+	_capture_scroll(active_scroll)
+	if not _pinned_bottom and not is_equal_approx(old_k, new_k):
+		_list_top = roundi(float(_list_top) * new_k / old_k)
+	_ensure_visible = false
+	_ensure_after_restore = true
+	_rebuild()
+
+
+func _capture_scroll(scroll: ScrollContainer) -> void:
+	if not is_instance_valid(scroll):
+		_pinned_bottom = false
+		return
+	var bar: VScrollBar = scroll.get_v_scroll_bar()
+	_list_top = scroll.scroll_vertical
+	_pinned_bottom = (
+		bar.max_value > bar.page + 0.5 and bar.value + bar.page >= bar.max_value - 1.0
+	)
 
 
 func covers_dialogue() -> bool:
@@ -88,6 +121,16 @@ func present(menu: MenuSpec) -> bool:
 		sheet = menu.context.get("ledger")
 	if HdMenuLayout.art == null or sheet == null or not TITLES.has(sheet.id):
 		return false
+	var keep: bool = (_kept_top or visible) and sheet.id == _last_sheet_id
+	_kept_top = false
+	if visible and is_instance_valid(_list) and sheet.id == _last_sheet_id:
+		_capture_scroll(_list)
+	if not keep:
+		_list_top = 0
+		_pinned_bottom = false
+		_ensure_visible = true
+		_ensure_after_restore = false
+	_last_sheet_id = sheet.id
 	_sheet = sheet
 	_detail = menu if menu.context.has("ledger") else null
 	_art = HdMenuLayout.art
@@ -135,6 +178,16 @@ func _sea_menu(menu: MenuSpec) -> bool:
 				break
 	else:
 		return false
+	var keep_bag: bool = (_kept_top or visible) and _last_sheet_id == BAG
+	_kept_top = false
+	if visible and is_instance_valid(_list) and _last_sheet_id == BAG:
+		_capture_scroll(_list)
+	if not keep_bag:
+		_list_top = 0
+		_pinned_bottom = false
+		_ensure_visible = true
+		_ensure_after_restore = false
+	_last_sheet_id = BAG
 	_art = HdMenuLayout.art
 	show()
 	_rebuild()
@@ -186,16 +239,26 @@ func _pick(i: int) -> void:
 		return
 	var option: MenuOption = _sheet.options[i]
 	if option.enabled:
+		_capture_scroll(_list)
+		_kept_top = true
+		_ensure_visible = false
+		_ensure_after_restore = false
+		_current = i
 		if _bag != null:
 			_slot = option.value
-			_current = i
 		host.submit(Choice.answer(option.value))
 
 
 func lingers(choice: Choice) -> bool:
-	if choice.cancelled and _bag != null and _detail == null:
-		_bag = null
-		_slot = -1
+	if choice.cancelled:
+		if _bag != null and _detail == null:
+			_bag = null
+			_slot = -1
+		if choice.return_menu != _last_sheet_id:
+			_kept_top = false
+			_list_top = 0
+			_pinned_bottom = false
+			_ensure_after_restore = false
 	return false
 
 
@@ -299,17 +362,61 @@ func _choices(parent: Control, area: Rect2, split: bool) -> void:
 		if locked and not active and option.enabled:
 			# 副栏点击只申请换选，选择权仍在原父流程。
 			var parent_id: StringName = LedgerSpec.SHIPS if choosing_goods else _sheet.id
-			row.mouse_filter = Control.MOUSE_FILTER_STOP
-			row.pressed.connect(host.navigation.select_parent.bind(parent_id, option.value))
+			row.mouse_filter = Control.MOUSE_FILTER_PASS
+			row.pressed.connect(
+				func() -> void:
+					_capture_scroll(scroll)
+					_kept_top = true
+					_ensure_visible = false
+					_ensure_after_restore = false
+					host.navigation.select_parent(parent_id, option.value)
+			)
 		_style(row, active, locked and active)
 		if active:
 			chosen = row
 		_option(row, i, option, area.size.x, height, active and locked)
 	scroll.size.y = RivetScroll.whole_rows(column, scroll.size.y)
+	var restore_check: bool = _ensure_after_restore
+	_ensure_after_restore = false
 	if not locked:
 		_list = scroll
-	if chosen != null:
+		if _ensure_visible and chosen != null:
+			scroll.ensure_control_visible.call_deferred(chosen)
+		elif _pinned_bottom or _list_top > 0 or restore_check:
+			scroll.scroll_vertical = _list_top
+			_restore_list_scroll.call_deferred(
+				scroll, chosen, _list_top, _pinned_bottom, restore_check
+			)
+		_ensure_visible = false
+	elif _pinned_bottom or _list_top > 0 or restore_check:
+		scroll.scroll_vertical = _list_top
+		_restore_list_scroll.call_deferred(scroll, chosen, _list_top, _pinned_bottom, restore_check)
+	elif chosen != null:
 		scroll.ensure_control_visible.call_deferred(chosen)
+
+
+func _restore_list_scroll(
+	scroll: ScrollContainer,
+	chosen: Control,
+	target_top: int,
+	pin_bottom: bool,
+	ensure_in_view: bool
+) -> void:
+	if not is_instance_valid(scroll):
+		return
+	var bar: VScrollBar = scroll.get_v_scroll_bar()
+	var max_scroll: int = maxi(0, roundi(bar.max_value - bar.page))
+	scroll.scroll_vertical = max_scroll if pin_bottom else clampi(target_top, 0, max_scroll)
+	if ensure_in_view and is_instance_valid(chosen):
+		var top: float = float(scroll.scroll_vertical)
+		var bottom: float = top + scroll.size.y
+		var row_top: float = chosen.position.y
+		var row_bottom: float = row_top + chosen.size.y
+		if row_top < top - 0.5 or row_bottom > bottom + 0.5:
+			scroll.ensure_control_visible(chosen)
+	var rivets: RivetScroll = scroll.get_node_or_null(^"Rivets") as RivetScroll
+	if rivets != null:
+		rivets.refresh()
 
 
 func _option(
@@ -328,6 +435,20 @@ func _option(
 			texture = ItemBagView.picture_for(_art, meta, false)
 			if texture == null:
 				texture = ItemBagView.picture_for(_art, meta, true)
+			if meta.get("equipped", false) == true:
+				reserve = 112
+				var pos: Rect2 = Rect2(width - reserve, 0, reserve - 20, height)
+				var eq: Label = HdLedgerDetail.line(
+					row,
+					host.label(TextRef.ui("trade.equipped")),
+					pos,
+					CELL_FONT - 4,
+					_k,
+					true,
+					TradeDeskView.GOOD
+				)
+				eq.name = "Equipped"
+				eq.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		LedgerSpec.GOODS:
 			texture = UiSkinHd.goods_icon(_art, id)
 			label = _sheet.goods_names[id]
@@ -385,9 +506,9 @@ func _row(parent: Control, height: float, i: int) -> Button:
 	parent.add_child(row)
 	if i >= 0:
 		row.name = "Option%d" % i
+		row.mouse_filter = Control.MOUSE_FILTER_PASS
 		row.set_meta(&"option", _sheet.options[i])
 		row.disabled = not _sheet.options[i].enabled
-		MenuFocus.follow_pointer(row, _can_hover, _focus.bind(i))
 		row.pressed.connect(_pick.bind(i))
 		_rows.append(row)
 	else:
@@ -417,6 +538,7 @@ func _focus(index: int) -> void:
 		else:
 			_note.text = host.label(_sheet.options[index].label)
 			TextFit.refresh(_note)
+	_ensure_visible = true
 	_list.ensure_control_visible(_rows[index])
 
 

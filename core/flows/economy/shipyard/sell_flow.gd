@@ -10,6 +10,7 @@ static func run(ctx: FlowContext, port_id: int) -> FlowResult:
 	# 主导 11-26：成交卡不压在含已卖船的旧名单上。还能再卖时与刷新过的选船名单同一帧发；
 	# 只剩一艘时 208 句不收起旧名单，先说完 208、回到造船厂菜单再发。
 	var sold: Dictionary = {}
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while true:
 		var active: Array[FleetShip] = SupplyRules.active(ctx.state)
 		if active.size() <= 1:
@@ -21,7 +22,9 @@ static func run(ctx: FlowContext, port_id: int) -> FlowResult:
 		var prices: Dictionary = {}
 		for desc: FleetShip in active:
 			prices[desc.ship_uid] = ShipyardUi.credit_for(ctx, desc.ship_uid, port_id)
-		var choice: Choice = await ShipyardUi.pick_ship(ctx, &"shipyard.sell.ship", -1, prices)
+		var choice: Choice = await ShipyardUi.pick_ship(
+			ctx, &"shipyard.sell.ship", -1, prices, -1, cursor
+		)
 		if choice.cancelled:
 			return FlowResult.make(FlowResult.Kind.CANCELLED)
 		sold = await _sell_one(ctx, choice.value, port_id)

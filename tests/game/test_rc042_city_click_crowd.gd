@@ -1,5 +1,5 @@
 # 验收：无（RC-042，线 6 11-11 列为“只差自动化覆盖”：城市点门时门前有人，主角原地来回走不到）
-# 修复：#666 点选寻路把人物占格当障碍，绕开后进门；门格上站着人时停在跟前，不撞人侧滑进别家的门。
+# 修复：#666 点选寻路把人物占格当障碍，绕开后进门；门前非门格站着人堵路时停在占格外，不撞人侧滑进别家的门。
 # 这里用 HD 皮肤、真实内容、真实 main 与城市逐步流程（CityService.run_walk），在开局港放一个不走动的挡路人物，
 # 用鼠标事件点门，核对主角绕开后进了所点的门；门口站着人时停在跟前、不进任何门、流程回到等输入。
 extends UiWalkTest
@@ -51,10 +51,9 @@ func test_click_door_detours_around_person_and_enters() -> void:
 	assert_false(route.is_empty(), "点门后有路线")
 	var crossed: Array[Vector2i] = []
 	for cell: Vector2i in route:
-		var gap: Vector2i = (cell - blocker).abs()
-		if gap.x <= 1 and gap.y <= 1:
+		if cell == blocker:
 			crossed.append(cell)
-	assert_eq(crossed, [] as Array[Vector2i], "路线不进人物 %s 的占格" % blocker)
+	assert_eq(crossed, [] as Array[Vector2i], "路线不进人物 %s 的 1×1 占格" % blocker)
 	assert_true(await _until(func() -> bool: return _done, WALK_SECONDS), "绕开人物走到门口进门")
 	if not _done:
 		gut.p("主角停在 %s，门 %s" % [_walk().position(), door])
@@ -64,7 +63,7 @@ func test_click_door_detours_around_person_and_enters() -> void:
 	assert_false(main.text_box.active, "没有撞人弹出台词")
 
 
-## 门格上站着人：不撞人侧滑进别家的门，停下回到等输入（#666 当场打红叉不动）。
+## 门前一格（非门格）站着人堵死唯一通道：不撞人侧滑进别家的门，停下回到等输入（门格本身走 door_walkthrough 放行）。
 func test_click_crowded_door_stops_short() -> void:
 	if not ready_to_walk():
 		return
@@ -87,8 +86,7 @@ func test_click_crowded_door_stops_short() -> void:
 	assert_true(await _settled(view), "停下回到等输入，没有原地来回")
 	assert_false(_done, "没有进任何门")
 	var here: Vector2i = _walk().position()
-	var gap: Vector2i = (here - blocker).abs()
-	assert_true(maxi(gap.x, gap.y) >= 2, "停在人物占格外（%s，人物 %s）" % [here, blocker])
+	assert_ne(here, blocker, "停在人物占格外（%s，人物 %s）" % [here, blocker])
 	assert_eq(here.x, start.x, "没有被侧滑推离门前直路")
 	assert_false(main.text_box.active, "没有撞人弹出台词")
 
@@ -190,16 +188,18 @@ func _run_city(port: int) -> void:
 	_done = true
 
 
-## 点了会去这扇门的屏幕点：先试门上方的墙（玩家点门楣、挂牌的位置），再试门格本身。
-## 门前站着人时，44° 视角下他的身体会盖住门格，点门格会点到人（goal 先判人物），所以不直接点门格。
+## 点了会去这扇门的屏幕点：优先点门洞内框中心（与反馈 #5 统一收窄门框一致），再试门格本身。
 func _door_point(view: Hd2dCityView, door: Vector2i) -> Vector2:
 	var screen: Rect2 = get_viewport().get_visible_rect()
-	for offset: Vector2i in [
-		Vector2i(0, -2), Vector2i(0, -1), Vector2i(0, -3), Vector2i(-1, -1), Vector2i(1, -1)
-	]:
-		var point: Vector2 = view.cell_screen_position(door + offset)
-		if screen.has_point(point) and Hd2dCityClick.goal(view, point) == door:
-			return point
+	var camera: Camera3D = view.stage.camera()
+	var front: Vector3 = view.door_front(door)
+	for lift: Vector3 in [Vector3(0, 1.2, 0), Vector3(0, 0.8, 0), Vector3(0, 1.8, 0)]:
+		var face_point: Vector2 = camera.unproject_position(front + lift)
+		if screen.has_point(face_point) and Hd2dCityClick.goal(view, face_point) == door:
+			return face_point
+	var cell_point: Vector2 = view.cell_screen_position(door)
+	if screen.has_point(cell_point) and Hd2dCityClick.goal(view, cell_point) == door:
+		return cell_point
 	return Vector2(-1, -1)
 
 

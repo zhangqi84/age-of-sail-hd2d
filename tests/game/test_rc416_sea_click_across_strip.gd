@@ -341,3 +341,31 @@ func _blocked_cell(map: WorldMapDef) -> Array:
 				if not Hd2dSeaSeamClick.movable(map, cell, heading):
 					return [cell, heading]
 	return []
+
+
+## #1904：开启自由转舵后，跨段首步仍由寻路直接接手，不把向西的远目标拆成掉头四步。
+func test_equivalence_c_gradual_mode_preserves_seam_navigation() -> void:
+	if not ready_to_walk():
+		return
+	var next: Dictionary = main.presentation.preferences.duplicate(true)
+	next["sea_steering"] = true
+	main.presentation._save_preferences(next)
+	var seam_tick: Dictionary = await _first_tick(
+		func() -> void:
+			var view: Hd2dSeaView = _view()
+			assert_true(view.controls.steering.enabled)
+			session.ctx.state.player_fleet().heading = 2
+			session.ctx.state.voyage.anchored = false
+			view.refresh()
+			view.controls.steering.aim = Vector2.UP
+			var cell: Vector2i = view._position + Vector2i(-3, 0)
+			await RealInput.click(get_tree(), get_viewport(), view.cell_screen_position(cell))
+	)
+	assert_false(seam_tick.is_empty())
+	assert_eq(session.ctx.state.player_fleet().heading, 6)
+	assert_eq(_view().controls.steering.aim, Vector2.ZERO)
+	if not _keyboard_tick.is_empty():
+		assert_eq(seam_tick, _keyboard_tick, "开启转舵不改变过缝位移与随机取用")
+	next["sea_steering"] = false
+	main.presentation._save_preferences(next)
+	assert_false(_view().controls.steering.enabled)

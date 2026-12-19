@@ -148,3 +148,23 @@ func test_waitress_age_line_carries_age() -> void:
 func _int(row: Dictionary, key: String) -> int:
 	var value: int = row[key]
 	return value
+
+
+func test_dismiss_defaults_to_current_and_refocuses_ship() -> void:
+	var ctx: FlowContext = context()
+	var scripted: ScriptedInteraction = ScriptedInteraction.new(
+		[
+			{"expect": "pub.crew.ship", "choose": 2000},
+			{"expect": "input_number:ui:facility.say.pub.dismiss_ask", "cancelled": true},
+			{"expect": "pub.crew.ship", "cancelled": true}
+		],
+		fail_test
+	)
+	ctx.ui = UiPort.new(scripted, ctx.rng)
+	ctx.services.fleet.descriptor(2000).crew = 10
+	await PubDismissCrewFlow.run(ctx, 0)
+	assert_eq(scripted.number_initials, [10])
+	var result: TextRef = scripted.number_results[0].call(0)
+	assert_eq(result.args, [0, 10])
+	var list: PickListSpec = scripted.menus[1] as PickListSpec
+	assert_eq(list.focus_value, 2000)

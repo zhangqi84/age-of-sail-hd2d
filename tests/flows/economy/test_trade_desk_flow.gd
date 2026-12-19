@@ -101,8 +101,12 @@ func test_offer_at_threshold_sets_the_price_for_the_deal() -> void:
 	var ctx: FlowContext = context()
 	var economy: EconomyService = ctx.services.economy
 	var agreed: Array[int] = []
+	var seen_qty: Array[int] = []
+	var seen_dealt: Array[bool] = []
 	ui.steps = [
-		_action(TradeDeskSpec.HAGGLE),
+		func(desk: TradeDeskSpec) -> int:
+			desk.quantity = 5
+			return TradeDeskSpec.HAGGLE,
 		func(desk: TradeDeskSpec) -> int:
 			assert_eq(desk.stage, &"haggle")
 			assert_eq(desk.say.id, &"ui:market.offer_price")
@@ -115,14 +119,18 @@ func test_offer_at_threshold_sets_the_price_for_the_deal() -> void:
 			assert_eq(desk.row().price, agreed[0])
 			assert_false(desk.row().can_haggle, "讲成后不再讲")
 			assert_eq(desk.say.id, &"ui:market.price_set")
+			seen_qty.append(desk.quantity)
 			desk.quantity = 2
 			return TradeDeskSpec.DEAL,
 		func(desk: TradeDeskSpec) -> int:
+			seen_dealt.append(desk.just_dealt)
 			assert_eq(desk.agreed.size(), 0, "成交后讲成的价作废")
 			return -1,
 	]
 	var before: int = economy.get_money()
 	await BuyFlow.run(ctx, 0)
+	assert_eq(seen_qty, [5] as Array[int], "RCW-0276：议价成功后保留玩家已选数量，不重置为最大量")
+	assert_eq(seen_dealt, [true] as Array[bool], "UX-004：刚成交返回本页带 just_dealt 标记")
 	assert_eq(economy.get_money(), before - agreed[0] * 2)
 
 
@@ -228,3 +236,50 @@ func test_shop_sell_counter_price_keeps_the_luck_roll() -> void:
 			assert_not_null(refused, "检定没过也有台词")
 			if refused != null:
 				assert_eq(refused.id, &"ui:item_shop.counter_refused")
+
+
+## UX-051：同槽按实际攻防比较；同品级不抹平差异，其他槽和非装备的数值不参与比较。
+func test_shop_gear_grade_and_comparison_buy_and_sell() -> void:
+	var ctx: FlowContext = context()
+	var items: Array[Dictionary] = ctx.data.rows_for_test(&"items")
+	ctx.state.calendar.tick = 0
+	ctx.state.port(0).shop_item_ids = [0, 1, 2]
+	ctx.state.party.item_ids.fill(-1)
+	for id: int in 5:
+		items[id]["category"] = [3, 6, 7, 0, 6][id]
+		ctx.state.items[id].rating_or_discovery = 20
+		ctx.state.items[id].equipped = false
+		ctx.state.party.item_ids[id] = id
+	var desk: TradeDeskSpec = TradeDeskSpec.start(&"shop_buy")
+	for slot: int in [0, 1]:
+		var other: ItemState = ctx.state.items[4 - slot]
+		other.equipped = true
+		var worn: ItemState = ctx.state.items[3 + slot]
+		worn.equipped = false
+		TradeDeskRows.shop_buy(ctx, 0, desk)
+		assert_eq(desk.rows[slot].comparison.id, &"ui:trade.unequipped")
+		assert_null(desk.rows[slot].current)
+		assert_null(desk.rows[2].grade)
+		assert_null(desk.rows[2].comparison)
+		var grades: Array[int] = [2, 1]
+		assert_eq(desk.rows[slot].grade.id, ItemUseRules.grade_text(grades[slot]).id)
+		worn.equipped = true
+		for rating: int in [10, 20, 30, 21]:
+			worn.rating_or_discovery = rating
+			var key: StringName = &"ui:trade.equal"
+			if rating != 20:
+				key = &"ui:trade.stronger" if rating < 20 else &"ui:trade.weaker"
+			var before: Dictionary = ctx.state.to_dict()
+			TradeDeskRows.shop_buy(ctx, 0, desk)
+			assert_eq(desk.rows[slot].comparison.id, key)
+			var selling: TradeDeskSpec = TradeDeskSpec.start(&"shop_sell")
+			TradeDeskRows.shop_sell(ctx, selling)
+			assert_eq(selling.rows[slot].comparison.id, key)
+			assert_eq(selling.rows[slot].current.id, &"ui:trade.current_gear")
+			assert_null(selling.rows[2].comparison)
+			var own: TradeDeskRow = selling.rows[3 + slot]
+			assert_true(own.tag_good)
+			assert_not_null(own.grade)
+			assert_null(own.comparison)
+			assert_null(own.current)
+			assert_eq(ctx.state.to_dict(), before)

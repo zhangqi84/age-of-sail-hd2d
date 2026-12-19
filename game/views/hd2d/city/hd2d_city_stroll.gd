@@ -24,6 +24,9 @@ const EASE_S: float = 0.2
 ## 原来落后一格就加速（最多 2 倍），里斯本站着 60 秒里在走的帧有三成在追赶、最快 3.05 米/秒。
 const CATCHUP_AFTER: int = 4
 const CATCHUP_MAX: float = 1.25
+## 队列走空后在 walk 保持步态的最大宽限期（秒，对齐 1 拍空闲帧 0.25s）：
+## 既不断开连步相位，也不在停步后长时间定格在迈步帧。
+const MAX_GRACE_S: float = 0.25
 ## 行走专项 B1（用户 2026-11-10）：起停加缓动、落后时加速追上，不再瞬移；为假时按改前的定速与对齐。
 static var smooth: bool = true
 
@@ -46,8 +49,53 @@ func _init(node: Hd2dCharacter) -> void:
 	position = node.position
 
 
+## 是否应排进平滑漫步队列：1–2 格步移且开启连续走或步长大于 0；≥3 格跳格仍直接落位。
+static func accepts_step(offset: Vector2i, step_s: float, continuous: bool) -> bool:
+	var span: int = maxi(absi(offset.x), absi(offset.y))
+	return span > 0 and span <= 2 and (continuous or step_s > 0.0)
+
+
+## 宽限期时长：有步长时不超过 MAX_GRACE_S；连续行走模式下即使动画速度设为“立即”（step_s=0）仍保留平滑步态。
+static func grace_seconds(step_s: float, continuous: bool) -> float:
+	if step_s > 0.0:
+		return minf(step_s, MAX_GRACE_S)
+	return MAX_GRACE_S if continuous else 0.0
+
+
+static func advance_all(
+	strolls: Dictionary,
+	delta: float,
+	cell_m: float,
+	step_s: float,
+	continuous: bool,
+	snap: Callable
+) -> void:
+	var hold: float = grace_seconds(step_s, continuous)
+	for stroll: Hd2dCityStroll in strolls.values():
+		stroll.advance(delta, cell_m, hold, snap)
+
+
+## 离城或换会话复用同图时清掉残留漫步队列与旧格记录，回城后直接按规则落位。
+static func reset_all(strolls: Dictionary) -> void:
+	for stroll: Hd2dCityStroll in strolls.values():
+		if is_instance_valid(stroll.sprite):
+			stroll.sprite.remove_meta(&"cell")
+		stroll.place(stroll.position)
+	strolls.clear()
+
+
+## 优先按本步实际位移推断朝向，避免路人迈步时朝向与位移不一致。
+static func step_facing(offset: Vector2i, fallback: StringName) -> StringName:
+	if offset == Vector2i.ZERO:
+		return fallback
+	if absi(offset.x) >= absi(offset.y):
+		return &"right" if offset.x > 0 else &"left"
+	return &"down" if offset.y > 0 else &"up"
+
+
 ## core 让路人走了一格：排进队列；落后超过 BACKLOG 格时丢掉最早的格，画面直接对齐。
 func push(target: Vector3, facing: StringName) -> void:
+	grace = 0.0
 	if points.is_empty():
 		sprite.play(Hd2dSpriteAnimator.WALK, facing)
 	points.append(target)

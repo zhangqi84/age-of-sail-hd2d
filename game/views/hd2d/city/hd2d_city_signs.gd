@@ -8,8 +8,8 @@ extends RefCounted
 const FALLBACK_TEXTURE_SIZE: int = 64
 ## 遮挡半透明的视深余量（米）：城市视图以主角头部为圆心给挂牌单独做小圆淡出（Hd2dCityView.SIGN_FADE_HEAD_M），
 ## 牌板比头部近出这么多且盖到头部附近时淡出。2026-10-25 起人物按俯角拉伸，站在挂牌正下方时牌板挡脸，
-## 由原来的 3.5（只在人物走到房子后面时淡出）改为 0.3。墙与烟囱用着色器默认的 0.5。
-const FADE_DEPTH_MARGIN: float = 0.3
+## 由原来的 3.5（只在人物走到房子后面时淡出）改为 0.08。墙与烟囱用着色器默认的 0.5。
+const FADE_DEPTH_MARGIN: float = 0.08
 ## 牌板两侧都放不下时，铁臂离户角至少这么远（米）。
 const WALL_MARGIN: float = 0.15
 ## 9.41 挂点搜索：铁臂根部离门洞或门框外沿至少这么远（米）。
@@ -521,6 +521,7 @@ func _shaded(color: Color) -> ShaderMaterial:
 	material.set_shader_parameter(&"albedo", color)
 	material.set_shader_parameter(&"roughness", 0.8)
 	material.set_shader_parameter(&"depth_margin", FADE_DEPTH_MARGIN)
+	material.set_shader_parameter(&"fade_max", 0.8)
 	fade_materials.append(material)
 	return material
 
@@ -553,3 +554,22 @@ static func window_blocks(mesh: Hd2dCityHouseMesh, house: Hd2dCityHouses.House) 
 		if slot.y > slot.x:
 			found.append(slot)
 	return found
+
+
+## 牌板中心投到主角头部附近才增强轮廓，背后的挂牌不参与。
+static func covers_head(root: Node3D, camera: Camera3D, head: Vector3, feet_z: float) -> bool:
+	if root == null or not root.is_inside_tree():
+		return false
+	var space: Transform3D = camera.global_transform.affine_inverse()
+	var target: Vector3 = space * head
+	for sign: Node in root.get_children():
+		var board: Node3D = sign.get_node_or_null("Board") as Node3D
+		if board == null or board.global_position.z <= feet_z:
+			continue
+		var p: Vector3 = space * board.global_position
+		if p.z >= 0.0 or p.z <= target.z + FADE_DEPTH_MARGIN:
+			continue
+		var delta: Vector3 = p * (target.z / p.z) - target
+		if delta.length() < Hd2dCityView.SIGN_FADE_RADIUS_METERS:
+			return true
+	return false

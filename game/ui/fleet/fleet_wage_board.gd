@@ -35,6 +35,7 @@ var _value: int = 0
 var _rows: Array[Button] = []
 var _change_label: Label
 var _amount_label: Label
+var _field: SpinBox
 var _total_label: Label
 
 
@@ -122,6 +123,14 @@ func totals() -> Vector2i:
 
 
 func handle_input(event: InputEvent) -> bool:
+	if _number != null and HdEditableNumber.handle_digit(event, _field):
+		return true
+	if HdEditableNumber.digit_char(event) == "0":
+		return true
+	return _navigation_input(event)
+
+
+func _navigation_input(event: InputEvent) -> bool:
 	if _spec == null:
 		return false
 	for action: StringName in [&"app_up", &"app_down"]:
@@ -134,7 +143,7 @@ func handle_input(event: InputEvent) -> bool:
 			return true
 	if GameInputActions.pressed(event, &"app_confirm") and not event is InputEventMouseButton:
 		if _number != null:
-			host.submit(Choice.answer(_value))
+			_done()
 		else:
 			_pick(_focus)
 		return true
@@ -352,6 +361,13 @@ func _detail(body: Control, k: float) -> void:
 		amount, host.label(TextRef.ui("fleet.wage.amount", [shown])), 36, ParchmentSkin.INK, k
 	)
 	_amount_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if _number != null:
+		_amount_label.hide()
+		_field = HdEditableNumber.field(
+			_low(), _number.maximum, shown, TextFit.font_size(36, k), _set_value
+		)
+		amount.add_child(_field)
+		HdEditableNumber.bind_submit(_field, null, _set_value, [shell.done_button()])
 	var steps: HBoxContainer = HBoxContainer.new()
 	steps.name = "Steps"
 	steps.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -420,7 +436,8 @@ func _pick(index: int) -> void:
 ## “确定”：金额题作答中交金额；否则退出名单（交回指令菜单）。
 func _done() -> void:
 	if _number != null:
-		host.submit(Choice.answer(_value))
+		if not HdEditableNumber.consume_or_commit(_field, null, _set_value):
+			host.submit(Choice.answer(_value))
 	elif host != null:
 		host.cancel()
 
@@ -428,13 +445,14 @@ func _done() -> void:
 func _step(delta: int) -> void:
 	if _number == null:
 		return
-	_set_value(_value + delta)
+	HdEditableNumber.adjust(_field, _value + delta, _set_value)
 
 
 func _set_value(amount: int) -> void:
 	if _number == null:
 		return
 	_value = clampi(amount, _low(), _number.maximum)
+	_field.set_value_no_signal(_value)
 	var current: int = _wage(_chosen)
 	if is_instance_valid(_change_label):
 		_change_label.text = host.label(TextRef.ui("fleet.wage.change", [current, _value]))

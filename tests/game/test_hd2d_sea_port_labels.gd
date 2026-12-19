@@ -139,3 +139,77 @@ func test_view_labels_window_ports_and_marks_auto_destination() -> void:
 	assert_false(view.markers.destination.visible, "停止自动航行后隐藏")
 	assert_true(view.port_labels.shown_ids().is_empty())
 	view.leave()
+
+
+## RCW-0274：港徽标靠视口右/上边缘时，长港名牌夹回安全边距内，末字与边框不被裁切，点击仍命中该港。
+func test_edge_port_nameplate_clamped_inside_viewport() -> void:
+	var vp: SubViewport = SubViewport.new()
+	vp.size = Vector2i(1280, 720)
+	add_child_autofree(vp)
+	var labels: Hd2dSeaPortLabels = Hd2dSeaPortLabels.new()
+	vp.add_child(labels)
+	var camera: Camera3D = Camera3D.new()
+	vp.add_child(camera)
+	camera.position = Vector3(0.0, 20.0, 20.0)
+	camera.look_at(Vector3.ZERO, Vector3.UP)
+	await get_tree().process_frame
+	var viewport: Vector2 = labels.get_viewport_rect().size
+	assert_gt(viewport.x, 100.0)
+	var ray_origin: Vector3 = camera.project_ray_origin(Vector2(viewport.x - 4.0, 6.0))
+	var ray_dir: Vector3 = camera.project_ray_normal(Vector2(viewport.x - 4.0, 6.0))
+	var anchor: Vector3 = ray_origin + ray_dir * 25.0
+	labels._cells[33] = Vector2i(216, 248)
+	labels.show_ports([33] as Array[int], {33: "阿姆斯特丹"}, {33: anchor})
+	labels.place(camera)
+	var plate: PanelContainer = labels.plates[33]
+	assert_gte(plate.position.x, 0.0, "不越左缘")
+	assert_lte(plate.position.x + plate.size.x, viewport.x + 0.5, "长港名不越右缘")
+	assert_gte(plate.position.y, 0.0, "不越顶缘")
+	assert_lte(plate.position.y + plate.size.y, viewport.y + 0.5, "不越底缘")
+	assert_eq(
+		labels.hit_cell(Rect2(plate.position, plate.size).get_center()),
+		Vector2i(216, 248),
+		"夹回屏内后点击仍命中阿姆斯特丹"
+	)
+	# 同边两港夹边时互不叠压，点击各自中心都能命中对应港口（按视觉绘制反序拾取）。
+	var ray1: Vector3 = (
+		camera.project_ray_origin(Vector2(640.0, 1.0))
+		+ camera.project_ray_normal(Vector2(640.0, 1.0)) * 25.0
+	)
+	var ray2: Vector3 = (
+		camera.project_ray_origin(Vector2(640.0, 49.0))
+		+ camera.project_ray_normal(Vector2(640.0, 49.0)) * 25.0
+	)
+	labels._cells[34] = Vector2i(220, 248)
+	labels.show_ports([33, 34] as Array[int], {33: "阿姆斯特丹", 34: "汉堡"}, {33: ray1, 34: ray2})
+	labels.place(camera)
+	var p1: PanelContainer = labels.plates[33]
+	var p2: PanelContainer = labels.plates[34]
+	var r1: Rect2 = Rect2(p1.position, p1.size)
+	var r2: Rect2 = Rect2(p2.position, p2.size)
+	assert_false(r1.intersects(r2), "同边夹回的两块港名牌互相避让不重叠")
+	assert_eq(labels.hit_cell(r1.get_center()), Vector2i(216, 248), "点第一牌命中 33 号港")
+	assert_eq(labels.hit_cell(r2.get_center()), Vector2i(220, 248), "点第二牌命中 34 号港")
+	# 紧邻两牌本体优先于扩充容错区：点上牌底缘内侧 1 像素仍命中上牌，反序展示同样准确。
+	var near_y: float = r1.end.y + r2.size.y + 2.5
+	var ray_near: Vector3 = (
+		camera.project_ray_origin(Vector2(640.0, near_y))
+		+ camera.project_ray_normal(Vector2(640.0, near_y)) * 25.0
+	)
+	labels.show_ports([33, 34] as Array[int], {33: "阿姆斯特丹", 34: "汉堡"}, {33: ray1, 34: ray_near})
+	labels.place(camera)
+	r1 = Rect2(p1.position, p1.size)
+	r2 = Rect2(p2.position, p2.size)
+	var inner_rim: Vector2 = Vector2(r1.get_center().x, r1.end.y - 1.0)
+	assert_eq(labels.hit_cell(inner_rim), Vector2i(216, 248), "上牌底缘内侧 1px 不被下牌扩充区抢走")
+	assert_eq(labels.hit_cell(r2.get_center()), Vector2i(220, 248), "下牌中心仍命中 34 号港")
+	labels.show_ports([34, 33] as Array[int], {33: "阿姆斯特丹", 34: "汉堡"}, {33: ray1, 34: ray_near})
+	labels.place(camera)
+	r1 = Rect2(p1.position, p1.size)
+	r2 = Rect2(p2.position, p2.size)
+	assert_eq(
+		labels.hit_cell(Vector2(r1.get_center().x, r1.end.y - 1.0)),
+		Vector2i(216, 248),
+		"反序排列时上牌内缘仍命中 33 号港"
+	)
+	assert_eq(labels.hit_cell(r2.get_center()), Vector2i(220, 248), "反序排列时下牌中心命中 34 号港")

@@ -22,12 +22,18 @@ static func can_show(hud_visible: bool, at_sea: bool, busy: bool) -> bool:
 
 
 ## 这次刷新目标条要不要带剧情行；now 为毫秒时钟（Time.get_ticks_msec）。
-func show_story(state: GameState, key: String, now: int) -> bool:
+func show_story(state: GameState, key: String, now: int, pinned: bool = false) -> bool:
 	var identifier: int = state.get_instance_id() if state != null else 0
 	if identifier != _state_id:
 		_state_id = identifier
 		_shown = ""
 		_until = 0
+	# 常驻目标也要清掉前一阶段挂起的刷新，否则 stale 会每帧要求重排。
+	if pinned:
+		_waiting = false
+		_until = 0
+		_shown = key
+		return true
 	if key.is_empty():
 		_waiting = false
 		_until = 0

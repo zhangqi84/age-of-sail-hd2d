@@ -76,7 +76,7 @@ func test_guide_card_shown_once() -> void:
 	assert_not_null(card, "用现有信息卡")
 	assert_eq(card.placement, InfoCardSpec.PLACE_CENTER)
 	var rows: Array = card.sections[0]["rows"]
-	assert_eq(rows.size(), 4, "左键走、右键跑、方向键、船锚开菜单")
+	assert_eq(rows.size(), 6, "左键走、右键跑、方向键、地图快捷键、舰队快捷键、船锚开菜单")
 	assert_false(await CityGuide.present(asked, true, &"mouse"), "看过不再出")
 	assert_eq(asked.menus.size(), 1)
 
@@ -145,6 +145,171 @@ func test_other_seen_flags_survive_settings_change() -> void:
 	main.presentation._save_preferences(next)
 	assert_true(_saved(main, "duel_tutorial_seen"))
 	assert_true(main.ending_seen("main_0"))
+
+
+## 玩家反馈 #3b / RCW-0266 / RCW-0267：首次城市操作说明卡透出地图与舰队快捷键，并随改键动态更新。
+func test_guide_surfaces_harbor_map_shortcut_and_follows_rebind() -> void:
+	var text: TextService = TextService.load_from("res://content/text")
+	GameInputBindings.reset()
+	var rows: Array = CityGuide.card(&"mouse").sections[0]["rows"]
+	var map_line: TextRef = rows[3]
+	var fleet_line: TextRef = rows[4]
+	assert_eq(text.plain(map_line), "M 键：打开／关闭海港与航海地图")
+	assert_eq(text.plain(fleet_line), "F 键：打开舰队菜单")
+	assert_eq(text.plain(TextRef.ui("bindings.app_harbor_map")), "海港／航海地图")
+	assert_has(HdBindingPage.GROUPS[1][1], &"app_harbor_map", "海港／航海地图快捷键挂在移动设置组")
+	var key: InputEventKey = InputEventKey.new()
+	key.keycode = KEY_H
+	key.physical_keycode = KEY_H
+	key.pressed = true
+	var rebound: Dictionary = GameInputBindings.rebind({}, &"app_harbor_map", "keyboard", key)
+	var ok: bool = rebound["ok"]
+	assert_true(ok, "允许改绑到空闲字母键")
+	GameInputBindings.apply(rebound["keymaps"])
+	var fkey: InputEventKey = InputEventKey.new()
+	fkey.keycode = KEY_G
+	fkey.physical_keycode = KEY_G
+	fkey.pressed = true
+	var rebound_f: Dictionary = GameInputBindings.rebind(
+		rebound["keymaps"], &"app_fleet", "keyboard", fkey
+	)
+	var ok_f: bool = rebound_f["ok"]
+	assert_true(ok_f, "允许改绑舰队快捷键到空闲字母键")
+	GameInputBindings.apply(rebound_f["keymaps"])
+	rows = CityGuide.card(&"mouse").sections[0]["rows"]
+	map_line = rows[3]
+	fleet_line = rows[4]
+	assert_eq(text.plain(map_line), "H 键：打开／关闭海港与航海地图", "首次弹窗地图文案动态读取当前绑定键")
+	assert_eq(text.plain(fleet_line), "G 键：打开舰队菜单", "首次弹窗舰队文案动态读取当前绑定键")
+	GameInputBindings.reset()
+
+
+## 玩家反馈 #3b / RCW-0266：港内按 M 开关海港地图；海上按 M 开关航海图（含推进排队与选格屏蔽）。
+func test_harbor_map_hotkey_triggers_in_port_and_ignores_sea_or_blocked() -> void:
+	GameInputBindings.reset()
+	var port_input: TravelInput = TravelInput.new()
+	port_input.sea = false
+	port_input.continuous = true
+	add_child_autofree(port_input)
+	var received: Array[Array] = []
+	port_input.answered.connect(
+		func(action: StringName, value: int) -> void: received.append([action, value])
+	)
+	var press_m: Callable = func() -> void:
+		var ev: InputEventKey = InputEventKey.new()
+		ev.keycode = KEY_M
+		ev.physical_keycode = KEY_M
+		ev.pressed = true
+		get_viewport().push_input(ev)
+	# 菜单／主栏占用时阻断。
+	port_input.waiting = true
+	port_input.move_blocked = func() -> bool: return true
+	press_m.call()
+	await wait_process_frames(1)
+	assert_true(received.is_empty(), "菜单占用时按 M 不触发海港地图")
+	# 城内自由行走时按 M 直达 harbor_map。
+	port_input.move_blocked = func() -> bool: return false
+	press_m.call()
+	await wait_process_frames(1)
+	assert_eq(received.size(), 1)
+	if not received.is_empty():
+		var pair: Array = received[0]
+		assert_eq(pair, [&"side_menu", TravelInput.SIDEBAR.find(&"harbor_map")])
+	port_input.queue_free()
+	await wait_process_frames(1)
+	# 海上等待中与推进中按 M 均映射为 chart；选格模式屏蔽，停船优先不被覆盖。
+	var sea_input: TravelInput = TravelInput.new()
+	sea_input.sea = true
+	add_child_autofree(sea_input)
+	var sea_received: Array[Array] = []
+	sea_input.answered.connect(
+		func(action: StringName, value: int) -> void: sea_received.append([action, value])
+	)
+	sea_input.waiting = true
+	press_m.call()
+	await wait_process_frames(1)
+	assert_eq(sea_received, [[&"chart", 0]], "海上等待态按 M 直达航海图")
+	sea_received.clear()
+	sea_input.waiting = false
+	press_m.call()
+	await wait_process_frames(1)
+	sea_input.waiting = true
+	await wait_process_frames(2)
+	assert_eq(sea_received, [[&"chart", 0]], "海上推进中按 M 排队补发航海图")
+	sea_received.clear()
+	sea_input.set_map_mode(true)
+	press_m.call()
+	await wait_process_frames(1)
+	assert_true(sea_received.is_empty(), "海上选格模式下按 M 不误开航海图")
+	sea_input.set_map_mode(false)
+	sea_input.steering.enabled = true
+	sea_input.waiting = false
+	sea_input.action_pressed(&"stop")
+	press_m.call()
+	sea_input.waiting = true
+	await wait_process_frames(2)
+	assert_eq(sea_received, [[&"stop", 0]], "自由转舵排队停船时按 M 不覆盖停船")
+	sea_input.queue_free()
+	await wait_process_frames(1)
+	# 打开的 MapPanel 在防误触期后按 M 关闭。
+	var panel: MapPanel = MapPanel.new()
+	add_child_autofree(panel)
+	panel._show()
+	panel._accept_at = 0
+	assert_true(panel.visible)
+	press_m.call()
+	await wait_process_frames(2)
+	assert_false(panel._open, "海港地图打开时再按 M 关闭")
+	panel.queue_free()
+	await wait_process_frames(1)
+	# 打开的 SeaChartView 全图按 M 关闭（走 _go_back -> host.cancel）。
+	var ui: GameUi = GameUi.new()
+	add_child_autofree(ui)
+	ui.text_service = TextService.load_from("res://content/text")
+	var chart_spec: SeaChartSpec = SeaChartSpec.new()
+	chart_spec.id = SeaChartSpec.SELECT
+	chart_spec.title = TextRef.ui("common.back")
+	chart_spec.cell = Vector2i(10, 10)
+	chart_spec.fleet_position = Vector2i(10 * SeaChartRules.CELL, 10 * SeaChartRules.CELL)
+	chart_spec.charted.resize(SeaChartRules.ROWS * SeaChartRules.STRIDE)
+	chart_spec.charted.fill(true)
+	var tiles: PackedByteArray = PackedByteArray()
+	tiles.resize(2160 * 1080)
+	chart_spec.map = WorldMapDef.new(2160, 1080, tiles)
+	var chart_done: Array[bool] = [false]
+	var chart_cancelled: Array[bool] = [false]
+	var open_chart: Callable = func() -> void:
+		var answer: Choice = await ui.choose(chart_spec)
+		chart_done[0] = true
+		chart_cancelled[0] = answer.cancelled
+	open_chart.call()
+	await wait_process_frames(2)
+	assert_true(ui.sea_chart.visible, "航海图全图已打开")
+	press_m.call()
+	await wait_process_frames(2)
+	assert_true(chart_done[0] and chart_cancelled[0], "航海图打开时再按 M 关闭")
+	if ui.active:
+		ui.release_for_quit()
+	ui.queue_free()
+	await wait_process_frames(1)
+	# 海上命令列展开时按 M 收列并发出 chart 请求；若海图钮禁用则忽略不崩。
+	var hud: GameHud = GameHud.new()
+	add_child_autofree(hud)
+	hud.set_phase(GameFlow.Phase.SEA)
+	var hud_req: Array[StringName] = []
+	hud.sidebar_requested.connect(func(act: StringName) -> void: hud_req.append(act))
+	hud.fleet_bar.chart_button.disabled = false
+	hud.set_sea_open(true)
+	press_m.call()
+	await wait_process_frames(1)
+	assert_false(hud.sea_menu.open, "命令列按 M 收起")
+	assert_eq(hud_req, [&"chart"] as Array[StringName], "命令列按 M 发出 chart 请求")
+	hud_req.clear()
+	hud.fleet_bar.chart_button.disabled = true
+	hud.set_sea_open(true)
+	press_m.call()
+	await wait_process_frames(1)
+	assert_true(hud_req.is_empty(), "无测绘格时命令列按 M 不发 chart")
 
 
 func _saved(main: GameMain, key: String) -> bool:

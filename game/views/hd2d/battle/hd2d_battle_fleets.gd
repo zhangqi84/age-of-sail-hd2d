@@ -38,6 +38,9 @@ func choose(view: Hd2dBattleView, menu: MenuSpec) -> Choice:
 		panel.set_prompt(view.overlay.label(TextRef.ui(STRIP + "." + String(device))))
 	say.call(strip.device)
 	strip.device_changed.connect(say)
+	for row: int in menu.options.size():
+		if menu.options[row].value == menu.initial_focus:
+			panel.current = row
 	panel.show_list(view.overlay.label(TextRef.ui("battle.fleets.title")), entries)
 	var index: int = await panel.picked
 	strip.device_changed.disconnect(say)

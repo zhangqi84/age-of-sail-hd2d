@@ -138,6 +138,7 @@ func _freeze() -> void:
 	for button: Button in _rows + _action_buttons:
 		button.focus_mode = Control.FOCUS_NONE
 		button.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_paint_rows()
 	if is_inside_tree():
 		get_viewport().gui_release_focus()
 
@@ -327,7 +328,6 @@ func _row(index: int, k: float) -> Button:
 	row._trail = (
 		null if data.get("muted", false) == true else head.get_node_or_null(^"Value") as Label
 	)
-	MenuFocus.follow_pointer(row)
 	row.focus_entered.connect(_show_if_moved.bind(index))
 	row.pressed.connect(
 		func() -> void:
@@ -445,10 +445,21 @@ func _paint_rows() -> void:
 	if on_card:
 		bar.modulate_color = Color(1, 1, 1, DIM)
 	var plain: StyleBoxEmpty = StyleBoxEmpty.new()
+	var hover: StyleBox = plain
+	if HdWidgets.has_cut(_art, "list.row.hover"):
+		hover = HdPaper.row(_art, "list.row.hover", _k(), 0)
+	else:
+		var tint: StyleBoxFlat = StyleBoxFlat.new()
+		tint.bg_color = Color(ParchmentSkin.LINE, 0.18)
+		hover = tint
 	for row_index: int in _rows.size():
-		var style: StyleBox = bar if row_index == _current else plain
-		for state: StringName in [&"normal", &"hover", &"pressed", &"hover_pressed", &"focus"]:
-			_rows[row_index].add_theme_stylebox_override(state, style)
+		var row: Button = _rows[row_index]
+		var selected: bool = row_index == _current
+		var style: StyleBox = bar if selected else plain
+		for state: StringName in [&"normal", &"pressed", &"hover_pressed", &"focus"]:
+			row.add_theme_stylebox_override(state, style)
+		var preview: bool = not selected and not row.disabled and not _held
+		row.add_theme_stylebox_override(&"hover", hover if preview else style)
 
 
 func on_card() -> bool:

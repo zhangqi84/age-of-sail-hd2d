@@ -68,6 +68,7 @@ var hook_icon: TextureRect
 var hook_badge: PanelContainer
 var message: Label
 ## A2 帧 11、12：撤退气泡、箭头与撤出横幅。
+var locked: DisabledHint = DisabledHint.new()
 var retreat: HdBattleRetreat
 ## A2 帧 06：信号面板与“已下达信号”短讯。
 var signals: HdBattleSignals
@@ -112,6 +113,7 @@ func _init() -> void:
 	target_card = HdBattleTargetCard.new()
 	root.add_child(target_card)
 	hint_strip = HdBattleHintStrip.new()
+	hint_strip.mouse_filter = Control.MOUSE_FILTER_STOP
 	hint_strip.set_texts(label)
 	root.add_child(hint_strip)
 	# 钩索标记：深底金边圆章托着图标，海面上看得清（主导 11-13）。
@@ -127,6 +129,9 @@ func _init() -> void:
 	retreat = HdBattleRetreat.new()
 	retreat.host = self
 	root.add_child(retreat)
+	retreat.arrow_layer.reparent(root, false)
+	root.move_child(retreat.arrow_layer, 0)
+	root.add_child(locked)
 	signals = HdBattleSignals.new()
 	signals.host = self
 	root.add_child(signals)
@@ -176,6 +181,10 @@ func show_state(next: BattleHudState) -> void:
 	message.text = next.message
 	message.visible = not next.message.is_empty()
 	_set_menu(next.menu, command_list, false)
+	for index: int in buttons.size():
+		var option: CombatHudOption = next.menu.options[index]
+		if not option.enabled and not option.hint.is_empty() and not next.menu.held:
+			locked.watch_combat(buttons[index], option.hint, self)
 	command_panel.visible = next.menu != null and not orders.open and not items.open
 	_layout()
 
@@ -256,6 +265,56 @@ func show_hint(text: String) -> void:
 	TextFit.refresh(message)
 
 
+## 常驻位置不随行数、消息显隐变化；原位子面板只在展开时另占空间。
+func focus_keepouts(targeting: bool = false) -> Array[Rect2]:
+	var safe: Rect2 = DisplayLayout.safe_rect(get_viewport().get_visible_rect().size)
+	var k: float = _k()
+	var right: float = safe.end.x - (1920.0 - COMMAND.position.x) * k
+	for panel: Control in [orders.panel, items.panel]:
+		if panel.is_visible_in_tree():
+			right = minf(right, panel.get_global_rect().position.x)
+	var top: float = maxf(top_bar.get_global_rect().end.y, message.get_global_rect().end.y)
+	var own: Rect2 = own_panel.get_global_rect()
+	var result: Array[Rect2] = [
+		Rect2(safe.position, Vector2(safe.size.x, top - safe.position.y)),
+		Rect2(right, safe.position.y, safe.end.x - right, safe.size.y),
+		own,
+		compass_box(own, k),
+		enemy_panel.get_global_rect()
+	]
+	if targeting or hint_strip.visible:
+		result.append(hint_strip.get_global_rect())
+	return result
+
+
+## 两船相距很远时，只让出当下实际显示的区域。
+func visible_keepouts(include_target: bool = true) -> Array[Rect2]:
+	var result: Array[Rect2] = []
+	for panel: Control in _panels():
+		if panel.is_visible_in_tree() and (include_target or panel != target_card):
+			result.append(panel.get_global_rect())
+	result.append(compass_box(own_panel.get_global_rect(), _k()))
+	for strip: Control in [message, hint_strip]:
+		if strip.visible:
+			result.append(strip.get_global_rect())
+	return result
+
+
+## 目标卡跟着选船避让。布局给出的右下原位优先，其次试指令栏左侧、己方舰栏上方。
+func place_target(ships: Array[Rect2]) -> void:
+	var safe: Rect2 = DisplayLayout.safe_rect(get_viewport().get_visible_rect().size)
+	var obstacles: Array[Rect2] = visible_keepouts(false)
+	obstacles.append_array(ships)
+	# 两船相距远、放大后的整卡放不下时，逐档收紧卡内排版，最多退回标准尺寸。
+	var k: float = _k()
+	var minimum: float = k / maxf(UiScale.user_factor, 1.0)
+	while not target_card.place_clear(safe, obstacles, GAP * k):
+		if k <= minimum:
+			break
+		k = maxf(minimum, k - minimum / 8.0)
+		_fit_target(k)
+
+
 ## 方位箭头要避开的区域：舰栏和指令框没显示时也留出来；指令框按行数变高，留到敌舰框上方。箭头不随菜单开合跳动。
 func arrow_keepouts() -> Array[Rect2]:
 	var result: Array[Rect2] = []
@@ -284,6 +343,7 @@ func _panels() -> Array[Control]:
 
 func _apply_art() -> void:
 	if art == null:
+		retreat.set_art(null, _k())
 		return
 	top_bar.set_art(art)
 	var k: float = _k()
@@ -361,6 +421,11 @@ func _layout() -> void:
 		panel.fit(k)
 	_place(own_panel, OWN)
 	_place(enemy_panel, ENEMY)
+	_fit_target(k)
+	hint_strip.fit(safe, k)
+
+
+func _fit_target(k: float) -> void:
 	target_card.fit(k)
 	target_card.size = Vector2(TARGET_WIDTH * k, 0)
 	target_card.reset_size()
@@ -369,7 +434,6 @@ func _layout() -> void:
 		enemy_panel.get_rect().end.x - target_card.size.x,
 		enemy_panel.get_rect().end.y - target_card.size.y
 	)
-	hint_strip.fit(safe, k)
 
 
 ## 战况条（规划 C3）：按设计位置摆；界面放大到超出窗口（如 150%）时改为在安全区内居中、宽度收到

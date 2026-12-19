@@ -17,14 +17,18 @@ class ZoomProbe:
 		return false
 
 
+var _was_default_run: bool = true
+
+
 func before_each() -> void:
 	Hd2dCityView.continuous_default = true
+	_was_default_run = TravelInput.default_run
 	TravelInput.default_run = true
 
 
 func after_each() -> void:
 	Hd2dCityView.continuous_default = false
-	TravelInput.default_run = false
+	TravelInput.default_run = _was_default_run
 
 
 func test_process_stops_after_step_handover_removed_view_from_tree() -> void:

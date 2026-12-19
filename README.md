@@ -27,7 +27,7 @@
 
 - **HD-2D 现代画面**：使用 Godot 4.7.2 Forward+ 渲染管线打造 3D 城市场景、72 区块世界海面、海战/单挑 3D 演出与高分现代 UI。
 - **严格分层架构**：规则层（`core/`，纯整数确定性逻辑，可无头运行与回归测试）与表现层（`game/`，场景、UI、音频）完全解耦。
-- **零 Git LFS 仓库设计**：公开源码仓库仅保留纯代码、配置与构建脚本（数十 MB，无需消耗任何 Git LFS 流量）；约 2.3 GB 的自制 HD-2D 美术、字库与 11 首纯原创配乐通过 **GitHub Releases 资产包**免费分发，并附纯标准库一键拉取与 SHA256 校验脚本。
+- **零 Git LFS 仓库设计**：公开源码仓库仅保留纯代码、配置与构建脚本（数十 MB，无需消耗任何 Git LFS 流量）；约 2.6 GB 的自制 HD-2D 美术、字库与 11 首纯原创配乐通过 **GitHub Releases 资产包**免费分发，并附纯标准库一键拉取与 SHA256 校验脚本。
 - **开源本地音频合成链**：内置开源交响重编与 OPL3 FM 合成流水线，玩家在本地提供正版 `D2.MML`、`MAIN.EXE` 与 `FMDRV.COM` 即可在本机离线生成原汁原味的交响配乐与效果音。
 
 ---
@@ -53,7 +53,7 @@ cd age-of-sail-hd2d
 python3 tools/fetch_assets.py
 ```
 
-脚本会从 GitHub Releases 自动下载 `assets-hd2d.zip`（约 1.1 GB）与 `assets-shared.zip`（约 1.2 GB），逐包核对 `content/assets-manifest.json` 中的 SHA256 校验值后安全解压到 `content/`。
+脚本会从 GitHub Releases 自动下载 `assets-hd2d.zip`（约 1.4 GB）与 `assets-shared.zip`（约 1.2 GB），逐包核对 `content/assets-manifest.json` 中的 SHA256 校验值后安全解压到 `content/`。
 
 > 若已手动下载两个压缩包到本地目录（如 `./releases`），可执行离线模式：
 > ```bash

@@ -7,16 +7,19 @@ extends GutTest
 const HD2D_PORT: PackedScene = preload("res://game/scenes/hd2d/port.tscn")
 const FRAME: float = 1.0 / 60.0
 
+var _was_default_run: bool = true
+
 
 func before_each() -> void:
 	Hd2dCityView.continuous_default = true
+	_was_default_run = TravelInput.default_run
 	# 本文件的步数、用时按跑速写；走跑切换另见 test_city_walk_run。
 	TravelInput.default_run = true
 
 
 func after_each() -> void:
 	Hd2dCityView.continuous_default = false
-	TravelInput.default_run = false
+	TravelInput.default_run = _was_default_run
 
 
 func _fixture() -> Array:
@@ -285,7 +288,7 @@ func test_enter_drops_leftover_steps() -> void:
 
 
 func test_door_cell_next_to_pedestrian_is_not_blocked() -> void:
-	# RC-105：门格落在路人站位四周 3×3 里也照样走得进（CityWalkRules.door_walkthrough）。
+	# RC-105 + 1×1 碰撞：门格上站人时仍走得进（CityWalkRules.door_walkthrough）；普通格仅人物所在格算占格，邻格放行。
 	var parts: Array = _fixture()
 	var walk: CityWalkState = parts[1]
 	var view: Hd2dCityView = parts[2]
@@ -293,10 +296,12 @@ func test_door_cell_next_to_pedestrian_is_not_blocked() -> void:
 	walk.map.doors.append({"building_id": 5, "x": door.x, "y": door.y})
 	var actor: CityActor = CityActor.new()
 	actor.slot = 0
-	actor.position = door + Vector2i(1, 0)
+	actor.position = door
 	walk.actors = [actor]
 	assert_false(view._blocked(door), "门格不算路人占格")
-	assert_true(view._blocked(door + Vector2i(1, 1)), "旁边的普通格照旧算占格")
+	actor.position = door + Vector2i(1, 0)
+	assert_true(view._blocked(door + Vector2i(1, 0)), "普通格同格照旧算占格")
+	assert_false(view._blocked(door + Vector2i(1, 1)), "1×1 碰撞：路人旁边的普通邻格不算占格")
 	view.leave()
 
 

@@ -478,3 +478,50 @@ func test_mouse_water_table_plus_fill_and_confirm() -> void:
 	if answers.size() == 1:
 		assert_eq(answers[0].value, 2000)
 		assert_eq(answers[0].text, "68")
+
+
+func test_water_zero_and_keyboard_preview() -> void:
+	_cue(false, 0)
+	host.choose(_menu(false))
+	await wait_process_frames(2)
+	host.submit(Choice.answer(2))
+	_water_cue()
+	host.choose(_water_menu())
+	await wait_process_frames(4)
+	var zero: InputEventKey = InputEventKey.new()
+	zero.keycode = KEY_0
+	zero.unicode = 48
+	zero.pressed = true
+	get_viewport().push_input(zero)
+	await wait_process_frames(2)
+	assert_true(host.active, "数字 0 不触发取消")
+	var stepper: HdStepper = host.sea_landing.water.rows[0]["stepper"]
+	var edit: LineEdit = stepper.box.get_line_edit()
+	edit.text = "2"
+	edit.text_changed.emit(edit.text)
+	assert_eq(stepper.value, 2)
+	assert_false(host.sea_landing.water.confirm_button.disabled)
+	# 装满与越界预览同值也应清除原文，随后再测减号接管并一次提交。
+	var answers: Array[Choice] = []
+	host.answered.connect(func(choice: Choice) -> void: answers.append(choice))
+	var table: SeaWaterTable = host.sea_landing.water
+	var box: SpinBox = stepper.box
+	var ink: Color = edit.get_theme_color(&"font_color")
+	await RealInput.type_digits(box, "999")
+	assert_true(box.has_meta(&"dirty_text"))
+	assert_ne(edit.get_theme_color(&"font_color"), ink)
+	await RealInput.press(self, table.fill_button)
+	assert_false(box.has_meta(&"dirty_text"))
+	assert_eq(edit.text, "68")
+	await RealInput.type_digits(box, "999")
+	assert_true(box.has_meta(&"dirty_text"))
+	await RealInput.press(self, stepper.minus)
+	await wait_process_frames(2)
+	assert_false(box.has_meta(&"dirty_text"))
+	assert_eq(edit.get_theme_color(&"font_color"), ink)
+	await RealInput.press(self, table.confirm_button)
+	assert_eq(answers.size(), 1)
+	if answers.size() == 1:
+		assert_false(answers[0].cancelled)
+		assert_eq(answers[0].value, 2000)
+		assert_eq(answers[0].text, "67")

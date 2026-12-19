@@ -110,7 +110,7 @@ func _bubble(
 		ship,
 		ship_box(view, _uid),
 		others,
-		view.hud.rects(),
+		view.hud.rects() + view.hud.focus_keepouts(),
 		outward,
 		view.overlay.label(question),
 		view.overlay.label(TextRef.ui("common.yes")),

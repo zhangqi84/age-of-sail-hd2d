@@ -11,9 +11,10 @@ const MODE_ALLY: int = 0
 const MODE_ENEMY: int = 1
 const MODE_FLAGSHIP: int = 2
 const MODE_HULL: int = 3
+const RigDamage = preload("battle_rig_damage.gd")
 const WEAR_SHADER: Shader = preload("battle_ship_wear.gdshader")
 ## 受损时不烧的船模材质（帆、旗、缆绳），名称取自船模 glb。
-const SPARED_MATERIALS: Array[String] = ["canvas", "flag", "rope"]
+const SPARED_MATERIALS: Array[String] = ["canvas", "flag", "rope", "linen", "silk"]
 
 static var _trail_cache: ImageTexture
 
@@ -67,6 +68,7 @@ class Entry:
 	var sinking: bool = false
 	## 受损外观的乘色层（battle_ship_wear.gdshader），第一次受损时建。
 	var wear: ShaderMaterial
+	var damage: Dictionary[int,RigDamage] = {}
 
 
 func configure(
@@ -504,8 +506,26 @@ func set_wear(uid: int, amount: float) -> void:
 		entry.wear.shader = WEAR_SHADER
 		entry.wear.set_shader_parameter("seed", float(posmod(uid, 97)))
 	entry.wear.set_shader_parameter("wear", clampf(amount, 0.0, 1.0))
+	var live: Dictionary[int, bool] = {}
 	for node: Node in entry.ship.model.find_children("*", "MeshInstance3D", true, false):
-		_scorch_hull(node as MeshInstance3D, entry.wear)
+		var part := node as MeshInstance3D
+		if part.mesh == null:
+			continue
+		var id: int = part.get_instance_id()
+		live[id] = true
+		if not entry.damage.has(id):
+			entry.damage[id] = RigDamage.new()
+		_scorch_hull(part, entry.wear)
+		entry.damage[id].apply(part, clampf(amount, 0, 1), uid)
+	for cached_id: int in entry.damage.keys():
+		if not live.has(cached_id):
+			entry.damage.erase(cached_id)
+
+
+static func is_scorched(mat: Material, wear: ShaderMaterial) -> bool:
+	if mat == null:
+		return false
+	return mat.next_pass == wear or RigDamage.has_folded_wear(mat)
 
 
 ## 船体各面换成自带 next_pass 焦黑层的材质副本（不改共享的原材质）；已挂过的面不重复复制。
@@ -518,9 +538,10 @@ static func _scorch_hull(mesh_node: MeshInstance3D, wear: ShaderMaterial) -> voi
 			current = mesh_node.mesh.surface_get_material(index)
 		if current == null or current.resource_name in SPARED_MATERIALS:
 			continue
-		if current.next_pass == wear:
+		if current.next_pass == wear or RigDamage.is_damage_material(current):
 			continue
 		var scorched: Material = current.duplicate()
+		scorched.resource_name = current.resource_name
 		scorched.next_pass = wear
 		mesh_node.set_surface_override_material(index, scorched)
 
@@ -534,6 +555,7 @@ func _fit(entry: Entry) -> void:
 func release_models() -> void:
 	for uid: int in entries:
 		var entry: Entry = entries[uid]
+		entry.damage.clear()
 		entry.ship.drop_model()
 
 

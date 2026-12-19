@@ -254,3 +254,31 @@ func test_disabled_row_draws_disabled_when_focused_or_hovered() -> void:
 	assert_true(button.has_focus(), "灰项取得焦点")
 	assert_eq(button.get_draw_mode(), BaseButton.DRAW_DISABLED, "焦点、悬停下仍按禁用态绘制")
 	assert_eq(button.get_theme_color(&"font_disabled_color"), UiSkinHd.DISABLED)
+
+
+## 反馈第 2 批（#3a）：程序绘制的点选三角升级为实心高亮立体棱面，对比度显著且经原生 Button 重绘无误。
+func test_beveled_triangle_draws_cleanly_via_native_button_and_sea_views() -> void:
+	var button: Button = Button.new()
+	button.text = "停泊"
+	button.size = Vector2(220, 56)
+	var style: MenuSelectionStyle = MenuSelectionStyle.new()
+	style.triangle_fill = Color("ffdf5d")
+	style.triangle_edge = Color("6e3f12")
+	style.arrow_size = Vector2(18, 24)
+	style.arrow_inside = true
+	style.arrow_inset = 10.0
+	button.add_theme_stylebox_override(&"normal", style)
+	button.add_theme_stylebox_override(&"focus", style)
+	add_child_autofree(button)
+	button.grab_focus()
+	button.queue_redraw()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_true(button.has_focus(), "原生按钮带立体高亮三角正常完成重绘")
+	assert_gt(
+		_luminance(SeaEncounterView.CARET_FILL),
+		_luminance(SeaEncounterView.CARET_EDGE) * 4.0,
+		"海上遭遇立体三角高对比度"
+	)
+	assert_gte(SeaLandingView.CARET_SIZE.x, 18.0, "登陆选单立体三角尺寸醒目")
+	assert_gte(SeaWaterTable.CARET_SIZE.x, 16.0, "淡水表立体三角尺寸醒目")

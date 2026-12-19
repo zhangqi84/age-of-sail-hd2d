@@ -121,7 +121,7 @@ func _notification(what: int) -> void:
 
 
 func owns_hints() -> bool:
-	return visible and _board is HdDossierPages
+	return visible and (_board is HdDossierPages or _menu is InfoPanelSpec)
 
 
 func turn_page(delta: int) -> void:
@@ -135,6 +135,15 @@ func turn_page(delta: int) -> void:
 
 
 func _turn_input(event: InputEvent) -> bool:
+	if _menu is InfoPanelSpec and (_menu as InfoPanelSpec).can_switch:
+		for action: StringName in ROW_KEYS:
+			if GameInputActions.pressed(event, action, true):
+				host.submit(
+					Choice.answer(
+						InfoPanelSpec.PREVIOUS if ROW_KEYS[action] < 0 else InfoPanelSpec.NEXT
+					)
+				)
+				return true
 	if _board is HdDossierPages:
 		for key: StringName in SCROLL_KEYS:
 			if GameInputActions.pressed(event, key, true):
@@ -237,6 +246,12 @@ func _build_card(spec: InfoPanelSpec) -> void:
 		SHIP:
 			_ship(spec, fields)
 	_back_button(CARD_BACK)
+	var switch_key: String = "goal.switch_person" if spec.id == PERSON else "goal.switch_ship"
+	var hints: HdKeyHints = HdKeyHints.detail(host, _art, switch_key if spec.can_switch else "")
+	_board.add_child(hints)
+	var safe: Rect2 = DisplayLayout.safe_rect(get_viewport_rect().size)
+	safe.position -= _board.position
+	hints.fit(safe, _k)
 
 
 func _person(spec: InfoPanelSpec, fields: Dictionary[StringName, Array]) -> void:

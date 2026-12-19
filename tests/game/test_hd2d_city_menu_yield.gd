@@ -2,6 +2,19 @@
 # RC38：港内命令列和设置叠在街景上。检查真实组合根下主角的世界位置、屏幕投影和地图边缘的取景。
 extends UiWalkTest
 
+var _continuous_before: bool = false
+
+
+func before_each() -> void:
+	_continuous_before = Hd2dCityView.continuous_default
+	await super()
+
+
+func after_each() -> void:
+	Hd2dCityPipelinePrewarm.allow_headless = false
+	Hd2dCityView.continuous_default = _continuous_before
+	await super()
+
 
 func _position(view: Hd2dCityView) -> Vector2:
 	return view.stage.camera().unproject_position(view.hero.position)
@@ -372,4 +385,140 @@ func test_rcw0265_gamepad_stick_centering_under_root_menu_stays_stopped() -> voi
 	if exit_box[0] != null:
 		assert_eq(exit_box[0].kind, CityExit.Kind.BUILDING)
 		assert_eq(exit_box[0].building_id, 3)
+	get_window().size = size
+
+
+## 镜头区域过渡途中打开城内主栏或设置时必须冻结过渡，关闭后再从原进度平滑继续到位。
+func test_mid_transition_camera_zoom_freezes_under_menu_and_preferences_then_resumes() -> void:
+	if not ready_to_walk():
+		return
+	var size: Vector2i = get_window().size
+	get_window().size = Vector2i(1920, 1080)
+	var started: Array = await _start_lisbon_walk()
+	var view: Hd2dCityView = started[0]
+	var walk: CityWalkState = started[1]
+	var exit_box: Array[CityExit] = started[2]
+	var hud: GameHud = main.presentation.hud
+	# 从里斯本港区 1.36x 区域一步踏入王宫 3.0x 区域并推进几帧，使镜头处于过渡中段后立即打开主栏。
+	walk.relative = Vector2i(48, 16) - walk.camera
+	view.walker.place(Vector2i(48, 16))
+	view.hero.position = view.snap_point(view._shown_point())
+	view._refocus()
+	for _i: int in 8:
+		view._process(1.0 / 60.0)
+	# 1）打开城内主栏（movement_blocked=true）：过渡立刻冻结。
+	hud.set_menu_open(true)
+	assert_true(hud.city_menu.open)
+	assert_between(view.zoom.progress, 0.05, 0.9, "打开主栏时应处于镜头过渡中段")
+	var frozen_progress: float = view.zoom.progress
+	var frozen_factor: float = view.zoom.factor
+	var frozen_cam: Vector3 = view.stage.camera().global_position
+	var frozen_screen: Vector2 = _position(view)
+	for _frame: int in 20:
+		await get_tree().process_frame
+		assert_almost_eq(view.zoom.progress, frozen_progress, 0.0001, "主栏展开时缩放进度冻结")
+		assert_almost_eq(view.zoom.factor, frozen_factor, 0.0001, "主栏展开时缩放倍数冻结")
+		assert_lt(view.stage.camera().global_position.distance_to(frozen_cam), 0.001)
+		assert_lt(_position(view).distance_to(frozen_screen), 0.5)
+	# 2）叠开设置面板（controls.paused=true）：仍冻结，关闭主栏后在设置下依然冻结。
+	main.presentation._open_preferences()
+	assert_true(main.presentation.preferences_panel.visible)
+	hud.set_menu_open(false)
+	for _frame: int in 20:
+		await get_tree().process_frame
+		assert_almost_eq(view.zoom.progress, frozen_progress, 0.0001, "设置打开时缩放进度冻结")
+		assert_lt(view.stage.camera().global_position.distance_to(frozen_cam), 0.001)
+	# 3）关闭设置：从冻结进度平滑继续推进到王宫区域终态（3.0x）。
+	main.presentation.preferences_panel._close()
+	assert_false(main.presentation.preferences_panel.visible)
+	view._process(1.0 / 60.0)
+	assert_gt(view.zoom.progress, frozen_progress, "关闭设置后恢复推进")
+	assert_lt(view.zoom.progress, 1.0, "恢复首帧连续推进，不瞬跳")
+	for _i: int in 90:
+		view._process(1.0 / 60.0)
+	assert_almost_eq(view.zoom.progress, 1.0, 0.0001, "恢复后最终平滑到位")
+	assert_almost_eq(view.zoom.factor, 3.0, 0.001, "到位后达到王宫区域倍数")
+	await _stop_lisbon_walk(view, exit_box)
+	get_window().size = size
+
+
+## RCW-0271：空配置（city_guide_seen=false）读入里斯本王宫区存档时，首次城市引导背后即已对准王宫区全景，
+## 按 Enter 关闭引导后原地站立 60 帧内主角与镜头距离、焦点完全静止不自动拉远。
+func test_rcw0271_palace_resume_with_first_city_guide_snaps_behind_guide_and_stays_still() -> void:
+	if not ready_to_walk():
+		return
+	var size: Vector2i = get_window().size
+	get_window().size = Vector2i(1920, 1080)
+	Hd2dCityView.continuous_default = true
+	Hd2dCityPipelinePrewarm.allow_headless = true
+	var ctx: FlowContext = session.ctx
+	var port: int = data.id_of(&"original:port:0")
+	ctx.state.world.current_port_id = port
+	ctx.state.calendar.tick = 24
+	CityGuide.attach(main, false)
+	main.preferences["city_guide_seen"] = false
+	ctx.city_guide = session.city_guide
+	ctx.services.city.reset()
+	var palace_cell: Vector2i = Vector2i(48, 17)
+	ctx.services.city.set_pending_resume(
+		{
+			"port_id": port,
+			"camera_x": 42,
+			"camera_y": 13,
+			"relative_x": 6,
+			"relative_y": 4,
+			"fraction_x": 34,
+			"fraction_y": 21,
+			"direction": 0
+		}
+	)
+	GameFlow.change(session, GameFlow.Phase.PORT)
+	var exit_box: Array[FlowResult] = [null]
+	var runner: Callable = func() -> void: exit_box[0] = await PortFlow.run(session)
+	runner.call()
+	for _frame: int in 240:
+		await get_tree().process_frame
+		if not main.presentation.loading.visible and main.ui.active:
+			break
+	await wait_process_frames(4)
+	var view: Hd2dCityView = main.interaction.city_view as Hd2dCityView
+	assert_not_null(view)
+	assert_true(main.ui.active, "空配置首次入城应弹出城市操作引导")
+	assert_eq(view.walk.position(), palace_cell, "读档后逻辑站位应在王宫区")
+	assert_eq(view.walker.body.cell(), palace_cell, "引导出现时画面主角已在王宫区而非码头")
+	assert_gte(view.zoom.active, 0, "引导出现时已命中王宫镜头区域")
+	var expected_zoom: float = view.zoom.zoom_of(view.zoom.active)
+	var expected_lead: float = view.zoom.lead_of(view.zoom.active)
+	var expected_dist: float = view.stage.base_distance * expected_zoom
+	assert_gt(expected_zoom, 1.2, "里斯本王宫区应配置拉远倍数")
+	assert_almost_eq(view.zoom.factor, expected_zoom, 0.001, "引导背后即已到位王宫拉远倍数")
+	assert_almost_eq(view.zoom.lead, expected_lead, 0.001, "引导背后即已到位王宫北偏焦点")
+	assert_almost_eq(view.zoom.progress, 1.0, 0.001, "引导背后区域过渡已完成")
+	assert_almost_eq(view.stage.rig.distance, expected_dist, 0.01, "引导背后镜头距离已在王宫全景")
+	var guide_hero: Vector3 = view.hero.position
+	var guide_focus: Vector3 = view.stage.rig.focus
+	# 按 Enter 关闭城市操作引导，随后全程不给移动输入，静置 60 帧必须完全不动。
+	await _push_key(KEY_ENTER, true)
+	await _push_key(KEY_ENTER, false)
+	await _wait_city_waiting(view)
+	assert_false(main.ui.active, "按 Enter 后城市操作引导已关闭")
+	assert_almost_eq(view.hero.position.distance_to(guide_hero), 0.0, 0.001, "关闭引导不跳位")
+	assert_almost_eq(view.stage.rig.distance, expected_dist, 0.01, "关闭引导首帧已在目标视距")
+	assert_almost_eq(view.stage.rig.focus.distance_to(guide_focus), 0.0, 0.01, "关闭引导首帧焦点不跳变")
+	for _frame: int in 60:
+		await get_tree().process_frame
+		assert_almost_eq(view.stage.rig.distance, expected_dist, 0.01, "静置期间镜头不得自动拉远")
+		assert_almost_eq(view.zoom.factor, expected_zoom, 0.001)
+		assert_almost_eq(view.zoom.lead, expected_lead, 0.001)
+		assert_almost_eq(view.zoom.progress, 1.0, 0.001)
+		assert_almost_eq(view.stage.rig.focus.distance_to(guide_focus), 0.0, 0.01)
+		assert_almost_eq(view.hero.position.distance_to(guide_hero), 0.0, 0.001)
+	Hd2dCityPipelinePrewarm.allow_headless = false
+	view.controls.waiting = false
+	view.controls.answered.emit(&"return_title", 0)
+	for _frame: int in 40:
+		if exit_box[0] != null:
+			break
+		await get_tree().process_frame
+	assert_not_null(exit_box[0], "PortFlow 应干净退出")
 	get_window().size = size

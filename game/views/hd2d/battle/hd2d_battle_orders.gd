@@ -56,6 +56,7 @@ func choose(view: Hd2dBattleView, menu: MenuSpec) -> Choice:
 	var value: int = 0
 	while value >= 0:
 		panel.show_orders(heading, lines(view, PlayerOrderFlow.order_entries(battle, draft)))
+		BattleFraming.apply(view)
 		view._push_hud()
 		panel.waiting = true
 		value = await panel.picked
@@ -128,6 +129,7 @@ func _close(view: Hd2dBattleView) -> Choice:
 	_target = -1
 	draft = null
 	view.hud.orders.close()
+	BattleFraming.apply(view)
 	view.grid.set_cursor(Vector2i(-1, -1))
 	view._push_hud()
 	return Choice.cancel()

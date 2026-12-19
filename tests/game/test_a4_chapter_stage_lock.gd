@@ -65,16 +65,21 @@ func test_chapter_card_locks_stage_until_it_closes() -> void:
 		return
 	var controls: TravelInput = view.get("controls")
 	assert_true(controls.paused, "章题卡在场：舞台输入锁住")
-	for frame: int in 1200:
+	# 港口建城与章题卡淡出（FADE_OUT = 0.45 秒）均按真实时间推进，快机器无头改按游戏时间设上限。
+	var ready_budget: GameTimeBudget = GameTimeBudget.new(20.0)
+	while ready_budget.left():
 		await get_tree().process_frame
+		ready_budget.spend(main)
 		if main._chapter._stage_ready:
 			break
 	assert_true(main._chapter._stage_ready, "港口舞台就绪")
 	assert_true(main._chapter.is_open(), "没停够时间，章题卡还在")
 	assert_true(controls.paused, "舞台就绪后、收卡之前仍然锁着")
 	main._chapter._skip = true
-	for frame: int in 600:
+	var close_budget: GameTimeBudget = GameTimeBudget.new(10.0)
+	while close_budget.left():
 		await get_tree().process_frame
+		close_budget.spend(main)
 		if not main._chapter.is_open():
 			break
 	assert_false(main._chapter.is_open())

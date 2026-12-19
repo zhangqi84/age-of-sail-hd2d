@@ -26,7 +26,7 @@ func only(light: Hd2dSeaBiomeLight, key: String) -> PackedFloat32Array:
 	return weights
 
 
-func num(values: Dictionary, key: String) -> float:
+func _num(values: Dictionary, key: String) -> float:
 	var value: float = values[key]
 	return value
 
@@ -36,7 +36,7 @@ func col(values: Dictionary, key: String) -> Color:
 	return value
 
 
-func day() -> Hd2dLightPreset:
+func _day() -> Hd2dLightPreset:
 	return Hd2dLightPreset.from_desc(Hd2dSceneDesc.new().lights(), &"day")
 
 
@@ -54,33 +54,40 @@ func test_biome_weights_load_sum_to_one_and_wrap_east_west() -> void:
 			assert_almost_eq(wrapped[index], weights[index], 0.0001, "东西向首尾相接")
 
 
+func _cycle(tick: int, forced: StringName = &"") -> Hd2dSeaDaylight:
+	var clock: Hd2dSeaDaylight = Hd2dSeaDaylight.new()
+	clock.presets = Hd2dSeaDaylight.merged_presets(Hd2dSceneDesc.new().lights(), sea_desc())
+	clock.advance(0.0, tick, 0.0, forced)
+	return clock
+
+
 func test_target_applies_profile_by_weather_and_daypart() -> void:
 	var light: Hd2dSeaBiomeLight = biome()
 	var boreal: Dictionary = Hd2dSceneDesc.section(light.profiles, "boreal")
 	var weights: PackedFloat32Array = only(light, "boreal")
-	var clear: Dictionary = light.target(day(), weights, &"clear")
+	var clear: Dictionary = light.target(_day(), weights, &"clear", _cycle(36))
 	assert_almost_eq(
-		num(clear, "saturation"), Hd2dSceneDesc.number(boreal, "env_saturation", 1.0), 1e-4
+		_num(clear, "saturation"), Hd2dSceneDesc.number(boreal, "env_saturation", 1.0), 1e-4
 	)
 	assert_eq(
 		col(clear, "sun_color"), Hd2dSceneDesc.color(boreal, "sun_color", Color.BLACK), "白天换阳光色"
 	)
-	assert_almost_eq(num(clear, "glare"), Hd2dSceneDesc.number(boreal, "glare", 0.0), 1e-4)
-	assert_almost_eq(num(clear, "fog"), 0.0, 1e-4, "档案关掉距离雾")
+	assert_almost_eq(_num(clear, "glare"), Hd2dSceneDesc.number(boreal, "glare", 0.0), 1e-4)
+	assert_almost_eq(_num(clear, "fog"), 0.0, 1e-4, "档案关掉距离雾")
 	var night: Hd2dLightPreset = Hd2dLightPreset.from_desc(Hd2dSceneDesc.new().lights(), &"night")
-	var dark: Dictionary = light.target(night, weights, &"clear")
-	var boreal_sun: Color = Hd2dSceneDesc.color(boreal, "sun_color", Color.BLACK)
-	assert_eq(col(dark, "sun_color"), boreal_sun, "各天气都按地貌混色（同 demo）")
-	assert_almost_eq(num(dark, "glare"), 0.0, 1e-4, "夜里不加逆光")
-	var storm: Dictionary = light.target(day(), weights, &"storm")
-	assert_almost_eq(num(storm, "glare"), 0.0, 1e-4)
-	assert_almost_eq(num(storm, "fog"), 1.0, 1e-4, "暴风雾不受地貌影响")
-	var plain: Dictionary = light.target(day(), only(light, "s1"), &"clear")
-	assert_eq(col(plain, "sun_color"), day().sun_color, "s1 档案无修正")
-	assert_almost_eq(num(plain, "saturation"), 1.0, 1e-4)
+	var dark: Dictionary = light.target(night, weights, &"clear", _cycle(0))
+	assert_eq(col(dark, "sun_color"), night.sun_color, "夜间月光不能被地区暖光覆盖")
+	assert_lt(_num(dark, "spark_gain"), _num(clear, "spark_gain"))
+	assert_almost_eq(_num(dark, "glare"), 0.0, 1e-4, "夜里不加逆光")
+	var storm: Dictionary = light.target(_day(), weights, &"storm", _cycle(36, &"storm"))
+	assert_almost_eq(_num(storm, "glare"), 0.0, 1e-4)
+	assert_almost_eq(_num(storm, "fog"), 1.0, 1e-4, "暴风雾不受地貌影响")
+	var plain: Dictionary = light.target(_day(), only(light, "s1"), &"clear", _cycle(36))
+	assert_eq(col(plain, "sun_color"), _day().sun_color, "s1 档案无修正")
+	assert_almost_eq(_num(plain, "saturation"), 1.0, 1e-4)
 	var half: Dictionary = Hd2dSeaBiomeLight.blend(plain, clear, 0.5)
 	var expected: float = (1.0 + Hd2dSceneDesc.number(boreal, "env_saturation", 1.0)) / 2.0
-	assert_almost_eq(num(half, "saturation"), expected, 1e-4, "平滑插值")
+	assert_almost_eq(_num(half, "saturation"), expected, 1e-4, "平滑插值")
 
 
 func test_missing_weights_disable_correction() -> void:
@@ -88,9 +95,9 @@ func test_missing_weights_disable_correction() -> void:
 	light.configure(Hd2dSceneDesc.section(sea_desc(), "biome_light"), null)
 	assert_false(light.is_ready())
 	assert_eq(light.weights_at(Vector2(100, 100)).size(), 0)
-	var result: Dictionary = light.target(day(), PackedFloat32Array(), &"clear")
-	assert_eq(col(result, "sun_color"), day().sun_color)
-	assert_almost_eq(num(result, "exposure"), 1.0, 1e-4)
+	var result: Dictionary = light.target(_day(), PackedFloat32Array(), &"clear", _cycle(36))
+	assert_eq(col(result, "sun_color"), _day().sun_color)
+	assert_almost_eq(_num(result, "exposure"), 1.0, 1e-4)
 
 
 func test_markers_use_textures_and_blink() -> void:
@@ -187,7 +194,7 @@ func test_sea_view_destination_cover_and_biome_light() -> void:
 	view._process(0.016)
 	assert_false(view.markers.destination.visible, "停航后隐藏")
 	assert_false(view._light_goal.is_empty(), "进入海上就有地貌光照目标")
-	var saturation: float = num(view._light_goal, "saturation")
+	var saturation: float = _num(view._light_goal, "saturation")
 	assert_almost_eq(view.stage.environment.adjustment_saturation, saturation, 1e-3)
 	view.leave()
 
@@ -331,3 +338,33 @@ func test_port_glow_projects_points_and_clears_by_day() -> void:
 	var gradient: Gradient = glow._texture.gradient
 	assert_almost_eq(gradient.sample(0.0).a, 1.0, 1e-4, "中心实心：整块徽标被照亮，不是空心光环")
 	assert_almost_eq(gradient.sample(1.0).a, 0.0, 1e-4, "外缘渐隐到零")
+
+
+func test_all_regions_keep_dawn_dusk_moonlight_and_weather() -> void:
+	var light: Hd2dSeaBiomeLight = biome()
+	for clock: Hd2dSeaDaylight in [
+		_cycle(0), _cycle(18), _cycle(54), _cycle(36, &"storm"), _cycle(36, &"fog")
+	]:
+		var preset: Hd2dLightPreset = clock.preset()
+		for key: String in light.keys:
+			var goal: Dictionary = light.target(preset, only(light, key), clock.weather, clock)
+			assert_eq(col(goal, "sun_color"), preset.sun_color, key)
+			assert_eq(col(goal, "ambient_color"), preset.ambient_color, key)
+			assert_almost_eq(_num(goal, "sun_energy"), preset.sun_energy, 0.0001, key)
+			if clock.weather != &"":
+				assert_almost_eq(_num(goal, "glare"), 0.0, 0.0001, key)
+
+
+func test_mid_dawn_reflections_do_not_switch_with_palette_key() -> void:
+	var light: Hd2dSeaBiomeLight = biome()
+	var clock: Hd2dSeaDaylight = _cycle(9)
+	var weights: PackedFloat32Array = only(light, "east_asia")
+	var last: Dictionary = {}
+	for tick: float in [8.99, 9.01]:
+		clock.clock = tick
+		var goal: Dictionary = light.target(clock.preset(), weights, &"clear", clock)
+		assert_gt(_num(goal, "glare"), 0.0)
+		if not last.is_empty():
+			for field: String in ["glare", "saturation", "spark_gain"]:
+				assert_almost_eq(_num(last, field), _num(goal, field), 0.001, field)
+		last = goal

@@ -72,3 +72,12 @@ func test_enemy_challenge_announces_with_card() -> void:
 	assert_eq(card.kind, DuelChallengeCard.CHALLENGED)
 	assert_eq(card.left_person, session.state.person(1))
 	assert_eq(card.headline.id, &"ui:combat.duel_challenge.challenged")
+
+
+func test_crew_comparison_warns_only_when_outnumbered() -> void:
+	for crew: int in [0, 20, 30]:
+		var card: DuelChallengeCard = DuelChallengeCard.offer(Person.new(), Person.new(), crew, 20)
+		assert_eq(card.own_crew, crew)
+		assert_eq(card.enemy_crew, 20)
+		assert_eq(card.crew_hint != null, crew < 20)
+		assert_true(card.lines.is_empty())

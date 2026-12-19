@@ -56,6 +56,7 @@ func aim(view: Hd2dSeaView, point: Vector2, cell: Vector2i) -> Vector2i:
 		var command: SeaCommand = next(view)
 		if command != null:
 			view.controls.waiting = false
+			view.course_accepted.emit()
 			_emitting = true
 			view.controls.answered.emit(command.action, command.value)
 			_emitting = false

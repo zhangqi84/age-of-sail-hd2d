@@ -96,21 +96,17 @@ func test_fleet_bar_compact_size_and_collapse_toggle() -> void:
 	bar.size = bar.design_size()
 	bar.show_ship(null, "圣克鲁斯号", [Vector2i(80, 80), Vector2i(60, 80)], ["耐久", "水手"])
 	await wait_process_frames(2)
-	var expanded_area: float = HdFleetBar.WIDTH * HdFleetBar.HEIGHT
-	assert_lt(expanded_area, 636.0 * 236.0 * 0.55, "紧缩版面积缩小超过 45%")
-	assert_false(bar.collapsed)
+	assert_true(bar.collapsed)
+	assert_eq(bar.size, Vector2(352, 58))
 	var events: Array[bool] = []
 	bar.collapse_changed.connect(func(c: bool) -> void: events.append(c))
 	await RealInput.press(self, bar.toggle_button)
-	assert_true(bar.collapsed, "点击折叠钮收起为极简条")
-	assert_eq(events, [true] as Array[bool])
-	assert_eq(bar.design_size(), Vector2(HdFleetBar.MINI_WIDTH, HdFleetBar.MINI_HEIGHT))
-	bar.size = bar.design_size()
-	await wait_process_frames(2)
-	assert_true(bar.chart_button.is_visible_in_tree(), "折叠态保留海图钮")
+	assert_false(bar.collapsed)
+	assert_eq(bar.size, Vector2(352, 126))
 	await RealInput.press(self, bar.toggle_button)
-	assert_false(bar.collapsed, "再点展开恢复紧缩版")
-	assert_eq(bar.design_size(), Vector2(HdFleetBar.WIDTH, HdFleetBar.HEIGHT))
+	assert_true(bar.collapsed)
+	assert_eq(events, [false, true] as Array[bool])
+	assert_true(bar.chart_button.is_visible_in_tree())
 	get_tree().root.size = saved_size
 
 
@@ -138,7 +134,7 @@ func test_collapsed_mini_summary_never_truncates_across_nine_scales() -> void:
 				)
 				await wait_process_frames(2)
 				assert_false(
-					TextFit.overflows(hud.fleet_bar._mini_summary),
+					TextFit.overflows(hud.fleet_bar.bars[0].value_label),
 					"%dx%d %d%% %s 折叠摘要不截尾" % [window.x, window.y, percent, pair]
 				)
 			hud.queue_free()
@@ -183,6 +179,7 @@ func test_expanded_fleet_bar_and_dual_tags_clear_info_panel_across_nine_scales()
 				[Vector2i(80, 80), Vector2i(60, 80)] as Array[Vector2i],
 				["耐久", "水手"] as Array[String]
 			)
+			hud.fleet_bar.set_collapsed(false)
 			hud.fleet_bar.set_tags([["暴风雨", true, &"paper_alert", "status.wind"], ["停船", false]])
 			await wait_process_frames(2)
 			var host: GameUi = GameUi.new()

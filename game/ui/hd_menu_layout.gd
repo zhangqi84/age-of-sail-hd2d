@@ -270,15 +270,9 @@ static func fit(ui: GameUi) -> bool:
 	return true
 
 
-## 海上子菜单下沿可到的最低处（全局 y，主导 12-07）：平时只让开舰队栏（上沿再留 PanelFit.MARGIN）；
-## 状态纸签实际伸到面板左边 left 以内时（暴风雨＋停船两张），再让出纸签那一段（SeaMenu.TAG_ROOM，与指令列同口径）。
-static func sea_bottom(safe: Rect2, k: float, left: float) -> float:
-	var top: float = SeaMenu.fleet_top(safe, k)
-	if HdFleetBar.tags_right > left:
-		var by_room: float = top - SeaMenu.TAG_ROOM * k
-		var by_live: float = HdFleetBar.tags_top - PanelFit.MARGIN * k
-		return minf(by_room, by_live) if HdFleetBar.tags_top < INF else by_room
-	return top - PanelFit.MARGIN * k
+## 纸签收入详情，指令列和子菜单只让开舰队栏实际顶边。
+static func sea_bottom(safe: Rect2, k: float, _left: float) -> float:
+	return SeaMenu.fleet_top(safe, k) - PanelFit.MARGIN * k
 
 
 ## 海上子菜单放不下时面板顶可上移到的最高处：与“菜单”钮顶对齐（主导 12-07）。

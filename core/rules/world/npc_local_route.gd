@@ -26,13 +26,7 @@ static func flood(
 ) -> PackedInt32Array:
 	if not NpcRules.inside(source, area) or not NpcRules.inside(target, area):
 		return []
-	var labels: PackedInt32Array = []
-	labels.resize(SIZE * SIZE)
-	for y: int in SIZE:
-		for x: int in SIZE:
-			labels[y * SIZE + x] = (
-				LAND if map.tile(area.position + Vector2i(x, y)) >= 0x34 else UNVISITED
-			)
+	var labels := _terrain(map, area.position)
 	var start: Vector2i = source - area.position
 	var goal: Vector2i = target - area.position
 	var goal_index: int = goal.y * SIZE + goal.x
@@ -68,6 +62,26 @@ static func flood(
 			push(queue, Vector3i(cost, serial, index))
 			serial += 1
 	return []
+
+
+## 只读一次地形字节。跨世界边缘及不完整地图与 WorldMapDef.tile 一样视为陆地。
+static func _terrain(map: WorldMapDef, origin: Vector2i) -> PackedInt32Array:
+	var labels := PackedInt32Array()
+	labels.resize(SIZE * SIZE)
+	labels.fill(LAND)
+	var width := map.width
+	var height := map.height
+	var tiles := map.bytes()
+	if width <= 0 or height <= 0 or tiles.size() != width * height:
+		return labels
+	var left := maxi(0, -origin.x)
+	var right := mini(SIZE, width - origin.x)
+	for y: int in range(maxi(0, -origin.y), mini(SIZE, height - origin.y)):
+		var row := (origin.y + y) * width + origin.x
+		for x: int in range(left, right):
+			if tiles[row + x] < 0x34:
+				labels[y * SIZE + x] = UNVISITED
+	return labels
 
 
 ## 二叉堆只优化容器；(label,入队序号)保证原版同label稳定顺序。
@@ -116,6 +130,13 @@ static func waypoint(
 	var labels: PackedInt32Array = flood(map, area, source, target)
 	if labels.is_empty():
 		return target  # 失败保留raw target，调用方仍标8000，不超时解锁。
+	return trace_waypoint(labels, area, source, allow_turn)
+
+
+## 复用本次成功洪泛的距离表。同一轮的可达性检查和回溯不能重算第二次洪泛。
+static func trace_waypoint(
+	labels: PackedInt32Array, area: Rect2i, source: Vector2i, allow_turn: bool
+) -> Vector2i:
 	var pos: Vector2i = source - area.position
 	var path: Array[Vector2i] = []
 	for step: int in 256:

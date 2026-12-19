@@ -20,6 +20,8 @@ static func build(
 		order.erase(DeckDuelSide.EXCLUSIVE)
 		order.append(DeckDuelSide.EXCLUSIVE)
 	var cards: Array[HdDuelDeckCard] = []
+	var attack_count: int = 0
+	var far_attacks: int = 0
 	for key: StringName in order:
 		var row: Dictionary = spec.cards.get(key, catalog.card(key))
 		var card: HdDuelDeckCard = HdDuelDeckCard.new()
@@ -28,6 +30,10 @@ static func build(
 		card.locked = card.action < 0 or not tutorial.allows(key)
 		card.lock_dim = tutorial.lock_dim()
 		card.far = HdDuelDeckDetail.is_far(row, spec.distance)
+		if DeckDuelRules.kind(row) == DeckDuelRules.ATTACK:
+			attack_count += 1
+			if card.far:
+				far_attacks += 1
 		card.special = key == DeckDuelSide.EXCLUSIVE or DeckDuelSide.flag(row, "boosted")
 		card.dress(key, row, catalog)
 		var note: String = catalog.say("ui", "unreachable") if card.far else ""
@@ -35,6 +41,9 @@ static func build(
 			str(row.get("name", key)), HdDuelDeckDetail.stats(catalog, row), counts[key], note
 		)
 		cards.append(card)
+	var suggest_forward: bool = (
+		spec.distance > 1 and attack_count > 0 and far_attacks == attack_count
+	)
 	var discs: Array[HdDuelDeckRound] = []
 	for index: int in spec.actions.size():
 		var key: StringName = spec.actions[index]
@@ -49,6 +58,7 @@ static func build(
 		disc.action = index
 		disc.locked = not tutorial.allows(key)
 		disc.ultimate = key == DeckDuelSide.ULTIMATE
+		disc.suggest = suggest_forward and key == DeckDuelSide.FORWARD
 		disc.set_meta(&"spot", key)
 		discs.append(disc)
 	if stuck:

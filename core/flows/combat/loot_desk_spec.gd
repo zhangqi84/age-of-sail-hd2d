@@ -21,6 +21,9 @@ const NO: int = 6
 var stage: StringName = &"summary"
 ## 已入账的金币。
 var money: int = 0
+var prize: TextRef
+## 结果页：实际入编后需要补派水手、补任岗位的船。
+var capture_notes: Array[TextRef] = []
 ## 战利品货池：剩余数量。
 var rows: Array[LootDeskRow] = []
 ## 我方船队。

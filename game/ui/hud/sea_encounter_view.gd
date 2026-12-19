@@ -40,8 +40,8 @@ const FOCUS_SHIFT: float = 24.0
 const CARET_LEFT: float = 6.0
 const CARET_SIZE: Vector2 = Vector2(20, 66)
 ## 定稿取色：浅金发亮一整块、细描边略深。
-const CARET_FILL: Color = Color8(238, 189, 72)
-const CARET_EDGE: Color = Color8(188, 141, 51)
+const CARET_FILL: Color = Color("ffdf5d")
+const CARET_EDGE: Color = Color("6e3f12")
 ## 说明小字墨色：定稿深褐，与主字同色系略浅（焦点、未选中两种底上取样都约 62/40/24）。
 const NOTE_INK: Color = Color8(64, 41, 24)
 ## 焦点底：定稿比 sea.choice.focus 切图深一档（取样约 0.87／0.80／0.65 倍）。
@@ -353,13 +353,8 @@ func _caret(button: Button) -> void:
 
 
 func _draw_caret(caret: Control) -> void:
-	var s: Vector2 = caret.size
-	var top: Vector2 = Vector2.ZERO
-	var tip: Vector2 = Vector2(s.x, s.y * 0.5)
-	var bottom: Vector2 = Vector2(0, s.y)
-	caret.draw_colored_polygon(PackedVector2Array([top, tip, bottom]), CARET_FILL)
-	caret.draw_polyline(
-		PackedVector2Array([top, tip, bottom, top]), CARET_EDGE, maxf(1.0, s.x / 20.0), true
+	MenuSelectionStyle.draw_beveled_triangle(
+		caret.get_canvas_item(), Rect2(Vector2.ZERO, caret.size), true, CARET_FILL, CARET_EDGE
 	)
 
 
@@ -408,15 +403,19 @@ func _default_tag(button: Button, art: ArtResolver, k: float) -> void:
 			(child as Label).add_theme_font_size_override(&"font_size", ceili(TAG_FONT * k))
 
 
-## 侦察情报的速度、航向并到卡上一行。
+## 侦察情报的速度、航向并成一行，距离和开战限制另起行。
 func _scout_lines(panel: InfoPanelSpec) -> void:
 	var parts: PackedStringArray = []
+	var status: PackedStringArray = []
 	for field: Dictionary in panel.fields:
 		var key: StringName = field.get("key", &"")
 		var value: TextRef = field.get("value")
 		if key in [&"speed", &"heading"] and value != null:
 			parts.append(UiSkinHd.tighten(host.label(value)))
-	card.set_extra(" · ".join(parts), _k())
+		elif key in [&"range", &"night", &"docked"] and value != null:
+			status.append(host.label(value))
+	status.insert(0, " · ".join(parts))
+	card.set_extra("\n".join(status), _k())
 
 
 func _place() -> void:

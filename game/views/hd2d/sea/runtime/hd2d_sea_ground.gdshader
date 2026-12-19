@@ -110,27 +110,25 @@ vec3 land_col(int mode, vec2 q, vec3 base, vec3 land_a, vec3 land_b, float fixed
 		col *= 0.92 + 0.16 * vnoise(q * 9.0);
 		col = mix(col, mix(vec3(0.5, 0.36, 0.22), vec3(0.66, 0.5, 0.31), clamp(dn * 0.7 + rip * 0.35, 0.0, 1.0)), fixed_desert);
 	} else if (mode == 4) {
-		vec2 g = vec2(q.x * 1.9 + vnoise(q * 0.6) * 1.1, q.y * 2.3 + vnoise(q * 0.6 + 5.0) * 1.1);
-		vec2 cell = floor(g);
-		vec2 fr = fract(g);
-		float k = hash(cell);
-		col = mix(land_b, land_a, 0.45 + 0.55 * k);
-		col *= 0.95 + 0.1 * vnoise(q * 14.0);
-		col *= 0.93 + 0.07 * sin((k > 0.5 ? fr.x : fr.y) * 56.0);
-		vec3 wcol = vec3(0.015, 0.075, 0.085);
-		vec3 wlit = vec3(0.04, 0.17, 0.17);
-		if (k > 0.975) {
-			col = mix(col, mix(wcol, wlit, vnoise(q * 3.0)), 0.6);
-		}
-		float bund = 1.0 - smoothstep(0.0, 0.035, min(min(fr.x, 1.0 - fr.x), min(fr.y, 1.0 - fr.y)));
-		col = mix(col, land_a * 1.1 + vec3(0.05, 0.04, 0.0), bund * 0.5);
-		float n0 = vnoise(q * 0.3 + 9.0);
-		vec2 gr = vec2(vnoise((q + vec2(0.05, 0.0)) * 0.3 + 9.0) - n0, vnoise((q + vec2(0.0, 0.05)) * 0.3 + 9.0) - n0) / 0.05;
-		float ch = abs(n0 - 0.5) / max(length(gr), 0.03);
-		float cw = 0.04 + 0.08 * vnoise(q * 0.7 + 2.0);
-		col = mix(col, col * vec3(0.62, 0.7, 0.5), (1.0 - smoothstep(cw, cw * 2.4, ch)) * 0.7);
-		float wet = 1.0 - smoothstep(cw * 0.6, cw, ch);
-		col = mix(col, mix(wcol, wlit, smoothstep(0.0, cw, ch) * 0.8 + 0.2 * vnoise(q * 6.0)), wet);
+		// 印度水田：错开两层噪声的方向和尺度，沿缓坡晕开暖绿与翠绿，不描田埂。
+		vec2 warp = vec2(vnoise(q * 0.52), vnoise(q * 0.83 + 5.0)) - 0.5;
+		vec2 p = vec2(q.x * 0.8 + q.y * 0.6, q.y * 0.8 - q.x * 0.6) + warp * 0.85;
+		float field = vnoise(p * 0.76) * 0.68 + vnoise((q + warp) * 2.15) * 0.32;
+		float growth = smoothstep(0.18, 0.82, field);
+		col = mix(land_b, land_a, 0.18 + 0.78 * growth);
+		float terrace = smoothstep(0.26, 0.48, field) * (1.0 - smoothstep(0.48, 0.68, field));
+		col *= mix(vec3(0.77, 1.03, 1.25), vec3(1.02, 1.0, 1.0), growth);
+		col *= 1.0 + terrace * 0.06;
+
+		// 溪涧仅在低缓处显露，湿土带比溪心更宽，向两侧淡出。
+		float low = smoothstep(0.95, 0.995, wnrm.y) * (1.0 - smoothstep(0.32, 0.59, wpos.y));
+		float valley = low * (1.0 - smoothstep(0.38, 0.68, field));
+		float stream = abs(vnoise(p * 0.38 + 9.0) - 0.5);
+		float bank = 1.0 - smoothstep(0.01, 0.1, stream);
+		float wet = 1.0 - smoothstep(0.0, 0.028, stream);
+		col = mix(col, col * vec3(0.48, 0.79, 1.6), valley * bank);
+		col = mix(col, vec3(0.009, 0.044, 0.032), valley * wet * 0.78);
+		col *= 0.92 + 0.16 * vnoise(q * 14.0);
 	} else if (mode == 3) {
 		float n = vnoise(q * 0.8) * 0.55 + vnoise(q * 4.0) * 0.3 + vnoise(q * 15.0) * 0.15;
 		col = mix(land_b, land_a, smoothstep(0.2, 0.8, n));

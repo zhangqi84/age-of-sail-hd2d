@@ -368,3 +368,41 @@ def test_original_none_byte_only_on_proven_reference_fields(
     state[collection][0][field] = 254
     with pytest.raises(ValueError, match=field):
         validate_references(tables, state)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        None,
+        {"port_id": 100},
+        {"ship_type_id": 16},
+        {"panel_model_id": 1000},
+        "duplicate",
+    ],
+)
+def test_ming_shipyard_validates_offers_before_writing(tmp_path, change):
+    project = tmp_path / "project"
+    base_package(project)
+    source = tmp_path / "packs"
+    shutil.copytree(ROOT / "content/packs", source)
+    header = source / "ext_ming/pack.json"
+    package = json.loads(header.read_bytes())
+    offers = package["shipyards"]
+    assert offers == [{"port_id": 94, "ship_type_id": 1000, "panel_model_id": 16}]
+    if change is None:
+        build_packs(
+            project, tmp_path / "original", tmp_path / "research", True, ROOT, source
+        )
+        built = json.loads((project / "data/packs/ext_ming/pack.json").read_bytes())
+        assert built["shipyards"] == offers
+        return
+    if change == "duplicate":
+        offers.append(offers[0])
+    else:
+        offers[0].update(change)
+    header.write_bytes(encode(package))
+    with pytest.raises(ValueError, match="船厂追加项"):
+        build_packs(
+            project, tmp_path / "original", tmp_path / "research", True, ROOT, source
+        )
+    assert not (project / "data/packs").exists()

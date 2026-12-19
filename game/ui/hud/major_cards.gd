@@ -46,6 +46,8 @@ var blocked: Callable = func() -> bool: return false
 var pause: Callable = func(_paused: bool) -> void: pass
 ## 继续提示的文字（组合根注入 GameUi.label）。
 var hint_text: Callable = func() -> String: return ""
+## 弹出前刷新卡片内容的可选钩子（RCW-0275：剧情领船卡在展示瞬间按最新实船属性重算）。
+var prepare: Callable
 ## 当前这张的内容；没有时为空。
 var showing: Dictionary = {}
 var overlay: Control
@@ -119,6 +121,21 @@ func pending() -> int:
 	return _queue.size()
 
 
+## 会话切换（读档、开新局、回标题）时清空排队旧卡并解除当前展示与暂停，避免跨档误弹（RCW-0275）。
+func clear() -> void:
+	_queue.clear()
+	_idle = 0.0
+	if _tween != null and _tween.is_valid():
+		_tween.kill()
+		_tween = null
+	_fade = 1.0
+	_pop = 1.0
+	if not showing.is_empty():
+		showing = {}
+		overlay.hide()
+		pause.call(false)
+
+
 func _process(delta: float) -> void:
 	if showing.is_empty():
 		_idle = 0.0 if blocked.is_valid() and blocked.call() else _idle + delta
@@ -138,7 +155,19 @@ func _next() -> void:
 		return
 	if time_scale > 0.0 and _idle < SETTLE:
 		return
-	showing = _queue.pop_front()
+	var next_card: Dictionary = {}
+	while not _queue.is_empty():
+		var candidate: Dictionary = _queue.pop_front()
+		if prepare.is_valid():
+			var refreshed: Variant = prepare.call(candidate)
+			if refreshed is Dictionary:
+				candidate = refreshed
+		if not candidate.is_empty():
+			next_card = candidate
+			break
+	if next_card.is_empty():
+		return
+	showing = next_card
 	_time = 0.0
 	overlay.show()
 	overlay.modulate.a = 1.0

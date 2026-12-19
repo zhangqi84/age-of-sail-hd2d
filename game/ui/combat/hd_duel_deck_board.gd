@@ -251,7 +251,7 @@ func _layout() -> void:
 	_lay_backs()
 	_lay_used()
 	HdDuelDeckFoe.dress_used(_used_title, _origin(), k)
-	_place(_enemy_momentum, MOMENTUM_AT.x, MOMENTUM_AT.y, 220, 0)
+	HdDuelDeckFoe.layout_enemy(_enemy_momentum, self, _spec, catalog, _origin(), k)
 	_place(_status, STATUS_LEFT, 0, 470, 0)
 	_status.reset_size()
 	_status.position.y = _at(0, STATUS_BOTTOM).y - _status.size.y
@@ -287,12 +287,14 @@ func set_fighters(names: Array[String], faces: Array[Texture2D]) -> void:
 func show_deal(data: Dictionary, table: DeckDuelCatalog) -> void:
 	catalog = table
 	_deal = data
+	_spec = null
 	hand.clear()
 	_sink.stop(hand)
 	# 开局先清桌：第 2 课讲解条留着亮牌、这时跳过教学，两张牌会一直留到正式单挑发完牌（RC-390）。
 	_reset_slots()
 	for part: Control in [plate, _tell, _table, _status, _used_title, _enemy_used, _enemy_momentum]:
 		part.hide()
+	HdDuelDeckFoe.sync_empty_tag(self, null, null, Vector2.ZERO, 1.0)
 	hand.table_button.visible = data.get("arranged", false)
 	if data.get("arranged", false):
 		# 新手引导：手牌已理好，不摊牌不发牌，托盘直接升起。
@@ -684,7 +686,7 @@ func _place_detail() -> void:
 ## 说明卡内容：这一手的牌（含名器、特技改过的数值），对照内容表原样写改动。
 func _facts(key: StringName, far: bool) -> Dictionary:
 	var row: Dictionary = _spec.cards.get(key, catalog.card(key))
-	return HdDuelDeckDetail.facts(catalog, row, catalog.card(key), key, far)
+	return HdDuelDeckDetail.facts(catalog, row, catalog.card(key), key, far, _spec.distance)
 
 
 func _texts() -> void:
@@ -727,10 +729,10 @@ func _fill_top(spec: DeckDuelSpec) -> void:
 	_enemy_backs.visible = spec.finished == 2
 	_enemy_used.visible = spec.finished == 2
 	_used_title.visible = spec.finished == 2
-	_gem(
-		_enemy_gems, catalog.say("ui", "momentum", [_dots(spec.momentum[1], spec.ultimate_need[1])])
-	)
+	var enemy_dots: String = _dots(spec.momentum[1], spec.ultimate_need[1])
+	_gem(_enemy_gems, HdDuelDeckFoe.enemy_momentum_text(spec, catalog, enemy_dots))
 	_enemy_momentum.show()
+	HdDuelDeckFoe.layout_enemy(_enemy_momentum, self, spec, catalog, _origin(), _k())
 
 
 ## 对手牌背扇形与已出木框见 HdDuelDeckFoe（第二批 1，主导 11-21）。

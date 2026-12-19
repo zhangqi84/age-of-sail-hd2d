@@ -150,6 +150,7 @@ func test_empty_crew_returns_game_over_after_supply_passes() -> void:
 	var result: FlowResult = await ctx.services.fleet.run_daily_consumption(ctx)
 	assert_eq(result.kind, FlowResult.Kind.GAME_OVER)
 	assert_eq(result.value, 0x19)
+	assert_eq(str(result.data["defeat_reason"]), "supply_crew")
 	assert_eq(ctx.state.inventories[0].food, 9)
 	assert_eq(ctx.state.inventories[0].water, 9)
 
@@ -284,3 +285,12 @@ func test_disease_callback_replaces_clock_without_continuing_old_end_check() -> 
 	assert_eq(result.kind, FlowResult.Kind.LOAD_REQUESTED)
 	var ui: ScriptedInteraction = ctx.ui._interaction
 	assert_eq(ui.texts.size(), 0)
+
+
+func test_no_active_ship_carries_defeat_reason() -> void:
+	var ctx: FlowContext = context([{"expect": "show_text:ui:fleet.crew_empty"}])
+	ctx.state.world.current_port_id = -1
+	ctx.state.player_fleet().ships[0].activity = 0
+	var result: FlowResult = await ctx.services.fleet.run_daily_consumption(ctx)
+	assert_eq(result.kind, FlowResult.Kind.GAME_OVER)
+	assert_eq(str(result.data.get("defeat_reason")), "no_ships")

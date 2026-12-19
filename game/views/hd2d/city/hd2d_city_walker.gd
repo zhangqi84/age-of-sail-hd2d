@@ -11,8 +11,12 @@ extends RefCounted
 const BUMP_SECONDS: float = 0.3
 ## 速度低于满速的这个比例、又有输入时算推不动。
 const STUCK_RATIO: float = 0.2
-## 走相对跑（满速每格 0.3 秒）的速度比例：走一格 0.6 秒。
-const WALK_PACE: float = 0.5
+## 城内跑步速度（格/秒，用户 2026-12-15 反馈第 2 批 1-A：原版 1/0.3 的 1.8 倍＝6.0 格/秒）。
+const RUN_SPEED: float = 6.0
+## 城内慢走相对跑步的比例：慢走 2.4 格/秒（低于动画跑步门槛 3.0 m/s，走跑动作与速度层次分明）。
+const WALK_PACE: float = 0.4
+## 城内转角顺滑修正最大侧推（格）：高速跑图擦墙角不卡停，仍小于半格不误吸远处门洞。
+const CITY_CORNER_ASSIST: float = 0.42
 ## 朝向滞回（行走专项 B1）：斜走时另一轴的速度超过当前朝向轴的这么多倍才换朝向，正斜向不来回翻面；
 ## 0 时按速度主轴（改前）。缺省 1.5（用户 2026-11-10 选定方案丙）。
 static var facing_hysteresis: float = 1.5
@@ -21,7 +25,7 @@ static var facing_hysteresis: float = 1.5
 ## 城市视图按主角帧序列的 gait.facing_side_bias 设定。
 var facing_side_bias: float = -1.0
 
-## 本帧跑还是走（用户 2026-11-24：默认走，按住跑；左键走、右键跑），视图每帧写：方向键、摇杆按输入层的档位，
+## 本帧跑还是走（DEC-CITY-RUN-18X：默认跑，按住 Shift／RT 慢走；左键走、右键跑），视图每帧写：方向键、摇杆按输入层的档位，
 ## 点选按那一次点击的档位 path_run。只影响快慢与步态，规则仍按格结算。
 var run: bool = true
 var path_run: bool = false
@@ -41,7 +45,9 @@ var _facing_axis: Vector2i = Vector2i.ZERO
 ## 城市主角的移动体：松手当帧速度归零（主导 2026-10-29：“松手当帧速度为 0”），起步仍有 0.05 秒加速。
 static func _city_body() -> MoveBody:
 	var made: MoveBody = MoveBody.new()
+	made.max_speed = RUN_SPEED
 	made.decel_time = 0.0
+	made.corner_assist = CITY_CORNER_ASSIST
 	return made
 
 

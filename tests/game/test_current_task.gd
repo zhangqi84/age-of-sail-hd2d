@@ -4,6 +4,13 @@
 extends UiWalkTest
 
 
+func before_each() -> void:
+	await super.before_each()
+	# 保留数据包的原文与实体名称，叠加本分支新增的界面文案。
+	if main != null:
+		main.ui.text_service._load_directory("res://content/text/ui", true)
+
+
 func _phase(mode: int, section: int = 0) -> void:
 	session.ctx.state.story.public_phase = (section << 8) | mode
 
@@ -286,20 +293,18 @@ func test_information_menu_shows_current_task() -> void:
 	walker.on_wait = func(w: UiWalker) -> void:
 		if main.text_box.active:
 			seen.append(main.text_box._text.text)
-		# HD 皮肤改出只读委托卡（A2 城市对账②），经典皮肤照旧对白框整页。
 		var card: ConfirmCardSpec = main.ui.confirm_card.spec()
-		if (
-			main.ui.confirm_card.visible
-			and card != null
-			and card.layout == ConfirmCardSpec.LAYOUT_COMMISSION
-		):
-			seen.append("当前委托：" + main.ui.label(card.commission_kind))
+		if main.ui.confirm_card.visible and card != null and card.notice and card.caption != null:
+			seen.append(main.ui.label(card.caption))
 		await w.tree.process_frame
 	var task: Callable = func() -> void: await InfoMenuFlow.run(ctx)
 	var ended: bool = await walker.run(task, policy)
 	report(walker, &"keyboard", ended)
-	var expected: String = "当前委托：%s" % main.ui.label(TextRef.ui("story.task_offer", [2]))
-	var found: bool = seen.any(func(text: String) -> bool: return text.begins_with(expected))
+	var expected: String = main.ui.label(TextRef.ui("story.task_offer", [2]))
+	var found: bool = seen.any(
+		func(text: String) -> bool:
+			return text.contains("【主线目标】") and text.contains("【当前委托】") and text.contains(expected)
+	)
 	assert_true(found, "情报里看到当前委托：%s" % [seen])
 	_clear()
 
@@ -323,3 +328,58 @@ func test_card_relayouts_when_scale_changes() -> void:
 	cards.dismiss()
 	cards.blocked = saved
 	cards.time_scale = 1.0
+
+
+func test_return_summary_and_card_include_action_and_destination() -> void:
+	if not ready_to_walk():
+		return
+	var ctx: FlowContext = session.ctx
+	var bank: StoryVars = _bank()
+	bank.write("v16", 4)
+	bank.write("v17", 9)
+	for mode: int in [1, 3, 4, 5, 7, 8, 12]:
+		_phase(mode, 2)
+		bank.write("v18", 1)
+		bank.write("v19", 1)
+		for flag: String in ["flag_0", "flag_1", "flag_2"]:
+			bank.set_flag(flag, false)
+		var verb: String = "领酬" if mode <= 5 else "复命"
+		assert_false(main.ui.label(CurrentTaskText.summary(ctx)).contains(verb))
+		bank.set_flag("flag_0" if mode == 1 else ("flag_2" if mode in [3, 12] else "flag_1"), true)
+		bank.write("v18", 0)
+		bank.write("v19", 0)
+		var stop: Dictionary = TaskGoal.next_stop(ctx, TaskRules.current(ctx.state))
+		var port: int = stop["port"]
+		var name: String = main.ui.label(TaskUi.port(ctx, port))
+		var summary: String = main.ui.label(CurrentTaskText.summary(ctx))
+		assert_true(summary.contains(verb) and summary.contains(name), summary)
+		var found: bool = false
+		for row: Array in CurrentTaskText.card(ctx).commission_rows:
+			var value: TextRef = row[1]
+			found = found or main.ui.label(value).contains(verb)
+		assert_true(found)
+
+
+func test_late_letter_returns_to_origin_guild_for_half_pay() -> void:
+	if not ready_to_walk():
+		return
+	var ctx: FlowContext = session.ctx
+	_phase(3)
+	var bank: StoryVars = _bank()
+	bank.write("v16", 4)
+	bank.write("v17", 9)
+	bank.write("v24", _stamp() - 1)
+	bank.set_flag("flag_1", false)
+	bank.set_flag("flag_2", true)
+	var origin: int = TaskNativeFlow.original(ctx, "port", 4)
+	var destination: int = TaskNativeFlow.original(ctx, "port", 9)
+	var before: Dictionary = ctx.state.to_dict()
+	assert_eq(
+		TaskGoal.next_stop(ctx, TaskRules.current(ctx.state)),
+		{"port": origin, "building": TaskGoal.GUILD}
+	)
+	var summary: String = main.ui.label(CurrentTaskText.summary(ctx))
+	assert_string_contains(summary, "回%s商会领酬" % main.ui.label(TaskUi.port(ctx, origin)))
+	assert_string_contains(summary, "已逾期")
+	assert_false(summary.contains(main.ui.label(TaskUi.port(ctx, destination))))
+	assert_eq(ctx.state.to_dict(), before, "半薪由商会结算，查看指引不提前发放")

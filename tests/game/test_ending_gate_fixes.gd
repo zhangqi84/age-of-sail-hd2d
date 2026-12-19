@@ -108,8 +108,11 @@ func test_fin_retracts_letterbox_to_full_screen() -> void:
 	var bar: float = roundf(full.y * EndingView.BAR / 1080.0)
 	assert_eq(view._band().position.y, bar, "历史滚动时遮幅在")
 	view._fade(view, "_bar_open", 0.0, EndingView.FADE_SECONDS * 2.0)
-	for frame: int in 20:
+	# 按游戏时间走到补间约 20% 处采样，避免快机器无头 20 帧仅过几毫秒、四舍五入后高度仍等于 bar。
+	var mid_budget: GameTimeBudget = GameTimeBudget.new(EndingView.FADE_SECONDS * 0.4)
+	while mid_budget.left():
 		await get_tree().process_frame
+		mid_budget.spend(view)
 	assert_between(view._bar_open, 0.01, 0.99, "遮幅在收起途中")
 	assert_lt(view._bars[0].size.y, bar, "上遮幅变矮")
 	view._finish_tweens()

@@ -32,6 +32,9 @@ var _keys: Dictionary = {}
 var _city_maps: Dictionary[int, Dictionary] = {}
 var _pack_initials: Dictionary[String, Dictionary] = {}
 var _facilities: Dictionary = {}
+var _yard_additions: Dictionary[int, Array] = {}
+var _panel_models: Dictionary[int, int] = {}
+var _pack_texts: Dictionary[String, Dictionary] = {}
 var _world_map: WorldMapDef
 var _navigation: Dictionary = {}
 var _world_regions: Dictionary[int, Vector3i] = {}
@@ -58,8 +61,20 @@ func has_pack_initial(identifier: String) -> bool:
 	return _pack_initials.has(identifier)
 
 
+## 正式入口仅启用随构建交付的官方包。旧数据和无包测试仍可单独运行。
+static func load_installed(directory: String) -> GameData:
+	return load_from(directory, [], null, true)
+
+
+func pack_texts() -> Dictionary:
+	return _pack_texts.duplicate(true)
+
+
 static func load_from(
-	directory: String, enabled_packs: PackedStringArray = [], profile: DataLoadProfile = null
+	directory: String,
+	enabled_packs: PackedStringArray = [],
+	profile: DataLoadProfile = null,
+	include_bundled: bool = false
 ) -> GameData:
 	if profile == null:
 		profile = DataLoadProfile.new()
@@ -193,6 +208,11 @@ static func load_from(
 	if meta["data_version"] != result._version:
 		Diagnostics.error(&"data.version_mismatch")
 		return null
+	if include_bundled:
+		enabled_packs = enabled_packs.duplicate()
+		for identifier: String in ["ext_ming"]:
+			if seen.has("packs/%s/pack.json" % identifier) and identifier not in enabled_packs:
+				enabled_packs.append(identifier)
 	if not enabled_packs.is_empty():
 		# 包合并在全部原版文件校验之后执行，失败不发布半成品。
 		if not ContentPackLoader.merge_into(result, directory, enabled_packs, seen):
@@ -371,6 +391,14 @@ func shipyard_models(family: String, selector: int) -> Array[int]:
 	return result
 
 
+## 新造扩展按港追加，不能把共享同一原版船厂表的邻港一同解锁。
+func build_models(port_id: int, selector: int) -> Array[int]:
+	var result: Array[int] = shipyard_models("build", selector)
+	for identifier: int in _yard_additions.get(port_id, []):
+		result.append(identifier)
+	return result
+
+
 func _load_facilities(document: Dictionary) -> bool:
 	if document.get("schema") != "facilities" or document.get("schema_version") != 1:
 		Diagnostics.error(&"data.facilities_header")
@@ -460,10 +488,38 @@ func ids(table_name: StringName) -> PackedInt32Array:
 	var values: PackedInt32Array = []
 	# RC-180：只读 id，直接遍历内部行；table() 会深拷贝整张表，海上每步上百次调用时一步要卡几十毫秒。
 	for row: Dictionary in _rows(table_name):
-		var identifier: int = row["id"]
+		var raw_id: Variant = row.get("id")
+		if raw_id is not int and raw_id is not float:
+			push_warning("GameData.ids: %s 存在非数值编号（id=%s），已跳过" % [table_name, raw_id])
+			continue
+		var identifier: int = raw_id
 		values.append(identifier)
 	values.sort()
 	return values
+
+
+## 港口和发现物按世界坐标预筛，保留 ids() 的编号顺序。不要为视距外的行创建定义对象。
+func world_ids_in(table_name: StringName, area: Rect2i) -> PackedInt32Array:
+	var result: PackedInt32Array = []
+	for row: Dictionary in _rows(table_name):
+		var raw_id: Variant = row.get("id")
+		if raw_id is not int and raw_id is not float:
+			push_warning("GameData.world_ids_in: %s 存在非数值编号（id=%s），已跳过" % [table_name, raw_id])
+			continue
+		var identifier: int = raw_id
+		var raw_x: Variant = row.get("world_x")
+		var raw_y: Variant = row.get("world_y")
+		if (raw_x is not int and raw_x is not float) or (raw_y is not int and raw_y is not float):
+			push_warning(
+				"GameData.world_ids_in: %s 存在非数值坐标（id=%d），退回全部有效编号" % [table_name, identifier]
+			)
+			return ids(table_name)
+		var x: int = raw_x
+		var y: int = raw_y
+		if area.has_point(Vector2i(x, y)):
+			result.append(identifier)
+	result.sort()
+	return result
 
 
 func count(table_name: StringName) -> int:
@@ -610,9 +666,11 @@ func _load_navigation(document: Dictionary) -> bool:
 
 
 func wind_coefficient(row: int, column: int, panel: bool = false) -> int:
+	if panel:
+		column = _panel_models.get(column, column)
 	var values: Array = _navigation.get("panel_wind_read_domain" if panel else "wind_table", [])
 	var index: int = row * 8 + column
-	# 原面板modelID超过24/扩展船型没有发布读取约定，不能越界猜字节。
+	# 没有登记面板基准的扩展船型仍按原边界拒绝。
 	if (
 		row < 0
 		or row > (8 if panel else 7)

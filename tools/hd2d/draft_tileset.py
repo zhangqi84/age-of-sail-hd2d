@@ -239,8 +239,12 @@ def draft(data: Path, tileset: int) -> dict[int, str]:
     return result
 
 
-def row(tile: int, category: str) -> dict:
+def row(tile: int, category: str, tileset: int = 0) -> dict:
     height = HEIGHTS.get(category, 0.0)
+    if tileset == 1 and category == "coast" and tile in (171, 176, 177):
+        height = 0.5
+    if tileset == 3 and category == "quay" and tile == 89:
+        height = 0.6
     return {
         "id": tile,
         "category": category,
@@ -329,7 +333,9 @@ def main() -> int:
             "由 tools/hd2d/draft_tileset.py 按地图上下文生成后人工改正，待主导对照原版核对。"
         ),
         "categories": template["categories"],
-        "tiles": [row(tile, categories[tile]) for tile in range(TILES_PER_SET)],
+        "tiles": [
+            row(tile, categories[tile], args.tileset) for tile in range(TILES_PER_SET)
+        ],
     }
     args.out.write_text(dump(table), encoding="utf-8")
     return 0

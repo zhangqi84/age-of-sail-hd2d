@@ -1,5 +1,5 @@
 # 验收：无（A3 ⑨ 码-03 出航检查卡、码-04 补给表一屏，界面新增；规则与作答顺序不变）
-# 核对：检查卡三行与出航门同一结果、点“调配给”开配给面板后重问；补给表选格菜单与原文字菜单同值，花费与现金按进场做差。
+# 核对：原出航门不变，续航按当前配给估计；调配给和一键补给后重问，补给表保留手动装卸。
 extends GutTest
 
 var scripted: ScriptedInteraction
@@ -15,6 +15,8 @@ func context(answers: Array[Dictionary] = []) -> FlowContext:
 	state.world.current_port_id = 0
 	services.economy.begin_harbor_supply(0)
 	state.player_fleet().ships[0].crew = 10
+	state.party.water_percent = 100
+	state.party.food_percent = 100
 	var inv: ShipInventory = ShipRules.inventory(state, 2000)
 	inv.sailing_crew_percent = 50
 	inv.secondary_crew_percent = 50
@@ -54,10 +56,11 @@ func test_sail_card_rows_when_allowed() -> void:
 	var food: TextRef = card.checks[2]["text"]
 	var water_days: int = water.args[1]
 	var food_days: int = food.args[1]
-	assert_eq([water_days, food_days], [20, 30], "淡水 200、食物 300 ÷ 全舰队 10 人")
-	assert_eq(card.ask.id, &"ui:harbor.confirm", "问句是店员原台词（能航行 N 天）")
-	var code: int = card.ask.args[0]
-	assert_eq(code, 0x3d, "10–180 天用 61 句（核对表补记）")
+	assert_eq([water_days, food_days], [17, 26], "日耗 11，离港先扣一次")
+	assert_eq(card.ask.id, &"ui:harbor.quick.depart")
+	var days: int = card.ask.args[0]
+	assert_eq(days, 17)
+	assert_not_null(card.action)
 	assert_false(card.yes_blocked)
 	assert_not_null(card.link, "卡上有“调配给”")
 
@@ -161,34 +164,228 @@ func _int(row: Dictionary, key: String) -> int:
 	return value
 
 
-func test_presets_fill_water_then_match_food_per_ship() -> void:
+func test_quick_supply_loads_only_deficits_and_updates_table() -> void:
 	var ctx: FlowContext = context(
 		[
-			{"expect": "harbor.supply", "choose": SupplyTableSpec.PRESET_WATER},
-			{"expect": "harbor.supply", "choose": SupplyTableSpec.PRESET_FOOD},
+			{"expect": "harbor.supply", "choose": SupplyTableSpec.QUICK},
+			{"expect": "harbor.fleet_supply", "choose": FleetSupplySpec.answer(0, 30)},
 			{"expect": "harbor.supply", "cancelled": true},
 		]
 	)
-	var economy: EconomyService = ctx.services.economy
+	ctx.state.ship(2000).cargo_capacity = 180
+	ctx.state.player.money = 5000
 	var inv: ShipInventory = ShipRules.inventory(ctx.state, 2000)
-	var water_max: int = _int(HarborSupplyFlow.limit(economy, 2000, &"water", false), "max_count")
-	var money: int = ctx.state.player.money
+	inv.water = 201
 	await HarborSupplyFlow.run(ctx, 0)
 	assert_eq(scripted.remaining(), 0)
-	var water_units: int = IntOps.div_trunc(inv.water, 10)
-	assert_eq(water_units, 20 + water_max, "淡水补到上限（不收钱）")
-	var food_units: int = IntOps.div_trunc(inv.food, 10)
-	assert_true(food_units <= water_units, "食物不超过淡水份数")
-	var bought: int = food_units - 30
-	assert_eq(ctx.state.player.money, money - bought * economy.supply_price(&"food"), "按份收钱")
-	assert_eq(economy.free_space(2000) == 0 or food_units == water_units, true, "补到同份数或舱位满为止")
+	assert_eq([inv.water, inv.food], [341, 350], "保留零头，按整份补足")
+	var cost: int = 5 * ctx.services.economy.supply_price(&"food")
+	assert_eq(ctx.state.player.money, 5000 - cost)
+	assert_eq((scripted.menus[2] as SupplyTableSpec).spent, cost)
+
+
+func test_previously_blocked_sail_can_supply_and_still_cancel() -> void:
+	var ctx: FlowContext = context(
+		[
+			{"expect": "show_text:ui:harbor.message_reason", "choose": ConfirmCardSpec.ACTION},
+			{"expect": "harbor.fleet_supply", "choose": FleetSupplySpec.answer(1, 10)},
+			{"expect": "confirm:ui:harbor.confirm", "choose": ConfirmCardSpec.ACTION},
+			{"expect": "harbor.fleet_supply", "choose": FleetSupplySpec.answer(2, 30)},
+			{"expect": "confirm:ui:harbor.confirm", "choose": 0},
+		]
+	)
+	ctx.state.ship(2000).cargo_capacity = 180
+	ctx.state.player.money = 5000
+	var inv: ShipInventory = ShipRules.inventory(ctx.state, 2000)
+	inv.water = 0
+	var result: FlowResult = await HarborSailFlow.run(ctx, 0)
+	assert_eq(result.value, 0)
+	assert_eq(scripted.remaining(), 0)
+	assert_eq([inv.water, inv.food], [130, 350])
+	assert_eq(ctx.state.player.money, 5000 - 5 * ctx.services.economy.supply_price(&"food"))
+	assert_eq(ctx.state.world.current_port_id, 0)
+	var days: int = scripted.confirm_cards[-1].ask.args[0]
+	assert_eq(days, 10)
+
+
+func test_quick_cancel_and_over_limit_do_not_write() -> void:
+	var ctx: FlowContext = context(
+		[
+			{"expect": "harbor.fleet_supply", "cancelled": true},
+			{"expect": "harbor.fleet_supply", "choose": FleetSupplySpec.answer(0, 90)},
+		]
+	)
+	ctx.state.player.money = 0
+	var before: Dictionary = ctx.state.to_dict()
+	var dialog: HarborDialog = HarborDialog.new(ctx)
+	assert_false(await HarborSupplyFlow.quick(ctx, dialog))
+	assert_false(await HarborSupplyFlow.quick(ctx, dialog))
+	assert_eq(ctx.state.to_dict(), before)
+
+
+func test_plan_limits_and_separate_rations() -> void:
+	var ctx: FlowContext = context()
+	var inv: ShipInventory = ShipRules.inventory(ctx.state, 2000)
+	ctx.state.ship(2000).cargo_capacity = TradeRules.used_space(inv) + 12
+	ctx.state.party.water_percent = 50
+	ctx.state.player.money = 60
+	var plan: FleetSupplyPlan = FleetSupplyPlan.capture(ctx.state, 30)
+	assert_eq([plan.daily_water, plan.daily_food], [6, 11])
+	assert_eq(plan.maximum(0), 28)
+	assert_eq(plan.maximum(1), 52)
+	assert_eq(plan.maximum(2), 28)
+	var funds: String = plan.quote(FleetSupplyPlan.Mode.BOTH, 29).problem
+	var space: String = plan.quote(FleetSupplyPlan.Mode.WATER, 53).problem
+	assert_eq(funds, "funds")
+	assert_eq(space, "space")
+	var water_only: Dictionary = plan.quote(FleetSupplyPlan.Mode.WATER, 52)
+	assert_eq(_int(water_only, "cost"), 0)
+	assert_eq(_int(water_only, "days"), 26, "单补淡水时仍受粮食约束")
+	var can_load: bool = plan.quote(FleetSupplyPlan.Mode.BOTH, 10).can_load
+	assert_false(can_load)
+	assert_eq(_int(plan.quote(FleetSupplyPlan.Mode.FOOD, 28), "water"), 0)
+
+
+func test_multi_ship_carries_for_full_ship_and_excludes_inactive() -> void:
+	var ctx: FlowContext = context(
+		[{"expect": "harbor.fleet_supply", "choose": FleetSupplySpec.answer(0, 30)}]
+	)
+	var state: GameState = ctx.state
+	state.ship(2000).cargo_capacity = TradeRules.used_space(ShipRules.inventory(state, 2000))
+	for uid: int in [9001, 9002]:
+		var ship: Ship = Ship.new()
+		ship.uid = uid
+		ship.cargo_capacity = 100
+		state.ships.append(ship)
+		var member: FleetShip = FleetShip.new()
+		member.ship_uid = uid
+		member.ship_link = "ship"
+		member.crew = 8
+		member.activity = 1 if uid == 9001 else 0
+		member.slot = uid - 9000
+		state.player_fleet().ships.append(member)
+		var inv: ShipInventory = ShipInventory.new()
+		inv.ship_uid = uid
+		inv.crew_health = 100
+		state.inventories.append(inv)
+	state.player.money = 10000
+	var plan: FleetSupplyPlan = FleetSupplyPlan.capture(state, 30)
+	assert_eq(plan.ships.size(), 2)
+	assert_eq(plan.maximum(0), 36)
+	var rows: Array[Dictionary] = plan.distribute(0, 30)
+	assert_eq(rows.size(), 2)
+	assert_eq([rows[0].water, rows[0].food], [0, 0])
+	assert_eq([rows[1].water, rows[1].food], [42, 32])
+	assert_true(await HarborSupplyFlow.quick(ctx, HarborDialog.new(ctx)))
+	var carrier: ShipInventory = ShipRules.inventory(state, 9001)
+	var inactive: ShipInventory = ShipRules.inventory(state, 9002)
+	assert_eq([carrier.water, carrier.food], [420, 320])
+	assert_eq([inactive.water, inactive.food], [0, 0])
+	assert_eq(state.player.money, 10000 - 32 * ctx.services.economy.supply_price(&"food"))
+	ctx.services.fleet.daily_consumption(ctx.rng.main, true)
+	assert_eq(SupplyRules.days_left(state, &"water", 100, false), 30)
+	assert_eq(SupplyRules.days_left(state, &"food", 100, false), 30)
+
+
+func test_full_hold_and_u16_limit_never_overfill() -> void:
+	var ctx: FlowContext = context()
+	var inv: ShipInventory = ShipRules.inventory(ctx.state, 2000)
+	inv.water = 65534
+	inv.food = 0
+	ctx.state.player.money = 1000
+	ctx.state.ship(2000).cargo_capacity = TradeRules.used_space(inv) + 8
+	var plan: FleetSupplyPlan = FleetSupplyPlan.capture(ctx.state, 30)
+	assert_eq(plan.maximum(FleetSupplyPlan.Mode.WATER), FleetSupplyPlan.endurance(65534, 11))
+	assert_eq(plan.maximum(FleetSupplyPlan.Mode.BOTH), 6)
+	assert_true(plan.distribute(FleetSupplyPlan.Mode.BOTH, 7).is_empty())
+	ctx.state.ship(2000).cargo_capacity -= 8
+	plan = FleetSupplyPlan.capture(ctx.state, 30)
+	assert_eq(plan.maximum(FleetSupplyPlan.Mode.BOTH), 0)
+
+
+func test_distribute_solves_extreme_u16_water_and_food_capacities() -> void:
+	for reverse: bool in [false, true]:
+		var ctx: FlowContext = context()
+		var state: GameState = ctx.state
+		state.player.money = 1000000
+		state.party.water_percent = 100
+		state.party.food_percent = 100
+		var inv_a: ShipInventory = ShipRules.inventory(state, 2000)
+		state.player_fleet().ships[0].crew = 1
+		inv_a.water = 0 if reverse else 300
+		inv_a.food = 300 if reverse else 0
+		state.ship(2000).cargo_capacity = TradeRules.used_space(inv_a) + 6
+		var specs: Array[Dictionary] = [
+			{
+				"uid": 9101,
+				"crew": 1,
+				"water": 0 if reverse else 65535,
+				"food": 65535 if reverse else 0,
+				"free": 6600
+			},
+			{
+				"uid": 9102,
+				"crew": 498,
+				"water": 500 if reverse else 0,
+				"food": 0 if reverse else 500,
+				"free": 0
+			},
+		]
+		for i: int in specs.size():
+			var item: Dictionary = specs[i]
+			var ship: Ship = Ship.new()
+			ship.uid = item.uid
+			var inv: ShipInventory = ShipInventory.new()
+			inv.ship_uid = item.uid
+			inv.water = item.water
+			inv.food = item.food
+			inv.crew_health = 100
+			var free_slots: int = item.free
+			ship.cargo_capacity = TradeRules.used_space(inv) + free_slots
+			state.ships.append(ship)
+			state.inventories.append(inv)
+			var member: FleetShip = FleetShip.new()
+			member.ship_uid = item.uid
+			member.ship_link = "ship"
+			member.crew = item.crew
+			member.activity = 1
+			member.slot = i + 1
+			state.player_fleet().ships.append(member)
+		var plan: FleetSupplyPlan = FleetSupplyPlan.capture(state, 20)
+		var q: Dictionary = plan.quote(FleetSupplyPlan.Mode.BOTH, 130)
+		var can_load: bool = q.can_load
+		assert_true(can_load, "可行报价应可装载")
+		var rows: Array[Dictionary] = plan.distribute(FleetSupplyPlan.Mode.BOTH, 130)
+		assert_eq(rows.size(), 3, "可行报价必有分配解")
+		if rows.size() == 3:
+			if reverse:
+				assert_eq([rows[0].water, rows[0].food], [0, 6])
+				assert_eq([rows[1].water, rows[1].food], [6540, 0])
+			else:
+				assert_eq([rows[0].water, rows[0].food], [6, 0])
+				assert_eq([rows[1].water, rows[1].food], [0, 6540])
+			assert_eq([rows[2].water, rows[2].food], [0, 0])
+
+
+func test_zero_cash_can_still_fill_water() -> void:
+	var ctx: FlowContext = context(
+		[{"expect": "harbor.fleet_supply", "choose": FleetSupplySpec.answer(1, 30)}]
+	)
+	ctx.state.player.money = 0
+	ctx.state.ship(2000).cargo_capacity = 160
+	var inv: ShipInventory = ShipRules.inventory(ctx.state, 2000)
+	inv.food = 0
+	var plan: FleetSupplyPlan = FleetSupplyPlan.capture(ctx.state, 30)
+	assert_eq(plan.maximum(0), 0)
+	assert_true(await HarborSupplyFlow.quick(ctx, HarborDialog.new(ctx)))
+	assert_eq([inv.water, inv.food, ctx.state.player.money], [350, 0, 0])
 
 
 func test_presets_are_ignored_on_dump_tab() -> void:
 	var ctx: FlowContext = context(
 		[
 			{"expect": "harbor.supply", "choose": -2},
-			{"expect": "harbor.supply", "choose": SupplyTableSpec.PRESET_WATER},
+			{"expect": "harbor.supply", "choose": SupplyTableSpec.QUICK},
 			{"expect": "harbor.supply", "cancelled": true},
 		]
 	)

@@ -9,6 +9,12 @@ var _view: String = ""
 var _speaker: String = ""
 
 
+func reset() -> void:
+	_seen = false
+	_view = ""
+	_speaker = ""
+
+
 ## 每帧更新，返回是否还留着台词。place 含设施与持有金钱；view 为当前界面（菜单 id 与类型），
 ## 界面不在时传空串。
 ## speaker 为名牌上的名字：RC-070 台词跟着说它的人，换了人（说完退回店员、大副接话）就清，不错署。

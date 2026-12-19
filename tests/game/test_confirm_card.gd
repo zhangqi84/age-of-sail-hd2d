@@ -78,6 +78,8 @@ func test_notice_card_has_a_single_button() -> void:
 	ask.call()
 	await wait_process_frames(2)
 	assert_false(is_instance_valid(ui.confirm_card._no))
+	assert_true(ui.confirm_card.owns_hints())
+	assert_false(str(ui.confirm_card._hints.items()).contains("选择"))
 	await RealInput.press(self, ui.confirm_card._yes)
 	await wait_process_frames(2)
 
@@ -174,3 +176,22 @@ func test_commission_card_is_read_only_with_close() -> void:
 	await wait_process_frames(2)
 	assert_eq(answer.size(), 1)
 	assert_false(view.visible)
+
+
+func test_facility_notice_owns_close_hints() -> void:
+	host.facility_view.open_facility(HdMenuLayout.art, &"market", 0, "港口", "交易所", "", 1)
+	var spec: ConfirmCardSpec = ConfirmCardSpec.make_notice(
+		TextRef.ui("confirm.crew"), TextRef.ui("confirm.repair"), 1, null
+	)
+	var ask: Callable = func() -> void: await host.choose(spec)
+	ask.call()
+	await wait_process_frames(2)
+	assert_true(host.confirm_card.owns_hints())
+	assert_true(FacilityChrome.hints(host).is_empty())
+	var hints: HdKeyHints = host.confirm_card._hints
+	assert_true(hints.is_visible_in_tree())
+	hints.set_device(&"keyboard")
+	assert_string_contains(str(hints.items()), "收起")
+	assert_string_contains(str(hints.items()), "返回")
+	assert_false(str(hints.items()).contains("选择"))
+	await RealInput.press(self, host.confirm_card._yes)

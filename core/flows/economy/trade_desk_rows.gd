@@ -82,7 +82,7 @@ static func shop_buy(ctx: FlowContext, port_id: int, desk: TradeDeskSpec) -> voi
 	_bag(ctx, desk)
 	for identifier: int in economy.item_shop_offers(port_id):
 		var item: ItemDef = ctx.data.item(identifier)
-		var line: TradeDeskRow = _item_row(item)
+		var line: TradeDeskRow = _item_row(ctx, item)
 		line.price = IntOps.s16(item.price_hundreds) * 100
 		match economy.item_purchase_failure(identifier):
 			&"duplicate":
@@ -106,7 +106,7 @@ static func shop_sell(ctx: FlowContext, desk: TradeDeskSpec) -> void:
 	for identifier: int in economy.bag_items():
 		var item: ItemDef = ctx.data.item(identifier)
 		var state: ItemState = economy.item_state(identifier)
-		var line: TradeDeskRow = _item_row(item)
+		var line: TradeDeskRow = _item_row(ctx, item)
 		line.price = desk.agreed.get(identifier, FacilityRules.sale_quote(item.price_hundreds))
 		line.can_haggle = not desk.agreed.has(identifier)
 		if state != null and state.equipped:
@@ -124,11 +124,12 @@ static func shop_sell(ctx: FlowContext, desk: TradeDeskSpec) -> void:
 		desk.reselect(keep.key)
 
 
-static func _item_row(item: ItemDef) -> TradeDeskRow:
+static func _item_row(ctx: FlowContext, item: ItemDef) -> TradeDeskRow:
 	var line: TradeDeskRow = TradeDeskRow.new()
 	line.key = item.id
 	line.name = item.name
 	line.category = ItemUseRules.category_text(item.category)
+	_equipment(ctx, item, line)
 	line.desc_key = "item.desc." + item.key
 	line.image_selector = item.image_selector
 	if item.key.begins_with("original:item:"):
@@ -136,6 +137,40 @@ static func _item_row(item: ItemDef) -> TradeDeskRow:
 		if not NO_ORIGINAL_DESC.has(ordinal):
 			line.desc = TextRef.of(StringName("dos-zh:ITEM.MES:byte:%08X" % (ordinal * 0x91)))
 	return line
+
+
+## UX-051：品级同背包。单挑取实际攻防值，同级的两把剑仍可能有强弱之分。
+static func _equipment(ctx: FlowContext, item: ItemDef, line: TradeDeskRow) -> void:
+	var state: ItemState = ItemUseRules.item_state(ctx.state, item.id)
+	if state == null:
+		return
+	var grade: int = ItemUseRules.grade(item.category, state.rating_or_discovery)
+	if grade < 0:
+		return
+	line.grade = ItemUseRules.grade_text(grade)
+	if state.equipped:
+		return  # 保留品级，不与自身比较。
+	line.comparison = TextRef.ui("trade.unequipped")
+	var group: int = ItemUseRules.equipment_group(item.category)
+	for id: int in ctx.state.party.item_ids:
+		if id < 0:
+			continue
+		var worn: ItemState = ItemUseRules.item_state(ctx.state, id)
+		if worn == null or not worn.equipped:
+			continue
+		var definition: ItemDef = ctx.data.item(id)
+		if definition == null or ItemUseRules.equipment_group(definition.category) != group:
+			continue
+		var rank: int = ItemUseRules.grade(definition.category, worn.rating_or_discovery)
+		line.current = TextRef.ui(
+			"trade.current_gear", [definition.name, ItemUseRules.grade_text(rank)]
+		)
+		if state.rating_or_discovery > worn.rating_or_discovery:
+			line.comparison = TextRef.ui("trade.stronger")
+		elif state.rating_or_discovery < worn.rating_or_discovery:
+			line.comparison = TextRef.ui("trade.weaker")
+		else:
+			line.comparison = TextRef.ui("trade.equal")
 
 
 static func _bag(ctx: FlowContext, desk: TradeDeskSpec) -> void:

@@ -45,6 +45,9 @@ var base_distance: float = 0.0
 var _holder: WorldEnvironment
 ## LUT 稳定 ID → 转好的 3D 贴图（解析不到为 null）；混合档位的 ID 为“甲|乙|档”。
 var _luts: Dictionary = {}
+var _strips: Dictionary[StringName, Image] = {}
+var _pending_pairs: Dictionary[String, BlendJob] = {}
+var _accept_jobs: bool = false
 ## “甲|乙” → 两张 LUT 之间各档的展开图（_lut_mixed 用）
 var _lut_blends: Dictionary = {}
 ## configure 定下的整体对比与雾浓（apply_local 在它们之上按比例调）。
@@ -95,6 +98,10 @@ func _init() -> void:
 	set_tier(preferred_tier)
 
 
+func _enter_tree() -> void:
+	_accept_jobs = true
+
+
 func _ready() -> void:
 	LoadingPulse.beat()
 	rig.make_current()
@@ -104,12 +111,20 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	_accept_jobs = false
+	_drain_pending_pairs()
 	# 3D 缩放属于视口；离开时还原，不影响下一阶段（classic 只画 2D）。多重采样不还原：classic 不画 3D，
 	# 而每改一次 msaa_3d 下一帧要重建渲染缓冲、重编管线（实测约 0.4 秒），同档舞台之间切换时保持不变。
 	var viewport: Viewport = get_viewport()
 	if viewport != null:
 		viewport.scaling_3d_scale = 1.0
 		viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		_accept_jobs = false
+		_drain_pending_pairs()
 
 
 ## 场景描述：camera、post、fog 三段（hd2d.md §2「后处理参数放在场景描述中」）。
@@ -240,9 +255,61 @@ func _apply_light_body(preset: Hd2dLightPreset) -> void:
 		set_lut(_lut_mixed(preset) if preset.lut_to != &"" else _lut_of(preset.lut_id()))
 
 
+## 每个任务只处理两张独立像素副本。主线程在首次使用该组合或舞台退出时回收。
+class BlendJob:
+	var task: int
+	var strips: Array[Image] = []
+
+	func run(a: Image, b: Image) -> void:
+		strips = Hd2dStage.lut_blend_strips(a, b, LUT_BLEND_STEPS)
+
+
+func _strip(id: StringName) -> Image:
+	if not _strips.has(id):
+		var tex := art.resolve_keeping_pixels(id) as Texture2D
+		var pixels := WorkerSyncGuard.kept_pixels(tex)
+		if pixels == null:
+			tex = art.resolve(id, &"hd2d") as Texture2D
+			pixels = tex.get_image() if tex != null else null
+		_strips[id] = pixels.duplicate() as Image if pixels != null else null
+	return _strips[id]
+
+
+func prepare_pair(a: StringName, b: StringName) -> void:
+	var pair: String = "%s|%s" % [a, b]
+	if (
+		not _accept_jobs
+		or not is_inside_tree()
+		or art == null
+		or _lut_blends.has(pair)
+		or _pending_pairs.has(pair)
+	):
+		return
+	var left := _strip(a)
+	var right := _strip(b)
+	if left == null or right == null:
+		return
+	var job := BlendJob.new()
+	_pending_pairs[pair] = job
+	job.task = WorkerThreadPool.add_task(job.run.bind(left.duplicate(), right.duplicate()))
+
+
+func _drain_pending_pairs() -> void:
+	for pair: String in _pending_pairs.keys():
+		_collect_pair(pair)
+
+
+func _collect_pair(pair: String) -> void:
+	if _pending_pairs.has(pair):
+		var job: BlendJob = _pending_pairs[pair]
+		WorkerThreadPool.wait_for_task_completion(job.task)
+		_lut_blends[pair] = job.strips
+		_pending_pairs.erase(pair)
+
+
 func _lut_of(id: StringName) -> Texture3D:
 	if not _luts.has(id):
-		_luts[id] = lut_texture(art.resolve(id, &"hd2d") as Texture2D)
+		_luts[id] = _volume(lut_image_slices(_strip(id)))
 	return _luts[id]
 
 
@@ -260,17 +327,19 @@ func _lut_mixed(preset: Hd2dLightPreset) -> Texture3D:
 	if _luts.has(id):
 		return _luts[id]
 	var pair: String = "%s|%s" % [preset.lut_from, preset.lut_to]
+	_collect_pair(pair)
 	if not _lut_blends.has(pair):
-		var from: Texture2D = art.resolve(preset.lut_from, &"hd2d") as Texture2D
-		var to: Texture2D = art.resolve(preset.lut_to, &"hd2d") as Texture2D
+		var from: Image = _strip(preset.lut_from)
+		var to: Image = _strip(preset.lut_to)
 		var strips: Array[Image] = []
 		if from != null and to != null:
-			strips = lut_blend_strips(from.get_image(), to.get_image(), LUT_BLEND_STEPS)
+			strips = lut_blend_strips(from, to, LUT_BLEND_STEPS)
 		_lut_blends[pair] = strips
 	var blended: Array[Image] = _lut_blends[pair]
 	if blended.is_empty():
 		return _lut_of(preset.lut_main())
-	_luts[id] = lut_texture(ImageTexture.create_from_image(blended[step]))
+	# 混合结果就在 CPU 上，直接切片。避免创建临时显存贴图再同步读回。
+	_luts[id] = _volume(lut_image_slices(blended[step]))
 	return _luts[id]
 
 
@@ -321,7 +390,10 @@ func set_lut(lut: Texture3D) -> void:
 ## 1024×32 展开的 32³ LUT（x = 蓝片号 × 32 + 红，y = 绿）转成 3D 贴图：第 b 层是第 b 片。
 ## 尺寸不符时为 null。
 static func lut_texture(strip: Texture2D) -> Texture3D:
-	var slices: Array[Image] = lut_slices(strip)
+	return _volume(lut_slices(strip))
+
+
+static func _volume(slices: Array[Image]) -> Texture3D:
 	if slices.is_empty():
 		return null
 	var side: int = slices.size()
@@ -333,10 +405,13 @@ static func lut_texture(strip: Texture2D) -> Texture3D:
 
 ## 展开图切成按蓝色分层的切片（每片 x = 红、y = 绿）；不是 N²×N 时为空表。
 static func lut_slices(strip: Texture2D) -> Array[Image]:
+	return lut_image_slices(strip.get_image() if strip != null else null)
+
+
+static func lut_image_slices(image: Image) -> Array[Image]:
 	var slices: Array[Image] = []
-	if strip == null:
+	if image == null:
 		return slices
-	var image: Image = strip.get_image()
 	var side: int = image.get_height()
 	if side < 2 or image.get_width() != side * side:
 		return slices

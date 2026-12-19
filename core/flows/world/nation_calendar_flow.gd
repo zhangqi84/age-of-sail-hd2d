@@ -8,9 +8,19 @@ static func daily(ctx: FlowContext, world: WorldService) -> FlowResult:
 	if ctx.services.economy == null:
 		world.warn_once(&"world.ports_economy_missing")
 		return FlowResult.make()
-	for identifier: int in NationDomain.ports(ctx.data):
-		var port: PortState = ctx.state.port(identifier)
-		var location: PortLocation = NationDomain.location(ctx.state, identifier)
+	# 按原顺序结算。只在当前行的 ID 也匹配时直取，乱序或缺行仍按 ID 查找。
+	var ids: Array[int] = NationDomain.ports(ctx.data)
+	var state: GameState = ctx.state
+	for i: int in ids.size():
+		var identifier: int = ids[i]
+		var port: PortState = state.ports[i] if i < state.ports.size() else null
+		if port == null or port.id != identifier:
+			port = state.port(identifier)
+		var location: PortLocation = (
+			state.port_locations[i] if i < state.port_locations.size() else null
+		)
+		if location == null or location.id != identifier:
+			location = NationDomain.location(state, identifier)
 		if port == null or location == null:
 			continue
 		for country: int in range(NationDomain.KINGDOMS):

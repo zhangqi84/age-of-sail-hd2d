@@ -69,6 +69,7 @@ func controls_text() -> String:
 		&"app_page_up",
 		&"app_page_down",
 		&"app_sidebar_1",
+		&"app_fleet",
 		&"app_sidebar_2",
 		&"app_destination",
 		&"app_stop",

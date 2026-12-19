@@ -20,10 +20,11 @@ static func run(ctx: FlowContext) -> FlowResult:
 	if SupplyRules.active(owner).size() == 1:
 		await ctx.ui.show_text(message(217))
 		return _finish(ctx, owner)
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while ctx.state == owner:
 		var menu: MenuSpec = MenuSpec.make(&"city.sidebar.scrap.ship", candidates(owner, ctx.data))
 		menu.title = InformationText.menu(TITLE_OFFSET)
-		var answer: Choice = await ctx.ui.choose(menu)
+		var answer: Choice = await cursor.choose(ctx, menu)
 		if ctx.state != owner:
 			return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
 		if answer.cancelled:

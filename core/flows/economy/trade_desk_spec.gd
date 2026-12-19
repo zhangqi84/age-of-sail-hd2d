@@ -36,6 +36,9 @@ var selected: int = 0
 var ship: int = -1
 ## 负数表示取默认量。
 var quantity: int = -1
+## 刚成交返回本页：若仍选中原货且余额不足下一箱，首帧暂不以红字拒购压过成交卡（UX-004）；
+## 玩家再次选货、切船或发指令后清零。
+var just_dealt: bool = false
 
 
 static func start(desk_mode: StringName) -> TradeDeskSpec:

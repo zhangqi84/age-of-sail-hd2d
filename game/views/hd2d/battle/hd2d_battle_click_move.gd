@@ -192,14 +192,35 @@ func _cursor(view: Hd2dBattleView) -> Vector2i:
 
 
 func _reason(view: Hd2dBattleView, cell: Vector2i, here: Vector2i) -> String:
+	var stuck: bool = not view.move_moved() and reach.is_empty()
+	if stuck and cell == here:
+		var facing: int = 0
+		for unit: BattleUnit in view.units:
+			if unit.id() == view._selected_uid:
+				facing = unit.direction
+		return view.overlay.label(stuck_hint(view.battle_state().map, here, facing))
 	if cell.x < 0 or cell == here or reach.has(cell):
 		return ""
 	var key: String = "battle.move.no_budget"
-	if not view.battle_state().map.available(cell):
+	var map: BattleMap = view.battle_state().map
+	if CombatGeometry.inside(cell) and map.tiles[AiScores.index(cell)] & 0x80:
+		key = "battle.move.land_turn" if stuck else "battle.move.land"
+		if CombatGeometry.edge(cell):
+			key = "battle.move.edge_land"
+	elif not map.available(cell):
 		key = "battle.move.blocked"
 	elif reach_free.has(cell):
 		key = "battle.move.no_turn"
 	return view.overlay.label(TextRef.ui(key))
+
+
+func stuck_hint(map: BattleMap, here: Vector2i, facing: int) -> TextRef:
+	if not reach_free.is_empty():
+		return TextRef.ui("battle.move.turn_limited")
+	for offset: int in [-1, 0, 1]:
+		if map.available(CombatGeometry.neighbor(here, posmod(facing + offset, 6))):
+			return TextRef.ui("battle.move.turn_budget")
+	return TextRef.ui("battle.move.turn_blocked")
 
 
 ## 撤销退回起点：MovePlan.undo 保留原版的旧尾，退一部分再确定会多走，所以总是退到底。

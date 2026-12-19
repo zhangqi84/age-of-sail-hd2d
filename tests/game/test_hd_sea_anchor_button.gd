@@ -16,7 +16,7 @@ func before_each() -> void:
 	_hud = GameHud.new()
 	add_child_autofree(_hud)
 	_hud.set_skin(Theme.new(), ArtResolver.new())
-	_hud.set_labels(["情报", "人事", "指令", "航海"] as Array[String], true)
+	_hud.set_labels(["情报", "人事", "舰队", "指令", "航海"] as Array[String], true)
 	_hud.set_goal(_label, null)
 	_hud.sidebar_requested.connect(func(action: StringName) -> void: _sent.append(action))
 

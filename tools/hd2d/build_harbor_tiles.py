@@ -80,11 +80,22 @@ def clean(image: Image.Image) -> Image.Image:
 
 
 def used_tiles(data: Path) -> dict[int, set[int]]:
-    """各图块组在全部城市地图里用到的图块号。"""
+    """各图块组在全部城市地图（含运行期 city_patches 覆盖）里用到的图块号。"""
     used: dict[int, set[int]] = {}
     for path in sorted((data / "maps/city").glob("*.json")):
         city = json.loads(path.read_text(encoding="utf-8"))
         used.setdefault(city["tileset_id"], set()).update(city["tiles"])
+    patches_path = ROOT / "content/maps/city_patches.json"
+    if patches_path.exists():
+        document = json.loads(patches_path.read_text(encoding="utf-8"))
+        for patch in document.get("patches", []):
+            tileset = patch.get("tileset_id")
+            if not isinstance(tileset, int):
+                continue
+            bucket = used.setdefault(tileset, set())
+            for fill in patch.get("fill", []):
+                if isinstance(fill, list) and len(fill) == 5:
+                    bucket.add(int(fill[4]))
     return used
 
 

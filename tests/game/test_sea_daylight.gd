@@ -161,3 +161,14 @@ func test_sea_view_mixes_light_near_period_boundary() -> void:
 	assert_ne(view.stage.light.lut_to, &"", "段界附近是两段预设的混合")
 	assert_almost_eq(view.ports.night_amount, 0.5, 0.01)
 	view.leave()
+
+
+func test_cpu_lut_keeps_every_slice() -> void:
+	var strip: Image = Image.create(64, 8, false, Image.FORMAT_RGB8)
+	for y: int in 8:
+		for x: int in 64:
+			strip.set_pixel(x, y, Color(x / 64.0, y / 8.0, (x % 8) / 8.0))
+	var slices: Array[Image] = Hd2dStage.lut_image_slices(strip)
+	assert_eq(slices.size(), 8)
+	for z: int in 8:
+		assert_eq(slices[z].get_data(), strip.get_region(Rect2i(z * 8, 0, 8, 8)).get_data())

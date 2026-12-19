@@ -110,6 +110,7 @@ var _bar_open: float = 1.0:
 var _card_builder: EndingCareerCard
 var _card: PanelContainer
 var _card_back: Button
+var _decision: Dictionary = {}
 var _hotspot: Control
 var _hint: EndingHints
 ## 提示条里“跳过”那一组上的透明钮（EndingHints.skip）。
@@ -144,6 +145,7 @@ func set_seen_check(check: Callable) -> void:
 
 
 func play(spec: Dictionary) -> bool:
+	_decision = spec if spec["kind"] == EndingCutscenePlan.KIND_DEFEAT else {}
 	career = spec["kind"] == &"career"
 	queue_redraw()
 	if _ctx == null or _owner == null:
@@ -186,7 +188,7 @@ func play(spec: Dictionary) -> bool:
 
 ## 跳过本段：结束当前段，直接进入下一段；转场推到终点，使画面与逐句播放的结尾一致。
 func request_skip() -> void:
-	if not playing or _skip_segment:
+	if not playing or _skip_segment or not _decision.is_empty():
 		return
 	_skip_segment = true
 	_finish_tweens()
@@ -319,16 +321,13 @@ func _draw() -> void:
 
 
 func _process(delta: float) -> void:
-	if not playing:
-		_held = 0.0
-		return
-	if skip_prompt.is_open():
+	if not playing or skip_prompt.is_open():
 		_held = 0.0
 		return
 	_hint.place_skip(_root.global_position, playing)
 	# 长按确认（键盘、手柄、鼠标；触屏经鼠标模拟）进入快进，松开即恢复逐句。
 	_held = _held + delta if Input.is_action_pressed(&"app_confirm", true) else 0.0
-	if _scrolling:
+	if _scrolling or not _decision.is_empty():
 		return
 	if fast_forward or _held >= HOLD_FAST_SECONDS:
 		_finish_tweens()
@@ -359,6 +358,10 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not playing or skip_prompt.is_open():
 		return
+	if _waiting and not _decision.is_empty():
+		if _card_builder.handle_action(event):
+			get_viewport().set_input_as_handled()
+		return
 	if GameInputActions.pressed(event, &"app_menu"):
 		get_viewport().set_input_as_handled()
 		request_skip_prompt()
@@ -375,7 +378,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## 热区覆盖全屏，远大于 44pt：点按推进文字或本层等待。
 func _hotspot_input(event: InputEvent) -> void:
-	if not playing or skip_prompt.is_open():
+	if not playing or skip_prompt.is_open() or not _decision.is_empty():
 		return
 	if not GameInputActions.pressed(event, &"app_confirm"):
 		return
@@ -387,20 +390,7 @@ func _hotspot_input(event: InputEvent) -> void:
 
 
 func _track_device(event: InputEvent) -> void:
-	var next: StringName = device
-	if event is InputEventMouseButton or event is InputEventScreenTouch:
-		next = &"mouse"
-	elif event is InputEventMouseMotion:
-		# 指针一动就换成鼠标提示：点下去之前“跳过”热区已经在原位（按下时才换会把热区挪开）。
-		next = &"mouse"
-	elif event is InputEventKey:
-		next = &"keyboard"
-	elif event is InputEventJoypadButton:
-		next = &"controller"
-	elif event is InputEventJoypadMotion:
-		var motion: InputEventJoypadMotion = event
-		if absf(motion.axis_value) > 0.5:
-			next = &"controller"
+	var next: StringName = EndingHints.device_for(event, device)
 	if next != device:
 		device = next
 		_hint.strip.set_device(device)
@@ -614,11 +604,21 @@ func _play_card_enter(segment: EndingCutscenePlan.Segment, card: Dictionary) -> 
 	_root.add_child(_card)
 	_root.move_child(_card, _hotspot.get_index() + 1)
 	_card_back = _card_builder.back
-	_card_back.pressed.connect(func() -> void: advanced.emit())
+	_card_builder.chosen.connect(
+		func(action: StringName) -> void:
+			if _waiting:
+				if not _decision.is_empty():
+					_decision["action"] = action
+				advanced.emit()
+	)
 	_card_texts.assign(_card_builder.texts)
 	_card_builder.place(_root.size, _k())
 	_card.modulate.a = 0.0
 	_fade(_card, "modulate:a", 1.0, FADE_SECONDS)
+	if _card_builder.load_latest != null:
+		_card_builder.load_latest.grab_focus.call_deferred()
+		_hint.clear()
+		return
 	_card_back.grab_focus.call_deferred()
 	_hint.place = &"bottom_left"
 	_hint.show([EndingHints.group("confirm", "ending.card.back")])

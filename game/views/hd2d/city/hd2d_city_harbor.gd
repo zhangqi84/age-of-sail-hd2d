@@ -97,11 +97,11 @@ func build(geometry: Hd2dCityGeometry) -> MeshInstance3D:
 	material.set_shader_parameter(&"region_size", meters / CELL_METERS)
 	material.set_shader_parameter(&"tile_off", Vector3.ZERO)
 	material.set_shader_parameter(&"clamp_outside", true)
-	# 低档不出细格水面（池岸退回整格），守住低档 1 万面的预算。
-	var fine: PackedByteArray = fine_cells(geometry) if detail > 0 else PackedByteArray()
+	# 各档都保留原图水线，低档只省去岸线平滑。
+	var fine: PackedByteArray = fine_cells(geometry, detail > 0)
 	var depth: Image = smoothed(shore_depth(water, map.width, map.height))
 	var tuning: Dictionary = smooth_tuning(geometry)
-	if not fine.is_empty() and smooth_radius(geometry) > 0:
+	if detail > 0 and smooth_radius(geometry) > 0:
 		# 岸线平滑的港：离岸距离按平滑后的细格岸线算（已是每格 FINE 像素，不再放大），浪线与沙边同一条曲线。
 		# depth_offset（格）：细格的岸边像素离岸只有半个细格，近岸碎浪带比整格时宽；北欧多运河，往外推回整格时的样子。
 		depth = shore_depth(
@@ -143,7 +143,9 @@ func build(geometry: Hd2dCityGeometry) -> MeshInstance3D:
 		map.height,
 		geometry.cell_size,
 		Hd2dCityGround.APRON_M / geometry.cell_size,
-		fine
+		fine,
+		detail == 0,
+		geometry
 	)
 	node.material_override = material
 	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -185,7 +187,7 @@ static func water_cells(geometry: Hd2dCityGeometry) -> PackedByteArray:
 
 ## 细格水面（hd2d-city.md 9.13.3）：每格切成 FINE×FINE 小格，按行排列（宽 width×FINE）。
 ## 图块行有 water_mask（tools/hd2d/water_masks.py 按原版像素生成）时按掩码，否则水类格整格是水；船台格不算。
-static func fine_cells(geometry: Hd2dCityGeometry) -> PackedByteArray:
+static func fine_cells(geometry: Hd2dCityGeometry, smooth: bool = true) -> PackedByteArray:
 	var map: CityMapDef = geometry.map
 	var stride: int = map.width * FINE
 	var result: PackedByteArray = PackedByteArray()
@@ -211,7 +213,7 @@ static func fine_cells(geometry: Hd2dCityGeometry) -> PackedByteArray:
 					continue
 				result[(y * FINE + index / FINE) * stride + x * FINE + index % FINE] = 1
 	var radius: int = smooth_radius(geometry)
-	if radius > 0:
+	if smooth and radius > 0:
 		result = smooth_fine(geometry, result, radius)
 	return result
 
@@ -660,7 +662,9 @@ static func _mesh(
 	height: int,
 	cell: float,
 	apron: float = 0.0,
-	fine: PackedByteArray = PackedByteArray()
+	fine: PackedByteArray = PackedByteArray(),
+	compact: bool = false,
+	geometry: Hd2dCityGeometry = null
 ) -> ArrayMesh:
 	var vertices: PackedVector3Array = PackedVector3Array()
 	var normals: PackedVector3Array = PackedVector3Array()
@@ -668,14 +672,22 @@ static func _mesh(
 	var slot: PackedInt32Array = PackedInt32Array()
 	slot.resize((width + 1) * (height + 1))
 	slot.fill(-1)
-	var full: PackedByteArray = _full_cells(water, fine, width, height)
+	var cover: PackedByteArray = _coverage(water, fine, width, height, geometry)
 	for y: int in height:
 		for x: int in width:
-			if full[y * width + x] == 0:
+			var index: int = y * width + x
+			if cover[index] != 1:
 				continue
+			# 低档着色器不抬升顶点，同一行的连续水格共用一块平面。
+			var run: int = 1
+			if compact:
+				if x > 0 and cover[index - 1] == 1:
+					continue
+				while x + run < width and cover[index + run] == 1:
+					run += 1
 			var corners: Array[int] = []
 			for corner: Vector2i in [
-				Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)
+				Vector2i(0, 0), Vector2i(run, 0), Vector2i(0, 1), Vector2i(run, 1)
 			]:
 				var point: Vector2i = Vector2i(x, y) + corner
 				var key: int = point.y * (width + 1) + point.x
@@ -688,7 +700,7 @@ static func _mesh(
 				[corners[0], corners[1], corners[2], corners[1], corners[3], corners[2]]
 			)
 	if not fine.is_empty():
-		_fine(fine, full, Vector3(width, height, cell), vertices, normals, indices)
+		_fine(fine, cover, Vector3(width, height, cell), vertices, normals, indices)
 	if apron > 0.0:
 		for y: int in height:
 			for x: int in width:
@@ -712,9 +724,13 @@ static func _mesh(
 	return mesh
 
 
-## 整格是水的格（细格全是水）；没给细格时就是水格。
-static func _full_cells(
-	water: PackedByteArray, fine: PackedByteArray, width: int, height: int
+## 0 干地，1 整格水，2 半湿岸。全干格不受邻格倒角影响，平滑也不能把水推上可走路面。
+static func _coverage(
+	water: PackedByteArray,
+	fine: PackedByteArray,
+	width: int,
+	height: int,
+	geometry: Hd2dCityGeometry
 ) -> PackedByteArray:
 	if fine.is_empty():
 		return water
@@ -726,15 +742,25 @@ static func _full_cells(
 			var wet: int = 0
 			for index: int in FINE * FINE:
 				wet += fine[(y * FINE + index / FINE) * stride + x * FINE + index % FINE]
-			result[y * width + x] = 1 if wet == FINE * FINE else 0
+			if wet == 0:
+				continue
+			var cell: Vector2i = Vector2i(x, y)
+			if (
+				geometry != null
+				and water[y * width + x] == 0
+				and geometry.category(cell) != "shore"
+			):
+				if geometry.stands_on(cell):
+					continue
+			result[y * width + x] = 1 if wet == FINE * FINE else 2
 	return result
 
 
-## 不是整格水的格按细格出：水细格按行连成段、每段一块，陆地细格相邻两边（如北、西）都是水时补那半块三角（倒角），
+## 半湿岸格按细格出：水细格按行连成段、每段一块，陆地细格相邻两边（如北、西）都是水时补那半块三角（倒角），
 ## 水岸沿原版图块里画的曲线走，斜处是 45° 而不是台阶。
 static func _fine(
 	fine: PackedByteArray,
-	full: PackedByteArray,
+	cover: PackedByteArray,
 	size: Vector3,
 	vertices: PackedVector3Array,
 	normals: PackedVector3Array,
@@ -756,7 +782,7 @@ static func _fine(
 	]
 	for y: int in height:
 		for x: int in width:
-			if full[y * width + x] == 1 or not _near_water(fine, width, height, Vector2i(x, y)):
+			if cover[y * width + x] != 2:
 				continue
 			for index: int in FINE * FINE:
 				var at: Vector2i = Vector2i(x * FINE + index % FINE, y * FINE + index / FINE)
@@ -785,21 +811,6 @@ static func _fine(
 					indices.append(vertices.size())
 					vertices.append(Vector3((at.x + point.x) * step, 0.0, (at.y + point.y) * step))
 					normals.append(Vector3.UP)
-
-
-## 该格或四邻格里有水细格。
-static func _near_water(fine: PackedByteArray, width: int, height: int, at: Vector2i) -> bool:
-	var stride: int = width * FINE
-	for step: Vector2i in [
-		Vector2i.ZERO, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN
-	]:
-		var cell: Vector2i = at + step
-		if cell.x < 0 or cell.y < 0 or cell.x >= width or cell.y >= height:
-			continue
-		for index: int in FINE * FINE:
-			if fine[(cell.y * FINE + index / FINE) * stride + cell.x * FINE + index % FINE] == 1:
-				return true
-	return false
 
 
 static func _wet(fine: PackedByteArray, stride: int, rows: int, at: Vector2i) -> bool:

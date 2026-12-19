@@ -42,7 +42,7 @@ static func run(ctx: FlowContext, port_id: int) -> FlowResult:
 	if port.order_days != 255:
 		return await ShipyardDeliveryFlow.run(ctx, port_id)
 	# PR61评审：31D34..31D65工业门先于31D66空槽；首FF是现代安全适配。
-	var models: Array[int] = ctx.data.shipyard_models("build", port.ship_stock_selector)
+	var models: Array[int] = ctx.data.build_models(port.id, port.ship_stock_selector)
 	if (
 		models.is_empty()
 		or models[0] == 255
@@ -63,9 +63,10 @@ static func run(ctx: FlowContext, port_id: int) -> FlowResult:
 		):
 			types.append(identifier)
 			stock_nos.append(0)
+	var page: int = 0
 	while true:
 		# RC-156：单件画面翻页取代选单 0x8F、面板 30130、介绍与 253 确认（中文 30DE8..30E38）。
-		var page: int = await ShipyardUi.browse(ctx, types, stock_nos, port_id, true)
+		page = await ShipyardUi.browse(ctx, types, stock_nos, port_id, true, page)
 		if page < 0:
 			return FlowResult.make(FlowResult.Kind.CANCELLED)
 		# DEC-SHIPYARD-MATERIAL-BACK：选材页取消回到单件画面。
@@ -94,6 +95,7 @@ static func _material(
 			return null
 		if material.value < 0 or material.value >= materials.size():
 			continue
+		menu.initial_focus = material.value
 		var quote: int = ShipyardRules.quote(
 			definition.base_price_units, material.value, ShipyardRules.market_mean(port), true
 		)

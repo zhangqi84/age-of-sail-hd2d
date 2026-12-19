@@ -338,10 +338,15 @@ func _rebuild() -> void:
 		var cell: Button = Button.new()
 		cell.flat = true
 		cell.clip_contents = false
-		# 选中由下垫的金底表示，不要主题里菜单行的选中条和三角。
-		for state: StringName in [&"normal", &"hover", &"pressed", &"focus", &"hover_pressed"]:
+		# 选中由下垫的金底表示，不要主题里菜单行的选中条和三角；悬停只给浅金边提示，不切换已选主角。
+		var hover_box: StyleBoxFlat = StyleBoxFlat.new()
+		hover_box.bg_color = Color(0.95, 0.85, 0.55, 0.22)
+		hover_box.border_color = Color(0.75, 0.55, 0.22, 0.65)
+		hover_box.set_border_width_all(2)
+		hover_box.set_corner_radius_all(4)
+		for state: StringName in [&"normal", &"pressed", &"focus", &"hover_pressed"]:
 			cell.add_theme_stylebox_override(state, StyleBoxEmpty.new())
-		MenuFocus.follow_pointer(cell)
+		cell.add_theme_stylebox_override(&"hover", hover_box)
 		cell.focus_entered.connect(_select.bind(index))
 		cell.gui_input.connect(_cell_input.bind(cell))
 		cell.pressed.connect(_cell_pressed.bind(cell))
@@ -722,6 +727,9 @@ func _cell_input(event: InputEvent, cell: Button) -> void:
 	cell.set_meta(&"mouse_click", true)
 	if click.double_click:
 		cell.set_meta(&"mouse_click", false)
+		var idx: int = _cells.find(cell)
+		if idx >= 0:
+			_select(idx)
 		_answer(_current_value())
 
 

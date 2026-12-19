@@ -88,6 +88,7 @@ static func load_from(directory: String, data: GameData) -> StoryService:
 			return _failed()
 		service.runner.text_entries = text["entries"]
 		service.runner.text_service = TextService.load_from(directory.path_join("text"))
+		service.runner.text_service.add_pack_texts(data.pack_texts())
 	return service
 
 

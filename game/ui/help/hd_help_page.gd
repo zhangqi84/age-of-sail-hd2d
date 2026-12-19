@@ -17,7 +17,7 @@ const RULE_Y: float = 254.0
 ## 说明三段排到“返回”钮左侧那一截（定稿帧 帮-02），所以比文字页的正文区长。
 const KEYS_VIEW: Rect2 = Rect2(320, 262, 1260, 640)
 const DEVICE_TAB: Vector2 = Vector2(118, 50)
-const KEY_ROW: float = 54.0
+const KEY_ROW: float = 46.0
 const KEY_NAME: float = 120.0
 ## 文字页（存档、时限、设置、致谢）与许可证页的正文区。
 const TEXT_VIEW: Rect2 = Rect2(380, 362, 1160, 496)
@@ -40,6 +40,7 @@ const KEY_ROWS: Array[StringName] = [
 	&"app_page_down",
 	&"app_info",
 	&"app_sidebar_1",
+	&"app_fleet",
 	&"app_sidebar_2",
 	&"app_destination",
 	&"app_stop",

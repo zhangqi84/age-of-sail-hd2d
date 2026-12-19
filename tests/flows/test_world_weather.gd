@@ -55,6 +55,7 @@ func test_hero_storm_loss_returns_game_over_before_expiry_and_later_ships() -> v
 	var result: FlowResult = await world.run_weather(ctx)
 	assert_eq(result.kind, FlowResult.Kind.GAME_OVER)
 	assert_eq(result.value, 0x18)
+	assert_eq(str(result.data["defeat_reason"]), "storm_sunk")
 	assert_eq(ctx.rng.main.trace().size(), 1)
 	assert_eq(ctx.state.voyage.wind_speed, 0, "致死早于OR风速7")
 

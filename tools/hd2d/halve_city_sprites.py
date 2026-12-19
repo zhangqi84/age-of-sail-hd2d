@@ -1,8 +1,9 @@
 """城市人物帧减半：每米 64 像素的 128×128 帧原地转成每米 32 像素的 66×66 帧（64×64 加 1 像素透明边）（城市镜头 D 档，用户 2026-10-25 选定）。
 
 D 档镜头拉到 27 米、人物贴图减半，每个贴图像素在 720p 低档仍占约 1.18 个屏幕像素，描边不丢（hd2d.md §5）。
-在导出阶段缩小而不是运行时缩小，显存也跟着减半。范围是 content/art/hd2d/characters/*（六主角）与
-npc/*（九区路人）；单挑人物（duel/）不动。美术仍按每米 64 像素出母版，入库产线为：
+本工具只减半 content/art/hd2d 下 characters/*（旧版主角）与 npc/*（九区路人）的每米 64 像素母版。
+原生高清主角（hd_movement.idle_version ≥ 2）须为每米 96 像素、198×198、锚点 (98.5, 173)，
+符合三项规格即跳过。路人仍须符合减半规格，单挑人物（duel/）不动。旧母版入库产线为：
 出 64 母版 → check_npc.py 检查 64 母版 → 本脚本 → 美术索引三件套（各加 --check）→ 入库（hd2d.md §5）。
 
 缩小方法（美术 10-25 建议的 B 方案：面积平均，隔行取样会把剑等斜细线打成断点、1 像素的眼睛逐帧随机丢失，走路时闪）：
@@ -15,9 +16,9 @@ npc/*（九区路人）；单挑人物（duel/）不动。美术仍按每米 64 
 - distance_per_cycle_px 等运动参数不改：它是“每米 64 个单位”的距离量，与贴图密度无关（hd2d.md §5、
   hd2d_character.gd）。
 
-清单里记录的画布、锚点、每米像素与各帧 sha256 一并改写；已是每米 32 像素的清单跳过，可重复运行。
+清单里记录的画布、锚点、每米像素与各帧 sha256 一并改写；已符合成品规格的清单跳过，可重复运行。
 改完后重跑 tools/art/art_manifest.py、tools/hd2d/build_art_index.py、tools/hd2d/build_desc_index.py。
-用法：python3 tools/hd2d/halve_city_sprites.py [--check]（--check 只报告还有哪些清单未减半，有则退出 1）
+用法：python3 tools/hd2d/halve_city_sprites.py [--check]（--check 只报告未减半或规格不符的清单，有则退出 1）
 """
 
 import hashlib
@@ -37,6 +38,9 @@ PAD = 1
 TARGET_CANVAS = [66, 66]
 SOURCE_ANCHOR = [63.5, 112]
 TARGET_ANCHOR = [32.5, 57]
+HD_PPM = 96
+HD_CANVAS = [198, 198]
+HD_ANCHOR = [98.5, 173]
 METHOD = (
     "2×2 预乘 alpha 面积平均（四格至少两格不透明）+ 量化回原帧颜色 + 按 outline 色重画 1 像素 8 邻域内描边"
     " + 四周 1 像素透明边（tools/hd2d/halve_city_sprites.py）"
@@ -159,12 +163,30 @@ def convert_npc(manifest_path: Path) -> None:
     )
 
 
+def _matches_output_spec(manifest: dict, kind: str) -> bool:
+    spec = (
+        manifest.get("pixels_per_meter"),
+        manifest.get("canvas"),
+        manifest.get("anchor"),
+    )
+    if kind == "characters":
+        movement = manifest.get("hd_movement", {})
+        if not isinstance(movement, dict):
+            return False
+        version = movement.get("idle_version", 0)
+        if not isinstance(version, (int, float)):
+            return False
+        if version >= 2:
+            return spec == (HD_PPM, HD_CANVAS, HD_ANCHOR)
+    return spec == (TARGET_PPM, TARGET_CANVAS, TARGET_ANCHOR)
+
+
 def pending() -> list[tuple[Path, str]]:
     result: list[tuple[Path, str]] = []
     for kind in ("characters", "npc"):
         for path in sorted((ART / kind).glob("*/manifest.json")):
             manifest = json.loads(path.read_text(encoding="utf-8"))
-            if manifest.get("pixels_per_meter", SOURCE_PPM) != TARGET_PPM:
+            if not _matches_output_spec(manifest, kind):
                 result.append((path, kind))
     return result
 

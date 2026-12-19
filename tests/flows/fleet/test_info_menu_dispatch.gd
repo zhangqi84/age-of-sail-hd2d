@@ -172,8 +172,8 @@ func test_harbor_map_emits_event_and_waits_without_writes() -> void:
 	assert_eq(ui.menus[1].initial_focus, InfoMenuFlow.HARBOR_MAP)
 
 
-## RC-399 B（线 4 定丙）：“当前目标”先出剧情目标小卡；没有委托时就此结束，没有剧情时照旧出委托页。
-func test_current_goal_shows_story_card_before_task() -> void:
+## UX-027：单次通知包含主线与委托，无目标时纯文本保持兼容。
+func test_current_goal_combines_story_and_task() -> void:
 	for with_story: bool in [true, false]:
 		var expected: String = "ui:goal.info.story" if with_story else "ui:task.current.none"
 		var ctx: FlowContext = _context(
@@ -193,7 +193,29 @@ func test_current_goal_shows_story_card_before_task() -> void:
 		StoryGoal.goals = StoryGoal.GOALS
 		OpeningGoal.goals = OpeningGoal.GOALS
 		var ui: ScriptedInteraction = ctx.ui._interaction
+		assert_eq(ui.texts.size(), 1)
 		assert_eq(String(ui.texts[0].id), expected)
 		if with_story:
+			var summary: TextRef = ui.texts[0].args[1]
+			assert_eq(summary.id, &"ui:task.current.none")
 			var story: TextRef = ui.texts[0].args[0]
 			assert_eq(story.id, &"ui:goal.story.any_port", "小卡写剧情下一站")
+
+
+func test_person_switch_returns_to_last_viewed_row() -> void:
+	var ctx: FlowContext = _context(
+		[
+			{"expect": "fleet.information", "choose": 2},
+			{"expect": "fleet.information.people", "choose": 0},
+			{"expect": "fleet.information.person", "choose": InfoPanelSpec.NEXT},
+			{"expect": "fleet.information.person", "cancelled": true},
+			{"expect": "fleet.information.people", "cancelled": true},
+			{"expect": "fleet.information", "cancelled": true},
+		]
+	)
+	ctx.state.party.person_ids.assign([1])
+	await InfoMenuFlow.run(ctx)
+	var ui: ScriptedInteraction = ctx.ui._interaction
+	assert_eq(ui.remaining(), 0)
+	assert_true((ui.menus[2] as InfoPanelSpec).can_switch)
+	assert_eq(ui.menus[4].initial_focus, 1)

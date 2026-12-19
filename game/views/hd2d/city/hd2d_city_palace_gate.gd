@@ -31,6 +31,16 @@ static func castle_art(
 	return geometry.art_texture(kind, key)
 
 
+## UX-052：普通屋面不受城堡专用图开关限制。指定借图时沿用城堡解析，none 仍表示纯色。
+static func slate_art(geometry: Hd2dCityGeometry, castle: Dictionary) -> Texture2D:
+	var key: String = Hd2dSceneDesc.text(castle, "slate", "roof_b")
+	if key == "none":
+		return null
+	if not Hd2dSceneDesc.text(Hd2dSceneDesc.section(castle, "art_from"), key, "").is_empty():
+		return castle_art(geometry, castle, "mat", key)
+	return geometry.art_texture("mat", key)
+
+
 ## 往 kit 里放门扇要用的项：leaves（网格数组）、leaves_tex、leaves_uv（Rect2，0–1）、leaves_spring（拱脚在 uv
 ## 里的纵坐标，0–1）；没写 leaves 或取不到贴图时 leaves_tex 为空。顺带把门框半宽登记给挂牌（挂到拱龛外）。
 static func prepare(kit: Dictionary, geometry: Hd2dCityGeometry, castle: Dictionary) -> void:

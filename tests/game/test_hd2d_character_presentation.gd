@@ -140,7 +140,9 @@ func test_sign_fades_when_stretched_hero_stands_under_it() -> void:
 	maker.fade_materials = materials
 	# 门的挂点在原点、墙面 z = 0，挂牌在挂点右侧 side_offset_m；主角两脚站在牌下、离墙半格。
 	var sign: Node3D = maker.build_one(&"market", Vector3.ZERO)
-	add_child_autofree(sign)
+	var root: Node3D = Node3D.new()
+	add_child_autofree(root)
+	root.add_child(sign)
 	var board: Node3D = sign.get_node("Board")
 	var under: Vector3 = Vector3(sign.position.x, 0.0, 0.5)
 	stage.focus_on(under)
@@ -148,13 +150,20 @@ func test_sign_fades_when_stretched_hero_stands_under_it() -> void:
 	var size: Vector2 = camera.get_viewport().get_visible_rect().size
 	var stretch: float = Hd2dCharacter.stretch_scale(camera)
 	assert_gt(stretch, 1.3, "城市镜头约 44° 俯角，拉伸约 1.39 倍")
+	var head: Vector3 = under + Vector3.UP * Hd2dCityView.SIGN_FADE_HEAD_M * stretch
+	assert_true(Hd2dCitySigns.covers_head(root, camera, head, under.z))
+	assert_false(Hd2dCitySigns.covers_head(root, camera, head, board.global_position.z))
 	var covered: float = _sign_strength(camera, board, under, stretch, size)
 	assert_gt(covered, 0.0, "拉伸后站在牌下：牌板落进头部的淡出圆、且比头部近出余量，淡出")
 	var aside: Vector3 = under + Vector3(-3.0, 0.0, 0.0)
 	assert_eq(_sign_strength(camera, board, aside, stretch, size), 0.0, "站在门旁三米外不淡出")
 	assert_false(materials.is_empty(), "挂牌材质登记到传入的列表")
 	var margin: float = materials[0].get_shader_parameter("depth_margin")
-	assert_almost_eq(margin, Hd2dCitySigns.FADE_DEPTH_MARGIN, 0.0001)
+	assert_almost_eq(margin, 0.08, 0.0001)
+	assert_gte(Hd2dCityView.SIGN_FADE_RADIUS_METERS, 1.35)
+	for material: ShaderMaterial in materials:
+		var limit: float = material.get_shader_parameter("fade_max")
+		assert_gte(limit, 0.8 - 0.001)
 
 
 ## 按 hd2d_occluder_fade.gdshader 的规则算牌板中心的淡出强度（0 为不淡出）。

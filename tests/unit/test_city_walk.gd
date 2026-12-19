@@ -79,7 +79,7 @@ func test_actors_stop_before_terrain_and_invalid_entry_rejected() -> void:
 	var state: CityWalkState = CityWalkRules.enter(map_fixture(), 0)
 	var actor: CityActor = CityActor.new()
 	actor.slot = 0
-	actor.position = Vector2i(30, 29)
+	actor.position = Vector2i(30, 30)
 	state.actors = [actor]
 	# 进城后把门挪开：门格不算路人占格（DEC-MOVE-CONTINUOUS 附则 1），这里测普通格的原版碰撞。
 	state.map.doors[3]["x"] = 40

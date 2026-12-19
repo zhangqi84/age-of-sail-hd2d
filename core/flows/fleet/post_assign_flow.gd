@@ -33,9 +33,11 @@ func run(ctx: FlowContext, fleet: FleetService, side: MenuSpec = null) -> FlowRe
 		Person.Post.FIRST_MATE, Person.Post.ACCOUNTANT, Person.Post.CHIEF_NAVIGATOR
 	]:
 		posts.append(MenuOption.make(post, post_name(post)))
+	var candidates_cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while true:
 		var post_spec: RosterPickSpec = post_board(fleet, posts, side)
-		var selected: Choice = await ctx.ui.choose(post_spec)
+		var selected: Choice = await cursor.choose(ctx, post_spec)
 		if selected.cancelled:
 			return FlowResult.make(FlowResult.Kind.CANCELLED)
 		if (
@@ -52,7 +54,7 @@ func run(ctx: FlowContext, fleet: FleetService, side: MenuSpec = null) -> FlowRe
 		people.parent = post_spec
 		people.parent_value = selected.value
 		people.ask = TextRef.ui("fleet.post.ask", [post_name(selected.value)])
-		var candidate: Choice = await ctx.ui.choose(people)
+		var candidate: Choice = await candidates_cursor.choose(ctx, people)
 		if candidate.cancelled:
 			continue
 		var person: Person = ctx.state.person(candidate.value)
@@ -79,6 +81,8 @@ func run_captains(ctx: FlowContext, fleet: FleetService, side: MenuSpec = null) 
 	var player_fleet: Fleet = ctx.state.player_fleet()
 	if player_fleet == null:
 		return FlowResult.make(FlowResult.Kind.CANCELLED)
+	var candidates_cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while true:
 		var ships: Array[MenuOption] = []
 		for desc: FleetShip in player_fleet.ships:
@@ -89,7 +93,7 @@ func run_captains(ctx: FlowContext, fleet: FleetService, side: MenuSpec = null) 
 		if ships.is_empty():
 			return FlowResult.make(FlowResult.Kind.CANCELLED)
 		var ship_spec: RosterPickSpec = ship_board(ctx, ships, side)
-		var selected: Choice = await ctx.ui.choose(ship_spec)
+		var selected: Choice = await cursor.choose(ctx, ship_spec)
 		if selected.cancelled:
 			var can_exit: bool = false
 			for desc: FleetShip in player_fleet.ships:
@@ -117,7 +121,7 @@ func run_captains(ctx: FlowContext, fleet: FleetService, side: MenuSpec = null) 
 			people.ask = TextRef.ui(
 				"fleet.captain.ask", [InformationText.listed_ship_name(ctx.state, ship)]
 			)
-		var candidate: Choice = await ctx.ui.choose(people)
+		var candidate: Choice = await candidates_cursor.choose(ctx, people)
 		if not candidate.cancelled:
 			fleet.assign_post(candidate.value, Person.Post.CAPTAIN, selected.value)
 	return FlowResult.make()

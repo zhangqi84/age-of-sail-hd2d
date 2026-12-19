@@ -119,14 +119,130 @@ func test_click_house_walks_to_its_door() -> void:
 	var parts: Array = _fixture()
 	var walk: CityWalkState = parts[1]
 	var view: Hd2dCityView = parts[2]
-	assert_true(CityMapRules.is_blocked(walk.map, Vector2i(13, 7)), "点的是房子")
+	assert_true(CityMapRules.is_blocked(walk.map, Vector2i(13, 7)), "远处侧墙是房子")
+	var camera: Camera3D = view.stage.camera()
+	var side_wall: Vector2 = view.cell_screen_position(Vector2i(13, 7))
+	var roof: Vector2 = view.cell_screen_position(Vector2i(12, 7))
+	assert_ne(Hd2dCityClick.goal(view, side_wall), DOOR, "反馈 #5：点远处侧墙不再吸附到门")
+	assert_ne(Hd2dCityClick.goal(view, roof), DOOR, "反馈 #5：点门上方屋顶不再吸附到门")
 	var probe: Array[CityCommand] = []
 	await _wait_input(view, probe)
-	_click(view, view.cell_screen_position(Vector2i(13, 7)))
-	assert_eq(probe.size(), 1, "点房子也会走")
+	var doorway: Vector2 = camera.unproject_position(view.door_front(DOOR) + Vector3(0, 1.2, 0))
+	_click(view, doorway)
+	assert_eq(probe.size(), 1, "点门洞内框会走")
 	var last: Vector2i = view.controls.path.back()
 	assert_eq(last, DOOR, "走到这栋房子的门格，到了就进门")
 	view.leave()
+
+
+## 反馈 #5 偏轴透视回归：门洞位于画面左右边缘时，射线与门面竖直平面精确求交，
+## 门内高处（±0.70m, y=1.9m 及 ±0.89m, y=1.2m）均准确命中，门外墙面（±1.15m, y=1.9m）与门上方不误触发进门。
+func test_off_axis_doorway_ray_plane_hits_inside_only() -> void:
+	var prev_size: Vector2i = get_tree().root.size
+	get_tree().root.size = Vector2i(1920, 1080)
+	var parts: Array = _fixture()
+	var walk: CityWalkState = parts[1]
+	var view: Hd2dCityView = parts[2]
+	var camera: Camera3D = view.stage.camera()
+	var base: Vector3 = view.door_front(DOOR)
+	var viewport: Rect2 = view.get_viewport().get_visible_rect()
+	for shift_x: int in [-6, 0, 6]:
+		walk.camera = Vector2i(4, 3)
+		walk.relative = Vector2i(DOOR.x + shift_x, DOOR.y + 4) - walk.camera
+		view.refresh()
+		for inside: Vector3 in [
+			Vector3(-0.70, 1.9, 0.0),
+			Vector3(0.0, 1.9, 0.0),
+			Vector3(0.70, 1.9, 0.0),
+			Vector3(-0.89, 1.2, 0.0),
+			Vector3(0.89, 1.2, 0.0),
+			Vector3(0.0, 0.0, 0.34)
+		]:
+			var pt: Vector2 = camera.unproject_position(base + inside)
+			assert_true(viewport.has_point(pt), "偏移 %d 采样点 %s 应在屏幕内" % [shift_x, inside])
+			assert_eq(Hd2dCityClick.goal(view, pt), DOOR, "偏移 %d 门内点 %s 应命中门" % [shift_x, inside])
+		for outside: Vector3 in [
+			Vector3(-1.15, 1.9, 0.0),
+			Vector3(1.15, 1.9, 0.0),
+			Vector3(0.0, 2.8, 0.0),
+			Vector3(0.0, 0.0, 0.70)
+		]:
+			var pt: Vector2 = camera.unproject_position(base + outside)
+			assert_true(viewport.has_point(pt), "偏移 %d 门外点 %s 应在屏幕内" % [shift_x, outside])
+			assert_ne(
+				Hd2dCityClick.goal(view, pt),
+				DOOR,
+				"偏移 %d 门外墙面/上方/过远门槛 %s 不应命中门" % [shift_x, outside]
+			)
+	view.leave()
+	get_tree().root.size = prev_size
+
+
+## 真实里斯本 3D 几何偏轴回归：同时覆盖石拱设施门（0 号门 41,59）与民居门（7 号门 69,49），
+## 在 1920×1080 左右偏轴站位下，门内 ±0.70m 高 1.9m 准确命中，石框内可点击，框外墙面不吸进门。
+func test_real_lisbon_off_axis_gate_and_house_doors() -> void:
+	var directory: String = OS.get_environment("NEWKOUKAI2_DATA")
+	var path: String = directory.path_join("maps/city/000.json")
+	if directory.is_empty() or not PackFiles.exists(path):
+		pending("真实城市地图须设置 NEWKOUKAI2_DATA；缺数据不计为通过")
+		return
+	var prev_size: Vector2i = get_tree().root.size
+	get_tree().root.size = Vector2i(1920, 1080)
+	var parsed: Variant = JSON.parse_string(PackFiles.read_text(path))
+	var row: Dictionary = parsed if parsed is Dictionary else {}
+	var map: CityMapDef = CityMapDef.from_dict(row)
+	var data: GameData = GameData.load_from(SyntheticData.write_package())
+	var session: GameSession = GameSession.new(
+		data, ScriptedInteraction.new([], fail_test), EventBus.new()
+	)
+	assert_true(session.reset_title())
+	var walk: CityWalkState = CityWalkRules.enter(map, 0)
+	session.ctx.services.city._walk = walk
+	var stage: Node3D = HD2D_PORT.instantiate()
+	add_child_autofree(stage)
+	var view: Hd2dCityView = stage.get_node("View")
+	view.configure(session, ArtResolver.new("user://missing-hd2d"), 1000.0)
+	view.background_build = false
+	view.idle_frames = false
+	view.enter(0, walk)
+	var camera: Camera3D = view.stage.camera()
+	var viewport: Rect2 = view.get_viewport().get_visible_rect()
+	# [门位, 左右偏轴的主角格]：含石拱门 (41,59) 与实测民居门 (69,49) 偏轴站位 (61,53)。
+	for sample: Array in [
+		[Vector2i(41, 59), [Vector2i(35, 63), Vector2i(47, 63)]],
+		[Vector2i(69, 49), [Vector2i(61, 53), Vector2i(75, 53)]]
+	]:
+		var door: Vector2i = sample[0]
+		var spots: Array = sample[1]
+		var base: Vector3 = view.door_front(door)
+		for hero_cell: Vector2i in spots:
+			walk.camera = Vector2i(clampi(hero_cell.x - 12, 0, 72), clampi(hero_cell.y - 13, 0, 72))
+			walk.relative = hero_cell - walk.camera
+			view.refresh()
+			for inside: Vector3 in [Vector3(-0.70, 1.9, 0.0), Vector3(0.70, 1.9, 0.0)]:
+				var pt: Vector2 = camera.unproject_position(base + inside)
+				if viewport.has_point(pt):
+					assert_eq(
+						Hd2dCityClick.goal(view, pt),
+						door,
+						"里斯本门 %s 从 %s 点内点 %s 应命中" % [door, hero_cell, inside]
+					)
+			var frame: Vector2 = view.geometry.houses.gate_frames.get(door, Vector2.ZERO)
+			var wall: float = maxf(1.15, frame.x * 0.5 + 0.25)
+			if frame.x > 2.3:
+				var stone: Vector2 = camera.unproject_position(base + Vector3(1.15, 1.9, 0))
+				if viewport.has_point(stone):
+					assert_eq(Hd2dCityClick.goal(view, stone), door, "旧墙面采样点实际在石框内")
+			for outside: Vector3 in [Vector3(-wall, 1.9, 0.0), Vector3(wall, 1.9, 0.0)]:
+				var pt: Vector2 = camera.unproject_position(base + outside)
+				if viewport.has_point(pt):
+					assert_ne(
+						Hd2dCityClick.goal(view, pt),
+						door,
+						"里斯本门 %s 从 %s 点墙面 %s 不应误吸进门" % [door, hero_cell, outside]
+					)
+	view.leave()
+	get_tree().root.size = prev_size
 
 
 func test_click_actor_walks_up_to_talk() -> void:
@@ -141,11 +257,11 @@ func test_click_actor_walks_up_to_talk() -> void:
 	walk.actors = actors
 	view.refresh()
 	var sprite: Node3D = view.actors.get_node("Actor4")
+	var probe: Array[CityCommand] = []
+	await _wait_input(view, probe)
 	var body: Vector2 = view.stage.camera().unproject_position(
 		sprite.global_position + Vector3(0, 0.9, 0)
 	)
-	var probe: Array[CityCommand] = []
-	await _wait_input(view, probe)
 	_click(view, body)
 	assert_eq(probe.size(), 1, "点人物会走过去")
 	var last: Vector2i = view.controls.path.back()
@@ -221,7 +337,8 @@ func test_click_person_reaches_them() -> void:
 	view.leave()
 
 
-## 点门、门格上站着人（伊斯坦布尔造船厂开局即如此）：走到跟前停下等，不撞人侧滑，也不滑进别家的门。
+## 1×1 碰撞 + DEC-MOVE-CONTINUOUS 附则 1：点门洞且门格上站着人时，门前一格不再被 3×3 占格封死，
+## 主角直接走到门前并按 door_walkthrough 进门，不撞人侧滑也不出对白。
 func test_click_crowded_door_stops_short() -> void:
 	var parts: Array = _fixture()
 	var walk: CityWalkState = parts[1]
@@ -232,29 +349,36 @@ func test_click_crowded_door_stops_short() -> void:
 	keeper.type = 0
 	keeper.position = DOOR
 	walk.actors = [keeper]
+	view.refresh()
 	var probe: Array[CityCommand] = []
 	await _wait_input(view, probe)
-	_click(view, view.cell_screen_position(Vector2i(13, 7)))
+	var doorway: Vector2 = view.stage.camera().unproject_position(
+		view.door_front(DOOR) + Vector3(0, 1.2, 0)
+	)
+	_click(view, doorway)
 	var steps: int = 0
 	while probe.size() == 1 and steps < 30:
 		var command: CityCommand = probe[0]
 		assert_eq(command.action, &"move")
 		var before: Vector2i = walk.position()
 		var ahead: Vector2i = before + CityWalkRules.DIRECTIONS[command.value]
-		assert_eq(CityActorRules.occupied(walk, ahead), 0, "不朝人物占格迈步 %s" % ahead)
-		CityWalkRules.step(walk, command.value)
+		if ahead != DOOR:
+			assert_eq(CityActorRules.occupied(walk, ahead), 0, "门前路不进人物占格 %s" % ahead)
+		assert_true(CityWalkRules.step(walk, command.value), "不撞人停步")
 		assert_eq(walk.position(), ahead, "没有撞人侧滑")
+		assert_eq(walk.prompt_selector, 0, "不弹撞人对白")
 		steps += 1
 		probe.clear()
+		if walk.position() == DOOR:
+			break
 		await _wait_input(view, probe)
 	assert_gt(steps, 0, "朝门走了过去")
-	assert_ne(walk.position(), DOOR, "门口有人，停在跟前")
-	assert_true(view.controls.path.is_empty(), "停下等玩家再点")
+	assert_eq(walk.position(), DOOR, "1×1 下按 door_walkthrough 顺利进门")
 	view.leave()
 
 
-## RCW-0181：点门、门格上站着人时，连续移动的路线截在进他占格（门四周 3×3）之前，走到跟前停下不撞人；
-## 门格没人或点的不是门，路线原样。
+## RCW-0181 + 1×1 碰撞：点门时门格本身走 door_walkthrough 放行；若门前非门格仍有人挡在路径上，
+## short_of_crowd 仍截在进他占格之前；非门目标路线原样。
 func test_crowded_door_path_stops_short_of_person() -> void:
 	var parts: Array = _fixture()
 	var walk: CityWalkState = parts[1]
@@ -268,12 +392,22 @@ func test_crowded_door_path_stops_short_of_person() -> void:
 	]
 	assert_eq(Hd2dCityClick.short_of_crowd(view, DOOR, path), path, "门格没人：路线原样")
 	_stand(walk, view, DOOR)
+	assert_eq(
+		Hd2dCityClick.short_of_crowd(view, DOOR, path),
+		path,
+		"1×1 下仅门格站人时门前一格空闲、门格按 door_walkthrough 放行"
+	)
+	var front_blocker: CityActor = CityActor.new()
+	front_blocker.slot = 6
+	front_blocker.type = 0
+	front_blocker.position = DOOR + Vector2i(0, 1)
+	walk.actors.append(front_blocker)
 	var cut: Array[Vector2i] = Hd2dCityClick.short_of_crowd(view, DOOR, path)
-	assert_eq(cut, path.slice(0, 3), "门格上有人：停在他占格外")
+	assert_eq(cut, path.slice(0, 3), "门前非门格站人：截在他占格之前")
 	for cell: Vector2i in cut:
 		assert_eq(CityActorRules.occupied(walk, cell), 0, "%s 不在人物占格里" % cell)
 	var near: Array[Vector2i] = [DOOR + Vector2i(0, 1), DOOR]
-	assert_true(Hd2dCityClick.short_of_crowd(view, DOOR, near).is_empty(), "已在跟前：不再迈步")
+	assert_true(Hd2dCityClick.short_of_crowd(view, DOOR, near).is_empty(), "门前非门格有人且已在跟前：不再迈步")
 	var ground: Vector2i = DOOR + Vector2i(0, 1)
 	assert_eq(Hd2dCityClick.short_of_crowd(view, ground, near), near, "点的不是门：路线原样")
 	view.leave()
@@ -330,4 +464,194 @@ func test_click_person_beside_door_still_talks() -> void:
 		sprite.global_position + Vector3(0.2, 0.9, 0)
 	)
 	assert_eq(Hd2dCityClick.goal(view, body), at, "点在门面外：目标是人物")
+	view.leave()
+
+
+## 镜头区域过渡中（progress 介于 0 与 1 之间）按当前帧投影点人物，仍精准命中人物格。
+func test_click_actor_during_camera_zoom_transition_hits_current_frame() -> void:
+	var parts: Array = _fixture()
+	var walk: CityWalkState = parts[1]
+	var view: Hd2dCityView = parts[2]
+	var zones: Array[Dictionary] = [
+		{"rect": [0, 0, 12, 12], "zoom": 1.0, "seconds": 0.6},
+		{"rect": [12, 10, 16, 16], "zoom": 2.4, "lead": 6.0, "seconds": 0.6},
+	]
+	view.geometry.houses.spec["camera_zones"] = zones
+	view.zoom.configure(zones, view.stage.base_distance)
+	view.zoom._geometry = view.geometry
+	view.zoom.snap(Vector2(6, 6))
+	var actor: CityActor = CityActor.new()
+	actor.slot = 4
+	actor.type = 1
+	actor.position = walk.position() + Vector2i(5, 1)
+	walk.actors = [actor]
+	view.refresh()
+	var probe: Array[CityCommand] = []
+	await _wait_input(view, probe)
+	# 手动推进半段过渡，确认此刻正处于镜头缩放途中。
+	for _i: int in 12:
+		view._process(1.0 / 60.0)
+	assert_between(view.zoom.progress, 0.05, 0.95, "应处于镜头缩放过渡中")
+	var sprite: Node3D = view.actors.get_node("Actor4")
+	var body: Vector2 = view.stage.camera().unproject_position(
+		sprite.global_position + Vector3(0, 0.9, 0)
+	)
+	_click(view, body)
+	assert_eq(probe.size(), 1, "缩放途中按当帧投影点人物应立即响应")
+	var last: Vector2i = view.controls.path.back()
+	assert_eq(last, actor.position, "缩放途中点人物应准确走向人物格")
+	view.leave()
+
+
+## 非实景底图（planned_props 为假）保留传统 Props 节点，其可见道具格拾取仍返回原逻辑格。
+func test_pick_cell_returns_legacy_props_node_cells() -> void:
+	var directory: String = OS.get_environment("NEWKOUKAI2_DATA")
+	var path: String = directory.path_join("maps/city/000.json")
+	if directory.is_empty() or not PackFiles.exists(path):
+		pending("真实城市地图须设置 NEWKOUKAI2_DATA；缺数据不计为通过")
+		return
+	var parsed: Variant = JSON.parse_string(PackFiles.read_text(path))
+	var row: Dictionary = parsed if parsed is Dictionary else {}
+	var map: CityMapDef = CityMapDef.from_dict(row)
+	map.map_id = 999  # 绕开实景街区补丁，专门验证传统 Props 节点路径。
+	var data: GameData = GameData.load_from(SyntheticData.write_package())
+	var session: GameSession = GameSession.new(
+		data, ScriptedInteraction.new([], fail_test), EventBus.new()
+	)
+	assert_true(session.reset_title())
+	var walk: CityWalkState = CityWalkRules.enter(map, 0)
+	session.ctx.services.city._walk = walk
+	var stage: Node3D = HD2D_PORT.instantiate()
+	add_child_autofree(stage)
+	var view: Hd2dCityView = stage.get_node("View")
+	view.configure(session, ArtResolver.new("user://missing-data"), 0.0)
+	view.enter(0, walk)
+	await get_tree().process_frame
+	var props: Node = view.stage.world.get_node_or_null("Geometry/CityGeometry/Props")
+	assert_not_null(props, "底图视图应生成传统 Props 节点")
+	if props == null:
+		view.leave()
+		return
+	var camera: Camera3D = view.stage.camera()
+	var checked: int = 0
+	for prop: Node in props.get_children():
+		var tokens: PackedStringArray = String(prop.name).split("_")
+		var cell: Vector2i = Vector2i(int(tokens[-2]), int(tokens[-1]))
+		if Hd2dPicker.on_screen(camera, Hd2dPicker.square_center(cell, view.cell_size)):
+			assert_eq(view.pick_cell(view.cell_screen_position(cell)), cell, "底图道具格 %s" % cell)
+			checked += 1
+	assert_gt(checked, 0, "底图进港视口内应有可见传统道具格")
+	view.leave()
+
+
+func test_recessed_gate_frame_ray() -> void:
+	var parts: Array = _fixture()
+	var view: Hd2dCityView = parts[2]
+	var walk: CityWalkState = parts[1]
+	var geometry: Hd2dCityGeometry = Hd2dCityGeometry.new(walk.map)
+	geometry.houses = Hd2dCityHouses.new(geometry, {})
+	view.geometry = geometry
+	geometry.houses.notch_backs[DOOR] = view.door_front(DOOR).z - 1.0
+	geometry.houses.note_gate(DOOR, 2.8, 3.4)
+	var camera: Camera3D = view.stage.camera()
+	var base: Vector3 = view.door_front(DOOR)
+	camera.look_at(base + Vector3.UP)
+	for offset: Vector3 in [Vector3(0, 1.5, -0.95), Vector3(1.3, 1.9, 0)]:
+		var point: Vector2 = camera.unproject_position(base + offset)
+		assert_eq(Hd2dCityClick._door_at_point(view, point, false), DOOR, "凹口与石框")
+	view.leave()
+
+
+## 布里斯托尔道具店的门楣、门旁路人及离开挂牌后的真实站位。
+func test_bristol_visible_opening_and_clear_road() -> void:
+	var directory: String = OS.get_environment("NEWKOUKAI2_DATA")
+	if directory.is_empty() or not PackFiles.exists(directory.path_join("maps/city/030.json")):
+		pending("布里斯托尔需要真实地图")
+		return
+	var data: GameData = GameData.load_from(directory)
+	var session: GameSession = GameSession.new(
+		data, ScriptedInteraction.new([], fail_test), EventBus.new()
+	)
+	assert_true(session.reset_title())
+	var walk: CityWalkState = CityWalkRules.enter(data.city_map(30), 30)
+	walk.camera = Vector2i(72, 60)
+	walk.relative = Vector2i(85, 73) - walk.camera
+	walk.actors.clear()
+	session.ctx.services.city._walk = walk
+	var previous: Vector2i = get_tree().root.size
+	get_tree().root.size = Vector2i(1280, 720)
+	var stage: Node3D = HD2D_PORT.instantiate()
+	add_child_autofree(stage)
+	var view: Hd2dCityView = stage.get_node("View")
+	view.configure(session, ArtResolver.new(), 1000.0)
+	view.background_build = false
+	view.continuous_walk = false
+	view.enter(30, walk)
+	var camera: Camera3D = view.stage.camera()
+	var door: Vector2i = Vector2i(85, 70)
+	var base: Vector3 = view.door_front(door)
+	var box: AABB = Hd2dCityClick.door_box(view, door, 0.35)
+	var wall_heights: Array[float]
+	var door_offsets: Array[Vector3]
+	if view.geometry.houses.gate_frames.has(door):
+		assert_almost_eq(box.end.y, 3.175, 0.01)
+		assert_almost_eq(base.z - box.position.z, 1.0, 0.01)
+		wall_heights = [3.3, 3.6, 3.9]
+		door_offsets = [
+			Vector3(0, 3.175, 0),
+			Vector3(-1.5, 1.9, 0),
+			Vector3(1.5, 1.9, 0),
+			Vector3(0, 1.5, -0.95),
+			Vector3(0, 0, 0.34)
+		]
+	else:
+		# 烘焙模型房没有程序门廊的石框和凹口。
+		assert_almost_eq(box.end.y, Hd2dCityClick.MIN_DOOR_SIZE.y, 0.01)
+		assert_almost_eq(base.z - box.position.z, 0.0, 0.01)
+		wall_heights = [2.7, 3.0, 3.3, 3.6, 3.9]
+		door_offsets = [
+			Vector3(0, 2.45, 0), Vector3(-0.85, 1.5, 0), Vector3(0.85, 1.5, 0), Vector3(0, 0, 0.34)
+		]
+	for height: float in wall_heights:
+		var point: Vector2 = camera.unproject_position(base + Vector3.UP * height)
+		assert_ne(Hd2dCityClick.goal(view, point), door, "门楣上实墙 %.1f" % height)
+	for offset: Vector3 in door_offsets:
+		var point: Vector2 = camera.unproject_position(base + offset)
+		assert_eq(Hd2dCityClick.goal(view, point), door, "可见门框、凹口与门槛 %s" % offset)
+	for side: int in [-1, 1]:
+		var side_cell: Vector2i = door + Vector2i(side, 1)
+		_stand(walk, view, side_cell)
+		var foot: Vector2 = camera.unproject_position(
+			view.feet_point(side_cell) + Vector3.UP * 0.05
+		)
+		assert_eq(Hd2dCityClick._actor_at(view, foot), side_cell)
+		assert_eq(Hd2dCityClick.goal(view, foot), side_cell, "侧方路人脚部不被门槛抢占")
+	view._focus(view.feet_point(Vector2i(87, 73)))
+	view._settle_fades()
+	var outline: bool = view.hero.xray_material.get_shader_parameter("outline")
+	assert_false(outline, "开阔站位无描边")
+	view.leave()
+	get_tree().root.size = previous
+
+
+## RCW-0281：从北墙走进空地，房子仍在恢复实心，主角的重绘和描边应立即撤掉。
+func test_ghost_redraw_tracks_current_house_not_fade_tail() -> void:
+	var parts: Array = _fixture()
+	var view: Hd2dCityView = parts[2]
+	var house: Hd2dCityHouses.House = Hd2dCityHouses.House.new()
+	house.wx0 = 19.0
+	house.wx1 = 24.0
+	house.wz0 = 18.0
+	house.wz1 = 23.0
+	house.eave = 6.0
+	view.geometry.houses.houses.assign([house])
+	view._focus(Vector3(21.0, 0.0, 17.9))
+	view._settle_fades()
+	var xray: ShaderMaterial = view.hero.xray_material
+	var outlined: bool = xray.get_shader_parameter(&"outline")
+	assert_true(outlined, "贴北墙启用重绘")
+	view._focus(Vector3(30.0, 0.0, 17.9))
+	assert_true(view._house_fades.busy(), "旧建筑还在渐变")
+	outlined = xray.get_shader_parameter(&"outline")
+	assert_false(outlined, "空地立即关闭重绘和描边")
 	view.leave()

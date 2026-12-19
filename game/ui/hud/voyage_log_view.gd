@@ -86,6 +86,10 @@ func _ready() -> void:
 
 
 ## 接管航海日志一页；缺切图时交回信息窗。
+func owns_hints() -> bool:
+	return visible
+
+
 func present(menu: MenuSpec) -> bool:
 	if menu.id != MENU or not menu is VoyageLogSpec:
 		return false

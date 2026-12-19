@@ -18,3 +18,40 @@ static func make(key: StringName, entries: Array[MenuOption] = []) -> MenuSpec:
 	menu.title = TextRef.ui("menu." + String(key))
 	menu.options = entries.duplicate()
 	return menu
+
+
+## 每个循环独立持有；优先按值恢复，条目离表或禁用时取距原行最近的可用项。
+class Cursor:
+	var value: int = -1
+	var row: int = -1
+
+	func restore(menu: MenuSpec) -> void:
+		if row < 0:
+			return
+		var nearest: int = -1
+		for i: int in menu.options.size():
+			var option: MenuOption = menu.options[i]
+			if not option.enabled:
+				continue
+			if option.value == value:
+				nearest = i
+				break
+			if nearest < 0 or absi(i - row) < absi(nearest - row):
+				nearest = i
+		menu.initial_focus = menu.options[nearest].value if nearest >= 0 else -1
+		if menu is PickListSpec:
+			(menu as PickListSpec).focus_value = menu.initial_focus
+
+	func remember(menu: MenuSpec, selected: int) -> void:
+		for i: int in menu.options.size():
+			if menu.options[i].value == selected:
+				value = selected
+				row = i
+				return
+
+	func choose(ctx: FlowContext, menu: MenuSpec) -> Choice:
+		restore(menu)
+		var answer: Choice = await ctx.ui.choose(menu)
+		if not answer.cancelled:
+			remember(menu, answer.value)
+		return answer

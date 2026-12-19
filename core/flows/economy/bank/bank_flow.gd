@@ -90,8 +90,11 @@ static func run(ctx: FlowContext, command: int) -> FlowResult:
 	if choice.value == 0:
 		return FlowResult.make()
 	var result: Dictionary = ctx.services.economy.bank_transaction(command, choice.value, rank)
+	var cleared: bool = (
+		command == BankRules.REPAY and player.bank_hundreds == 0 and player.bank_remainder == 0
+	)
 	for code: int in result["messages"]:
-		if (interest_first and code == LOAN_INTEREST) or code in LEDGER_ONLY:
+		if ((interest_first or cleared) and code == LOAN_INTEREST) or code in LEDGER_ONLY:
 			continue
 		await ctx.ui.show_text(_line(code, player, limit, choice.value))
 	return FlowResult.make()

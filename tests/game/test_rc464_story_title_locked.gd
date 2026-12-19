@@ -85,7 +85,8 @@ func test_matthew_pub_story_locks_return_title() -> void:
 		walker.where = "建筑 %d" % building
 		session.events.emit(&"city.door", {"building_id": building})
 		var task: Callable = func() -> void: await PortFlow.visit(session.ctx, LONDON, building)
-		var ended: bool = await walker.run(task, policy, 30000)
+		# 含马修甲板读招单挑，按游戏秒计上限防无头高帧率先用尽帧数（同 test_ui_walk_combat）。
+		var ended: bool = await walker.run(task, policy, 0, 333.0)
 		report(walker, &"keyboard", ended, "建筑 %d" % building)
 		if not ended:
 			return

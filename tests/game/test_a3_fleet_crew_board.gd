@@ -73,6 +73,13 @@ func test_pick_ship_then_adjust_in_place_and_done_commits_then_leaves() -> void:
 	assert_not_null(number, "人数题改由本屏就地作答")
 	ask.call(number)
 	await wait_process_frames(2)
+	var zero: InputEventKey = InputEventKey.new()
+	zero.keycode = KEY_0
+	zero.unicode = 48
+	zero.pressed = true
+	get_viewport().push_input(zero)
+	await wait_process_frames(2)
+	assert_true(host.active, "数字 0 不触发取消")
 	assert_eq(board.value(), 45, "滑条从这条船现有人数起")
 	board._step(1)
 	assert_eq(board.value(), 46)

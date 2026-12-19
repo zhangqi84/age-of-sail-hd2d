@@ -231,6 +231,12 @@ func _build_set_row(
 			button.tooltip_text = tip
 		button.pressed.connect(_answer.bind(answer))
 		HdHoldRepeat.watch(button, _answer.bind(answer))
+	stepper.set_meta(&"answer_base", base)
+	stepper._amount.text_submitted.connect(
+		func(_raw: String) -> void:
+			if stepper.box.get_meta(&"blur_corrected_frame", -1) != Engine.get_process_frames():
+				_answer(base + stepper.value)
+	)
 	stepper.slider.drag_ended.connect(func(_moved: bool) -> void: _answer(base + stepper.value))
 	var presets: Array = field.get("presets", [])
 	for preset: Variant in presets:
@@ -247,6 +253,7 @@ func _build_set_row(
 		)
 		button.name = "preset_%d" % (base + value)
 		button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		button.pressed.connect(stepper.set_value.bind(value))
 		button.pressed.connect(_answer.bind(base + value))
 	var base_hit: bool = _flash >= base and _flash <= base + stepper.maximum
 	if _flash in [field["minus"], field["plus"]] or base_hit:
@@ -368,3 +375,17 @@ static func discovery_picture(identifier: int) -> Texture2D:
 	if not FacilityView.indexed(art, key):
 		return null
 	return art.resolve(key, &"shared") as Texture2D
+
+
+## 菜单动作早于 LineEdit 接收回车，先提交正在编辑的配给行。
+func handle_event(event: InputEvent) -> bool:
+	if event is InputEventKey and GameInputActions.pressed(event, &"app_confirm"):
+		var focus: Control = get_viewport().gui_get_focus_owner()
+		if focus is LineEdit and is_ancestor_of(focus):
+			var stepper: HdStepper = focus.find_parent("Stepper_*") as HdStepper
+			if stepper != null:
+				var base: int = stepper.get_meta(&"answer_base")
+				if not stepper.corrected():
+					_answer(base + stepper.value)
+				return true
+	return super.handle_event(event)

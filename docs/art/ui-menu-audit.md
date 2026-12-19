@@ -36,6 +36,25 @@
 
 海上视图重新进入或船的显示位置单次位移超过两格时，海面从新位置记录尾波。判定沿用旗舰平滑移动的两格上限，比较相邻两次船位更新，连续行驶的累计距离不触发清空。航行坐标、时间和自动航行路线均不变。
 
+### 玩家反馈第 1 批：分栏点击锁定与海港地图快捷键（2026-12-15，基线 `cd8cbdc07`）
+
+- **分栏／选人／商品选择点击锁定**：交易柜台（`TradeDeskView`）、分栏账册与行情表（`HdLedgerView`）、选人／选船／委托名单（`HdPickList`）、选主角（`HeroSelectView`）、选材工作台（`MaterialPickerView`）、战利品分配（`LootDeskView`）及积载工作台（`FleetCargoBoard`）均取消鼠标悬停自动切换已锁定项目，改为悬停仅高亮预览、点击锁定目标、键盘／手柄方向键照常移动；同时在交易柜台与分栏行情表中保留鼠标滚轮位置，不再因悬停或点击下方条目跳滚回顶或清空已确认行情。普通单列命令菜单悬停跟随不变。
+- **海港地图快捷键与首进说明透出**：新增可改绑动作 `app_harbor_map`（默认 `M` 键，归入按键设置「移动」组），港内自由行走时按 `M` 直接打开／关闭海港地图（海上及菜单占用时忽略）；首次进城操作说明卡（`CityGuide`）同步新增动态键位说明行（`ui:city_guide.harbor_map`）。
+- **两项阻断缺陷同步关闭**：修复积载工作台留有余货按「完成」时丢弃确认卡（`ConfirmCardView`）被压在积载面板之下且退出后面板残留问题；修复王宫（及设施）内触发剧情事件（`story.event_started`）时正文框残留设施透明主题（`StyleBoxEmpty`）导致浅字浮在明亮背景上的低对比问题。
+
+### 玩家反馈第 2 批：港内移动手感、门洞热区与高亮立体选点箭头（2026-12-15，基线 `50d5b9849`）
+
+- **默认跑步＋1.8 倍提速＋贴墙顺滑滑行（`DEC-CITY-RUN-18X`）**：偏好 `city_default_run`（`AppSettings` v12）与 `TravelInput.default_run` 默认开启；城内跑速提至 `6.0` 格/秒、慢走 `2.4` 格/秒（按住 Shift／RT 慢走）；`MoveBody._wall_slide()` 消除八向贴墙斜走法向投影掉速。
+- **NPC 1×1 碰撞与门前 2 格禁入（`DEC-CITY-ACTOR-1X1-DOOR-CLEARANCE`）**：`CityActorRules.occupant()` 缩为 1×1 精格碰撞消除街道空气墙，`clear_door_zones()` 与 `update()`（含夜间零随机重置与跨拂晓转昼）禁止漫步路人进入任何有效建筑门 2 格以内，`clear_hero_overlap()` 在城内读档恢复后确定性避开与主角同格的漫步路人。
+- **建筑门统一门洞内热区与 NPC 步态平滑（`DEC-CITY-DOOR-HITBOX-TIGHT`）**：`Hd2dCityClick` 取消 4 格大半径吸附，改为镜头射线与门洞竖直平面（±0.9m × 2.5m）及门槛地面条带精确求交，消除透视偏轴偏移，悬停描边与点击一致；`Hd2dCityStroll` 收紧停步宽限至 0.25s、离城重进清空旧队列，并在连续行走下即使 `anim_speed=0` 仍保持路人流畅步态。
+- **实心高亮立体选点三角箭头（`#3a`）**：`MenuSelectionStyle.draw_beveled_triangle()` 统一提供带投影、上亮下暗双斜面、高光棱线与深棕描边的立体金三角，接入登陆表、补水表与海上遭遇卡，并加深海上菜单折叠箭头对比度。
+
+### 玩家反馈第 3 批：舰队指令树拆分、水手比例联动滑条与固定市场对白框（2026-12-15，基线 `ab4ac0e81`）
+
+- **港内／海上统一拆分「人事」与「舰队」（`DEC-FLEET-MENU-SPLIT`）**：`GameHud` 主命令列港内扩为 6 项（情报／人事／舰队／指令／随身物／系统），海上扩为 5 项＋停船/出航（情报／人事／舰队／指令／航海）；新增 `FleetMenuFlow`（`city.sidebar.fleet` / `sea.fleet`）收拢队形变更、水手编组、水手比例、积载分配、舰船销毁五项，`OrganizationMenuFlow`（`menu27`）收敛为船长变更与人事变更两项，`CommandMenuFlow`（`menu28`）移除队形变更并保持其余选项值不变；`HdSubPanel`、`SeaSubPanel` 与 `UiSkinHd` 同步接入纸面样式与图标。新增可改绑动作 `app_fleet`（默认 `F` 键，港内／海上直达舰队菜单，同步写入改键页与帮助页），海上主命令列同步支持手柄 `LT` 展开／收起、根子菜单按 `←` 返回命令列及方向键／摇杆上下切项（含舰队与停船/出航）。
+- **水手比例三岗位联动滑条（`DEC-CREW-RATIO-SLIDER`）**：`HdDutyView`（`fleet.crew.ratio`）与 `CrewAssignView`（`pub.crew.assign` 右卡）均为驾驶／瞭望／甲板接入横向联动滑条；拖动或点击时经纯整数 `CrewRules.preview_set_ratio` / `set_ratio` 按原版顺位补差保持三项和恒为 100%，松手一次提交并沿用 `panel_polled` 等待态语义；保留全部加减微调钮（热区严格分离）与键盘/手柄操作。
+- **交易柜台右侧固定大字号对白框（`DEC-MARKET-DIALOG-FIXED`）**：新增 `TradeDeskDialog` 在 `TradeDeskView` 店员立绘正下方提供固定位置的独立羊皮纸对白框与独立名牌（`30 pt` 自动换行深墨字＋可滚动长文容器，拒因醒目红字，超长人名自适应缩字＋悬浮提示），统一承载市场买卖、还价与道具店的店员台词；道具卖出页次操作按钮下移至底栏三键排布，买卖区的“成交后剩余空舱”与道具说明不再被对白或按钮遮挡。
+
 ## 依据与边界
 
 - 以 `docs/art/ui-hd-spec.md` §1.1 和 A0 组件为基础，参照 A2 城市 06、09、12、14、16 与海上 05、06，A3 信息卡、名单、柜台与人事板，A4 标题、主角选择和帮助页。海战指令和系统级确认保留深底金线。
@@ -207,16 +226,17 @@ T 通用信息／表格，M 普通菜单，A 调节型信息窗，C 港内或海
 |68|`core/flows/economy/shipyard/remodel_flow.gd:90`|改造 → 船首像|H|PickListSpec 或其子类 → HdPickList|
 |69|`core/flows/economy/shipyard/shipyard_ui.gd:97`|造船详情|H|ShipDetailSpec → ShipDetailView|
 |70|`core/flows/economy/shipyard/shipyard_ui.gd:151`|造船、酒馆与码头 → 选船卡|H|PickListSpec 或其子类 → HdPickList|
-|71|`core/flows/economy/shipyard/shipyard_ui.gd:152`|人事 → 水手比例选船|M|city.sidebar.crew_ratio.ship，港内 C，海上 M|
-|72|`core/flows/economy/trade_desk_flow.gd:38`|交易与还价|H|TradeDeskSpec → TradeDeskView|
+|71|`core/flows/economy/shipyard/shipyard_ui.gd:152`|舰队 → 水手比例选船|M|city.sidebar.crew_ratio.ship，港内 C，海上 M（原归人事，Batch 3 迁入舰队）|
+|72|`core/flows/economy/trade_desk_flow.gd:38`|交易与还价|H|TradeDeskSpec → TradeDeskView（含右侧固定对白框 TradeDeskDialog）|
 |73|`core/flows/economy/trade_desk_flow.gd:70`|交易与还价|H|TradeDeskSpec → TradeDeskView|
 |74|`core/flows/economy/trade_desk_flow.gd:95`|交易与还价|H|TradeDeskSpec → TradeDeskView|
 |75|`core/flows/economy/trade_desk_flow.gd:115`|交易与还价|H|TradeDeskSpec → TradeDeskView|
-|76|`core/flows/fleet/command_menu_flow.gd:36`|指令|C|city.sidebar.menu28、sea.menu28|
-|77|`core/flows/fleet/crew_assign_flow.gd:25`|人事 → 水手比例|A|fleet.crew.ratio|
-|78|`core/flows/fleet/crew_assign_flow.gd:72`|人事 → 水手编组|B|FleetCrewBoard|
+|76|`core/flows/fleet/command_menu_flow.gd:36`|指令|C|city.sidebar.menu28、sea.menu28（队形变更迁入舰队，余项值不变）|
+|77|`core/flows/fleet/crew_assign_flow.gd:25`|舰队 → 水手比例|A|fleet.crew.ratio → HdDutyView（含三岗位联动滑条）|
+|78|`core/flows/fleet/crew_assign_flow.gd:72`|舰队 → 水手编组|B|FleetCrewBoard|
 |79|`core/flows/fleet/equip_flow.gd:32`|装备 → 炮种|F|fleet.cannon|
-|80|`core/flows/fleet/formation_flow.gd:37`|指令 → 队形|B|FleetFormationBoard|
+|80|`core/flows/fleet/formation_flow.gd:37`|舰队 → 队形|B|FleetFormationBoard|
+|80b|`core/flows/fleet/fleet_menu_flow.gd:41`|舰队|C|city.sidebar.fleet → HdSubPanel、sea.fleet → SeaSubPanel（Batch 3 新增）|
 |81|`core/flows/fleet/info_menu_flow.gd:40`|情报|C|fleet.information|
 |82|`core/flows/fleet/info_menu_flow.gd:125`|情报 → 积载一览|M|fleet.information.goods，港内 C，海上 M|
 |83|`core/flows/fleet/info_menu_flow.gd:159`|情报 → 商品建议|T|fleet.information.advice → InfoWindow|
@@ -224,7 +244,7 @@ T 通用信息／表格，M 普通菜单，A 调节型信息窗，C 港内或海
 |85|`core/flows/fleet/info_menu_flow.gd:200`|情报 → 发现物详情|T|fleet.information.discovery → InfoWindow|
 |86|`core/flows/fleet/info_menu_flow.gd:240`|情报 → 人物或船只名单|M|fleet.information.people、ships，港内 C，海上 M|
 |87|`core/flows/fleet/info_menu_flow.gd:272`|情报→详情|T / H|fleet.information.fleet、cargo → InfoWindow，person、ship、lord → InfoDossierView|
-|88|`core/flows/fleet/organization_menu_flow.gd:35`|人事|C|city.sidebar.menu27、sea.menu27|
+|88|`core/flows/fleet/organization_menu_flow.gd:35`|人事|C|city.sidebar.menu27、sea.menu27（仅船长变更、人事变更）|
 |89|`core/flows/fleet/post_assign_flow.gd:38`|人事变更 → 职位|H|RosterPickSpec → RosterBoard|
 |90|`core/flows/fleet/post_assign_flow.gd:55`|人事变更 → 人选|H|RosterPickSpec → RosterBoard|
 |91|`core/flows/fleet/post_assign_flow.gd:92`|船长变更 → 船只|H|RosterPickSpec → RosterBoard|
@@ -232,7 +252,7 @@ T 通用信息／表格，M 普通菜单，A 调节型信息窗，C 港内或海
 |93|`core/flows/fleet/pub_investigation_flow.gd:68`|酒馆调查|F|pub.investigation.nation / class|
 |94|`core/flows/fleet/pub_investigation_flow.gd:93`|酒馆 → 调查结果|H|InfoCardSpec → InfoCardView|
 |95|`core/flows/fleet/ration_flow.gd:31`|指令或出航 → 粮食分配|A|city.sidebar.rations|
-|96|`core/flows/fleet/scrap_ship_flow.gd:26`|人事 → 销毁选船|M|city.sidebar.scrap.ship，港内 C，海上 M|
+|96|`core/flows/fleet/scrap_ship_flow.gd:26`|舰队 → 销毁选船|M|city.sidebar.scrap.ship，港内 C，海上 M（原归人事，Batch 3 迁入舰队）|
 |97|`core/flows/fleet/sea_chart_flow.gd:17`|航海图 → 全图|H|SeaChartView|
 |98|`core/flows/fleet/sea_chart_flow.gd:27`|航海图 → 细图|H|SeaChartView|
 |99|`core/flows/fleet/voyage_log_flow.gd:57`|航海日志|H|VoyageLogView|

@@ -62,6 +62,16 @@ static func merge_into(
 				if not _merge_table(data, table, document, header):
 					return false
 		var visible: PackedStringArray = _visible(identifier, packages)
+		if not _shipyards(data, header, visible):
+			return false
+		for locale: String in ["zh_Hans", "zh_Hant"]:
+			var catalog: Dictionary = documents["text/%s.json" % locale.to_lower()]
+			if not data._pack_texts.has(locale):
+				data._pack_texts[locale] = {}
+			for key: String in catalog:
+				if not key.begins_with(identifier + ":") or not catalog[key] is String:
+					return _error("pack_text")
+				data._pack_texts[locale][key] = catalog[key]
 		if not _references_visible(documents, data, visible, registry):
 			return _error("undeclared_reference")
 		var fragment: Dictionary = documents.get("initial_state.json", {})
@@ -111,6 +121,27 @@ static func merge_into(
 			}
 		)
 	return complete(data)
+
+
+static func _shipyards(data: GameData, header: Dictionary, visible: PackedStringArray) -> bool:
+	for row: Dictionary in header.get("shipyards", []):
+		var port: int = row["port_id"]
+		var ship: int = row["ship_type_id"]
+		var panel: int = row["panel_model_id"]
+		if (
+			data._owners.get("ship_types:%d" % ship) != header["id"]
+			or not _owner_visible(data, "ports", port, visible)
+			or not data.pool(&"ship_types", &"original").has(panel)
+			or data._panel_models.get(ship, panel) != panel
+		):
+			return _error("shipyard_reference")
+		if not data._yard_additions.has(port):
+			data._yard_additions[port] = []
+		if ship in data._yard_additions[port]:
+			return _error("duplicate_build_model")
+		data._yard_additions[port].append(ship)
+		data._panel_models[ship] = panel
+	return true
 
 
 static func _visible(identifier: String, packages: Dictionary) -> PackedStringArray:

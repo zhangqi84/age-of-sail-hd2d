@@ -5,7 +5,20 @@
 class_name CrewAssignFlow
 extends RefCounted
 
-const GROUP_NAMES: Array[String] = ["navigation", "lookout", "other_duties"]
+## 三岗位文案统一沿用原版表头（MAIN 48257：“驾驶/瞭望/甲板”），与酒馆招募右卡及船只情报一致（RCW-0269）。
+const GROUP_LABELS: Array[String] = [
+	"pub.crew.panel.drive", "pub.crew.panel.lookout", "pub.crew.panel.deck"
+]
+## 直接设比例的回答基数（滑条拖动用）：基数 + 0..100，与原 0..5 单步箭头互不冲突。
+const RATIO_SET_BASE: Array[int] = [1000, 2000, 3000]
+
+
+static func decode_ratio_set(value: int) -> Array[int]:
+	for group: int in RATIO_SET_BASE.size():
+		var base: int = RATIO_SET_BASE[group]
+		if value >= base and value <= base + 100:
+			return [group, value - base]
+	return []
 
 
 static func run(ctx: FlowContext, fleet: FleetService, ship_uid: int) -> FlowResult:
@@ -25,6 +38,10 @@ static func run(ctx: FlowContext, fleet: FleetService, ship_uid: int) -> FlowRes
 		var choice: Choice = await ctx.ui.choose(ratio_panel(ctx.state, desc, options))
 		if choice.cancelled:
 			return FlowResult.make(FlowResult.Kind.CANCELLED)
+		var direct: Array[int] = decode_ratio_set(choice.value)
+		if not direct.is_empty():
+			fleet.set_crew_ratio(ship_uid, direct[0], direct[1])
+			continue
 		if choice.value < 0 or choice.value > 5:
 			continue
 		fleet.adjust_crew_ratio(
@@ -67,7 +84,12 @@ static func run_reassign(
 		menu.pool = pool.people
 		if side != null:
 			menu.section = side.title
-			if side.options.size() > 2:
+			var crew_id: StringName = InformationText.menu(0x3ee).id
+			for option: MenuOption in side.options:
+				if option.label != null and option.label.id == crew_id:
+					menu.heading = option.label
+					break
+			if menu.heading == null and side.options.size() > 2:
 				menu.heading = side.options[2].label
 		var choice: Choice = await ctx.ui.choose(menu)
 		if choice.cancelled:
@@ -115,11 +137,13 @@ static func ratio_panel(
 			. fields
 			. append(
 				{
-					"label": TextRef.ui("modern." + GROUP_NAMES[group]),
+					"label": TextRef.ui(GROUP_LABELS[group]),
 					"value": TextRef.ui("fleet.crew.ratio_value", [percents[group], counts[group]]),
 					# RC-264：加减行（只用鼠标也能调）。答案值同 options：2×组为增加、2×组+1 为减少。
 					"minus": 2 * group + 1,
 					"plus": 2 * group,
+					"ratio_set": RATIO_SET_BASE[group],
+					"current": percents[group],
 					"arrows": true
 				}
 			)

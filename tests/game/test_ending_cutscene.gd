@@ -881,3 +881,64 @@ func test_a4_mouse_skip_prompt_buttons_take_real_clicks() -> void:
 	assert_true(await _until(func() -> bool: return _segment(view) == "epilogue"), "点“跳过这一段”就跳")
 	view.leave()
 	await _until(func() -> bool: return _done)
+
+
+func test_defeat_card_requires_explicit_choice() -> void:
+	await _keyboard_defeat_choice()
+	await _click_defeat_button(true)
+	await _click_defeat_button(false)
+
+
+func _keyboard_defeat_choice() -> void:
+	var session: GameSession = _session()
+	var view: EndingView = _view()
+	view.configure(session, ArtResolver.new("user://ending_cutscene_none", "user://none"), 1.0)
+	view.set_label_resolver(func(ref: TextRef) -> String: return String(ref.id))
+	session.ending_presenter = view.play
+	assert_eq(SaveEntryFlow.write(session, "slot_01", &"manual", &"port"), OK)
+	_done = false
+	_run(session, 0x1a)
+	assert_true(await _until(func() -> bool: return view._waiting))
+	assert_eq(view.timeline, ["card"])
+	var load_button: Button = view._card_builder.load_latest
+	assert_not_null(load_button)
+	await RealInput.click(get_tree(), view.get_viewport(), Vector2(18, 18))
+	assert_false(_done)
+	_tap_action(&"app_right")
+	assert_true(view._card_back.has_focus())
+	_tap_action(&"app_left")
+	assert_true(load_button.has_focus())
+	_tap_action(&"app_cancel")
+	assert_false(_done)
+	assert_true(view._card_back.has_focus())
+	_tap_action(&"app_confirm")
+	assert_true(await _until(func() -> bool: return _done))
+	assert_eq(_result.kind, FlowResult.Kind.RETURN_TO_TITLE)
+	view.get_parent().queue_free()
+	await get_tree().process_frame
+
+
+func _click_defeat_button(with_save: bool) -> void:
+	var session: GameSession = _session()
+	var view: EndingView = _view()
+	view.configure(session, ArtResolver.new("user://ending_cutscene_none", "user://none"), 1.0)
+	view.set_label_resolver(func(ref: TextRef) -> String: return String(ref.id))
+	session.ending_presenter = view.play
+	var owner: GameState = session.ctx.state
+	if with_save:
+		assert_eq(SaveEntryFlow.write(session, "slot_03", &"manual", &"port"), OK)
+	_done = false
+	_run(session, 0x18 if with_save else 0x19)
+	assert_true(await _until(func() -> bool: return view._waiting))
+	await get_tree().process_frame
+	assert_true(view.get_viewport().get_visible_rect().encloses(view._card.get_global_rect()))
+	if not with_save:
+		assert_null(view._card_builder.load_latest)
+	await _click_center(view._card_builder.load_latest if with_save else view._card_back)
+	assert_true(await _until(func() -> bool: return _done))
+	if with_save:
+		assert_eq(_result.kind, FlowResult.Kind.LOAD_REQUESTED)
+		assert_ne(session.ctx.state, owner)
+	else:
+		assert_eq(_result.kind, FlowResult.Kind.RETURN_TO_TITLE)
+	view.get_parent().queue_free()

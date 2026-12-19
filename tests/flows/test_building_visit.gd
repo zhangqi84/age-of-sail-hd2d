@@ -283,3 +283,30 @@ func test_silent_story_block_emits_notice_and_keeps_cost() -> void:
 		if draws.size() == 1:
 			assert_eq(ctx.state.calendar.tick, OPEN_TICK + 2 + draws[0].value, "进门耗时照扣：" + what)
 		assert_eq((session.interaction as ScriptedInteraction).remaining(), 0, what)
+
+
+## UX-034 凌晨小憩只推进到当天早上。
+func test_lodge_dawn_rest_until_today_eight() -> void:
+	var session: GameSession = _session(
+		[{"expect": "facility.lodge", "choose": 3}, {"expect": "lodge.rest_until", "choose": 4}], 12
+	)
+	var ctx: FlowContext = session.ctx
+	ctx.services.economy = CommandProbe.new(ctx.state, session.data, ctx.events)
+	(ctx.services.story as HookProbe).answer = FlowResult.Kind.OK
+	await PortFlow.visit(ctx, 0, 4)
+	assert_eq(ctx.state.calendar.day, 0)
+	assert_eq(ctx.state.calendar.tick, 24)
+	var menu: MenuSpec = (session.interaction as ScriptedInteraction).menus[0]
+	assert_eq(menu.options[2].note.id, &"ui:lodge.next_morning")
+
+
+func test_lodge_morning_option_expires_at_eight() -> void:
+	for tick: int in [0, 23, 24]:
+		var session: GameSession = _session(
+			[{"expect": "lodge.rest_until", "cancelled": true}], tick
+		)
+		await LodgeRestUntilFlow.run(session.ctx, 0)
+		var menu: MenuSpec = (session.interaction as ScriptedInteraction).menus[0]
+		assert_eq(menu.options.size(), 5 if tick < 24 else 4)
+		if tick < 24:
+			assert_eq(menu.options[4].label.id, &"ui:lodge.rest_until.t08")

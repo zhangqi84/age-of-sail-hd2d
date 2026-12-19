@@ -12,7 +12,8 @@ HD-2D 的港内水面原来按格出方块，池边成了锯齿台阶。本工�
 water 图块有陆地小块时同时写 material（取 shore 类别的地面材质），露出来的那一角铺沙土而不是水的占位色。
 
 用法：
-  python3 tools/hd2d/water_masks.py --data <内容目录> [--tileset 0] [--check]
+  python3 tools/hd2d/water_masks.py --data <内容目录> [--tileset 0] [--shore-only] [--check]
+组 1–6 用 --shore-only，只重建岸格，保留码头与水格的现有配置。
 --check 只核对映射表里的掩码与按像素算的一致，不写文件。
 """
 
@@ -115,7 +116,9 @@ def masks(data: Path, tileset: int, table: dict) -> dict[int, str]:
     return result
 
 
-def apply(path: Path, found: dict[int, str], material: str) -> str:
+def apply(
+    path: Path, found: dict[int, str], material: str, shore_only: bool = False
+) -> str:
     lines = path.read_text(encoding="utf-8").split("\n")
     # 本工具写的尾巴：water_mask，或它连同前面一起写的 material。
     pattern = re.compile(
@@ -128,8 +131,10 @@ def apply(path: Path, found: dict[int, str], material: str) -> str:
             continue
         tile = int(match.group(2))
         body = match.group(1)
+        row = json.loads(body + "}")
+        if shore_only and row.get("category") != "shore":
+            continue
         if tile in found:
-            row = json.loads(body + "}")
             if row.get("category") == "water" and "material" not in row and material:
                 body += f', "material": "{material}"'
             body += f', "water_mask": "{found[tile]}"'
@@ -142,6 +147,7 @@ def main() -> int:
     parser.add_argument("--data", required=True, type=Path)
     parser.add_argument("--tileset", type=int, action="append")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--shore-only", action="store_true")
     args = parser.parse_args()
     failed = False
     for tileset in args.tileset or [0]:
@@ -149,7 +155,7 @@ def main() -> int:
         table = json.loads(path.read_text(encoding="utf-8"))
         found = masks(args.data, tileset, table)
         material = table.get("categories", {}).get("shore", {}).get("material", "")
-        text = apply(path, found, material)
+        text = apply(path, found, material, args.shore_only)
         json.loads(text)
         current = path.read_text(encoding="utf-8")
         if args.check:

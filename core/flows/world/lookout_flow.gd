@@ -15,9 +15,13 @@ static func run(ctx: FlowContext, world: WorldService, view: Rect2i, radius: int
 			intuition = maxi(intuition, person.intuition)
 	var player: Fleet = ctx.state.player_fleet()
 	var pos: Vector2i = Vector2i(player.world_x, player.world_y)
+	var bounds := LookoutRules.bounds(pos, radius)
 	# RC-180：原版池每步只取一次（逐个港口、发现物现算，海上每步要多花几十毫秒）。
-	var original_ports: PackedInt32Array = ctx.data.pool(&"ports", &"original")
-	for identifier: int in ctx.data.ids(&"ports"):
+	var ports := ctx.data.world_ids_in(&"ports", bounds)
+	var original_ports := PackedInt32Array()
+	if not ports.is_empty():
+		original_ports = ctx.data.pool(&"ports", &"original")
+	for identifier: int in ports:
 		var location: PortLocation = find_port(ctx.state, identifier)
 		if location == null or location.known or location.lookout_excluded:
 			continue
@@ -42,8 +46,11 @@ static func run(ctx: FlowContext, world: WorldService, view: Rect2i, radius: int
 			return await notice(
 				ctx, world, identifier, true, 50 if economic == null else 25 * economic.geography_id
 			)
-	var original_sites: PackedInt32Array = ctx.data.pool(&"discoveries", &"original")
-	for identifier: int in ctx.data.ids(&"discoveries"):
+	var sites := ctx.data.world_ids_in(&"discoveries", bounds)
+	var original_sites := PackedInt32Array()
+	if not sites.is_empty():
+		original_sites = ctx.data.pool(&"discoveries", &"original")
+	for identifier: int in sites:
 		var site: DiscoveryState = world.discovery(identifier)
 		if site == null or site.excluded or site.rumor:
 			continue

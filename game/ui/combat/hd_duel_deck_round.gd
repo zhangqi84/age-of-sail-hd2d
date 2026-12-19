@@ -24,6 +24,8 @@ var ultimate: bool = false
 var locked: bool = false
 var hovered: bool = false
 var selected: bool = false
+## UX-014：手中攻牌均够不着时给“上前”钮加引导金圈。
+var suggest: bool = false
 var _label: Label
 ## 贴图在建钮时就载入（_draw 里首次载入会画成白块）。
 var _disc_art: Texture2D
@@ -112,8 +114,8 @@ func _draw() -> void:
 	var center: Vector2 = size * 0.5
 	var radius: float = size.x * 0.5
 	draw_circle(center + Vector2(3, 5) * radius / 58.0, radius, Color(0, 0, 0, 0.35))
-	if selected or ultimate:
-		var glow: Color = GOLD if selected else PURPLE.lightened(0.3)
+	if selected or ultimate or (suggest and not locked):
+		var glow: Color = GOLD if (selected or suggest) else PURPLE.lightened(0.3)
 		for ring: int in 3:
 			draw_arc(center, radius + 4 + ring * 5, 0, TAU, 48, Color(glow, 0.4 - ring * 0.12), 5)
 	var disc: Texture2D = _ult_art if ultimate and _ult_art != null else _disc_art
@@ -139,7 +141,7 @@ func _draw_wood() -> void:
 	elif hovered:
 		state = "hover"
 	var rect: Rect2 = Rect2(Vector2.ZERO, size)
-	if selected:
+	if selected or (suggest and not locked):
 		var half: Vector2 = size * 0.5
 		draw_set_transform(half, 0.0, Vector2(1.0, half.y / maxf(half.x, 1.0)))
 		for ring: int in 3:

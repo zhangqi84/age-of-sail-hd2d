@@ -13,7 +13,7 @@
 class_name ModelCpuData
 extends RefCounted
 
-## ArrayMesh 元数据：各面 [Mesh.PrimitiveType, 顶点数组]（只给多面网格挂，单面网格不用拆）。
+## ArrayMesh 元数据：各面 [Mesh.PrimitiveType, 顶点数组]（多面网格与单面街屋模型均挂，避免搭城读回显卡）。
 const SURFACES: StringName = &"rc480_surfaces"
 ## Texture2D 元数据：[GLB 路径, MIME 类型, 文件内偏移, 长度]（调色时按偏移读这一张再解码，不常驻字节与像素）。
 const ENCODED: StringName = &"rc480_encoded"
@@ -22,12 +22,18 @@ const ENCODED: StringName = &"rc480_encoded"
 static var readbacks: int = 0
 
 
-## GLTFDocument.generate_scene 之后调：多面网格挂各面 CPU 数组，贴图记下在 GLB 文件里的位置。
+## 单面城市街屋模型（含 harbor16、lisbon、precincts、各区及扩展包街坊目录，排除整城 districts 整块模型）
+## 在搭城时要按门位重算顶点（Hd2dCityFrontage.fit），保留导入数组以免后台线程向显卡读回。
+static func _keep_single_surface(path: String) -> bool:
+	return path.contains("/city/") and not path.contains("/districts/")
+
+
+## GLTFDocument.generate_scene 之后调：多面网格与单面街屋挂各面 CPU 数组，贴图记下在 GLB 文件里的位置。
 ## path 为 GLB 资源路径，data 为它的原字节（只读文件头与块长度定位二进制块）。
 static func attach(state: GLTFState, path: String, data: PackedByteArray) -> void:
 	for gltf_mesh: GLTFMesh in state.get_meshes():
 		var source: ImporterMesh = gltf_mesh.mesh
-		if source == null or source.get_surface_count() < 2:
+		if source == null or (source.get_surface_count() < 2 and not _keep_single_surface(path)):
 			continue
 		var mesh: ArrayMesh = source.get_mesh()
 		var surfaces: Array = []
@@ -58,18 +64,22 @@ static func attach(state: GLTFState, path: String, data: PackedByteArray) -> voi
 		)
 
 
-## 网格第 surface 面的顶点数组：先取挂上的 CPU 数组，没有才向渲染服务器读回（计数）。
+## 网格第 surface 面的顶点数组：先取挂上的 CPU 数组；没有时主线程才向渲染服务器读回（计数），
+## 后台搭建线程撞上缺项经 WorkerSyncGuard 拦截并返回空数组，由主线程重搭兜底。
 static func surface_arrays(mesh: Mesh, surface: int) -> Array:
 	if mesh.has_meta(SURFACES):
 		var surfaces: Array = mesh.get_meta(SURFACES)
 		if surface < surfaces.size():
 			var row: Array = surfaces[surface]
 			return row[1]
+	if not WorkerSyncGuard.allow("Mesh.surface_get_arrays"):
+		return []
 	readbacks += 1
 	return mesh.surface_get_arrays(surface)
 
 
-## 贴图像素：先取解析器留的解码图（WorkerSyncGuard.PIXELS），再解码挂上的 GLB 原始字节，都没有才读回（计数）。
+## 贴图像素：先取解析器留的解码图（WorkerSyncGuard.PIXELS），再解码挂上的 GLB 原始字节；
+## 都没有时主线程才读回（计数），后台搭建线程经 WorkerSyncGuard 拦截并返回 null。
 ## 返回的 Image 可能是共用的，要改先 duplicate。
 static func image_of(texture: Texture2D) -> Image:
 	var kept: Image = WorkerSyncGuard.kept_pixels(texture)
@@ -82,6 +92,8 @@ static func image_of(texture: Texture2D) -> Image:
 		var decoded: Image = _decode(str(where[1]), _read_range(str(where[0]), offset, length))
 		if decoded != null:
 			return decoded
+	if not WorkerSyncGuard.allow("Texture2D.get_image"):
+		return null
 	readbacks += 1
 	return texture.get_image()
 

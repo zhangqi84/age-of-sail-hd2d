@@ -48,6 +48,7 @@ var _k: float = 1.0
 var _board: Control
 var _scroll: ScrollContainer
 var _number: SpinBox
+var _slider: HSlider
 var _deal: Button
 var _haggle: Button
 var _total: Label
@@ -57,6 +58,9 @@ var _gap: Label
 var _bars: Array[Control] = []
 var _trigger: bool = false
 var _list_top: int = 0
+var _last_mode: StringName = &""
+var _kept_top: bool = false
+var _ensure_visible: bool = true
 ## 上次画背包读数时的柜台、件数与闪金开始的毫秒：件数变了就闪金。
 var _bag_seen: Array = [null, -1, -100000]
 
@@ -75,7 +79,14 @@ func _ready() -> void:
 func present(menu: MenuSpec) -> bool:
 	if menu.id != TradeDeskSpec.MENU or not menu is TradeDeskSpec or HdMenuLayout.art == null:
 		return false
-	_spec = menu as TradeDeskSpec
+	var next: TradeDeskSpec = menu as TradeDeskSpec
+	var keep: bool = (_kept_top or visible) and next.mode == _last_mode
+	_kept_top = false
+	_ensure_visible = not keep
+	if not keep:
+		_list_top = 0
+	_last_mode = next.mode
+	_spec = next
 	_art = HdMenuLayout.art
 	show()
 	_rebuild()
@@ -86,14 +97,18 @@ func spec() -> TradeDeskSpec:
 	return _spec
 
 
-## ↑↓ 切货；←→、LB/RB 调数量；LT/RT（键盘 Q/E）切买卖；X 讲价；Y 换船、全卖或换装备。
+## ↑↓ 切货；←→、LB/RB 调数量；0–9 直接输入数量；LT/RT（键盘 Q/E）切买卖；X 讲价；Y 换船、全卖或换装备。
 func handle_input(event: InputEvent) -> bool:
 	if _spec == null:
 		return false
 	var haggling: bool = _spec.stage == &"haggle"
+	if HdEditableNumber.handle_digit(event, _number):
+		return true
 	if _switch_pressed(event):
 		if not haggling:
 			_answer(TradeDeskSpec.SWITCH)
+		return true
+	if TradeDeskDialog.handle_scroll(_board, event):
 		return true
 	return _move_input(event, haggling) or _action_input(event)
 
@@ -102,12 +117,16 @@ func _move_input(event: InputEvent, haggling: bool) -> bool:
 	for action: StringName in ROW_KEYS:
 		if GameInputActions.pressed(event, action, true):
 			if not haggling:
+				HdEditableNumber.release_focus(_number)
 				var next: int = _spec.selected + ROW_KEYS[action]
-				_pick(wrapi(next, 0, maxi(1, _spec.rows.size())))
+				_pick(wrapi(next, 0, maxi(1, _spec.rows.size())), true)
 			return true
+	if HdEditableNumber.is_editing(_number):
+		return false
 	for action: StringName in AMOUNT_KEYS:
 		if GameInputActions.pressed(event, action, true):
 			if _number != null:
+				_commit_amount_edit()
 				_number.value += AMOUNT_KEYS[action]
 			return true
 	return false
@@ -116,16 +135,20 @@ func _move_input(event: InputEvent, haggling: bool) -> bool:
 func _action_input(event: InputEvent) -> bool:
 	if event is InputEventMouseButton:
 		return false
+	var handled: bool = false
 	if GameInputActions.pressed(event, &"app_confirm"):
-		_press(_deal)
-		return true
-	if GameInputActions.pressed(event, &"app_destination") or _key(event, KEY_X):
-		_press(_haggle)
-		return true
-	if GameInputActions.pressed(event, &"app_stop") or _key(event, KEY_Y):
+		if not _commit_amount_edit():
+			_press(_deal)
+		handled = true
+	elif GameInputActions.pressed(event, &"app_destination") or _key(event, KEY_X):
+		if not _commit_amount_edit():
+			_press(_haggle)
+		handled = true
+	elif GameInputActions.pressed(event, &"app_stop") or _key(event, KEY_Y):
+		_commit_amount_edit()
 		_side_action()
-		return true
-	return false
+		handled = true
+	return handled
 
 
 func _switch_pressed(event: InputEvent) -> bool:
@@ -176,28 +199,45 @@ func _press(button: Button) -> void:
 		button.pressed.emit()
 
 
-func _pick(index: int) -> void:
-	if index == _spec.selected or index >= _spec.rows.size() or _spec.stage != &"trade":
+func _pick(index: int, ensure_visible: bool = false) -> void:
+	if index >= _spec.rows.size() or _spec.stage != &"trade":
 		return
+	if index == _spec.selected:
+		if _spec.just_dealt:
+			_spec.just_dealt = false
+			_rebuild()
+		return
+	_ensure_visible = ensure_visible
 	_spec.selected = index
 	_spec.quantity = -1
 	_spec.say = null
+	_spec.just_dealt = false
 	_rebuild()
 
 
 func _pick_ship(uid: int) -> void:
 	_spec.ship = uid
 	_spec.quantity = -1
+	_spec.just_dealt = false
 	_rebuild()
 
 
 func _answer(value: int) -> void:
 	if visible and host != null:
+		var submit_amount: bool = value in [TradeDeskSpec.DEAL, TradeDeskSpec.HAGGLE]
+		if submit_amount and HdEditableNumber.consume_or_commit(_number, _slider, _apply_amount):
+			return
+		_spec.just_dealt = false
+		if is_instance_valid(_scroll):
+			_list_top = _scroll.scroll_vertical
+		_kept_top = value != TradeDeskSpec.SWITCH
 		host.submit(Choice.answer(value))
 
 
 func _give_up() -> void:
 	if visible and host != null:
+		_kept_top = false
+		_list_top = 0
 		host.submit(Choice.cancel())
 
 
@@ -217,6 +257,7 @@ func _rebuild() -> void:
 	_board.position = facility.design_area().position
 	_bars.clear()
 	_number = null
+	_slider = null
 	_deal = null
 	_haggle = null
 	_total = null
@@ -227,15 +268,15 @@ func _rebuild() -> void:
 	var panel: Panel = _panel(CARD)
 	panel.name = "DealCard"
 	var line: TradeDeskRow = _spec.row()
-	if line == null:
-		return
-	if _spec.stage == &"haggle":
-		_build_haggle(line)
-	elif _spec.market():
-		_build_market(line)
-	else:
-		_build_shop(line)
-	_refresh_amount()
+	if line != null:
+		if _spec.stage == &"haggle":
+			_build_haggle(line)
+		elif _spec.market():
+			_build_market(line)
+		else:
+			_build_shop(line)
+		_refresh_amount()
+	TradeDeskDialog.build(host, _board, _spec, line, _art, _k)
 
 
 func _build_left() -> void:
@@ -249,7 +290,7 @@ func _build_left() -> void:
 	var other: Button = sell if _spec.buying() else buy
 	other.pressed.connect(_answer.bind(TradeDeskSpec.SWITCH))
 	other.disabled = _spec.stage != &"trade"
-	_quiet_ink(other)
+	TradeDeskMarks.quiet_ink(other)
 	_label(
 		_board,
 		_ui("trade.switch_hint"),
@@ -279,9 +320,8 @@ func _build_left() -> void:
 		if index == _spec.selected:
 			chosen = row
 	_scroll.size.y = RivetScroll.whole_rows(rows, _scroll.size.y)  # 按整行高，不切半行（主导 11-22）。
-	_scroll.scroll_vertical = _list_top
-	if chosen != null:
-		_scroll.ensure_control_visible.call_deferred(chosen)
+	TradeDeskMarks.restore_scroll(_scroll, chosen, _list_top, _ensure_visible)
+	_ensure_visible = false
 	var bottom: float = 950.0
 	if _spec.bag_size > 0:
 		var bag: String = _ui("trade.bag", [_spec.bag_used, _spec.bag_size])
@@ -305,14 +345,7 @@ func _build_left() -> void:
 	var back: Button = _button(Rect2(414, 900, 104, 50), "trade.back", "quiet", 24)
 	back.name = "TradeBack"
 	back.pressed.connect(_give_up)
-	_quiet_ink(back)
-
-
-## 细框按钮在纸上，字用纸上的褐色。
-func _quiet_ink(button: Button) -> void:
-	for key: StringName in [&"font_color", &"font_hover_color", &"font_pressed_color"]:
-		button.add_theme_color_override(key, ParchmentSkin.MUTED)
-	button.add_theme_color_override(&"font_disabled_color", ParchmentSkin.OFF)
+	TradeDeskMarks.quiet_ink(back)
 
 
 func _group_row(line: TradeDeskRow) -> Control:
@@ -336,13 +369,8 @@ func _goods_row(index: int, line: TradeDeskRow) -> Button:
 	# 滚轮要穿过行交给列表。
 	row.mouse_filter = Control.MOUSE_FILTER_PASS
 	var chosen: bool = index == _spec.selected
-	var clear: StyleBoxEmpty = StyleBoxEmpty.new()
-	var bar: StyleBox = UiSkin.box(_art, &"hd2d.select.bar")
-	for state: StringName in [&"normal", &"hover", &"pressed", &"focus", &"hover_pressed"]:
-		row.add_theme_stylebox_override(state, bar if chosen else clear)
-	if line.enabled and _spec.stage == &"trade":
-		MenuFocus.follow_pointer(row, func() -> bool: return host.active, _pick.bind(index))
-	row.pressed.connect(_pick.bind(index))
+	TradeDeskMarks.style_row(row, _art, _k, chosen, line.enabled)
+	row.pressed.connect(_pick.bind(index, false))
 	if not chosen:
 		row.draw.connect(
 			func() -> void:
@@ -359,7 +387,10 @@ func _goods_row(index: int, line: TradeDeskRow) -> Button:
 	var title: String = host.label(line.name)
 	if line.amount >= 0:
 		title = _ui("trade.row_amount", [title, line.amount])
-	_label(row, title, Rect2(ITEM_NAME_X if item else 72.0, 0, 250, height), ink, 28, true)
+	if line.grade != null:
+		TradeDeskMarks.equipment_row(self, row, line, title, ink)
+	else:
+		_label(row, title, Rect2(ITEM_NAME_X if item else 72.0, 0, 250, height), ink, 28, true)
 	var width: float = LIST.size.x
 	if line.tag != null:
 		_tag(row, line, Rect2(width - 102, (height - 40) * 0.5, 94, 40))
@@ -415,11 +446,6 @@ func _build_market(line: TradeDeskRow) -> void:
 	_label(_board, _ui(after_key), Rect2(622, 732, 300, 40), ParchmentSkin.MUTED, 26)
 	_balance = _label(_board, "", Rect2(800, 732, 450, 40), ParchmentSkin.INK, 26, true, 2)
 	_after = _label(_board, "", Rect2(622, 786, 628, 40), ParchmentSkin.MUTED, 24)
-	if _spec.say != null or line.reason != null:
-		var say: TextRef = line.reason if line.reason != null else _spec.say
-		_after.add_theme_color_override(&"font_color", BAD if line.reason != null else AMOUNT)
-		_after.text = host.label(say)
-		_after = null
 	var left_key: String = "trade.haggle" if buying else "trade.all"
 	var left: Button = _button(Rect2(622, 840, 300, 72), left_key, "big", 30)
 	_deal = _button(Rect2(942, 840, 308, 72), "trade.deal", "primary", 30)
@@ -433,6 +459,7 @@ func _build_market(line: TradeDeskRow) -> void:
 	else:
 		left.name = "TradeAll"
 		left.pressed.connect(_answer.bind(TradeDeskSpec.ALL))
+	HdEditableNumber.bind_submit(_number, _slider, _apply_amount, [_deal, _haggle] as Array[Button])
 	_hint("trade.hint_buy" if buying else "trade.hint_sell")
 
 
@@ -615,62 +642,36 @@ func _hold_bar(line: TradeDeskRow) -> void:
 
 func _quantity_row(title: String, low: int, high: int, value: int) -> void:
 	_label(_board, title, Rect2(622, 524, 400, 36), ParchmentSkin.MUTED, 26)
-	_number = SpinBox.new()
-	_number.min_value = low
-	_number.max_value = maxi(low, high)
-	_number.step = 1
-	_number.value = value
-	_number.visible = false
-	_board.add_child(_number)
-	_number.value_changed.connect(_amount_changed)
-	var k: float = _k
-	var minus: BaseButton = HdNumberInput.step_button(_art, "minus", _number, -1, k)
-	var plus: BaseButton = HdNumberInput.step_button(_art, "plus", _number, 1, k)
-	minus.custom_minimum_size = Vector2.ZERO
-	plus.custom_minimum_size = Vector2.ZERO
-	_put(minus, Rect2(622, 571, 78, 66))
-	_put(plus, Rect2(884, 571, 78, 66))
-	for step: BaseButton in [minus, plus]:
-		_board.add_child(step)
-		var glyph: Control = step.get_child(0) as Control
-		glyph.offset_left = 22 * k
-		glyph.offset_right = -22 * k
-		glyph.offset_top = 16 * k
-		glyph.offset_bottom = -16 * k
-	var field: Panel = Panel.new()
-	field.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	field.add_theme_stylebox_override(&"panel", ParchmentSkin.box(_art, "field"))
-	_put(field, Rect2(712, 565, 160, 78))
-	_board.add_child(field)
-	var shown: Label = _label(field, "", Rect2(0, 0, 160, 78), ParchmentSkin.INK, 44, true, 1)
-	shown.name = "TradeNumber"
-	var slider: HSlider = HdNumberInput.slider(_number, _art, k)
-	slider.name = "TradeSlider"
-	slider.custom_minimum_size = Vector2.ZERO
-	slider.size_flags_horizontal = Control.SIZE_FILL
-	_put(slider, Rect2(984, 576, 258, 46))
-	_board.add_child(slider)
+	var built: Array[Range] = TradeDeskNumber.build(
+		_board, _art, _k, low, high, value, _refresh_amount, _apply_amount
+	)
+	_number = built[0] as SpinBox
+	_slider = built[1] as HSlider
 	_label(_board, DisplayFormat.money(low), Rect2(984, 620, 100, 34), ParchmentSkin.MUTED, 24)
 	var top: String = _ui("trade.max", [high])
 	_label(_board, top, Rect2(1040, 620, 202, 34), ParchmentSkin.MUTED, 24, false, 2)
 
 
-func _amount_changed(_value: float) -> void:
-	_refresh_amount()
+func _commit_amount_edit() -> bool:
+	return HdEditableNumber.commit_edit(_number, _slider, _apply_amount)
 
 
-## 数量一动只刷新数字，不重排，免得拖滑条时控件被换掉。
-func _refresh_amount() -> void:
+func _refresh_amount(_ignored: float = 0.0) -> void:
 	if _number != null:
-		var amount: int = roundi(_number.value)
-		(_board.find_child("TradeNumber", true, false) as Label).text = DisplayFormat.money(amount)
-		if _spec.stage == &"haggle":
-			_spec.offer = amount
-			_gap.text = _ui("trade.gap_value", [maxi(0, _spec.asked - amount)])
-			_deal.disabled = false
-		else:
-			_spec.quantity = amount
-			_refresh_totals(amount)
+		_apply_amount(roundi(_number.value))
+		return
+	for bar: Control in _bars:
+		bar.queue_redraw()
+
+
+func _apply_amount(amount: int) -> void:
+	if _spec.stage == &"haggle":
+		_spec.offer = amount
+		_gap.text = _ui("trade.gap_value", [maxi(0, _spec.asked - amount)])
+		_deal.disabled = false
+	else:
+		_spec.quantity = amount
+		_refresh_totals(amount)
 	for bar: Control in _bars:
 		bar.queue_redraw()
 
@@ -697,14 +698,21 @@ func _build_haggle(line: TradeDeskRow) -> void:
 	_rule(272)
 	_rate_bar(line)
 	_face(Rect2(622, 380, 118, 118))
-	var name_text: String = host.facility_view.nameplate.text
-	_label(_board, name_text, Rect2(762, 394, 488, 36), ParchmentSkin.MUTED, 24)
-	var say: String = host.label(_spec.say)
-	var said: Label = _label(
-		_board, say, Rect2(762, 430, 488, 76), ParchmentSkin.INK, 28, true, 0, true
+	var name_text: String = TradeDeskDialog._speaker_name(host, _spec)
+	var name_rect: Rect2 = Rect2(762, 394, 488, 36)
+	var name_label: Label = _label(_board, name_text, name_rect, ParchmentSkin.MUTED, 24)
+	TradeDeskDialog.fit_speaker_name(name_label, name_rect, _k)
+	var lead: Label = _label(
+		_board,
+		_ui("trade.haggle_card_lead"),
+		Rect2(762, 434, 488, 70),
+		ParchmentSkin.INK,
+		28,
+		true,
+		0,
+		true
 	)
-	said.name = "TradeSay"
-	said.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	lead.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	var start: int = _spec.offer if _spec.offer > 0 else _spec.asked * 85 / 100
 	_quantity_row(_ui("trade.your_offer"), 0, _spec.asked, mini(start, _spec.asked))
 	_rule(676)
@@ -720,6 +728,7 @@ func _build_haggle(line: TradeDeskRow) -> void:
 	_deal = _button(Rect2(942, 840, 308, 72), "trade.offer", "primary", 30)
 	_deal.name = "TradeOffer"
 	_deal.pressed.connect(_answer.bind(TradeDeskSpec.DEAL))
+	HdEditableNumber.bind_submit(_number, _slider, _apply_amount, [_deal] as Array[Button])
 	_hint("trade.hint_haggle")
 
 
@@ -757,9 +766,7 @@ func _build_shop(line: TradeDeskRow) -> void:
 	var buying: bool = _spec.buying()
 	_item_card(_board, line, ITEM_CARD, true)
 	_label(_board, host.label(line.name), Rect2(922, 168, 328, 64), ParchmentSkin.INK, 44, true)
-	if line.category != null:
-		var kind: String = host.label(line.category)
-		_label(_board, kind, Rect2(922, 234, 328, 38), ParchmentSkin.MUTED, 26)
+	TradeDeskMarks.item_detail(self, line)
 	if line.tag != null:
 		_tag(_board, line, Rect2(922, 282, 94, 36))
 	var caption: String = _ui("trade.price" if buying else "trade.quote")
@@ -767,22 +774,16 @@ func _build_shop(line: TradeDeskRow) -> void:
 	var big: String = DisplayFormat.money(line.price)
 	_label(_board, big, Rect2(950, 356, 300, 66), ParchmentSkin.INK, 56, true, 2)
 	_rule(508)
-	var top: float = 530.0
 	var desc: String = _item_desc(line)
-	if line.reason != null:
-		var why: Label = _label(
-			_board, host.label(line.reason), Rect2(622, top, 628, 44), BAD, 28, true, 0, true
-		)
-	elif not desc.is_empty():
+	if not desc.is_empty():
+		var desc_h: float = 96.0 if buying else 148.0
 		var body: Label = _label(
-			_board, desc, Rect2(622, top, 628, 84), ParchmentSkin.INK, 26, false, 0, true
+			_board, desc, Rect2(622, 518, 628, desc_h), ParchmentSkin.INK, 26, false, 0, true
 		)
 		body.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	if buying:
 		var bag: String = _ui("trade.bag_after", [_spec.bag_used + 1, _spec.bag_size])
-		_label(_board, bag, Rect2(622, 618, 628, 40), ParchmentSkin.INK, 26)
-	else:
-		_shop_side_button(line, 586.0 if line.reason != null or not desc.is_empty() else top)
+		_label(_board, bag, Rect2(622, 622, 628, 40), ParchmentSkin.INK, 26)
 	_rule(676)
 	_label(_board, caption, Rect2(622, 690, 300, 40), ParchmentSkin.MUTED, 26)
 	var key: String = "trade.coins" if buying or not line.can_haggle else "trade.quote_half"
@@ -794,14 +795,17 @@ func _build_shop(line: TradeDeskRow) -> void:
 	var left: int = _spec.money + (-line.price if buying else line.price)
 	var after: String = host.label(DisplayFormat.purse(left)) if line.enabled else "—"
 	_label(_board, after, Rect2(760, 732, 490, 40), ParchmentSkin.INK, 26, true, 2)
-	if _spec.say != null:
-		_label(_board, host.label(_spec.say), Rect2(622, 786, 628, 40), AMOUNT, 24)
-	var back: Button = _button(Rect2(622, 840, 300, 72), "trade.back", "big", 30)
-	back.pressed.connect(_give_up)
-	var deal_key: String = "trade.purchase" if buying else "trade.sell"
-	if not line.enabled and not buying:
-		deal_key = "trade.not_for_sale"
-	_deal = _button(Rect2(942, 840, 308, 72), deal_key, "primary", 30)
+	var has_side: bool = not buying and (line.tag_good or line.enabled)
+	var back_rect: Rect2 = Rect2(622, 840, 184 if has_side else 300, 72)
+	var deal_rect: Rect2 = Rect2(1052 if has_side else 942, 840, 198 if has_side else 308, 72)
+	var btn_font: int = 28 if has_side else 30
+	_button(back_rect, "trade.back", "big", btn_font).pressed.connect(_give_up)
+	if has_side:
+		_shop_side_button(line, Rect2(822, 840, 214, 72))
+	var deal_key: String = (
+		"trade.purchase" if buying else ("trade.sell" if line.enabled else "trade.not_for_sale")
+	)
+	_deal = _button(deal_rect, deal_key, "primary", btn_font)
 	_deal.name = "TradeDeal"
 	_deal.disabled = not line.enabled
 	_deal.pressed.connect(_answer.bind(TradeDeskSpec.DEAL))
@@ -823,14 +827,14 @@ func _item_desc(line: TradeDeskRow) -> String:
 	return DisplayFormat.halfwidth_digits(text)
 
 
-## 佩戴中给“去换装备”；能卖的道具给“嫌价低”（原版拒第一口价的二口价）。
-func _shop_side_button(line: TradeDeskRow, top: float) -> void:
+## 佩戴中给“去换装备”；能卖的道具给“嫌价低”（原版拒第一口价的二口价），放在底栏中位不压说明。
+func _shop_side_button(line: TradeDeskRow, rect: Rect2) -> void:
 	if line.tag_good:
-		var equip: Button = _button(Rect2(622, top, 300, 62), "trade.go_equip", "big", 28)
+		var equip: Button = _button(rect, "trade.go_equip", "big", 28)
 		equip.name = "TradeEquip"
 		equip.pressed.connect(_answer.bind(TradeDeskSpec.EQUIP))
 	elif line.enabled:
-		_haggle = _button(Rect2(622, top, 300, 62), "trade.counter", "big", 28)
+		_haggle = _button(rect, "trade.counter", "big", 28)
 		_haggle.name = "TradeHaggle"
 		_haggle.disabled = not line.can_haggle
 		_haggle.pressed.connect(_answer.bind(TradeDeskSpec.HAGGLE))

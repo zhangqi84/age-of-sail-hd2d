@@ -29,6 +29,9 @@ func _init(source: Hd2dCityGeometry) -> void:
 func build() -> Node3D:
 	var holder: Node3D = Node3D.new()
 	holder.name = "Props"
+	# 新街区在烘焙时已经逐件排过，不能再叠一次旧的随机摊位和木桶。
+	if Hd2dSceneDesc.flag(geometry.houses.spec, "planned_props", false):
+		return holder
 	var rules: Dictionary = {}
 	var raw_rules: Variant = geometry.prop_rules.get("rules", [])
 	if raw_rules is Array:
@@ -104,12 +107,16 @@ func _local_props(holder: Node3D, low: float) -> Array[Vector2i]:
 			var cell: Vector2i = Vector2i(x, y)
 			if not _prop_free(cell, low):
 				continue
+			# 石台保留原街边摊位，按台面高度摆放。
+			var surface: String = geometry.art_key(cell, "local_surface")
+			if surface.is_empty():
+				surface = geometry.category(cell)
 			for index: int in kinds.size():
 				var kind: String = str(kinds[index])
 				var keys: Array[String] = keys_by_kind[kind]
 				var spec: Dictionary = Hd2dSceneDesc.section(placements, kind)
 				var categories: Array = spec.get("categories", [])
-				if keys.is_empty() or not categories.has(geometry.category(cell)):
+				if keys.is_empty() or not categories.has(surface):
 					continue
 				var every: int = maxi(1, int(Hd2dSceneDesc.number(spec, "every", 1)))
 				var mix: int = Hd2dCityGeometry.cell_hash(
@@ -138,7 +145,12 @@ func _placement_fits(cell: Vector2i, spec: Dictionary) -> bool:
 	):
 		return false
 	for step: int in range(1, 3):
-		if cell.y + step < geometry.map.height and geometry.is_solid(cell + Vector2i(0, step)):
+		var south: Vector2i = cell + Vector2i(0, step)
+		if (
+			south.y < geometry.map.height
+			and geometry.is_solid(south)
+			and geometry.height(south) > geometry.height(cell)
+		):
 			return false
 	if Hd2dSceneDesc.flag(spec, "beside_walk", false):
 		var beside: bool = false

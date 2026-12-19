@@ -20,18 +20,18 @@
 | ACC-M04-IO | 共同I/O原协议 | 未展开 | 0 | 0 | 0 | 0 | 0 | 0 |
 | ACC-M04-RETURN | 战斗/海上返回与追赶 | 已展开 | 16 | 12 | 0 | 4 | 0 | 3 |
 | ACC-M05-CITY | 城市场景/门/角色 | 已展开 | 31 | 25 | 0 | 4 | 2 | 18 |
-| ACC-M05-NAV | 手动/自动航行 | 已展开 | 35 | 33 | 0 | 2 | 0 | 18 |
+| ACC-M05-NAV | 手动/自动航行 | 已展开 | 35 | 33 | 0 | 2 | 0 | 19 |
 | ACC-M05-SEAMS | 城市航海与读档接缝 | 已展开 | 20 | 19 | 0 | 0 | 1 | 13 |
 | ACC-M06-BANK | 金融/王宫与国家情报 | 已展开 | 33 | 31 | 0 | 1 | 1 | 9 |
 | ACC-M06-DISPATCH | 设施与补给港命令 | 已展开 | 15 | 13 | 0 | 1 | 1 | 8 |
 | ACC-M06-SERVICE | 服务/赌博/命名 | 已展开 | 39 | 36 | 0 | 1 | 2 | 26 |
-| ACC-M06-SHIPYARD | 船厂/订单/寄泊与罕见装备 | 已展开 | 26 | 25 | 0 | 1 | 0 | 6 |
+| ACC-M06-SHIPYARD | 船厂/订单/寄泊与罕见装备 | 已展开 | 26 | 25 | 0 | 1 | 0 | 7 |
 | ACC-M06-TRADE | 贸易/物品/投资 | 已展开 | 49 | 44 | 0 | 4 | 1 | 15 |
 | ACC-M07-CONDITION | 船员与健康整备 | 已展开 | 31 | 27 | 0 | 1 | 3 | 11 |
 | ACC-M07-PEOPLE | 人物/名册/成长/工资 | 已展开 | 40 | 36 | 0 | 3 | 1 | 21 |
-| ACC-M07-SHIPS | 船实例与槽生命周期 | 已展开 | 25 | 24 | 0 | 1 | 0 | 14 |
+| ACC-M07-SHIPS | 船实例与槽生命周期 | 已展开 | 25 | 24 | 0 | 1 | 0 | 15 |
 | ACC-M07-SUMMARY | 信息面板和装备 | 已展开 | 36 | 31 | 0 | 0 | 5 | 19 |
-| ACC-M08-EXPLORE | 探索/发现/报告/宝图 | 已展开 | 42 | 37 | 0 | 3 | 2 | 25 |
+| ACC-M08-EXPLORE | 探索/发现/报告/宝图 | 已展开 | 42 | 37 | 0 | 3 | 2 | 26 |
 | ACC-M08-NATION | 国家与港口周期 | 已展开 | 48 | 39 | 0 | 3 | 6 | 10 |
 | ACC-M08-NPC | NPC目标/调度/自动战 | 已展开 | 36 | 27 | 0 | 2 | 7 | 9 |
 | ACC-M08-WEATHER | 风流/疾病/海上事件 | 已展开 | 39 | 35 | 0 | 2 | 2 | 11 |
@@ -39,11 +39,11 @@
 | ACC-M09-ROUTES | 六路线与结局静态条件 | 未展开 | 0 | 0 | 0 | 0 | 0 | 2 |
 | ACC-M09-TASKS | 公共任务12模式 | 已展开 | 35 | 33 | 0 | 1 | 1 | 8 |
 | ACC-M09-VM | 事件选择与解释器 | 已展开 | 59 | 53 | 0 | 1 | 5 | 23 |
-| ACC-M10-COMMAND | 玩家八命令/AI/伤害 | 已展开 | 45 | 31 | 0 | 12 | 2 | 18 |
+| ACC-M10-COMMAND | 玩家八命令/AI/伤害 | 已展开 | 45 | 31 | 0 | 12 | 2 | 19 |
 | ACC-M10-DUEL | 单挑与两类桥接 | 已展开 | 25 | 23 | 0 | 2 | 0 | 4 |
 | ACC-M10-INIT | 海战初始化与部署 | 已展开 | 29 | 27 | 0 | 1 | 1 | 11 |
 | ACC-M10-RESULT | 结果码与俘获战利品 | 已展开 | 41 | 40 | 0 | 1 | 0 | 18 |
-| ACC-M11-APP | 启动/菜单/新游戏/退出 | 未展开 | 0 | 0 | 0 | 0 | 0 | 15 |
+| ACC-M11-APP | 启动/菜单/新游戏/退出 | 未展开 | 0 | 0 | 0 | 0 | 0 | 16 |
 | ACC-M11-PARENT | 设施父层与共享上下文 | 未展开 | 0 | 0 | 0 | 0 | 0 | 1 |
 | ACC-M11-PERSIST | 四种正常存取入口 | 已展开 | 22 | 21 | 0 | 0 | 1 | 9 |
 | ACC-M12-F4 | 中文F4最终覆盖 | 未展开 | 0 | 0 | 0 | 0 | 0 | 1 |
@@ -53,7 +53,7 @@
 | ACC-M13-HELP | 设置与帮助版本边界 | 已展开 | 9 | 7 | 0 | 0 | 2 | 10 |
 | ACC-M13-INPUT | 键鼠/菜单/选择器 | 已展开 | 29 | 27 | 0 | 0 | 2 | 73 |
 | ACC-M13-NAME | 中文姓名与局部取消 | 未展开 | 0 | 0 | 0 | 0 | 0 | 7 |
-| ACC-M13-PRESENT | 正文/formatter/色表/图层 | 未展开 | 0 | 0 | 0 | 0 | 0 | 158 |
+| ACC-M13-PRESENT | 正文/formatter/色表/图层 | 未展开 | 0 | 0 | 0 | 0 | 0 | 165 |
 | ACC-X-AUDIO-GATE | 音频/设置/载档/退出 | 未展开 | 0 | 0 | 0 | 0 | 0 | 4 |
 | ACC-X-CONTENT | 所有资源/文案 | 未展开 | 0 | 0 | 0 | 0 | 0 | 27 |
 | ACC-X-DEVICE | 真实桌面设备 | 已展开 | 12 | 0 | 12 | 0 | 0 | 56 |
@@ -386,7 +386,7 @@
 | ACC-M06-BANK-C01 | 存款：现金≤1000拒(100)、H≥10000拒(101)、H<0拒(102)；上限min(cash,1000000-B)；提交写非负商余 | 1,2 | covered | tests/flows/test_bank_flow.gd::test_deposit_can_spend_last_gold_and_withdraw_final_cap_rejects_whole_amount<br>tests/unit/test_bank.gd::test_frozen_bank_amounts_encodings_limits_and_messages |  |
 | ACC-M06-BANK-C02 | 取款：B<1拒、现金>599999900拒；cash+q>600000000整笔拒(109)，两个阈值不同 | 1,2 | covered | tests/flows/test_bank_flow.gd::test_deposit_can_spend_last_gold_and_withdraw_final_cap_rejects_whole_amount<br>tests/unit/test_bank.gd::test_frozen_bank_amounts_encodings_limits_and_messages |  |
 | ACC-M06-BANK-C03 | 借款：B>0拒(111)、H≤-100·rank²-10拒(113)、现金≥1000000显示112但不拒；上限10000·rank²+B+1000；负整百存L=100 | 1,2,3 | covered | tests/flows/test_bank_flow.gd::test_million_warning_does_not_prevent_borrow_or_repay_clear<br>tests/unit/test_bank.gd::test_frozen_bank_amounts_encodings_limits_and_messages |  |
-| ACC-M06-BANK-C04 | 还款：B≥0拒(118)；上限min(cash,-B)；清零写H=0,L=0，余债提示117 | 1,2,3 | covered | tests/flows/test_bank_flow.gd::test_million_warning_does_not_prevent_borrow_or_repay_clear<br>tests/unit/test_bank.gd::test_frozen_bank_amounts_encodings_limits_and_messages |  |
+| ACC-M06-BANK-C04 | 还款：B≥0拒(118)；上限min(cash,-B)；清零写H=0,L=0，余债提示117 | 1,2,3 | covered | tests/flows/test_bank_flow.gd::test_million_warning_does_not_prevent_borrow_or_repay_clear<br>tests/flows/test_bank_flow.gd::test_repay_interest_only_while_debt_remains<br>tests/unit/test_bank.gd::test_frozen_bank_amounts_encodings_limits_and_messages |  |
 | ACC-M06-BANK-C05 | 四命令金额取消/零输入不改现金，保留非规范H/L编码 | 1,3 | covered | tests/flows/test_bank_flow.gd::test_all_four_command_cancels_preserve_noncanonical_encoding |  |
 | ACC-M06-BANK-C06 | 等值债务的两种H/L编码借款资格不同，不统一规范化 | 2,3 | covered | tests/unit/test_bank.gd::test_same_debt_different_encoding_preserves_loan_gate |  |
 | ACC-M06-BANK-C07 | 银行四命令提交不抽随机、不推进模拟日历 | 4,5 | covered | tests/flows/test_bank_flow.gd::test_four_commits_draw_no_random_and_never_advance_calendar |  |
@@ -1088,7 +1088,7 @@
 | ACC-M10-COMMAND-C37 | 攻击候选不按视窗过滤 | 1 | covered | tests/unit/combat/test_player_commands.gd::test_attack_candidates_include_attackable_enemy_outside_viewport |  |
 | ACC-M10-COMMAND-C38 | 炮击：舍入与低字、R19全表、先钳当前再钳最大，视窗内命中动画随机也属原消费 | 2,4 | covered | tests/unit/combat/test_damage.gd::test_cannon_rounding_and_low_word_then_bound_draws<br>tests/unit/combat/test_damage.gd::test_damage_order_clamps_current_before_maximum_and_animation_draws<br>tests/unit/combat/test_damage.gd::test_original_two_seed_cannon_segments_run_actual_damage_rules<br>tests/unit/combat/test_damage.gd::test_r19_every_value_matches_actual_chinese_table |  |
 | ACC-M10-COMMAND-C39 | 接舷：目标归零仍反击、无弹药消耗；乘积先回绕再除 | 2,4 | covered | tests/unit/combat/test_damage.gd::test_boarding_product_wraps_before_division<br>tests/unit/combat/test_damage.gd::test_boarding_reduced_zero_target_still_counterattacks_and_no_ammunition |  |
-| ACC-M10-COMMAND-C40 | 击沉/无船员：无船员仍为障碍、经验max×10；击沉清活动与已启用敌锁 | 1,3 | covered | tests/unit/combat/test_battle_rounds.gd::test_crewless_target_stays_obstacle_and_experience_is_max_hull_times_ten<br>tests/unit/combat/test_battle_rounds.gd::test_sink_clears_activity_and_only_enabled_enemy_locks |  |
+| ACC-M10-COMMAND-C40 | 击沉/无船员：无船员仍为障碍、经验max×10；击沉清活动与已启用敌锁 | 1,3 | covered | tests/unit/combat/test_battle_rounds.gd::test_crewless_target_stays_obstacle_and_experience_is_max_hull_times_ten<br>tests/unit/combat/test_battle_rounds.gd::test_sink_clears_activity_and_only_enabled_enemy_locks<br>tests/unit/combat/test_result_seams.gd::test_offscreen_boarding_disables_escort_and_reports_name_without_dialogue |  |
 | ACC-M10-COMMAND-C41 | AI：目的地评分并列规则、撤退转置与越界候选、可达叶、离脱仍原地转向、锁定目标优先、AI16分派 | 1,2 | covered | tests/unit/combat/test_ai.gd::test_destination_ties_keep_first_y_then_x_and_empty_is_zero<br>tests/unit/combat/test_ai.gd::test_inactive_enemy_contributes_threat_and_later_equal_direction_overwrites<br>tests/unit/combat/test_ai.gd::test_reachable_child_scores_only_arrival_heading<br>tests/unit/combat/test_ai.gd::test_reachable_leaf_lacks_bit10_and_actor_front_is_filtered<br>tests/unit/combat/test_ai.gd::test_retreat_fallback_keeps_equal_and_all_blocked_outputs<br>tests/unit/combat/test_ai.gd::test_retreat_preserves_in_bounds_transposition_and_skips_invalid_four<br>tests/unit/combat/test_ai.gd::test_retreat_scans_reachable_candidates_and_prefers_reachable_exit<br>tests/unit/combat/test_ai_review.gd::test_fire_keeps_locked_boarding_target_ahead_of_cannon_target<br>tests/unit/combat/test_ai_review.gd::test_leaving_ai_still_turns_in_place_and_accumulates_charge<br>tests/unit/combat/test_ai_review.gd::test_rush_keeps_locked_cannon_target_ahead_of_boarding_target<br>tests/unit/combat/test_m3e_boundaries.gd::test_retreat_warning_repeats_for_new_battle_only<br>tests/unit/combat/test_source_oracles.gd::test_ai16_source_dispatch_groups_share_actual_destination_behavior |  |
 | ACC-M10-COMMAND-C42 | 原版观察到的8条随机链与固定种子整回合确定性重放（不冒称DOS完整回放） | 4 | covered | tests/unit/combat/test_battle_rounds.gd::test_fixed_seed_full_round_replay_is_deterministic_without_claiming_dos_oracle<br>tests/unit/combat/test_source_oracles.gd::test_all_eight_original_observed_random_chains |  |
 | ACC-M10-COMMAND-C43 | 夜间退出先于输入，主队0先于主队1判定 | 1,5 | covered | tests/unit/combat/test_battle_rounds.gd::test_night_exit_precedes_input_and_primary_zero_precedes_primary_one |  |
@@ -1187,7 +1187,7 @@
 | ACC-M10-RESULT-C22 | 投降：国家留2/3钱与货、海盗1000/10000门槛货清零，置9且无随机 | 1,2 | covered | tests/unit/combat/test_pre_battle.gd::test_surrender_commits_goods_and_money_with_no_random<br>tests/unit/combat/test_pre_battle.gd::test_surrender_money_and_signed_goods_boundaries |  |
 | ACC-M10-RESULT-C23 | 低忠诚离队：战前实力差门含等号、只扫非旗舰非主角且忠诚<40；文案787+偏移/791；R54+3港；实体保留 | 1,2,4,6 | covered | tests/unit/combat/test_result_seams.gd::test_low_loyalty_departure_text_release_and_single_port_draw<br>tests/unit/combat/test_result_seams.gd::test_loyalty_forty_stays_and_pre_battle_gap_gate_is_inclusive |  |
 | ACC-M10-RESULT-C24 | 俘获候选：只敌主队、耐久≠0且在逻辑视窗；无船员/命令门；货物总数按全部存活船 | 1,2 | covered | tests/unit/combat/test_loot_flow.gd::test_goods_total_counts_all_survivors_but_only_visible_candidates<br>tests/unit/combat/test_loot_rules.gd::test_candidates_include_crewless_and_ignore_orders_but_use_saved_viewport |  |
-| ACC-M10-RESULT-C25 | 金币u16(F24+1)*100无符号加；物品袋<20且敌role80清取首件不清源；满袋不阻金币 | 1,2 | covered | tests/unit/combat/test_battle_items.gd::test_first_empty_slot_only_and_no_random_consumption<br>tests/unit/combat/test_battle_items.gd::test_full_original_twenty_slots_does_not_write_extension_slot<br>tests/unit/combat/test_battle_items.gd::test_invalid_id_is_rejected_without_mutation<br>tests/unit/combat/test_loot_flow.gd::test_full_capture_quota_still_consumes_pool_random_and_keeps_gold<br>tests/unit/combat/test_loot_rules.gd::test_cash_word_increment_and_unsigned_money_wrap |  |
+| ACC-M10-RESULT-C25 | 金币u16(F24+1)*100无符号加；物品袋<20且敌role80清取首件不清源；满袋不阻金币 | 1,2 | covered | tests/unit/combat/test_battle_items.gd::test_first_empty_slot_only_and_no_random_consumption<br>tests/unit/combat/test_battle_items.gd::test_full_original_twenty_slots_does_not_write_extension_slot<br>tests/unit/combat/test_battle_items.gd::test_invalid_id_is_rejected_without_mutation<br>tests/unit/combat/test_loot_flow.gd::test_classic_prize_combines_gold_and_item_only_after_successful_transfer<br>tests/unit/combat/test_loot_flow.gd::test_full_capture_quota_still_consumes_pool_random_and_keeps_gold<br>tests/unit/combat/test_loot_rules.gd::test_cash_word_increment_and_unsigned_money_wrap |  |
 | ACC-M10-RESULT-C26 | 货物：已有货s16数量*E/T、余数丢弃；无货先R2再商船类别、R10稀有R7+26/普通R6+10、/4再/5 | 2,4 | covered | tests/unit/combat/test_loot_rules.gd::test_goods_split_discards_remainder_and_uses_signed_quantity<br>tests/unit/combat/test_result_seams.gd::test_generated_rare_goods_pool_draw_order_and_dos_supply_width<br>tests/unit/combat/test_result_seams.gd::test_generation_gate_r2_precedes_merchant_class_and_common_branch |  |
 | ACC-M10-RESULT-C27 | 补给DOS宽度：free=u16(容量-弹-货份)，u16(系数*free)//100，非完整乘积 | 2 | covered | tests/unit/combat/test_loot_rules.gd::test_dos_low_product_precedes_supply_division<br>tests/unit/combat/test_result_seams.gd::test_generated_rare_goods_pool_draw_order_and_dos_supply_width<br>tests/unit/combat/test_result_seams.gd::test_supply_product_and_pool_accumulation_wrap_unsigned_word |  |
 | ACC-M10-RESULT-C28 | 货池累加按u16回绕 | 2 | covered | tests/unit/combat/test_result_seams.gd::test_supply_product_and_pool_accumulation_wrap_unsigned_word |  |
@@ -1213,6 +1213,7 @@
 - `tests/flows/app/test_game_session.gd`
 - `tests/flows/app/test_new_game_flow.gd`
 - `tests/flows/app/test_options_flow.gd`
+- `tests/flows/app/test_rc47_b2_defeat.gd`
 - `tests/flows/app/test_services.gd`
 - `tests/flows/app/test_title_flow.gd`
 - `tests/game/test_ending_cutscene.gd`
@@ -1386,6 +1387,7 @@
 - `tests/game/test_hd2d_character_presentation.gd`
 - `tests/game/test_hd2d_character_walk.gd`
 - `tests/game/test_hd2d_city_africa_sea.gd`
+- `tests/game/test_hd2d_city_airwalls.gd`
 - `tests/game/test_hd2d_city_americas.gd`
 - `tests/game/test_hd2d_city_background.gd`
 - `tests/game/test_hd2d_city_camera_zoom.gd`
@@ -1403,6 +1405,7 @@
 - `tests/game/test_hd2d_city_gate_frames.gd`
 - `tests/game/test_hd2d_city_ghost.gd`
 - `tests/game/test_hd2d_city_grazing.gd`
+- `tests/game/test_hd2d_city_ground_apron.gd`
 - `tests/game/test_hd2d_city_harbor.gd`
 - `tests/game/test_hd2d_city_house_even_fit.gd`
 - `tests/game/test_hd2d_city_house_height.gd`
@@ -1440,6 +1443,7 @@
 - `tests/game/test_hd2d_city_wayfinding.gd`
 - `tests/game/test_hd2d_duel_backdrop.gd`
 - `tests/game/test_hd2d_duel_cast.gd`
+- `tests/game/test_hd2d_hero_map_outline.gd`
 - `tests/game/test_hd2d_indexed_sprite.gd`
 - `tests/game/test_hd2d_local_light.gd`
 - `tests/game/test_hd2d_overlay_cover.gd`
@@ -1450,6 +1454,7 @@
 - `tests/game/test_hd2d_sea_demo_port.gd`
 - `tests/game/test_hd2d_sea_fleet_tween.gd`
 - `tests/game/test_hd2d_sea_idle_and_pick.gd`
+- `tests/game/test_hd2d_sea_india_ground.gd`
 - `tests/game/test_hd2d_sea_npc_berth.gd`
 - `tests/game/test_hd2d_sea_port_labels.gd`
 - `tests/game/test_hd2d_sea_rc098_diagonal.gd`
@@ -1482,15 +1487,18 @@
 - `tests/game/test_m4c_combat_queries.gd`
 - `tests/game/test_main.gd`
 - `tests/game/test_move_body.gd`
+- `tests/game/test_ocean_fx.gd`
 - `tests/game/test_portrait_entity_lookup.gd`
 - `tests/game/test_portrait_ids.gd`
 - `tests/game/test_r6_engineering.gd`
 - `tests/game/test_rc077_battle_exit_layout.gd`
+- `tests/game/test_rc363_enemy_card_after_sink.gd`
 - `tests/game/test_rc370_declared_frames.gd`
 - `tests/game/test_rc459_grazing_threads.gd`
 - `tests/game/test_rc466_city_cache_threads.gd`
 - `tests/game/test_rc485_worker_thread_safety.gd`
 - `tests/game/test_scene_crossfade.gd`
+- `tests/game/test_sea_readings.gd`
 - `tests/game/test_story_director.gd`
 - `tests/game/test_story_format2.gd`
 - `tests/game/test_story_gallery.gd`

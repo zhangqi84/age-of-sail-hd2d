@@ -9,7 +9,7 @@ extends RefCounted
 
 ## 指令列直接打开的根层菜单。
 const ROOTS: Array[StringName] = [
-	&"fleet.information", &"sea.menu27", &"sea.menu28", &"sea.29", &"sea.46"
+	&"fleet.information", &"sea.menu27", &"sea.fleet", &"sea.menu28", &"sea.29", &"sea.46"
 ]
 ## 已配好纸面的下一层面板（贴在根层面板右侧）；其余下一层菜单仍是原样式，放在根层面板的位置。
 const LEAVES: Array[StringName] = [&"voyage.auto_port"]
@@ -49,6 +49,17 @@ static func wants(ui: GameUi) -> bool:
 ## 海上根层菜单正开着（作答时拍快照留在原位用）。
 static func root_open(ui: GameUi) -> bool:
 	return wants(ui) and ui.menu_id in ROOTS and ui._kind == &"menu" and ui._panel.visible
+
+
+## 海上根层菜单正处于可按左键退回主命令列的普通列表态（排除整屏、确认卡与必选菜单）。
+static func is_root_menu(ui: GameUi) -> bool:
+	return (
+		is_instance_valid(ui)
+		and ui.active
+		and ui._cancel
+		and not CityMenu.screen_open(ui)
+		and root_open(ui)
+	)
 
 
 ## 换纸面；切图不全时不动（沿用原样式）。own 为菜单自己的标题。

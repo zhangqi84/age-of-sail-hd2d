@@ -25,7 +25,7 @@ static func attempt(
 			return false
 		# A2 第 13、14 帧（用户 11-11 选 B）：HD 皮肤改用单挑卡，作答与取随机照旧。
 		var foe: Person = session.state.person(target.captain_id)
-		var card: DuelChallengeCard = DuelChallengeCard.offer(hero, foe)
+		var card: DuelChallengeCard = DuelChallengeCard.offer(hero, foe, unit.crew, target.crew)
 		if not await session.confirm_ref(CombatText.message(770), card):
 			return false
 		if not DuelRules.player_gate(hero, unit.crew, target.crew, session.ctx.rng.main):

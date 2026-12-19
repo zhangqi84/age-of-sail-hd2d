@@ -37,10 +37,10 @@ const ROW_GAP: float = 6.0
 const LAND_BOTTOM: float = 22.0
 const TABLE_GAP: float = 14.0
 ## 竖排当前项左侧小三角（同海上被袭三选，帧 12）。
-const CARET_SIZE: Vector2 = Vector2(16, 22)
+const CARET_SIZE: Vector2 = Vector2(18, 24)
 const CARET_INSET: float = 12.0
-const CARET_FILL: Color = Color8(238, 189, 72)
-const CARET_EDGE: Color = Color8(188, 141, 51)
+const CARET_FILL: Color = Color("ffdf5d")
+const CARET_EDGE: Color = Color("6e3f12")
 const TAG_SECONDS: float = 2.4
 ## 指令在 world.landing.command 里的变体名 → 图标键。
 const ICONS: Dictionary[StringName, String] = {

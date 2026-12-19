@@ -93,12 +93,16 @@ static func run(session: BattleSession) -> void:
 	if session.services.economy == null:
 		session.warn_once(&"combat.loot_economy_unwired")
 		return
+	var prize: TextRef = null
 	if (side.units[0].role & 0x80) == 0 and not fleet.item_ids.is_empty():
 		var item: int = fleet.item_ids[0]
 		if item >= 0 and session.services.economy.add_battle_item(item):
 			session.ctx.events.emit(&"combat.loot", {"item_id": item, "money": 0})
-			if not await session.message(CombatText.message(561, [item])):
+			if not session.owns():
 				return
+			var definition: ItemDef = session.ctx.data.item(item)
+			if definition != null and not definition.name_text_id.is_empty():
+				prize = definition.name
 	var money: int = LootRules.gold(fleet.money_hundreds)
 	session.services.economy.add_money(money, &"combat.loot")
 	session.ctx.events.emit(&"combat.loot", {"item_id": -1, "money": money})
@@ -109,8 +113,15 @@ static func run(session: BattleSession) -> void:
 	)
 	if not session.owns():
 		return
-	if not desk and not await session.message(CombatText.message(560, [money])):
-		return
+	# RCW-0283：道具与金币合报一次，未入袋或缺名时只报金币。无道具沿用 560 消息契约。
+	if not desk:
+		var reward: TextRef = (
+			CombatText.message(560, [money])
+			if prize == null
+			else TextRef.ui("combat.loot.reward", [money, prize])
+		)
+		if not await session.message(reward):
+			return
 	if selected.is_empty():
 		return
 	if session.services.fleet == null:
@@ -121,8 +132,13 @@ static func run(session: BattleSession) -> void:
 		return
 	session.battle.spoils = true
 	if desk:
-		await LootDeskFlow.run(session, money, selected, pool)
+		await LootDeskFlow.run(session, money, selected, pool, prize)
 		return
 	await CaptureFlow.run(session, selected)
+	for note: TextRef in session.capture_notes:
+		if not session.owns():
+			return
+		session.battle.log.append(note)
+		session.ctx.events.emit(&"combat.log", {"text": note})
 	if session.owns() and IntOps.u16(pool.total()) != 0:
 		await BattleCargoFlow.run(session, pool)

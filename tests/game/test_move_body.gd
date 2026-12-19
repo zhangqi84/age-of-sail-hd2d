@@ -172,3 +172,32 @@ func test_follower_reaches_goal_and_retargets() -> void:
 	assert_false(follower.active(), "走到终点")
 	assert_eq(body.cell(), Vector2i(0, 3))
 	assert_false(body.moving(), "到点停下")
+
+
+## 反馈第 2 批（DEC-CITY-RUN-18X）：斜向贴墙跑时切向保持接近满速滑行（不再被墙面法向分量吃掉速度）；
+## 垂直顶墙仍正常停步、不穿墙。
+func test_diagonal_wall_slide_keeps_full_tangential_speed() -> void:
+	var walls: Dictionary = {}
+	for x: int in range(-20, 60):
+		walls[Vector2i(x, 0)] = true
+	var solid: Callable = _solid(walls)
+	var body: MoveBody = MoveBody.new()
+	body.max_speed = Hd2dCityWalker.RUN_SPEED
+	body.accel_time = 0.0
+	body.place(Vector2i(2, 1), Vector2i(30, int(body.radius * 60.0) + 1))
+	var start_x: float = body.position.x
+	var wish: Vector2 = Vector2(1.0, -1.0).normalized()
+	for frame: int in 60:
+		body.step(FRAME, wish, solid)
+	assert_gte(body.position.y, 1.0 + body.radius - 0.001, "不穿墙")
+	assert_gt(body.position.x - start_x, body.max_speed * 0.95, "斜向贴墙 1 秒沿墙推进应接近满速（不因法向碰撞被拖慢）")
+	assert_almost_eq(body.velocity.x, body.max_speed, 0.05, "切向速度保持满速")
+	assert_almost_eq(body.velocity.y, 0.0, 0.001, "法向不滞留")
+	# 垂直顶墙：仍正常停住不滑跑。
+	var head_on: MoveBody = MoveBody.new()
+	head_on.max_speed = Hd2dCityWalker.RUN_SPEED
+	head_on.accel_time = 0.0
+	head_on.place(Vector2i(2, 1), Vector2i(30, int(body.radius * 60.0) + 1))
+	for frame: int in 10:
+		head_on.step(FRAME, Vector2.UP, solid)
+	assert_almost_eq(head_on.velocity.length(), 0.0, 0.001, "垂直正顶墙仍停步")

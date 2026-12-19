@@ -161,7 +161,7 @@ static func _label(parent: Control, text: String, size: int, at: Vector2, k: flo
 	return label
 
 
-## 面板底边一行说明：“左键 确认　右键 返回”（取代深色确认／返回钮）。
+## 纸面底栏随设备显示当前可用的操作。
 static func footer(ui: GameUi, k: float) -> void:
 	var line: Label = ui._menu_column.get_node_or_null(^"HdSaveFooter") as Label
 	if line == null:
@@ -171,14 +171,6 @@ static func footer(ui: GameUi, k: float) -> void:
 		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ui._menu_column.add_child(line)
 	ui._menu_column.move_child(line, ui._menu_column.get_child_count() - 1)
-	line.text = (
-		"%s %s　%s %s"
-		% [
-			ui.label(TextRef.ui("hud.hint.left_click")),
-			ui.label(TextRef.ui("hud.hint.confirm")),
-			ui.label(TextRef.ui("preferences.hint.right_click")),
-			ui.label(TextRef.ui("common.back")),
-		]
-	)
+	HdKeyHints.paper_footer(ui, line, ui.label(TextRef.ui("hud.hint.confirm")), false, "↑↓")
 	ParchmentSkin.text(line, ParchmentSkin.MUTED, TextFit.font_size(20, k))
 	line.show()

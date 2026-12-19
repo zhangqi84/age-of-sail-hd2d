@@ -15,6 +15,8 @@ func _init() -> void:
 	_steps[8] = _version_nine
 	_steps[9] = _version_ten
 	_steps[10] = _version_eleven
+	_steps[11] = _version_twelve
+	_steps[12] = _version_thirteen
 
 
 static func _version_two(document: Dictionary) -> Dictionary:
@@ -106,4 +108,18 @@ static func _version_eleven(document: Dictionary) -> Dictionary:
 	document["settings_version"] = 11
 	document["city_guide_seen"] = false
 	document["city_default_run"] = false
+	return document
+
+
+## 用户 2026-12-15 反馈第 2 批（1-A）：港内默认开启跑步（按住 Shift／RT 慢走）；旧配置升级同步开启。
+static func _version_twelve(document: Dictionary) -> Dictionary:
+	document["settings_version"] = 12
+	document["city_default_run"] = true
+	return document
+
+
+## #1904：旧配置与新装都沿用经典八向，只在玩家主动切换后启用渐进转舵。
+static func _version_thirteen(document: Dictionary) -> Dictionary:
+	document["settings_version"] = 13
+	document["sea_steering"] = false
 	return document

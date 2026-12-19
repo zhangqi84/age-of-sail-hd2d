@@ -235,7 +235,7 @@ func test_sea_command_opens_menu28_without_extra_step() -> void:
 	assert_eq((ctx.ui._interaction as ScriptedInteraction).remaining(), 0)
 
 
-## #326：海上指令organization打开MENU27（同港内菜单，25F6C无港号分支），关闭后不追加SEA_STEP。
+## #326 + DEC-FLEET-MENU-SPLIT：海上 organization 打开精简 MENU27（船长/人事两项），关闭后不追加 SEA_STEP。
 func test_sea_organization_opens_menu27_without_extra_step() -> void:
 	var state: GameState = sea_state()
 	var ctx: FlowContext = context(
@@ -254,4 +254,70 @@ func test_sea_organization_opens_menu27_without_extra_step() -> void:
 	assert_eq(world.ticks, [start, start + 1])
 	var input: ScriptedInteraction = ctx.ui._interaction
 	assert_eq(input.remaining(), 0)
-	assert_eq(input.menus[0].options.size(), 6)
+	assert_eq(input.menus[0].options.size(), 2)
+
+
+## DEC-FLEET-MENU-SPLIT：海上 fleet 打开独立舰队五项子菜单，关闭后不追加 SEA_STEP。
+func test_sea_fleet_opens_fleet_menu_without_extra_step() -> void:
+	var state: GameState = sea_state()
+	var ctx: FlowContext = context(
+		state,
+		[
+			{"expect": "sea_input", "action": "fleet"},
+			{"expect": "sea.fleet", "cancelled": true},
+			{"expect": "sea_input", "action": "stop"},
+			{"expect": "sea_input", "action": "stop"}
+		]
+	)
+	var world: QuietWorld = QuietWorld.new()
+	ctx.services.world = world
+	var start: int = state.calendar.tick
+	await ctx.services.voyage.run_voyage(ctx, -1)
+	assert_eq(world.ticks, [start, start + 1])
+	var input: ScriptedInteraction = ctx.ui._interaction
+	assert_eq(input.remaining(), 0)
+	assert_eq(input.menus[0].options.size(), 5)
+
+
+func test_scout_reports_square_range_and_night_independently_at_boundaries() -> void:
+	for tick: int in [14, 15, 59, 60]:
+		for offset: Vector2i in [Vector2i(-2, 2), Vector2i(3, 0), Vector2i(0, -3)]:
+			var state: GameState = sea_state(offset, tick)
+			var ctx: FlowContext = context(state, [])
+			var target: Fleet = enemy(state)
+			var seed: int = ctx.rng.main.seed_state
+			var panel: InfoPanelSpec = SeaScoutFlow.panel(ctx, target)
+			var near: bool = offset == Vector2i(-2, 2)
+			var night: bool = tick in [14, 60]
+			var seen: Dictionary[StringName, TextRef] = {}
+			for field: Dictionary in panel.fields:
+				seen[field["key"]] = field["value"]
+			var radius: TextRef = seen[&"range"]
+			assert_eq(
+				radius.id, &"ui:sea.attack.in_range" if near else &"ui:sea.attack.out_of_range"
+			)
+			assert_eq(radius.args, [2])
+			assert_eq(seen.has(&"night"), night)
+			if night:
+				assert_eq(seen[&"night"].id, &"ui:sea.attack.night")
+			assert_eq(SeaAttackRules.candidates(state).has(target), near)
+			var blocked: StringName = SeaQuickFlow.blocked(
+				state, target.uid, SeaQuickFlow.Kind.ATTACK
+			)
+			assert_eq(blocked, &"night" if night else (&"" if near else &"far"))
+			assert_eq(state.calendar.tick, tick)
+			assert_eq(ctx.rng.main.seed_state, seed)
+
+
+func test_scout_keeps_docked_restriction_even_inside_range() -> void:
+	var state: GameState = sea_state(Vector2i(1, 1), 15)
+	var target: Fleet = enemy(state)
+	target.status_condition_4 = true
+	var panel: InfoPanelSpec = SeaScoutFlow.panel(context(state, []), target)
+	var labels: Array[StringName] = []
+	for field: Dictionary in panel.fields:
+		var value: TextRef = field["value"]
+		labels.append(value.id)
+	assert_has(labels, &"ui:sea.attack.in_range")
+	assert_has(labels, &"ui:sea.quick.docked")
+	assert_false(SeaAttackRules.candidates(state).has(target))

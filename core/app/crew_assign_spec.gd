@@ -56,6 +56,21 @@ static func ratio_of(value: int) -> Array[int]:
 	return [IntOps.div_trunc(code, 2), 1 if code % 2 == 1 else -1]
 
 
+## 比例滑条直接设值作答：row 为岗位行（0..2），percent 为 0..100，与总人数（≥0）和单步箭头（-2..-7）互斥。
+static func ratio_set_answer(row: int, percent: int) -> int:
+	return -1000 - row * 1000 - clampi(percent, 0, 100)
+
+
+## 解出比例滑条直接设值：返回 [row, percent]；不是直接设值返回空数组。
+static func ratio_set_of(value: int) -> Array[int]:
+	for row: int in ROWS:
+		var high: int = -1000 - row * 1000
+		var low: int = high - 100
+		if value >= low and value <= high:
+			return [row, high - value]
+	return []
+
+
 ## 总人数为 total 时三个岗位的人数（驾驶、瞭望取整，甲板拿余数）。
 func counts(total: int) -> Array[int]:
 	return CrewRules.split(total, ratios[0], ratios[1])

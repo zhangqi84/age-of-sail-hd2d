@@ -292,17 +292,7 @@ func confirm(question: TextRef) -> Choice:
 
 func input_number(prompt: TextRef, minimum: int, maximum: int) -> Choice:
 	_begin(&"number", label(prompt), true)
-	_number = SpinBox.new()
-	_number.min_value = minimum
-	_number.max_value = maximum
-	_number.get_line_edit().text_submitted.connect(
-		func(_value: String) -> void:
-			# 提交会同步打开下一菜单；先吃掉当前Enter，避免穿透成第二次回答。
-			get_viewport().set_input_as_handled()
-			_accept_edit()
-	)
-	_number.value = HdNumberInput.take_initial(minimum, maximum)
-	UiScale.touch_minimum(_number)
+	_number = HdNumberInput.field(self, minimum, maximum)
 	_list.add_child(_number)
 	var art: ArtResolver = HdNumberInput.art_for(facility_view)
 	var scale: float = HdNumberInput.scale_for(facility_view)
@@ -312,10 +302,11 @@ func input_number(prompt: TextRef, minimum: int, maximum: int) -> Choice:
 		HdNumberInput.plain_steps(self)
 	NumberCap.attach(_list, _number, label, _layout)
 	var accept: Button = _button(label(TextRef.ui("common.confirm")), 0, true, _accept_edit)
+	HdEditableNumber.bind_submit(_number, null, HdNumberInput.preview.bind(_number), [accept])
 	_finish_build()
 	if art != null:
 		HdNumberInput.pair(_list, accept, _facility_back, scale)
-	NameText.focus(_number.get_line_edit())
+	NameText.focus(_number.get_line_edit(), true)
 	return await answered
 
 
@@ -415,6 +406,8 @@ func _filter_name(value: String) -> void:
 
 func _accept_edit() -> void:
 	if _kind == &"number" and _number != null:
+		if HdEditableNumber.consume_or_commit(_number, null, HdNumberInput.preview.bind(_number)):
+			return
 		_number.apply()
 		submit(Choice.answer(int(clampf(_number.value, _number.min_value, _number.max_value))))
 	elif _kind == &"name" and _edit != null:
@@ -507,8 +500,7 @@ func _input(event: InputEvent) -> void:
 	if _text_input_open:
 		# 软键盘覆盖层持有焦点；界面快捷键不得截走输入。
 		return
-	# #137设备走查：数字输入保留原步长/上下限，手柄左右执行与触屏±相同的调整；APP-8 大步进见 NumberPadInput。
-	if active and _kind == &"number" and _number != null and NumberPadInput.handle(event, _number):
+	if active and _kind == &"number" and NumberPadInput.handle_card(self, event):
 		get_viewport().set_input_as_handled()
 	# ACC-M13-INPUT-C04：表格与存档列表的上下移动先于引擎焦点导航，越过页首/页末时翻页跟随焦点。
 	if (
@@ -549,9 +541,7 @@ func _mapped_menu_key(event: InputEvent) -> bool:
 	if (
 		not active
 		or _kind not in [&"menu", &"confirm", &"pick"]
-		or event is InputEventMouse
-		or event is InputEventScreenTouch
-		or event is InputEventScreenDrag
+		or NameText.skip_menu_key(get_viewport(), event)
 	):
 		return false
 	for action: StringName in GameInputActions.MENU_KEYS:
@@ -578,6 +568,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if screen.visible and screen.handle_input(event):
 			get_viewport().set_input_as_handled()
 			return
+	if NumberPadInput.protect_zero(self, event):
+		get_viewport().set_input_as_handled()
+		return
 	if is_instance_valid(_table_panel) and _table_panel.handle_event(event):
 		get_viewport().set_input_as_handled()
 		return

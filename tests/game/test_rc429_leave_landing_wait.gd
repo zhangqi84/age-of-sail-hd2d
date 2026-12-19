@@ -162,8 +162,11 @@ func _waiting_at_village(near_port: int = -1) -> GameMain:
 	await _at_sea(main)
 	var hud: GameHud = main.presentation.hud
 	await RealInput.press(self, hud.sea_menu.button)
-	assert_true(await _until(func() -> bool: return hud.command_buttons[3].is_visible_in_tree()))
-	await RealInput.press(self, hud.command_buttons[3])
+	var sail_index: int = GameHud.ACTIONS.find(&"menu")
+	assert_true(
+		await _until(func() -> bool: return hud.command_buttons[sail_index].is_visible_in_tree())
+	)
+	await RealInput.press(self, hud.command_buttons[sail_index])
 	assert_true(
 		await _until(func() -> bool: return main.ui.active and main.ui.menu_id in SEA_MENUS),
 		"航海子菜单"
@@ -201,8 +204,9 @@ func _assert_left(main: GameMain, way: String) -> void:
 	assert_true(options[0].enabled, "%s：委任可用" % way)
 	assert_true(options[2].enabled, "%s：靠港可用" % way)
 	await RealInput.press(self, hud.sea_menu.button)
-	if await _until(func() -> bool: return hud.command_buttons[3].is_visible_in_tree()):
-		await RealInput.press(self, hud.command_buttons[3])
+	var sail_index: int = GameHud.ACTIONS.find(&"menu")
+	if await _until(func() -> bool: return hud.command_buttons[sail_index].is_visible_in_tree()):
+		await RealInput.press(self, hud.command_buttons[sail_index])
 		if await _until(func() -> bool: return main.ui.active and main.ui.menu_id in SEA_MENUS):
 			var shown: Dictionary = {}
 			for button: Button in main.ui._buttons:

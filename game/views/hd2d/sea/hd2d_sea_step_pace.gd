@@ -70,7 +70,19 @@ func cut(shown: Vector3, goal: Vector3) -> void:
 ## 与单轴进位走，每 tick 位移在横、竖、斜之间换；船头跟实际位移（RC-098）就逐 tick 左右摆 20°–45°，船首浪跟着闪。
 ## 平均后的折线把阶梯拉直，船头稳定；直航不受影响，只落后规则位置约 1.5 tick 的位移，停下后几 tick 内追上。
 ## 相距超过 snap 米（出港、读档）时清空重来。
-func goal_for(flagship: Vector3, snap: float = INF) -> Vector3:
+func goal_for(flagship: Vector3, snap: float = INF, direct: bool = false) -> Vector3:
+	# 手动圆弧已有连续航向，再做四拍位置平均会把船拖在弯外，停船后仍在滑行。
+	if direct:
+		catch_up = false  # 截断时只收敛偏移，不再延长第一段转弯。
+		if _rule == Vector3.INF or _rule.distance_to(flagship) > snap:
+			offset = Vector3.ZERO
+		else:
+			offset = shown_for(_rule) - _rule
+			offset = offset.move_toward(Vector3.ZERO, _rule.distance_to(flagship) * 0.2)
+		_trail.clear()
+		_trail.append(flagship)
+		_rule = flagship
+		return flagship + offset
 	if not flagship.is_equal_approx(_rule):
 		offset = offset * OFFSET_KEEP if _rule != Vector3.INF else Vector3.ZERO
 		if offset.length() < 1e-3:
@@ -110,6 +122,11 @@ func finished(at: Vector3, now_usec: int) -> void:
 	_ended_at = at
 	_ended_usec = now_usec
 	_end_speed = _segment_speed
+
+
+## 从漂航中切入转弯，保持现有步频。持续按住时由下一拍切换到手动步频。
+func begin_input(seconds: float, now_usec: int, free: bool) -> void:
+	begin_tick(period(seconds) if free and catch_up else seconds, now_usec)
 
 
 ## 交出一 tick 的命令：记下这一 tick 的画面周期 seconds（无输入步为 step + idle，其余为 step）。
@@ -176,6 +193,13 @@ func ease_wake(delta: float, moving: bool) -> bool:
 	var changed: bool = eased != wake
 	wake = eased
 	return changed
+
+
+## 菜单或阻断暂停计时：清掉上一段结束与本拍起点，收起后重新计时、不追补停顿。
+func pause_gap() -> void:
+	_ended_usec = -1
+	_tick_usec = -1
+	_waited = 0.0
 
 
 func reset() -> void:

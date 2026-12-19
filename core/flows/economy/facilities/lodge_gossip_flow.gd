@@ -18,11 +18,12 @@ static func run(ctx: FlowContext, port_id: int) -> FlowResult:
 		# 现代补一句提示并等确认再回去。项照旧不灰显，不取随机。
 		await ctx.ui.show_text(TextRef.ui("lodge.nobody"))
 		return d.result()
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while d.valid():
 		var spec: PickListSpec = roster(ctx, port_id)
 		if spec.options.is_empty():
 			return d.result()
-		var choice: Choice = await ctx.ui.choose(spec)
+		var choice: Choice = await cursor.choose(ctx, spec)
 		if not d.valid():
 			choice.cancelled = true
 		if choice.cancelled:
@@ -110,6 +111,7 @@ static func candidates(ctx: FlowContext, port_id: int) -> Array[int]:
 
 
 static func person_menu(d: FacilityDialog, person_id: int, port_id: int) -> void:
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while d.valid():
 		var options: Array[MenuOption] = [
 			MenuOption.make(0, TextRef.ui("lodge.meet")),
@@ -117,7 +119,7 @@ static func person_menu(d: FacilityDialog, person_id: int, port_id: int) -> void
 		]
 		var menu: MenuSpec = MenuSpec.make(&"lodge.person.action", options)
 		menu.context["person_id"] = person_id
-		var action: Choice = await d.ctx.ui.choose(menu)
+		var action: Choice = await cursor.choose(d.ctx, menu)
 		if not d.valid() or action.cancelled:
 			return
 		if await person_action(d, person_id, port_id, action.value):

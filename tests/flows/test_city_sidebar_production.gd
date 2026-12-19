@@ -25,6 +25,8 @@ func test_port_parent_binds_original_menu27_28_options_and_cancel_costs_zero() -
 		[
 			{"expect": "city_input", "action": "side_menu", "choose": 1},
 			{"expect": "city.sidebar.menu27", "cancelled": true},
+			{"expect": "city_input", "action": "side_menu", "choose": 8},
+			{"expect": "city.sidebar.fleet", "cancelled": true},
 			{"expect": "city_input", "action": "side_menu", "choose": 2},
 			{"expect": "city.sidebar.menu28", "cancelled": true},
 			{"expect": "city_input", "action": "side_menu", "choose": 3},
@@ -37,7 +39,7 @@ func test_port_parent_binds_original_menu27_28_options_and_cancel_costs_zero() -
 	await PortFlow.run(session)
 	var input: WalkInput = session.interaction
 	assert_eq(input.remaining(), 0)
-	assert_eq(input.menus.size(), 3)
+	assert_eq(input.menus.size(), 4)
 	assert_eq(session.ctx.state.calendar.tick, tick)
 	assert_eq(session.ctx.rng.main.seed_state, seed)
 
@@ -74,14 +76,14 @@ func test_port_options_first_four_and_nested_save_load_open() -> void:
 	assert_false(session.save_store.load("slot_01").error == OK)
 
 
-## #291/#317：MENU27编组入口与MENU28港内掩码。
+## #291/#317 + DEC-FLEET-MENU-SPLIT：舰队菜单编组入口与MENU28港内掩码。
 func test_menu27_crew_entry_and_menu28_port_masks() -> void:
 	var session: GameSession = session_for(
 		[
-			{"expect": "city_input", "action": "side_menu", "choose": 1},
-			{"expect": "city.sidebar.menu27", "choose": 2},
+			{"expect": "city_input", "action": "side_menu", "choose": 8},
+			{"expect": "city.sidebar.fleet", "choose": FleetMenuFlow.CREW},
 			{"expect": "fleet.crew.ship", "cancelled": true},
-			{"expect": "city.sidebar.menu27", "cancelled": true},
+			{"expect": "city.sidebar.fleet", "cancelled": true},
 			{"expect": "city_input", "action": "side_menu", "choose": 2},
 			{"expect": "city.sidebar.menu28", "cancelled": true},
 			{"expect": "city_input", "stop_walk": true}
@@ -93,17 +95,17 @@ func test_menu27_crew_entry_and_menu28_port_masks() -> void:
 	assert_eq(input.menus.size(), 4)
 	if input.menus.size() != 4:
 		return
-	assert_true(input.menus[0].options[2].enabled)
-	# #317 中文26051..26079：港内禁0..2；有活动船开3、4，有伙伴开5。
+	assert_true(input.menus[0].options[FleetMenuFlow.CREW].enabled)
+	# #317 中文26051..26079 + DEC-FLEET-MENU-SPLIT：港内禁0..2，队形已迁至舰队；只剩 4（粮食）、5（酬金）。
 	var state: GameState = session.ctx.state
 	var ships: bool = not SupplyRules.active(state).is_empty()
 	var mates: bool = not RosterRules.members(state).is_empty()
 	var enabled: Array[bool] = []
 	for option: MenuOption in input.menus[3].options:
 		enabled.append(option.enabled)
-	# A2②：港内永远灰的 0..2 不列出，只剩 3..5（选项值不变）。
-	assert_eq(enabled, [ships, ships, mates] as Array[bool])
-	assert_eq(input.menus[3].options[0].value, 3)
+	assert_eq(enabled, [ships, mates] as Array[bool])
+	assert_eq(input.menus[3].options[0].value, 4)
+	assert_eq(input.menus[3].options[1].value, 5)
 	assert_true(ships)
 
 
@@ -148,7 +150,7 @@ func test_information_side_entry_opens_info_menu_without_clock_or_random() -> vo
 		assert_ne(code, &"city.information_closed")
 
 
-## #291：仅核本测试路径；未接子项继续记为blocked，不代表整项覆盖。
+## #291 + DEC-FLEET-MENU-SPLIT：人事（船长/人事变更）与舰队（水手比例）各开既有流程，取消零状态写入。
 func test_menu27_original_captain_post_and_ratio_positions_open_existing_flows() -> void:
 	var session: GameSession = session_for(
 		[
@@ -157,11 +159,13 @@ func test_menu27_original_captain_post_and_ratio_positions_open_existing_flows()
 			{"expect": "fleet.captain.ship", "cancelled": true},
 			{"expect": "city.sidebar.menu27", "choose": 1},
 			{"expect": "fleet.post", "cancelled": true},
-			{"expect": "city.sidebar.menu27", "choose": 3},
+			{"expect": "city.sidebar.menu27", "cancelled": true},
+			{"expect": "city_input", "action": "side_menu", "choose": 8},
+			{"expect": "city.sidebar.fleet", "choose": FleetMenuFlow.RATIO},
 			{"expect": "city.sidebar.crew_ratio.ship", "choose": 2000},
 			{"expect": "fleet.crew.ratio", "cancelled": true},
 			{"expect": "city.sidebar.crew_ratio.ship", "cancelled": true},
-			{"expect": "city.sidebar.menu27", "cancelled": true},
+			{"expect": "city.sidebar.fleet", "cancelled": true},
 			{"expect": "city_input", "stop_walk": true}
 		]
 	)
@@ -179,6 +183,7 @@ func test_menu27_original_captain_post_and_ratio_positions_open_existing_flows()
 	assert_true(identifiers.has(&"fleet.captain.ship"))
 	assert_true(identifiers.has(&"fleet.post"))
 	assert_true(identifiers.has(&"fleet.crew.ratio"))
+	assert_eq(input.menus[0].options.size(), 2, "人事只保留船长变更与人事变更")
 	assert_eq(session.ctx.state.to_dict(), before, "三种子入口取消无状态写入")
 
 

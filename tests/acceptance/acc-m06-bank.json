@@ -45,7 +45,7 @@
       ],
       "expect_source": "oracle:tests/oracles/economy/bank.json",
       "id": "ACC-M06-BANK-C04",
-      "notes": "合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
+      "notes": "UX-013 清欠后仅显示 120，部分还款仍显示 120、117，规则层保留原始消息。合成夹具与已核合同向量；函数映射不等于全族、全边界或真实设备已验收。",
       "source": "dk2-rebuild/exports/economy-facilities/dos-v1/economy/contracts.json#MOD06:DOS-EN:FACILITY:08:COMMAND:03",
       "status": "covered",
       "title": "还款：B≥0拒(118)；上限min(cash,-B)；清零写H=0,L=0，余债提示117"

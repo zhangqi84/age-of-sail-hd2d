@@ -9,8 +9,9 @@ static func run(ctx: FlowContext, port_id: int) -> FlowResult:
 	var options: Array[MenuOption] = []
 	for index: int in 4:
 		options.append(MenuOption.make(index, TextRef.ui("shipyard.remodel", [index])))
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while true:
-		var choice: Choice = await ctx.ui.choose(MenuSpec.make(&"shipyard.remodel", options))
+		var choice: Choice = await cursor.choose(ctx, MenuSpec.make(&"shipyard.remodel", options))
 		if choice.cancelled:
 			return FlowResult.make(FlowResult.Kind.CANCELLED)
 		match choice.value:
@@ -24,8 +25,11 @@ static func run(ctx: FlowContext, port_id: int) -> FlowResult:
 
 
 static func _simple(ctx: FlowContext, action: int) -> void:
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while true:
-		var choice: Choice = await ShipyardUi.pick_ship(ctx, &"shipyard.remodel.ship")
+		var choice: Choice = await ShipyardUi.pick_ship(
+			ctx, &"shipyard.remodel.ship", -1, {}, -1, cursor
+		)
 		if choice.cancelled:
 			return
 		if action == 2:
@@ -48,8 +52,11 @@ static func _guns(ctx: FlowContext, port_id: int) -> void:
 	var prices: Dictionary[int, int] = {}
 	for kind: int in count:
 		prices[kind + 1] = ShipyardRules.GUN_PRICES[kind]
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while true:
-		var choice: Choice = await ShipyardUi.pick_ship(ctx, &"shipyard.remodel.ship")
+		var choice: Choice = await ShipyardUi.pick_ship(
+			ctx, &"shipyard.remodel.ship", -1, {}, -1, cursor
+		)
 		if choice.cancelled:
 			return
 		var ship: Ship = ctx.state.ship(choice.value)
@@ -72,8 +79,11 @@ static func _figurehead(ctx: FlowContext, port_id: int) -> void:
 		if kind <= InformationText.FIGUREHEAD_NAMES.size():
 			label = InformationText.main(InformationText.FIGUREHEAD_NAMES[kind - 1])
 		options.append(MenuOption.make(kind, label))
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while true:
-		var choice: Choice = await ShipyardUi.pick_ship(ctx, &"shipyard.remodel.ship")
+		var choice: Choice = await ShipyardUi.pick_ship(
+			ctx, &"shipyard.remodel.ship", -1, {}, -1, cursor
+		)
 		if choice.cancelled:
 			return
 		await _figurehead_types(ctx, choice.value, options, count)
@@ -84,10 +94,11 @@ static func _figurehead(ctx: FlowContext, port_id: int) -> void:
 static func _figurehead_types(
 	ctx: FlowContext, uid: int, options: Array[MenuOption], count: int
 ) -> void:
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while true:
 		var installed: int = _installed_figurehead(ctx, uid)
 		await ctx.ui.append_text(TextRef.ui("shipyard.figurehead.ask"))
-		var choice: Choice = await ctx.ui.choose(_figurehead_list(options, installed))
+		var choice: Choice = await cursor.choose(ctx, _figurehead_list(options, installed))
 		if choice.cancelled:
 			return
 		if choice.value < 1 or choice.value > count or choice.value == installed:

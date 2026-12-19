@@ -287,3 +287,35 @@ func test_real_click_skill_disc_answers_skill() -> void:
 	if get_signal_emit_count(board, "answered") > 0:
 		var command: DuelCommand = get_signal_parameters(board, "answered")[0]
 		assert_eq(command.action, DeckDuelSpec.SKILL)
+
+
+## UX-014：敌方无手牌且满气势时显式标出“奥义就绪”与无手牌纸签；全攻击牌够不着时高亮推荐“上前”，详情写明够不着原因。
+func test_ux014_empty_enemy_hand_and_unreachable_forward_suggest() -> void:
+	var spec: DeckDuelSpec = _spec(&"", 3)
+	spec.hand = [&"heavy", &"slash"]
+	spec.actions = [&"heavy", &"slash", DeckDuelSide.FORWARD, DeckDuelSide.BACK]
+	spec.enemy_hand_count = 0
+	spec.momentum = [0, 3]
+	spec.ultimate_need = [3, 3]
+	spec.finished = 2
+	var board: HdDuelDeckBoard = _board(spec)
+	var joined: String = _texts(board)
+	assert_true(board._enemy_gems.get_parsed_text().contains("奥义就绪"), "敌方满气势明确提示奥义就绪")
+	var empty_tag: Control = board.find_child("EnemyEmptyTag", true, false) as Control
+	assert_true(empty_tag != null and empty_tag.visible, "敌方无手牌时显示提醒纸签")
+	assert_true(joined.contains("无手牌"), "纸签写明对手无手牌")
+	var forward_disc: HdDuelDeckRound = null
+	for disc: HdDuelDeckRound in board.hand.discs:
+		if disc.action >= 0 and spec.actions[disc.action] == DeckDuelSide.FORWARD:
+			forward_disc = disc
+			break
+	assert_not_null(forward_disc, "有上前圆钮")
+	assert_true(forward_disc.suggest, "全攻击手牌够不着时高亮推荐上前")
+	var far_card: HdDuelDeckCard = board.hand.cards[0]
+	assert_true(far_card.far)
+	far_card.picked.emit(far_card, false)
+	assert_true(_texts(board).contains("敌方上前也够不着，要先上前"), "两步外射程 1 牌写明敌方上前也够不着")
+	# P3：复用同一棋盘重新发牌后，延迟 _layout 不得把上一场的无手牌纸签重新显示出来。
+	board.show_deal({"arranged": false, "deck": [], "balance": 100}, DeckDuelCatalog.load_default())
+	await wait_process_frames(3)
+	assert_false(empty_tag.visible, "重新发牌并经历延迟排版后不残留上一局无手牌纸签")

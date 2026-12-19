@@ -57,11 +57,13 @@ func test_low_durability_ships_get_scorch_overlay() -> void:
 			var material: Material = mesh_node.get_surface_override_material(index)
 			if material == null:
 				material = mesh_node.mesh.surface_get_material(index)
-			var burnt: bool = material.next_pass == hurt.wear
+			var burnt: bool = BattleUnitLayer.is_scorched(material, hurt.wear)
 			if material.resource_name in BattleUnitLayer.SPARED_MATERIALS:
 				assert_false(burnt, "帆、旗、缆绳不烧：%s" % material.resource_name)
 				spared += 1
 			elif burnt:
+				if BattleUnitLayer.RigDamage.is_damage_material(material):
+					assert_null(material.next_pass, "裁切破损材质已折叠焦黑，不应挂第二遍 next_pass")
 				scorched += 1
 	assert_gt(scorched, 0, "船体挂上焦黑斑块")
 	assert_gt(spared, 0, "船模有帆面，且保持原色")
@@ -71,7 +73,7 @@ func test_low_durability_ships_get_scorch_overlay() -> void:
 		var mesh_node: MeshInstance3D = node
 		for index: int in mesh_node.mesh.get_surface_count():
 			var material: Material = mesh_node.get_surface_override_material(index)
-			if material != null and material.next_pass == hurt.wear:
+			if BattleUnitLayer.is_scorched(material, hurt.wear):
 				again += 1
 	assert_eq(again, scorched, "再次调用只改深浅，不重复复制材质")
 	host.clear()

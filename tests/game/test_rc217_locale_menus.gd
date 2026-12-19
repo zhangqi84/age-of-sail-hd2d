@@ -28,13 +28,31 @@ func test_command_column_follows_locale_in_port_and_at_sea() -> void:
 		assert_eq(_commands()[0], "情报")
 		await _locale("zh_hant")
 		assert_eq(_commands()[0], "情報", "阶段 %d：切繁体后主命令当场换字" % phase)
-		# A2②：港内第四项是“随身物”（“行动”拆开直达），海上仍是“航海”。
-		var last: String = "隨身物" if phase == GameFlow.Phase.PORT else "航海"
-		assert_eq(_commands()[3], last)
+		# A2② + DEC-FLEET-MENU-SPLIT：第 3 项为“舰队”；港内第 5、6 项是“随身物”“系统”，海上第 5 项仍是“航海”。
+		assert_eq(_commands()[2], "艦隊")
+		var fifth: String = "隨身物" if phase == GameFlow.Phase.PORT else "航海"
+		assert_eq(_commands()[4], fifth)
+		if phase == GameFlow.Phase.PORT:
+			assert_eq(_commands()[5], "系統")
 		var tip: String = coordinator.hud.city_menu._tip_label.text
 		assert_eq(tip, main.ui.label(TextRef.ui("hud.menu_button")), "右下提示同步换字")
 	await _locale("zh_hans")
 	assert_eq(_commands()[0], "情报", "切回简体")
+
+
+func test_port_submenu_title_keeps_switched_locale_after_relayout() -> void:
+	if not ready_to_walk():
+		return
+	var coordinator: GameUiCoordinator = main.presentation
+	await _locale("zh_hans")
+	coordinator.attach_view(null, GameFlow.Phase.PORT)
+	coordinator.hud.set_menu_open(true)
+	coordinator.hud.active_command = 2
+	HdMenuLayout.port_title = coordinator.hud.command_buttons[2].text
+	assert_eq(HdMenuLayout.port_title, "舰队")
+	await _locale("zh_hant")
+	assert_eq(HdMenuLayout.port_title, "艦隊", "港内热切繁体后缓存标题同步更新")
+	await _locale("zh_hans")
 
 
 func test_open_menu_relabels_in_place() -> void:

@@ -8,6 +8,7 @@ const NO: int = 0
 const YES: int = 1
 ## 清单卡上的文字钮（link）被点：作答值 2，只在带 link 的卡上出现（经典皮肤只有是／否，不会答出它）。
 const LINK: int = 2
+const ACTION: int = 3
 ## A3 ②b 版式：AUTO 照旧（损失清单、金额卡、结果卡）；QUESTION 纯问句卡；CHECKLIST 清单确认卡（定稿帧 14）。
 const LAYOUT_AUTO: int = 0
 const LAYOUT_QUESTION: int = 1
@@ -54,6 +55,8 @@ var checks: Array[Dictionary] = []
 var yes_blocked: bool = false
 ## 清单行下方的文字钮（A3 码-03“调配给 ›”）；为空不画。点它作答 LINK，由流程处理后再问一次。
 var link: TextRef
+## 出航检查卡上的一键补给，与配给链接分别作答。
+var action: TextRef
 ## 委托卡：委托种类号、种类名、内容行 [行头, 行值]（TextRef）与委托方（定不下来时为 null）。
 var commission_mode: int = 0
 var commission_kind: TextRef
@@ -178,6 +181,13 @@ static func deal(
 	spec.haggle = TextRef.ui("shipyard.deal.haggle")
 	spec.dismiss = TextRef.ui("shipyard.deal.dismiss")
 	return spec
+
+
+func accepts_link(answer: Choice) -> bool:
+	return (
+		not answer.cancelled
+		and ((link != null and answer.value == LINK) or (action != null and answer.value == ACTION))
+	)
 
 
 static func check(mark: int, text: TextRef) -> Dictionary:

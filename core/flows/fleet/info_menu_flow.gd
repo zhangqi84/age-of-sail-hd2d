@@ -4,7 +4,7 @@ extends RefCounted
 
 const OFFSETS: Array[int] = [0x37c, 0x387, 0x390, 0x399, 0x3a2, 0x3ab, 0x3b6, 0x3c1, 0x3c8, 0x3d1]
 ## B1（11-02，现代化）：原版十项之后加一项“当前委托”，原版各项编号不变；
-## RC-399（用户 11-26 定 B）扩成“当前目标”：先出剧情目标小卡，有委托再出委托卡。
+## RC-399（用户 11-26 定 B）扩成“当前目标”：主线与委托同卡。
 const CURRENT_TASK: int = 10
 ## 港内（10-21 产品决定开放）：第 7 项海图禁用；第 9 项海港地图（原版 231AF，docs/research/harbor-map.md）
 ## 按 11-03 用户定的现代化方案显示整张城市地图与玩家位置，只读，不推进时间。
@@ -45,7 +45,7 @@ static func run(ctx: FlowContext) -> FlowResult:
 		var selected: int = answer.value
 		last = selected
 		if selected == CURRENT_TASK:
-			await _current_goal(ctx)
+			await current_goal(ctx)
 			continue
 		if selected < 0 or selected >= OFFSETS.size() or (disabled & (1 << selected)) != 0:
 			continue
@@ -133,6 +133,7 @@ static func _goods(ctx: FlowContext) -> FlowResult:
 			or not entries.any(func(entry: MenuOption) -> bool: return entry.value == answer.value)
 		):
 			return FlowResult.make()
+		menu.initial_focus = answer.value
 		var definition: GoodsDef = ctx.data.goods(answer.value)
 		var port_id: int = InformationAdviceProjection.best_port(
 			owner, ctx.data, services.economy, answer.value
@@ -222,6 +223,7 @@ static func _child(ctx: FlowContext, index: int, warned: Dictionary[int, bool]) 
 	var owner: GameState = ctx.state
 	var services: Services = ctx.services
 	var clock: Calendar = owner.calendar
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while _owns(ctx, owner, services, clock):
 		var entries: Array[MenuOption] = []
 		var people: bool = index == 2
@@ -246,27 +248,41 @@ static func _child(ctx: FlowContext, index: int, warned: Dictionary[int, bool]) 
 			&"fleet.information.people" if people else &"fleet.information.ships", entries
 		)
 		menu.title = InformationText.menu(OFFSETS[index])
-		var answer: Choice = await ctx.ui.choose(menu)
+		var answer: Choice = await cursor.choose(ctx, menu)
 		if not _owns(ctx, owner, services, clock):
 			return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
 		if answer.cancelled:
 			return FlowResult.make()
 		if not entries.any(func(entry: MenuOption) -> bool: return entry.value == answer.value):
 			continue
-		var info: Dictionary
-		var panel_id: StringName
-		if people:
-			info = fleet.get_person_info(answer.value)
-			panel_id = &"fleet.information.person"
-		elif index == 4:
-			info = fleet.get_cargo_info(answer.value)
-			panel_id = &"fleet.information.cargo"
-		else:
-			info = fleet.get_ship_info(answer.value)
-			panel_id = &"fleet.information.ship"
-		var result: FlowResult = await _show(ctx, panel_id, info, index, warned)
-		if result.kind != FlowResult.Kind.OK:
-			return result
+		if index == 4:
+			await _show(
+				ctx, &"fleet.information.cargo", fleet.get_cargo_info(answer.value), index, warned
+			)
+			continue
+		while _owns(ctx, owner, services, clock):
+			var id: StringName = (
+				&"fleet.information.person" if people else &"fleet.information.ship"
+			)
+			var info: Dictionary = (
+				fleet.get_person_info(cursor.value) if people else fleet.get_ship_info(cursor.value)
+			)
+			var panel: InfoPanelSpec = fleet.build_information_panel(id, info)
+			if panel == null:
+				_warn(warned, index)
+				break
+			if panel.fields.is_empty():
+				break
+			panel.can_switch = entries.size() > 1
+			var turn: Choice = await ctx.ui.choose(panel)
+			if (
+				turn.cancelled
+				or not panel.can_switch
+				or turn.value not in [InfoPanelSpec.PREVIOUS, InfoPanelSpec.NEXT]
+			):
+				break
+			var delta: int = -1 if turn.value == InfoPanelSpec.PREVIOUS else 1
+			cursor.remember(menu, entries[wrapi(cursor.row + delta, 0, entries.size())].value)
 	return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
 
 
@@ -292,18 +308,16 @@ static func _owns(ctx: FlowContext, owner: GameState, services: Services, clock:
 	return ctx.state == owner and ctx.services == services and owner.calendar == clock
 
 
-## RC-399 B（线 4 定丙）：有开局目标或剧情下一站时先出“当前目标”小卡（现有 make_notice 卡），
-## 关掉后有委托再出原委托卡；只有委托时只出委托卡；都没有时照旧一句“目前没有接下委托”。
-static func _current_goal(ctx: FlowContext) -> void:
+## UX-027：两个入口共用一张卡。保留无目标时的纯文本通知。
+static func current_goal(ctx: FlowContext) -> void:
 	var goal: TextRef = OpeningGoal.current(ctx.state)
 	if goal == null:
 		goal = StoryGoal.current(ctx.state)
-	var task: ConfirmCardSpec = CurrentTaskText.card(ctx)
-	if goal != null:
-		var card: ConfirmCardSpec = ConfirmCardSpec.make_notice(
-			TextRef.ui("goal.info.title"), goal, -1, null
-		)
-		await ctx.ui.show_text(TextRef.ui("goal.info.story", [goal]), card)
-		if task == null:
-			return
-	await ctx.ui.show_text(CurrentTaskText.summary(ctx), task)
+	var summary: TextRef = CurrentTaskText.summary(ctx, false)
+	var empty: bool = goal == null and summary.id == &"ui:task.current.none"
+	var story: TextRef = goal if goal != null else TextRef.ui("goal.info.none")
+	var body: TextRef = TextRef.ui("goal.info.story", [story, summary])
+	var card: ConfirmCardSpec = ConfirmCardSpec.make_notice(
+		TextRef.ui("goal.info.title"), body, -1, null
+	)
+	await ctx.ui.show_text(summary if empty else body, card)

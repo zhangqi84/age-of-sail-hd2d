@@ -43,6 +43,9 @@ const RING_GOLD: Color = Color8(240, 196, 70)
 const RING_RED: Color = Color8(200, 40, 36)
 
 var art: ArtResolver
+## 手动转舵尚未完成时，旗舰旁的金色空心箭头指向目标航向。
+var helm_point: Vector2
+var helm_direction: Vector2
 ## 目标船圈：船体投影框（空为不画）与是否敌对。
 var ring: Rect2 = Rect2()
 var ring_hostile: bool = false
@@ -50,6 +53,8 @@ var ring_hostile: bool = false
 var ring_alpha: float = 1.0
 ## 目的地标记的屏幕点（-1 为不画）与旗舰 → 目的地的航线（两点）。
 var destination: Vector2 = Vector2(-1, -1)
+var moored := PackedVector2Array()
+var safe_curve := PackedVector2Array()
 var route: PackedVector2Array = PackedVector2Array()
 ## 夜晚程度 0–1（Hd2dSeaDaylight.night_amount）。
 var night: float = 0.0
@@ -237,17 +242,39 @@ static func _clip_segment(a: Vector2, b: Vector2, bounds: Rect2) -> PackedVector
 	return PackedVector2Array([a + d * t0, a + d * t1])
 
 
+func _draw_helm(k: float) -> void:
+	var tip: Vector2 = helm_direction * k
+	var wing: Vector2 = tip.orthogonal()
+	var nose: Vector2 = helm_point + tip * 14.0
+	var base: Vector2 = helm_point - tip * 9.0
+	var outline: PackedVector2Array = PackedVector2Array(
+		[nose, base + wing * 12.0, helm_point - tip * 3.0, base - wing * 12.0, nose]
+	)
+	draw_polyline(outline, Color("312519"), 6.0 * k, true)
+	draw_polyline(outline, LANDING_GOLD, 3.0 * k, true)
+
+
 func _draw() -> void:
 	var k: float = scale_k()
+	if helm_direction != Vector2.ZERO:
+		_draw_helm(k)
 	if scout.size() == 4:
 		_draw_scout(k)
-	if route.size() == 2:
+	if route.size() >= 2:
 		_draw_route(k)
 	if destination.x >= 0.0:
 		var dest_box: Rect2 = dest_rect(destination, k)
 		if size.x <= 0.0 or size.y <= 0.0 or Rect2(Vector2.ZERO, size).intersects(dest_box):
 			var tint: Color = Color(1, 1, 1, fade(night, 1.0, DEST_NIGHT_ALPHA))
 			_image(&"sea.dest.marker", dest_box, ROUTE_COLOR * tint, false, tint)
+	for center: Vector2 in moored:
+		# 停港舰队下缘的小锚，避免与港口本身的可点击大锚重合。
+		var at: Vector2 = center + Vector2(0, 19) * k
+		draw_circle(at, 10.0 * k, Color("163549df"), true, -1.0, true)
+		var ink := Color("ffe2a6")
+		draw_arc(at + Vector2.UP * 4.0 * k, 2.0 * k, 0, TAU, 12, ink, 1.6 * k, true)
+		draw_line(at - Vector2.DOWN * 2.0 * k, at + Vector2.DOWN * 6.0 * k, ink, 1.8 * k, true)
+		draw_arc(at, 6.0 * k, 0.25, PI - 0.25, 12, ink, 1.8 * k, true)
 	if ring.size.x > 0.0:
 		var box: Rect2 = ring.grow(6.0 * k)
 		var key: StringName = &"sea.target_ring.red" if ring_hostile else &"sea.target_ring.gold"
@@ -294,8 +321,11 @@ func _draw_route(k: float) -> void:
 	color.a = fade(night, ROUTE_DAY_ALPHA, ROUTE_NIGHT_ALPHA)
 	var soft: Color = color
 	soft.a *= ROUTE_FEATHER_ALPHA
-	# 从静止的目的地 route[1] 往移动中的船 route[0] 取弧与相位，航行缩短弧长时各虚线段锚定在海面上不再爬行闪烁。
-	var curve: PackedVector2Array = route_curve(route[1], route[0], k)
+	# 从静止的目的地 route[-1] 往移动中的船 route[0] 取弧与相位，航行缩短弧长时各虚线段锚定在海面上不再爬行闪烁。
+	var curve: PackedVector2Array = route.duplicate()
+	curve.reverse()
+	if not safe_curve.is_empty():
+		curve = safe_curve
 	var runs: Array[Dictionary]
 	if size.x > 0.0 and size.y > 0.0:
 		runs = clip_polyline_with_offset(

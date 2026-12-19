@@ -5,15 +5,17 @@ extends GutTest
 
 const HD2D_PORT: PackedScene = preload("res://game/scenes/hd2d/port.tscn")
 const FRAME: float = 1.0 / 60.0
-const WALK: float = 0.5 / 0.3
-const RUN: float = 1.0 / 0.3
+const RUN: float = Hd2dCityWalker.RUN_SPEED
+const WALK: float = Hd2dCityWalker.RUN_SPEED * Hd2dCityWalker.WALK_PACE
 
 var _now: int = 1000
 var _factor: float = 1.0
+var _was_default_run: bool = true
 
 
 func before_each() -> void:
 	Hd2dCityView.continuous_default = true
+	_was_default_run = TravelInput.default_run
 	TravelInput.default_run = false
 	_now = 1000
 	_factor = UiScale.factor
@@ -22,7 +24,7 @@ func before_each() -> void:
 
 func after_each() -> void:
 	Hd2dCityView.continuous_default = false
-	TravelInput.default_run = false
+	TravelInput.default_run = _was_default_run
 	Input.action_release(&"app_run")
 	UiScale.factor = _factor
 
@@ -121,10 +123,12 @@ func _pad(view: Hd2dCityView, button: JoyButton, pressed: bool) -> void:
 	view.controls._unhandled_input(event)
 
 
-## 走几帧后的速度（格/秒）。
+## 走几帧后的速度（格/秒）；无 _pump 替身时跨格后重武装 waiting 以模拟真实城市循环。
 func _speed(view: Hd2dCityView, frames: int = 4) -> float:
 	for frame: int in frames:
+		view.controls.waiting = true
 		view._walk_frame(FRAME)
+	view.controls.waiting = true
 	return view.walker.body.velocity.length()
 
 
@@ -345,7 +349,20 @@ func test_walk_and_run_settle_the_same_rules_and_differ_only_in_time() -> void:
 		var slow_direction: int = slow["direction"]
 		var fast_direction: int = fast["direction"]
 		assert_eq(slow_direction, fast_direction, "规则结果相同：direction")
-		assert_almost_eq(slow_frames / float(fast_frames), 2.0, 0.35, "走的用时约为跑的两倍")
+		assert_almost_eq(
+			slow_frames / float(fast_frames),
+			1.0 / Hd2dCityWalker.WALK_PACE,
+			0.35,
+			"走的用时约为跑的 2.5 倍（DEC-CITY-RUN-18X）"
+		)
+
+
+## DEC-CITY-RUN-18X：跑步提速至 6.0 格/秒（原 3.33 的 1.8 倍），慢走 2.4 格/秒严格低于奔跑动画门槛 3.0。
+func test_city_speed_tiers_keep_walk_and_run_animations_distinct() -> void:
+	assert_almost_eq(RUN, 6.0, 0.001, "港内跑步 6.0 格/秒")
+	assert_almost_eq(WALK, 2.4, 0.001, "港内慢走 2.4 格/秒")
+	assert_lt(WALK, 3.0, "慢走低于奔跑动画门槛 run_min_speed_mps=3.0")
+	assert_gt(RUN, 3.0, "跑步高于奔跑动画门槛")
 
 
 func _travel(mode: String) -> Dictionary:

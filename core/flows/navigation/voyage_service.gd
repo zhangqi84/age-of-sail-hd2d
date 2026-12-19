@@ -182,11 +182,15 @@ func project_ships(panel: bool) -> Array[SailingShip]:
 	return result
 
 
-func move() -> bool:
-	return _move(-1)
+func move(course: Vector2i = Vector2i.ZERO) -> bool:
+	return _move(-1) if course == Vector2i.ZERO else _advance(-1, course)
 
 
 func _move(effective_heading: int) -> bool:
+	return _advance(effective_heading, Vector2i.ZERO)
+
+
+func _advance(effective_heading: int, course: Vector2i) -> bool:
 	var fleet: Fleet = _state.player_fleet()
 	var speed: int = get_actual_speed()
 	if fleet == null or speed < 0:
@@ -197,7 +201,7 @@ func _move(effective_heading: int) -> bool:
 	var current: Vector2i = (
 		MoveRules.VECTORS[_state.voyage.current_direction & 7] * _state.voyage.current_speed
 	)
-	var moved: bool = MoveRules.step(fleet, _data.world_map(), heading, speed, current)
+	var moved: bool = MoveRules.step(fleet, _data.world_map(), heading, speed, current, course)
 	_events.emit(&"voyage.speed_changed", {"value": speed})
 	# #130 review1：只扩展观察载荷，原MoveRules.step结果不重算、不改提交顺序。
 	_events.emit(
@@ -227,15 +231,40 @@ func run_auto_step(ctx: FlowContext) -> FlowResult:
 	var heading: int = AutoPilotRules.next_heading(fleet, _state.voyage, graph, _data.world_map())
 	var speed: int = get_actual_speed()
 	_move(heading)  # CH368B4：自动路径优先，不清取消选点留下的锚位。
+	var reason: String = "voyage.route_not_found"
 	if _state.voyage.auto_navigation:
 		_check_stall(fleet, graph, speed)
+		if not _state.voyage.auto_navigation:
+			reason = "voyage.coast_blocked"
+			if _current_cancels(heading, speed) or _short_crew(fleet):
+				reason = "voyage.no_progress"
 	if not _state.voyage.auto_navigation:
 		# DEC-AUTOPILOT-FAIL-STOP：原版 3691E 寻路失败只清 80，之后按旧航向继续开；
 		# 产品差异改为停船（锚位，手动改向即解除）并提示。提示走继续标记，不取随机。
 		auto_landing_cell = Vector2i(-1, -1)
 		_state.voyage.anchored = true
-		await ctx.ui.show_text(TextRef.ui("voyage.route_not_found"))
+		await ctx.ui.show_text(TextRef.ui(reason))
 	return FlowResult.make()
+
+
+# 与 MoveRules 一样使用八向整数向量，投影到本步自动航向，斜向的自身点积为 2。
+func _current_cancels(heading: int, speed: int) -> bool:
+	var bow: Vector2i = MoveRules.VECTORS[heading]
+	var drift: Vector2i = MoveRules.VECTORS[_state.voyage.current_direction & 7]
+	var opposing: int = -(bow.x * drift.x + bow.y * drift.y) * _state.voyage.current_speed
+	return opposing > 0 and opposing >= speed * bow.length_squared()
+
+
+# 旗舰按主角任船长的活动船认定，调换船位后不一定在首槽。
+func _short_crew(fleet: Fleet) -> bool:
+	var ship: Ship = InformationProjection.flagship(_state, fleet, true)
+	if ship == null:
+		return false
+	var definition: ShipTypeDef = _data.ship_type(ship.type_id)
+	for entry: FleetShip in fleet.ships:
+		if entry.ship_uid == ship.uid:
+			return definition != null and entry.crew < definition.min_crew
+	return false
 
 
 func _arrive_auto(ctx: FlowContext, services: Services, calendar: CalendarService) -> FlowResult:

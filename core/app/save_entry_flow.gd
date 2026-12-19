@@ -14,8 +14,10 @@ static func run(session: GameSession, loading: bool = true) -> FlowResult:
 		return FlowResult.make()
 	var ctx: FlowContext = session.ctx
 	var owner: GameState = ctx.state
+	var focus: int = -1
 	while ctx.state == owner:
 		var menu: SaveMenuSpec = build_menu(session, loading)
+		menu.initial_focus = focus
 		var choice: Choice = await ctx.ui.choose(menu)
 		if ctx.state != owner:
 			return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
@@ -23,6 +25,7 @@ static func run(session: GameSession, loading: bool = true) -> FlowResult:
 			return FlowResult.make()
 		if choice.value < 0 or choice.value >= menu.options.size():
 			continue
+		focus = choice.value
 		var status: SaveSlotStatus = menu.slots[choice.value]
 		var slot: String = status.slot
 		if loading:
@@ -198,6 +201,46 @@ static func build_menu(session: GameSession, loading: bool) -> SaveMenuSpec:
 	return menu
 
 
+## 战败后只提供能继续航行的普通档。先按摘要排序，再逐槽校验正文，点击时仍复验原槽。
+static func latest_loadable_status(session: GameSession) -> SaveSlotStatus:
+	if session.save_store == null:
+		return null
+	var statuses: Array[SaveSlotStatus] = session.save_store.list_menu_status()
+	var legacy: SaveSlotStatus = session.save_store.legacy_auto_status()
+	if legacy != null:
+		statuses.append(legacy)
+	var candidates: Array[SaveSlotStatus] = []
+	for status: SaveSlotStatus in statuses:
+		if status.slot == "suspend" or not status.valid or not status.info.ending.is_empty():
+			continue
+		candidates.append(status)
+	candidates.sort_custom(
+		func(a: SaveSlotStatus, b: SaveSlotStatus) -> bool:
+			return a.info.saved_at_unix > b.info.saved_at_unix
+	)
+	for candidate: SaveSlotStatus in candidates:
+		var loaded: SaveLoadResult = session.save_store.load(candidate.slot)
+		if loaded.error == OK and loaded.data != null and loaded.data.ending.is_empty():
+			return candidate
+	return null
+
+
+static func load_slot_direct(session: GameSession, slot: String) -> FlowResult:
+	var reason: StringName = &""
+	if session.save_store != null and slot != "suspend":
+		var loaded: SaveLoadResult = session.save_store.load(slot)
+		reason = loaded.reason
+		if loaded.error == OK and loaded.data != null and loaded.data.ending.is_empty():
+			if adopt_loaded(session, loaded):
+				return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED, 1)
+	var ctx: FlowContext = session.ctx
+	var owner: GameState = ctx.state
+	await ctx.ui.show_text(load_failure(reason))
+	if session.ctx != ctx or ctx.state != owner:
+		return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
+	return FlowResult.make(FlowResult.Kind.CANCELLED)
+
+
 ## DEC-LOAD-TRANSACTION：普通读档和挂起恢复共用完整采用步骤。
 static func adopt_loaded(session: GameSession, loaded: SaveLoadResult) -> bool:
 	if loaded == null or loaded.error != OK or loaded.data == null:
@@ -258,16 +301,19 @@ static func ending_save(session: GameSession, mode: int, ending: Dictionary = {}
 		return false
 	var ctx: FlowContext = session.ctx
 	var owner: GameState = ctx.state
+	var focus: int = -1
 	while ctx.state == owner:
 		var menu: SaveMenuSpec = build_menu(session, false)
 		# A4 结-02（主导定：与存读档面板同款，只换标题和一行说明）。
 		menu.title = TextRef.ui("ending.save.title")
 		menu.note = TextRef.ui("ending.save.note")
+		menu.initial_focus = focus
 		var choice: Choice = await ctx.ui.choose(menu)
 		if ctx.state != owner or choice.cancelled or choice.value == 255:
 			return false
 		if choice.value < 0 or choice.value >= menu.slots.size():
 			continue
+		focus = choice.value
 		var status: SaveSlotStatus = menu.slots[choice.value]
 		var answer: Choice = await ctx.ui.confirm(
 			TextRef.ui(

@@ -2,14 +2,14 @@
 extends GutTest
 
 
-func test_values_keep_clear_of_compass_even_with_four_digits() -> void:
+func test_values_keep_clear_of_readings_even_with_four_digits() -> void:
 	for pair: Vector2i in [Vector2i(20, 20), Vector2i(150, 150), Vector2i(1200, 1200)]:
 		var bar: HdFleetBar = _bar(Vector2i(80, 80), pair)
 		await wait_process_frames(3)
 		var gap: float = 1.0e6
 		for each: HdProgressBar in bar.bars:
-			gap = minf(gap, _left(bar.compass) - each.value_label.get_global_rect().end.x)
-		assert_gte(gap, HdFleetBar.DIAL_GAP * bar._k - 1.0, "%s 离罗盘" % pair)
+			gap = minf(gap, _left(bar.wind_label) - each.value_label.get_global_rect().end.x)
+		assert_gte(gap, 1.0, "%s 离微读数" % pair)
 		assert_lte(bar.size.x, HdFleetBar.WIDTH * bar._k + 0.5, "%s 没把栏撑宽" % pair)
 		assert_almost_eq(
 			bar.bars[0]._bar.get_global_rect().end.x,
@@ -21,16 +21,12 @@ func test_values_keep_clear_of_compass_even_with_four_digits() -> void:
 
 func test_chart_icon_and_word_sit_together() -> void:
 	var bar: HdFleetBar = _bar(Vector2i(80, 80), Vector2i(60, 80))
-	var style: StyleBoxTexture = StyleBoxTexture.new()
-	bar.chart_button.add_theme_stylebox_override(&"normal", style)
 	bar.set_chart_caption("海图")
-	assert_eq(bar.chart_button.alignment, HORIZONTAL_ALIGNMENT_LEFT)
-	var font: Font = bar.chart_button.get_theme_font(&"font")
-	var px: int = bar.chart_button.get_theme_font_size(&"font_size")
-	var word: float = font.get_string_size("海图", HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
-	var group: float = (HdFleetBar.CHART_ICON + HdFleetBar.CHART_GAP) * bar._k + word
-	var expected: float = maxf(0.0, (HdFleetBar.CHART_SIZE.x * bar._k - group) * 0.5)
-	assert_almost_eq(style.content_margin_left, expected, 0.01, "整组居中")
+	assert_eq(bar.chart_button.text, "M")
+	assert_lt(bar.chart_button.get_rect().end.x, bar.toggle_button.position.x)
+	bar.set_collapsed(false)
+	assert_eq(bar.chart_button.text, "海图")
+	assert_lt(bar.chart_button.get_rect().end.x, bar.toggle_button.position.x)
 
 
 func test_tip_spot_flips_at_screen_edge() -> void:

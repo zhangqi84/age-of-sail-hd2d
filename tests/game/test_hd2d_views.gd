@@ -24,6 +24,8 @@ func session_fixture() -> GameSession:
 func walk_fixture(session: GameSession) -> CityWalkState:
 	var walk: CityWalkState = CityWalkState.new()
 	walk.map = CityMapDef.new()
+	# 合成 48×48 空图不复用里斯本 map_id=0，避免继承 city_frontages.json 的里斯本区域镜头。
+	walk.map.map_id = 999
 	walk.map.width = 48
 	walk.map.height = 48
 	walk.map.tiles.resize(48 * 48)

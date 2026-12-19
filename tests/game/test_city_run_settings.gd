@@ -6,10 +6,12 @@ const HD2D_PORT: PackedScene = preload("res://game/scenes/hd2d/port.tscn")
 
 var _text: TextService
 var _size: Vector2i
+var _was_default_run: bool = true
 
 
 func before_each() -> void:
 	_size = get_tree().root.size
+	_was_default_run = TravelInput.default_run
 	get_tree().root.size = Vector2i(1920, 1080)
 	UiScale.configure(1.0, 100, Vector2(1920, 1080))
 	GameInputActions.ensure()
@@ -20,7 +22,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
-	TravelInput.default_run = false
+	TravelInput.default_run = _was_default_run
 	Hd2dCityView.continuous_default = false
 	GameInputBindings.reset()
 	get_tree().root.size = _size
@@ -83,7 +85,7 @@ func test_right_click_from_screen_runs_only_when_menu_closed() -> void:
 	assert_true(view.walker.follower.active(), "右键到视图，跑到目的地")
 	for frame: int in 4:
 		view._walk_frame(1.0 / 60.0)
-	assert_almost_eq(view.walker.body.velocity.length(), 1.0 / 0.3, 0.01, "是跑不是走")
+	assert_almost_eq(view.walker.body.velocity.length(), Hd2dCityWalker.RUN_SPEED, 0.01, "是跑不是走")
 	view.leave()
 
 
@@ -97,7 +99,7 @@ func test_settings_row_toggles_default_run() -> void:
 		return
 	var on_page: int = row.get_meta(&"page")
 	assert_eq(on_page, 3, "在操作页")
-	assert_eq(row.text, _text.plain(TextRef.ui("preferences.city_default_run", ["关"])))
+	assert_eq(row.text, _text.plain(TextRef.ui("preferences.city_default_run", ["开"])))
 	panel._show_page(3)
 	await wait_process_frames(2)
 	row.grab_focus()
@@ -108,7 +110,7 @@ func test_settings_row_toggles_default_run() -> void:
 		key.pressed = pressed
 		get_viewport().push_input(key)
 	var on: bool = panel.values["city_default_run"]
-	assert_true(on, "右键方向调成开")
+	assert_false(on, "右键方向调成关")
 
 
 func test_coordinator_assigns_default_run_at_start_and_on_change() -> void:
@@ -123,11 +125,11 @@ func test_coordinator_assigns_default_run_at_start_and_on_change() -> void:
 	)
 	add_child_autofree(main)
 	await wait_process_frames(2)
-	assert_false(TravelInput.default_run)
+	assert_true(TravelInput.default_run, "v12 起新开偏好默认跑步开启")
 	var next: Dictionary = main.presentation.preferences.duplicate(true)
-	next["city_default_run"] = true
+	next["city_default_run"] = false
 	main.presentation._save_preferences(next)
-	assert_true(TravelInput.default_run, "改设置当场生效")
+	assert_false(TravelInput.default_run, "改设置当场生效")
 
 
 func test_guide_and_help_follow_default_run_and_rebound_key() -> void:

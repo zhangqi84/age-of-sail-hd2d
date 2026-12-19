@@ -17,7 +17,7 @@ func before_each() -> void:
 	_hud = GameHud.new()
 	add_child_autofree(_hud)
 	_hud.set_skin(Theme.new(), ArtResolver.new())
-	_hud.set_labels(["情报", "人事", "指令", "航海"] as Array[String], true)
+	_hud.set_labels(["情报", "人事", "舰队", "指令", "航海"] as Array[String], true)
 
 
 func after_each() -> void:
@@ -25,7 +25,7 @@ func after_each() -> void:
 
 
 ## 定稿尺寸（1920 像素）：资源条 x8 y8 高 64；“菜单”钮 x8 y84 200×56；指令列收起时一行都不显示；
-## 舰队栏贴左下、左与下各留 8，宽 636、高 236。
+## 舰队栏贴左下、常驻条紧贴安全区边缘。
 func test_sea_layout_matches_version_b() -> void:
 	_hud.set_phase(GameFlow.Phase.SEA)
 	_hud.set_sea_status(_fields(), "东北风 3 · 无海流")
@@ -44,8 +44,8 @@ func test_sea_layout_matches_version_b() -> void:
 	for button: Button in _rows():
 		assert_false(button.visible, "指令列收起")
 	var fleet: Rect2 = _hud.fleet_bar.get_global_rect()
-	assert_almost_eq(fleet.position.x, origin.x + 8 * k, 0.5)
-	assert_almost_eq(fleet.end.y, safe.end.y - 8 * k, 0.5, "贴下边留 8")
+	assert_almost_eq(fleet.position.x, origin.x, 0.5)
+	assert_almost_eq(fleet.end.y, safe.end.y, 0.5, "贴下边")
 	assert_gte(fleet.size.x, HdFleetBar.WIDTH * k - 0.5, "至少紧缩定稿宽度")
 	assert_eq(_hud.fleet_bar.weather_label.text, "东北风 3 · 无海流")
 	var rects: Array[Rect2] = _hud.occupied_rects()
@@ -114,7 +114,7 @@ func test_narrow_bar_moves_tail_fields_to_fleet_bar() -> void:
 	for label: Label in _hud.top_bar.right_labels:
 		shown += 1 if label.visible else 0
 	assert_eq(shown, GameHud.SEA_BAR_FIXED - 1, "只留日期、金钱、食物、淡水")
-	assert_eq(_hud.fleet_bar.weather_label.text, "无风 · 无海流 · 海上 12 天 · 健康 30", "接在天气行后面")
+	assert_eq(_hud.fleet_bar._extra.text, "海上 12 天 · 健康 30", "详情单列溢出项")
 
 
 func test_port_keeps_top_bar_and_right_column() -> void:
@@ -138,7 +138,7 @@ func test_labels_survive_relayout() -> void:
 	var texts: Array[String] = []
 	for button: Button in _hud.command_buttons.slice(0, _hud.action_count()):
 		texts.append(button.text)
-	assert_eq(texts, ["情报", "人事", "指令", "航海"] as Array[String])
+	assert_eq(texts, ["情报", "人事", "舰队", "指令", "航海"] as Array[String])
 
 
 ## 子菜单打开（快捷键直达也一样）：指令列跟着展开，对应行金底、字仍深墨；接着开下一层（委任港名单，
@@ -148,7 +148,7 @@ func test_submenu_marks_its_command() -> void:
 	_hud.city_menu.busy = func() -> bool: return busy[0]
 	_hud.set_phase(GameFlow.Phase.SEA)
 	_hud.set_active_command(GameHud.command_for(&"sea.menu28"))
-	var order: Button = _hud.command_buttons[2]
+	var order: Button = _hud.command_buttons[3]
 	var other: Button = _hud.command_buttons[1]
 	assert_true(order.visible and other.visible, "指令列展开")
 	assert_eq(order.get_theme_stylebox(&"normal"), order.get_theme_stylebox(&"pressed"), "选中底")
@@ -158,7 +158,7 @@ func test_submenu_marks_its_command() -> void:
 	_hud.set_active_command(GameHud.command_for(&"voyage.auto_port"))
 	for frame: int in GameHud.SEA_CLEAR_FRAMES + 2:
 		await get_tree().process_frame
-	assert_eq(_hud.active_command, 2, "下一层菜单开着时高亮不撤")
+	assert_eq(_hud.active_command, 3, "下一层菜单开着时高亮不撤")
 	assert_true(order.visible)
 	busy[0] = false
 	for frame: int in GameHud.SEA_CLEAR_FRAMES + 2:
@@ -171,9 +171,10 @@ func test_command_for_maps_sea_menus() -> void:
 	assert_eq(GameHud.command_for(&"fleet.information"), 0)
 	assert_eq(GameHud.command_for(&"fleet.information.ships"), 0, "情报下级仍指情报")
 	assert_eq(GameHud.command_for(&"sea.menu27"), 1)
-	assert_eq(GameHud.command_for(&"sea.menu28"), 2)
-	assert_eq(GameHud.command_for(&"sea.29"), 3)
-	assert_eq(GameHud.command_for(&"sea.46"), 3, "停泊时的航海菜单")
+	assert_eq(GameHud.command_for(&"sea.fleet"), 2)
+	assert_eq(GameHud.command_for(&"sea.menu28"), 3)
+	assert_eq(GameHud.command_for(&"sea.29"), 4)
+	assert_eq(GameHud.command_for(&"sea.46"), 4, "停泊时的航海菜单")
 	assert_eq(GameHud.command_for(&"app.title"), -1)
 
 
@@ -191,6 +192,7 @@ func test_fleet_bar_shows_captions() -> void:
 	var values: Array[Vector2i] = [Vector2i(120, 160), Vector2i(90, 110)]
 	_hud.show_fleet(null, "圣玛丽亚号 等3艘", values, ["耐久", "水手"] as Array[String])
 	assert_eq(_hud.fleet_bar.name_label.text, "圣玛丽亚号 等3艘")
+	_hud.fleet_bar.set_collapsed(false)
 	var durability: Label = _hud.fleet_bar.captions[0]
 	var crew: Label = _hud.fleet_bar.captions[1]
 	assert_eq(durability.text, "耐久")
@@ -258,11 +260,11 @@ func _fleet_state(captains: Array[int]) -> GameState:
 ## RC-056（线 6 11-12 实拍）：先在港内展开五项命令列（右侧），再出海只用四项；藏起来的第五个钮
 ## 还留着港内的位置，不能并进占用区，否则左侧命令列被拉到右缘，文字框的左缘被推到画面外（玩家看不到提示又在等确认）。
 func test_hidden_port_buttons_do_not_stretch_sea_occupied_column() -> void:
-	_hud.set_labels(["情报", "人事", "指令", "随身物", "系统"] as Array[String], true)
+	_hud.set_labels(["情报", "人事", "舰队", "指令", "随身物", "系统"] as Array[String], true)
 	_hud.set_phase(GameFlow.Phase.PORT)
 	_hud.set_menu_open(true)
 	_hud.set_menu_open(false)
-	_hud.set_labels(["情报", "人事", "指令", "航海"] as Array[String], true)
+	_hud.set_labels(["情报", "人事", "舰队", "指令", "航海"] as Array[String], true)
 	_hud.set_phase(GameFlow.Phase.SEA)
 	var viewport: Vector2 = _hud.get_viewport().get_visible_rect().size
 	for rect: Rect2 in _hud.occupied_rects():

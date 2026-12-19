@@ -22,12 +22,17 @@ static func run(ctx: FlowContext, _port_id: int) -> FlowResult:
 		if not option.enabled:
 			option.hint = [TextRef.ui("lodge.rest_until.past")]
 		menu.options.append(option)
+	# 保持原四项编号，凌晨才追加当日上午的选项。
+	var targets: Array[int] = TARGETS.duplicate()
+	if now < 24:
+		menu.options.append(MenuOption.make(targets.size(), TextRef.ui("lodge.rest_until.t08")))
+		targets.append(24)
 	var selected: Choice = await ctx.ui.choose(menu)
 	if ctx.state != owner:
 		return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
-	if selected.cancelled or selected.value < 0 or selected.value >= TARGETS.size():
+	if selected.cancelled or selected.value < 0 or selected.value >= targets.size():
 		return FlowResult.make(FlowResult.Kind.CANCELLED)
-	var ticks: int = ticks_until(now, TARGETS[selected.value])
+	var ticks: int = ticks_until(now, targets[selected.value])
 	if ticks <= 0:
 		return FlowResult.make(FlowResult.Kind.CANCELLED)
 	var result: FlowResult = FlowResult.make()

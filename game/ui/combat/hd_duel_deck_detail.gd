@@ -285,7 +285,12 @@ func _dress_tag(label: Label) -> void:
 ## 按内容行整理说明卡要写的东西：rows、beats、mods、far、note（show_facts 用）。
 ## base 为改牌前的原样（内容表），用来写“速度 慢→中”。
 static func facts(
-	table: DeckDuelCatalog, row: Dictionary, base: Dictionary, key: StringName, far: bool
+	table: DeckDuelCatalog,
+	row: Dictionary,
+	base: Dictionary,
+	key: StringName,
+	far: bool,
+	distance: int = 0
 ) -> Dictionary:
 	var rows: Array = []
 	var note: String = ""
@@ -343,8 +348,12 @@ static func facts(
 			mods.append(table.say("ui", "mod_flag", [who, table.say("ui", "label_break")]))
 	var far_text: String = ""
 	if far:
+		var reach: int = DeckDuelCatalog.number(row, "reach")
 		far_text = table.say("ui", "unreachable")
-		note = table.say("ui", "unreachable_hint", [DeckDuelCatalog.number(row, "reach")])
+		var hint_key: String = (
+			"unreachable_far_hint" if distance > 0 and reach < distance - 1 else "unreachable_hint"
+		)
+		note = table.say("ui", hint_key, [reach])
 	return {"rows": rows, "beats": beats, "mods": mods, "far": far_text, "note": note}
 
 

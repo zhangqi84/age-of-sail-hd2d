@@ -318,3 +318,133 @@ func test_rejected_city_mark_stays_at_entrance() -> void:
 		var code: StringName = record.code
 		codes.append(code)
 	assert_has(codes, &"city.resume_rejected")
+
+
+## 城内读档与清门漫步路人避让（反馈第 2 批）：若存档站位恰好落在清门后某漫步路人的落点上，
+## 读档保留合法主角站位、格内分数与朝向，且仅确定性挪开同格漫步路人（站位 NPC 不动、零额外随机）。
+func test_city_save_resume_on_cleared_walker_cell_separates_walker_deterministically() -> void:
+	var directory: String = CityFixture.package()
+	var map_path: String = directory.path_join("maps/city/000.json")
+	var doc: Dictionary = JSON.parse_string(PackFiles.read_text(map_path))
+	var doors: Array = doc["doors"]
+	for index: int in 5:
+		var entry: Dictionary = doors[index]
+		if entry["building_id"] != 3:
+			entry["x"] = 20 + index * 10
+			entry["y"] = 20
+	var file: FileAccess = FileAccess.open(map_path, FileAccess.WRITE)
+	file.store_string(JSON.stringify(doc))
+	file.close()
+	var manifest_path: String = directory.path_join("manifest.json")
+	var manifest: Dictionary = JSON.parse_string(PackFiles.read_text(manifest_path))
+	for row: Dictionary in manifest["files"]:
+		if row["path"] == "maps/city/000.json":
+			row["sha256"] = PackFiles.sha256(map_path)
+	file = FileAccess.open(manifest_path, FileAccess.WRITE)
+	file.store_string(JSON.stringify(manifest))
+	file.close()
+	var input: CityProbe = CityProbe.new(
+		[
+			{"expect": "city_input", "cancelled": true, "inspect": true},
+			{"expect": "city_input", "stop_walk": true}
+		],
+		fail_test
+	)
+	var session: GameSession = GameSession.new(GameData.load_from(directory), input, EventBus.new())
+	assert_true(session.reset_title())
+	session.ctx.state.world.current_port_id = 0
+	session.ctx.state.world.saved_sea_x = 0
+	session.ctx.state.world.saved_sea_y = 0
+	session.phase = GameFlow.Phase.PORT
+	session.save_store = SaveStore.new(MemorySaveBackend.new())
+	session.timestamp_clock = func() -> int: return 1
+	input.bind_context(session.ctx)
+	var map: CityMapDef = session.data.city_map(0)
+	var base_walk: CityWalkState = CityWalkRules.enter(map, 0)
+	var preview: Array[CityActor] = CityActorRules.initial_actors(map)
+	CityActorRules.clear_door_zones(map, preview, base_walk.position())
+	var target: Vector2i = preview[2].position
+	assert_false(CityMapRules.is_blocked(map, target), "2 号路人清门落点可通行")
+	var cam: Vector2i = Vector2i(clampi(target.x - 12, 0, 72), clampi(target.y - 13, 0, 72))
+	var rel: Vector2i = target - cam
+	session.ctx.state.calendar.tick = 30
+	session.ctx.services.city.set_pending_resume(
+		{
+			"port_id": 0,
+			"camera_x": cam.x,
+			"camera_y": cam.y,
+			"relative_x": rel.x,
+			"relative_y": rel.y,
+			"fraction_x": SAVED_FRACTION.x,
+			"fraction_y": SAVED_FRACTION.y,
+			"direction": SAVED_DIRECTION
+		}
+	)
+	var rng_before: int = session.ctx.rng.main.seed_state
+	await PortFlow.run(session)
+	var walk: CityWalkState = session.ctx.services.city.get_walk_state()
+	assert_eq(walk.position(), target, "保留合法存档站位")
+	assert_eq(walk.fraction, SAVED_FRACTION, "保留格内分数")
+	assert_eq(walk.direction, SAVED_DIRECTION, "保留朝向")
+	assert_eq(session.ctx.rng.main.seed_state, rng_before, "读档避让零额外随机")
+	assert_eq(CityActorRules.occupied(walk, target), 0, "读档后主角格不被路人重叠占据")
+	for slot: int in 4:
+		assert_ne(walk.actors[slot].position, target, "漫步路人槽 %d 不与主角同格" % slot)
+		assert_gt(
+			CityActorRules.nearest_door_distance(map, walk.actors[slot].position),
+			CityActorRules.DOOR_KEEP_OUT_RADIUS,
+			"漫步路人槽 %d 仍在门前 2 格外" % slot
+		)
+	for slot: int in range(4, 8):
+		assert_eq(walk.actors[slot].position, preview[slot].position, "站位 NPC 槽 %d 不动" % slot)
+
+
+## RCW-0271：城内读档恢复站位后必须先发出 city.resumed，再弹出首次城市引导；被拒的旧站位不发该事件。
+func test_city_resume_emits_city_resumed_before_guide_and_skips_when_rejected() -> void:
+	var session: GameSession = session_for(
+		[
+			{"expect": "city_input", "cancelled": true, "inspect": true},
+			{"expect": "city_input", "stop_walk": true}
+		]
+	)
+	var trace: Array[String] = []
+	session.events.emitted.connect(
+		func(event: GameEvent) -> void:
+			if event.type in [&"city.entered", &"city.resumed"]:
+				trace.append(str(event.type))
+	)
+	session.ctx.city_guide = func() -> void: trace.append("city_guide")
+	var base: Vector2i = entrance(session)
+	var saved_cell: Vector2i = base + Vector2i(1, 0)
+	var cam: Vector2i = Vector2i(clampi(saved_cell.x - 12, 0, 72), clampi(saved_cell.y - 13, 0, 72))
+	session.ctx.services.city.set_pending_resume(
+		{
+			"port_id": 0,
+			"camera_x": cam.x,
+			"camera_y": cam.y,
+			"relative_x": saved_cell.x - cam.x,
+			"relative_y": saved_cell.y - cam.y,
+			"fraction_x": SAVED_FRACTION.x,
+			"fraction_y": SAVED_FRACTION.y,
+			"direction": SAVED_DIRECTION
+		}
+	)
+	await PortFlow.run(session)
+	assert_eq(
+		trace,
+		["city.entered", "city.resumed", "city_guide"] as Array[String],
+		"读档落位须在首次城市引导前发出 city.resumed"
+	)
+	# 港口不符导致读档站位被拒时，不发 city.resumed。
+	var rejected_session: GameSession = session_for([{"expect": "city_input", "stop_walk": true}])
+	var rejected_trace: Array[String] = []
+	rejected_session.events.emitted.connect(
+		func(event: GameEvent) -> void:
+			if event.type == &"city.resumed":
+				rejected_trace.append(str(event.type))
+	)
+	rejected_session.ctx.services.city.set_pending_resume(
+		{"port_id": 1, "camera_x": 0, "camera_y": 0, "relative_x": 0, "relative_y": 0}
+	)
+	await PortFlow.run(rejected_session)
+	assert_true(rejected_trace.is_empty(), "被拒的城内读档标记不得发出 city.resumed")

@@ -1,6 +1,6 @@
 # DEC-REBIND / #298 的 HD 版式：A4 按键设置页（分镜 local/ui-spec/A4-其余四项分镜.md 第 4 节，
 # 定稿帧 键-02、03、04、06、08、08b；用户 2026-11-18 选 键-1 A 三列一张表）。
-# 羊皮纸面板里一张“动作｜键盘｜手柄”表，25 个动作分四组；点格子等待新键，冲突拒绝并出红字纸签，
+# 羊皮纸面板里一张“动作｜键盘｜手柄”表，各动作分四组；点格子等待新键，冲突拒绝并出红字纸签，
 # 按错设备提示该按哪种；“恢复全部默认按键”先过系统确认框（深底金线、纯问句、默认“否”）。
 # 只改应用偏好里的键位（GameInputBindings），不经规则、不取随机。矩形按 1920×1080 写，乘界面倍率 k。
 class_name HdBindingPage
@@ -39,12 +39,20 @@ const GROUPS: Array[Array] = [
 			&"app_dir_6",
 			&"app_dir_7",
 			&"app_run",
+			&"app_harbor_map",
 		]
 	],
 	["sea", [&"app_destination", &"app_stop"]],
 	[
 		"sidebar",
-		[&"app_info", &"app_sidebar_0", &"app_sidebar_1", &"app_sidebar_2", &"app_sidebar_3"]
+		[
+			&"app_info",
+			&"app_sidebar_0",
+			&"app_sidebar_1",
+			&"app_fleet",
+			&"app_sidebar_2",
+			&"app_sidebar_3"
+		]
 	],
 ]
 const DEVICES: Array[String] = ["keyboard", "gamepad"]

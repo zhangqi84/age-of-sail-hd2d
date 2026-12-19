@@ -943,30 +943,6 @@
     {
       "action": "move",
       "cancelled": false,
-      "choose": 1.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 1.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 1.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 1.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
       "choose": 2.0,
       "expect": "city_input"
     },
@@ -974,6 +950,30 @@
       "action": "move",
       "cancelled": false,
       "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
       "expect": "city_input"
     },
     {
@@ -1145,18 +1145,6 @@
     {
       "action": "move",
       "cancelled": false,
-      "choose": 0.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 0.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
       "choose": 3.0,
       "expect": "city_input"
     },
@@ -1217,7 +1205,13 @@
     {
       "action": "move",
       "cancelled": false,
-      "choose": 3.0,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
       "expect": "city_input"
     },
     {
@@ -1231,6 +1225,22 @@
       "cancelled": false,
       "choose": 3.0,
       "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 0.0,
+      "expect": "city_input"
+    },
+    {
+      "choose": 0.0,
+      "expect": "show_text:dos-zh:SNR1.MES:byte:00001560"
     },
     {
       "action": "move",
@@ -1627,78 +1637,6 @@
     {
       "action": "move",
       "cancelled": false,
-      "choose": 2.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 2.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 2.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 2.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 2.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 2.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 2.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 2.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 2.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 2.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 2.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 2.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
       "choose": 3.0,
       "expect": "city_input"
     },
@@ -1730,6 +1668,78 @@
       "action": "move",
       "cancelled": false,
       "choose": 3.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 2.0,
       "expect": "city_input"
     },
     {
@@ -1811,7 +1821,7 @@
       "expect": "city_input"
     },
     {
-      "choose": 0,
+      "choose": 0.0,
       "expect": "show_text:dos-zh:SNR1.MES:byte:00002D08"
     },
     {
@@ -2402,55 +2412,55 @@
     {
       "action": "move",
       "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
+      "choose": 1.0,
+      "expect": "city_input"
+    },
+    {
+      "action": "move",
+      "cancelled": false,
       "choose": 2.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 1.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 1.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 1.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 1.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 1.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 1.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 1.0,
-      "expect": "city_input"
-    },
-    {
-      "action": "move",
-      "cancelled": false,
-      "choose": 1.0,
       "expect": "city_input"
     },
     {
@@ -2653,11 +2663,7 @@
     {
       "action": "stop",
       "cancelled": false,
-      "choose": 0,
-      "expect": "sea_input"
-    },
-    {
-      "cancelled": true,
+      "choose": 0.0,
       "expect": "sea_input"
     },
     {
@@ -3645,11 +3651,15 @@
       "expect": "sea_input"
     },
     {
+      "cancelled": true,
+      "expect": "sea_input"
+    },
+    {
       "action": "port_call",
       "expect": "sea_input"
     },
     {
-      "choose": 1,
+      "choose": 1.0,
       "expect": "confirm:ui:voyage.enter_port"
     },
     {
@@ -3666,18 +3676,20 @@
         "1": true,
         "26": false
       },
-      "digest": "4b5d5923a4fb50b52df5206e07e8b42c5b5199dbedc8910ea4b0ca81fc512470"
+      "digest": "d14025f7b035f90b7fa7216c988882a38e57d11ee8d2c4be6ea3c283d8b28e28",
+      "note": "DEC-SEA-STEERING（PR #1905，2026-12-16）重算：自由转舵新增可选航向参数，按契约将 SaveData.RULES_VERSION / SaveMeta.rules_version 由 \"1\" 升为 \"2\"；默认经典八向行为零改动。全部 8 条若昂冻结场景 28 个检查点已将 meta.rules_version 归一回 \"1\" 后逐一校验 SHA-256，与基线 origin/main（17661c4ac）100% 逐字节一致，仅 meta.rules_version 变更导致 state_digest 更新。"
     },
     {
-      "after": 492,
+      "after": 494,
       "port": -1,
-      "digest": "8fc416351765ddb620e379db321a2eaefd024d2672308a409905fff94e9a0d38"
+      "digest": "6932305327b277d981325b9155a7d70ad686964f9ded8f39cce3b2b9b7b77ee4",
+      "note": "DEC-SEA-STEERING（PR #1905，2026-12-16）重算：自由转舵新增可选航向参数，按契约将 SaveData.RULES_VERSION / SaveMeta.rules_version 由 \"1\" 升为 \"2\"；默认经典八向行为零改动。全部 8 条若昂冻结场景 28 个检查点已将 meta.rules_version 归一回 \"1\" 后逐一校验 SHA-256，与基线 origin/main（17661c4ac）100% 逐字节一致，仅 meta.rules_version 变更导致 state_digest 更新。；2026-12-17 DEC-LISBON-ALCACOVA/DEC-HARBOR-DISTRICTS 城图补丁绕行与 rng.main 对齐重算"
     },
     {
-      "after": 742,
+      "after": 744,
       "port": 0,
-      "digest": "9093c93dd773ac1c4ef378ede3dffb2fd21ef4ae92d1ee4e994f2784b556852e",
-      "note": "RC-326（2026-12-07）重算：DOS-EN 21070..211BB 普通港（current_port<100）进港即进三港中古船 LRU，未命中挤掉最久未访问一条并当场生成库存（先 3 次本地 R(本地可造数)、再 2 次共享 R(min(商业,680)/40+1)，本地可造数为 0 时只取 2 次共享）。原先未命中只记诊断、进造船厂才生成。本检查点改前改后经 GameState.to_dict 全量对照（作业 l2-rc326-fbase 对 l2-rc326-fbr）：玩家、玩家舰队、船只、货舱、人物、剧情变量、发现、港口全量一致；只有 used_ship_stock、rng.main 及其派生的风向风速、NPC 舰队停港天数／位置、calendar.tick 不同。"
+      "digest": "33c66a52faea4d4de2eeccfdb779b9032cbff9c33c59705636330ed0c721d7c2",
+      "note": "DEC-SEA-STEERING（PR #1905，2026-12-16）重算：自由转舵新增可选航向参数，按契约将 SaveData.RULES_VERSION / SaveMeta.rules_version 由 \"1\" 升为 \"2\"；默认经典八向行为零改动。全部 8 条若昂冻结场景 28 个检查点已将 meta.rules_version 归一回 \"1\" 后逐一校验 SHA-256，与基线 origin/main（17661c4ac）100% 逐字节一致，仅 meta.rules_version 变更导致 state_digest 更新。；2026-12-17 DEC-LISBON-ALCACOVA/DEC-HARBOR-DISTRICTS 城图补丁绕行与 rng.main 对齐重算"
     }
   ]
 }

@@ -17,12 +17,13 @@ static func geometry(
 	var row: Dictionary = parsed
 	var reader: Hd2dSceneDesc = Hd2dSceneDesc.new()
 	var map: CityMapDef = CityMapDef.from_dict(row)
+	CityMapPatches.apply(map)
 	var region: StringName = reader.culture_region("original:port:%d" % id)
 	var built: Hd2dCityGeometry = Hd2dCityGeometry.new(
 		map, reader.tileset(map.tileset_id), 1.0, art, region
 	)
 	built.door_decals = Hd2dCityView.door_decals(map, Hd2dCitySigns.new(reader.city_signs(), art))
-	built.prop_rules = reader.city_props()
+	built.prop_rules = reader.city_plan(art)
 	if warm:
 		Hd2dCityMooredShips.warm(art, built.prop_rules)
 		Hd2dCityHouseModels.warm(art, built.prop_rules, map.map_id, region)

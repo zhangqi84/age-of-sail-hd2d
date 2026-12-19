@@ -36,7 +36,7 @@ func _init() -> void:
 	hide()
 
 
-## anchor：船体中心的屏幕点；entries：三项 [名字, 置灰原因（空串为可用）]；
+## anchor：船体中心的屏幕点；entries：三项 [名字, 置灰原因（空串为可用）, 原因键（可省略）]；
 ## blocks：别压住的屏幕矩形（旗舰、港口锚标与名牌、目标船圈）。
 func open(
 	uid: int,
@@ -65,7 +65,9 @@ func open(
 		var boxes: Array[Rect2] = [Rect2(-Vector2.ONE * side * 0.5, button.size)]
 		var box: Rect2 = _tag(button, caption, side + TAG_GAP * k)
 		boxes.append(_centred(box, side))
-		if not reason.is_empty():
+		# 交涉与战斗共用停泊原因时，在中间钮下方只展示一张长签。
+		var shared: bool = index == 2 and entry.size() > 2 and entry[2] == SeaQuickFlow.DOCKED
+		if not reason.is_empty() and not shared:
 			box = _tag(button, reason, box.end.y + TAG_GAP * k, REASON_INK)
 			boxes.append(_centred(box, side))
 		parts.append(boxes)
@@ -195,6 +197,9 @@ func _tag(button: TextureButton, text: String, top: float, ink: Color = Parchmen
 		ParchmentSkin.text(found as Label, ink, maxi(16, ceili(TAG_FONT * _k)), true)
 	var size: Vector2 = tag.get_combined_minimum_size()
 	holder.position = Vector2((BUTTON * _k - size.x) * 0.5, top)
+	# UX-047：右侧战斗钮的双行时段签向外展开，给中间的交涉钮和纸签留空。
+	if text.contains("\n") and buttons.find(button) == SeaQuickFlow.Kind.ATTACK:
+		holder.position.x = 0.0
 	return Rect2(holder.position, size)
 
 

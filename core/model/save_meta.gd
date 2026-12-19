@@ -5,7 +5,7 @@ extends RefCounted
 var next_uid: int = 1
 var hero: int = 0
 var data_version: String = ""
-var rules_version: String = "1"
+var rules_version: String = "2"
 var content_packs: Array[Dictionary] = []
 var persist_content_packs: bool = false
 

@@ -1,7 +1,7 @@
 class_name SaveData
 extends RefCounted
 const SAVE_VERSION: int = 6
-const RULES_VERSION: String = "1"
+const RULES_VERSION: String = "2"
 ## 缩略图 PNG 上限（字节）；超过就不写，读回时也按没有处理。
 const THUMBNAIL_MAX_BYTES: int = 196608
 const PNG_SIGNATURE: PackedByteArray = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]

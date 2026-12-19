@@ -10,6 +10,10 @@ uniform sampler2D cell_colors : source_color, filter_nearest;
 // 逐格材质层号：0 为无材质，n 为材质数组第 n - 1 层（按 n / 255 存在红通道）。
 uniform sampler2D cell_layers : filter_nearest;
 uniform sampler2DArray materials : source_color, filter_nearest, repeat_enable;
+// 米制整城铺装，裁段共用原图坐标。透明边界外仍由原港岸与水面着色。
+uniform sampler2D district : source_color, filter_linear, repeat_disable;
+uniform vec2 district_size = vec2(0.0);
+uniform vec2 district_origin = vec2(0.0);
 uniform bool use_materials = false;
 // 地图尺寸（米）与一张材质覆盖的米数。
 uniform vec2 map_meters = vec2(1.0);
@@ -263,5 +267,13 @@ void fragment() {
 		color *= 1.0 + macro_amount * (wave - 0.5) * 2.0;
 	}
 	ALBEDO = color * (stone_tinted && here.g > 0.5 ? stone_tint : ground_tint);
+	// RCW-0282：原图四边以外保留程序地面，避免 repeat_disable 把边缘纹素拉满外裙。
+	if (district_size.x > 0.0 && district_size.y > 0.0) {
+		vec2 site = (world + district_origin) / district_size;
+		if (site.x >= 0.0 && site.x < 1.0 && site.y >= 0.0 && site.y < 1.0) {
+			vec4 stone = texture(district, site);
+			ALBEDO = mix(ALBEDO, stone.rgb, stone.a);
+		}
+	}
 	ROUGHNESS = roughness;
 }

@@ -1,6 +1,7 @@
 # EC7共用交互边界；每个await之后验证原服务/日历/状态所有权。
 class_name FacilityDialog
 extends RefCounted
+
 var ctx: FlowContext
 var services: Services
 var state: GameState
@@ -8,6 +9,7 @@ var calendar: CalendarService
 var leave_after_fee: bool = false
 ## 本次教会所在港的图块组；组 4 的教会显示道观台词（FacilityText.church）。
 var church_tileset: int = -1
+var _cursors: Dictionary[StringName, MenuSpec.Cursor] = {}
 
 
 func _init(context: FlowContext) -> void:
@@ -47,7 +49,10 @@ func confirm(code: int, args: Array = [], card: ConfirmCardSpec = null) -> bool:
 
 
 func choose(key: StringName, options: Array[MenuOption]) -> Choice:
-	var choice: Choice = await ctx.ui.choose(MenuSpec.make(key, options))
+	var menu: MenuSpec = MenuSpec.make(key, options)
+	if not _cursors.has(key):
+		_cursors[key] = MenuSpec.Cursor.new()
+	var choice: Choice = await _cursors[key].choose(ctx, menu)
 	if not valid():
 		choice.cancelled = true
 	return choice

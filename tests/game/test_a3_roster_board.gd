@@ -261,3 +261,14 @@ func test_person_can_switch_ship_then_change_personnel_command() -> void:
 	await wait_process_frames(4)
 	assert_eq(got, [2002, 1])
 	assert_false(host.active)
+
+
+func test_return_preselects_ship_uid() -> void:
+	var menu: RosterPickSpec = _ships()
+	menu.initial_focus = 2002
+	var answer: Array = []
+	var board: RosterBoard = await _open(menu, answer)
+	assert_eq(board.current(), 2)
+	await _key(KEY_ENTER)
+	var choice: Choice = answer[0]
+	assert_eq(choice.value, 2002)

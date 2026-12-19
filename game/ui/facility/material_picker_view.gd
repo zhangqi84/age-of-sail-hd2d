@@ -54,6 +54,10 @@ func present(menu: MenuSpec) -> bool:
 	_spec = menu as MaterialPickSpec
 	_art = HdMenuLayout.art
 	_current = 0
+	for index: int in menu.options.size():
+		if menu.options[index].value == menu.initial_focus and menu.options[index].enabled:
+			_current = index
+			break
 	show()
 	_rebuild()
 	return true
@@ -249,10 +253,7 @@ func _material_card(index: int, k: float) -> Button:
 	card.focus_mode = Control.FOCUS_ALL
 	card.custom_minimum_size = MATERIAL_CARD * k
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for state: StringName in [&"normal", &"hover", &"pressed", &"disabled"]:
-		card.add_theme_stylebox_override(state, _card_box(false, k))
-	for state: StringName in [&"focus", &"hover_pressed"]:
-		card.add_theme_stylebox_override(state, _card_box(true, k))
+	_style_card(card, index == _current, k)
 	var column: VBoxContainer = VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -284,9 +285,8 @@ func _material_card(index: int, k: float) -> Button:
 	)
 	sturdy.name = "Durability"
 	sturdy.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	MenuFocus.follow_pointer(card)
 	card.focus_entered.connect(_on_card_focus.bind(index))
-	# 悬停预览比较结果，不代替第一次点击。
+	# 点击先锁定并展示比较结果，再点同一张卡或点“选定”按钮才提交。
 	card.pressed.connect(
 		func() -> void:
 			if _armed == index:
@@ -363,6 +363,29 @@ func _card_box(chosen: bool, k: float) -> StyleBoxFlat:
 	return box
 
 
+func _card_hover_box(k: float) -> StyleBoxFlat:
+	var box: StyleBoxFlat = _card_box(false, k)
+	box.bg_color = CARD_FILL.lightened(0.06)
+	box.border_color = Color(GOLD, 0.65)
+	return box
+
+
+func _style_card(card: Button, chosen: bool, k: float) -> void:
+	var base: StyleBoxFlat = _card_box(chosen, k)
+	for state: StringName in [&"normal", &"pressed", &"disabled"]:
+		card.add_theme_stylebox_override(state, base)
+	card.add_theme_stylebox_override(&"hover", base if chosen else _card_hover_box(k))
+	for state: StringName in [&"focus", &"hover_pressed"]:
+		card.add_theme_stylebox_override(state, _card_box(true, k))
+
+
+func _paint_cards() -> void:
+	var k: float = _k()
+	for index: int in _cards.size():
+		if is_instance_valid(_cards[index]):
+			_style_card(_cards[index], index == _current, k)
+
+
 func _focus(index: int) -> void:
 	if index < 0 or index >= _cards.size():
 		return
@@ -373,6 +396,7 @@ func _focus(index: int) -> void:
 
 func _on_card_focus(index: int) -> void:
 	_current = index
+	_paint_cards()
 	_compare.text = _comparison(index)
 
 

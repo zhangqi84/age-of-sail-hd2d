@@ -18,6 +18,8 @@ var prompt_selector: int = 0
 var prompt_slot: int = -1
 var prompt_type: int = -1
 var daylight: bool = true
+## 夜间已按清门初态就位：连续夜间步进或空闲不再反复重建覆盖，避免主角经过路人时触发往返瞬移；转入白天后清零。
+var night_actors_settled: bool = false
 
 
 func position() -> Vector2i:

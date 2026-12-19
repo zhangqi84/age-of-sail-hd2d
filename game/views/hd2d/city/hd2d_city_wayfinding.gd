@@ -213,6 +213,7 @@ func _fill_overlay() -> void:
 			var angle: float = edge["angle"]
 			var text: String = entry["name"]
 			var tip: Vector2 = edge["point"]
+			entry["door"] = door
 			entry["angle"] = angle
 			entry["box"] = marker_box(
 				tip,
@@ -294,6 +295,18 @@ static func safe_rect(size: Vector2) -> Rect2:
 	return Rect2(0.0, top, size.x, maxf(bottom - top, 1.0))
 
 
+## 门框的实际外沿由描边和射线点击共用。
+static func door_size(
+	owner: Hd2dCityView, door: Vector2i, fallback: Vector2 = Vector2.ZERO
+) -> Vector2:
+	if owner.geometry != null and owner.geometry.houses != null:
+		if owner.geometry.houses.gate_frames.has(door):
+			return owner.geometry.houses.gate_frames[door]
+		if fallback == Vector2.ZERO and owner.geometry.door_decals.get(door, "") == "door_gate":
+			return GATE_SIZE_M
+	return HOUSE_DOOR_SIZE_M if fallback == Vector2.ZERO else fallback
+
+
 ## 悬停门的描边（屏幕坐标折线）：设施石拱门画拱形，民居门画方框；底边开口。
 static func door_outline(owner: Hd2dCityView, door: Vector2i) -> PackedVector2Array:
 	var camera: Camera3D = owner.stage.camera()
@@ -301,9 +314,7 @@ static func door_outline(owner: Hd2dCityView, door: Vector2i) -> PackedVector2Ar
 	var gate: bool = (
 		owner.geometry != null and owner.geometry.door_decals.get(door, "") == "door_gate"
 	)
-	var size: Vector2 = GATE_SIZE_M if gate else HOUSE_DOOR_SIZE_M
-	if gate and owner.geometry.houses.gate_frames.has(door):
-		size = owner.geometry.houses.gate_frames[door]
+	var size: Vector2 = door_size(owner, door)
 	var half: float = size.x * 0.5
 	var spring: float = size.y - half if gate else size.y
 	var points: PackedVector2Array = PackedVector2Array()
@@ -355,6 +366,45 @@ func _icon(building: int) -> Texture2D:
 				found = view.resolver.resolve(id, &"shared") as Texture2D
 		_icons[key] = found
 	return _icons[key]
+
+
+## 城市左键点选目标格：优先命中屏外目标方向牌，否则退回 3D 地面拾取（UX-001）。
+static func click_goal(owner: Hd2dCityView, point: Vector2) -> Vector2i:
+	if owner.wayfinding != null:
+		var marked: Vector2i = owner.wayfinding.marker_door_at(point)
+		if marked.x >= 0:
+			return marked
+	return Hd2dCityClick.goal(owner, point)
+
+
+## 点中画面外目标指引标（纸签或箭头）时返回对应设施门格，未点中为 NO_DOOR（UX-001）。
+## 必须校验离街态、父 CanvasLayer 与树可见性；按绘制反序（视觉上层优先）命中。
+func marker_door_at(point: Vector2) -> Vector2i:
+	if (
+		_off_street
+		or _layer == null
+		or not _layer.visible
+		or overlay == null
+		or not overlay.is_visible_in_tree()
+	):
+		return NO_DOOR
+	var k: float = Hd2dCityWayfindingOverlay.scale_k()
+	var reach: float = Hd2dCityWayfindingOverlay.arrow_reach(k)
+	for index: int in range(overlay.markers.size() - 1, -1, -1):
+		var marker: Dictionary = overlay.markers[index]
+		if not marker.has("door") or not marker.has("box"):
+			continue
+		var box: Rect2 = marker["box"]
+		var hit: Rect2 = box.grow(4.0 * k)
+		var angle: float = marker.get("angle", 0.0)
+		if Hd2dCityWayfindingOverlay.pointing_right(angle):
+			hit.size.x += reach
+		else:
+			hit.position.x -= reach
+			hit.size.x += reach
+		if hit.has_point(point):
+			return marker["door"]
+	return NO_DOOR
 
 
 ## 点地成功：在目标格的两脚落点放落点圈（第 2 帧）；门、人物也放，走到或换目标即收。

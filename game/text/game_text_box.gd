@@ -163,6 +163,7 @@ func append(text: FormattedText) -> void:
 		shifted.metadata = control.metadata.duplicate()
 		merged.controls.append(shifted)
 	_text = merged
+	_sync_continue()
 	page_changed.emit()
 
 
@@ -291,6 +292,7 @@ func _start(text: FormattedText) -> void:
 	active = true
 	_panel.show()
 	_layout()
+	_sync_continue()
 	page_changed.emit()
 
 
@@ -319,6 +321,7 @@ func tick(seconds: float) -> void:
 		if pending_wait > 0.0:
 			continue
 		if _cursor == _text.text.length():
+			_sync_continue()
 			return
 		if speed != 0 and not _fast:
 			var interval: float = 1.0 / (30.0 * maxi(1, speed))
@@ -530,6 +533,8 @@ func _layout() -> void:
 		cleared.set_content_margin(SIDE_LEFT, maxf(cleared.get_margin(SIDE_LEFT), left_clear))
 		_panel.add_theme_stylebox_override(&"panel", cleared)
 	if presentation_area.has_area():
+		if _panel.has_meta(&"hd_story"):
+			HdStoryBox.clear_story(self)
 		# 44pt继续触点不占正文列高度，否则小Retina会只剩半行字形。
 		if _advance_row.get_parent() != self:
 			_advance_row.reparent(self)
@@ -693,9 +698,22 @@ func _fit_classic(viewport: Vector2, height: float) -> void:
 
 
 ## 设施继续触点临时移出正文列，仍严格跟随原文字框生命周期。
+## SUS-001/002：逐字打字或等待未结束时保持占位但透明，等当前页打完再亮出续页三角，
+## 既不让框高跳动，也不致误判句子已结束。
 func _sync_continue() -> void:
 	if is_instance_valid(_advance_row):
 		_advance_row.visible = _panel.is_visible_in_tree() and not lingering
+		_advance_row.modulate.a = 1.0 if _page_complete() else 0.0
+
+
+func _page_complete() -> bool:
+	if _text == null:
+		return true
+	return (
+		_cursor >= _text.text.length()
+		and _controls >= _text.controls.size()
+		and pending_wait <= 0.0
+	)
 
 
 ## HD 剧情对话框的说话人；只影响显示，不影响打字与确认时序。

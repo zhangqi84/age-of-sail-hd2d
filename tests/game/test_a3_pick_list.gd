@@ -263,6 +263,9 @@ func test_hold_after_pick_lingers_until_next_menu() -> void:
 	assert_null(get_viewport().gui_get_focus_owner(), "不留焦点，提示的确认键不被行按钮吃掉")
 	for row: Button in view.rows():
 		assert_eq(row.mouse_filter, Control.MOUSE_FILTER_IGNORE, "只看不能点")
+		assert_eq(
+			row.get_theme_stylebox(&"hover"), row.get_theme_stylebox(&"normal"), "冻结态抑制未选中行悬停预览"
+		)
 	var plain: PickListSpec = _spec()
 	view = await _open(plain, [])
 	assert_eq(view.current(), 0, "下一个菜单重新打开，正常落第一行")
@@ -283,14 +286,25 @@ func test_rc420_card_action_click_survives_scale_announce() -> void:
 		assert_eq(PickListSpec.action_of(choice), 2)
 
 
-func test_hover_previews_card_but_first_click_still_only_selects() -> void:
+func test_hover_does_not_switch_pick_and_click_locks_card() -> void:
 	var answer: Array = []
 	var view: HdPickList = await _open(_spec(), answer)
-	await RealInput.move(get_tree(), get_viewport(), view.rows()[1].get_global_rect().get_center())
-	assert_eq(view.current(), 1)
+	assert_eq(view.current(), 0)
+	var row1: Button = view.rows()[1]
+	assert_ne(
+		row1.get_theme_stylebox(&"hover"), row1.get_theme_stylebox(&"normal"), "未选中可选行具有独立悬停反馈样式"
+	)
+	await RealInput.move(get_tree(), get_viewport(), row1.get_global_rect().get_center())
+	assert_eq(view.current(), 0, "悬停名单另一行不切走右侧详情卡")
+	assert_eq(_last(), 11)
+	assert_true(answer.is_empty())
+	await _click(row1)
+	assert_eq(view.current(), 1, "首次点击锁定新行并切换详情卡")
 	assert_eq(_last(), 22)
 	assert_true(answer.is_empty())
-	await _click(view.rows()[1])
-	assert_true(answer.is_empty())
-	await _click(view.rows()[1])
+	# 鼠标划过其他行去点右侧卡片按钮时不得切走已锁定人物／船只。
+	await RealInput.move(get_tree(), get_viewport(), view.rows()[0].get_global_rect().get_center())
+	assert_eq(view.current(), 1, "划过其他行仍保持点击锁定")
+	assert_eq(_last(), 22)
+	await _click(row1)
 	assert_eq(answer.size(), 1)

@@ -121,16 +121,13 @@ func configure(
 	hud.set_skin(theme, resolver)
 	hud.sidebar_requested.connect(_hud_requested)
 	hud.menu_toggled.connect(
-		func(_opened: bool) -> void:
+		func(opened: bool) -> void:
 			if is_instance_valid(view) and view is Hd2dCityView:
 				(view as Hd2dCityView).stop_path(true)
+			elif is_instance_valid(view) and view is Hd2dSeaView:
+				(view as Hd2dSeaView).on_menu_toggled(opened)
 	)
-	hud.city_menu.busy = _hud_menu_busy
-	hud.city_menu.submenu = func() -> bool:
-		return is_instance_valid(ui) and ui.active and ui._cancel and not text_box.active
-	hud.city_menu.back = ui.cancel
-	hud.city_menu.covered = func() -> bool:
-		return is_instance_valid(ui) and CityMenu.screen_open(ui)
+	ui.navigation.bind_hud(hud)
 	hud.gear = func() -> Control: return preference_button
 	ui.device_changed.connect(hud.set_device)
 	ui.device_changed.connect(_facility_device)
@@ -142,7 +139,10 @@ func configure(
 		func(menu: MenuSpec) -> void:
 			title_screen.show_plaque(menu.id == &"app.title")
 			_apply_preference_gear(menu.id == &"app.title" or hud.is_sea())
-			hud.set_active_command(GameHud.command_for(menu.id), menu.id)
+			if hud.is_sea():
+				hud.sea_menu.menu_requested(hud, menu)
+			else:
+				hud.set_active_command(GameHud.command_for(menu.id), menu.id)
 	)
 	ui.answered.connect(func(_choice: Choice) -> void: hud.set_active_command(-1))
 	_setup_hero_select()
@@ -192,15 +192,13 @@ func _setup_hero_select() -> void:
 		return HeroProfile.read_all(session, ui.label)
 	ui.menu_requested.connect(view.refresh_profiles)
 	# A2 城市 07：目标在本港海港地图上时，点目标条直达海港地图（规则层情报第 9 项）；
-	# 对账②：写的是委托、目标不在本港时开“当前委托”；其余看主角介绍。
+	# 非本港目标与情报入口共用合并卡。
 	hud.goal_strip.pressed.connect(
 		func() -> void:
 			if hud.goal_on_map:
 				_request_sidebar(&"harbor_map")
-			elif hud.goal_task:
-				_request_sidebar(&"current_task")
 			else:
-				view.open_intro_for(session.ctx.state.player.hero_id)
+				_request_sidebar(&"current_task")
 	)
 
 
@@ -288,15 +286,16 @@ func attach_view(current: Node, phase: int) -> void:
 		_pause_travel(true)  # RC-384：面板开着时换上的新舞台也不接输入
 	overlay.set_info_available(hud == null and phase in [GameFlow.Phase.SEA, GameFlow.Phase.PORT])
 	if hud != null:
+		hud.sea_menu.picking = Callable()
 		if current is Hd2dCityView and (current as Hd2dCityView).controls != null:
 			(current as Hd2dCityView).controls.move_blocked = hud.city_menu.blocks_city_move
+		elif current is Hd2dSeaView and (current as Hd2dSeaView).controls != null:
+			hud._bind_sea(current as Hd2dSeaView)
 		hud.set_phase(phase)
 		_apply_preference_gear(phase == GameFlow.Phase.SEA or ui.menu_id == &"app.title")
 		_layout_preferences()
-		# A2 海上 05：海上子菜单在展开的指令列右侧（卷轴标题压在顶边上）；§6.2 标题菜单下方居中，行高 52（六行，比规格略高）。
 		var anchors: Dictionary = {
 			GameFlow.Phase.SEA: Rect2(222, 176, 336, 652),
-			# L1 乙（用户 10-26）：港内子菜单在右下命令列左侧，底边与命令列对齐；A2 城市 06 宽 360。
 			GameFlow.Phase.PORT: Rect2(1200, 128, 360, 800),
 			GameFlow.Phase.TITLE: Rect2(752, 642, 416, 362),
 		}
@@ -396,16 +395,14 @@ func _request_sidebar(action: StringName) -> void:
 
 
 func on_event(event: GameEvent) -> void:
+	if hud != null and hud.is_sea() and SeaMenu.interrupts(event):
+		hud.sea_menu.interrupt(hud)
 	FacilityStoryBackdrop.of(self).on_event(event, session, resolver)
-	# 防御设施会话期间的A/B演出：设施层让出画布，正文回到导演选择的布局。
+	# 防御设施会话期间的A/B演出：设施层让出画布，正文恢复基础主题与墨色，回到导演选择的布局。
 	if event.type == &"story.event_started":
 		_facility_snapshot.clear()
 		_facility_story_active = true
-		if ui != null and is_instance_valid(ui.facility_view):
-			ui.facility_view.hide()
-		if text_box != null:
-			text_box.presentation_area = Rect2()
-			text_box._layout()
+		FacilityChrome.begin_story(ui, text_box)
 	elif event.type == &"story.event_finished":
 		_facility_snapshot.clear()
 		_facility_story_active = false
@@ -720,14 +717,14 @@ func _process(_delta: float) -> void:
 	if overlay != null and overlay.protected_rect != protected:
 		overlay.set_protected_rect(protected)
 	if hud != null:
+		# 无专属事件的问句和对白只收主列。子栏内的提示结束后仍由原命令接管。
+		if hud.is_sea() and hud.active_command < 0 and hud.sea_menu.open:
+			if text_box.active or (ui.active and ui._kind == &"confirm"):
+				hud.set_sea_open(false)
 		# 设施画面自带顶栏与命令面板；它、剧情演出、HD 海战与单挑面板显示时 HUD 让出画布。
-		hud.set_suppressed(
-			(
-				(is_instance_valid(ui.facility_view) and ui.facility_view.visible)
-				or (text_box != null and String(text_box.layout).begins_with("story_"))
-				or (is_instance_valid(combat_host) and combat_host.has_hud())
-			)
-		)
+		var sup: bool = is_instance_valid(ui.facility_view) and ui.facility_view.visible
+		sup = sup or (text_box != null and String(text_box.layout).begins_with("story_"))
+		hud.set_suppressed(sup or (is_instance_valid(combat_host) and combat_host.has_hud()))
 		story_flash.free = StoryFlash.can_show(hud.visible, hud.is_sea(), _hud_menu_busy())
 		_hud_stale = _hud_stale or story_flash.stale(Time.get_ticks_msec())
 	if ui != null and ui.avoid_rect != protected:
@@ -738,12 +735,9 @@ func _process(_delta: float) -> void:
 
 
 func _update_port_title() -> void:
-	if (
-		view == null
-		or not view.has_method("set_port_title")
-		or session == null
-		or session.ctx == null
-	):
+	if view == null or not view.has_method("set_port_title"):
+		return
+	if session == null or session.ctx == null:
 		return
 	for port: PortLocation in session.ctx.state.port_locations:
 		if port.id == session.ctx.state.world.current_port_id:
@@ -846,8 +840,7 @@ func present_facility(current: FacilitySession) -> void:
 		_facility_snapshot.clear()
 		var was_visible: bool = facility.visible
 		facility.close_facility()
-		text_box.presentation_area = Rect2()
-		text_box._panel.theme = ui._root.theme
+		FacilityChrome.release_text_box(ui, text_box, was_visible)
 		if was_visible:
 			if is_instance_valid(preference_button):
 				preference_button.show()
@@ -855,9 +848,12 @@ func present_facility(current: FacilitySession) -> void:
 			text_box._layout()
 		return
 	if _facility_story_active:
+		var was_visible: bool = facility.visible or text_box.presentation_area.has_area()
 		facility.hide()
-		text_box.presentation_area = Rect2()
+		FacilityChrome.release_text_box(ui, text_box, was_visible)
 		_facility_snapshot.clear()
+		if was_visible:
+			text_box._layout()
 		return
 	var ctx: FlowContext = session.ctx
 	var definition: PortDef = ctx.data.port(current.port_id)
@@ -887,7 +883,10 @@ func present_facility(current: FacilitySession) -> void:
 	)
 	var view: String = "%s|%s" % [ui.menu_id, ui._kind] if ui.active else ""
 	# RC-070：挂着的页不算还在说，否则点开确认框时它算说完后的第一个界面，留到确认框下面。
+	# UX-013：银行子命令（如还清贷款后的月息 10% 提醒）退回根菜单时，常驻账本已在场，不把旧子命令尾巴挂在高亮的存款行下。
 	var plate: String = ui.facility_view.nameplate.text
+	if current.facility == &"bank" and view == "facility.bank|menu" and not text_box.speaking():
+		_facility_line.reset()
 	var keep_line: bool = _facility_line.update(place, text_box.speaking(), view, plate)
 	var snapshot: Array = [
 		ctx.state.get_instance_id(),

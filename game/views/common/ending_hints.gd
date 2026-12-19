@@ -132,3 +132,21 @@ func _text(key: String) -> String:
 		var value: String = labels.call(ref)
 		return value
 	return String(ref.id)
+
+
+static func device_for(event: InputEvent, device: StringName) -> StringName:
+	var next: StringName = device
+	if event is InputEventMouseButton or event is InputEventScreenTouch:
+		next = &"mouse"
+	elif event is InputEventMouseMotion:
+		# 指针一动就换成鼠标提示：点下去之前“跳过”热区已经在原位（按下时才换会把热区挪开）。
+		next = &"mouse"
+	elif event is InputEventKey:
+		next = &"keyboard"
+	elif event is InputEventJoypadButton:
+		next = &"controller"
+	elif event is InputEventJoypadMotion:
+		var motion: InputEventJoypadMotion = event
+		if absf(motion.axis_value) > 0.5:
+			next = &"controller"
+	return next

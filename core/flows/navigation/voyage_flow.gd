@@ -53,13 +53,15 @@ static func run(ctx: FlowContext, voyage: VoyageService) -> VoyageEnd:
 					if chart_result.kind not in [FlowResult.Kind.OK, FlowResult.Kind.CANCELLED]:
 						return VoyageEnd.interrupted(chart_result)
 					continue
-				&"organization", &"command":
-					# #326 海上侧栏MENU27/28（26208选择器第10、11行）；同MENU26，关闭后仍等待同一航海步输入，不INC。
-					var side_result: FlowResult = (
-						await OrganizationMenuFlow.run(ctx, &"sea.menu27")
-						if command.action == &"organization"
-						else await CommandMenuFlow.run(ctx, &"sea.menu28")
-					)
+				&"organization", &"fleet", &"command":
+					# #326 海上侧栏MENU27/28 与 DEC-FLEET-MENU-SPLIT 独立“舰队”；同MENU26，关闭后仍等同一航海步输入，不INC。
+					var side_result: FlowResult
+					if command.action == &"organization":
+						side_result = await OrganizationMenuFlow.run(ctx, &"sea.menu27")
+					elif command.action == &"fleet":
+						side_result = await FleetMenuFlow.run(ctx, &"sea.fleet")
+					else:
+						side_result = await CommandMenuFlow.run(ctx, &"sea.menu28")
 					if side_result.kind not in [FlowResult.Kind.OK, FlowResult.Kind.CANCELLED]:
 						return VoyageEnd.interrupted(side_result)
 					continue
@@ -121,7 +123,8 @@ static func run(ctx: FlowContext, voyage: VoyageService) -> VoyageEnd:
 			if automatic.kind != FlowResult.Kind.OK:
 				return VoyageEnd.interrupted(automatic)
 		else:
-			voyage.move()
+			var manual: bool = not command.cancelled and command.action == &"move"
+			voyage.move(command.course if manual else Vector2i.ZERO)
 		if not calendar.owns(ctx) or not calendar.can_continue():
 			return VoyageEnd.interrupted(calendar.replaced())
 		prepared = false

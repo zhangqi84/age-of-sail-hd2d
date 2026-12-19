@@ -54,6 +54,7 @@ func test_battle_desc_softens_storm_water_and_lights_ships() -> void:
 	add_child_autofree(terrain)
 	terrain.configure_water(water)
 	terrain.set_weather(&"storm", 2, 6)
+	autofree(terrain.weather_fx)  # 天气挂在地形的父节点下，释放地形时不会一起释放。
 	assert_almost_eq(terrain._storm, terrain.water_look.storm, 0.001)
 	terrain.set_weather(&"clear", 2, 3)
 	assert_eq(terrain._storm, 0.0)
@@ -131,3 +132,47 @@ func test_hit_shake_survives_target_sinking_mid_shake() -> void:
 	assert_false(is_instance_valid(target.root), "船节点已释放")
 	assert_true(target.busy, "已移除的船不再被标回空闲")
 	host.clear()
+
+
+## UX-045：海战、接舷单挑都走真实选表与舞台。环境光强度在基础夜景就高于白天，需合并光色比较线性亮度。
+func test_battle_and_duel_lift_night_without_changing_day() -> void:
+	var host: CombatViewHost = _host()
+	var battle: Hd2dBattleView = host.battle as Hd2dBattleView
+	await battle.drain_events()
+	host.session.ctx.state.calendar.tick = 0
+	battle._apply_light()
+	var duel: Hd2dDuelView = Hd2dDuelView.new()
+	duel.configure(host.session, ArtResolver.new())
+	add_child(duel)
+	var reader: Hd2dSceneDesc = Hd2dSceneDesc.new()
+	var base: Hd2dLightPreset = Hd2dLightPreset.from_desc(reader.lights(), &"night")
+	var day: Hd2dLightPreset = Hd2dLightPreset.from_desc(reader.lights(), &"day")
+	var stages: Array[Hd2dStage] = [battle.board.stage, duel.board.stage]
+	for stage: Hd2dStage in stages:
+		var light: Hd2dLightPreset = stage.light
+		assert_eq(light.key, &"night")
+		assert_eq(stage.environment.background_color, base.background_color)
+		assert_gt(stage.sun.light_energy, base.sun_energy)
+		assert_gt(stage.environment.ambient_light_energy, base.ambient_energy)
+		assert_gt(light.sprite_tint.get_luminance(), base.sprite_tint.get_luminance())
+		assert_lt(light.sprite_tint.get_luminance(), day.sprite_tint.get_luminance() * 0.85)
+		assert_gt(light.sprite_tint.b, light.sprite_tint.r)
+		var brightness: float = BattleWaterLook.lit_luma(light)
+		assert_gt(brightness, BattleWaterLook.lit_luma(base) * 1.25)
+		assert_lt(brightness, BattleWaterLook.lit_luma(day) * 0.75)
+	assert_eq(battle.terrain.light_tint, battle.board.stage.light.sprite_tint)
+	var sky: MeshInstance3D = duel.stage_root.get_node("Sky")
+	var surface: StandardMaterial3D = sky.material_override
+	assert_eq(surface.albedo_color, duel.board.stage.light.ambient_color)
+	host.session.ctx.state.calendar.tick = 30
+	battle._apply_light()
+	duel._apply_light()
+	for stage: Hd2dStage in stages:
+		assert_eq(stage.light.key, &"day")
+		assert_almost_eq(stage.sun.light_energy, day.sun_energy, 0.001)
+		assert_eq(stage.light.sprite_tint, day.sprite_tint)
+	assert_eq(surface.albedo_color, Color.WHITE, "天亮后恢复甲板原色")
+	duel.queue_free()
+	host.clear()
+	# 宿主下一帧才排队释放视图，等附属滚动按钮随父节点退场。
+	await wait_process_frames(2)

@@ -14,7 +14,16 @@ const OMNI_RANGE: float = 3.0
 var _frames: int = 180
 var _variants: PackedStringArray = PackedStringArray()
 var _shadow_mode: int = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-## 基线时移轴层是否显示（场景描述可关掉移轴），还原时用。
+## 按每个实测场景保存原值。海上高档用 FXAA，且超过 1200 像素时关景深，
+## 不能按通用高档常量恢复，否则会把额外的开销带进后续样本。
+var _msaa_was: Viewport.MSAA
+var _screen_aa_was: Viewport.ScreenSpaceAA
+var _scale_was: float
+var _shadow_was: bool
+var _ssao_was: bool
+var _glow_was: bool
+var _far_was: bool
+var _near_was: bool
 var _tilt_was: bool = false
 var _vsync: bool = false
 var _vram: bool = false
@@ -83,6 +92,15 @@ func _shot(label: String) -> void:
 	if not _variants.is_empty():
 		variants = ["base"]
 		variants.append_array(_variants)
+	_msaa_was = viewport.msaa_3d
+	_screen_aa_was = viewport.screen_space_aa
+	_scale_was = viewport.scaling_3d_scale
+	_shadow_was = stage.sun.shadow_enabled
+	_ssao_was = stage.environment.ssao_enabled
+	_glow_was = stage.environment.glow_enabled
+	_far_was = stage.attributes.dof_blur_far_enabled
+	_near_was = stage.attributes.dof_blur_near_enabled
+	_tilt_was = stage.tilt.visible
 	for variant: String in variants:
 		for part: String in variant.split("+"):
 			_toggle(view, part, true)
@@ -133,18 +151,16 @@ func _toggle(view: Hd2dSeaView, variant: String, on: bool) -> void:
 		return
 	match variant:
 		"no_msaa":
-			stage.get_viewport().msaa_3d = (
-				Viewport.MSAA_DISABLED if on else Hd2dStage.MSAA[Hd2dStage.TIER_HIGH]
-			)
+			stage.get_viewport().msaa_3d = (Viewport.MSAA_DISABLED if on else _msaa_was)
 		"no_shadow":
-			stage.sun.shadow_enabled = not on and stage.light.shadows
+			stage.sun.shadow_enabled = not on and _shadow_was
 		"no_ssao":
-			environment.ssao_enabled = not on
+			environment.ssao_enabled = not on and _ssao_was
 		"no_glow":
-			environment.glow_enabled = not on
+			environment.glow_enabled = not on and _glow_was
 		"no_dof":
-			stage.attributes.dof_blur_far_enabled = not on
-			stage.attributes.dof_blur_near_enabled = not on
+			stage.attributes.dof_blur_far_enabled = not on and _far_was
+			stage.attributes.dof_blur_near_enabled = not on and _near_was
 		"no_tilt":
 			stage.tilt.visible = not on and _tilt_was
 		"no_overlays":
@@ -153,7 +169,7 @@ func _toggle(view: Hd2dSeaView, variant: String, on: bool) -> void:
 				(overlays as CanvasLayer).visible = not on
 		"scale_0.8", "scale_0.9":
 			stage.get_viewport().scaling_3d_scale = (
-				variant.trim_prefix("scale_").to_float() if on else 1.0
+				variant.trim_prefix("scale_").to_float() if on else _scale_was
 			)
 		"terrain_medium":
 			view.ground.set_tier(Hd2dStage.TIER_MEDIUM if on else Hd2dStage.TIER_HIGH)
@@ -221,17 +237,13 @@ func _toggle(view: Hd2dSeaView, variant: String, on: bool) -> void:
 				if chunk.water_mat != null:
 					chunk.water_mat.set_shader_parameter("detail", 1 if on else 2)
 		"smaa", "fxaa":
-			stage.get_viewport().msaa_3d = (
-				Viewport.MSAA_DISABLED if on else Hd2dStage.MSAA[Hd2dStage.TIER_HIGH]
-			)
+			stage.get_viewport().msaa_3d = (Viewport.MSAA_DISABLED if on else _msaa_was)
 			var mode: Viewport.ScreenSpaceAA = (
 				Viewport.SCREEN_SPACE_AA_SMAA
 				if variant == "smaa"
 				else Viewport.SCREEN_SPACE_AA_FXAA
 			)
-			stage.get_viewport().screen_space_aa = (
-				mode if on else Viewport.SCREEN_SPACE_AA_DISABLED
-			)
+			stage.get_viewport().screen_space_aa = (mode if on else _screen_aa_was)
 		"no_night_lights":
 			# 夜灯整盏关掉（点光与两盏灯笼一起）
 			for lamp: Node3D in view.ports.night_lights():
@@ -254,16 +266,13 @@ func _toggle(view: Hd2dSeaView, variant: String, on: bool) -> void:
 			if view.port_glow != null:
 				view.port_glow.visible = not on
 		"all_post_off":
-			environment.ssao_enabled = not on
-			environment.glow_enabled = not on
-			stage.attributes.dof_blur_far_enabled = not on
-			stage.attributes.dof_blur_near_enabled = not on
+			environment.ssao_enabled = not on and _ssao_was
+			environment.glow_enabled = not on and _glow_was
+			stage.attributes.dof_blur_far_enabled = not on and _far_was
+			stage.attributes.dof_blur_near_enabled = not on and _near_was
 			stage.tilt.visible = not on and _tilt_was
-			stage.get_viewport().msaa_3d = (
-				Viewport.MSAA_DISABLED if on else Hd2dStage.MSAA[Hd2dStage.TIER_HIGH]
-			)
+			stage.get_viewport().msaa_3d = (Viewport.MSAA_DISABLED if on else _msaa_was)
 	if variant == "base" and on:
-		_tilt_was = stage.tilt.visible
 		_print_lights(view)
 
 

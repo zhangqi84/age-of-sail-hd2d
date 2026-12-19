@@ -196,6 +196,8 @@ func test_scout_panel_becomes_card_lines() -> void:
 	panel.fields.append(InformationText.row(&"kind", TextRef.ui("common.yes")))
 	panel.fields.append(InformationText.row(&"speed", TextRef.ui("common.yes")))
 	panel.fields.append(InformationText.row(&"heading", TextRef.ui("common.no")))
+	panel.fields.append(InformationText.row(&"range", TextRef.ui("sea.attack.out_of_range", [2])))
+	panel.fields.append(InformationText.row(&"night", TextRef.ui("sea.attack.night")))
 	var answers: Array[Choice] = []
 	var ask: Callable = func() -> void: answers.append(await host.choose(panel))
 	ask.call()
@@ -205,6 +207,8 @@ func test_scout_panel_becomes_card_lines() -> void:
 	assert_false(host._panel.visible)
 	assert_true(view.card.extra_label.visible)
 	assert_string_contains(view.card.extra_label.text, " · ")
+	assert_string_contains(view.card.extra_label.text, "超出交战范围")
+	assert_string_contains(view.card.extra_label.text, "05:00–19:40")
 	var click: InputEventMouseButton = InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
@@ -262,3 +266,12 @@ func test_travel_input_queues_valued_command() -> void:
 	input.waiting = true
 	await wait_process_frames(2)
 	assert_eq(got.size(), 2, "暂停时不收")
+
+
+func test_attack_refusals_explain_time_and_range_without_replacing_rule_ids() -> void:
+	var night: TextRef = SeaPresentationRefs.resolve(SeaAttackFlow.message(781))
+	var none: TextRef = SeaPresentationRefs.resolve(SeaAttackFlow.message(778))
+	assert_string_contains(host.label(night), "夜间无法开战")
+	assert_string_contains(host.label(night), "05:00–19:40")
+	assert_string_contains(host.label(none), "2 格")
+	assert_string_contains(host.label(TextRef.ui("sea.quick.night")), "05:00–19:40")

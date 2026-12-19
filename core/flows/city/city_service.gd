@@ -108,7 +108,8 @@ func run_walk(ctx: FlowContext, port_id: int) -> CityExit:
 			if result.kind != FlowResult.Kind.OK:
 				return CityExit.interrupted(result)
 	if not _pending_resume.is_empty():
-		_apply_resume(port_id)
+		if _apply_resume(port_id):
+			ctx.events.emit(&"city.resumed", {"port_id": port_id})
 	var flow: CityWalkFlow = CityWalkFlow.new()
 	flow.side_menus = _side_menus.duplicate()
 	flow.side_menu_guards = _side_menu_guards.duplicate()
@@ -135,7 +136,7 @@ func leave_port(ctx: FlowContext, parent_cost: ActionCost) -> CityExit:
 
 ## DEC-CITY-SAVE：进港初始化、补给港刷新与进港剧情钩子都已照常跑完，最后放回存档时的站位与朝向。
 ## 路人不存，保持进港初态。港口不符、越界或站位不可通行（内容包改了地图）时留在入口并申报。
-func _apply_resume(port_id: int) -> void:
+func _apply_resume(port_id: int) -> bool:
 	var mark: Dictionary = _pending_resume
 	_pending_resume = {}
 	var saved_port: int = mark.get("port_id", -1)
@@ -158,11 +159,13 @@ func _apply_resume(port_id: int) -> void:
 		or CityMapRules.is_blocked(_walk.map, cell)
 	):
 		Diagnostics.warn(&"city.resume_rejected", {"port_id": port_id, "saved_port": saved_port})
-		return
+		return false
 	_walk.camera = camera
 	_walk.relative = relative
 	_walk.fraction = Vector2i(fraction_x, fraction_y)
 	_walk.direction = direction
+	CityActorRules.clear_hero_overlap(_walk.map, _walk.actors, _walk.position())
+	return true
 
 
 func _warn_once(key: StringName) -> void:

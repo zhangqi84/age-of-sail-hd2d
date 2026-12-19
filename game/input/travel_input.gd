@@ -49,13 +49,16 @@ const ACTIONS: Array[Array] = [
 	[&"app_sidebar_0", &"info"],
 	[&"app_menu", &"menu"],
 	[&"app_sidebar_1", &"organization"],
+	[&"app_fleet", &"fleet"],
 	[&"app_sidebar_2", &"command"],
 	[&"app_sidebar_3", &"fourth"],
+	[&"app_harbor_map", &"harbor_map"],
 ]
 ## 海上不在等输入时先记下、下一次等输入时补交的动作（取消即开航海菜单；下锚还会截断补间当帧生效；
 ## chart 为舰队栏“海图”快捷钮，A2 海上 01）。RC-418：任意点航行键（键盘 5、手柄 X）也补交——漂航时补间一拍接一拍，
 ## 等输入只在拍与拍之间一瞬，按下那一刻多半不在等输入，原来直接丢掉。只记按下（event_action 不认松开与连发）。
-const SEA_QUEUED: Array[StringName] = [&"cancel", &"stop", &"chart", &"destination"]
+## F4 在 action_pressed 里才由 fourth 转成 menu，收栏后仍在补间时也要接住。
+const SEA_QUEUED: Array[StringName] = [&"cancel", &"stop", &"chart", &"destination", &"fourth"]
 ## 侧栏四行的旅行动作，下标即港内 side_menu 序号（MENU26..29）。
 ## A2：港内追加 4“随身物”、5“系统”两个直达入口（HD 根层五项用 0、1、2、4、5）。
 const SIDEBAR: Array[StringName] = [
@@ -66,7 +69,8 @@ const SIDEBAR: Array[StringName] = [
 	&"items",
 	&"system",
 	&"harbor_map",
-	&"current_task"
+	&"current_task",
+	&"fleet"
 ]
 ## 屏幕上的方向键与动作按钮面板：桌面版不显示（用户 2026-10-21 定“实际游戏不需要方向键”，
 ## 左下角让给 HUD 舰队栏），只用键盘、手柄与点选；移动版或带触屏的设备照常显示，保证只用触屏能玩通。
@@ -74,9 +78,18 @@ const SIDEBAR: Array[StringName] = [
 static var show_touch_panel: bool = (
 	OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
 )
-## 设置里的“默认跑步”：为真时键盘、十字键默认跑，按住 app_run（Shift）或右扳机改走；鼠标、摇杆、触屏不受影响。
-static var default_run: bool = false
+## 设置里的“默认跑步”（用户 2026-12-15 1-A 缺省为真）：为真时键盘、十字键默认跑，按住 app_run（Shift）或右扳机改走；
+## 鼠标、摇杆、触屏不受影响。
+static var default_run: bool = true
 var sea: bool = false
+var steering: SeaSteering = SeaSteering.new()
+## 补间中排队的显式命令或点海面位置：先刷队列，长按与跨段代走不得抢占。
+var command_pending: bool:
+	get:
+		return _queued != &"" or _queued_target.x >= 0.0
+var movement_blocked: bool:
+	get:
+		return _movement_blocked()
 ## A2：F4 / 第四个直达键在港内开“随身物”（HD 根层第四项）；为假时照旧开“行动”，海上开“航海”。
 var city_items: bool = false
 ## DEC-MOVE-CONTINUOUS（RC-095）：城市连续移动。方向键、手柄只记下按住的方向（move_vector 每帧读），
@@ -120,6 +133,10 @@ var _tap_run: bool = false
 var _buttons: CanvasLayer
 var _pressed: Dictionary[String, Vector2i] = {}
 var _stick: Vector2 = Vector2.ZERO
+var _analog: bool = false
+var _pointer_course: Vector2 = Vector2.ZERO
+## 下锚前仍推着的摇杆须先回中。只跟踪该杆的两轴，不把键盘或菜单方向算进来。
+var _blocked_stick: Vector2 = Vector2.ZERO
 var _path_passable: Callable
 var _map_mode: bool = false
 var _queued: StringName = &""
@@ -236,6 +253,14 @@ func hold_direction(direction: int, pressed: bool) -> void:
 func action_pressed(action: StringName) -> void:
 	if action == &"fourth":
 		action = &"items" if city_items and not sea else &"menu"
+	elif action == &"harbor_map" and sea:
+		action = &"chart"
+	if sea and steering.enabled and not paused and not _map_mode:
+		if _queued == &"stop":
+			return
+		_pointer_course = Vector2.ZERO
+		if action in [&"stop", &"destination", &"landing", &"port_call", &"chart"]:
+			release_held(true)
 	if not waiting:
 		if not paused and not _map_mode and (action in SIDEBAR or sea and action in SEA_QUEUED):
 			_queued = action
@@ -243,8 +268,7 @@ func action_pressed(action: StringName) -> void:
 			if action == &"stop":
 				interrupted.emit(action, 0)
 		return
-	_queued = &""
-	_queued_target = NO_TARGET
+	_clear_queue()
 	if _map_mode:
 		if action in [&"confirm", &"cancel"]:
 			waiting = false
@@ -268,14 +292,16 @@ func set_paused(value: bool) -> void:
 	if paused == value:
 		return
 	if value:
-		_queued = &""
-		_queued_target = NO_TARGET
+		_clear_queue()
+		_pointer_course = Vector2.ZERO
 		_resume_waiting = waiting
 		waiting = false
 		stop_path()
 		release_held()
-		_right_armed = false
+		_press_armed = false
 		_tap_msec = -1
+		_tap_run = false
+		target_run = false
 		paused = true
 	else:
 		paused = false
@@ -295,8 +321,7 @@ func is_map_mode() -> bool:
 
 func set_map_mode(active: bool) -> void:
 	stop_path()
-	_queued = &""
-	_queued_target = NO_TARGET
+	_clear_queue()
 	_map_mode = active
 	waiting = active
 
@@ -306,6 +331,11 @@ func set_map_mode(active: bool) -> void:
 func queue_command(action: StringName, value: int) -> void:
 	if paused or _map_mode:
 		return
+	if sea and steering.enabled:
+		if _queued == &"stop":
+			return
+		if action in [&"landing", &"port_call"]:
+			release_held(true)
 	if waiting:
 		submit(action, value)
 		return
@@ -322,40 +352,70 @@ func submit(action: StringName, value: int) -> void:
 	answered.emit(action, value)
 
 
+func _clear_queue() -> void:
+	_queued = &""
+	_queued_target = NO_TARGET
+	_queued_command = false
+	_queued_value = 0
+
+
 func _flush_queued() -> void:
 	if not waiting or paused or _map_mode:
 		return
 	var action: StringName = _queued
 	var target: Vector2 = _queued_target
 	var command: bool = _queued_command
-	_queued = &""
-	_queued_target = NO_TARGET
-	_queued_command = false
+	var value: int = _queued_value
+	if _movement_blocked() and (action == &"move" or (action == &"" and target.x >= 0.0)):
+		_drop_move_queue()
+		return
+	_clear_queue()
 	if action != &"" and command:
-		submit(action, _queued_value)
+		submit(action, value)
 	elif action != &"":
 		action_pressed(action)
 	elif target.x >= 0.0:
 		target_selected.emit(target)
 
 
+## 开列或取消转弯时丢弃排队中的移动与点海面目标（keep_target 为真时保留刚写入的新改航点），保留停船和菜单直达命令。
+func _drop_move_queue(keep_target: bool = false) -> void:
+	_pointer_course = Vector2.ZERO
+	if not keep_target:
+		_queued_target = NO_TARGET
+	if _queued == &"move":
+		_queued = &""
+		_queued_command = false
+		_queued_value = 0
+
+
 func stop_path() -> void:
+	# 路径已停止，旧海面点击不能跨过下次等待门。保留停船、侧栏等显式命令的优先级。
+	_queued_target = NO_TARGET
 	path.clear()
 	held = -1
 	if not continuous:
 		# 连续移动时按住的键不随停路径清掉（撞人会停路径，键还按着就接着走）；暂停、进门时另清（release_held）。
 		_pressed.clear()
 		_stick = Vector2.ZERO
+		_analog = false
 	_path_passable = Callable()
 
 
 ## RC-132（RCW-0065）：进门时清掉按住的方向。设施菜单打开期间 GameUi 把方向键的松开也当菜单键截走，
 ## 这里收不到松键，回城后方向一直“按着”，主角又走回门里（门里推墙也照样判门，打烊时反复“关门了”）。
 ## 清掉后仍按着的键要松开再按才算（自动重复不重新算按住，见 update_direction）。
-func release_held() -> void:
+func release_held(cancel_turn: bool = false, keep_target: bool = false) -> void:
+	if cancel_turn:
+		_drop_move_queue(keep_target)
+		if steering.enabled:
+			steering.clear()
+			if _stick != Vector2.ZERO:
+				_blocked_stick = _stick
 	held = -1
 	_pressed.clear()
 	_stick = Vector2.ZERO
+	_analog = false
 	_stick_run = false
 	_trigger_run = false
 	_right_armed = false
@@ -365,12 +425,35 @@ func _movement_blocked() -> bool:
 	return move_blocked.is_valid() and move_blocked.call()
 
 
+## 独立跟踪左摇杆回中锁：暂停、选格或菜单阻断期间回中也能解锁，避免退出后单轴推动被旧轴卡死。
+func _track_blocked_stick(event: InputEvent) -> bool:
+	if _blocked_stick == Vector2.ZERO or not event is InputEventJoypadMotion:
+		return false
+	var motion: InputEventJoypadMotion = event as InputEventJoypadMotion
+	if motion.axis not in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
+		return false
+	_blocked_stick[motion.axis] = motion.axis_value
+	if _blocked_stick.length() < STICK_DEAD_ZONE:
+		_blocked_stick = Vector2.ZERO
+	return true
+
+
 func _block_unhandled(event: InputEvent) -> bool:
+	if paused:
+		_track_blocked_stick(event)
+		return true
 	if not _movement_blocked():
 		return false
-	# 主栏/菜单占着输入期间，阻断摇杆回中与新移动输入，但放行按键/手柄松开以防残键。
+	# 主栏/菜单占着输入期间，阻断新移动输入，但放行按键/手柄松开与左摇杆回中以防残键。
 	if (event is InputEventKey or event is InputEventJoypadButton) and not event.is_pressed():
 		update_direction(event)
+	elif event is InputEventJoypadMotion:
+		if _track_blocked_stick(event):
+			return true
+		var motion: InputEventJoypadMotion = event as InputEventJoypadMotion
+		var dead: float = STICK_DEAD_ZONE if continuous or (sea and steering.enabled) else DEAD_ZONE
+		if motion.axis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y] and absf(motion.axis_value) < dead:
+			update_direction(event)
 	return true
 
 
@@ -406,7 +489,7 @@ func _run_key() -> bool:
 
 
 func next_direction(position: Vector2i) -> int:
-	if paused or _map_mode:
+	if paused or _map_mode or _movement_blocked():
 		return -1
 	var reached: int = path.find(position)
 	if reached >= 0:
@@ -449,18 +532,23 @@ func set_destination(start: Vector2i, target: Vector2i, passable: Callable) -> b
 	return false
 
 
+func _stop_pending() -> bool:
+	return sea and steering.enabled and not _map_mode and _queued == &"stop"
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if paused or _block_unhandled(event) or _city_walk() and _walk_run_pointer(event):
+	if _block_unhandled(event) or _city_walk() and _walk_run_pointer(event):
 		return
-	if event is InputEventScreenTouch or event is InputEventMouseButton:
+	if event is InputEventScreenTouch or (not sea and event is InputEventMouseButton):
 		_press_armed = _press_armed or event.is_pressed()
 	var armed: bool = _press_armed
 	# 松手即使发生在动画等待/菜单应答之后，也必须清除连续移动。
 	var direction: int = update_direction(event)
-	if not waiting:
-		_queue_event(event, armed)
-		if sea and not _map_mode and direction >= 0 and event.is_pressed():
-			interrupted.emit(&"move", direction)
+	if not waiting or _stop_pending():
+		if not _stop_pending():
+			_queue_event(event, armed)
+			if sea and not _map_mode and direction >= 0 and event.is_pressed():
+				interrupted.emit(&"move", direction)
 		return
 	if event is InputEventMouseButton:
 		var mouse: InputEventMouseButton = event
@@ -547,13 +635,23 @@ func _queue_event(event: InputEvent, armed: bool) -> void:
 			action_pressed(&"cancel")
 			get_viewport().set_input_as_handled()
 		elif _clicked(mouse, armed):
+			if steering.enabled:
+				if _queued == &"stop":
+					return
+				release_held(true)
 			_queued_target = mouse.position
 			interrupted.emit(&"destination", 0)
 		return
 	if event is InputEventScreenTouch:
 		var touch: InputEventScreenTouch = event
 		if not touch.pressed and armed:
+			if steering.enabled:
+				if _queued == &"stop":
+					return
+				release_held(true)
 			_queued_target = touch.position
+			if steering.enabled:
+				interrupted.emit(&"destination", 0)
 		return
 	var action: StringName = event_action(event)
 	if action in SIDEBAR or action in SEA_QUEUED:
@@ -564,8 +662,51 @@ func _queue_event(event: InputEvent, armed: bool) -> void:
 ## 鼠标点地：海上按下就算（DEC-MOVE-CONTINUOUS：点一下当帧起航；海上没有拖动操作），城市照旧松开才算。
 func _clicked(mouse: InputEventMouseButton, armed: bool) -> bool:
 	if sea:
-		return GameInputActions.pressed(mouse, &"app_confirm")
+		return (
+			mouse.device != InputEvent.DEVICE_ID_EMULATION
+			and GameInputActions.pressed(mouse, &"app_confirm")
+		)
 	return mouse.is_action_released(&"app_confirm") and armed
+
+
+## Shift 点海面只指定航向。与点目的地一样，先到达补间的命令门，停船优先。
+func point_course(goal: Vector2) -> bool:
+	if not steering.enabled or paused or _map_mode or _movement_blocked() or _queued == &"stop":
+		return false
+	release_held()
+	if steering.redirect(goal):
+		return true
+	_pointer_course = goal
+	queue_command(&"move", SeaSteering.sector(goal))
+	if _queued == &"move":
+		interrupted.emit(&"steer", 0)
+	return true
+
+
+## 摇杆保留两轴比值；键盘、十字键与触控方向按钮仍给绝对方位。
+func sea_goal(direction: int) -> Vector2:
+	if _pointer_course != Vector2.ZERO and _queued != &"move":
+		var goal: Vector2 = _pointer_course
+		_pointer_course = Vector2.ZERO
+		return goal
+	if _analog and _pressed.is_empty() and direction == held:
+		return _stick.normalized()
+	return Vector2(SEA_DIRS[direction]).normalized()
+
+
+func _sea_stick(motion: InputEventJoypadMotion) -> int:
+	if _blocked_stick != Vector2.ZERO:
+		_blocked_stick[motion.axis] = motion.axis_value
+		if _blocked_stick.length() < STICK_DEAD_ZONE:
+			_blocked_stick = Vector2.ZERO
+		return -1
+	# 用整体幅度判断死区，不能把偏东 12° 的小分量抹掉。
+	_stick[motion.axis] = motion.axis_value
+	_analog = _stick.length() >= (0.4 if _analog else DEAD_ZONE)
+	if not _pressed.is_empty():
+		return -1
+	held = SeaSteering.sector(_stick) if _analog else -1
+	return held
 
 
 func update_direction(event: InputEvent) -> int:
@@ -579,11 +720,16 @@ func update_direction(event: InputEvent) -> int:
 		if motion.axis not in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
 			return -1
 		# 连续移动时摇杆按原值记（360°，move_vector 里按半径取死区）。
+		if sea and steering.enabled and not _map_mode:
+			return _sea_stick(motion)
+		_track_blocked_stick(event)
 		var keep: bool = continuous or absf(motion.axis_value) >= DEAD_ZONE
 		_stick[motion.axis] = motion.axis_value if keep else 0.0
 		_stick_run = _stick.length() >= (STICK_RUN_OFF if _stick_run else STICK_RUN_ON)
 	elif event is InputEventKey:
 		var key: InputEventKey = event
+		if sea and steering.enabled and not _map_mode and key.echo:
+			return -1
 		var identifier: String = (
 			"key:%d" % (key.keycode if key.keycode != 0 else key.physical_keycode)
 		)
@@ -603,12 +749,16 @@ func update_direction(event: InputEvent) -> int:
 	else:
 		return -1
 	var vector: Vector2 = _stick
+	if sea and steering.enabled and not _map_mode:
+		vector = Vector2.ZERO
 	for key: String in _pressed:
 		vector += Vector2(_pressed[key])
 	var cell: Vector2i = Vector2i(signf(vector.x), signf(vector.y))
 	if not sea and cell.x != 0 and cell.y != 0:
 		cell = Vector2i(cell.x, 0) if absf(vector.x) >= absf(vector.y) else Vector2i(0, cell.y)
 	held = (SEA_DIRS if sea else CITY_DIRS).find(cell)
+	if _analog and _pressed.is_empty() and not _map_mode:
+		held = SeaSteering.sector(_stick)
 	return held if direction >= 0 else -1
 
 

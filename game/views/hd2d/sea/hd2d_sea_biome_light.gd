@@ -98,28 +98,29 @@ func dominant_at(center: Vector2) -> String:
 
 ## 光照目标：在预设上按权重修正。weather 为 clear / storm / calm / fog；权重为空时就是预设本身。
 func target(
-	preset: Hd2dLightPreset, weights: PackedFloat32Array, weather: StringName
+	preset: Hd2dLightPreset,
+	weights: PackedFloat32Array,
+	weather: StringName,
+	cycle: Hd2dSeaDaylight
 ) -> Dictionary:
-	# 与航行 demo 相同：各天气都按地貌混合阳光、环境、天空色（档案缺项时用预设色参与混合）。
-	var by_color: bool = not weights.is_empty()
-	var dark: bool = preset.key in [&"night", &"storm"] or weather == &"storm"
+	# 地区暖光只在日间占主导。晨昏保留低角度光色，夜间和恶劣天气回到各自预设。
+	# 不用 preset.key 切换高光，避免跨过两段中点时整片海突然闪亮。
+	var night: float = cycle.night_amount()
+	var day: float = cycle.amount(&"day")
+	var sun: Color = _color(weights, "sun_color", preset.sun_color)
+	var ambient: Color = _color(weights, "amb_color", preset.ambient_color)
+	var glare: Color = _color(weights, "glare_color", Color(1.0, 0.85, 0.6))
 	var result: Dictionary = {
-		"sun_color":
-		_color(weights, "sun_color", preset.sun_color) if by_color else preset.sun_color,
-		"ambient_color":
-		_color(weights, "amb_color", preset.ambient_color) if by_color else preset.ambient_color,
-		"background_color":
-		(
-			_color(weights, "sky_color", preset.background_color)
-			if by_color
-			else preset.background_color
-		),
-		"sun_energy": preset.sun_energy * _number(weights, "sun_energy", 1.0),
+		"sun_color": preset.sun_color.lerp(sun, day),
+		"ambient_color": preset.ambient_color.lerp(ambient, day),
+		"background_color": _color(weights, "sky_color", preset.background_color),
+		"sun_energy": preset.sun_energy * lerpf(1.0, _number(weights, "sun_energy", 1.0), day),
 		"exposure": preset.exposure * _number(weights, "env_exposure", 1.0),
-		"saturation": _number(weights, "env_saturation", 1.0),
+		"saturation": lerpf(_number(weights, "env_saturation", 1.0), 0.96, night),
 		"tilt": _number(weights, "tilt", 1.0),
-		"glare": 0.0 if dark else _number(weights, "glare", 0.0),
-		"glare_color": _color(weights, "glare_color", Color(1.0, 0.85, 0.6)),
+		"glare": _number(weights, "glare", 0.0) * (1.0 - night - cycle.weather_weight),
+		"glare_color": glare.lerp(Color("85a8e3"), night),
+		"spark_gain": lerpf(0.46, 0.28, night),
 		"fog": 1.0 if weather in [&"fog", &"storm"] else _number(weights, "fog", 1.0),
 	}
 	return result

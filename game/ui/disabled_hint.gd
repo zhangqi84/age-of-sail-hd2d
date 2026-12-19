@@ -108,16 +108,42 @@ func _init() -> void:
 
 
 func open(button: Button, option: MenuOption, host: GameUi) -> void:
+	_open(button, option.hint, host.label, host)
+
+
+func watch_combat(button: Button, hint: Array[TextRef], hud: HdBattleHud) -> void:
+	if hint.is_empty() or not button.disabled:
+		return
+	button.set_meta(&"lock_hint", true)
+	var reveal: Callable = func() -> void:
+		if not hud.paused:
+			_open(button, hint, hud.label, null)
+	button.focus_entered.connect(reveal)
+	button.focus_exited.connect(close.bind(button))
+	button.mouse_entered.connect(reveal)
+	button.mouse_exited.connect(close.bind(button))
+	button.tree_exiting.connect(close.bind(button))
+	button.set_meta(
+		REFUSE,
+		func() -> void:
+			if not hud.paused:
+				hud.ui_sound.emit(&"reject")
+				reveal.call()
+	)
+	button.gui_input.connect(_native_input.bind(button))
+
+
+func _open(button: Button, hint: Array[TextRef], resolve: Callable, host: GameUi) -> void:
 	if not is_instance_valid(button) or not button.is_visible_in_tree():
 		return
 	_owner = button
-	_paper = paper_mode(host)
-	_title.text = host.label(TextRef.ui("facility.locked.title", [button.text]))
+	_paper = host != null and paper_mode(host)
+	_title.text = resolve.call(TextRef.ui("facility.locked.title", [button.text]))
 	# A3 通-02：设施里是一张小纸签，只写原因（和下一步），不写“××：暂时不能用”标题。
 	_title.visible = not _paper
-	_reason.text = host.label(option.hint[0])
-	var next: TextRef = option.hint[1] if option.hint.size() > 1 else null
-	_next.text = host.label(next) if next != null else ""
+	_reason.text = resolve.call(hint[0])
+	var next: TextRef = hint[1] if hint.size() > 1 else null
+	_next.text = resolve.call(next) if next != null else ""
 	_next.visible = next != null
 	# 说明都是一句话，不自动换行，气泡按最长一行定宽（自动换行的标签在顶层面板里会按一字一行撑高）。
 	for label: Label in [_title, _reason, _next]:

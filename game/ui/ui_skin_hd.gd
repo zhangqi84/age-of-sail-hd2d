@@ -67,25 +67,25 @@ const MENU_ICONS: Dictionary = {
 		"info.port_map",
 		"info.current_task"
 	],
-	# A2 城市 09、16：港内人事、系统子菜单与海上同一套图标。
-	"city.sidebar.menu27":
+	# A2 城市 09、16 与 DEC-FLEET-MENU-SPLIT：港内与海上“人事”“舰队”“系统”同一套图标。
+	"city.sidebar.menu27": ["personnel.captain", "personnel.assign"],
+	"city.sidebar.fleet":
 	[
-		"personnel.captain",
-		"personnel.assign",
+		"sea.formation",
 		"personnel.crew",
 		"personnel.crew_ratio",
-		"personnel.scrap",
-		"personnel.load"
+		"personnel.load",
+		"personnel.scrap"
 	],
 	"city.sidebar.functions": ["verb.settings", "verb.save", "verb.load", "verb.quit"],
-	"sea.menu27":
+	"sea.menu27": ["personnel.captain", "personnel.assign"],
+	"sea.fleet":
 	[
-		"personnel.captain",
-		"personnel.assign",
+		"sea.formation",
 		"personnel.crew",
 		"personnel.crew_ratio",
-		"personnel.scrap",
-		"personnel.load"
+		"personnel.load",
+		"personnel.scrap"
 	],
 	"sea.29":
 	[

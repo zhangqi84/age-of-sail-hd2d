@@ -282,7 +282,7 @@ def build_state(
     allocated.extend(row["uid"] for fleet in state["fleets"] for row in fleet["ships"])
     state["meta"] = {
         "data_version": version,
-        "rules_version": "1",
+        "rules_version": "2",
         "hero": state["player"]["hero_id"],
         "next_uid": max(allocated, default=0) + 1,
     }

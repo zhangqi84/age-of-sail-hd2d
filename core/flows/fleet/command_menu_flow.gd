@@ -19,8 +19,9 @@ static func menu(ctx: FlowContext, key: StringName) -> MenuSpec:
 	var result: MenuSpec = MenuSpec.make(key)
 	var sea: bool = ctx.state.world.current_port_id == -1
 	for index: int in TEXT.size():
-		# A2（DEC-MODERNIZE）：港内永远灰的侦察、交涉、战斗不列出；选项值不变。
-		if not sea and index < 3:
+		# DEC-FLEET-MENU-SPLIT：队形变更（原第 3 项）已迁入独立“舰队”指令树；
+		# A2（DEC-MODERNIZE）：港内永远灰的侦察、交涉、战斗不列出；其余选项值保持不变。
+		if index == 3 or (not sea and index < 3):
 			continue
 		result.options.append(
 			MenuOption.make(index, InformationText.menu(TEXT[index]), mask[index])
@@ -30,15 +31,21 @@ static func menu(ctx: FlowContext, key: StringName) -> MenuSpec:
 
 static func run(ctx: FlowContext, key: StringName) -> FlowResult:
 	var owner: GameState = ctx.state
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while ctx.state == owner:
 		var spec: MenuSpec = menu(ctx, key)
 		var mask: Array[bool] = enabled(ctx)
-		var answer: Choice = await ctx.ui.choose(spec)
+		var answer: Choice = await cursor.choose(ctx, spec)
 		if ctx.state != owner:
 			return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
 		if answer.cancelled or answer.value == 255:
 			return FlowResult.make()
-		if answer.value < 0 or answer.value >= mask.size() or not mask[answer.value]:
+		if (
+			answer.value < 0
+			or answer.value >= mask.size()
+			or answer.value == 3
+			or not mask[answer.value]
+		):
 			continue
 		var result: FlowResult = FlowResult.make()
 		match answer.value:
@@ -51,8 +58,6 @@ static func run(ctx: FlowContext, key: StringName) -> FlowResult:
 					return result
 			2:
 				return await SeaAttackFlow.run(ctx)
-			3:
-				result = await FormationFlow.run(ctx, spec)
 			4:
 				result = await RationFlow.run(ctx)
 			5:

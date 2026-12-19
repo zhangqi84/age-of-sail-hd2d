@@ -255,3 +255,52 @@ func test_round_without_calendar_cancels_after_first_slot_without_ticking() -> v
 	assert_eq(_codes().count(&"combat.calendar_unwired"), 1)
 	assert_eq(session.state.calendar.tick, tick)
 	assert_eq(session.battle.round_seq, 0)
+
+
+func test_retreat_hint_excludes_land_and_does_not_change_map() -> void:
+	var session: BattleSession = CombatFixture.session([], fail_test)
+	var battle: BattleState = session.battle
+	var unit: BattleUnit = battle.sides[0].units[0]
+	unit.position = Vector2i(50, 3)
+	battle.map.tiles.fill(1)
+	for y: int in BattleMap.HEIGHT:
+		battle.map.tiles[AiScores.index(Vector2i(51, y))] = 0x84
+	var before: PackedByteArray = battle.map.tiles.duplicate()
+	var retreat: MenuOption = CommandRules.options(battle, unit, battle.viewport, false)[7]
+	assert_false(retreat.enabled)
+	var args: Array = retreat.hint[1].args
+	var nearest: TextRef = args[0]
+	var distance: int = args[1]
+	var closed: TextRef = args[2]
+	assert_eq(nearest.id, &"ui:sea.gauge.dir_0")
+	assert_eq(distance, 3)
+	assert_eq(closed.id, &"ui:sea.gauge.dir_2")
+	assert_eq(before, battle.map.tiles)
+	unit.position.y = 0
+	assert_true(CommandRules.options(battle, unit, battle.viewport, false)[7].hint.is_empty())
+
+
+func test_retreat_hint_separates_closed_edges_in_both_locales() -> void:
+	var map: BattleMap = BattleMap.new()
+	map.tiles.fill(0x84)
+	map.tiles[AiScores.index(Vector2i(0, 10))] = 1
+	var text: TextService = TextService.load_from("res://content/text")
+	for count: int in [3, 2]:
+		if count == 2:
+			map.tiles[AiScores.index(Vector2i(10, 47))] = 1
+		var line: TextRef = CommandRules.retreat_hint(map, Vector2i(5, 10))[1]
+		text.set_locale(&"zh_Hans")
+		assert_string_contains(text.plain(line), "北、东、南侧" if count == 3 else "北、东侧")
+		text.set_locale(&"zh_Hant")
+		assert_string_contains(text.plain(line), "北、東、南側" if count == 3 else "北、東側")
+
+
+func test_battle_defeat_distinguishes_duel_crew_and_hull() -> void:
+	var battle: BattleState = BattleState.new()
+	var ship: BattleUnit = BattleUnit.new()
+	battle.sides[2].is_player = true
+	battle.sides[2].units.append(ship)
+	assert_eq(OutcomeFlow.defeat_reason(battle, 7), &"battle_duel")
+	assert_eq(OutcomeFlow.defeat_reason(battle, 5), &"battle_sunk")
+	ship.durability = 1
+	assert_eq(OutcomeFlow.defeat_reason(battle, 5), &"battle_crew")

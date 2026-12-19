@@ -47,6 +47,18 @@ func test_reset_restores_leaked_state() -> void:
 	UiScale.factor = scale * 2.0
 	Engine.time_scale = 4.0
 	Input.action_press(&"ui_accept")
+	var saved_focus: Callable = UiScale.focus_probe
+	UiScale.focus_probe = func() -> bool: return true
+	var press: InputEventMouseButton = InputEventMouseButton.new()
+	press.button_index = MOUSE_BUTTON_LEFT
+	press.pressed = true
+	Input.parse_input_event(press)
+	Input.flush_buffered_events()
+	ModelCpuData.readbacks = 5
+	Hd2dTaskWait.limit_ms = 50
+	assert_true(Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT))
+	assert_true(UiScale.pointer_held())
+	assert_gte(UiScale._held_since, 0)
 	hook.call(&"_reset_ui_state", null)
 	assert_true(Hd2dCityWayfinding.enabled)
 	assert_false(Hd2dCityView.continuous_default, "测试里城市默认逐格（运行开始时预钩子定的）")
@@ -55,6 +67,12 @@ func test_reset_restores_leaked_state() -> void:
 	assert_eq(UiScale.factor, scale)
 	assert_eq(Engine.time_scale, 1.0)
 	assert_false(Input.is_action_pressed(&"ui_accept"), "按下没放开的动作不带到下一个脚本")
+	assert_false(Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT), "按下没抬起的鼠标键不带到下一个脚本")
+	assert_eq(UiScale._held_since, -1, "复位后按住起始时间戳直接由快照清零（先于 pointer_held 查询校验）")
+	assert_false(UiScale.pointer_held(), "复位后 UiScale 不再误判指针按着")
+	assert_eq(ModelCpuData.readbacks, 0, "全局模型读回计数复位")
+	assert_eq(Hd2dTaskWait.limit_ms, Hd2dTaskWait.LIMIT_MS, "全局任务等待上限复位")
+	UiScale.focus_probe = saved_focus
 
 
 func test_snapshot_is_a_copy() -> void:

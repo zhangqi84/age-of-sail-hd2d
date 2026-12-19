@@ -45,6 +45,22 @@ static func scale_for(view: FacilityView) -> float:
 	return view.layout_scale() if view.visible else UiScale.factor
 
 
+## 回车先交宿主消费，避免共享编辑器先提交脏文本、宿主再把这次纠偏当成第二次确认。
+static func field(ui: GameUi, minimum: int, maximum: int) -> SpinBox:
+	var number: SpinBox = SpinBox.new()
+	number.min_value = minimum
+	number.max_value = maximum
+	number.get_line_edit().text_submitted.connect(
+		func(_value: String) -> void:
+			# 提交会同步打开下一菜单；先吃掉当前Enter，避免穿透成第二次回答。
+			ui.get_viewport().set_input_as_handled()
+			ui._accept_edit()
+	)
+	number.value = HdNumberInput.take_initial(minimum, maximum)
+	UiScale.touch_minimum(number)
+	return number
+
+
 ## number 已在 list 中；在其位置换成“减 数字 加”一行，下方加滑条、上下限和步进键。scale 为 1280 设计单位倍率。
 static func build(list: VBoxContainer, number: SpinBox, art: ArtResolver, scale: float) -> void:
 	var k: float = scale / 1.5
@@ -67,6 +83,7 @@ static func build(list: VBoxContainer, number: SpinBox, art: ArtResolver, scale:
 	number.custom_minimum_size = Vector2(330, 130) * k
 	_hide_spin_buttons(number)
 	_dress_field(number, art, k)
+	bind_editor(number)
 	var track: HSlider = slider(number, art, k)
 	list.add_child(track)
 	list.move_child(track, row.get_index() + 1)
@@ -120,10 +137,10 @@ static func _live_line(
 ## 数字框：SpinBox 的字设成透明，上面叠一个带千分位的标签；键入时跟着框里的字走。
 static func _dress_field(number: SpinBox, art: ArtResolver, k: float) -> void:
 	var edit: LineEdit = number.get_line_edit()
-	# RC-155 跟进（用户看图）：框里不画光标竖线；数字仍可键入，减、加与滑条照常。
+	# 编辑态使用原生文字和光标，避免千位分隔符与插入点错位。
 	edit.add_theme_color_override(&"caret_color", Color.TRANSPARENT)
 	edit.add_theme_color_override(&"font_color", Color.TRANSPARENT)
-	edit.add_theme_color_override(&"selection_color", Color.TRANSPARENT)
+	edit.add_theme_color_override(&"selection_color", Color("94682f66"))
 	edit.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	edit.add_theme_font_override(&"font", UiSkinHd.font(true))
 	edit.add_theme_font_size_override(&"font_size", ceili(DIGIT_SIZE * k))
@@ -137,14 +154,52 @@ static func _dress_field(number: SpinBox, art: ArtResolver, k: float) -> void:
 	shown.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	ParchmentSkin.text(shown, ParchmentSkin.INK, ceili(DIGIT_SIZE * k), true)
 	number.add_child(shown)
+	edit.editing_toggled.connect(
+		func(editing: bool) -> void:
+			shown.visible = not editing
+			number.set_meta(&"normal_ink", ParchmentSkin.INK if editing else Color.TRANSPARENT)
+			edit.add_theme_color_override(
+				&"caret_color", ParchmentSkin.INK if editing else Color.TRANSPARENT
+			)
+			edit.add_theme_color_override(
+				&"font_color", ParchmentSkin.INK if editing else Color.TRANSPARENT
+			)
+			if not editing:
+				shown.text = DisplayFormat.money(roundi(number.value))
+	)
 	var show_value: Callable = func(value: float) -> void:
 		shown.text = DisplayFormat.money(roundi(value))
 	show_value.call(number.value)
 	number.value_changed.connect(show_value)
-	edit.text_changed.connect(
-		func(typed: String) -> void:
-			var digits: String = typed.strip_edges()
-			shown.text = DisplayFormat.money(int(digits)) if digits.is_valid_int() else digits
+
+
+## 数量卡和无美术的简版共用。预览不触发二次调整，外部直接赋值则接管未提交的原文。
+static func bind_editor(number: SpinBox) -> void:
+	HdEditableNumber.attach(number, null, preview.bind(number))
+	number.value_changed.connect(
+		func(value: float) -> void:
+			if number.has_meta(&"dirty_text") and not number.get_meta(&"previewing", false):
+				HdEditableNumber.adjust(number, roundi(value), number.set_value_no_signal)
+	)
+
+
+## 共享编辑器以无信号方式预览数值；把预览同步给合计、滑条、投资进度和上下限提示。
+static func preview(value: int, number: SpinBox) -> void:
+	number.set_meta(&"previewing", true)
+	number.value_changed.emit(float(value))
+	number.remove_meta(&"previewing")
+
+
+## 统一接管所有非键入改值。到达边界时也要撤销旧输入和提示。
+static func adjust(number: SpinBox, next: float) -> void:
+	HdEditableNumber.adjust(
+		number,
+		roundi(next),
+		func(target: int) -> void:
+			if roundi(number.value) == target:
+				preview(target, number)
+			else:
+				number.value = target
 	)
 
 
@@ -168,7 +223,8 @@ static func slider(number: SpinBox, art: ArtResolver, k: float) -> HSlider:
 	slider.add_theme_icon_override(&"grabber", ParchmentSkin.icon(art, "slider.knob", 44 * k))
 	var hover: Texture2D = ParchmentSkin.icon(art, "slider.knob.hover", 44 * k)
 	slider.add_theme_icon_override(&"grabber_highlight", hover)
-	slider.value_changed.connect(func(value: float) -> void: number.value = value)
+	slider.value_changed.connect(func(value: float) -> void: adjust(number, value))
+	slider.drag_started.connect(func() -> void: adjust(number, slider.value))
 	number.value_changed.connect(func(value: float) -> void: slider.set_value_no_signal(value))
 	# 刻度线画在轨道下沿，美术说明用代码画。
 	slider.draw.connect(
@@ -213,7 +269,7 @@ static func _steps(number: SpinBox, art: ArtResolver, k: float) -> HBoxContainer
 		step.focus_mode = Control.FOCUS_NONE
 		step.custom_minimum_size = Vector2(130, 52) * k
 		ParchmentSkin.button(step, art, "step", ceili(BODY_SIZE * k))
-		step.pressed.connect(func() -> void: number.value += delta)
+		step.pressed.connect(func() -> void: adjust(number, number.value + delta))
 		row.add_child(step)
 	return row
 
@@ -448,11 +504,13 @@ static func plain_steps(ui: GameUi) -> void:
 	UiScale.control_constant(row, &"separation", UiSkin.SELECTION_SPACING)
 	ui._list.add_child(row)
 	for delta: int in [-1, 1]:
-		var adjust: Button = Button.new()
-		adjust.text = "−" if delta < 0 else "+"
-		UiScale.touch_minimum(adjust, Vector2(88, 44))
-		adjust.pressed.connect(func() -> void: ui._number.value += delta)
-		row.add_child(adjust)
+		var step: Button = Button.new()
+		step.text = "−" if delta < 0 else "+"
+		UiScale.touch_minimum(step, Vector2(88, 44))
+		step.pressed.connect(
+			func() -> void: HdNumberInput.adjust(ui._number, ui._number.value + delta)
+		)
+		row.add_child(step)
 
 
 ## 手柄按键说明：text 为空时隐藏（不是 HD 数量面板时 list 里没有这一行，什么也不做）。
@@ -549,7 +607,7 @@ static func step_button(
 	button.custom_minimum_size = Vector2(100, 100) * k
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	button.focus_mode = Control.FOCUS_NONE
-	button.pressed.connect(func() -> void: number.value += delta)
+	button.pressed.connect(func() -> void: adjust(number, number.value + delta))
 	var glyph: TextureRect = TextureRect.new()
 	glyph.texture = UiSkinHd.texture(art, "parchment.icon." + key)
 	glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE

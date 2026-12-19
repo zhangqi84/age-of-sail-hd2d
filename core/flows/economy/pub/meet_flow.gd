@@ -7,6 +7,7 @@ extends RefCounted
 
 static func run(ctx: FlowContext, port_id: int) -> FlowResult:
 	var d: FacilityDialog = FacilityDialog.new(ctx)
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while d.valid():
 		var options: Array[MenuOption] = []
 		var listed: Array[int] = candidates(ctx, port_id)
@@ -26,7 +27,7 @@ static func run(ctx: FlowContext, port_id: int) -> FlowResult:
 		if options.is_empty():
 			await _nobody(ctx)
 			return d.result()
-		var target: Choice = await ctx.ui.choose(roster(ctx, port_id, listed, options))
+		var target: Choice = await cursor.choose(ctx, roster(ctx, port_id, listed, options))
 		if not d.valid():
 			return FlowResult.make(FlowResult.Kind.LOAD_REQUESTED)
 		if target.cancelled:
@@ -104,10 +105,11 @@ static func _card_action(ctx: FlowContext, port_id: int, person_id: int, value: 
 
 static func person_menu(ctx: FlowContext, port_id: int, person_id: int) -> FlowResult:
 	var d: FacilityDialog = FacilityDialog.new(ctx)
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while d.valid():
 		var menu: MenuSpec = MenuSpec.make(&"pub.person.action", actions(ctx, port_id))
 		menu.context["person_id"] = person_id
-		var action: Choice = await ctx.ui.choose(menu)
+		var action: Choice = await cursor.choose(ctx, menu)
 		if not d.valid():
 			return d.result()
 		if action.cancelled:
@@ -146,7 +148,10 @@ static func act(d: FacilityDialog, port_id: int, person_id: int, value: int) -> 
 					return null
 				ctx.services.fleet.pub_drink(person_id)
 				# RC-168：原版付完钱不说话；改为说明花了多少。A3 酒-09（分镜 4.7）：走左下短讯，不进对白。
-				ctx.events.emit(&"economy.fee_paid", {"what": "person_treat", "money": price})
+				var guest: TextRef = InformationText.person_name(ctx.state.person(person_id))
+				ctx.events.emit(
+					&"economy.fee_paid", {"what": "person_treat", "money": price, "name": guest}
+				)
 		1:
 			var gossip: FlowResult = await PubGossipFlow.run(ctx, port_id, person_id)
 			if gossip.kind not in [FlowResult.Kind.OK, FlowResult.Kind.CANCELLED]:

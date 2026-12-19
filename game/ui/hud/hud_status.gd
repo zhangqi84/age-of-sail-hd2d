@@ -41,7 +41,10 @@ static func _update(
 	# RC-399（用户 11-26 定 B）：剧情下一站只在变了时闪现约 4 秒；收起后回落成没有剧情行的样子
 	# （有委托写委托，没有就整条隐藏）。港图目标牌与城里红印照常按剧情优先高亮（strip_targets）。
 	var key: String = TaskGoal.story_key(ctx)
-	var story: bool = flash == null or flash.show_story(state, key, Time.get_ticks_msec())
+	var story: bool = (
+		flash == null
+		or flash.show_story(state, key, Time.get_ticks_msec(), StoryGoal.is_pinned(state))
+	)
 	var on_map: bool = not (
 		TaskGoal.strip_targets(ctx).is_empty() if story else TaskGoal.targets(ctx).is_empty()
 	)
@@ -71,13 +74,24 @@ static func _update(
 		_fleet_bar(hud, ui, resolver, state, fleet)
 		hud.fleet_bar.set_chart_caption(ui.label(TextRef.ui("hud.chart")))
 		hud.fleet_bar.chart_button.disabled = state.world.total_charted == 0
-		hud.fleet_bar.set_tags(status_tags(session.ctx, fleet, ui.label))
+		var tags: Array = status_tags(session.ctx, fleet, ui.label)
+		hud.fleet_bar.set_tags(tags)
 		hud.voyage = state.voyage
 		# 方案乙（用户 2026-11-02）：海上资源条与舰队栏天气行，口径见 SeaGauges。
 		var speed: int = session.ctx.services.voyage.get_actual_speed()
+		hud.fleet_bar.set_readings(state.voyage, fleet.heading, speed, ui.label)
 		var gauges: SeaGauges.Bar = SeaGauges.bar(state, fields[0], ui.label)
-		var weather: String = SeaGauges.weather(state.voyage, speed, ui.label)
-		hud.set_sea_status(gauges.fields, weather, gauges.alerts, gauges.icons)
+		var weather: String = SeaGauges.weather(state.voyage, speed, ui.label, fleet.heading)
+		var notice: String = ""
+		if state.voyage.anomaly == STORM:
+			notice = ui.label(TextRef.ui("hud.status.storm"))
+		elif (
+			state.voyage.auto_navigation
+			and not state.voyage.anchored
+			and state.voyage.landing_kind == 0
+		):
+			notice = ui.label(TextRef.ui("hud.status.delegated"))
+		hud.set_sea_status(gauges.fields, weather, gauges.alerts, gauges.icons, notice)
 	# RC-006：顶栏的持有金钱拆成金块与金币（DisplayFormat.purse）。
 	fields.append(ui.label(DisplayFormat.purse(state.player.money)))
 	# §4.2 图标：港名前锚徽，日期、资金。海上顶栏换成资源条（set_sea_status）。
@@ -98,13 +112,15 @@ static func _fleet_bar(
 		title = ui.label(TextRef.of(StringName(ship.name_text_id)))
 	if totals[0].x > 1:
 		title = ui.label(TextRef.ui("fleet.bar.more", [title, totals[0].x]))
+	else:
+		title += " · " + ui.label(TextRef.ui("ending.stats.value.ships", [totals[0].x]))
 	var captions: Array[String] = [ui.label(TextRef.ui("fleet.bar.durability"))]
 	captions.append(ui.label(TextRef.ui("fleet.bar.crew")))
 	var face: Texture2D = hud.fleet_bar.face_for(resolver, state, totals[0].y)
 	hud.show_fleet(face, title, [totals[1], totals[2]], captions)
 
 
-## 舰队栏上沿的状态纸签（A2 海上分镜帧 2、7、20）：[[文字, 是否警示], ...]。只读状态。
+## 舰队栏详情内的状态纸签（A2 海上分镜帧 2、7、20）：[[文字, 是否警示], ...]。只读状态。
 ## 登陆待机时不写“停船”（待机本来就停着）；委任只在目标是一个港口时写港名（点海面设的目的地不算）。
 ## 暴风雨时最左挂红字“暴风雨”签带风标（定稿帧 22、N13），天气结束就收。
 static func status_tags(ctx: FlowContext, fleet: Fleet, label: Callable) -> Array:
@@ -136,3 +152,45 @@ static func _target_port(ctx: FlowContext, fleet: Fleet, label: Callable) -> Str
 		var name: String = label.call(TextRef.of(StringName(location.name_text_id)))
 		return name
 	return ""
+
+
+## 顶栏末位仅一签，暴风优先。缩窄时将完整溢出项放进详情，末位保留告警图标和数量。
+static func layout_resources(hud: GameHud, room: float) -> void:
+	var top: HdTopBar = hud.top_bar
+	var fields: Array[String] = hud._sea_fields
+	var shown: Array[String] = fields.duplicate()
+	var moved: Array[String] = []
+	var smallest: int = floori(UiScale.font_size(GameHud.SEA_BAR_FONT) * HdTopBar.MIN_FONT_RATIO)
+	var alerts: Array[int] = []
+	for attempt: int in 2:
+		var count: int = shown.size()
+		var icons: Array[String] = []
+		for index: int in count:
+			icons.append(hud._sea_icon(index))
+		alerts.clear()
+		var hidden: int = 0
+		var icon: String = "status.wind"
+		for index: int in hud._sea_alerts:
+			if index < count:
+				alerts.append(index)
+			else:
+				hidden += 1
+				if not hud._sea_icon(index).is_empty():
+					icon = hud._sea_icon(index)
+		var notice: String = hud._notice
+		if hidden > 0:
+			notice = (notice + " !" + str(hidden)).strip_edges()
+		if not notice.is_empty():
+			shown.append(notice)
+			icons.append(icon if hud._notice.is_empty() else "status.wind")
+			if hidden > 0 or (hud.voyage != null and hud.voyage.anomaly == STORM):
+				alerts.append(count)
+		top.flash_changes = false
+		top.set_fields(shown[0] if not shown.is_empty() else "", shown.slice(1), {}, icons)
+		if attempt == 1 or top.needed_width(smallest) <= room or count <= GameHud.SEA_BAR_FIXED:
+			break
+		moved = fields.slice(GameHud.SEA_BAR_FIXED)
+		shown = fields.slice(0, GameHud.SEA_BAR_FIXED)
+	top.fit_width(0.0, room)
+	top.set_alerts(alerts)
+	hud.fleet_bar.set_weather(hud._weather, moved)

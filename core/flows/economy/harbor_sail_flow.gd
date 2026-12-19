@@ -8,19 +8,32 @@ static func run(ctx: FlowContext, port_id: int) -> FlowResult:
 	var dialog: HarborDialog = HarborDialog.new(ctx)
 	var gate: Dictionary = HarborRules.departure(ctx.state)
 	var message: int = gate.message
+	var spent: int = -1
 	# A3 码-03（定稿帧 14）：HD 皮肤把出航门画成检查卡；卡上点“调配给”先开配给面板，回来重问一次。
 	# 配给比例不改出航门（天数按食水合计算），重问只为让玩家调完再决定；经典皮肤不会答出文字钮。
 	while true:
 		dialog.linked = false
+		dialog.quick_supply = false
 		var card: ConfirmCardSpec = sail_card(ctx, gate)
+		if spent >= 0:
+			card.footnote = TextRef.ui("harbor.quick.done", [spent])
 		if not gate.allowed:
 			if message != 0:
 				await dialog.show(message, [], refusal_reason(gate), card)
 		elif await dialog.confirm(message, [gate.days], card):
 			break
-		if not dialog.linked or not dialog.valid():
+		if not dialog.valid():
 			return dialog.result()
-		await RationFlow.run(ctx)
+		if dialog.quick_supply:
+			var economy: EconomyService = ctx.services.economy
+			var before: int = economy.get_money()
+			if await HarborSupplyFlow.quick(ctx, dialog):
+				spent = before - economy.get_money()
+				ctx.events.emit(&"economy.supplied", {"money": spent, "on_checklist": true})
+		elif dialog.linked:
+			await RationFlow.run(ctx)
+		else:
+			return dialog.result()
 		if not dialog.valid():
 			return dialog.result()
 		gate = HarborRules.departure(ctx.state)
@@ -64,7 +77,7 @@ static func checklist(ctx: FlowContext) -> Dictionary:
 	}
 
 
-## A3 码-03 出航检查卡（定稿帧 14）：水手、淡水、食物三行各带勾叉，问句是店员原台词（57–61）。
+## A3 码-03 出航检查卡（定稿帧 14）：水手、淡水、食物三行各带勾叉，保留原版出航门，展示按配给扣除离港消耗的续航。
 ## 食水按全舰队合计算天数（主导 11-12：不写哪条船缺）；只有缺水手落到具体船。全舰队没有一个水手时
 ## 食水不计天数，两行不画。不能出航时“是”禁用。卡下“调配给 ›”开配给面板（A2 城 12）。
 static func sail_card(ctx: FlowContext, gate: Dictionary) -> ConfirmCardSpec:
@@ -81,12 +94,15 @@ static func sail_card(ctx: FlowContext, gate: Dictionary) -> ConfirmCardSpec:
 			)
 		)
 	var crew: int = check["crew"]
+	var plan: FleetSupplyPlan = FleetSupplyPlan.capture(ctx.state, 0)
+	var water_days: int = FleetSupplyPlan.endurance(plan.water, plan.daily_water)
+	var food_days: int = FleetSupplyPlan.endurance(plan.food, plan.daily_food)
 	if crew > 0:
 		for kind: StringName in [&"water", &"food"]:
 			var stock: int = check[String(kind)]
-			var days: int = IntOps.div_trunc(stock, crew)
+			var days: int = water_days if kind == &"water" else food_days
 			var item: TextRef = TextRef.ui("supply." + String(kind))
-			if days > 0:
+			if stock >= crew:
 				rows.append(
 					ConfirmCardSpec.check(
 						ConfirmCardSpec.MARK_OK, TextRef.ui("harbor.check.days", [item, days])
@@ -100,9 +116,9 @@ static func sail_card(ctx: FlowContext, gate: Dictionary) -> ConfirmCardSpec:
 				)
 	var code: int = gate["message"]
 	var allowed: bool = gate["allowed"]
-	var days_total: int = gate.get("days", 0)
+	var days_total: int = mini(water_days, food_days)
 	var ask: TextRef = (
-		TextRef.ui("harbor.confirm", [code, days_total])
+		TextRef.ui("harbor.quick.depart", [days_total])
 		if allowed
 		else TextRef.ui("harbor.message", [code])
 	)
@@ -110,6 +126,7 @@ static func sail_card(ctx: FlowContext, gate: Dictionary) -> ConfirmCardSpec:
 		TextRef.ui("harbor.check.title"), rows, ask, not allowed
 	)
 	card.link = TextRef.ui("harbor.check.ration")
+	card.action = TextRef.ui("harbor.quick.open")
 	return card
 
 

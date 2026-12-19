@@ -155,8 +155,8 @@ func test_sea_sidebar_changes_submenu_in_same_voyage_step() -> void:
 	view.request_sidebar(&"info")
 	assert_true(await _menu_open())
 	var tick: int = session.ctx.state.calendar.tick
-	var ids: Array[StringName] = [&"fleet.information", &"sea.menu27", &"sea.menu28"]
-	for index: int in [1, 2, 0]:
+	var ids: Array[StringName] = [&"fleet.information", &"sea.menu27", &"sea.fleet", &"sea.menu28"]
+	for index: int in [1, 2, 3, 0]:
 		await wait_process_frames(4)
 		var button: Button = hud.command_buttons[index]
 		assert_true(button.is_visible_in_tree())
@@ -164,4 +164,63 @@ func test_sea_sidebar_changes_submenu_in_same_voyage_step() -> void:
 		assert_true(await _menu_open())
 		assert_eq(main.ui.menu_id, ids[index])
 		assert_eq(session.ctx.state.calendar.tick, tick)
+	main.ui.cancel()
+
+
+## P1（DEC-FLEET-MENU-SPLIT / P7）：海上真实等待态下，键盘（F 直达与展开栏导航）及手柄（LT 与子菜单按左退回主栏）
+## 均可打开“舰队”菜单并取消返回，期间不消耗航海步。
+func test_sea_fleet_reachable_by_keyboard_and_gamepad_without_extra_step() -> void:
+	if not await _at_sea():
+		return
+	var tick: int = session.ctx.state.calendar.tick
+	var hud: GameHud = main.presentation.hud
+	# 1) 键盘 F 直接打开海上舰队菜单，取消返回不推进航海步。
+	var f_key: InputEventKey = InputEventKey.new()
+	f_key.keycode = KEY_F
+	f_key.physical_keycode = KEY_F
+	f_key.pressed = true
+	get_viewport().push_input(f_key, true)
+	assert_true(await _menu_open(), "键盘 F 打开海上舰队菜单")
+	assert_eq(main.ui.menu_id, &"sea.fleet")
+	assert_eq(session.ctx.state.calendar.tick, tick)
+	main.ui.cancel()
+	await wait_process_frames(6)
+	# 2) 手柄 LB 打开人事 → 十字键左退回左栏 → 十字键下移到舰队 → A 确认打开海舰队，B 取消返回。
+	for btn: JoyButton in [
+		JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_A
+	]:
+		for pressed: bool in [true, false]:
+			var pad: InputEventJoypadButton = InputEventJoypadButton.new()
+			pad.button_index = btn
+			pad.pressed = pressed
+			get_viewport().push_input(pad, true)
+			await wait_process_frames(2)
+		await wait_process_frames(4)
+	assert_true(await _menu_open(), "手柄从子菜单按左退回主栏并选进舰队")
+	assert_eq(main.ui.menu_id, &"sea.fleet")
+	assert_eq(session.ctx.state.calendar.tick, tick, "全程不消耗航海步")
+	main.ui.cancel()
+	await wait_process_frames(6)
+	# 3) 手柄 LT 直接展开海上指令列 → 十字键下移两格到舰队 → A 确认打开舰队。
+	var lt_down: InputEventJoypadMotion = InputEventJoypadMotion.new()
+	lt_down.axis = JOY_AXIS_TRIGGER_LEFT
+	lt_down.axis_value = 0.9
+	get_viewport().push_input(lt_down, true)
+	await wait_process_frames(3)
+	assert_true(hud.sea_menu.open, "手柄 LT 直接展开海上主命令列")
+	var lt_up: InputEventJoypadMotion = InputEventJoypadMotion.new()
+	lt_up.axis = JOY_AXIS_TRIGGER_LEFT
+	lt_up.axis_value = 0.0
+	get_viewport().push_input(lt_up, true)
+	await wait_process_frames(2)
+	for btn: JoyButton in [JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_A]:
+		for pressed: bool in [true, false]:
+			var pad: InputEventJoypadButton = InputEventJoypadButton.new()
+			pad.button_index = btn
+			pad.pressed = pressed
+			get_viewport().push_input(pad, true)
+			await wait_process_frames(2)
+	assert_true(await _menu_open(), "LT 展开后手柄方向键与 A 进入舰队")
+	assert_eq(main.ui.menu_id, &"sea.fleet")
+	assert_eq(session.ctx.state.calendar.tick, tick, "LT 导航同样不消耗航海步")
 	main.ui.cancel()

@@ -66,12 +66,14 @@ func test_supply_harbor_swapped_next_to_slipway() -> void:
 
 ## 别的地图不套；原版数据与补丁记的门位不符时整条不套。
 func test_patch_only_matching_map() -> void:
-	var lisbon: CityMapDef = _raw(0)
-	if lisbon == null:
+	var untreated: CityMapDef = _raw(9)
+	if untreated == null:
 		return
-	var before: Array[int] = lisbon.tiles.duplicate()
-	assert_eq(CityMapPatches.apply(lisbon), 0, "普通港不套")
-	assert_eq(lisbon.tiles, before)
+	# 各常规港都有街区补丁，用不存在的底图编号检查不匹配时完全不动原图。
+	untreated.map_id = -1
+	var before: Array[int] = untreated.tiles.duplicate()
+	assert_eq(CityMapPatches.apply(untreated), 0, "未登记的地图不套")
+	assert_eq(untreated.tiles, before)
 	var supply: CityMapDef = _raw(SUPPLY_MAP)
 	for entry: Dictionary in supply.doors:
 		if entry["building_id"] == 3:
@@ -107,7 +109,7 @@ func test_amsterdam_residence_front_building_cleared() -> void:
 	if map == null:
 		return
 	assert_eq(CityMapRules.door_at(map, AMSTERDAM_RESIDENCE_DOOR), 7, "原版府邸门在 (63,43)")
-	assert_eq(CityMapPatches.apply(map), 1, "阿姆斯特丹地图套了一条补丁")
+	assert_eq(CityMapPatches.apply(map), 3, "阿姆斯特丹保留府邸净空、开辟商街并重排街区")
 	assert_eq(CityMapRules.door_at(map, AMSTERDAM_RESIDENCE_DOOR), 7, "府邸门位不变")
 	assert_true(Hd2dCitySigns.is_valid_door(map, AMSTERDAM_RESIDENCE_DOOR, 7), "府邸门位合法")
 	for y: int in range(49, 57):

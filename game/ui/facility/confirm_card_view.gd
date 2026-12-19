@@ -51,6 +51,7 @@ var _yes: Button
 var _no: Button
 ## 清单卡的文字钮（A3 码-03“调配给 ›”），没有时为空。
 var _link: Button
+var _action: Button
 var _seal: TextureRect
 var _hints: HdKeyHints
 ## 建卡时的界面倍率；正被按着的按钮（按下到松开之间）；按着时倍率变了，等松开再重建。
@@ -84,7 +85,7 @@ func present(menu: MenuSpec) -> bool:
 		return false
 	_spec = menu as ConfirmCardSpec
 	_art = HdMenuLayout.art
-	_above_pick_list()
+	_above_lingering_screens()
 	_formation = _formation_behind()
 	_compact = (
 		_spec.layout == ConfirmCardSpec.LAYOUT_QUESTION
@@ -99,13 +100,17 @@ func present(menu: MenuSpec) -> bool:
 	return true
 
 
-## A3 船-11（定稿帧 22）：名单垫在卡下时卡要画在名单上层（名单屏挂得比确认卡晚）。
-func _above_pick_list() -> void:
+## 确认卡叠在留屏工作台之上（名单、队形、积载等 A3 屏挂得比确认卡晚，不抬层会被完全挡在后面）。
+func _above_lingering_screens() -> void:
 	if host == null or get_parent() == null:
 		return
-	var pick: HdPickList = A3Screens.of(host).pick_list
-	if pick.visible and pick.get_parent() == get_parent() and pick.get_index() > get_index():
-		get_parent().move_child(self, pick.get_index())
+	var parent: Node = get_parent()
+	var top: int = get_index()
+	for screen: UiScreen in host._screens():
+		if screen != self and screen.visible and screen.get_parent() == parent:
+			top = maxi(top, screen.get_index())
+	if top > get_index():
+		parent.move_child(self, top)
 
 
 func _on_table() -> bool:
@@ -144,28 +149,8 @@ func spec() -> ConfirmCardSpec:
 
 
 func handle_input(event: InputEvent) -> bool:
-	# A3 码-03：↑ 移到卡上的文字钮，↓ 回到是／否。
-	if is_instance_valid(_link):
-		var on_link: bool = get_viewport().gui_get_focus_owner() == _link
-		if GameInputActions.pressed(event, &"app_up", true):
-			_link.grab_focus()
-			return true
-		if (
-			GameInputActions.pressed(event, &"app_down", true)
-			or (
-				on_link
-				and (
-					GameInputActions.pressed(event, &"app_left", true)
-					or GameInputActions.pressed(event, &"app_right", true)
-				)
-			)
-		):
-			_focus_first(false)
-			return true
-		if on_link and GameInputActions.pressed(event, &"app_confirm"):
-			if not event is InputEventMouseButton:
-				_link.pressed.emit()
-			return true
+	if _link_input(event):
+		return true
 	for action: StringName in [&"app_left", &"app_right", &"app_up", &"app_down"]:
 		if GameInputActions.pressed(event, action, true):
 			if is_instance_valid(_no) and not _yes.disabled:
@@ -176,6 +161,37 @@ func handle_input(event: InputEvent) -> bool:
 		if (focused == _yes or focused == _no) and not focused.disabled:
 			focused.pressed.emit()
 		return true
+	return false
+
+
+func _link_input(event: InputEvent) -> bool:
+	# A3 码-03：↑ 移到卡上的文字钮，↓ 回到是／否。
+	if is_instance_valid(_link):
+		var owner: Control = get_viewport().gui_get_focus_owner()
+		var extra: bool = is_instance_valid(_action)
+		var on_link: bool = owner == _link or (extra and owner == _action)
+		if GameInputActions.pressed(event, &"app_up", true):
+			(_action if extra else _link).grab_focus()
+			return true
+		if GameInputActions.pressed(event, &"app_down", true):
+			_focus_first(false)
+			return true
+		if on_link:
+			if (
+				GameInputActions.pressed(event, &"app_left", true)
+				or GameInputActions.pressed(event, &"app_right", true)
+			):
+				if extra:
+					(_link if owner == _action else _action).grab_focus()
+				else:
+					_focus_first(false)
+				return true
+			if (
+				GameInputActions.pressed(event, &"app_confirm")
+				and not event is InputEventMouseButton
+			):
+				(owner as Button).pressed.emit()
+				return true
 	return false
 
 
@@ -221,17 +237,21 @@ func _rebuild() -> void:
 
 
 func owns_hints() -> bool:
-	return visible and _business()
+	return visible and _spec != null and (_spec.notice or _business() or not _in_facility())
+
+
+func _in_facility() -> bool:
+	return is_instance_valid(host.facility_view) and host.facility_view.visible
 
 
 func _business() -> bool:
 	return _spec != null and _spec.context.has("business")
 
 
-func _business_hints(k: float) -> void:
+func _card_hints(k: float) -> void:
 	if is_instance_valid(_hints):
 		_hints.hide()
-	if not _business():
+	if not owns_hints():
 		return
 	if _hints == null:
 		_hints = HdKeyHints.new()
@@ -240,13 +260,21 @@ func _business_hints(k: float) -> void:
 		_hints.min_width = 0
 		add_child(_hints)
 	_hints.set_art(_art)
+	if _spec.notice:
+		_hints.show_hints(HdKeyHints.detail_sets(host))
+		_hints.show()
+		_hints.fit(DisplayLayout.safe_rect(get_viewport_rect().size), k)
+		return
 	var pick: String = host.label(TextRef.ui("archive.choose"))
 	var ok: String = host.label(TextRef.ui("hud.hint.confirm"))
 	var back: String = host.label(TextRef.ui("common.back"))
 	_hints.show_hints(
 		{
 			&"mouse":
-			[["mouse_right", host.label(TextRef.ui("preferences.hint.right_click")), back]],
+			[
+				["mouse_left", host.label(TextRef.ui("hud.hint.left_click")), ok],
+				["mouse_right", host.label(TextRef.ui("preferences.hint.right_click")), back]
+			],
 			&"keyboard": [["", "← →", pick], ["enter", "Enter", ok], ["esc", "Esc", back]],
 			&"controller": [["", "← →", pick], ["a", "A", ok], ["b", "B", back]]
 		}
@@ -259,7 +287,7 @@ func _build() -> void:
 	if not visible or _spec == null:
 		return
 	var k: float = _k()
-	_business_hints(k)
+	_card_hints(k)
 	var keep_no: bool = is_instance_valid(_no) and _no.has_focus()
 	for child: Node in _column.get_children():
 		_column.remove_child(child)
@@ -267,6 +295,7 @@ func _build() -> void:
 	_yes = null
 	_no = null
 	_link = null
+	_action = null
 	var style: StyleBoxTexture = ParchmentSkin.panel(_art, k)
 	style.content_margin_left = PAD.x * k
 	style.content_margin_right = PAD.x * k
@@ -546,6 +575,8 @@ func _checklist(k: float) -> void:
 		_column.add_child(row)
 	if _spec.link != null:
 		_link_row(k)
+	if _spec.action != null and _spec.footnote != null:
+		_line(host.label(_spec.footnote), Color("20553b"), 25)
 	if _spec.amount >= 0:
 		_checklist_total(k)
 		if _spec.money >= 0:
@@ -618,6 +649,15 @@ func _link_row(k: float) -> void:
 	var indent: Control = Control.new()
 	indent.custom_minimum_size.x = (CHECK_SIZE + 16) * k
 	row.add_child(indent)
+	if _spec.action != null:
+		row.add_theme_constant_override(&"separation", roundi(24 * k))
+		_action = HdWidgets.button(
+			row, _art, host.label(_spec.action), &"primary", k, Vector2(236, 66)
+		)
+		_action.name = "ChecklistSupply"
+		_action.pressed.connect(func() -> void: host.submit(Choice.answer(ConfirmCardSpec.ACTION)))
+		_action.mouse_entered.connect(_action.grab_focus)
+		_action.focus_entered.connect(_mark)
 	_link = Button.new()
 	_link.name = "ChecklistLink"
 	_link.text = host.label(_spec.link) + " ›"

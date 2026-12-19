@@ -6,7 +6,6 @@
 class_name Hd2dCityGeometry
 extends RefCounted
 
-## 没有映射表的图块组（V2 之前）：不可站立格一律当作墙，高度与颜色如下。
 const FALLBACK_HEIGHT: float = 1.5
 const FALLBACK_BOX: Color = Color("8a8378")
 const FALLBACK_GROUND: Color = Color("b9ab8c")
@@ -352,6 +351,7 @@ func build() -> Node3D:
 		chimneys,
 		yards,
 		Hd2dCityPalisade.build(self),
+		Hd2dCityCurbs.build(self),
 		Hd2dCityEspadana.build(self),
 		Hd2dCityKeep.build(self),
 		Hd2dCityHouseNative.shelters(self, 1.6)
@@ -619,19 +619,9 @@ func _door_leaf(cell: Vector2i) -> String:
 
 ## 门旁挂牌所在墙面的 z（米）：挂牌在门东侧第二格那一列，从门所在立面那一行起往南连续是盒体就继续，
 ## 取最后一格的南沿；那一格归某户时只走到本户为止，不越过户的南墙走进院子或邻户（巴拿马城 31,17）。
-## 那一列在门面行不是盒体（门在墙角）时按两脚格南沿。
+## 门紧贴东墙时从同一栋楼西侧取墙面。没有相邻墙面的老地图仍按两脚格南沿。
 func sign_wall_front(door: Vector2i) -> float:
-	var column: int = door.x + 2
-	var row: int = door_face(door).y
-	if column >= map.width or row < 0 or not is_solid(Vector2i(column, row)):
-		return (door.y + 2.0) * cell_size
-	var owner: Variant = houses._covered.get(Vector2i(column, row))
-	while row + 1 < map.height and is_solid(Vector2i(column, row + 1)):
-		var next: Vector2i = Vector2i(column, row + 1)
-		if houses.yards.has(next) or (owner != null and houses._covered.get(next) != owner):
-			break
-		row += 1
-	return (row + 1.0) * cell_size - houses.front_recess(Vector2i(column, row))
+	return Hd2dCityFrontage.sign_wall_front(self, door)
 
 
 ## 门所在立面上门扇占的两格（不再贴图块贴花）。
@@ -668,6 +658,8 @@ func _decal_centered(key: String) -> bool:
 func _flora(props: Hd2dCityProps) -> Node3D:
 	var holder: Node3D = Node3D.new()
 	holder.name = "Flora"
+	if Hd2dCityFrontage.plant(self):
+		return holder
 	var flora_rule: Dictionary = Hd2dSceneDesc.section(prop_rules, "flora")
 	var planted: Dictionary = {}
 	var spread: Hd2dCityFloraSpread = Hd2dCityFloraSpread.new(self)

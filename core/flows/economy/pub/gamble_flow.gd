@@ -17,8 +17,9 @@ static func run(ctx: FlowContext, _port_id: int) -> FlowResult:
 	var options: Array[MenuOption] = [
 		MenuOption.make(0, TextRef.ui("pub.blackjack")), MenuOption.make(1, TextRef.ui("pub.dice"))
 	]
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while true:
-		var choice: Choice = await ctx.ui.choose(MenuSpec.make(&"pub.gamble", options))
+		var choice: Choice = await cursor.choose(ctx, MenuSpec.make(&"pub.gamble", options))
 		if choice.cancelled:
 			return FlowResult.make(FlowResult.Kind.CANCELLED)
 		if choice.value == 0:

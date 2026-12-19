@@ -143,6 +143,8 @@ func pool_now() -> int:
 
 
 func handle_input(event: InputEvent) -> bool:
+	if HdEditableNumber.digit_char(event) == "0":
+		return true
 	if _spec == null:
 		return false
 	for action: StringName in [&"app_up", &"app_down"]:

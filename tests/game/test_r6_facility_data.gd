@@ -139,6 +139,32 @@ func test_lingering_greeting_does_not_survive_into_confirm() -> void:
 	assert_false(memory.update("p", false, "|confirm", "洛克"))
 
 
+## UX-013：银行贷款/还款子命令说完“月息 10%”回到银行根菜单时清空残余台词，不压在「存款」与 3% 账本旁；
+## 但借款输入金额前（|number）的 10% 提醒仍正常保留。
+func test_ux013_bank_root_menu_clears_subcommand_warning_but_keeps_number_prompt() -> void:
+	var coordinator: GameUiCoordinator = _speaker_fixture()
+	var host: GameUi = coordinator.ui
+	var view: FacilityView = host.facility_view
+	coordinator.present_facility(FacilitySession.new(&"bank", 0))
+	coordinator.text_box.active = true
+	coordinator.text_box.rendered = "月息定为10%，所以请有计划地利用。"
+	coordinator.present_facility(FacilitySession.new(&"bank", 0))
+	coordinator.text_box.active = false
+	host.input_number(TextRef.ui("common.yes"), 1, 100)
+	coordinator.present_facility(FacilitySession.new(&"bank", 0))
+	assert_true(view.line.visible, "借款输入金额前仍保留 10% 提示")
+	host.cancel()
+	coordinator.text_box.active = true
+	coordinator.text_box.rendered = "月息定为10%，所以请有计划地利用。"
+	coordinator.present_facility(FacilitySession.new(&"bank", 0))
+	coordinator.text_box.active = false
+	host.choose(_menu(&"facility.bank"))
+	coordinator.present_facility(FacilitySession.new(&"bank", 0))
+	assert_false(view.line.visible, "回到银行根菜单清空子命令残留台词")
+	host.cancel()
+	await wait_process_frames(1)
+
+
 func _menu(id: StringName) -> MenuSpec:
 	var menu: MenuSpec = MenuSpec.make(id)
 	menu.options.append(MenuOption.make(0, TextRef.ui("common.yes")))

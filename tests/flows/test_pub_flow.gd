@@ -323,7 +323,16 @@ func test_person_drink_stays_in_submenu_and_insufficient_cash_does_not_change_lo
 	assert_eq(ctx.state.player.money, 2)
 	assert_eq(person.loyalty, 100)
 	# A3 酒-09（分镜 4.7）：请客花了多少走左下短讯，不进对白。
-	assert_eq(fees, [{"what": "person_treat", "money": 3}])
+	assert_eq(fees.size(), 1)
+	var guest: TextRef = fees[0]["name"]
+	assert_eq(guest.id, InformationText.person_name(person).id)
+	var first: TextRef = guest.args[0]
+	assert_eq(first.id, person.first_name.id)
+	var last: TextRef = guest.args[1]
+	assert_eq(last.id, StringName(person.last_name_text_id))
+	assert_eq(str(fees[0]["what"]), "person_treat")
+	var paid: int = fees[0]["money"]
+	assert_eq(paid, 3)
 	assert_eq(scripted.remaining(), 0)
 	# RC-168 现代化改动（DEC-MODERNIZE）：“请客”标价，钱不够时说明一杯的价钱。
 	var treat: TextRef = scripted.menus[1].options[0].note
@@ -579,3 +588,52 @@ func test_meet_crew_mate_gets_note_and_reply() -> void:
 	assert_eq(scripted.remaining(), 0, "点了有回话，不开动作菜单")
 	var option: MenuOption = scripted.menus[0].options[0]
 	assert_eq(option.note.id, &"ui:lodge.in_fleet", "名单写明已在船队")
+
+
+## UX-046：卡上动作的选择值是人物 id，动作号只存在 Choice.text；最后一人离表时落到前一行。
+func test_card_actions_restore_person_or_nearest_remaining_row() -> void:
+	var ctx: FlowContext = context(
+		[
+			{"expect": "pub.person", "choose": 3, "text": "0"},
+			{"expect": "pub.person", "choose": 3, "text": "1"},
+			{"expect": "show_text:" + String(PubText.message(47).id)},
+			{"expect": "pub.person", "choose": 3, "text": "2"},
+			{"expect": "show_text:ui:pub.message"},
+			{"expect": "confirm:ui:pub.confirm", "choose": 1},
+			{"expect": "show_text:ui:pub.message"},
+			{"expect": "pub.person", "cancelled": true},
+		]
+	)
+	for person: Person in ctx.state.persons:
+		person.pub_visible = person.id in [1, 2, 3]
+		person.fleet_interaction_eligible = true
+		person.port_id = 0
+		if person.pub_visible:
+			person.fleet_link = Person.FleetLink.NONE
+	var target: Person = ctx.state.person(3)
+	target.post = Person.Post.UNEMPLOYED
+	target.loyalty = 90
+	target.nav_level = 1
+	target.battle_level = 1
+	ctx.state.party.person_ids.fill(-1)
+	for attribute: StringName in GrowthRules.ATTRIBUTES:
+		target.set(attribute, 40)
+		ctx.state.person(0).set(attribute, 100)
+	ctx.state.person(0).nav_level = 1
+	ctx.state.person(0).battle_level = 1
+	# 通常加入舰队后仍在名单中；模拟剧情在雇用成功时撤下该人物。
+	ctx.events.emitted.connect(
+		func(event: GameEvent) -> void:
+			if event.type == &"fleet.person_joined":
+				target.pub_visible = false
+	)
+	ctx.rng.main = TestSequenceRng.new([0, 0, 0, 0])
+	await PubMeetFlow.run(ctx, 0)
+	assert_eq(scripted.remaining(), 0)
+	assert_true(ctx.state.party.person_ids.has(3))
+	assert_eq(scripted.menus.size(), 4)
+	for index: int in range(1, scripted.menus.size()):
+		var menu: PickListSpec = scripted.menus[index] as PickListSpec
+		var expected: int = 3 if index < 3 else 2
+		assert_eq(menu.focus_value, expected)
+		assert_eq(menu.initial_focus, expected)

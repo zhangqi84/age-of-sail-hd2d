@@ -121,6 +121,7 @@ static func stories(d: FacilityDialog, npc: PubNpc) -> void:
 
 
 static func gifts(d: FacilityDialog, npc: PubNpc) -> void:
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while d.valid():
 		var spec: ItemMenuSpec = gift_menu(d)
 		if spec.options.is_empty():
@@ -129,7 +130,7 @@ static func gifts(d: FacilityDialog, npc: PubNpc) -> void:
 			await d.ctx.ui.show_text(PubText.message(330 if npc.role & 1 else 331))
 			DialogPortrait.close(d.ctx)
 			return
-		var choice: Choice = await d.ctx.ui.choose(spec)
+		var choice: Choice = await cursor.choose(d.ctx, spec)
 		if not d.valid() or choice.cancelled:
 			return
 		var definition: ItemDef = d.ctx.data.item(choice.value)

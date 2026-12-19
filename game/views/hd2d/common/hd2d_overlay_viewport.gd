@@ -77,6 +77,17 @@ static func top_shown() -> Hd2dOverlayViewport:
 	return null
 
 
+## 只接管 GUI 与战斗面板处理后剩下的指针输入。包括空白处、滚轮、松手和不等命令的演出帧。
+func consume_pointer(event: InputEvent) -> void:
+	if (
+		event is InputEventMouse
+		or event is InputEventScreenTouch
+		or event is InputEventScreenDrag
+		or event is InputEventGesture
+	):
+		get_viewport().set_input_as_handled()
+
+
 ## 画布（全局屏幕）坐标 → 子视口内坐标；在本控件外时返回 (-1, -1)。
 func to_viewport(screen_pos: Vector2) -> Vector2:
 	var local: Vector2 = get_global_transform_with_canvas().affine_inverse() * screen_pos

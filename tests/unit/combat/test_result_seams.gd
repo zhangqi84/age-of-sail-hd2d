@@ -500,3 +500,38 @@ func test_strength_commit_and_initial_random_precede_a1_hook() -> void:
 		tags.append(entry.tag)
 	assert_has(tags, &"combat.wind_strength")
 	assert_has(tags, &"combat.wind_direction")
+
+
+## ACC-M10-COMMAND-C40
+func test_offscreen_boarding_disables_escort_and_reports_name_without_dialogue() -> void:
+	var session: BattleSession = CombatFixture.session([], fail_test)
+	var uid: int = _second_ship(session, 2)
+	session.state.ship(uid).custom_name = "白帆号"
+	var target: BattleUnit = session.battle.sides[0].units[1]
+	var attacker: BattleUnit = session.battle.sides[1].units[0]
+	target.position = Vector2i(4, 4)
+	attacker.position = Vector2i(5, 4)
+	target.durability = 100
+	target.max_durability = 100
+	session.battle.map.tiles[AiScores.index(target.position)] = 0x25
+	assert_false(session.battle.viewport.has_point(target.position))
+	assert_false(session.battle.viewport.has_point(attacker.position))
+	session.ctx.rng.main.set_trace(true)
+	assert_true(await AttackFlow.run(session, attacker, target))
+	assert_eq(session.ctx.rng.main.trace().size(), 4, "只抽双方接舷伤亡")
+	var desc: FleetShip = ShipRules.descriptor(session.state, uid)
+	assert_eq(desc.crew, 0)
+	assert_eq(desc.durability, 100)
+	assert_eq(desc.activity, 1)
+	assert_false(target.can_act())
+	assert_eq(session.battle.map.tiles[AiScores.index(target.position)], 0x85)
+	var reports: Array[TextRef] = []
+	for event: GameEvent in session.ctx.events.history():
+		if event.type == &"combat.log":
+			reports.append(event.data["text"])
+		assert_ne(event.type, &"audio.sfx")
+	assert_eq(reports.size(), 1)
+	if reports.size() == 1:
+		assert_eq(reports, session.battle.log)
+		var text: TextService = TextService.load_from("res://content/text")
+		assert_eq(text.plain(reports[0]), "白帆号遭敌接舷，水手全失，已无法航行。")

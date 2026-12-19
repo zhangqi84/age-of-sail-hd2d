@@ -18,6 +18,7 @@ func run(
 	var desc: FleetShip = fleet.descriptor(ship_uid)
 	if ship == null or desc == null or desc.activity != 1:
 		return FlowResult.make(FlowResult.Kind.CANCELLED)
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while true:
 		var options: Array[MenuOption] = []
 		var shown_prices: Dictionary[int, int] = {}
@@ -34,7 +35,7 @@ func run(
 		var menu: MenuSpec = MenuSpec.make(&"fleet.cannon", options)
 		menu.context["ship_uid"] = ship_uid
 		menu.context["unit_prices"] = shown_prices
-		var choice: Choice = await ctx.ui.choose(menu)
+		var choice: Choice = await cursor.choose(ctx, menu)
 		if choice.cancelled:
 			return FlowResult.make(FlowResult.Kind.CANCELLED)
 		var cannon_type: int = choice.value + 1

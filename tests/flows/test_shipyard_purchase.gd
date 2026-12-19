@@ -504,3 +504,26 @@ func test_ship_detail_no_exits_and_pages_wrap() -> void:
 	assert_eq(stock_nos, [1, 3, 1])
 	assert_eq(ctx.state.to_dict(), before)
 	assert_eq(scripted.remaining(), 0)
+
+
+func test_declined_quote_keeps_material_and_cancel_keeps_model_page() -> void:
+	var ctx: FlowContext = context(
+		[
+			{"expect": "shipyard.ship_detail", "choose": ShipDetailSpec.NEXT},
+			{"expect": "shipyard.ship_detail", "choose": ShipDetailSpec.YES},
+			{"expect": "shipyard.material", "choose": 2},
+			{"expect": "confirm:ui:shipyard.confirm", "choose": 0},
+			{"expect": "shipyard.material", "cancelled": true},
+			{"expect": "shipyard.ship_detail", "cancelled": true},
+		]
+	)
+	ctx.data._facilities = {"build": [{"id": 0, "values": [0, 1, 255, 255, 255, 255, 255, 255]}]}
+	ctx.state.party.person_ids[0] = 1
+	ctx.state.person(1).post = Person.Post.FIRST_MATE
+	var before: Dictionary = ctx.state.to_dict()
+	var result: FlowResult = await ShipyardNewFlow.run(ctx, 0)
+	assert_eq(result.kind, FlowResult.Kind.CANCELLED)
+	assert_eq(scripted.menus[3].initial_focus, 2)
+	var detail: ShipDetailSpec = scripted.menus[4] as ShipDetailSpec
+	assert_eq([detail.page, detail.ship_type], [2, 1])
+	assert_eq(ctx.state.to_dict(), before)

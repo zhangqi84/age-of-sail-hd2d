@@ -53,12 +53,13 @@ static func run(ctx: FlowContext, port_id: int) -> FlowResult:
 	if not greeted:
 		DialogPortrait.close(ctx)
 		return d.result()
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while d.valid():
 		var options: Array[MenuOption] = []
 		for index: int in 3:
 			options.append(MenuOption.make(index, _menu(index), index != 1 or _same(ctx, location)))
 		var menu: MenuSpec = MenuSpec.make(&"palace.grant", options)
-		var answer: Choice = await ctx.ui.choose(menu)
+		var answer: Choice = await cursor.choose(ctx, menu)
 		if greeted:
 			# 开场白只陪第一次出的晋见菜单；之后各项由各自说话人开口。
 			greeted = false
@@ -208,6 +209,7 @@ static func _power_with_king(d: FacilityDialog, location: PortLocation) -> void:
 			count += 1
 	# 原版在这里由国王念 883；总数已写在势力窗（DEC-POWER-COUNT-ONCE），对白不再重复。
 	var total: TextRef = _text(883, [count])
+	var cursor: MenuSpec.Cursor = MenuSpec.Cursor.new()
 	while d.valid():
 		var menu: PowerBoardSpec = PowerBoardSpec.new()
 		menu.id = &"palace.power"
@@ -224,7 +226,7 @@ static func _power_with_king(d: FacilityDialog, location: PortLocation) -> void:
 			menu.cells.append([label])
 			menu.regions.append(_region_rows(d, location.nation_id & 7, row))
 			menu.incomes.append(_region_income(d, location.nation_id & 7, row))
-		var answer: Choice = await d.ctx.ui.choose(menu)
+		var answer: Choice = await cursor.choose(d.ctx, menu)
 		if not d.valid():
 			return
 		if answer.cancelled or answer.value == 255:
